@@ -555,29 +555,106 @@ def battle_bg():
 def title_bg():
     im = canvas(160, 144)
     b = Brush(im)
-    top = rgba('#101f18')
-    bot = rgba('#316a4a')
+    top = rgba('#060a16')
+    bot = rgba('#0e2a52')
     for y in range(144):
         t = y / 143.0
         c = tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)) + (255,)
         b.d.line([(0, y), (159, y)], fill=c)
-    for (x, y) in [(12, 18), (38, 9), (72, 22), (104, 11), (140, 20), (26, 40), (90, 46), (150, 38)]:
-        b.px(x, y, '#7ac47a')
-    b.ell(-40, 108, 80, 190, '#0f2a1e')
-    b.ell(70, 116, 210, 200, '#123024')
-    b.ell(20, 124, 60, 148, '#1a3a2a')
+    for i, (x, y) in enumerate([(12, 16), (30, 8), (52, 22), (74, 10), (98, 19),
+                                (120, 7), (142, 17), (24, 34), (88, 38),
+                                (150, 33), (8, 52), (66, 56), (136, 50)]):
+        b.px(x, y, '#c8f0ff' if i % 3 else '#78c8ff')
+        if i % 4 == 0:
+            b.px(x - 1, y, '#5090c0')
+            b.px(x + 1, y, '#5090c0')
+            b.px(x, y - 1, '#5090c0')
+            b.px(x, y + 1, '#5090c0')
+    glow = Image.new('RGBA', (160, 144), T)
+    ImageDraw.Draw(glow).ellipse([86, 8, 150, 72], fill=rgba('#1e78dc', 55))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(10)))
+    b.ell(-58, 106, 86, 196, '#04101e')
+    b.ell(70, 112, 232, 204, '#051326')
+    b.ell(-10, 124, 70, 166, '#030c19')
     return im
+
+
+def logo_banner(src):
+    crop = src.crop((60, 260, 1490, 730))
+    crop = crop.crop(crop.getbbox())
+    pad = 10
+    banner = Image.new('RGBA', (crop.width + pad * 2, crop.height + pad * 2), T)
+    banner.alpha_composite(crop, (pad, pad))
+    w = 800
+    return banner.resize((w, round(banner.height * w / banner.width)), Image.LANCZOS)
+
+
+def app_icon(src):
+    s = 1024
+    icon = Image.new('RGBA', (s, s), T)
+    d = ImageDraw.Draw(icon)
+    top, bot = (5, 9, 20), (10, 30, 62)
+    for y in range(s):
+        t = y / (s - 1)
+        d.line([(0, y), (s, y)],
+               fill=tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)) + (255,))
+    glow = Image.new('RGBA', (s, s), T)
+    gd = ImageDraw.Draw(glow)
+    cx, cy, rad = s // 2, int(s * 0.47), int(s * 0.52)
+    for r in range(rad, 0, -4):
+        a = max(0, int(70 * (1 - r / rad) ** 2))
+        gd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(20, 120, 255, a))
+    icon.alpha_composite(glow.filter(ImageFilter.GaussianBlur(24)))
+    full = src.crop(src.getbbox())
+    lw = int(s * 0.84)
+    full = full.resize((lw, round(full.height * lw / full.width)), Image.LANCZOS)
+    icon.alpha_composite(full, ((s - lw) // 2, (s - full.height) // 2))
+    return icon
+
+
+def write_android_icons(icon, banner):
+    res = os.path.join(BASE, '..', 'android', 'app', 'src', 'main', 'res')
+    if not os.path.isdir(res):
+        return
+    for name, scale in {'mdpi': 1.0, 'hdpi': 1.5, 'xhdpi': 2.0,
+                        'xxhdpi': 3.0, 'xxxhdpi': 4.0}.items():
+        d = os.path.join(res, 'mipmap-' + name)
+        os.makedirs(d, exist_ok=True)
+        n = round(48 * scale)
+        icon.resize((n, n), Image.LANCZOS).save(os.path.join(d, 'ic_launcher.png'))
+        fg = Image.new('RGBA', (n * 9 // 4, n * 9 // 4), T)
+        glow = Image.new('RGBA', fg.size, T)
+        gd = ImageDraw.Draw(glow)
+        cx, cy = fg.width // 2, fg.height // 2
+        rad = int(fg.width * 0.46)
+        for r in range(rad, 0, -2):
+            a = max(0, int(85 * (1 - r / rad) ** 1.7))
+            gd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(30, 130, 255, a))
+        fg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(max(2, fg.width // 40))))
+        fw = max(1, round(fg.width * 0.60))
+        fb = banner.resize((fw, round(banner.height * fw / banner.width)), Image.LANCZOS)
+        fg.alpha_composite(fb, ((fg.width - fw) // 2, (fg.height - fb.height) // 2))
+        fg.save(os.path.join(d, 'ic_launcher_foreground.png'))
 
 
 battle_bg().save(os.path.join(OUT, 'battle_bg.png'))
 title_bg().save(os.path.join(OUT, 'title_bg.png'))
 
-# icone do app
-ic = Image.new('RGBA', (64, 64), rgba('#204838'))
-d = ImageDraw.Draw(ic)
-d.rounded_rectangle([1, 1, 62, 62], radius=12, outline=rgba('#f8e868'), width=3)
-b48 = ball().resize((48, 48), Image.NEAREST)
-ic.alpha_composite(b48, (8, 8))
-ic.save(os.path.join(OUT, 'icon.png'))
+# logo e icone do app: usam a arte GPMON original quando disponivel.
+brand_path = os.path.join(OUT, 'gpmon1.png')
+if os.path.exists(brand_path):
+    brand = Image.open(brand_path).convert('RGBA')
+    banner = logo_banner(brand)
+    banner.save(os.path.join(OUT, 'logo.png'))
+    icon = app_icon(brand)
+    icon.save(os.path.join(OUT, 'icon.png'))
+    write_android_icons(icon, banner)
+else:
+    ic = Image.new('RGBA', (64, 64), rgba('#0A1730'))
+    d = ImageDraw.Draw(ic)
+    d.rounded_rectangle([1, 1, 62, 62], radius=12, outline=rgba('#f8e868'), width=3)
+    b48 = ball().resize((48, 48), Image.NEAREST)
+    ic.alpha_composite(b48, (8, 8))
+    ic.save(os.path.join(OUT, 'icon.png'))
 
 print('Sprites gerados em', os.path.abspath(OUT))

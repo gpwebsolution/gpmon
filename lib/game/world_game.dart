@@ -1,7 +1,7 @@
 /// Mundo aberto renderizado com Flame: mapas em grade 16x16, jogador e NPCs.
+library;
 import 'dart:math';
 import 'dart:ui';
-import 'package:flame/camera.dart';
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';
 import 'package:flame/game.dart';
@@ -46,8 +46,8 @@ class RpgGame extends FlameGame {
   late Image _tiles;
   final Map<String, Image> _sprites = {};
   late MapDef map;
-  late _Actor player;
-  List<_Actor> npcs = [];
+  late _Actor _player;
+  List<_Actor> _npcs = [];
   bool _ready = false;
   bool _pendingArrive = false;
   int _prevX = 0, _prevY = 0;
@@ -66,7 +66,7 @@ class RpgGame extends FlameGame {
       px = 1;
       py = 1;
     }
-    player = _Actor(px, py, Dir.values[s.dir.clamp(0, 3)], 'player');
+    _player = _Actor(px, py, Dir.values[s.dir.clamp(0, 3)], 'player');
     _prevX = px;
     _prevY = py;
     world.add(_WorldView(this));
@@ -78,7 +78,7 @@ class RpgGame extends FlameGame {
   void _loadMap(String id) {
     map = Maps.get(id);
     ctrl.state.mapId = id;
-    npcs = [
+    _npcs = [
       for (final d in map.npcs) _Actor(d.x, d.y, d.dir, d.sprite, def: d),
     ];
   }
@@ -95,13 +95,13 @@ class RpgGame extends FlameGame {
       _arrived();
     }
 
-    if (player.moving) {
-      player.t += dt / stepTime;
-      if (player.t >= 1) {
-        player.t = 0;
-        player.moving = false;
-        player.x = player.toX;
-        player.y = player.toY;
+    if (_player.moving) {
+      _player.t += dt / stepTime;
+      if (_player.t >= 1) {
+        _player.t = 0;
+        _player.moving = false;
+        _player.x = _player.toX;
+        _player.y = _player.toY;
         if (ctrl.modal) {
           _pendingArrive = true;
         } else {
@@ -110,18 +110,18 @@ class RpgGame extends FlameGame {
       }
     }
 
-    if (!player.moving && !ctrl.modal && !_pendingArrive) {
+    if (!_player.moving && !ctrl.modal && !_pendingArrive) {
       final d = ctrl.input.heldDir;
       if (d != null) {
-        player.dir = d;
-        final tx = player.x + d.dx, ty = player.y + d.dy;
+        _player.dir = d;
+        final tx = _player.x + d.dx, ty = _player.y + d.dy;
         if (_canWalk(tx, ty)) {
-          _prevX = player.x;
-          _prevY = player.y;
-          player.toX = tx;
-          player.toY = ty;
-          player.moving = true;
-          player.t = 0;
+          _prevX = _player.x;
+          _prevY = _player.y;
+          _player.toX = tx;
+          _player.toY = ty;
+          _player.moving = true;
+          _player.t = 0;
         }
       }
     }
@@ -130,21 +130,21 @@ class RpgGame extends FlameGame {
 
   bool _canWalk(int x, int y) {
     if (!map.inBounds(x, y) || map.isSolid(x, y)) return false;
-    for (final n in npcs) {
+    for (final n in _npcs) {
       if (n.x == x && n.y == y) return false;
     }
     return true;
   }
 
   void _arrived() {
-    final w = map.warpAt(player.x, player.y);
+    final w = map.warpAt(_player.x, _player.y);
     if (w != null) {
       if (w.requires != null && !ctrl.state.flags.contains(w.requires)) {
-        player.x = _prevX;
-        player.y = _prevY;
-        player.toX = _prevX;
-        player.toY = _prevY;
-        player.dir = player.dir.opposite;
+        _player.x = _prevX;
+        _player.y = _prevY;
+        _player.toX = _prevX;
+        _player.toY = _prevY;
+        _player.dir = _player.dir.opposite;
         ctrl.showDialog([w.blockedText ?? '...']);
         return;
       }
@@ -152,7 +152,7 @@ class RpgGame extends FlameGame {
       return;
     }
 
-    for (final n in npcs) {
+    for (final n in _npcs) {
       final d = n.def!;
       if (d.role == NpcRole.trainer &&
           !ctrl.state.flags.contains('beat:${d.id}') &&
@@ -162,7 +162,7 @@ class RpgGame extends FlameGame {
       }
     }
 
-    if (map.isTallGrass(player.x, player.y) &&
+    if (map.isTallGrass(_player.x, _player.y) &&
         map.wildPool.isNotEmpty &&
         ctrl.state.team.any((c) => !c.fainted) &&
         _rng.nextDouble() < 0.16) {
@@ -172,7 +172,7 @@ class RpgGame extends FlameGame {
 
   bool _sees(_Actor n) {
     final d = n.def!;
-    final dx = player.x - n.x, dy = player.y - n.y;
+    final dx = _player.x - n.x, dy = _player.y - n.y;
     return switch (n.dir) {
       Dir.down => dy > 0 && dy <= d.sight && dx.abs() <= 1,
       Dir.up => dy < 0 && -dy <= d.sight && dx.abs() <= 1,
@@ -183,7 +183,7 @@ class RpgGame extends FlameGame {
 
   void _warpTo(String id, int x, int y, Dir d) {
     _loadMap(id);
-    player
+    _player
       ..x = x
       ..y = y
       ..toX = x
@@ -200,11 +200,11 @@ class RpgGame extends FlameGame {
   void teleport(String id, int x, int y) => _warpTo(id, x, y, Dir.down);
 
   void interact() {
-    if (!_ready || player.moving || ctrl.modal) return;
-    final tx = player.x + player.dir.dx, ty = player.y + player.dir.dy;
-    for (final n in npcs) {
+    if (!_ready || _player.moving || ctrl.modal) return;
+    final tx = _player.x + _player.dir.dx, ty = _player.y + _player.dir.dy;
+    for (final n in _npcs) {
       if (n.x == tx && n.y == ty) {
-        n.dir = player.dir.opposite;
+        n.dir = _player.dir.opposite;
         ctrl.interactNpc(n.def!);
         return;
       }
@@ -217,13 +217,13 @@ class RpgGame extends FlameGame {
   void syncState() {
     final s = ctrl.state;
     s.mapId = map.id;
-    s.x = player.x;
-    s.y = player.y;
-    s.dir = player.dir.index;
+    s.x = _player.x;
+    s.y = _player.y;
+    s.dir = _player.dir.index;
   }
 
   void _updateCamera() {
-    final px = player.drawX + 8, py = player.drawY + 8;
+    final px = _player.drawX + 8, py = _player.drawY + 8;
     final mw = map.width * 16.0, mh = map.height * 16.0;
     final cx = mw <= 160 ? mw / 2 : px.clamp(80.0, mw - 80.0).toDouble();
     final cy = mh <= 144 ? mh / 2 : py.clamp(72.0, mh - 72.0).toDouble();
@@ -251,7 +251,7 @@ class RpgGame extends FlameGame {
       }
     }
 
-    final actors = [...npcs, player]..sort((a, b) => a.drawY.compareTo(b.drawY));
+    final actors = [..._npcs, _player]..sort((a, b) => a.drawY.compareTo(b.drawY));
     for (final a in actors) {
       final img = _sprites[a.sprite];
       if (img == null) continue;

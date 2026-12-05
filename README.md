@@ -1,7 +1,16 @@
-# Lumina Quest
+# GPMON
 
-RPG de captura e batalha de criaturas estilo Game Boy Color, feito 100% em **Dart + Flutter + Flame**.
-Android, Windows e Linux. Todos os sprites são pixel art gerados por script (já incluídos em `assets/images/`).
+RPG de captura e batalha de criaturas em pixel art estilo Game Boy Color (tela lógica
+**160×144**, proporção 10:9), feito 100% em **Dart + Flutter + Flame**.
+Alvos: **Android, Windows e Linux**. Todos os sprites são pixel art gerados por script
+e já estão incluídos em `assets/images/`.
+
+## Identidade
+
+- Marca, logo e ícone: arte **GPMON** em `assets/images/logo.png` e `assets/images/icon.png`.
+- Fonte pixel: **Pixelify Sans** (`assets/fonts/`, licença SIL OFL em `OFL-PixelifySans.txt`).
+- Android: `applicationId` **com.gpwebsolution.gpmon**, label **GPMON**, ícones adaptativos
+  e splash navy em `android/`.
 
 ## Pré-requisitos
 - Flutter estável recente (Dart >= 3.3): https://docs.flutter.dev/get-started/install
@@ -13,28 +22,27 @@ Android, Windows e Linux. Todos os sprites são pixel art gerados por script (j�
 ## Passo a passo
 
 ```bash
-# 1) Entre na pasta onde você extraiu o zip (onde está este README)
+# 1) Dependências
+flutter pub get
 
-# 2) Gera as pastas android/ windows/ linux/ (o zip contém só o código e assets)
+# 2) (opcional) Gera as pastas windows/ e linux/ que ainda não estão no repositório.
+#    A pasta android/ já está versionada e configurada.
 #    Linux/macOS:
 bash tools/setup_platforms.sh
 #    Windows (PowerShell):
 #    powershell -ExecutionPolicy Bypass -File tools\setup_platforms.ps1
-#    (equivale a: flutter create . --platforms=android,windows,linux)
+#    (equivale a: flutter create . --project-name gpmon --org com.gpwebsolution --platforms=android,windows,linux)
 
-# 3) Dependências
-flutter pub get
-
-# 4) (opcional) Verificação
+# 3) (opcional) Verificação
 flutter analyze
 flutter test
 
-# 5) Rodar
+# 4) Rodar
 flutter run -d linux
 flutter run -d windows
 flutter run -d <id-do-celular>      # veja os ids com: flutter devices
 
-# 6) Compilar
+# 5) Compilar
 flutter build apk --release         # saída: build/app/outputs/flutter-apk/app-release.apk
 flutter build linux --release
 flutter build windows --release
@@ -67,12 +75,24 @@ lib/game/   data.dart (tipos, golpes, espécies) · models.dart (criaturas, save
             maps.dart · input.dart · controller.dart · world_game.dart (Flame)
 lib/ui/     overlays Flutter: title, dialog, battle, pause, touch_controls
 tools/      generate_assets.py (Pillow) · setup_platforms.sh/.ps1
-assets/images/  tiles.png, chars/, creatures/, ícones
+assets/images/  tiles.png, chars/, creatures/, logo.png, icon.png
+assets/fonts/   Pixelify Sans (Regular/Bold) + licença OFL
+android/    projeto Android configurado (applicationId com.gpwebsolution.gpmon)
 test/       testes unitários da lógica (tipos, batalha, evolução, save)
 ```
-Para regenerar sprites: `pip install pillow && python3 tools/generate_assets.py`.
+
+Para regenerar sprites e ícones: `pip install pillow && python3 tools/generate_assets.py`.
+O script usa `assets/images/gpmon1.png` (arte da marca) para recriar `logo.png`, `icon.png`
+e os ícones do Android quando presentes.
 
 ## Problemas comuns
-- *"No such file ... android/"*: rode o passo 2 (`flutter create . --platforms=...`).
+- *"No such file ... windows/"* ou `linux/`: rode o passo 2 (`tools/setup_platforms.sh`).
 - Linux sem janela/erro GTK: instale `libgtk-3-dev`.
 - Se `flutter analyze` apontar alguma incompatibilidade de versão do Flame, ajuste `flame:` no `pubspec.yaml` e rode `flutter pub get`.
+
+## Propriedade intelectual
+A jogabilidade e a estrutura de RPG por turnos são livres, mas nomes, criaturas, sprites,
+mapas, músicas e logos de terceiros são protegidos. Este projeto usa criaturas originais
+(Brasito, Gotinha, Folhinha etc.). A arte da marca GPMON ainda contém elementos visuais
+inspirados em Pokébola; para publicação comercial, substitua esses elementos por um
+design próprio.

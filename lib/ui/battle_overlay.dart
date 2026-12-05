@@ -1,4 +1,5 @@
 /// Tela de batalha: reproduz os eventos do [Battle] e oferece o menu de ações.
+library;
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../game/battle.dart';
@@ -531,7 +532,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
         height: 14,
         color: sel ? Gb.shade : null,
         child: Row(children: [
-          SizedBox(width: 8, child: Text(sel ? '▶' : '', style: Gb.text(size: 7))),
+          SizedBox(width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
           PixelImage(c.species.frontAsset, size: 13),
           const SizedBox(width: 3),
           Expanded(

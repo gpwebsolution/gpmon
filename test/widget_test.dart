@@ -1,8 +1,8 @@
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumina_quest/game/battle.dart';
-import 'package:lumina_quest/game/data.dart';
-import 'package:lumina_quest/game/models.dart';
+import 'package:gpmon/game/battle.dart';
+import 'package:gpmon/game/data.dart';
+import 'package:gpmon/game/models.dart';
 
 void main() {
   test('tabela de tipos', () {

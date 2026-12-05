@@ -1,5 +1,5 @@
-name: lumina_quest
-description: RPG de captura e batalha de criaturas estilo Game Boy Color, feito com Flutter e Flame.
+name: gpmon
+description: GPMON — RPG de captura e batalha de criaturas em pixel art estilo Game Boy Color.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -13,6 +13,7 @@ dependencies:
   shared_preferences: ^2.5.5
 
 dev_dependencies:
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
 
@@ -22,3 +23,10 @@ flutter:
     - assets/images/
     - assets/images/chars/
     - assets/images/creatures/
+  fonts:
+    - family: PixelifySans
+      fonts:
+        - asset: assets/fonts/PixelifySans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PixelifySans-Bold.ttf
+          weight: 700

@@ -1,4 +1,5 @@
 /// Definição dos mapas, NPCs, placas e portais.
+library;
 import 'data.dart';
 import 'models.dart';
 
@@ -279,7 +280,7 @@ class Maps {
           lines: ['Eu sou o Líder Rocha, guardião da Rota 1!', 'Mostre a força da sua equipe!'],
           afterLines: [
             'Incrível! Você venceu o desafio da Rota 1!',
-            'PARABÉNS! Você é um verdadeiro Mestre Lumina!',
+            'PARABÉNS! Você é um verdadeiro Mestre GPMON!',
           ],
           team: (_) => [Creature.create('folhinha', 7), Creature.create('gotinha', 8)],
         ),

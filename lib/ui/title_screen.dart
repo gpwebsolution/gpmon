@@ -1,4 +1,5 @@
 /// Tela inicial: Novo Jogo / Continuar / alternar controles de toque.
+library;
 import 'package:flutter/material.dart';
 import '../game/controller.dart';
 import '../game/input.dart';
@@ -68,7 +69,7 @@ class _TitleScreenState extends State<TitleScreen> {
     return GbScaled(
       child: Container(
         decoration: const BoxDecoration(
-          color: Color(0xFF204838),
+          color: Color(0xFF071120),
           image: DecorationImage(
             image: AssetImage('assets/images/title_bg.png'),
             fit: BoxFit.fill,
@@ -77,41 +78,48 @@ class _TitleScreenState extends State<TitleScreen> {
         ),
         child: Stack(children: [
           Positioned(
-            top: 10,
-            left: 0,
-            right: 0,
-            child: Column(children: [
-              Text('LUMINA',
-                  style: Gb.text(size: 20, color: const Color(0xFFF8E868))),
-              Text('QUEST',
-                  style: Gb.text(size: 20, color: const Color(0xFFF8E868))),
-              const SizedBox(height: 2),
-              Text('Aventura de Criaturas', style: Gb.text(size: 7, color: const Color(0xFFB8E8B8))),
-            ]),
+            top: 2,
+            left: 2,
+            right: 2,
+            height: 54,
+            child: Image.asset(
+              'assets/images/logo.png',
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.medium,
+            ),
           ),
           Positioned(
-            top: 62,
+            top: 57,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Text('AVENTURA DE CRIATURAS',
+                  style: Gb.text(size: 7, color: const Color(0xFF8FD4FF))),
+            ),
+          ),
+          Positioned(
+            top: 66,
             left: 0,
             right: 0,
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: const [
-              PixelImage('assets/images/creatures/brasito_front.png', size: 40),
-              PixelImage('assets/images/creatures/gotinha_front.png', size: 40),
-              PixelImage('assets/images/creatures/folhinha_front.png', size: 40),
+              PixelImage('assets/images/creatures/brasito_front.png', size: 26),
+              PixelImage('assets/images/creatures/gotinha_front.png', size: 26),
+              PixelImage('assets/images/creatures/folhinha_front.png', size: 26),
             ]),
           ),
           Positioned(
-            left: 36,
-            right: 36,
-            bottom: 8,
+            left: 30,
+            right: 30,
+            bottom: 2,
             child: GbBox(
-              padding: const EdgeInsets.fromLTRB(2, 4, 4, 4),
+              padding: const EdgeInsets.fromLTRB(2, 3, 4, 3),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 for (var i = 0; i < items.length; i++)
                   MenuRow(
                     label: items[i],
                     selected: i == _cursor,
                     enabled: _enabled(i),
-                    height: 13,
+                    height: 11,
                     onTap: () {
                       setState(() => _cursor = i);
                       _select(i);

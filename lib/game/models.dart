@@ -1,4 +1,5 @@
 /// Modelos de dados persistentes: criaturas, inventário e estado do jogo.
+library;
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
@@ -182,12 +183,13 @@ class GameState {
 }
 
 class SaveService {
-  static const _key = 'lumina_quest_save_v1';
+  static const _key = 'gpmon_save_v1';
+  static const _legacyKey = 'lumina_quest_save_v1';
 
   static Future<bool> hasSave() async {
     try {
       final p = await SharedPreferences.getInstance();
-      return p.containsKey(_key);
+      return p.containsKey(_key) || p.containsKey(_legacyKey);
     } catch (_) {
       return false;
     }
@@ -196,7 +198,9 @@ class SaveService {
   static Future<bool> save(GameState s) async {
     try {
       final p = await SharedPreferences.getInstance();
-      return await p.setString(_key, jsonEncode(s.toJson()));
+      final ok = await p.setString(_key, jsonEncode(s.toJson()));
+      if (p.containsKey(_legacyKey)) await p.remove(_legacyKey);
+      return ok;
     } catch (_) {
       return false;
     }
@@ -205,7 +209,14 @@ class SaveService {
   static Future<GameState?> load() async {
     try {
       final p = await SharedPreferences.getInstance();
-      final raw = p.getString(_key);
+      var raw = p.getString(_key);
+      if (raw == null) {
+        raw = p.getString(_legacyKey);
+        if (raw != null) {
+          await p.setString(_key, raw);
+          await p.remove(_legacyKey);
+        }
+      }
       if (raw == null) return null;
       return GameState.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {

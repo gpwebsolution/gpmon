@@ -1,5 +1,6 @@
 /// Controlador central: estado do jogo, diálogos, batalhas e ações de menu.
 /// Mantém a lógica separada da interface (widgets apenas observam/chamam).
+library;
 import 'dart:io' show Platform;
 import 'dart:math';
 import 'package:flutter/foundation.dart';
@@ -158,7 +159,7 @@ class GameController extends ChangeNotifier {
           showDialog(
             [
               'Olá! Eu sou o Professor Carvalho.',
-              'Este mundo é habitado por criaturas chamadas Lumina.',
+              'Este mundo é habitado por criaturas chamadas GPMON.',
               'Escolha seu parceiro inicial!',
             ],
             choices: [for (final id in Data.starters) Data.species[id]!.name.toUpperCase()],

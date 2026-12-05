@@ -1,4 +1,5 @@
 /// Menu de pausa: criaturas, mochila, salvar, controles e sair.
+library;
 import 'package:flutter/material.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
@@ -240,7 +241,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         height: 21,
         color: sel ? Gb.shade : null,
         child: Row(children: [
-          SizedBox(width: 8, child: Text(sel ? '▶' : '', style: Gb.text(size: 7))),
+          SizedBox(width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
           PixelImage(cr.species.frontAsset, size: 19),
           const SizedBox(width: 3),
           Expanded(
@@ -271,7 +272,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
                 _select(i);
               },
               child: Row(children: [
-                SizedBox(width: 8, child: Text(i == _cursor ? '▶' : '', style: Gb.text(size: 7))),
+                SizedBox(width: 8, child: Text(i == _cursor ? '»' : '', style: Gb.text(size: 7))),
                 PixelImage(i == 0 ? 'assets/images/potion.png' : 'assets/images/ball.png', size: 14),
                 const SizedBox(width: 4),
                 Expanded(

@@ -1,4 +1,5 @@
 /// Roteador de entrada unificado (teclado + botões na tela).
+library;
 import 'maps.dart';
 
 enum Btn { up, down, left, right, a, b }

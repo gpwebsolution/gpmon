@@ -1,4 +1,5 @@
 /// Widgets e estilos comuns no visual Game Boy Color (tela lógica 160x144).
+library;
 import 'package:flutter/material.dart';
 import '../game/data.dart';
 import '../game/models.dart';
@@ -11,16 +12,18 @@ class Gb {
   static const screenW = 160.0;
   static const screenH = 144.0;
 
-  static const fonts = ['Consolas', 'Courier New', 'DejaVu Sans Mono', 'Liberation Mono', 'monospace'];
+  static const pixel = 'PixelifySans';
+  static const fonts = ['monospace'];
 
-  static TextStyle text({double size = 8, Color color = ink, FontWeight w = FontWeight.bold}) =>
+  static TextStyle text({double size = 8, Color color = ink, FontWeight w = FontWeight.w700}) =>
       TextStyle(
-        fontFamily: 'monospace',
+        fontFamily: pixel,
         fontFamilyFallback: fonts,
         fontSize: size,
         height: 1.2,
         color: color,
         fontWeight: w,
+        letterSpacing: 0,
         decoration: TextDecoration.none,
       );
 }
@@ -138,7 +141,7 @@ class PixelImage extends StatelessWidget {
   }
 }
 
-/// Linha de lista com cursor ▶.
+/// Linha de lista com cursor ».
 class MenuRow extends StatelessWidget {
   final String label;
   final bool selected;
@@ -162,7 +165,7 @@ class MenuRow extends StatelessWidget {
       child: SizedBox(
         height: height,
         child: Row(children: [
-          SizedBox(width: 8, child: Text(selected ? '▶' : '', style: Gb.text(size: 7))),
+          SizedBox(width: 8, child: Text(selected ? '»' : '', style: Gb.text(size: 7))),
           Expanded(
             child: Text(
               label,

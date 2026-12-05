@@ -12,18 +12,22 @@ import 'ui/touch_controls.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const LuminaApp());
+  runApp(const GpmonApp());
 }
 
-class LuminaApp extends StatelessWidget {
-  const LuminaApp({super.key});
+class GpmonApp extends StatelessWidget {
+  const GpmonApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Lumina Quest',
+      title: 'GPMON',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark(useMaterial3: true),
+      theme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+        fontFamily: 'PixelifySans',
+      ),
       home: const Shell(),
     );
   }

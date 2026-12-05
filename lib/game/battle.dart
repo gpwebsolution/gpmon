@@ -1,5 +1,6 @@
 /// Motor de batalha por turnos. Lógica pura: não depende de Flutter.
 /// Cada ação devolve uma lista de [BattleEvent] que a UI reproduz em sequência.
+library;
 import 'dart:math';
 import 'data.dart';
 import 'models.dart';

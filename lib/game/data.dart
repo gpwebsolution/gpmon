@@ -1,4 +1,5 @@
 /// Dados estáticos do jogo: tipos, golpes, espécies e itens.
+library;
 import 'package:flutter/painting.dart' show Color;
 
 enum ElementType { normal, fire, water, grass }

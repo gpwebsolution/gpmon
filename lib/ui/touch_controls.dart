@@ -1,4 +1,5 @@
 /// D-Pad virtual e botões A/B/MENU para Android (toque).
+library;
 import 'package:flutter/material.dart';
 import '../game/input.dart';
 

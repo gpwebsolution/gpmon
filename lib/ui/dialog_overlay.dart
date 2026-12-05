@@ -1,4 +1,5 @@
 /// Caixa de diálogo estilo Game Boy: texto letra por letra + escolhas.
+library;
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../game/controller.dart';
@@ -101,7 +102,7 @@ class _DialogOverlayState extends State<DialogOverlay> {
                   Positioned(
                     right: 0,
                     bottom: 0,
-                    child: Text(_blink ? '▼' : ' ', style: Gb.text(size: 8)),
+                    child: Text(_blink ? 'v' : ' ', style: Gb.text(size: 8)),
                   ),
               ]),
             ),
