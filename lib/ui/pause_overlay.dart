@@ -5,6 +5,7 @@ import '../game/audio.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
 import '../game/input.dart';
+import '../game/maps.dart';
 import '../game/models.dart';
 import 'gb.dart';
 
@@ -70,13 +71,11 @@ class _PauseOverlayState extends State<PauseOverlay> {
       return;
     }
     if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_move.wav');
       _back();
       return;
     }
-    if (b == Btn.a) {
-      AudioService.instance.sfx('sfx_select.wav');
-      _select(_cursor);
-    }
+    if (b == Btn.a) _select(_cursor);
   }
 
   void _back() {
@@ -101,6 +100,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
   }
 
   Future<void> _select(int i) async {
+    AudioService.instance.sfx('sfx_select.wav');
     switch (_ph) {
       case _Ph.menu:
         switch (i) {
@@ -209,6 +209,8 @@ class _PauseOverlayState extends State<PauseOverlay> {
         padding: const EdgeInsets.fromLTRB(2, 4, 6, 4),
         child: IntrinsicWidth(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(Maps.get(s.mapId).name.toUpperCase(),
+                style: Gb.text(size: 7, color: Gb.mid)),
             for (var i = 0; i < items.length; i++)
               MenuRow(
                 label: items[i],
@@ -317,7 +319,12 @@ class _PauseOverlayState extends State<PauseOverlay> {
               Text(cr.type.label, style: Gb.text(size: 7.5, color: cr.type.color)),
               const SizedBox(height: 3),
               XpBar(percent: cr.xpPercent, width: 36),
-              Text('XP ${cr.xp}', style: Gb.text(size: 6.5)),
+              Text(
+                cr.level >= 100
+                    ? 'XP MAX'
+                    : 'XP ${cr.xp}/${Data.xpForLevel(cr.level + 1, cr.growth)}',
+                style: Gb.text(size: 6.5),
+              ),
             ]),
           ),
           Expanded(

@@ -2,6 +2,7 @@
 library;
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../game/audio.dart';
 import '../game/controller.dart';
 import '../game/input.dart';
 import 'gb.dart';
@@ -62,12 +63,22 @@ class _DialogOverlayState extends State<DialogOverlay> {
   void _onBtn(Btn b) {
     if (_choosing) {
       final n = widget.req.choices.length;
-      if (b == Btn.up) setState(() => _cursor = (_cursor - 1 + n) % n);
-      if (b == Btn.down) setState(() => _cursor = (_cursor + 1) % n);
-      if (b == Btn.a) widget.ctrl.closeDialog(_cursor);
+      if (b == Btn.up) {
+        AudioService.instance.sfx('sfx_move.wav');
+        setState(() => _cursor = (_cursor - 1 + n) % n);
+      }
+      if (b == Btn.down) {
+        AudioService.instance.sfx('sfx_move.wav');
+        setState(() => _cursor = (_cursor + 1) % n);
+      }
+      if (b == Btn.a) {
+        AudioService.instance.sfx('sfx_select.wav');
+        widget.ctrl.closeDialog(_cursor);
+      }
       return;
     }
     if (b != Btn.a && b != Btn.b) return;
+    AudioService.instance.sfx(b == Btn.a ? 'sfx_select.wav' : 'sfx_move.wav');
     if (_typing) {
       _typeTimer?.cancel();
       setState(() => _shown = _text.length);
@@ -121,6 +132,7 @@ class _DialogOverlayState extends State<DialogOverlay> {
                       label: choices[i],
                       selected: i == _cursor,
                       onTap: () {
+                        AudioService.instance.sfx('sfx_select.wav');
                         setState(() => _cursor = i);
                         widget.ctrl.closeDialog(i);
                       },

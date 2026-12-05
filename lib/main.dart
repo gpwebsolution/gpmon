@@ -77,6 +77,10 @@ class _ShellState extends State<Shell> {
   }
 
   bool _onKey(KeyEvent e) {
+    if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.keyM) {
+      ctrl.toggleMute();
+      return true;
+    }
     final b = _map(e.logicalKey);
     if (b == null) return false;
     if (e is KeyDownEvent) {

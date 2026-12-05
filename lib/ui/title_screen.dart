@@ -16,6 +16,8 @@ class TitleScreen extends StatefulWidget {
 
 class _TitleScreenState extends State<TitleScreen> {
   int _cursor = 0;
+  bool _confirmNew = false;
+  int _confirmCursor = 1;
 
   GameController get c => widget.ctrl;
 
@@ -48,25 +50,48 @@ class _TitleScreenState extends State<TitleScreen> {
   bool _enabled(int i) => i != 1 || c.hasSave;
 
   void _onBtn(Btn b) {
-    final n = _items.length;
-    if (b == Btn.up) {
+    final n = _confirmNew ? 2 : _items.length;
+    if (b == Btn.up || b == Btn.down) {
       AudioService.instance.sfx('sfx_move.wav');
-      setState(() => _cursor = (_cursor - 1 + n) % n);
+      setState(() {
+        final step = b == Btn.up ? -1 : 1;
+        if (_confirmNew) {
+          _confirmCursor = (_confirmCursor + step + 2) % 2;
+        } else {
+          _cursor = (_cursor + step + n) % n;
+        }
+      });
+      return;
     }
-    if (b == Btn.down) {
+    if (b == Btn.b && _confirmNew) {
       AudioService.instance.sfx('sfx_move.wav');
-      setState(() => _cursor = (_cursor + 1) % n);
+      setState(() => _confirmNew = false);
+      return;
     }
     if (b == Btn.a) {
-      AudioService.instance.sfx('sfx_select.wav');
-      _select(_cursor);
+      if (_confirmNew) {
+        AudioService.instance.sfx('sfx_select.wav');
+        final start = _confirmCursor == 0;
+        setState(() => _confirmNew = false);
+        if (start) c.newGame();
+      } else {
+        _select(_cursor);
+      }
     }
   }
 
   void _select(int i) {
     if (!_enabled(i)) return;
+    AudioService.instance.sfx('sfx_select.wav');
     switch (i) {
       case 0:
+        if (c.hasSave) {
+          setState(() {
+            _confirmNew = true;
+            _confirmCursor = 1;
+          });
+          return;
+        }
         c.newGame();
       case 1:
         c.continueGame();
@@ -121,27 +146,61 @@ class _TitleScreenState extends State<TitleScreen> {
               PixelImage('assets/images/creatures/folhinha_front.png', size: 26),
             ]),
           ),
-          Positioned(
-            left: 30,
-            right: 30,
-            bottom: 2,
-            child: GbBox(
-              padding: const EdgeInsets.fromLTRB(2, 3, 4, 3),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                for (var i = 0; i < items.length; i++)
+          if (!_confirmNew)
+            Positioned(
+              left: 30,
+              right: 30,
+              bottom: 2,
+              child: GbBox(
+                padding: const EdgeInsets.fromLTRB(2, 3, 4, 3),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  for (var i = 0; i < items.length; i++)
+                    MenuRow(
+                      label: items[i],
+                      selected: i == _cursor,
+                      enabled: _enabled(i),
+                      height: 11,
+                      onTap: () {
+                        setState(() => _cursor = i);
+                        _select(i);
+                      },
+                    ),
+                ]),
+              ),
+            ),
+          if (_confirmNew)
+            Positioned(
+              left: 30,
+              right: 30,
+              bottom: 2,
+              child: GbBox(
+                padding: const EdgeInsets.fromLTRB(5, 4, 5, 4),
+                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('COMEÇAR DE NOVO?', style: Gb.text(size: 8)),
+                  Text('O save atual será perdido.', style: Gb.text(size: 7, color: Gb.mid)),
+                  const SizedBox(height: 3),
                   MenuRow(
-                    label: items[i],
-                    selected: i == _cursor,
-                    enabled: _enabled(i),
+                    label: 'SIM',
+                    selected: _confirmCursor == 0,
                     height: 11,
                     onTap: () {
-                      setState(() => _cursor = i);
-                      _select(i);
+                      AudioService.instance.sfx('sfx_select.wav');
+                      setState(() => _confirmNew = false);
+                      c.newGame();
                     },
                   ),
-              ]),
+                  MenuRow(
+                    label: 'NÃO',
+                    selected: _confirmCursor == 1,
+                    height: 11,
+                    onTap: () {
+                      AudioService.instance.sfx('sfx_move.wav');
+                      setState(() => _confirmNew = false);
+                    },
+                  ),
+                ]),
+              ),
             ),
-          ),
         ]),
       ),
     );

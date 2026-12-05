@@ -54,10 +54,12 @@ flutter build windows --release
 | Mover | Setas ou WASD | D-Pad na tela |
 | Confirmar / Interagir | Z, Enter ou Espaço | Botão A |
 | Cancelar / Menu | X, Esc ou Backspace | Botão B |
+| Som liga/desliga | M | Opção **SOM** |
 
 Nos desktops os controles de toque ficam ocultos; no Android aparecem automaticamente.
-Na tela inicial (e no menu de pausa) há as opções **TOQUE: SIM/NÃO** e **SOM: SIM/NÃO**
-(a preferência de som é salva no aparelho).
+Na tela inicial (e no menu de pausa) há as opções **TOQUE: SIM/NÃO** e **SOM: SIM/NÃO**;
+as duas preferências ficam salvas no aparelho. Começar um novo jogo com save existente
+pede confirmação antes de apagar o progresso.
 
 ## Como jogar
 1. **Novo Jogo** → você acorda em casa. Vá à vila e entre no **Laboratório** (porta à direita).

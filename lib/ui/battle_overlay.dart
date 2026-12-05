@@ -512,6 +512,13 @@ class _BattleOverlayState extends State<BattleOverlay> {
 
   // ------------------------------------------------------------ entrada
   void _onBtn(Btn btn) {
+    if (_phase != _Phase.busy) {
+      if (btn == Btn.up || btn == Btn.down || btn == Btn.left || btn == Btn.right) {
+        AudioService.instance.sfx('sfx_move.wav');
+      } else if (btn == Btn.a) {
+        AudioService.instance.sfx('sfx_select.wav');
+      }
+    }
     switch (_phase) {
       case _Phase.busy:
         if (btn == Btn.a || btn == Btn.b) _skip = true;
@@ -570,6 +577,12 @@ class _BattleOverlayState extends State<BattleOverlay> {
         _cursor = 0;
         _text = 'O que ${b.player.name} vai fazer?';
       });
+
+  String get _bagDesc => switch (_cursor) {
+        0 => 'Poção: cura 20 PS de uma criatura.',
+        1 => 'Esfera: tenta capturar uma criatura selvagem.',
+        _ => 'Voltar ao menu.',
+      };
 
   void _selectMain() {
     switch (_cursor) {
@@ -834,7 +847,9 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ),
           ]),
         _Phase.bag => Row(children: [
-            Expanded(child: Text(_text, style: Gb.text(size: 8))),
+            Expanded(
+              child: Text(_text.isNotEmpty ? _text : _bagDesc, style: Gb.text(size: 8)),
+            ),
             SizedBox(
               width: 88,
               child: Column(children: [

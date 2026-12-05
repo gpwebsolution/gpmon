@@ -4,6 +4,7 @@ library;
 import 'dart:io' show Platform;
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'audio.dart';
 import 'battle.dart';
 import 'data.dart';
@@ -43,8 +44,14 @@ class GameController extends ChangeNotifier {
     }
   }
 
+  static const _touchKey = 'gpmon_touch';
+
   Future<void> init() async {
     await AudioService.instance.init();
+    try {
+      final p = await SharedPreferences.getInstance();
+      touchControls = p.getBool(_touchKey) ?? _defaultTouch();
+    } catch (_) {}
     hasSave = await SaveService.hasSave();
     notifyListeners();
   }
@@ -99,7 +106,15 @@ class GameController extends ChangeNotifier {
 
   void toggleTouch() {
     touchControls = !touchControls;
+    _persistTouch();
     notifyListeners();
+  }
+
+  Future<void> _persistTouch() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool(_touchKey, touchControls);
+    } catch (_) {}
   }
 
   void onGameReady() {
