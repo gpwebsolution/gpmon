@@ -1,0 +1,153 @@
+import 'package:flame/game.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'game/controller.dart';
+import 'game/input.dart';
+import 'game/world_game.dart';
+import 'ui/battle_overlay.dart';
+import 'ui/dialog_overlay.dart';
+import 'ui/pause_overlay.dart';
+import 'ui/title_screen.dart';
+import 'ui/touch_controls.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const LuminaApp());
+}
+
+class LuminaApp extends StatelessWidget {
+  const LuminaApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Lumina Quest',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.dark(useMaterial3: true),
+      home: const Shell(),
+    );
+  }
+}
+
+class Shell extends StatefulWidget {
+  const Shell({super.key});
+
+  @override
+  State<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<Shell> {
+  final GameController ctrl = GameController();
+
+  @override
+  void initState() {
+    super.initState();
+    ctrl.init();
+    HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
+    ctrl.dispose();
+    super.dispose();
+  }
+
+  Btn? _map(LogicalKeyboardKey k) {
+    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.keyW) return Btn.up;
+    if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.keyS) return Btn.down;
+    if (k == LogicalKeyboardKey.arrowLeft || k == LogicalKeyboardKey.keyA) return Btn.left;
+    if (k == LogicalKeyboardKey.arrowRight || k == LogicalKeyboardKey.keyD) return Btn.right;
+    if (k == LogicalKeyboardKey.keyZ ||
+        k == LogicalKeyboardKey.enter ||
+        k == LogicalKeyboardKey.numpadEnter ||
+        k == LogicalKeyboardKey.space) {
+      return Btn.a;
+    }
+    if (k == LogicalKeyboardKey.keyX ||
+        k == LogicalKeyboardKey.escape ||
+        k == LogicalKeyboardKey.backspace) {
+      return Btn.b;
+    }
+    return null;
+  }
+
+  bool _onKey(KeyEvent e) {
+    final b = _map(e.logicalKey);
+    if (b == null) return false;
+    if (e is KeyDownEvent) {
+      ctrl.input.down(b);
+    } else if (e is KeyRepeatEvent) {
+      ctrl.input.down(b, repeat: true);
+    } else if (e is KeyUpEvent) {
+      ctrl.input.up(b);
+    }
+    return true;
+  }
+
+  Widget _screen() {
+    if (!ctrl.inGame || ctrl.game == null) {
+      return TitleScreen(key: const ValueKey('title'), ctrl: ctrl);
+    }
+    final game = ctrl.game!;
+    return GameWidget<RpgGame>(
+      key: ObjectKey(game),
+      game: game,
+      overlayBuilderMap: {
+        'dialog': (context, g) {
+          final d = ctrl.dialog;
+          if (d == null) return const SizedBox.shrink();
+          return DialogOverlay(key: ObjectKey(d), ctrl: ctrl, req: d);
+        },
+        'battle': (context, g) {
+          final bt = ctrl.battle;
+          if (bt == null) return const SizedBox.shrink();
+          return BattleOverlay(key: ObjectKey(bt), ctrl: ctrl, battle: bt);
+        },
+        'pause': (context, g) => PauseOverlay(ctrl: ctrl),
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: ListenableBuilder(
+        listenable: ctrl,
+        builder: (context, _) {
+          final screen = AspectRatio(
+            aspectRatio: 160 / 144,
+            child: ClipRect(child: ColoredBox(color: Colors.black, child: _screen())),
+          );
+          return LayoutBuilder(builder: (context, box) {
+            final w = box.maxWidth, h = box.maxHeight;
+            if (!ctrl.touchControls) return Center(child: screen);
+            if (w > h) {
+              final side = (w - h * 10 / 9) / 2;
+              final pad = side.clamp(110.0, 220.0);
+              return Row(children: [
+                SizedBox(width: pad, child: Center(child: DPad(input: ctrl.input, size: pad * 0.85))),
+                Expanded(child: Center(child: screen)),
+                SizedBox(
+                    width: pad,
+                    child: Center(child: ActionButtons(input: ctrl.input, size: pad * 0.85))),
+              ]);
+            }
+            final ctrlH = (h * 0.34).clamp(140.0, 260.0);
+            return Column(children: [
+              Expanded(child: Center(child: screen)),
+              SizedBox(
+                height: ctrlH,
+                child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                  DPad(input: ctrl.input, size: ctrlH * 0.85),
+                  ActionButtons(input: ctrl.input, size: ctrlH * 0.85),
+                ]),
+              ),
+            ]);
+          });
+        },
+      ),
+    );
+  }
+}
