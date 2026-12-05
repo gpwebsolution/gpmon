@@ -96,6 +96,12 @@ e `sfx_*.wav` (efeitos).
 ## Problemas comuns
 - *"No such file ... windows/"* ou `linux/`: rode o passo 2 (`tools/setup_platforms.sh`).
 - Linux sem janela/erro GTK: instale `libgtk-3-dev`.
+- Android sem JDK: o build precisa de um **JDK completo** (com `jlink`). Se você tem o Android
+  Studio, aponte `JAVA_HOME` para o JBR dele, por exemplo:
+  `JAVA_HOME=/snap/android-studio/current/jbr flutter build apk --debug`.
+- MIUI/Xiaomi com `INSTALL_FAILED_USER_RESTRICTED`: ative **Instalar via USB** nas Opções do
+  desenvolvedor e, se continuar, instale manualmente:
+  `adb push build/app/outputs/flutter-apk/app-debug.apk /data/local/tmp/gpmon.apk && adb shell pm install -r /data/local/tmp/gpmon.apk`.
 - Se `flutter analyze` apontar alguma incompatibilidade de versão do Flame, ajuste `flame:` no `pubspec.yaml` e rode `flutter pub get`.
 
 ## Propriedade intelectual

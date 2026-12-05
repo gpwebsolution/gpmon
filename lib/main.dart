@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -142,14 +143,15 @@ class _ShellState extends State<Shell> {
                     child: Center(child: ActionButtons(input: ctrl.input, size: pad * 0.85))),
               ]);
             }
-            final ctrlH = (h * 0.34).clamp(140.0, 260.0);
+            final ctrlH = (h * 0.30).clamp(120.0, 240.0);
+            final pad = min(ctrlH, w * 0.42);
             return Column(children: [
               Expanded(child: Center(child: screen)),
               SizedBox(
-                height: ctrlH,
+                height: pad + 8,
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                  DPad(input: ctrl.input, size: ctrlH * 0.85),
-                  ActionButtons(input: ctrl.input, size: ctrlH * 0.85),
+                  DPad(input: ctrl.input, size: pad),
+                  ActionButtons(input: ctrl.input, size: pad),
                 ]),
               ),
             ]);
