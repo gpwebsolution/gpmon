@@ -580,6 +580,26 @@ def title_bg():
 
 
 def logo_banner(src):
+    # Banner completo: usa a arte inteira (Pokebola inclusa), com bordas
+    # esfumadas para fundir com o fundo escuro do titulo.
+    crop = src.crop(src.getbbox())
+    pad = int(max(crop.size) * 0.03)
+    banner = Image.new('RGBA', (crop.width + pad * 2, crop.height + pad * 2), T)
+    banner.alpha_composite(crop, (pad, pad))
+
+    alpha = Image.new('L', banner.size, 0)
+    d = ImageDraw.Draw(alpha)
+    m = max(4, int(min(banner.size) * 0.015))
+    d.ellipse([m, m, banner.width - 1 - m, banner.height - 1 - m], fill=255)
+    alpha = alpha.filter(ImageFilter.GaussianBlur(int(min(banner.size) * 0.05)))
+    banner.putalpha(alpha)
+
+    w = 800
+    return banner.resize((w, round(banner.height * w / banner.width)), Image.LANCZOS)
+
+
+def icon_banner(src):
+    # Banner largo para o icone adaptativo do Android (texto em destaque).
     crop = src.crop((60, 260, 1490, 730))
     crop = crop.crop(crop.getbbox())
     pad = 10
@@ -648,7 +668,7 @@ if os.path.exists(brand_path):
     banner.save(os.path.join(OUT, 'logo.png'))
     icon = app_icon(brand)
     icon.save(os.path.join(OUT, 'icon.png'))
-    write_android_icons(icon, banner)
+    write_android_icons(icon, icon_banner(brand))
 else:
     ic = Image.new('RGBA', (64, 64), rgba('#0A1730'))
     d = ImageDraw.Draw(ic)

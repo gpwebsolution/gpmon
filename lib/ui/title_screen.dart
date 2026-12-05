@@ -117,10 +117,10 @@ class _TitleScreenState extends State<TitleScreen> {
         ),
         child: Stack(children: [
           Positioned(
-            top: 2,
-            left: 2,
-            right: 2,
-            height: 54,
+            top: 1,
+            left: 8,
+            right: 8,
+            height: 82,
             child: Image.asset(
               'assets/images/logo.png',
               fit: BoxFit.contain,
@@ -128,23 +128,13 @@ class _TitleScreenState extends State<TitleScreen> {
             ),
           ),
           Positioned(
-            top: 57,
+            top: 84,
             left: 0,
             right: 0,
             child: Center(
               child: Text('AVENTURA DE CRIATURAS',
                   style: Gb.text(size: 7, color: const Color(0xFF8FD4FF))),
             ),
-          ),
-          Positioned(
-            top: 66,
-            left: 0,
-            right: 0,
-            child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: const [
-              PixelImage('assets/images/creatures/brasito_front.png', size: 26),
-              PixelImage('assets/images/creatures/gotinha_front.png', size: 26),
-              PixelImage('assets/images/creatures/folhinha_front.png', size: 26),
-            ]),
           ),
           if (!_confirmNew)
             Positioned(
@@ -159,7 +149,7 @@ class _TitleScreenState extends State<TitleScreen> {
                       label: items[i],
                       selected: i == _cursor,
                       enabled: _enabled(i),
-                      height: 11,
+                      height: 10,
                       onTap: () {
                         setState(() => _cursor = i);
                         _select(i);
@@ -182,7 +172,7 @@ class _TitleScreenState extends State<TitleScreen> {
                   MenuRow(
                     label: 'SIM',
                     selected: _confirmCursor == 0,
-                    height: 11,
+                    height: 10,
                     onTap: () {
                       AudioService.instance.sfx('sfx_select.wav');
                       setState(() => _confirmNew = false);
@@ -192,7 +182,7 @@ class _TitleScreenState extends State<TitleScreen> {
                   MenuRow(
                     label: 'NÃO',
                     selected: _confirmCursor == 1,
-                    height: 11,
+                    height: 10,
                     onTap: () {
                       AudioService.instance.sfx('sfx_move.wav');
                       setState(() => _confirmNew = false);
