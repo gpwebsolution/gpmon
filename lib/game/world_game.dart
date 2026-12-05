@@ -52,6 +52,17 @@ class RpgGame extends FlameGame {
   bool _pendingArrive = false;
   int _prevX = 0, _prevY = 0;
 
+  double _time = 0; // relógio para tiles animados
+  double _fade = 0; // escurecimento entre mapas
+  int _fadeDir = 0;
+  void Function()? _pendingWarp;
+
+  _Actor? _alertNpc; // treinador que viu o jogador ("!")
+  NpcDef? _alertTrainer;
+  double _alertTimer = 0;
+
+  bool get _transitioning => _fadeDir != 0;
+
   @override
   Future<void> onLoad() async {
     _tiles = await images.load('tiles.png');
@@ -89,6 +100,19 @@ class RpgGame extends FlameGame {
     super.update(dt);
     if (!_ready) return;
     dt = min(dt, 0.05);
+    _time += dt;
+
+    _updateFade(dt);
+
+    if (_alertTimer > 0) {
+      _alertTimer -= dt;
+      if (_alertTimer <= 0) {
+        final d = _alertTrainer;
+        _alertTrainer = null;
+        _alertNpc = null;
+        if (d != null) ctrl.startTrainer(d);
+      }
+    }
 
     if (_pendingArrive && !ctrl.modal) {
       _pendingArrive = false;
@@ -110,7 +134,8 @@ class RpgGame extends FlameGame {
       }
     }
 
-    if (!_player.moving && !ctrl.modal && !_pendingArrive) {
+    final busy = _transitioning || _alertTimer > 0;
+    if (!_player.moving && !ctrl.modal && !_pendingArrive && !busy) {
       final d = ctrl.input.heldDir;
       if (d != null) {
         _player.dir = d;
@@ -126,6 +151,23 @@ class RpgGame extends FlameGame {
       }
     }
     _updateCamera();
+  }
+
+  void _updateFade(double dt) {
+    if (_fadeDir == 0) return;
+    _fade += dt * 4.0 * _fadeDir;
+    if (_fadeDir > 0) {
+      if (_fade >= 1) {
+        _fade = 1;
+        final pending = _pendingWarp;
+        _pendingWarp = null;
+        pending?.call();
+        _fadeDir = -1;
+      }
+    } else if (_fade <= 0) {
+      _fade = 0;
+      _fadeDir = 0;
+    }
   }
 
   bool _canWalk(int x, int y) {
@@ -157,7 +199,9 @@ class RpgGame extends FlameGame {
       if (d.role == NpcRole.trainer &&
           !ctrl.state.flags.contains('beat:${d.id}') &&
           _sees(n)) {
-        ctrl.startTrainer(d);
+        _alertNpc = n;
+        _alertTrainer = d;
+        _alertTimer = 0.55;
         return;
       }
     }
@@ -182,18 +226,22 @@ class RpgGame extends FlameGame {
   }
 
   void _warpTo(String id, int x, int y, Dir d) {
-    _loadMap(id);
-    _player
-      ..x = x
-      ..y = y
-      ..toX = x
-      ..toY = y
-      ..dir = d
-      ..moving = false
-      ..t = 0;
-    _prevX = x;
-    _prevY = y;
-    _updateCamera();
+    if (_transitioning) return;
+    _pendingWarp = () {
+      _loadMap(id);
+      _player
+        ..x = x
+        ..y = y
+        ..toX = x
+        ..toY = y
+        ..dir = d
+        ..moving = false
+        ..t = 0;
+      _prevX = x;
+      _prevY = y;
+      _updateCamera();
+    };
+    _fadeDir = 1;
   }
 
   /// Usado após derrota para voltar ao Centro de Cura.
@@ -241,13 +289,21 @@ class RpgGame extends FlameGame {
 
     for (var y = y0; y <= y1; y++) {
       for (var x = x0; x <= x1; x++) {
-        final idx = MapDef.tileIndex(map.charAt(x, y));
+        final ch = map.charAt(x, y);
+        final idx = MapDef.tileIndex(ch);
         canvas.drawImageRect(
           _tiles,
           Rect.fromLTWH(idx * 16.0, 0, 16, 16),
           Rect.fromLTWH(x * 16.0, y * 16.0, 16, 16),
           _paint,
         );
+        if (ch == '~') {
+          _drawWater(canvas, x, y);
+        } else if (ch == ',') {
+          _drawTallGrass(canvas, x, y);
+        } else if (ch == '*') {
+          _drawFlower(canvas, x, y);
+        }
       }
     }
 
@@ -263,5 +319,59 @@ class RpgGame extends FlameGame {
         _paint,
       );
     }
+
+    if (_alertNpc != null) _drawAlert(canvas, _alertNpc!);
+
+    if (_fade > 0) {
+      final overlay = Paint()
+        ..color = const Color(0xFF071120).withValues(alpha: _fade.clamp(0.0, 1.0))
+        ..isAntiAlias = false;
+      canvas.drawRect(Rect.fromLTWH(cam.x - 80, cam.y - 72, 160, 144), overlay);
+    }
+  }
+
+  void _drawWater(Canvas canvas, int x, int y) {
+    final p = Paint()..isAntiAlias = false;
+    final phase = _time * 2.2 + x * 0.8 + y * 0.4;
+    final dx = (sin(phase) * 3).roundToDouble();
+    p.color = const Color(0x66CBEAFF);
+    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 3 + dx, y * 16.0 + 4, 6, 1.5), p);
+    p.color = const Color(0x44FFFFFF);
+    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 8 - dx, y * 16.0 + 10, 5, 1.5), p);
+  }
+
+  void _drawTallGrass(Canvas canvas, int x, int y) {
+    final p = Paint()..isAntiAlias = false;
+    final sway = sin(_time * 3 + x * 0.9 + y * 0.5) * 1.3;
+    p.color = const Color(0x66305A28);
+    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 4 + sway, y * 16.0 + 9, 1.5, 4), p);
+    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 9 + sway, y * 16.0 + 8, 1.5, 5), p);
+  }
+
+  void _drawFlower(Canvas canvas, int x, int y) {
+    final p = Paint()..isAntiAlias = false;
+    final sway = sin(_time * 2.6 + x * 1.3 + y) * 0.8;
+    p.color = const Color(0xFF60B048);
+    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 7, y * 16.0 + 8, 1.5, 4), p);
+    p.color = const Color(0xFFE060A0);
+    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 6 + sway, y * 16.0 + 6, 3, 3), p);
+    p.color = const Color(0xFFFFE060);
+    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 7 + sway, y * 16.0 + 7, 1.5, 1.5), p);
+  }
+
+  void _drawAlert(Canvas canvas, _Actor n) {
+    final bounce = sin(_time * 14).abs() * 1.5;
+    final left = n.drawX + 4;
+    final top = n.drawY - 12 - bounce;
+    final p = Paint()..isAntiAlias = false;
+    p.color = const Color(0xFFFFFFFF);
+    canvas.drawRect(Rect.fromLTWH(left, top, 9, 10), p);
+    p.color = const Color(0xFF1B241A);
+    canvas.drawRect(Rect.fromLTWH(left, top, 9, 1), p);
+    canvas.drawRect(Rect.fromLTWH(left, top + 9, 9, 1), p);
+    canvas.drawRect(Rect.fromLTWH(left, top, 1, 10), p);
+    canvas.drawRect(Rect.fromLTWH(left + 8, top, 1, 10), p);
+    canvas.drawRect(Rect.fromLTWH(left + 4, top + 2, 1.5, 4), p);
+    canvas.drawRect(Rect.fromLTWH(left + 4, top + 7, 1.5, 1.5), p);
   }
 }

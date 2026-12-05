@@ -1,5 +1,8 @@
-/// Tela de batalha: reproduz os eventos do [Battle] e oferece o menu de ações.
+/// Tela de batalha: reproduz os eventos do [Battle] com animações
+/// (entrada, investidas, efeitos por tipo, captura com arco/estrelas,
+/// desmaio, evolução) e oferece o menu de ações.
 library;
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../game/battle.dart';
@@ -21,6 +24,35 @@ class _Disp {
   Status status = Status.none;
 }
 
+/// Estrelas/faíscas em pixel art para efeitos de golpe e captura.
+class _BurstPainter extends CustomPainter {
+  final double t;
+  final Color color;
+  final int count;
+  _BurstPainter(this.t, this.color, this.count);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (t <= 0 || t >= 1) return;
+    final c = Offset(size.width / 2, size.height / 2);
+    final p = Paint()..isAntiAlias = false;
+    for (var i = 0; i < count; i++) {
+      final a = i / count * 2 * pi + 0.4;
+      final r = 3 + 24 * t;
+      final s = (1 - t) * 3 + 1;
+      p.color = color.withValues(alpha: (1 - t).clamp(0.0, 1.0));
+      final o = c + Offset(cos(a) * r, sin(a) * r);
+      canvas.drawRect(Rect.fromCenter(center: o, width: s, height: s), p);
+    }
+    p.color = color.withValues(alpha: ((1 - t) * 0.55).clamp(0.0, 1.0));
+    canvas.drawCircle(c, 6 * (1 - t) + 1, p);
+  }
+
+  @override
+  bool shouldRepaint(covariant _BurstPainter old) =>
+      old.t != t || old.color != color || old.count != count;
+}
+
 class BattleOverlay extends StatefulWidget {
   final GameController ctrl;
   final Battle battle;
@@ -36,11 +68,29 @@ class _BattleOverlayState extends State<BattleOverlay> {
   _Phase _phase = _Phase.busy;
   int _cursor = 0;
   String _text = '';
-  bool _ballShown = false;
-  double _ballAngle = 0;
   bool _skip = false;
   bool _needSwitch = false;
   BattleResult? _pendingEnd;
+
+  // Animação de entrada.
+  double _whiteFlash = 1.0;
+
+  // Transformações dos sprites.
+  double _enemyDx = 0, _enemyDy = 0, _enemyRot = 0, _enemyOpacity = 1, _enemyScale = 1;
+  double _enemyFlash = 0;
+  double _playerDx = 0, _playerDy = 0, _playerRot = 0, _playerOpacity = 1, _playerScale = 1;
+  double _playerFlash = 0;
+
+  // Esfera.
+  bool _ballVisible = false;
+  double _ballX = 0, _ballY = 0, _ballRot = 0, _ballScale = 1;
+
+  // Efeito de golpe/captura.
+  bool _fxActive = false;
+  Offset _fxCenter = Offset.zero;
+  Color _fxColor = Colors.white;
+  double _fxT = 0;
+  int _fxCount = 8;
 
   Battle get b => widget.battle;
 
@@ -48,7 +98,9 @@ class _BattleOverlayState extends State<BattleOverlay> {
   void initState() {
     super.initState();
     widget.ctrl.input.push(_onBtn);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await _introTransition();
       if (mounted) _play(b.start());
     });
   }
@@ -57,6 +109,250 @@ class _BattleOverlayState extends State<BattleOverlay> {
   void dispose() {
     widget.ctrl.input.remove(_onBtn);
     super.dispose();
+  }
+
+  // ------------------------------------------------------------ animação base
+  Future<void> _animate(int ms, void Function(double t) apply) async {
+    final steps = max(1, ms ~/ 16);
+    for (var i = 1; i <= steps; i++) {
+      if (!mounted) return;
+      if (_skip) {
+        _skip = false;
+        setState(() => apply(1));
+        return;
+      }
+      final t = i / steps;
+      setState(() => apply(t));
+      await Future<void>.delayed(const Duration(milliseconds: 16));
+    }
+  }
+
+  Future<void> _introTransition() async {
+    await _animate(380, (t) {
+      final flicker = 0.75 + 0.25 * (0.5 + 0.5 * sin(t * 42));
+      _whiteFlash = (1 - t) * flicker;
+    });
+    if (mounted) setState(() => _whiteFlash = 0);
+  }
+
+  Future<void> _burst(Offset center, Color color, {int count = 8, int ms = 340}) async {
+    setState(() {
+      _fxActive = true;
+      _fxCenter = center;
+      _fxColor = color;
+      _fxCount = count;
+      _fxT = 0;
+    });
+    await _animate(ms, (t) => _fxT = t);
+    if (mounted) setState(() => _fxActive = false);
+  }
+
+  Future<void> _attackFx(Side side, ElementType? type, int power) async {
+    final color = (type ?? ElementType.normal).color;
+    final target = side == Side.player ? const Offset(124, 34) : const Offset(38, 64);
+    setState(() {
+      _fxActive = true;
+      _fxCenter = target;
+      _fxColor = color;
+      _fxCount = power > 0 ? 9 : 6;
+      _fxT = 0;
+    });
+    await _animate(240, (t) {
+      _fxT = t;
+      if (power > 0) {
+        final k = sin(pi * t);
+        if (side == Side.player) {
+          _playerDx = 20 * k;
+          _playerDy = -10 * k;
+        } else {
+          _enemyDx = -20 * k;
+          _enemyDy = 10 * k;
+        }
+      }
+    });
+    if (!mounted) return;
+    setState(() {
+      _fxActive = false;
+      _playerDx = _playerDy = _enemyDx = _enemyDy = 0;
+    });
+  }
+
+  Future<void> _hitFlash(BattleEvent e) async {
+    final side = e.side ?? Side.enemy;
+    final damage = e.value > 0;
+    await _animate(180, (t) {
+      final k = sin(pi * t);
+      if (side == Side.enemy) {
+        if (damage) {
+          _enemyFlash = k;
+          _enemyDx = t < 0.5 ? 2 : -2;
+        } else {
+          _enemyScale = 1 + 0.10 * k;
+        }
+      } else {
+        if (damage) {
+          _playerFlash = k;
+          _playerDx = t < 0.5 ? 2 : -2;
+        } else {
+          _playerScale = 1 + 0.10 * k;
+        }
+      }
+    });
+    if (!mounted) return;
+    setState(() {
+      _enemyFlash = _playerFlash = 0;
+      _enemyDx = _playerDx = 0;
+      _enemyScale = _playerScale = 1;
+    });
+  }
+
+  Future<void> _slideIn(Side side) async {
+    if (side == Side.enemy) {
+      _enemyDx = 72;
+      _enemyOpacity = 0;
+      _enemyRot = 0;
+      _enemyScale = 1;
+    } else {
+      _playerDx = -72;
+      _playerOpacity = 0;
+      _playerRot = 0;
+      _playerScale = 1;
+    }
+    await _animate(260, (t) {
+      final ease = 1 - (1 - t) * (1 - t) * (1 - t);
+      if (side == Side.enemy) {
+        _enemyDx = 72 * (1 - ease);
+        _enemyOpacity = t;
+      } else {
+        _playerDx = -72 * (1 - ease);
+        _playerOpacity = t;
+      }
+    });
+    if (!mounted) return;
+    setState(() {
+      if (side == Side.enemy) {
+        _enemyDx = 0;
+        _enemyOpacity = 1;
+      } else {
+        _playerDx = 0;
+        _playerOpacity = 1;
+      }
+    });
+  }
+
+  Future<void> _fall(Side side) async {
+    await _animate(430, (t) {
+      if (side == Side.enemy) {
+        _enemyDy = 48 * t;
+        _enemyRot = 0.7 * t;
+        _enemyOpacity = 1 - t;
+      } else {
+        _playerDy = 48 * t;
+        _playerRot = -0.7 * t;
+        _playerOpacity = 1 - t;
+      }
+    });
+    if (!mounted) return;
+    setState(() {
+      _disp(side).visible = false;
+      _enemyDy = _playerDy = 0;
+      _enemyRot = _playerRot = 0;
+      _enemyOpacity = _playerOpacity = 1;
+    });
+  }
+
+  Future<void> _evolveFx() async {
+    await _animate(720, (t) {
+      final k = sin(pi * t);
+      _playerFlash = k;
+      _playerScale = 1 + 0.30 * k;
+      if (t > 0.4) {
+        _fxActive = true;
+        _fxCenter = const Offset(38, 64);
+        _fxColor = const Color(0xFFFFF070);
+        _fxCount = 10;
+        _fxT = t;
+      }
+    });
+    if (!mounted) return;
+    setState(() {
+      _playerFlash = 0;
+      _playerScale = 1;
+      _fxActive = false;
+    });
+  }
+
+  // ------------------------------------------------------------ esfera
+  Future<void> _throwBall() async {
+    setState(() {
+      _ballVisible = true;
+      _ballX = 28;
+      _ballY = 82;
+      _ballRot = 0;
+      _ballScale = 1;
+      _pe.visible = false;
+    });
+    await _animate(460, (t) {
+      _ballX = 28 + (124 - 28) * t;
+      _ballY = 82 + (34 - 82) * t - 46 * sin(pi * t);
+      _ballRot = t * 6 * pi;
+      if (t > 0.7) _pe.visible = false;
+    });
+    if (!mounted) return;
+    setState(() {
+      _ballX = 124;
+      _ballY = 34;
+      _ballRot = 0;
+    });
+  }
+
+  Future<void> _shakeBall(BattleEvent e) async {
+    for (var i = 0; i < e.value; i++) {
+      await _animate(210, (t) {
+        _ballRot = sin(t * pi * 2) * 0.5;
+        _ballScale = 1 + 0.12 * sin(t * pi);
+      });
+      if (!mounted) return;
+      setState(() {
+        _ballRot = 0;
+        _ballScale = 1;
+      });
+      // "Clique" da Esfera.
+      await _burst(Offset(_ballX, _ballY), Colors.white, count: 5, ms: 150);
+      await _wait(70);
+    }
+  }
+
+  Future<void> _ballBreak() async {
+    setState(() {
+      _ballVisible = false;
+      _pe.visible = true;
+      _enemyDx = -26;
+      _enemyOpacity = 0;
+      _enemyScale = 1;
+    });
+    await _animate(240, (t) {
+      final ease = 1 - (1 - t) * (1 - t) * (1 - t);
+      _enemyDx = -26 * (1 - ease);
+      _enemyOpacity = t;
+    });
+    if (!mounted) return;
+    setState(() {
+      _enemyDx = 0;
+      _enemyOpacity = 1;
+    });
+  }
+
+  Future<void> _captureSuccess() async {
+    await _animate(280, (t) => _ballScale = 1 + 0.20 * sin(pi * t));
+    if (!mounted) return;
+    setState(() => _ballScale = 1);
+    await _burst(
+      Offset(_ballX, _ballY),
+      const Color(0xFFFFD838),
+      count: 12,
+      ms: 520,
+    );
   }
 
   // ------------------------------------------------------------ reprodução
@@ -97,19 +393,27 @@ class _BattleOverlayState extends State<BattleOverlay> {
       case EvKind.msg:
         await _say(e.text);
       case EvKind.useMove:
-        break;
+        await _attackFx(e.side ?? Side.player, e.moveType, e.value);
       case EvKind.hp:
+        await _hitFlash(e);
         await _animateHp(e);
       case EvKind.crit:
       case EvKind.miss:
         break;
       case EvKind.statusChange:
         setState(() => _disp(e.side).status = e.status);
+        if (e.status != Status.none) {
+          await _burst(
+            e.side == Side.player ? const Offset(38, 64) : const Offset(124, 34),
+            const Color(0xFFC04070),
+            count: 6,
+            ms: 260,
+          );
+        }
       case EvKind.statChange:
         break;
       case EvKind.faint:
-        setState(() => _disp(e.side).visible = false);
-        await _wait(450);
+        await _fall(e.side ?? Side.enemy);
       case EvKind.sendOut:
         final d = _disp(e.side);
         setState(() {
@@ -123,11 +427,14 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ..status = e.status
             ..visible = true;
         });
-        await _wait(350);
+        await _slideIn(e.side ?? Side.player);
       case EvKind.xp:
         setState(() => _pp.xp = e.value);
         await _wait(250);
       case EvKind.levelUp:
+        final evolved = _pp.species.isNotEmpty && e.species != _pp.species;
+        if (evolved) await _evolveFx();
+        if (!mounted) return;
         setState(() {
           _pp
             ..name = e.name
@@ -138,21 +445,15 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ..xp = e.value
             ..status = e.status;
         });
-        await _wait(300);
+        await _wait(260);
       case EvKind.shake:
-        await _shake(e);
+        await _shakeBall(e);
       case EvKind.ballThrow:
-        setState(() {
-          _ballShown = true;
-          _pe.visible = false;
-        });
+        await _throwBall();
       case EvKind.ballBreak:
-        setState(() {
-          _ballShown = false;
-          _pe.visible = true;
-        });
+        await _ballBreak();
       case EvKind.caught:
-        setState(() => _ballShown = true);
+        await _captureSuccess();
       case EvKind.needSwitch:
         _needSwitch = true;
       case EvKind.end:
@@ -190,47 +491,11 @@ class _BattleOverlayState extends State<BattleOverlay> {
     final d = _disp(e.side);
     final start = d.hp;
     final target = e.hp.toDouble();
-    if (target < start) {
-      for (var i = 0; i < 3; i++) {
-        if (!mounted) return;
-        setState(() => d.visible = false);
-        await Future<void>.delayed(const Duration(milliseconds: 55));
-        if (!mounted) return;
-        setState(() => d.visible = true);
-        await Future<void>.delayed(const Duration(milliseconds: 55));
-      }
-    }
-    d.maxHp = e.maxHp;
-    const steps = 20;
-    for (var i = 1; i <= steps; i++) {
-      if (!mounted) return;
-      setState(() => d.hp = start + (target - start) * i / steps);
-      await Future<void>.delayed(const Duration(milliseconds: 24));
-    }
-    await _wait(250);
-  }
-
-  Future<void> _shake(BattleEvent e) async {
-    setState(() {
-      _pe.visible = false;
-      _ballShown = true;
-      _ballAngle = 0;
-    });
-    await _wait(350);
-    for (var i = 0; i < e.value; i++) {
-      for (final a in const [-0.4, 0.4, 0.0]) {
-        if (!mounted) return;
-        setState(() => _ballAngle = a);
-        await _wait(150);
-      }
-      await _wait(250);
-    }
-    if (!e.ok && mounted) {
-      setState(() {
-        _ballShown = false;
-        _pe.visible = true;
-      });
-    }
+    setState(() => d.maxHp = e.maxHp);
+    await _animate(210, (t) => d.hp = start + (target - start) * t);
+    if (!mounted) return;
+    setState(() => d.hp = target);
+    await _wait(90);
   }
 
   // ------------------------------------------------------------ entrada
@@ -400,44 +665,87 @@ class _BattleOverlayState extends State<BattleOverlay> {
           // inimigo
           Positioned(left: 4, top: 6, width: 84, child: _infoBox(_pe, player: false)),
           Positioned(
-            left: 92,
-            top: 2,
+            left: 92 + _enemyDx,
+            top: 2 + _enemyDy,
             width: 64,
             height: 64,
-            child: _spriteOrBall(),
+            child: _creatureSprite(_pe, enemy: true),
           ),
           // jogador
           Positioned(
-            left: 6,
-            top: 33,
+            left: 6 + _playerDx,
+            top: 33 + _playerDy,
             width: 64,
             height: 64,
-            child: _pp.visible && _pp.species.isNotEmpty
-                ? PixelImage(Data.species[_pp.species]!.backAsset, size: 64)
-                : const SizedBox.shrink(),
+            child: _creatureSprite(_pp, enemy: false),
           ),
           Positioned(left: 72, top: 64, width: 86, child: _infoBox(_pp, player: true)),
+          // efeitos
+          if (_fxActive)
+            Positioned(
+              left: _fxCenter.dx - 32,
+              top: _fxCenter.dy - 32,
+              width: 64,
+              height: 64,
+              child: IgnorePointer(
+                child: CustomPaint(painter: _BurstPainter(_fxT, _fxColor, _fxCount)),
+              ),
+            ),
+          // esfera
+          if (_ballVisible)
+            Positioned(
+              left: _ballX - 12,
+              top: _ballY - 12,
+              width: 24,
+              height: 24,
+              child: Transform.rotate(
+                angle: _ballRot,
+                child: Transform.scale(
+                  scale: _ballScale,
+                  child: const PixelImage('assets/images/ball.png', size: 24),
+                ),
+              ),
+            ),
           // caixa inferior
           Positioned(left: 0, right: 0, top: 98, bottom: 0, child: _bottom()),
           if (showTeam) Positioned(left: 0, right: 0, top: 0, height: 98, child: _teamPanel()),
+          // flash de entrada
+          if (_whiteFlash > 0.001)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: ColoredBox(color: Colors.white.withValues(alpha: _whiteFlash.clamp(0.0, 1.0))),
+              ),
+            ),
         ]),
       ),
     );
   }
 
-  Widget _spriteOrBall() {
-    if (_ballShown) {
-      return Center(
-        child: Transform.rotate(
-          angle: _ballAngle,
-          child: const PixelImage('assets/images/ball.png', size: 24),
+  Widget _creatureSprite(_Disp d, {required bool enemy}) {
+    if (!d.visible || d.species.isEmpty) return const SizedBox.shrink();
+    final sp = Data.species[d.species];
+    if (sp == null) return const SizedBox.shrink();
+    Widget img = PixelImage(enemy ? sp.frontAsset : sp.backAsset, size: 64);
+    final flash = enemy ? _enemyFlash : _playerFlash;
+    if (flash > 0.01) {
+      img = ColorFiltered(
+        colorFilter: ColorFilter.mode(
+          Colors.white.withValues(alpha: flash.clamp(0.0, 1.0)),
+          BlendMode.srcATop,
         ),
+        child: img,
       );
     }
-    if (_pe.visible && _pe.species.isNotEmpty) {
-      return PixelImage(Data.species[_pe.species]!.frontAsset, size: 64);
-    }
-    return const SizedBox.shrink();
+    final rot = enemy ? _enemyRot : _playerRot;
+    final scale = enemy ? _enemyScale : _playerScale;
+    final opacity = enemy ? _enemyOpacity : _playerOpacity;
+    return Transform.rotate(
+      angle: rot,
+      child: Transform.scale(
+        scale: scale,
+        child: Opacity(opacity: opacity.clamp(0.0, 1.0), child: img),
+      ),
+    );
   }
 
   Widget _infoBox(_Disp d, {required bool player}) {

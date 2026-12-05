@@ -47,6 +47,7 @@ class BattleEvent {
   final BattleResult? result;
   final Status status;
   final StatKind? stat;
+  final ElementType? moveType;
 
   const BattleEvent._(
     this.kind, {
@@ -62,11 +63,12 @@ class BattleEvent {
     this.result,
     this.status = Status.none,
     this.stat,
+    this.moveType,
   });
 
   factory BattleEvent.msg(String t) => BattleEvent._(EvKind.msg, text: t);
-  factory BattleEvent.useMove(Side s, Move m) =>
-      BattleEvent._(EvKind.useMove, side: s, name: m.name);
+  factory BattleEvent.useMove(Side s, Move m) => BattleEvent._(EvKind.useMove,
+      side: s, name: m.name, value: m.power, moveType: m.type);
   factory BattleEvent.hp(Side s, int hp, int maxHp, {int amount = 0}) =>
       BattleEvent._(EvKind.hp, side: s, hp: hp, maxHp: maxHp, value: amount);
   factory BattleEvent.crit(Side s) => BattleEvent._(EvKind.crit, side: s);

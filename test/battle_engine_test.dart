@@ -34,12 +34,16 @@ void main() {
   test('DV influencia os atributos', () {
     final low = Creature.create('brasito', 50)
       ..dvAtk = 0
-      ..evAtk = 0;
+      ..dvHp = 8
+      ..evAtk = 0
+      ..evHp = 0;
     final high = Creature.create('brasito', 50)
       ..dvAtk = 15
-      ..evAtk = 0;
+      ..dvHp = 8
+      ..evAtk = 0
+      ..evHp = 0;
     expect(high.attack, greaterThan(low.attack));
-    expect(high.maxHp, greaterThanOrEqualTo(low.maxHp));
+    expect(high.maxHp, equals(low.maxHp));
   });
 
   test('status e DVs persistem no JSON', () {
