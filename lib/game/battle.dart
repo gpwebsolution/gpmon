@@ -1,5 +1,9 @@
 /// Motor de batalha por turnos. Lógica pura: não depende de Flutter.
 /// Cada ação devolve uma lista de [BattleEvent] que a UI reproduz em sequência.
+///
+/// Mecânicas: crítico, status (veneno/queimadura/paralisia/sono/congelamento),
+/// estágios de atributo, precisão/evasão, prioridade, golpes múltiplos,
+/// recuo/dreno, DV/EV, curvas de XP, divisão de XP e IA de troca de treinador.
 library;
 import 'dart:math';
 import 'data.dart';
@@ -9,7 +13,25 @@ enum Side { player, enemy }
 
 enum BattleResult { win, lose, run, caught }
 
-enum EvKind { msg, hp, faint, sendOut, xp, levelUp, shake, caught, needSwitch, end }
+enum EvKind {
+  msg,
+  useMove,
+  hp,
+  crit,
+  miss,
+  statusChange,
+  statChange,
+  faint,
+  sendOut,
+  xp,
+  levelUp,
+  shake,
+  ballThrow,
+  ballBreak,
+  caught,
+  needSwitch,
+  end,
+}
 
 class BattleEvent {
   final EvKind kind;
@@ -20,9 +42,11 @@ class BattleEvent {
   final int level;
   final String species;
   final String name;
-  final int value; // xp% ou número de balanços
+  final int value; // xp%, número de balanços ou dano/cura
   final bool ok;
   final BattleResult? result;
+  final Status status;
+  final StatKind? stat;
 
   const BattleEvent._(
     this.kind, {
@@ -36,11 +60,21 @@ class BattleEvent {
     this.value = 0,
     this.ok = false,
     this.result,
+    this.status = Status.none,
+    this.stat,
   });
 
   factory BattleEvent.msg(String t) => BattleEvent._(EvKind.msg, text: t);
-  factory BattleEvent.hp(Side s, int hp, int maxHp) =>
-      BattleEvent._(EvKind.hp, side: s, hp: hp, maxHp: maxHp);
+  factory BattleEvent.useMove(Side s, Move m) =>
+      BattleEvent._(EvKind.useMove, side: s, name: m.name);
+  factory BattleEvent.hp(Side s, int hp, int maxHp, {int amount = 0}) =>
+      BattleEvent._(EvKind.hp, side: s, hp: hp, maxHp: maxHp, value: amount);
+  factory BattleEvent.crit(Side s) => BattleEvent._(EvKind.crit, side: s);
+  factory BattleEvent.miss(Side s) => BattleEvent._(EvKind.miss, side: s);
+  factory BattleEvent.statusChange(Side s, Status status) =>
+      BattleEvent._(EvKind.statusChange, side: s, status: status);
+  factory BattleEvent.statChange(Side s, StatKind stat, int delta) =>
+      BattleEvent._(EvKind.statChange, side: s, stat: stat, value: delta);
   factory BattleEvent.faint(Side s) => BattleEvent._(EvKind.faint, side: s);
   factory BattleEvent.sendOut(Side s, Creature c) => BattleEvent._(EvKind.sendOut,
       side: s,
@@ -49,7 +83,8 @@ class BattleEvent {
       level: c.level,
       species: c.speciesId,
       name: c.name,
-      value: c.xpPercent);
+      value: c.xpPercent,
+      status: c.status);
   factory BattleEvent.xp(int pct) => BattleEvent._(EvKind.xp, value: pct);
   factory BattleEvent.levelUp(Creature c) => BattleEvent._(EvKind.levelUp,
       side: Side.player,
@@ -58,9 +93,12 @@ class BattleEvent {
       level: c.level,
       species: c.speciesId,
       name: c.name,
-      value: c.xpPercent);
+      value: c.xpPercent,
+      status: c.status);
   factory BattleEvent.shake(int n, bool caught) =>
       BattleEvent._(EvKind.shake, value: n, ok: caught);
+  factory BattleEvent.ballThrow() => const BattleEvent._(EvKind.ballThrow);
+  factory BattleEvent.ballBreak() => const BattleEvent._(EvKind.ballBreak);
   factory BattleEvent.caught() => const BattleEvent._(EvKind.caught);
   factory BattleEvent.needSwitch() => const BattleEvent._(EvKind.needSwitch);
   factory BattleEvent.end(BattleResult r) => BattleEvent._(EvKind.end, result: r);
@@ -80,6 +118,14 @@ class Battle {
   int _runAttempts = 0;
   Creature? captured;
 
+  final Map<Side, Map<StatKind, int>> _stages = {
+    Side.player: {for (final k in StatKind.values) k: 0},
+    Side.enemy: {for (final k in StatKind.values) k: 0},
+  };
+
+  /// Criaturas do jogador que participaram (dividem o XP).
+  final Set<Creature> _participants = {};
+
   Battle({
     required this.playerTeam,
     required this.enemyTeam,
@@ -90,13 +136,35 @@ class Battle {
   }) : rng = rng ?? Random() {
     final i = playerTeam.indexWhere((c) => !c.fainted);
     playerIdx = i < 0 ? 0 : i;
+    _participants.add(playerTeam[playerIdx]);
   }
 
   Creature get player => playerTeam[playerIdx];
   Creature get enemy => enemyTeam[enemyIdx];
 
+  Creature _creature(Side s) => s == Side.player ? player : enemy;
+
   String _label(Side s) =>
       s == Side.player ? player.name : (isTrainer ? enemy.name : '${enemy.name} selvagem');
+
+  // ------------------------------------------------------------ estágios
+  int stage(Side s, StatKind k) => _stages[s]![k]!;
+
+  /// Multiplicador clássico dos estágios: -6..+6.
+  double _stageMul(int s) => s >= 0 ? (2 + s) / 2 : 2 / (2 - s);
+
+  void _resetStages(Side s) {
+    for (final k in StatKind.values) {
+      _stages[s]![k] = 0;
+    }
+  }
+
+  int _effectiveSpeed(Side s) {
+    final c = _creature(s);
+    var spd = c.speed * _stageMul(stage(s, StatKind.speed));
+    if (c.status == Status.paralysis) spd *= 0.5;
+    return max(1, spd.round());
+  }
 
   // ------------------------------------------------------------ início
   List<BattleEvent> start() {
@@ -116,7 +184,7 @@ class Battle {
   // ------------------------------------------------------------ ações
   /// [moveIdx] == -1 usa "Esforço" (sem PP).
   List<BattleEvent> fight(int moveIdx) {
-    final ev = <BattleEvent>[];
+    if (over) return [BattleEvent.msg('A batalha já terminou.')];
     Move move;
     if (moveIdx < 0 || moveIdx >= player.moves.length) {
       move = Data.struggle;
@@ -125,6 +193,7 @@ class Battle {
       if (slot.pp > 0) slot.pp--;
       move = slot.move;
     }
+    final ev = <BattleEvent>[];
     _round(ev, move);
     return ev;
   }
@@ -150,9 +219,18 @@ class Battle {
       return [BattleEvent.msg('Você não tem Esferas!')];
     }
     state.useItem('ball');
-    final ev = <BattleEvent>[BattleEvent.msg('Você lançou uma Esfera!')];
+    final ev = <BattleEvent>[
+      BattleEvent.msg('Você lançou uma Esfera!'),
+      BattleEvent.ballThrow(),
+    ];
     final e = enemy;
-    final a = ((3 * e.maxHp - 2 * e.hp) * 180) / (3 * e.maxHp);
+    var a = ((3 * e.maxHp - 2 * e.hp) * 180) / (3 * e.maxHp);
+    // Status facilita a captura.
+    a *= switch (e.status) {
+      Status.sleep || Status.freeze => 2.5,
+      Status.poison || Status.paralysis || Status.burn => 1.5,
+      Status.none => 1.0,
+    };
     final p = min(1.0, a * 1.5 / 255);
     final caught = rng.nextDouble() < p;
     final shakes = caught ? 3 : rng.nextInt(3) + 1;
@@ -164,6 +242,7 @@ class Battle {
       over = true;
       ev.add(BattleEvent.end(BattleResult.caught));
     } else {
+      ev.add(BattleEvent.ballBreak());
       ev.add(BattleEvent.msg('Ah não! ${e.name} escapou!'));
       _round(ev, null);
     }
@@ -172,7 +251,9 @@ class Battle {
 
   List<BattleEvent> switchTo(int idx) {
     final ev = <BattleEvent>[BattleEvent.msg('Volta, ${player.name}!')];
+    _resetStages(Side.player);
     playerIdx = idx;
+    _participants.add(player);
     ev.add(BattleEvent.msg('Vai, ${player.name}!'));
     ev.add(BattleEvent.sendOut(Side.player, player));
     _round(ev, null);
@@ -181,7 +262,9 @@ class Battle {
 
   /// Troca obrigatória após desmaio (o inimigo não ataca).
   List<BattleEvent> forceSwitch(int idx) {
+    _resetStages(Side.player);
     playerIdx = idx;
+    _participants.add(player);
     return [
       BattleEvent.msg('Vai, ${player.name}!'),
       BattleEvent.sendOut(Side.player, player),
@@ -193,7 +276,9 @@ class Battle {
       return [BattleEvent.msg('Não dá para fugir de um treinador!')];
     }
     _runAttempts++;
-    final a = player.speed * 128 ~/ max(1, enemy.speed) + 30 * _runAttempts;
+    final ps = _effectiveSpeed(Side.player);
+    final es = _effectiveSpeed(Side.enemy);
+    final a = ps * 128 ~/ max(1, es) + 30 * _runAttempts;
     if (a >= 256 || rng.nextInt(256) < a) {
       over = true;
       return [
@@ -208,96 +293,398 @@ class Battle {
 
   // ------------------------------------------------------------ rodada
   void _round(List<BattleEvent> ev, Move? pMove) {
+    if (over) return;
+
+    final switchIdx = _maybeEnemySwitch();
+    if (switchIdx != null) {
+      _enemySwitch(switchIdx, ev);
+      if (pMove != null) {
+        _act(Side.player, pMove, ev);
+        if (_resolveFaints(ev)) return;
+      }
+      if (!over) _endOfRound(ev);
+      return;
+    }
+
     final eMove = _pickEnemyMove();
     if (pMove == null) {
       _act(Side.enemy, eMove, ev);
-      _checkPlayerFaint(ev);
+      if (_resolveFaints(ev)) return;
+      if (!over) _endOfRound(ev);
       return;
     }
-    final playerFirst = player.speed > enemy.speed ||
-        (player.speed == enemy.speed && rng.nextBool());
+
+    final playerFirst = _goesFirst(pMove, eMove);
     if (playerFirst) {
       _act(Side.player, pMove, ev);
-      if (_checkEnemyFaint(ev)) return;
+      if (_resolveFaints(ev)) return;
       _act(Side.enemy, eMove, ev);
-      _checkPlayerFaint(ev);
+      if (_resolveFaints(ev)) return;
     } else {
       _act(Side.enemy, eMove, ev);
-      if (_checkPlayerFaint(ev)) return;
+      if (_resolveFaints(ev)) return;
       _act(Side.player, pMove, ev);
-      _checkEnemyFaint(ev);
+      if (_resolveFaints(ev)) return;
     }
+    if (!over) _endOfRound(ev);
+  }
+
+  bool _goesFirst(Move pMove, Move eMove) {
+    if (pMove.priority != eMove.priority) return pMove.priority > eMove.priority;
+    final ps = _effectiveSpeed(Side.player);
+    final es = _effectiveSpeed(Side.enemy);
+    if (ps != es) return ps > es;
+    return rng.nextBool();
   }
 
   Move _pickEnemyMove() {
-    final moves = enemy.moves.map((m) => m.move).toList();
-    if (moves.isEmpty) return Data.struggle;
-    if (rng.nextDouble() < 0.6) {
-      moves.sort((a, b) => (b.power * typeMultiplier(b.type, player.type))
-          .compareTo(a.power * typeMultiplier(a.type, player.type)));
-      return moves.first;
+    final slots = enemy.moves.where((m) => m.pp > 0).toList();
+    if (slots.isEmpty) return Data.struggle;
+    Move scoreOf(MoveSlot slot) => slot.move;
+    final chosen = <Move>[];
+    for (final s in slots) {
+      chosen.add(scoreOf(s));
     }
-    return moves[rng.nextInt(moves.length)];
+    double score(Move m) {
+      final eff = typeMultiplier(m.type, player.type);
+      var v = (m.power == 0 ? 20 : m.power) * eff;
+      if (m.inflicts != null && player.status == Status.none) v += 35;
+      if (m.stat != null) v += 18;
+      v += m.priority * 8;
+      if (m.power == 0 && m.inflicts == null && m.stat == null) v -= 40;
+      return v;
+    }
+
+    if (rng.nextDouble() < 0.65) {
+      chosen.sort((a, b) => score(b).compareTo(score(a)));
+      return chosen.first;
+    }
+    return chosen[rng.nextInt(chosen.length)];
   }
 
+  // ------------------------------------------------------------ IA de troca
+  int? _maybeEnemySwitch() {
+    if (!isTrainer || enemy.fainted) return null;
+    final bench = <int>[];
+    for (var i = 0; i < enemyTeam.length; i++) {
+      if (i != enemyIdx && !enemyTeam[i].fainted) bench.add(i);
+    }
+    if (bench.isEmpty) return null;
+    if (rng.nextDouble() >= 0.3) return null;
+
+    final currentScore = _matchupScore(enemy);
+    var bestIdx = -1;
+    var bestScore = currentScore;
+    for (final i in bench) {
+      final s = _matchupScore(enemyTeam[i]);
+      if (s > bestScore + 1) {
+        bestScore = s;
+        bestIdx = i;
+      }
+    }
+    return bestIdx < 0 ? null : bestIdx;
+  }
+
+  double _matchupScore(Creature c) {
+    var best = 0.0;
+    for (final m in c.moves) {
+      final eff = typeMultiplier(m.move.type, player.type);
+      final power = m.move.power == 0 ? 20 : m.move.power;
+      final v = eff * power;
+      if (v > best) best = v;
+    }
+    // Quanto o tipo do jogador machuca esta criatura.
+    final weakness = typeMultiplier(player.type, c.type);
+    return best - weakness * 45;
+  }
+
+  void _enemySwitch(int idx, List<BattleEvent> ev) {
+    ev.add(BattleEvent.msg('$trainerName recolheu ${enemy.name}!'));
+    enemyIdx = idx;
+    _resetStages(Side.enemy);
+    ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
+    ev.add(BattleEvent.sendOut(Side.enemy, enemy));
+  }
+
+  // ------------------------------------------------------------ ações
   void _act(Side side, Move move, List<BattleEvent> ev) {
-    final atk = side == Side.player ? player : enemy;
-    final def = side == Side.player ? enemy : player;
+    if (over) return;
+    final atk = _creature(side);
     final defSide = side == Side.player ? Side.enemy : Side.player;
+    final def = _creature(defSide);
+    if (atk.fainted || def.fainted) return;
+    if (!_canAct(side, ev)) return;
+
+    ev.add(BattleEvent.useMove(side, move));
     ev.add(BattleEvent.msg('${_label(side)} usou ${move.name}!'));
-    if (rng.nextInt(100) >= move.accuracy) {
+
+    if (move.damaging && !_hits(move, side, defSide)) {
+      ev.add(BattleEvent.miss(side));
       ev.add(BattleEvent.msg('Mas errou!'));
       return;
     }
-    final eff = typeMultiplier(move.type, def.type);
-    var dmg = ((2 * atk.level / 5 + 2) * move.power * atk.attack / def.defense) / 50 + 2;
-    if (move.type == atk.type) dmg *= 1.5;
-    dmg *= eff * (0.85 + rng.nextDouble() * 0.15);
-    final d = max(1, dmg.floor());
-    def.hp = max(0, def.hp - d);
-    ev.add(BattleEvent.hp(defSide, def.hp, def.maxHp));
-    if (eff > 1) ev.add(BattleEvent.msg('É super efetivo!'));
-    if (eff < 1) ev.add(BattleEvent.msg('Não é muito efetivo...'));
+
+    var totalDealt = 0;
+    if (move.damaging) {
+      final hits = move.multiHit
+          ? move.minHits + rng.nextInt(move.maxHits - move.minHits + 1)
+          : 1;
+      final crit = _isCrit(move);
+      final eff = typeMultiplier(move.type, def.type);
+      if (hits > 1) ev.add(BattleEvent.msg('Acertou $hits vezes!'));
+      for (var i = 0; i < hits; i++) {
+        if (def.fainted) break;
+        final dealt = _damage(atk, def, move, crit: crit, eff: eff);
+        def.hp = max(0, def.hp - dealt);
+        totalDealt += dealt;
+        ev.add(BattleEvent.hp(defSide, def.hp, def.maxHp, amount: dealt));
+        if (crit && i == 0) {
+          ev.add(BattleEvent.crit(side));
+          ev.add(BattleEvent.msg('Golpe crítico!'));
+        }
+      }
+      if (eff > 1) ev.add(BattleEvent.msg('É super efetivo!'));
+      if (eff < 1) ev.add(BattleEvent.msg('Não é muito efetivo...'));
+
+      if (!def.fainted) {
+        _tryInflict(defSide, move, ev);
+        _applyStat(defSide, move, ev);
+      }
+    } else {
+      // Golpe de status / atributo.
+      _tryInflict(defSide, move, ev);
+      _applyStat(move.targetSelf ? side : defSide, move, ev);
+    }
+
+    // Dreno / recuo.
+    if (move.drain > 0 && totalDealt > 0 && !atk.fainted) {
+      final heal = max(1, totalDealt * move.drain ~/ 100);
+      final before = atk.hp;
+      atk.hp = min(atk.maxHp, atk.hp + heal);
+      final gained = atk.hp - before;
+      if (gained > 0) {
+        ev.add(BattleEvent.hp(side, atk.hp, atk.maxHp, amount: -gained));
+        ev.add(BattleEvent.msg('${_label(side)} recuperou energia!'));
+      }
+    }
+    if (move.recoil > 0 && totalDealt > 0 && !atk.fainted) {
+      final rec = max(1, totalDealt * move.recoil ~/ 100);
+      atk.hp = max(0, atk.hp - rec);
+      ev.add(BattleEvent.hp(side, atk.hp, atk.maxHp, amount: rec));
+      ev.add(BattleEvent.msg('${_label(side)} sofreu dano de recuo!'));
+    }
   }
 
-  /// Retorna true se a rodada deve terminar.
-  bool _checkEnemyFaint(List<BattleEvent> ev) {
-    if (!enemy.fainted) return false;
+  bool _canAct(Side side, List<BattleEvent> ev) {
+    final c = _creature(side);
+    switch (c.status) {
+      case Status.sleep:
+        if (c.sleepTurns > 0) {
+          c.sleepTurns--;
+          if (c.sleepTurns > 0) {
+            ev.add(BattleEvent.msg('${_label(side)} está dormindo...'));
+            return false;
+          }
+          ev.add(BattleEvent.msg('${_label(side)} acordou!'));
+          c.status = Status.none;
+          ev.add(BattleEvent.statusChange(side, Status.none));
+          return true;
+        }
+        c.status = Status.none;
+        return true;
+      case Status.freeze:
+        if (rng.nextDouble() < 0.2) {
+          ev.add(BattleEvent.msg('${_label(side)} descongelou!'));
+          c.status = Status.none;
+          ev.add(BattleEvent.statusChange(side, Status.none));
+          return true;
+        }
+        ev.add(BattleEvent.msg('${_label(side)} está congelado!'));
+        return false;
+      case Status.paralysis:
+        if (rng.nextDouble() < 0.25) {
+          ev.add(BattleEvent.msg('${_label(side)} está paralisado e não conseguiu agir!'));
+          return false;
+        }
+        return true;
+      case Status.none:
+      case Status.poison:
+      case Status.burn:
+        return true;
+    }
+  }
+
+  bool _hits(Move move, Side atkSide, Side defSide) {
+    final acc = stage(atkSide, StatKind.accuracy);
+    final eva = stage(defSide, StatKind.evasion);
+    final chance = (move.accuracy * _stageMul(acc) / _stageMul(eva)).clamp(0, 100);
+    return rng.nextDouble() * 100 < chance;
+  }
+
+  bool _isCrit(Move move) => rng.nextInt(move.highCrit ? 8 : 16) == 0;
+
+  int _damage(Creature atk, Creature def, Move move,
+      {required bool crit, required double eff}) {
+    final atkSide = _sideOf(atk);
+    final defSide = _sideOf(def);
+    final aStage = stage(atkSide, StatKind.attack);
+    final dStage = stage(defSide, StatKind.defense);
+    var a = atk.attack * _stageMul(crit ? max(0, aStage) : aStage);
+    var d = def.defense * _stageMul(dStage);
+    if (atk.status == Status.burn) a *= 0.5;
+    if (crit) d = def.defense.toDouble();
+
+    var dmg = ((2 * atk.level / 5 + 2) * move.power * a / max(1.0, d)) / 50 + 2;
+    if (move.type == atk.type) dmg *= 1.5;
+    dmg *= eff;
+    if (crit) dmg *= 1.5;
+    dmg *= 0.85 + rng.nextDouble() * 0.15;
+    return max(1, dmg.floor());
+  }
+
+  Side _sideOf(Creature c) => identical(c, player) ? Side.player : Side.enemy;
+
+  void _tryInflict(Side targetSide, Move move, List<BattleEvent> ev) {
+    final status = move.inflicts;
+    if (status == null || move.inflictChance <= 0) return;
+    final c = _creature(targetSide);
+    if (c.fainted || c.status != Status.none) return;
+    if (status == Status.burn && c.type == ElementType.fire) {
+      ev.add(BattleEvent.msg('${_label(targetSide)} não pode ser queimado!'));
+      return;
+    }
+    if (rng.nextInt(100) >= move.inflictChance) return;
+    c.status = status;
+    if (status == Status.sleep) c.sleepTurns = 2 + rng.nextInt(3);
+    ev.add(BattleEvent.statusChange(targetSide, status));
+    ev.add(BattleEvent.msg('${_label(targetSide)} ficou ${status.label}!'));
+  }
+
+  void _applyStat(Side targetSide, Move move, List<BattleEvent> ev) {
+    final stat = move.stat;
+    if (stat == null || move.statDelta == 0) return;
+    final c = _creature(targetSide);
+    if (c.fainted) return;
+    final cur = stage(targetSide, stat);
+    final next = (cur + move.statDelta).clamp(-6, 6);
+    if (next == cur) {
+      ev.add(BattleEvent.msg('${stat.label} de ${_label(targetSide)} não pode mudar mais!'));
+      return;
+    }
+    _stages[targetSide]![stat] = next;
+    ev.add(BattleEvent.statChange(targetSide, stat, move.statDelta));
+    final up = move.statDelta > 0;
+    ev.add(BattleEvent.msg(
+        '${stat.label} de ${_label(targetSide)} ${up ? 'aumentou' : 'diminuiu'}!'));
+  }
+
+  // ------------------------------------------------------------ fim de turno
+  void _endOfRound(List<BattleEvent> ev) {
+    for (final side in const [Side.player, Side.enemy]) {
+      if (over) return;
+      final c = _creature(side);
+      if (c.fainted) continue;
+      if (c.status != Status.poison && c.status != Status.burn) continue;
+      final denom = c.status == Status.poison ? 8 : 16;
+      final dmg = max(1, c.maxHp ~/ denom);
+      c.hp = max(0, c.hp - dmg);
+      ev.add(BattleEvent.msg(
+          '${_label(side)} sofre com ${c.status == Status.poison ? 'o veneno' : 'a queimadura'}!'));
+      ev.add(BattleEvent.hp(side, c.hp, c.maxHp, amount: dmg));
+      if (c.fainted) {
+        _resolveFaints(ev);
+        return;
+      }
+    }
+  }
+
+  /// Resolve desmaios de qualquer lado. Retorna true se algum desmaiou.
+  bool _resolveFaints(List<BattleEvent> ev) {
+    if (enemy.fainted) {
+      _checkEnemyFaint(ev);
+      return true;
+    }
+    if (player.fainted) {
+      _checkPlayerFaint(ev);
+      return true;
+    }
+    return false;
+  }
+
+  void _checkEnemyFaint(List<BattleEvent> ev) {
     ev.add(BattleEvent.faint(Side.enemy));
     ev.add(BattleEvent.msg('${_label(Side.enemy)} foi derrotado!'));
-    final gain = max(1, (enemy.species.xpYield * enemy.level * (isTrainer ? 1.5 : 1.0) / 7).floor());
-    if (!player.fainted) _giveXp(player, gain, ev);
+    final gain = max(
+        1,
+        (enemy.species.xpYield * enemy.level * (isTrainer ? 1.5 : 1.0) / 7)
+            .floor());
+    _awardXp(gain, ev);
+
     final next = enemyTeam.indexWhere((c) => !c.fainted);
     if (next >= 0) {
       enemyIdx = next;
+      _resetStages(Side.enemy);
       ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
-      return true;
+      return;
     }
     over = true;
     ev.add(BattleEvent.end(BattleResult.win));
-    return true;
   }
 
-  bool _checkPlayerFaint(List<BattleEvent> ev) {
-    if (!player.fainted) return false;
+  void _checkPlayerFaint(List<BattleEvent> ev) {
     ev.add(BattleEvent.faint(Side.player));
     ev.add(BattleEvent.msg('${player.name} desmaiou!'));
     if (playerTeam.any((c) => !c.fainted)) {
       ev.add(BattleEvent.needSwitch());
-      return true;
+      return;
     }
     over = true;
     ev.add(BattleEvent.msg('Você não tem mais criaturas aptas!'));
     ev.add(BattleEvent.end(BattleResult.lose));
-    return true;
   }
 
   // ------------------------------------------------------------ XP / nível
-  void _giveXp(Creature c, int gain, List<BattleEvent> ev) {
+  void _awardXp(int gain, List<BattleEvent> ev) {
+    final alive = _participants.where((c) => !c.fainted).toList();
+    if (alive.isEmpty) alive.add(player);
+    final share = max(1, gain ~/ alive.length);
+    var remainder = gain - share * alive.length;
+    for (final c in alive) {
+      var g = share;
+      if (remainder > 0) {
+        g++;
+        remainder--;
+      }
+      _gainEv(c);
+      _giveXp(c, g, ev, active: identical(c, player));
+    }
+  }
+
+  void _gainEv(Creature c) {
+    // EV simples: reforça o maior atributo-base do inimigo derrotado.
+    final sp = enemy.species;
+    final values = [sp.hp, sp.atk, sp.def, sp.spd];
+    var idx = 0;
+    for (var i = 1; i < values.length; i++) {
+      if (values[i] > values[idx]) idx = i;
+    }
+    switch (idx) {
+      case 0:
+        c.evHp = (c.evHp + 1).clamp(0, 252);
+      case 1:
+        c.evAtk = (c.evAtk + 1).clamp(0, 252);
+      case 2:
+        c.evDef = (c.evDef + 1).clamp(0, 252);
+      case 3:
+        c.evSpd = (c.evSpd + 1).clamp(0, 252);
+    }
+  }
+
+  void _giveXp(Creature c, int gain, List<BattleEvent> ev, {required bool active}) {
     ev.add(BattleEvent.msg('${c.name} ganhou $gain XP!'));
     c.xp += gain;
-    while (c.level < 100 && c.xp >= Data.xpForLevel(c.level + 1)) {
+    while (c.level < 100 && c.xp >= Data.xpForLevel(c.level + 1, c.growth)) {
       final oldMax = c.maxHp;
       c.level++;
       c.hp += c.maxHp - oldMax;
@@ -306,21 +693,24 @@ class Battle {
         if (l.level == c.level) _learn(c, l.move, ev);
       }
       final evo = c.species.evolvesTo;
-      if (evo != null && c.level >= c.species.evolveLevel) {
+      if (evo != null &&
+          c.species.evoMethod == EvoMethod.level &&
+          c.level >= c.species.evolveLevel) {
         final before = c.name;
         final oldMax2 = c.maxHp;
         ev.add(BattleEvent.msg('O que? $before está evoluindo!'));
         c.speciesId = evo;
         c.hp += c.maxHp - oldMax2;
         ev.add(BattleEvent.msg('$before evoluiu para ${c.name}!'));
-        // Aprende golpes que a nova espécie conheça neste nível ou abaixo.
         for (final l in c.species.learnset) {
           if (l.level == c.level) _learn(c, l.move, ev);
         }
       }
-      ev.add(BattleEvent.levelUp(c));
+      if (active) {
+        ev.add(BattleEvent.levelUp(c));
+      }
     }
-    ev.add(BattleEvent.xp(c.xpPercent));
+    if (active) ev.add(BattleEvent.xp(c.xpPercent));
   }
 
   void _learn(Creature c, String id, List<BattleEvent> ev) {
@@ -329,10 +719,21 @@ class Battle {
     if (c.moves.length < 4) {
       c.moves.add(MoveSlot(id, m.pp));
       ev.add(BattleEvent.msg('${c.name} aprendeu ${m.name}!'));
-    } else {
-      final old = c.moves.removeAt(0);
-      c.moves.add(MoveSlot(id, m.pp));
-      ev.add(BattleEvent.msg('${c.name} esqueceu ${old.move.name} e aprendeu ${m.name}!'));
+      return;
     }
+    // Esquece o golpe mais fraco (status contam pouco).
+    var worst = 0;
+    var worstScore = double.infinity;
+    for (var i = 0; i < c.moves.length; i++) {
+      final mv = c.moves[i].move;
+      final score = mv.power + (mv.inflicts != null ? 25 : 0) + (mv.stat != null ? 15 : 0);
+      if (score < worstScore) {
+        worstScore = score.toDouble();
+        worst = i;
+      }
+    }
+    final old = c.moves.removeAt(worst);
+    c.moves.add(MoveSlot(id, m.pp));
+    ev.add(BattleEvent.msg('${c.name} esqueceu ${old.move.name} e aprendeu ${m.name}!'));
   }
 }

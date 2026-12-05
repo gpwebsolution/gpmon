@@ -18,6 +18,7 @@ class _Disp {
   String species = '';
   bool visible = false;
   int xp = 0;
+  Status status = Status.none;
 }
 
 class BattleOverlay extends StatefulWidget {
@@ -95,8 +96,17 @@ class _BattleOverlayState extends State<BattleOverlay> {
     switch (e.kind) {
       case EvKind.msg:
         await _say(e.text);
+      case EvKind.useMove:
+        break;
       case EvKind.hp:
         await _animateHp(e);
+      case EvKind.crit:
+      case EvKind.miss:
+        break;
+      case EvKind.statusChange:
+        setState(() => _disp(e.side).status = e.status);
+      case EvKind.statChange:
+        break;
       case EvKind.faint:
         setState(() => _disp(e.side).visible = false);
         await _wait(450);
@@ -110,6 +120,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ..hp = e.hp.toDouble()
             ..maxHp = e.maxHp
             ..xp = e.value
+            ..status = e.status
             ..visible = true;
         });
         await _wait(350);
@@ -124,11 +135,22 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ..species = e.species
             ..hp = e.hp.toDouble()
             ..maxHp = e.maxHp
-            ..xp = e.value;
+            ..xp = e.value
+            ..status = e.status;
         });
         await _wait(300);
       case EvKind.shake:
         await _shake(e);
+      case EvKind.ballThrow:
+        setState(() {
+          _ballShown = true;
+          _pe.visible = false;
+        });
+      case EvKind.ballBreak:
+        setState(() {
+          _ballShown = false;
+          _pe.visible = true;
+        });
       case EvKind.caught:
         setState(() => _ballShown = true);
       case EvKind.needSwitch:
@@ -427,6 +449,9 @@ class _BattleOverlayState extends State<BattleOverlay> {
           Flexible(child: Text(d.name.toUpperCase(), maxLines: 1, style: Gb.text(size: 7.5))),
           Text('Nv${d.level}', style: Gb.text(size: 7.5)),
         ]),
+        if (d.status != Status.none)
+          Text(d.status.short,
+              style: Gb.text(size: 6, color: const Color(0xFFC04070))),
         const SizedBox(height: 1),
         HpBar(fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp, width: player ? 60 : 56),
         if (player) ...[

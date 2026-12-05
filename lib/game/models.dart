@@ -1,6 +1,7 @@
 /// Modelos de dados persistentes: criaturas, inventário e estado do jogo.
 library;
 import 'dart:convert';
+import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
 
@@ -21,12 +22,32 @@ class Creature {
   int hp;
   List<MoveSlot> moves;
 
+  /// Status persistente (veneno, queimadura, paralisia, sono, congelamento).
+  Status status;
+  int sleepTurns;
+
+  /// Determinant Values (0..15) — variam por indivíduo.
+  int dvHp, dvAtk, dvDef, dvSpd;
+
+  /// Effort Values (0..252) — ganhos ao derrotar criaturas.
+  int evHp, evAtk, evDef, evSpd;
+
   Creature({
     required this.speciesId,
     required this.level,
     required this.xp,
     required this.hp,
     required this.moves,
+    this.status = Status.none,
+    this.sleepTurns = 0,
+    this.dvHp = 8,
+    this.dvAtk = 8,
+    this.dvDef = 8,
+    this.dvSpd = 8,
+    this.evHp = 0,
+    this.evAtk = 0,
+    this.evDef = 0,
+    this.evSpd = 0,
   });
 
   factory Creature.create(String speciesId, int level) {
@@ -36,12 +57,18 @@ class Creature {
       if (l.level <= level && !ids.contains(l.move)) ids.add(l.move);
     }
     final last = ids.length > 4 ? ids.sublist(ids.length - 4) : ids;
+    final r = Random();
+    int dv() => r.nextInt(16);
     final c = Creature(
       speciesId: speciesId,
       level: level,
-      xp: Data.xpForLevel(level),
+      xp: Data.xpForLevel(level, sp.growth),
       hp: 1,
       moves: [for (final id in last) MoveSlot(id, Data.moves[id]!.pp)],
+      dvHp: dv(),
+      dvAtk: dv(),
+      dvDef: dv(),
+      dvSpd: dv(),
     );
     c.hp = c.maxHp;
     return c;
@@ -50,23 +77,35 @@ class Creature {
   Species get species => Data.species[speciesId]!;
   String get name => species.name;
   ElementType get type => species.type;
+  Growth get growth => species.growth;
 
-  int _stat(int base) => (base * 2 * level) ~/ 100 + 5;
-  int get maxHp => (species.hp * 2 * level) ~/ 100 + level + 10;
-  int get attack => _stat(species.atk);
-  int get defense => _stat(species.def);
-  int get speed => _stat(species.spd);
+  static int _clampEv(int v) => v.clamp(0, 252);
+  static int _clampDv(int v) => v.clamp(0, 15);
+
+  int _stat(int base, int dv, int ev) =>
+      ((base * 2 + _clampDv(dv) + _clampEv(ev) ~/ 4) * level) ~/ 100 + 5;
+  int get maxHp =>
+      ((species.hp * 2 + _clampDv(dvHp) + _clampEv(evHp) ~/ 4) * level) ~/ 100 +
+      level +
+      10;
+  int get attack => _stat(species.atk, dvAtk, evAtk);
+  int get defense => _stat(species.def, dvDef, evDef);
+  int get speed => _stat(species.spd, dvSpd, evSpd);
   bool get fainted => hp <= 0;
 
   /// Progresso (0..100) dentro do nível atual.
   int get xpPercent {
-    final lo = Data.xpForLevel(level);
-    final hi = Data.xpForLevel(level + 1);
-    return (((xp - lo) * 100) ~/ (hi - lo)).clamp(0, 100);
+    final lo = Data.xpForLevel(level, growth);
+    final hi = Data.xpForLevel(level + 1, growth);
+    final span = hi - lo;
+    if (span <= 0) return 0;
+    return (((xp - lo) * 100) ~/ span).clamp(0, 100);
   }
 
   void heal() {
     hp = maxHp;
+    status = Status.none;
+    sleepTurns = 0;
     for (final m in moves) {
       m.pp = m.move.pp;
     }
@@ -78,6 +117,16 @@ class Creature {
         'xp': xp,
         'hp': hp,
         'moves': [for (final m in moves) m.toJson()],
+        'status': status.name,
+        'sleep': sleepTurns,
+        'dvh': dvHp,
+        'dva': dvAtk,
+        'dvd': dvDef,
+        'dvs': dvSpd,
+        'evh': evHp,
+        'eva': evAtk,
+        'evd': evDef,
+        'evs': evSpd,
       };
 
   factory Creature.fromJson(Map<String, dynamic> j) => Creature(
@@ -89,6 +138,19 @@ class Creature {
           for (final m in (j['moves'] as List))
             MoveSlot.fromJson(Map<String, dynamic>.from(m as Map))
         ],
+        status: Status.values.firstWhere(
+          (s) => s.name == (j['status'] ?? 'none'),
+          orElse: () => Status.none,
+        ),
+        sleepTurns: (j['sleep'] as int?) ?? 0,
+        dvHp: (j['dvh'] as int?) ?? 8,
+        dvAtk: (j['dva'] as int?) ?? 8,
+        dvDef: (j['dvd'] as int?) ?? 8,
+        dvSpd: (j['dvs'] as int?) ?? 8,
+        evHp: (j['evh'] as int?) ?? 0,
+        evAtk: (j['eva'] as int?) ?? 0,
+        evDef: (j['evd'] as int?) ?? 0,
+        evSpd: (j['evs'] as int?) ?? 0,
       );
 }
 
@@ -126,7 +188,7 @@ class GameState {
         dir: 0,
         team: [],
         box: [],
-        items: {'potion': 3, 'ball': 5},
+        items: {'potion': 3, 'superpotion': 1, 'ball': 5},
         flags: {},
         healMap: 'village',
         healX: 4,
