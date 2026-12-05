@@ -4,6 +4,7 @@ library;
 import 'dart:io' show Platform;
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import 'audio.dart';
 import 'battle.dart';
 import 'data.dart';
 import 'input.dart';
@@ -43,7 +44,15 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> init() async {
+    await AudioService.instance.init();
     hasSave = await SaveService.hasSave();
+    notifyListeners();
+  }
+
+  bool get muted => AudioService.instance.muted;
+
+  Future<void> toggleMute() async {
+    await AudioService.instance.toggleMute();
     notifyListeners();
   }
 
@@ -142,6 +151,7 @@ class GameController extends ChangeNotifier {
           onChoice: (i) {
             if (i == 0) {
               state.healAll();
+              AudioService.instance.sfx('sfx_heal.wav');
               showDialog(['Pronto! Suas criaturas estão saudáveis!', 'Volte sempre!']);
             } else {
               showDialog(['Até logo!']);
@@ -193,6 +203,7 @@ class GameController extends ChangeNotifier {
     final id = m.wildPool[_rng.nextInt(m.wildPool.length)];
     final lv = m.wildMin + _rng.nextInt(m.wildMax - m.wildMin + 1);
     _battleNpc = null;
+    AudioService.instance.sfx('sfx_encounter.wav');
     _beginBattle(Battle(
       playerTeam: state.team,
       enemyTeam: [Creature.create(id, lv)],
@@ -217,6 +228,7 @@ class GameController extends ChangeNotifier {
   void _beginBattle(Battle b) {
     battle = b;
     modal = true;
+    AudioService.instance.playBgm('bgm_battle.wav');
     game?.overlays.add('battle');
   }
 
@@ -241,21 +253,28 @@ class GameController extends ChangeNotifier {
           }
           showDialog(['${c.name} foi ${toTeam ? 'adicionado à sua equipe' : 'enviado para a caixa'}!']);
         }
+        AudioService.instance.playMap(state.mapId);
       case BattleResult.win:
         if (npc != null) {
           state.flags.add('beat:${npc.id}');
           if (npc.id == 'lider') state.flags.add('champion');
           showDialog(npc.afterLines);
         }
+        AudioService.instance.playJingle(
+          'bgm_victory.wav',
+          thenBgm: AudioService.instance.mapBgmAsset(state.mapId),
+        );
       case BattleResult.lose:
         state.healAll();
         game?.teleport(state.healMap, state.healX, state.healY);
+        AudioService.instance.sfx('sfx_heal.wav');
+        AudioService.instance.playMap(state.healMap);
         showDialog([
           'Você ficou sem criaturas aptas...',
           'Você correu para o Centro de Cura e elas foram curadas.',
         ]);
       case BattleResult.run:
-        break;
+        AudioService.instance.playMap(state.mapId);
     }
   }
 

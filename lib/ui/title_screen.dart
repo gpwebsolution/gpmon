@@ -1,6 +1,7 @@
 /// Tela inicial: Novo Jogo / Continuar / alternar controles de toque.
 library;
 import 'package:flutter/material.dart';
+import '../game/audio.dart';
 import '../game/controller.dart';
 import '../game/input.dart';
 import 'gb.dart';
@@ -21,6 +22,7 @@ class _TitleScreenState extends State<TitleScreen> {
   @override
   void initState() {
     super.initState();
+    AudioService.instance.playBgm('bgm_title.wav');
     c.input.push(_onBtn);
     c.addListener(_onCtrl);
   }
@@ -40,15 +42,25 @@ class _TitleScreenState extends State<TitleScreen> {
         'NOVO JOGO',
         'CONTINUAR',
         'TOQUE: ${c.touchControls ? 'SIM' : 'NÃO'}',
+        'SOM: ${c.muted ? 'NÃO' : 'SIM'}',
       ];
 
   bool _enabled(int i) => i != 1 || c.hasSave;
 
   void _onBtn(Btn b) {
     final n = _items.length;
-    if (b == Btn.up) setState(() => _cursor = (_cursor - 1 + n) % n);
-    if (b == Btn.down) setState(() => _cursor = (_cursor + 1) % n);
-    if (b == Btn.a) _select(_cursor);
+    if (b == Btn.up) {
+      AudioService.instance.sfx('sfx_move.wav');
+      setState(() => _cursor = (_cursor - 1 + n) % n);
+    }
+    if (b == Btn.down) {
+      AudioService.instance.sfx('sfx_move.wav');
+      setState(() => _cursor = (_cursor + 1) % n);
+    }
+    if (b == Btn.a) {
+      AudioService.instance.sfx('sfx_select.wav');
+      _select(_cursor);
+    }
   }
 
   void _select(int i) {
@@ -60,6 +72,8 @@ class _TitleScreenState extends State<TitleScreen> {
         c.continueGame();
       case 2:
         c.toggleTouch();
+      case 3:
+        c.toggleMute();
     }
   }
 

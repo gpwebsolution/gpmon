@@ -5,6 +5,7 @@ library;
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../game/audio.dart';
 import '../game/battle.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
@@ -393,16 +394,21 @@ class _BattleOverlayState extends State<BattleOverlay> {
       case EvKind.msg:
         await _say(e.text);
       case EvKind.useMove:
+        AudioService.instance.sfx(e.value > 0 ? 'sfx_attack.wav' : 'sfx_status.wav');
         await _attackFx(e.side ?? Side.player, e.moveType, e.value);
       case EvKind.hp:
+        if (e.value > 0) AudioService.instance.sfx('sfx_hit.wav');
         await _hitFlash(e);
         await _animateHp(e);
       case EvKind.crit:
+        AudioService.instance.sfx('sfx_crit.wav');
+        break;
       case EvKind.miss:
         break;
       case EvKind.statusChange:
         setState(() => _disp(e.side).status = e.status);
         if (e.status != Status.none) {
+          AudioService.instance.sfx('sfx_status.wav');
           await _burst(
             e.side == Side.player ? const Offset(38, 64) : const Offset(124, 34),
             const Color(0xFFC04070),
@@ -413,6 +419,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
       case EvKind.statChange:
         break;
       case EvKind.faint:
+        AudioService.instance.sfx('sfx_faint.wav');
         await _fall(e.side ?? Side.enemy);
       case EvKind.sendOut:
         final d = _disp(e.side);
@@ -433,6 +440,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
         await _wait(250);
       case EvKind.levelUp:
         final evolved = _pp.species.isNotEmpty && e.species != _pp.species;
+        AudioService.instance.sfx(evolved ? 'sfx_evolve.wav' : 'sfx_levelup.wav');
         if (evolved) await _evolveFx();
         if (!mounted) return;
         setState(() {
@@ -447,12 +455,16 @@ class _BattleOverlayState extends State<BattleOverlay> {
         });
         await _wait(260);
       case EvKind.shake:
+        AudioService.instance.sfx('sfx_shake.wav');
         await _shakeBall(e);
       case EvKind.ballThrow:
+        AudioService.instance.sfx('sfx_throw.wav');
         await _throwBall();
       case EvKind.ballBreak:
+        AudioService.instance.sfx('sfx_fail.wav');
         await _ballBreak();
       case EvKind.caught:
+        AudioService.instance.sfx('sfx_capture.wav');
         await _captureSuccess();
       case EvKind.needSwitch:
         _needSwitch = true;

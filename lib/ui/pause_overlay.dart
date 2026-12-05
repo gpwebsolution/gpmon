@@ -1,6 +1,7 @@
 /// Menu de pausa: criaturas, mochila, salvar, controles e sair.
 library;
 import 'package:flutter/material.dart';
+import '../game/audio.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
 import '../game/input.dart';
@@ -42,6 +43,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         'CRIATURAS',
         'MOCHILA',
         'SALVAR',
+        'SOM: ${c.muted ? 'NÃO' : 'SIM'}',
         'TOQUE: ${c.touchControls ? 'SIM' : 'NÃO'}',
         'TÍTULO',
         'FECHAR',
@@ -59,6 +61,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
     if (b == Btn.up || b == Btn.down) {
       final n = _count;
       if (n > 0) {
+        AudioService.instance.sfx('sfx_move.wav');
         setState(() {
           _msg = '';
           _cursor = (_cursor + (b == Btn.up ? -1 : 1) + n) % n;
@@ -70,7 +73,10 @@ class _PauseOverlayState extends State<PauseOverlay> {
       _back();
       return;
     }
-    if (b == Btn.a) _select(_cursor);
+    if (b == Btn.a) {
+      AudioService.instance.sfx('sfx_select.wav');
+      _select(_cursor);
+    }
   }
 
   void _back() {
@@ -114,15 +120,18 @@ class _PauseOverlayState extends State<PauseOverlay> {
             final ok = await c.saveGame();
             if (mounted) setState(() => _msg = ok ? 'Jogo salvo!' : 'Falha ao salvar.');
           case 3:
-            c.toggleTouch();
+            c.toggleMute();
             setState(() {});
           case 4:
+            c.toggleTouch();
+            setState(() {});
+          case 5:
             setState(() {
               _ph = _Ph.confirm;
               _cursor = 1;
               _msg = 'Sair sem salvar?';
             });
-          case 5:
+          case 6:
             c.closePause();
         }
       case _Ph.team:

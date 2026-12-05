@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';
 import 'package:flame/game.dart';
+import 'audio.dart';
 import 'controller.dart';
 import 'maps.dart';
 
@@ -89,6 +90,7 @@ class RpgGame extends FlameGame {
   void _loadMap(String id) {
     map = Maps.get(id);
     ctrl.state.mapId = id;
+    AudioService.instance.playMap(id);
     _npcs = [
       for (final d in map.npcs) _Actor(d.x, d.y, d.dir, d.sprite, def: d),
     ];
@@ -202,6 +204,7 @@ class RpgGame extends FlameGame {
         _alertNpc = n;
         _alertTrainer = d;
         _alertTimer = 0.55;
+        AudioService.instance.sfx('sfx_alert.wav');
         return;
       }
     }
@@ -227,6 +230,7 @@ class RpgGame extends FlameGame {
 
   void _warpTo(String id, int x, int y, Dir d) {
     if (_transitioning) return;
+    AudioService.instance.sfx('sfx_warp.wav');
     _pendingWarp = () {
       _loadMap(id);
       _player

@@ -56,7 +56,8 @@ flutter build windows --release
 | Cancelar / Menu | X, Esc ou Backspace | Botão B |
 
 Nos desktops os controles de toque ficam ocultos; no Android aparecem automaticamente.
-Na tela inicial (e no menu de pausa) há a opção **TOQUE: SIM/NÃO** para alternar.
+Na tela inicial (e no menu de pausa) há as opções **TOQUE: SIM/NÃO** e **SOM: SIM/NÃO**
+(a preferência de som é salva no aparelho).
 
 ## Como jogar
 1. **Novo Jogo** → você acorda em casa. Vá à vila e entre no **Laboratório** (porta à direita).
@@ -72,10 +73,11 @@ Tipos: Fogo > Planta > Água > Fogo (2x de dano; o inverso 0.5x). Evolução no 
 ## Estrutura
 ```
 lib/game/   data.dart (tipos, golpes, espécies) · models.dart (criaturas, save) · battle.dart (motor de batalha)
-            maps.dart · input.dart · controller.dart · world_game.dart (Flame)
+            maps.dart · input.dart · controller.dart · world_game.dart (Flame) · audio.dart (BGM/SFX)
 lib/ui/     overlays Flutter: title, dialog, battle, pause, touch_controls
-tools/      generate_assets.py (Pillow) · setup_platforms.sh/.ps1
+tools/      generate_assets.py (Pillow) · generate_audio.py (chiptune) · setup_platforms.sh/.ps1
 assets/images/  tiles.png, chars/, creatures/, logo.png, icon.png
+assets/audio/   BGMs e efeitos sonoros originais (WAV gerado por script)
 assets/fonts/   Pixelify Sans (Regular/Bold) + licença OFL
 android/    projeto Android configurado (applicationId com.gpwebsolution.gpmon)
 test/       testes unitários da lógica (tipos, batalha, evolução, save)
@@ -84,6 +86,10 @@ test/       testes unitários da lógica (tipos, batalha, evolução, save)
 Para regenerar sprites e ícones: `pip install pillow && python3 tools/generate_assets.py`.
 O script usa `assets/images/gpmon1.png` (arte da marca) para recriar `logo.png`, `icon.png`
 e os ícones do Android quando presentes.
+
+Para regenerar a trilha e os efeitos (sem dependências externas): `python3 tools/generate_audio.py`.
+O script escreve os WAVs em `assets/audio/`; os nomes seguem `bgm_*.wav` (trilhas, em loop)
+e `sfx_*.wav` (efeitos).
 
 ## Problemas comuns
 - *"No such file ... windows/"* ou `linux/`: rode o passo 2 (`tools/setup_platforms.sh`).
