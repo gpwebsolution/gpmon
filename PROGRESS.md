@@ -1,5 +1,14 @@
 # GPMON — Progresso
 
+## F12 — T0: linha de base verde (concluída)
+
+- **O que fez**: conferiu o repositório limpo no commit `melhorando`; rodou
+  `flutter pub get`, `dart format .`, `flutter analyze` e `flutter test` antes
+  de qualquer mudança. Nenhum arquivo truncado ou JSON inválido encontrado.
+- **Teste**: `dart format .` sem mudanças; `flutter analyze` com
+  **No issues found**; `flutter test` com **121 testes** verdes.
+- **Pendência**: nenhuma; segue T1 (loja).
+
 ## F11 — T7: peso e emenda do áudio (concluída)
 
 - **O que fez**: SFX/cries a 16 kHz 16-bit; BGM WAV 22050 mono 8-bit
