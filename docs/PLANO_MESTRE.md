@@ -36,9 +36,9 @@ layout e 3 slots de save). F14-T0/T1 (fundo full-bleed e viewport imersivo em
 `BattleViewport`) e F15-T0/T1/T3/T5 (encontros raros pós-campeão, raridade por
 espécie, lendário Dracoluz e aviso "CRIATURA RARA!"), F15-T2 (encontros por
 raridade e `requiresBadges`), F16-T1 (Elite 4 + Campeão em dados/scripts) e
-F16-T2/T3 (mapa da Liga, portão por insígnias e sala do Campeão) estão prontos.
-Próxima tarefa = F16-T4/T5 (final real na vitória sobre o Campeão, Hall da Fama
-expandido e pós-jogo).
+F16-T2/T3 (mapa da Liga, portão por insígnias e sala do Campeão) e F16-T4/T5
+(final na vitória sobre o Campeão, Hall da Fama expandido e pós-jogo) estão
+prontos. Próxima tarefa = F15-T4 (variante rara "brilho" com SFX e paleta).
 ```
 
 Checklist de retomada rápida:
@@ -71,7 +71,7 @@ pixel art, áudio chiptune procedural, mapas estilo Tiled em JSON.
 | Scripts | 29 | inclui `league_gate`, `league_heal` e NPCs da Liga |
 | Áudio | 105 WAV / ~6,7 MB / 98 entradas | `assets/audio` + manifesto |
 | Sprites criatura | 44 PNG (22 frente + 22 costas) | `assets/images/creatures` |
-| Testes | 178 | `test/` |
+| Testes | 181 | `test/` |
 | Save | 3 slots, envelope `{savedAt,state}`, v1→v2 | `lib/game/save_storage.dart` |
 | Controles | teclado + D-Pad + A/B + START/SELECT (toque) | `lib/main.dart` |
 
@@ -105,8 +105,8 @@ docs/                        auditoria, manual, este plano
 | B2 | "Não tem controle START/SELECT de Game Boy" | `Btn` só tem `up/down/left/right/a/b`; `touch_controls.dart` só desenha D-Pad + A/B; `main.dart` mapeia só Z/Enter/Espaço e X/Esc. | `[x] V` F13-T2 |
 | B3 | "Não ouço áudio quando um Pokémon é encontrado" | `startWild()` chamava `sfx_encounter` e trocava a BGM na hora; agora há jingle + cry + flash antes da batalha. | `[x] V` F13-T3 |
 | B4 | "Batalha deve preencher a tela toda e ter áudio" | `BattleOverlay` desenha dentro de `GbScaled` 160×144; em telas grandes sobra moldura preta. F14-T0 cobriu a moldura com `battle_bg` full-bleed; falta o viewport imersivo real (F14-T1). | `[~]` F14-T0 feito / F14-T1 |
-| B5 | "Pokémon raros só aparecem depois das ligas" | F15-T0 adicionou `requiresFlag` e tabelas `rare_route1/2` liberadas pela flag `champion`; falta UI de aviso e raridade por espécie. | `[~]` F15-T0 feito / F15 |
-| B6 | "Faltam imagens no jogo, ligas, pokémons raros" | 22 espécies (inclui o lendário Dracoluz), 2 ginásios, raridade e raro pós-campeão; falta Elite 4/Campeão. | `[~]` F15 feito / F16 |
+| B5 | "Pokémon raros só aparecem depois das ligas" | `requiresFlag`/`requiresBadges`, tabelas `rare_route1/2` e raridade por espécie; raros/lendário liberados por `champion` e aviso "CRIATURA RARA!" na intro. | `[x] V` F15/F16 |
+| B6 | "Faltam imagens no jogo, ligas, pokémons raros" | 22 espécies (inclui o lendário Dracoluz), 2 ginásios, Elite 4 + Campeão, raridade e raro pós-campeão. | `[x] V` F15/F16 |
 | B7 | "Áudios/animações nível muito superior" | Mixagem e animações são procedurais boas, mas curtas; falta camada de polimento (cries únicos por espécie, transições, reverb fake, camadas). | `[ ]` F17/F18 |
 
 ### 2.2 Dívidas técnicas observadas no código
@@ -311,8 +311,22 @@ Objetivo: raros só após as ligas, como no Red.
     insígnias). O guarda da Liga roda o script por interação.
   - **Aceite:** sem as 2 insígnias o portão não abre; com elas, a Liga fica
     acessível.
-- [ ] **F16-T4** — Hall da Fama expandido + times salvos.
-- [ ] **F16-T5** — Pós-jogo: encontros raros liberados, rematches, lendário.
+- [x] V **F16-T4** — Hall da Fama expandido + times salvos.
+  - **Feito:** o gatilho do final saiu de "2 insígnias" para a vitória sobre o
+    `champion` (`finishLeague`, idempotente por `ending`), que grava a flag
+    `champion` e um Hall com nome, data, tempo, insígnias e equipe com
+    espécie/nível. `EndingOverlay` lê o formato novo e o antigo (lista de ids) e
+    mostra nível/data; créditos exibem o Campeão e a data.
+  - **Arquivos:** `lib/game/controller.dart`, `lib/ui/ending_overlay.dart`,
+    `test/ending_test.dart`.
+- [x] V **F16-T5** — Pós-jogo: encontros raros liberados, rematches, lendário.
+  - **Feito:** `champion` só nasce do Campeão (raros/lendário continuam
+    liberados por ele); saves antigos com `champion` seguem válidos. O script
+    `npc_champion` oferece revanche opcional após a vitória; `finishLeague` não
+    duplica o Hall em revanches.
+  - **Teste:** `finishLeague` idempotente e Hall rico; save antigo com
+    `champion`/Hall legado carrega e libera raros; script do Campeão tem batalha
+    inicial + revanche. `flutter test` → 181.
 
 ### FASE 17 — Animações nível superior (P1)
 - [ ] **F17-T1** — Transições de batalha por contexto com flash/jingle/cry.
@@ -469,6 +483,10 @@ Toda tarefa só fecha quando:
   Áudio em 98 entradas; `flutter test` → 164.
 - **2026-12-06 — Docs (V)** — Criados `docs/PLANO_MESTRE.md` e
   `docs/PROMPT_APK.md`; plano fase-a-fase com checkpoints.
+- **2026-12-06 — F16-T4/T5 (V)** — final movido para a vitória sobre o
+  `champion` (`finishLeague` idempotente), Hall da Fama com data/tempo e equipe
+  (espécie/nível), créditos com Campeão/data, revanche opcional e saves antigos
+  compatíveis. `flutter test` → 181.
 - **2026-12-06 — F16-T2/T3 (V)** — 6 mapas da Liga via `build_maps.py`
   (portão, 4 salas e sala do Campeão), warps bidirecionais, cura por sala e
   portão `ifBadge`/`league_open`. `flutter test` → 178.
@@ -495,5 +513,5 @@ Toda tarefa só fecha quando:
 ```text
 GPMON. Leia docs/PLANO_MESTRE.md e PROGRESS.md. Siga a primeira tarefa `[ ]`
 da fase mais baixa. Faça só ela, teste (format/analyze/test), marque `[x] V`
-e registre no PROGRESS.md. Próxima prevista: F14-T1 (batalha em tela cheia).
+e registre no PROGRESS.md. Próxima prevista: F15-T4 (variante rara "brilho").
 ```

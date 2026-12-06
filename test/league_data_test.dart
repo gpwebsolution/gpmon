@@ -54,6 +54,26 @@ void main() {
     expect(check.elseCommands, isNotEmpty);
   });
 
+  test('script do Campeão oferece batalha inicial e revanche', () {
+    final script = Scripts.engine.get('npc_champion')!;
+    final battles = <String>[];
+    void walk(List<ScriptCommand> commands) {
+      for (final c in commands) {
+        if (c.cmd == 'battle') {
+          battles.add(c.args['trainer']?.toString() ?? '');
+        }
+        walk(c.thenCommands);
+        walk(c.elseCommands);
+        for (final o in c.options) {
+          walk(o.commands);
+        }
+      }
+    }
+
+    walk(script.commands);
+    expect(battles, ['champion', 'champion']);
+  });
+
   test('todo comando battle dos scripts aponta para treinador existente', () {
     void walk(List<ScriptCommand> commands) {
       for (final c in commands) {

@@ -72,9 +72,11 @@ progresso.
 5. Treinadores te desafiam ao ver você (Davi, Caio) e o **Líder Rocha** guarda o fim da rota.
 6. Siga pela **Rota 2** até a **Cidade Brisa**; compre TMs na praça e desafie o
    **Ginásio Brisa** (Líder Maré) depois de vencer o **Líder Rocha**.
-7. Com as duas insígnias, o **Hall da Fama** e os **créditos** são exibidos.
-8. **Centro de Cura** (vila, porta embaixo à esquerda): fale com a enfermeira. Se todas as criaturas desmaiarem, você volta para lá.
-9. **Menu (X/Esc)**: ver o time, usar Poções, ensinar TMs, **Salvar**, alternar toque, voltar ao título.
+7. Com as duas insígnias, o portão da **Liga** ao norte da Cidade Brisa abre:
+   vença os 4 **Elites** e o **Campeão** para ver o **Hall da Fama** e os **créditos**.
+8. No pós-jogo, criaturas raras/lendário aparecem e o Campeão aceita **revanche**.
+9. **Centro de Cura** (vila, porta embaixo à esquerda): fale com a enfermeira. Se todas as criaturas desmaiarem, você volta para lá.
+10. **Menu (X/Esc)**: ver o time, usar Poções, ensinar TMs, **Salvar**, alternar toque, voltar ao título.
 
 Tipos: Fogo > Planta > Água > Fogo (2x de dano; o inverso 0.5x). Iniciais evoluem
 no nível 12 e ganham a terceira forma no nível 32; outras linhas evoluem em níveis próprios.

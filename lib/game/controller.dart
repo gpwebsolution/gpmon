@@ -698,7 +698,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
           } else if (trainerId == 'lider2') {
             state.setBadge(1);
           }
-          _maybeFinish();
+          if (trainerId == 'champion') finishLeague();
           state.addMoney(trainer.strongestLevel * trainer.moneyBonus);
           if (!scripted && npc != null && npc.afterLines.isNotEmpty) {
             showDialog(npc.afterLines);
@@ -742,26 +742,43 @@ class GameController extends ChangeNotifier implements ScriptHost {
     return result;
   }
 
-  void _maybeFinish() {
-    if (!state.hasBadge(0) || !state.hasBadge(1)) return;
+  /// Encerra a jornada após a vitória sobre o Campeão da Liga.
+  ///
+  /// Idempotente: a flag `ending` impede duplicar o Hall da Fama em revanches.
+  /// Saves antigos que já têm `champion` continuam válidos (raros liberados).
+  void finishLeague() {
     if (state.flags.contains('ending')) return;
     state.flags
       ..add('champion')
       ..add('ending');
-    state.hallOfFame.add({
-      'name': state.playerName,
-      'team': [for (final c in state.team) c.speciesId],
-      'badges': state.badges,
-      'time':
-          '${(state.playTimeSeconds ~/ 3600).toString().padLeft(2, '0')}:${((state.playTimeSeconds % 3600) ~/ 60).toString().padLeft(2, '0')}',
-    });
+    state.hallOfFame.add(_hallEntry());
     showDialog(
       [
-        'Você venceu os dois ginásios!',
-        'Uma nova lenda nasce em GPMON.',
+        'Você venceu o Campeão da Liga GPMON!',
+        'Uma nova lenda nasce hoje.',
       ],
       onDone: openEnding,
     );
+  }
+
+  Map<String, dynamic> _hallEntry() {
+    final now = DateTime.now();
+    final date = '${now.year.toString().padLeft(4, '0')}-'
+        '${now.month.toString().padLeft(2, '0')}-'
+        '${now.day.toString().padLeft(2, '0')}';
+    final time =
+        '${(state.playTimeSeconds ~/ 3600).toString().padLeft(2, '0')}:'
+        '${((state.playTimeSeconds % 3600) ~/ 60).toString().padLeft(2, '0')}';
+    return {
+      'name': state.playerName,
+      'team': [
+        for (final c in state.team)
+          {'species': c.speciesId, 'name': c.name, 'level': c.level}
+      ],
+      'badges': state.badgeCount,
+      'time': time,
+      'date': date,
+    };
   }
 
   void openEnding() {

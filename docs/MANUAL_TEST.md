@@ -11,9 +11,10 @@ OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
    Shift = SELECT; Enter confirma (não abre o menu).
 3. No título, CONTINUAR abre os 3 slots com nome/tempo/insígnias; A carrega,
    B volta e slot vazio mostra erro.
-4. **Hoje** o Hall da Fama/créditos abre ao vencer os dois líderes (Rocha e
-   Maré) e grava a flag `champion`; a migração de saves antigos com a flag deve
-   continuar carregando. (A Liga/Elite/Campeão entra na F16 e moverá o gatilho.)
+4. O Hall da Fama/créditos abre **só ao vencer o Campeão da Liga** e grava a
+   flag `champion`; a migração de saves antigos com a flag (e Hall no formato
+   antigo) deve continuar carregando. Vencer os dois líderes apenas libera o
+   portão da Liga.
 5. Encontro raro: antes da flag `champion` nenhum "CRIATURA RARA!" aparece;
    depois, a mensagem surge na intro e a espécie entra no GPDex.
 
@@ -48,4 +49,9 @@ OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
 1. Atravesse a Rota 1 para a Rota 2 e confirme encontros com Faísca/Pipiu/Pedrita/Floco.
 2. Vença o Treinador Bento e os treinadores do Ginásio Brisa.
 3. Vença os dois líderes (Rocha e Maré): as insígnias aparecem no save e o
-   Hall da Fama/créditos abre após a mensagem final; A avança e B volta.
+   portão da Liga ao norte da Cidade Brisa abre.
+4. Na Liga, vença os 4 **Elites** e o **Campeão**: o **Hall da Fama** (nome,
+   data, tempo, insígnias e time com níveis) e os **créditos** abrem ao final;
+   A avança e B volta.
+5. Pós-jogo: criaturas raras/lendário aparecem na grama e o Campeão oferece
+   **revanche**; o Hall não duplica.

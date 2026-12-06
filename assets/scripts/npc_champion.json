@@ -11,6 +11,34 @@
             "Incrível... Uma nova lenda nasceu hoje!",
             "O Hall da Fama é seu."
           ]
+        },
+        {
+          "cmd": "choice",
+          "text": [
+            "Deseja uma revanche contra o Campeão?"
+          ],
+          "options": [
+            {
+              "label": "SIM",
+              "commands": [
+                {
+                  "cmd": "battle",
+                  "trainer": "champion"
+                }
+              ]
+            },
+            {
+              "label": "NÃO",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Até a próxima, desafiante!"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "else": [

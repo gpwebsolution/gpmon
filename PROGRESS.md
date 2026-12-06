@@ -1,9 +1,21 @@
 # GPMON — Progresso
 
-> **Próxima: F16-T4/T5** — mover o gatilho do final de "2 insígnias" para a
-> vitória sobre o Campeão (setando `champion` ali, compatível com saves), ampliar
-> o Hall da Fama (nível/espécie/data), créditos e pós-jogo (raros/lendário e
-> rematch). Teste de scripts até `champion` + migração de save.
+> **Próxima: F15-T4** — variante rara "brilho" com paleta em runtime e SFX
+> próprio, sem estourar o teto de áudio (6,76 MB / 7 MB).
+
+## F16 — T4/T5: final real, Hall da Fama e pós-jogo (concluída)
+
+- **O que fez**: o final deixou de disparar com 2 insígnias e agora acontece só
+  ao vencer o `champion` (`finishLeague`, idempotente por `ending`). Ele grava a
+  flag `champion`, um Hall da Fama com nome/data/tempo/insígnias e a equipe com
+  espécie/nível, e abre Hall + créditos. `EndingOverlay` lê o formato novo e o
+  legado (lista de ids); os créditos mostram Campeão e data. O script
+  `npc_champion` ganhou revanche opcional. Saves antigos com `champion` seguem
+  carregando e com raros/lendário liberados.
+- **Teste**: `finishLeague` idempotente e Hall rico; save antigo com
+  `champion`/Hall legado carrega e libera raros; script do Campeão tem batalha
+  inicial + revanche. `flutter analyze` limpo; **181 testes** verdes.
+- **Pendência**: nenhuma nesta frente; próxima é F15-T4 (brilho).
 
 ## F16 — T2/T3: mapa da Liga, portão e sala do Campeão (concluída)
 
@@ -16,7 +28,7 @@
 - **Teste**: `test/map_warps_test.dart` percorre todos os warps (destino válido,
   não sólido e retorno) e confere a cadeia da Liga; `data_test` atualizado para
   15 mapas; `flutter analyze` limpo; **178 testes** verdes.
-- **Pendência**: gatilho do final ainda é 2 insígnias (corrigir em F16-T4/T5).
+- **Pendência**: resolvida em F16-T4/T5 (final agora exige o Campeão).
 
 ## F16 — T1: estrutura da Liga em dados (concluída)
 

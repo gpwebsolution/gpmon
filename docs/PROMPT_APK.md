@@ -26,7 +26,7 @@ REGRAS DE TRABALHO (não negociáveis)
 2. Antes de concluir: `dart format .`, `flutter analyze`, `flutter test` — tudo
    verde. Nunca deixe a linha de base vermelha.
 3. Marque `[x] V` no PLANO_MESTRE e registre a tarefa em PROGRESS.md.
-4. Não quebre saves (v1->v2, 3 slots) nem os 178 testes existentes.
+4. Não quebre saves (v1->v2, 3 slots) nem os 181 testes existentes.
 5. Animações de UI só com FrameClock/Timeline; proibido Future.delayed/DateTime.now
    em lib/ui.
 6. Nada de copiar assets/nomes/músicas de Pokémon. Só inspiração de mecânica.
