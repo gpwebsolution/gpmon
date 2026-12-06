@@ -1,5 +1,10 @@
 # GPMON — Progresso
 
+> **Próxima: F16-T1** — criar Elite 4 + Campeão em `assets/data/trainers.json`
+> (times escalonados acima do `lider2`), scripts em `assets/scripts/` e teste de
+> dados que resolva treinador/espécie/golpe/script. Depois F16-T2/T3
+> (mapa da Liga + portão por insígnias).
+
 ## F15 — T2: encontros por raridade e insígnias (concluída)
 
 - **O que fez**: `EncounterTable` ganhou `requiresBadges` (mínimo de insígnias)
