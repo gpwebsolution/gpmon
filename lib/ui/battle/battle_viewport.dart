@@ -7,14 +7,28 @@ import '../gb.dart';
 /// nítidos) e o fundo `battle_bg` cobre toda a área restante em retrato e
 /// paisagem, eliminando a moldura preta. Fora do modo imersivo o comportamento
 /// é idêntico ao antigo [GbScaled].
+const Map<String, String> _battleBgAssets = {
+  'grass': 'assets/images/battle_bg_grass.png',
+  'water': 'assets/images/battle_bg_water.png',
+  'cave': 'assets/images/battle_bg_cave.png',
+  'gym': 'assets/images/battle_bg_gym.png',
+};
+
+/// Caminho do fundo de batalha para um contexto (`grass`, `water`, `cave`,
+/// `gym`), com fallback para grama.
+String battleBgAsset(String key) =>
+    _battleBgAssets[key] ?? _battleBgAssets['grass']!;
+
 class BattleViewport extends StatelessWidget {
   final Widget child;
   final bool immersive;
+  final String background;
 
   const BattleViewport({
     super.key,
     required this.child,
     this.immersive = true,
+    this.background = 'grass',
   });
 
   @override
@@ -23,11 +37,11 @@ class BattleViewport extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const DecoratedBox(
+        DecoratedBox(
           decoration: BoxDecoration(
-            color: Color(0xFF071120),
+            color: const Color(0xFF071120),
             image: DecorationImage(
-              image: AssetImage('assets/images/battle_bg.png'),
+              image: AssetImage(battleBgAsset(background)),
               fit: BoxFit.cover,
               filterQuality: FilterQuality.none,
             ),

@@ -19,6 +19,10 @@
     {
       "name": "bgm",
       "value": "bgm_center.wav"
+    },
+    {
+      "name": "battleBg",
+      "value": "grass"
     }
   ],
   "tilesets": [

@@ -1,7 +1,20 @@
 # GPMON — Progresso
 
-> **Próxima: F14-T2** — fundo de batalha por bioma/contexto (grama, água,
-> caverna, ginásio), mantendo a cena 160×144 nítida sobre o viewport imersivo.
+> **Próxima: F14-T3** — moldura/parallax leve e som ambiente por contexto,
+> mantendo a cena 160×144 e o fundo imersivo.
+
+## F14 — T2: fundo de batalha por contexto (concluída)
+
+- **O que fez**: `tools/generate_assets.py` passou a gerar 4 fundos (grama,
+  água, caverna, ginásio) com paletas/detalhes por tema. O `build_maps.py`
+  grava `battleBg` em cada mapa; `MapDef`/loader expõem o valor, `Battle`
+  carrega o contexto e `BattleViewport`/`BattleOverlay` usam o asset no
+  full-bleed e na cena 160×144, com fallback para grama. Rota 2 = água,
+  ginásio/Liga = ginásio, Elite 4/Campeão = caverna.
+- **Teste**: todo mapa tem `battleBg` válido e asset existente; `battleBgAsset`
+  cobre os 4 temas e faz fallback; batalha carrega o contexto. `flutter
+  analyze` limpo; **187 testes** verdes.
+- **Pendência**: nenhuma; próxima é F14-T3 (moldura/parallax e ambiente).
 
 ## F15 — T4: variante rara "brilho" com paleta e SFX (concluída)
 

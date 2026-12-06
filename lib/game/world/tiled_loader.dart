@@ -253,6 +253,7 @@ class TiledMapLoader {
       encounterId: mapProps['encounterId']?.toString(),
       rareEncounterId: mapProps['rareEncounterId']?.toString(),
       bgm: bgm,
+      battleBg: mapProps['battleBg']?.toString() ?? 'grass',
       properties: mapProps,
     );
   }

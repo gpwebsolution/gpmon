@@ -19,6 +19,10 @@
     {
       "name": "bgm",
       "value": "bgm_battle_leader.wav"
+    },
+    {
+      "name": "battleBg",
+      "value": "cave"
     }
   ],
   "tilesets": [

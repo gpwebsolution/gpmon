@@ -21,6 +21,10 @@
       "value": "bgm_route.wav"
     },
     {
+      "name": "battleBg",
+      "value": "water"
+    },
+    {
       "name": "wildPool",
       "value": [
         "faisca",

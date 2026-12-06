@@ -330,6 +330,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
       isTrainer: true,
       trainerName: trainer.name,
       trainerSprite: trainer.sprite,
+      battleBg: _battleBgKey(),
       rng: _rng,
     ));
     final result = await _battleCompleter!.future;
@@ -574,6 +575,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
       enemyTeam: [Creature.create(species, level, rng: _rng, shiny: shiny)],
       state: state,
       rareWild: rareWild,
+      battleBg: m.battleBg,
       rng: _rng,
     );
     final g = game;
@@ -616,9 +618,15 @@ class GameController extends ChangeNotifier implements ScriptHost {
         isTrainer: true,
         trainerName: trainer.name,
         trainerSprite: trainer.sprite,
+        battleBg: _battleBgKey(),
         rng: _rng,
       ));
     });
+  }
+
+  String _battleBgKey() {
+    if (!Maps.isLoaded) return 'grass';
+    return Maps.all[state.mapId]?.battleBg ?? 'grass';
   }
 
   void _registerTrainerSeen(TrainerDef trainer) {

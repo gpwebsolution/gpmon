@@ -64,6 +64,10 @@ void main() {
     expect(ev.where((e) => e.kind == EvKind.sendOut).length, 2);
   });
 
+  test('batalha carrega o contexto de fundo do mapa', () {
+    expect(_battle().battleBg, 'grass');
+  });
+
   test('encontro brilhante emite evento shiny e anuncia', () {
     final ev = _battle(shiny: true).start();
     final shinyIdx = ev.indexWhere((e) => e.kind == EvKind.shiny);

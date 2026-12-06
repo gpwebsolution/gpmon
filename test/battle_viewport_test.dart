@@ -26,6 +26,14 @@ Battle _battle(GameController ctrl) {
 }
 
 void main() {
+  test('battleBgAsset cobre os contextos e cai em grama', () {
+    expect(battleBgAsset('grass'), 'assets/images/battle_bg_grass.png');
+    expect(battleBgAsset('water'), 'assets/images/battle_bg_water.png');
+    expect(battleBgAsset('cave'), 'assets/images/battle_bg_cave.png');
+    expect(battleBgAsset('gym'), 'assets/images/battle_bg_gym.png');
+    expect(battleBgAsset('desconhecido'), 'assets/images/battle_bg_grass.png');
+  });
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await Data.load();

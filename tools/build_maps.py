@@ -23,11 +23,13 @@ def grid(width, height, fill='.', border='T', features=None):
     return [''.join(row) for row in g]
 
 
-def league_room(name, bottom_map, top_map, trainer_id, display, script):
+def league_room(name, bottom_map, top_map, trainer_id, display, script,
+                battle_bg='gym'):
     """Sala padrão da Liga: portas ao sul/norte, Elite e atendente de cura."""
     return {
         'name': name,
         'bgm': 'bgm_battle_leader.wav',
+        'battleBg': battle_bg,
         'rows': grid(12, 10, fill='.', border='W', features={
             (5, 0): 'D', (6, 0): 'D', (5, 9): 'D', (6, 9): 'D',
             (5, 3): 'r', (6, 3): 'r',
@@ -215,6 +217,7 @@ MAPS = {
     'route2': {
         'name': 'Rota 2',
         'bgm': 'bgm_route.wav',
+        'battleBg': 'water',
         'wildPool': ['faisca', 'pipiu', 'pedrita', 'floco'],
         'wildMin': 5,
         'wildMax': 8,
@@ -278,6 +281,7 @@ MAPS = {
     'gym': {
         'name': 'Ginásio Brisa',
         'bgm': 'bgm_battle_leader.wav',
+        'battleBg': 'gym',
         'rows': grid(9, 12, fill='.', border='W', features={
             (4, 11): 'D',
             (2, 4): 'R', (6, 4): 'R', (2, 8): 'R', (6, 8): 'R',
@@ -296,6 +300,7 @@ MAPS = {
     'league_gate': {
         'name': 'Liga GPMON - Portão',
         'bgm': 'bgm_battle_leader.wav',
+        'battleBg': 'gym',
         'rows': grid(12, 10, fill='.', border='W', features={
             (5, 0): 'D', (6, 0): 'D', (5, 9): 'D', (6, 9): 'D',
             (4, 4): 'r', (7, 4): 'r',
@@ -327,10 +332,11 @@ MAPS = {
         'elite3', 'Elite Vendaval', 'npc_elite3'),
     'league_elite4': league_room(
         'Liga GPMON - Elite Muralha', 'league_elite3', 'champion_room',
-        'elite4', 'Elite Muralha', 'npc_elite4'),
+        'elite4', 'Elite Muralha', 'npc_elite4', battle_bg='cave'),
     'champion_room': {
         'name': 'Liga GPMON - Sala do Campeão',
         'bgm': 'bgm_battle_leader.wav',
+        'battleBg': 'cave',
         'rows': grid(14, 11, fill='.', border='W', features={
             (5, 10): 'D', (6, 10): 'D',
             (6, 3): 'r', (7, 3): 'r',
@@ -405,7 +411,8 @@ def build_map(map_id, spec):
                         'x': x, 'y': y, 'width': 1, 'height': 1,
                         'properties': props})
 
-    map_props = [prop('displayName', spec['name']), prop('bgm', spec['bgm'])]
+    map_props = [prop('displayName', spec['name']), prop('bgm', spec['bgm']),
+                 prop('battleBg', spec.get('battleBg', 'grass'))]
     if spec.get('wildPool'):
         map_props.append(prop('wildPool', spec['wildPool']))
         map_props.append(prop('wildMin', spec['wildMin']))

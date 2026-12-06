@@ -82,6 +82,8 @@ Tipos: Fogo > Planta > Água > Fogo (2x de dano; o inverso 0.5x). Iniciais evolu
 no nível 12 e ganham a terceira forma no nível 32; outras linhas evoluem em níveis próprios.
 
 ## Batalha fiel ao Red
+- **Fundo por contexto**: grama, água, caverna e ginásio/Liga usam fundos
+  próprios (`assets/images/battle_bg_*.png`), cobrindo a tela sem moldura preta.
 - **Ritmo**: texto do golpe antes da animação; crítico e efetividade depois da
   barra de HP; status/atributos em seguida. Tudo em frames de 60 FPS.
 - **Animações declarativas**: `assets/data/move_anims.json` descreve cada golpe

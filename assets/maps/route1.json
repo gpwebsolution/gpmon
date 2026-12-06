@@ -21,6 +21,10 @@
       "value": "bgm_route.wav"
     },
     {
+      "name": "battleBg",
+      "value": "grass"
+    },
+    {
       "name": "wildPool",
       "value": [
         "folhinha",

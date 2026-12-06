@@ -37,9 +37,10 @@ layout e 3 slots de save). F14-T0/T1 (fundo full-bleed e viewport imersivo em
 espécie, lendário Dracoluz e aviso "CRIATURA RARA!"), F15-T2 (encontros por
 raridade e `requiresBadges`), F16-T1 (Elite 4 + Campeão em dados/scripts) e
 F16-T2/T3 (mapa da Liga, portão por insígnias e sala do Campeão), F16-T4/T5
-(final na vitória sobre o Campeão, Hall da Fama expandido e pós-jogo) e F15-T4
-(variante rara "brilho" com paleta em runtime e SFX próprio) estão prontos.
-Próxima tarefa = F14-T2 (fundo de batalha por bioma/contexto).
+(final na vitória sobre o Campeão, Hall da Fama expandido e pós-jogo), F15-T4
+(variante rara "brilho" com paleta em runtime e SFX próprio) e F14-T2 (fundo de
+batalha por contexto) estão prontos. Próxima tarefa = F14-T3 (moldura/parallax
+leve e som ambiente por contexto).
 ```
 
 Checklist de retomada rápida:
@@ -72,7 +73,8 @@ pixel art, áudio chiptune procedural, mapas estilo Tiled em JSON.
 | Scripts | 29 | inclui `league_gate`, `league_heal` e NPCs da Liga |
 | Áudio | 106 WAV / ~6,78 MB / 99 entradas | `assets/audio` + manifesto |
 | Sprites criatura | 44 PNG (22 frente + 22 costas) | `assets/images/creatures` |
-| Testes | 184 | `test/` |
+| Fundos de batalha | 4 (grama, água, caverna, ginásio) | `assets/images/battle_bg_*.png` |
+| Testes | 187 | `test/` |
 | Save | 3 slots, envelope `{savedAt,state}`, v1→v2 | `lib/game/save_storage.dart` |
 | Controles | teclado + D-Pad + A/B + START/SELECT (toque) | `lib/main.dart` |
 
@@ -222,7 +224,24 @@ Objetivo: batalha preenchendo a tela toda, como pedido.
     `lib/main.dart`, `test/battle_viewport_test.dart`.
   - **Teste:** widget em 360×800, 800×360 e 1280×720 sem overflow; suíte → 167.
   - **Aceite:** em celular a batalha ocupa a tela; nada cortado; texto legível.
-- [ ] **F14-T2** — Fundo de batalha por bioma/contexto (grama, água, caverna, ginásio).
+- [x] V **F14-T2** — Fundo de batalha por bioma/contexto (grama, água, caverna, ginásio).
+  - **Feito:** `tools/generate_assets.py` gera 4 fundos (grama, água, caverna,
+    ginásio) a partir do mesmo desenho com paletas e detalhes por tema. Cada
+    mapa ganhou a propriedade `battleBg` no `build_maps.py`; `MapDef`/loader
+    expõem o valor, `Battle.battleBg` carrega o contexto e o
+    `BattleViewport`/`BattleOverlay` usam o asset certo no full-bleed e na cena
+    160×144 (fallback grama). Rota 2 = água, ginásio/Liga = ginásio, Elite 4 e
+    sala do Campeão = caverna.
+  - **Arquivos:** `tools/generate_assets.py`, `tools/build_maps.py`,
+    `assets/maps/*.json` (regenerados), `lib/game/world/map_models.dart`,
+    `lib/game/world/tiled_loader.dart`, `lib/game/battle.dart`,
+    `lib/game/controller.dart`, `lib/ui/battle/battle_viewport.dart`,
+    `lib/ui/battle_overlay.dart`.
+  - **Teste:** todo mapa tem `battleBg` válido e asset existente; Rota 2/Ginásio/
+    Campeão conferidos; `battleBgAsset` cobre os 4 temas e faz fallback;
+    batalha carrega o contexto. `flutter test` → 187.
+  - **Aceite:** batalhas usam fundo coerente com o mapa/contexto, sem moldura
+    preta e com pixel nítido.
 - [ ] **F14-T3** — Moldura/parallax leve e som ambiente por contexto.
 - [ ] **F14-T4** — Barra de "vs treinador" com sprite grande e nome.
 
@@ -498,6 +517,10 @@ Toda tarefa só fecha quando:
   Áudio em 98 entradas; `flutter test` → 164.
 - **2026-12-06 — Docs (V)** — Criados `docs/PLANO_MESTRE.md` e
   `docs/PROMPT_APK.md`; plano fase-a-fase com checkpoints.
+- **2026-12-06 — F14-T2 (V)** — 4 fundos de batalha por contexto (grama,
+  água, caverna, ginásio) via `generate_assets.py`; propriedade `battleBg` nos
+  mapas, `Battle.battleBg` e viewport/cena usando o asset do contexto.
+  `flutter test` → 187.
 - **2026-12-06 — F15-T4 (V)** — variante rara "brilho" com paleta em runtime
   (`PixelImage.shiny`), evento `EvKind.shiny`, flash e SFX `sfx_shiny`; sprite
   alternativo no time/PC. Áudio em 99 entradas/106 WAVs (~6,78 MB).
@@ -532,5 +555,5 @@ Toda tarefa só fecha quando:
 ```text
 GPMON. Leia docs/PLANO_MESTRE.md e PROGRESS.md. Siga a primeira tarefa `[ ]`
 da fase mais baixa. Faça só ela, teste (format/analyze/test), marque `[x] V`
-e registre no PROGRESS.md. Próxima prevista: F14-T2 (fundo de batalha por bioma).
+e registre no PROGRESS.md. Próxima prevista: F14-T3 (moldura/parallax e ambiente).
 ```

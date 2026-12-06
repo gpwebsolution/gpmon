@@ -41,6 +41,8 @@ OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
 2. Suba de nível com 4 golpes: escolha esquecer um e confirme a troca na tela de time.
 3. Captura: esfera fecha, balança 3×, clique e mensagem; falha quebra a esfera.
 4. Centro de Cura: a enfermeira cura e a máquina acende as 6 esferas com `jingle_heal`.
+5. Fundo de batalha: Rota 1/vila = grama, Rota 2 = água, ginásio/Liga = ginásio,
+   Elite 4/Campeão = caverna; o fundo cobre a tela sem moldura preta.
 
 ## 9. Loja, PC, GPDex e TMs
 1. Fale com o Lojista na vila: compre Poção, Super Poção e Esfera; confira o teto de 99.

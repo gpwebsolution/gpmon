@@ -1495,6 +1495,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
         _phase == _Phase.forced ||
         _phase == _Phase.bagTarget;
     return BattleViewport(
+      background: b.battleBg,
       child: FxLayer(
         clock: _clock,
         controller: _fx,
@@ -1507,7 +1508,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
               width: Gb.screenW,
               height: 98,
               child: Image.asset(
-                'assets/images/battle_bg.png',
+                battleBgAsset(b.battleBg),
                 width: Gb.screenW,
                 height: 98,
                 fit: BoxFit.fill,

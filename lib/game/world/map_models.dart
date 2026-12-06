@@ -131,6 +131,9 @@ class MapDef {
   final String? encounterId;
   final String? rareEncounterId;
   final String bgm;
+
+  /// Contexto visual da batalha: grass, water, cave ou gym.
+  final String battleBg;
   final Map<String, dynamic> properties;
 
   const MapDef({
@@ -154,6 +157,7 @@ class MapDef {
     this.encounterId,
     this.rareEncounterId,
     this.bgm = 'bgm_world',
+    this.battleBg = 'grass',
     this.properties = const {},
   });
 

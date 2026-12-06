@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/data.dart';
 import 'package:gpmon/game/maps.dart';
@@ -26,6 +28,18 @@ void main() {
             reason: 'sem retorno ${w.toMap} -> ${map.id}');
       }
     }
+  });
+
+  test('todo mapa tem battleBg válido e asset correspondente', () {
+    const valid = {'grass', 'water', 'cave', 'gym'};
+    for (final map in Maps.all.values) {
+      expect(valid, contains(map.battleBg), reason: map.id);
+      final asset = 'assets/images/battle_bg_${map.battleBg}.png';
+      expect(File(asset).existsSync(), isTrue, reason: asset);
+    }
+    expect(Maps.get('route2').battleBg, 'water');
+    expect(Maps.get('gym').battleBg, 'gym');
+    expect(Maps.get('champion_room').battleBg, 'cave');
   });
 
   test('Liga tem portão, quatro salas e sala do campeão ligados', () {

@@ -582,30 +582,68 @@ potion().save(os.path.join(OUT, 'potion.png'))
 
 
 # --------------------------------------------------------------- CENARIOS
-def battle_bg():
+def battle_bg(theme='grass'):
+    themes = {
+        'grass': {
+            'top': '#fdfae8', 'bot': '#e9f0c8', 'ground': '#e4edc4',
+            'hills': ['#d3e4a4', '#c9dd98', '#d3e4a4'],
+            'rim': '#3a5a28', 'plat': '#a8d080', 'plat2': '#c8e8a0',
+            'speck': ['#5a8a3a', '#8ec66e'],
+        },
+        'water': {
+            'top': '#eaf9ff', 'bot': '#b8e0f8', 'ground': '#a8d8f0',
+            'hills': ['#90c8e8', '#78b8e0', '#90c8e8'],
+            'rim': '#1c4fb0', 'plat': '#60b8e8', 'plat2': '#a8e0f8',
+            'speck': ['#2c78b8', '#60c0f0'],
+        },
+        'cave': {
+            'top': '#2a2028', 'bot': '#4a3a30', 'ground': '#3a3028',
+            'hills': ['#4a3a32', '#3a2e28', '#4a3a32'],
+            'rim': '#1a1410', 'plat': '#6a5a48', 'plat2': '#8a7a60',
+            'speck': ['#5a4a3a', '#7a6a50'],
+        },
+        'gym': {
+            'top': '#e8e0f0', 'bot': '#c8c0d8', 'ground': '#b8b0c8',
+            'hills': ['#a8a0b8', '#9890a8', '#a8a0b8'],
+            'rim': '#302840', 'plat': '#807898', 'plat2': '#a8a0b8',
+            'speck': ['#605870', '#8878a0'],
+        },
+    }
+    p = themes.get(theme, themes['grass'])
     im = canvas(160, 98)
     b = Brush(im)
-    top = rgba('#fdfae8')
-    bot = rgba('#e9f0c8')
+    top = rgba(p['top'])
+    bot = rgba(p['bot'])
     for y in range(60):
         t = y / 59.0
         c = tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)) + (255,)
         b.d.line([(0, y), (159, y)], fill=c)
-    b.rect(0, 60, 159, 97, '#e4edc4')
-    b.ell(-20, 52, 60, 92, '#d3e4a4')
-    b.ell(50, 50, 130, 94, '#c9dd98')
-    b.ell(110, 54, 190, 94, '#d3e4a4')
+    b.rect(0, 60, 159, 97, p['ground'])
+    b.ell(-20, 52, 60, 92, p['hills'][0])
+    b.ell(50, 50, 130, 94, p['hills'][1])
+    b.ell(110, 54, 190, 94, p['hills'][2])
     # plataforma inimiga
-    b.ell(94, 57, 154, 73, '#3a5a28')
-    b.ell(95, 58, 153, 72, '#a8d080')
-    b.ell(100, 60, 148, 69, '#c8e8a0')
+    b.ell(94, 57, 154, 73, p['rim'])
+    b.ell(95, 58, 153, 72, p['plat'])
+    b.ell(100, 60, 148, 69, p['plat2'])
     # plataforma do jogador
-    b.ell(0, 86, 72, 104, '#3a5a28')
-    b.ell(1, 87, 71, 101, '#a8d080')
-    b.ell(7, 90, 65, 98, '#c8e8a0')
+    b.ell(0, 86, 72, 104, p['rim'])
+    b.ell(1, 87, 71, 101, p['plat'])
+    b.ell(7, 90, 65, 98, p['plat2'])
     for (x, y) in [(12, 76), (30, 70), (58, 80), (130, 78), (150, 84), (84, 86)]:
-        b.px(x, y, '#5a8a3a')
-        b.px(x + 1, y, '#8ec66e')
+        b.px(x, y, p['speck'][0])
+        b.px(x + 1, y, p['speck'][1])
+    if theme == 'water':
+        for y in (64, 72, 80, 88):
+            b.line(6, y, 40, y, p['plat'])
+            b.line(112, y + 4, 150, y + 4, p['plat'])
+    elif theme == 'cave':
+        for x, y in [(22, 66), (46, 82), (118, 70), (140, 90)]:
+            b.line(x, y, x + 3, y + 4, p['rim'])
+            b.line(x + 3, y + 4, x + 6, y + 3, p['rim'])
+    elif theme == 'gym':
+        for x in range(4, 156, 16):
+            b.line(x, 62, x, 96, p['hills'][1])
     return im
 
 
@@ -714,7 +752,9 @@ def write_android_icons(icon, banner):
         fg.save(os.path.join(d, 'ic_launcher_foreground.png'))
 
 
-battle_bg().save(os.path.join(OUT, 'battle_bg.png'))
+for theme in ('grass', 'water', 'cave', 'gym'):
+    battle_bg(theme).save(os.path.join(OUT, f'battle_bg_{theme}.png'))
+battle_bg('grass').save(os.path.join(OUT, 'battle_bg.png'))
 title_bg().save(os.path.join(OUT, 'title_bg.png'))
 
 # logo e icone do app: usam a arte GPMON original quando disponivel.

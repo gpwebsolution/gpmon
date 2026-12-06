@@ -194,6 +194,7 @@ class Battle {
   final String trainerName;
   final String trainerSprite;
   final bool rareWild;
+  final String battleBg;
   final Random rng;
 
   int playerIdx = 0;
@@ -246,6 +247,7 @@ class Battle {
     this.trainerName = '',
     this.trainerSprite = '',
     this.rareWild = false,
+    this.battleBg = 'grass',
     Random? rng,
   }) : rng = rng ?? Random() {
     final i = playerTeam.indexWhere((c) => !c.fainted);
