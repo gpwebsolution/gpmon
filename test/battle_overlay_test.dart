@@ -1,0 +1,58 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gpmon/game/battle.dart';
+import 'package:gpmon/game/controller.dart';
+import 'package:gpmon/game/data.dart';
+import 'package:gpmon/game/models.dart';
+import 'package:gpmon/ui/battle_overlay.dart';
+import 'package:gpmon/ui/fx/atlas.dart';
+
+Future<void> _pumpBattle(WidgetTester tester, Battle b) async {
+  await tester.pumpWidget(
+    MaterialApp(home: Scaffold(body: BattleOverlay(ctrl: _ctrl!, battle: b))),
+  );
+  for (var i = 0; i < 600; i++) {
+    await tester.pump(const Duration(milliseconds: 16));
+  }
+}
+
+GameController? _ctrl;
+
+Battle _battle(GameController ctrl, {bool trainer = false}) {
+  ctrl.state.options['battleAnimations'] = false;
+  ctrl.state.options['textSpeed'] = 'fast';
+  ctrl.state.team.add(Creature.create('brasito', 8));
+  return Battle(
+    playerTeam: ctrl.state.team,
+    enemyTeam: [Creature.create('folhinha', 4)],
+    state: ctrl.state,
+    isTrainer: trainer,
+    trainerName: trainer ? 'Caio' : '',
+    trainerSprite: trainer ? 'trainer_youngster' : '',
+    rng: Random(7),
+  );
+}
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await Data.load();
+    await FxAtlas.load();
+  });
+
+  testWidgets('intro de treinador roda sem exceções', (tester) async {
+    _ctrl = GameController();
+    await _pumpBattle(tester, _battle(_ctrl!, trainer: true));
+    expect(tester.takeException(), isNull);
+    expect(find.byType(BattleOverlay), findsOneWidget);
+  });
+
+  testWidgets('intro selvagem roda sem exceções', (tester) async {
+    _ctrl = GameController();
+    await _pumpBattle(tester, _battle(_ctrl!));
+    expect(tester.takeException(), isNull);
+    expect(find.byType(BattleOverlay), findsOneWidget);
+  });
+}

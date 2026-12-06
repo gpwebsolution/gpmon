@@ -256,6 +256,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
       state: state,
       isTrainer: true,
       trainerName: trainer.name,
+      trainerSprite: trainer.sprite,
       rng: _rng,
     ));
     final result = await _battleCompleter!.future;
@@ -482,6 +483,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
         state: state,
         isTrainer: true,
         trainerName: trainer.name,
+        trainerSprite: trainer.sprite,
         rng: _rng,
       ));
     });

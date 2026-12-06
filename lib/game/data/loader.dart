@@ -360,6 +360,7 @@ class GameDataLoader {
         id: id,
         name: (t['name'] as String?) ?? id,
         trainerClass: (t['class'] as String?) ?? '',
+        sprite: (t['sprite'] as String?) ?? '',
         sight: (t['sight'] as num?)?.toInt() ?? 0,
         moneyBonus: (t['moneyBonus'] as num?)?.toInt() ?? 20,
         lines: _stringList(t['lines'] ?? const [], 'trainers.json[$id].lines'),

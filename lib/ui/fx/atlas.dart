@@ -6,9 +6,25 @@
 library;
 
 import 'dart:convert';
-import 'dart:ui' show Image, Rect, instantiateImageCodec;
+import 'dart:ui'
+    show
+        Canvas,
+        FilterQuality,
+        Image,
+        Offset,
+        Paint,
+        Rect,
+        instantiateImageCodec;
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import 'package:flutter/widgets.dart'
+    show
+        BuildContext,
+        CustomPaint,
+        CustomPainter,
+        Size,
+        StatelessWidget,
+        Widget;
 
 class FxSprite {
   const FxSprite({
@@ -111,6 +127,9 @@ class FxAtlas {
         fps: _int(value['fps'], 12),
       );
     });
+    for (final key in _images.keys) {
+      await decode(key, bundle: b);
+    }
     _loaded = true;
   }
 
@@ -149,6 +168,9 @@ class FxAtlas {
     return frame.image;
   }
 
+  /// Imagem já decodificada (disponível após [load]).
+  static Image? decodedImage(String imageKey) => _decoded[imageKey];
+
   /// Limpa cache (testes/quente-reload).
   static void reset() {
     _images.clear();
@@ -156,4 +178,59 @@ class FxAtlas {
     _decoded.clear();
     _loaded = false;
   }
+}
+
+/// Desenha um frame do atlas sem suavização, escalando para o tamanho pedido.
+class FxSpriteView extends StatelessWidget {
+  const FxSpriteView({
+    super.key,
+    required this.name,
+    this.frame = 0,
+    this.width,
+    this.height,
+  });
+
+  final String name;
+  final int frame;
+  final double? width;
+  final double? height;
+
+  @override
+  Widget build(BuildContext context) {
+    final sprite = FxAtlas.maybe(name);
+    return CustomPaint(
+      size: Size(
+        width ?? (sprite?.w.toDouble() ?? 0),
+        height ?? (sprite?.h.toDouble() ?? 0),
+      ),
+      painter: _FxSpritePainter(sprite, frame),
+    );
+  }
+}
+
+class _FxSpritePainter extends CustomPainter {
+  _FxSpritePainter(this.sprite, this.frame);
+
+  final FxSprite? sprite;
+  final int frame;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = sprite;
+    if (s == null || size.isEmpty) return;
+    final image = FxAtlas.decodedImage(s.image);
+    if (image == null) return;
+    canvas.drawImageRect(
+      image,
+      s.frameRect(frame),
+      Offset.zero & size,
+      Paint()
+        ..isAntiAlias = false
+        ..filterQuality = FilterQuality.none,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _FxSpritePainter old) =>
+      old.sprite != sprite || old.frame != frame;
 }

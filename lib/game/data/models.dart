@@ -344,6 +344,7 @@ class TrainerDef {
   final String id;
   final String name;
   final String trainerClass;
+  final String sprite;
   final int sight;
   final int moneyBonus;
   final List<String> lines;
@@ -353,6 +354,7 @@ class TrainerDef {
     required this.id,
     required this.name,
     this.trainerClass = '',
+    this.sprite = '',
     this.sight = 0,
     this.moneyBonus = 20,
     this.lines = const [],

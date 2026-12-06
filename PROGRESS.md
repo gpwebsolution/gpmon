@@ -129,6 +129,65 @@
 - **F8**: trocar o desenho do mundo por `world_anim.png`/`world_chars.png`.
 - **F10**: montar as caixas reais de batalha/HUD com `hud.png` + `pixel_font`.
 
+## F3 — Transições de batalha e introdução (concluída)
+
+### O que foi feito
+
+- **Dados de treinador**: `TrainerDef.sprite` (campo `sprite` opcional em
+  `trainers.json`, lido pelo loader). Rival → `trainer_rival`, Caio →
+  `trainer_youngster`, Líder Rocha → `trainer_leader_rock`.
+- **Motor**: `Battle.trainerSprite`; novos eventos `trainerIn` e `recall`.
+  `start()` anuncia o treinador antes das falas; `switchTo` e `_enemySwitch`
+  emitem `recall` antes de recolher a criatura. O controller propaga
+  `trainer.sprite` nas duas entradas de batalha de treinador.
+- **Atlas**: `FxAtlas.load()` pré-decodifica todas as imagens e expõe
+  `decodedImage`; novo `FxSpriteView` desenha um frame do atlas em Canvas com
+  `FilterQuality.none`, escalando para o tamanho pedido.
+- **`FxTimings`**: `introWipe`, `trainerSlide`, `trainerExit`, `sendOutPause`,
+  `materialize`, `recall` e `battleFadeOut`, todos em frames.
+- **`lib/ui/battle_overlay.dart`**:
+  - **Transição de entrada**: varredura em 8 faixas (`_WipePainter`) a partir
+    da tela preta, seguida de flash de paleta. Sem animações, revela direto.
+  - **Treinador**: entra deslizando da direita com fade; sai antes da criatura
+    inimiga se materializar. `trainerIn` sem sprite no atlas é ignorado.
+  - **Envio**: o treinador do jogador (costas, 5 frames de arremesso) lança a
+    esfera em arco; explosão branca no destino; criatura cresce de 15% a 100%
+    com fade e clarão; a barra de HP enche ao final.
+  - **Selvagem**: sem esfera, surge crescendo no lugar com leve subida.
+  - **Retorno**: `recall` aplica tom vermelho, encolhe e sobe/desce a criatura
+    até sumir (troca de criatura).
+  - **Saída**: fade para preto (`battleFadeOut`) antes de `finishBattle`.
+  - A/B durante a sequência chama `FrameClock.skip()`, concluindo a intro;
+    `battleAnimations:false` aplica apenas os estados finais.
+- **Testes**: `test/battle_intro_test.dart` (sprite nos dados, ordem
+  `trainerIn` → falas → `sendOut`, selvagem sem `trainerIn`, `recall` antes da
+  troca) e `test/battle_overlay_test.dart` (smoke da intro de treinador e
+  selvagem, sem exceções, com atlas carregado).
+
+### Decisões
+
+- O treinador adversário ocupa o lado inimigo durante a intro e sai quando a
+  criatura é enviada; assim a mesma composição serve para treinador e selvagem.
+- Eventos novos são lógica pura (sem Flutter); a UI só os reproduz.
+- `FxSpriteView` usa `CustomPainter` em vez de widgets de imagem para manter
+  pixel perfect e evitar custo de decodificação por frame.
+- O atlas já chega decodificado ao boot (84 KB), simplificando o desenho síncrono
+  de treinadores/esferas.
+
+### Verificação
+
+- `dart format .`, `flutter analyze`: **No issues found**.
+- `flutter test`: **44 testes passando** (38 + 4 de eventos + 2 de UI).
+
+### Pendências / próximos passos
+
+- **F4**: animações por tipo de golpe usando `particles.png` e `moves.json`.
+- **F6/F7**: partículas de golpe e captura completa (a esfera de captura ainda
+  usa o `ball.png` atual; o atlas já tem as esferas por tipo).
+- **F8**: aplicar `world_anim.png`/`world_chars.png` e o aviso "!" de treinador
+  no overworld.
+- **F10**: substituir `GbBox`/`HpBar` provisórios por `hud.png` + `pixel_font`.
+
 ## P1 — Arquitetura de dados e fundações (concluída)
 
 ### O que foi feito

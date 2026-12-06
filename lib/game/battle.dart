@@ -24,6 +24,8 @@ enum EvKind {
   statChange,
   faint,
   sendOut,
+  trainerIn,
+  recall,
   xp,
   levelUp,
   shake,
@@ -43,6 +45,7 @@ class BattleEvent {
   final int level;
   final String species;
   final String name;
+  final String sprite;
   final int value; // xp%, número de balanços ou dano/cura
   final bool ok;
   final BattleResult? result;
@@ -59,6 +62,7 @@ class BattleEvent {
     this.level = 0,
     this.species = '',
     this.name = '',
+    this.sprite = '',
     this.value = 0,
     this.ok = false,
     this.result,
@@ -89,6 +93,9 @@ class BattleEvent {
           name: c.name,
           value: c.xpPercent,
           status: c.status);
+  factory BattleEvent.trainerIn(String sprite) =>
+      BattleEvent._(EvKind.trainerIn, sprite: sprite);
+  factory BattleEvent.recall(Side s) => BattleEvent._(EvKind.recall, side: s);
   factory BattleEvent.xp(int pct) => BattleEvent._(EvKind.xp, value: pct);
   factory BattleEvent.levelUp(Creature c) => BattleEvent._(EvKind.levelUp,
       side: Side.player,
@@ -115,6 +122,7 @@ class Battle {
   final GameState state;
   final bool isTrainer;
   final String trainerName;
+  final String trainerSprite;
   final Random rng;
 
   int playerIdx = 0;
@@ -137,6 +145,7 @@ class Battle {
     required this.state,
     this.isTrainer = false,
     this.trainerName = '',
+    this.trainerSprite = '',
     Random? rng,
   }) : rng = rng ?? Random() {
     final i = playerTeam.indexWhere((c) => !c.fainted);
@@ -176,6 +185,7 @@ class Battle {
   List<BattleEvent> start() {
     final ev = <BattleEvent>[];
     if (isTrainer) {
+      ev.add(BattleEvent.trainerIn(trainerSprite));
       ev.add(BattleEvent.msg('$trainerName quer lutar!'));
       ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
     } else {
@@ -258,7 +268,10 @@ class Battle {
   }
 
   List<BattleEvent> switchTo(int idx) {
-    final ev = <BattleEvent>[BattleEvent.msg('Volta, ${player.name}!')];
+    final ev = <BattleEvent>[
+      BattleEvent.recall(Side.player),
+      BattleEvent.msg('Volta, ${player.name}!'),
+    ];
     _resetStages(Side.player);
     playerIdx = idx;
     _participants.add(player);
@@ -409,6 +422,7 @@ class Battle {
   }
 
   void _enemySwitch(int idx, List<BattleEvent> ev) {
+    ev.add(BattleEvent.recall(Side.enemy));
     ev.add(BattleEvent.msg('$trainerName recolheu ${enemy.name}!'));
     enemyIdx = idx;
     _resetStages(Side.enemy);

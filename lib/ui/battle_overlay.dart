@@ -10,6 +10,7 @@ import '../game/battle.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
 import '../game/input.dart';
+import 'fx/atlas.dart';
 import 'fx/frame_clock.dart';
 import 'fx/fx_layer.dart';
 import 'fx/timeline.dart';
@@ -58,6 +59,31 @@ class _BurstPainter extends CustomPainter {
       old.t != t || old.color != color || old.count != count;
 }
 
+/// Varredura de entrada/saída: 8 faixas horizontais fecham ou abrem a cena.
+class _WipePainter extends CustomPainter {
+  final double t; // 0 = cena visível, 1 = tela preta
+  _WipePainter(this.t);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = Colors.black;
+    const rows = 8;
+    final rowH = size.height / rows;
+    for (var i = 0; i < rows; i++) {
+      final local = ((t - i * 0.06) / 0.6).clamp(0.0, 1.0);
+      if (local <= 0) continue;
+      canvas.drawRect(
+        Rect.fromLTWH(0, i * rowH, size.width * local, rowH),
+        paint,
+      );
+    }
+    if (t >= 1) canvas.drawRect(Offset.zero & size, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _WipePainter old) => old.t != t;
+}
+
 class BattleOverlay extends StatefulWidget {
   final GameController ctrl;
   final Battle battle;
@@ -100,6 +126,21 @@ class _BattleOverlayState extends State<BattleOverlay> {
   // Esfera.
   bool _ballVisible = false;
   double _ballX = 0, _ballY = 0, _ballRot = 0, _ballScale = 1;
+
+  // Transição de entrada (1 = tela preta, 0 = cena visível).
+  double _transition = 1;
+
+  // Treinador adversário (entra antes de enviar a criatura).
+  bool _trainerVisible = false;
+  String _trainerSprite = '';
+  double _trainerDx = 0, _trainerDy = 0, _trainerOpacity = 1;
+
+  // Treinador do jogador (costas) durante o envio.
+  bool _ptrainerVisible = false;
+  int _ptrainerFrame = 0;
+
+  // Feixe de retorno (0..1) aplicado como tom vermelho + encolhimento.
+  double _enemyRecall = 0, _playerRecall = 0;
 
   // Efeito de golpe/captura.
   bool _fxActive = false;
@@ -155,14 +196,193 @@ class _BattleOverlayState extends State<BattleOverlay> {
   }
 
   Future<void> _introTransition() async {
-    if (!_animations) return;
-    // Piscar de paleta (3 ciclos) + flash branco de entrada.
-    for (var i = 0; i < 3; i++) {
-      _fx.flash(frames: 2, maxAlpha: 0.85);
-      await _wait(2);
+    if (!_animations) {
+      if (mounted) setState(() => _transition = 0);
+      return;
     }
-    _fx.flash(frames: FxTimings.introFlash, maxAlpha: 1);
+    // A cena começa coberta e é revelada por uma varredura em 8 faixas.
+    if (mounted) setState(() => _transition = 1);
+    await _wait(6);
+    await _animateFrames(
+      FxTimings.introWipe,
+      (t) => _transition = 1 - t,
+      decorative: true,
+    );
+    if (!mounted) return;
+    setState(() => _transition = 0);
+    _fx.flash(frames: FxTimings.introFlash, maxAlpha: 0.85);
     await _wait(FxTimings.introFlash);
+  }
+
+  Future<void> _trainerEnter(String sprite) async {
+    if (sprite.isEmpty || FxAtlas.maybe(sprite) == null) return;
+    setState(() {
+      _trainerSprite = sprite;
+      _trainerVisible = true;
+      _trainerDx = 90;
+      _trainerDy = 0;
+      _trainerOpacity = 0;
+    });
+    await _animateFrames(FxTimings.trainerSlide, (t) {
+      final e = 1 - pow(1 - t, 3).toDouble();
+      _trainerDx = 90 * (1 - e);
+      _trainerOpacity = e;
+      _trainerDy = -4 * sin(pi * t);
+    }, decorative: true);
+    if (!mounted) return;
+    setState(() {
+      _trainerDx = 0;
+      _trainerDy = 0;
+      _trainerOpacity = 1;
+    });
+  }
+
+  Future<void> _trainerExit() async {
+    if (!_trainerVisible) return;
+    await _animateFrames(FxTimings.trainerExit, (t) {
+      _trainerDx = 70 * t;
+      _trainerOpacity = 1 - t;
+    }, decorative: true);
+    if (!mounted) return;
+    setState(() {
+      _trainerVisible = false;
+      _trainerDx = 0;
+      _trainerOpacity = 1;
+    });
+  }
+
+  /// Envia a criatura com arremesso de esfera + materialização.
+  Future<void> _sendOut(Side side) async {
+    final enemy = side == Side.enemy;
+    final d = _disp(side);
+    final target = enemy ? const Offset(124, 34) : const Offset(38, 64);
+    final start = enemy ? const Offset(146, 14) : const Offset(22, 84);
+
+    if (!enemy) {
+      setState(() {
+        _ptrainerVisible = true;
+        _ptrainerFrame = 0;
+      });
+      await _wait(FxTimings.sendOutPause);
+    } else if (_trainerVisible) {
+      await _wait(FxTimings.sendOutPause);
+    }
+
+    // Selvagem surge no lugar; treinador/jogador arremessam a esfera.
+    final throwBall = !enemy || b.isTrainer;
+    if (!mounted) return;
+    setState(() => d.visible = false);
+    if (throwBall) {
+      setState(() {
+        _ballVisible = true;
+        _ballX = start.dx;
+        _ballY = start.dy;
+        _ballRot = 0;
+        _ballScale = 1;
+      });
+      await _animateFrames(FxTimings.throwBall, (t) {
+        _ballX = start.dx + (target.dx - start.dx) * t;
+        _ballY = start.dy + (target.dy - start.dy) * t - 44 * sin(pi * t);
+        _ballRot = t * 4 * pi;
+        if (!enemy && _ptrainerVisible) {
+          _ptrainerFrame = min(4, (t * 5).floor());
+        }
+      }, decorative: true);
+      if (!mounted) return;
+      setState(() {
+        _ballVisible = false;
+        _ballRot = 0;
+        if (!enemy) _ptrainerVisible = false;
+      });
+      await _burst(target, Colors.white, count: 10, frames: FxTimings.burst);
+      if (!mounted) return;
+    }
+
+    if (enemy && _trainerVisible) await _trainerExit();
+    if (!mounted) return;
+
+    setState(() {
+      d.visible = true;
+      if (enemy) {
+        _enemyScale = 0.15;
+        _enemyOpacity = 0;
+        _enemyDy = -10;
+        _enemyFlash = 1;
+      } else {
+        _playerScale = 0.15;
+        _playerOpacity = 0;
+        _playerDy = 10;
+        _playerFlash = 1;
+      }
+    });
+    await _animateFrames(FxTimings.materialize, (t) {
+      final e = 1 - pow(1 - t, 3).toDouble();
+      if (enemy) {
+        _enemyScale = 0.15 + 0.85 * e;
+        _enemyOpacity = e;
+        _enemyDy = -10 * (1 - e);
+        _enemyFlash = 1 - t;
+      } else {
+        _playerScale = 0.15 + 0.85 * e;
+        _playerOpacity = e;
+        _playerDy = 10 * (1 - e);
+        _playerFlash = 1 - t;
+      }
+    }, decorative: true);
+    if (!mounted) return;
+    setState(() {
+      _enemyScale = _playerScale = 1;
+      _enemyOpacity = _playerOpacity = 1;
+      _enemyDy = _playerDy = 0;
+      _enemyFlash = _playerFlash = 0;
+    });
+
+    // A barra de HP enche depois que a criatura termina de se materializar.
+    final hpFull = d.hp;
+    setState(() => d.hp = 0);
+    await _animateFrames(
+      FxTimings.hpDrain,
+      (t) => d.hp = hpFull * t,
+      decorative: true,
+    );
+    if (!mounted) return;
+    setState(() => d.hp = hpFull);
+  }
+
+  /// Recolhe a criatura para a esfera (tom vermelho + encolhimento).
+  Future<void> _recallBeam(Side side) async {
+    final d = _disp(side);
+    if (!d.visible) return;
+    final enemy = side == Side.enemy;
+    setState(() {
+      if (enemy) {
+        _enemyRecall = 0;
+      } else {
+        _playerRecall = 0;
+      }
+    });
+    await _animateFrames(FxTimings.recall, (t) {
+      final e = 1 - pow(1 - t, 2).toDouble();
+      if (enemy) {
+        _enemyRecall = t;
+        _enemyScale = 1 - 0.85 * e;
+        _enemyOpacity = 1 - t;
+        _enemyDy = -8 * t;
+      } else {
+        _playerRecall = t;
+        _playerScale = 1 - 0.85 * e;
+        _playerOpacity = 1 - t;
+        _playerDy = 8 * t;
+      }
+    }, decorative: true);
+    if (!mounted) return;
+    setState(() {
+      d.visible = false;
+      _enemyRecall = _playerRecall = 0;
+      _enemyScale = _playerScale = 1;
+      _enemyOpacity = _playerOpacity = 1;
+      _enemyDy = _playerDy = 0;
+    });
   }
 
   Future<void> _burst(Offset center, Color color,
@@ -245,40 +465,6 @@ class _BattleOverlayState extends State<BattleOverlay> {
       _enemyFlash = _playerFlash = 0;
       _enemyDx = _playerDx = 0;
       _enemyScale = _playerScale = 1;
-    });
-  }
-
-  Future<void> _slideIn(Side side) async {
-    if (side == Side.enemy) {
-      _enemyDx = 72;
-      _enemyOpacity = 0;
-      _enemyRot = 0;
-      _enemyScale = 1;
-    } else {
-      _playerDx = -72;
-      _playerOpacity = 0;
-      _playerRot = 0;
-      _playerScale = 1;
-    }
-    await _animateFrames(FxTimings.slideIn, (t) {
-      final ease = 1 - (1 - t) * (1 - t) * (1 - t);
-      if (side == Side.enemy) {
-        _enemyDx = 72 * (1 - ease);
-        _enemyOpacity = t;
-      } else {
-        _playerDx = -72 * (1 - ease);
-        _playerOpacity = t;
-      }
-    }, decorative: true);
-    if (!mounted) return;
-    setState(() {
-      if (side == Side.enemy) {
-        _enemyDx = 0;
-        _enemyOpacity = 1;
-      } else {
-        _playerDx = 0;
-        _playerOpacity = 1;
-      }
     });
   }
 
@@ -410,6 +596,10 @@ class _BattleOverlayState extends State<BattleOverlay> {
     if (!mounted) return;
     if (_pendingEnd != null) {
       await _wait(FxTimings.endPause);
+      if (mounted && _animations) {
+        _fx.fadeTo(Colors.black, frames: FxTimings.battleFadeOut);
+        await _wait(FxTimings.battleFadeOut);
+      }
       if (mounted) widget.ctrl.finishBattle(_pendingEnd!);
       return;
     }
@@ -467,6 +657,10 @@ class _BattleOverlayState extends State<BattleOverlay> {
       case EvKind.faint:
         AudioService.instance.sfx('sfx_faint.wav');
         await _fall(e.side ?? Side.enemy);
+      case EvKind.trainerIn:
+        await _trainerEnter(e.sprite);
+      case EvKind.recall:
+        await _recallBeam(e.side ?? Side.player);
       case EvKind.sendOut:
         final d = _disp(e.side);
         setState(() {
@@ -478,9 +672,9 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ..maxHp = e.maxHp
             ..xp = e.value
             ..status = e.status
-            ..visible = true;
+            ..visible = false;
         });
-        await _slideIn(e.side ?? Side.player);
+        await _sendOut(e.side ?? Side.player);
       case EvKind.xp:
         setState(() => _pp.xp = e.value);
         await _wait(FxTimings.mediumPause);
@@ -761,6 +955,21 @@ class _BattleOverlayState extends State<BattleOverlay> {
               height: 64,
               child: _creatureSprite(_pe, enemy: true),
             ),
+            if (_trainerVisible)
+              Positioned(
+                left: 88 + _trainerDx,
+                top: 4 + _trainerDy,
+                width: 56,
+                height: 56,
+                child: Opacity(
+                  opacity: _trainerOpacity.clamp(0.0, 1.0),
+                  child: FxSpriteView(
+                    name: _trainerSprite,
+                    width: 56,
+                    height: 56,
+                  ),
+                ),
+              ),
             // jogador
             Positioned(
               left: 6 + _playerDx,
@@ -769,6 +978,19 @@ class _BattleOverlayState extends State<BattleOverlay> {
               height: 64,
               child: _creatureSprite(_pp, enemy: false),
             ),
+            if (_ptrainerVisible)
+              Positioned(
+                left: 0,
+                top: 38,
+                width: 56,
+                height: 56,
+                child: FxSpriteView(
+                  name: 'trainer_player_back',
+                  frame: _ptrainerFrame,
+                  width: 56,
+                  height: 56,
+                ),
+              ),
             Positioned(
                 left: 72,
                 top: 64,
@@ -806,6 +1028,12 @@ class _BattleOverlayState extends State<BattleOverlay> {
             if (showTeam)
               Positioned(
                   left: 0, right: 0, top: 0, height: 98, child: _teamPanel()),
+            if (_transition > 0)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(painter: _WipePainter(_transition)),
+                ),
+              ),
           ]),
         ),
       ),
@@ -822,6 +1050,16 @@ class _BattleOverlayState extends State<BattleOverlay> {
       img = ColorFiltered(
         colorFilter: ColorFilter.mode(
           Colors.white.withValues(alpha: flash.clamp(0.0, 1.0)),
+          BlendMode.srcATop,
+        ),
+        child: img,
+      );
+    }
+    final recall = enemy ? _enemyRecall : _playerRecall;
+    if (recall > 0.01) {
+      img = ColorFiltered(
+        colorFilter: ColorFilter.mode(
+          const Color(0xFFFF4030).withValues(alpha: recall.clamp(0.0, 1.0)),
           BlendMode.srcATop,
         ),
         child: img,
