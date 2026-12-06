@@ -1,0 +1,582 @@
+{
+  "version": 1,
+  "generatedBy": "tools/generate_audio.py",
+  "entries": {
+    "bgm_title": {
+      "asset": "bgm_title.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_world": {
+      "asset": "bgm_world.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_route": {
+      "asset": "bgm_route.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_center": {
+      "asset": "bgm_center.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_battle": {
+      "asset": "bgm_battle.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_battle_wild": {
+      "asset": "bgm_battle_wild.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_battle_trainer": {
+      "asset": "bgm_battle_trainer.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_battle_leader": {
+      "asset": "bgm_battle_leader.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_victory": {
+      "asset": "bgm_victory.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_victory_wild": {
+      "asset": "bgm_victory_wild.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_victory_trainer": {
+      "asset": "bgm_victory_trainer.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "bgm_victory_leader": {
+      "asset": "bgm_victory_leader.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm"
+    },
+    "jingle_levelup": {
+      "asset": "jingle_levelup.wav",
+      "kind": "jingle",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "jingle"
+    },
+    "jingle_evolution": {
+      "asset": "jingle_evolution.wav",
+      "kind": "jingle",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "jingle"
+    },
+    "jingle_capture": {
+      "asset": "jingle_capture.wav",
+      "kind": "jingle",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "jingle"
+    },
+    "jingle_defeat": {
+      "asset": "jingle_defeat.wav",
+      "kind": "jingle",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "jingle"
+    },
+    "jingle_heal": {
+      "asset": "jingle_heal.wav",
+      "kind": "jingle",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "jingle"
+    },
+    "sfx_select": {
+      "asset": "sfx_select.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_move": {
+      "asset": "sfx_move.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_cursor": {
+      "asset": "sfx_cursor.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_cancel": {
+      "asset": "sfx_cancel.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_menu_error": {
+      "asset": "sfx_menu_error.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_encounter": {
+      "asset": "sfx_encounter.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 75,
+      "channel": "sfx"
+    },
+    "sfx_attack": {
+      "asset": "sfx_attack.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_hit": {
+      "asset": "sfx_hit.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_crit": {
+      "asset": "sfx_crit.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 85,
+      "channel": "sfx"
+    },
+    "sfx_faint": {
+      "asset": "sfx_faint.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 84,
+      "channel": "sfx"
+    },
+    "sfx_warp": {
+      "asset": "sfx_warp.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_alert": {
+      "asset": "sfx_alert.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "sfx"
+    },
+    "sfx_buy": {
+      "asset": "sfx_buy.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_switch": {
+      "asset": "sfx_switch.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_hit_normal": {
+      "asset": "sfx_hit_normal.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 80,
+      "channel": "sfx"
+    },
+    "sfx_hit_super": {
+      "asset": "sfx_hit_super.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 82,
+      "channel": "sfx"
+    },
+    "sfx_hit_weak": {
+      "asset": "sfx_hit_weak.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 78,
+      "channel": "sfx"
+    },
+    "sfx_miss": {
+      "asset": "sfx_miss.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 50,
+      "channel": "sfx"
+    },
+    "sfx_stat_up": {
+      "asset": "sfx_stat_up.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 52,
+      "channel": "sfx"
+    },
+    "sfx_stat_down": {
+      "asset": "sfx_stat_down.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 52,
+      "channel": "sfx"
+    },
+    "sfx_status": {
+      "asset": "sfx_status.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 55,
+      "channel": "sfx"
+    },
+    "sfx_status_poison": {
+      "asset": "sfx_status_poison.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 55,
+      "channel": "sfx"
+    },
+    "sfx_status_burn": {
+      "asset": "sfx_status_burn.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 55,
+      "channel": "sfx"
+    },
+    "sfx_status_paralysis": {
+      "asset": "sfx_status_paralysis.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 55,
+      "channel": "sfx"
+    },
+    "sfx_status_sleep": {
+      "asset": "sfx_status_sleep.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 55,
+      "channel": "sfx"
+    },
+    "sfx_status_freeze": {
+      "asset": "sfx_status_freeze.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 55,
+      "channel": "sfx"
+    },
+    "sfx_low_hp": {
+      "asset": "sfx_low_hp.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 65,
+      "channel": "sfx"
+    },
+    "sfx_heal": {
+      "asset": "sfx_heal.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 60,
+      "channel": "sfx"
+    },
+    "sfx_levelup": {
+      "asset": "sfx_levelup.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_evolve": {
+      "asset": "sfx_evolve.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_capture": {
+      "asset": "sfx_capture.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_throw": {
+      "asset": "sfx_throw.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_shake": {
+      "asset": "sfx_shake.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_fail": {
+      "asset": "sfx_fail.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx"
+    },
+    "sfx_ball_throw": {
+      "asset": "sfx_ball_throw.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 60,
+      "channel": "sfx"
+    },
+    "sfx_ball_open": {
+      "asset": "sfx_ball_open.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 62,
+      "channel": "sfx"
+    },
+    "sfx_ball_shake": {
+      "asset": "sfx_ball_shake.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 60,
+      "channel": "sfx"
+    },
+    "sfx_ball_click": {
+      "asset": "sfx_ball_click.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 66,
+      "channel": "sfx"
+    },
+    "sfx_ball_break": {
+      "asset": "sfx_ball_break.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 64,
+      "channel": "sfx"
+    },
+    "sfx_ball_success": {
+      "asset": "sfx_ball_success.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 68,
+      "channel": "sfx"
+    },
+    "sfx_move_contact": {
+      "asset": "sfx_move_contact.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 40,
+      "channel": "sfx"
+    },
+    "sfx_move_fire": {
+      "asset": "sfx_move_fire.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 40,
+      "channel": "sfx"
+    },
+    "sfx_move_water": {
+      "asset": "sfx_move_water.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 40,
+      "channel": "sfx"
+    },
+    "sfx_move_grass": {
+      "asset": "sfx_move_grass.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 40,
+      "channel": "sfx"
+    },
+    "sfx_move_poison": {
+      "asset": "sfx_move_poison.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 40,
+      "channel": "sfx"
+    },
+    "sfx_move_ice": {
+      "asset": "sfx_move_ice.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 40,
+      "channel": "sfx"
+    },
+    "sfx_move_status": {
+      "asset": "sfx_move_status.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 40,
+      "channel": "sfx"
+    },
+    "sfx_move_quick": {
+      "asset": "sfx_move_quick.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 40,
+      "channel": "sfx"
+    },
+    "sfx_move_multi": {
+      "asset": "sfx_move_multi.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 40,
+      "channel": "sfx"
+    },
+    "cry_brasito": {
+      "asset": "cry_brasito.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry"
+    },
+    "cry_chamarao": {
+      "asset": "cry_chamarao.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry"
+    },
+    "cry_gotinha": {
+      "asset": "cry_gotinha.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry"
+    },
+    "cry_marezao": {
+      "asset": "cry_marezao.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry"
+    },
+    "cry_folhinha": {
+      "asset": "cry_folhinha.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry"
+    },
+    "cry_florestao": {
+      "asset": "cry_florestao.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry"
+    }
+  }
+}

@@ -2,6 +2,8 @@ import 'dart:math';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'game/audio.dart';
+import 'game/audio/audio_manifest.dart';
 import 'game/controller.dart';
 import 'game/data.dart';
 import 'game/input.dart';
@@ -14,6 +16,7 @@ import 'ui/battle_overlay.dart';
 import 'ui/dialog_overlay.dart';
 import 'ui/pause_overlay.dart';
 import 'ui/fx/atlas.dart';
+import 'ui/fx/move_anims.dart';
 import 'ui/title_screen.dart';
 import 'ui/touch_controls.dart';
 
@@ -24,6 +27,8 @@ Future<void> main() async {
     await Maps.load();
     await Scripts.load();
     await FxAtlas.load();
+    final audioManifest = await AudioManifest.load();
+    await MoveAnims.load(knownSfx: audioManifest.entries.keys.toSet());
     try {
       SaveService.storage = await FileSaveStorage.create();
     } catch (_) {
@@ -86,19 +91,26 @@ class Shell extends StatefulWidget {
   State<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<Shell> {
+class _ShellState extends State<Shell> with WidgetsBindingObserver {
   final GameController ctrl = GameController();
 
   @override
   void initState() {
     super.initState();
     ctrl.init();
+    WidgetsBinding.instance.addObserver(this);
     HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    AudioService.instance.onLifecycleChanged(state);
   }
 
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onKey);
+    WidgetsBinding.instance.removeObserver(this);
     ctrl.dispose();
     super.dispose();
   }

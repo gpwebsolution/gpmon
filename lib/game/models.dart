@@ -314,6 +314,9 @@ class GameState {
         'touchControls': false,
         'colorMode': 'gbc',
         'classicMode': false,
+        'volumeMaster': 1.0,
+        'volumeBgm': 0.55,
+        'volumeSfx': 0.80,
       },
       lastCenterMap: 'village',
       lastCenterX: 4,
@@ -425,6 +428,9 @@ class GameState {
       'touchControls': false,
       'colorMode': 'gbc',
       'classicMode': false,
+      'volumeMaster': 1.0,
+      'volumeBgm': 0.55,
+      'volumeSfx': 0.80,
       ...options,
     };
 

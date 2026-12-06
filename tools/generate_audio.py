@@ -7,6 +7,7 @@ Chiptune monofônico por trilhas mixadas: melodia (square), harmonia/baixo
 Uso: python3 tools/generate_audio.py
 Saída: assets/audio/*.wav
 """
+import json
 import math
 import os
 import random
@@ -93,6 +94,45 @@ def hat(dur=0.05, seed=5):
         t = i / SR
         env = math.exp(-70 * t)
         out.append(rnd.uniform(-1, 1) * env * 0.10)
+    return out
+
+
+def pulse(freq, dur, duty=0.5, vol=0.2):
+    return tone(freq, dur, 'square', duty, vol)
+
+
+def sweep(f0, f1, dur, wave='square', duty=0.5, vol=0.2):
+    """Tom com varredura linear de frequência (cries, zaps, quedas)."""
+    n = int(dur * SR)
+    if n <= 0:
+        return []
+    out = []
+    ph = 0.0
+    for i in range(n):
+        t = i / max(1, n - 1)
+        f = f0 + (f1 - f0) * t
+        ph += f / SR
+        ph -= int(ph)
+        if wave == 'square':
+            s = 1.0 if ph < duty else -1.0
+        elif wave == 'tri':
+            s = 4.0 * abs(ph - 0.5) - 1.0
+        elif wave == 'saw':
+            s = 2.0 * ph - 1.0
+        else:
+            s = math.sin(2 * math.pi * ph)
+        env = math.sin(math.pi * min(1.0, t * 1.05))
+        out.append(s * vol * env)
+    return out
+
+
+def noise(dur, vol=0.2, decay=20, seed=7):
+    n = int(dur * SR)
+    rnd = random.Random(seed)
+    out = []
+    for i in range(n):
+        t = i / SR
+        out.append(rnd.uniform(-1, 1) * math.exp(-decay * t) * vol)
     return out
 
 
@@ -343,6 +383,200 @@ def victory():
     return buf
 
 
+def _battle_theme(bpm, lead, harm, bass, drums_kw=None):
+    buf = []
+    play_pattern(buf, parse(lead), bpm, 'square', 0.25, 0.16)
+    play_pattern(buf, parse(harm), bpm, 'square', 0.5, 0.07)
+    play_pattern(buf, parse(bass), bpm, 'tri', 0.5, 0.22)
+    kw = drums_kw or {}
+    drums(buf, bpm, 32, **kw)
+    return buf
+
+
+def battle_wild():
+    return _battle_theme(
+        168,
+        """
+        E5:1 E5:1 G5:1 E5:1 B5:1 A5:1 G5:1 F#5:1
+        E5:1 E5:1 G5:1 E5:1 B5:1 D6:1 E6:2
+        C5:1 C5:1 E5:1 C5:1 G5:1 F#5:1 E5:1 D5:1
+        C5:1 C5:1 E5:1 C5:1 A5:1 G5:1 F#5:2
+        E5:1 E5:1 G5:1 E5:1 B5:1 A5:1 G5:1 F#5:1
+        E5:1 G5:1 B5:1 E6:1 D6:1 B5:1 A5:2
+        C6:1 B5:1 A5:1 G5:1 F#5:1 G5:1 A5:1 B5:1
+        E5:2 B5:2 E6:4
+        """,
+        """
+        E4:1 E4:1 B4:1 E4:1 G4:1 F#4:1 E4:1 D4:1
+        E4:1 E4:1 B4:1 E4:1 G4:1 B4:1 B4:2
+        C4:1 C4:1 G4:1 C4:1 E4:1 D4:1 C4:1 B3:1
+        C4:1 C4:1 G4:1 C4:1 E4:1 D4:1 D4:2
+        E4:1 E4:1 B4:1 E4:1 G4:1 F#4:1 E4:1 D4:1
+        E4:1 B4:1 E5:1 G5:1 F#5:1 D5:1 C5:2
+        C5:1 B4:1 A4:1 G4:1 F#4:1 G4:1 A4:1 B4:1
+        E4:2 B4:2 E5:4
+        """,
+        """
+        E2:1 E2:1 E2:1 E2:1 E2:1 E2:1 E2:1 E2:1
+        E2:1 E2:1 E2:1 E2:1 E2:1 E2:1 E2:2
+        C2:1 C2:1 C2:1 C2:1 C2:1 C2:1 C2:1 C2:1
+        C2:1 C2:1 C2:1 C2:1 C2:1 C2:1 C2:2
+        E2:1 E2:1 E2:1 E2:1 E2:1 E2:1 E2:1 E2:1
+        E2:1 E2:1 E2:1 E2:1 E2:1 E2:1 E2:2
+        C2:1 C2:1 C2:1 C2:1 C2:1 C2:1 C2:1 C2:1
+        E2:2 B1:2 E2:4
+        """,
+        {'kick_beats': (1, 2, 3), 'snare_beats': (2, 4)},
+    )
+
+
+def battle_trainer():
+    return _battle_theme(
+        152,
+        """
+        D5:1 F5:1 A5:1 F5:1 D6:1 C6:1 A5:1 F5:1
+        G5:1 A5:1 A#5:1 A5:1 G5:1 F5:1 E5:2
+        D5:1 F5:1 A5:1 F5:1 D6:1 E6:1 F6:2
+        E6:1 D6:1 C6:1 A5:1 G5:1 F5:1 E5:2
+        F5:1 A5:1 C6:1 A5:1 F5:1 G5:1 A5:1 A#5:1
+        C6:1 A5:1 F5:1 D5:1 E5:1 F5:1 G5:2
+        A5:1 G5:1 F5:1 E5:1 D5:1 E5:1 F5:1 G5:1
+        D5:2 A5:2 D6:4
+        """,
+        """
+        D4:1 D4:1 A4:1 D4:1 F4:1 E4:1 D4:1 C4:1
+        D4:1 D4:1 A4:1 D4:1 F4:1 A4:1 A4:2
+        B3:1 B3:1 F4:1 B3:1 D4:1 C4:1 B3:1 A3:1
+        B3:1 B3:1 F4:1 B3:1 D4:1 C4:1 C4:2
+        D4:1 D4:1 A4:1 D4:1 F4:1 E4:1 D4:1 C4:1
+        D4:1 A4:1 D5:1 F5:1 E5:1 C5:1 A4:2
+        A4:1 G4:1 F4:1 E4:1 D4:1 E4:1 F4:1 G4:1
+        D4:2 A4:2 D5:4
+        """,
+        """
+        D2:1 D2:1 D2:1 D2:1 D2:1 D2:1 D2:1 D2:1
+        D2:1 D2:1 D2:1 D2:1 D2:1 D2:1 D2:2
+        B1:1 B1:1 B1:1 B1:1 B1:1 B1:1 B1:1 B1:1
+        B1:1 B1:1 B1:1 B1:1 B1:1 B1:1 B1:2
+        D2:1 D2:1 D2:1 D2:1 D2:1 D2:1 D2:1 D2:1
+        D2:1 D2:1 D2:1 D2:1 D2:1 D2:1 D2:2
+        A1:1 A1:1 A1:1 A1:1 A1:1 A1:1 A1:1 A1:1
+        D2:2 A1:2 D2:4
+        """,
+    )
+
+
+def battle_leader():
+    return _battle_theme(
+        140,
+        """
+        C5:2 D#5:1 G5:1 A#5:2 G5:1 D#5:1
+        C5:2 G4:1 C5:1 D#5:2 D5:2
+        F5:2 D#5:1 C5:1 A#4:2 C5:1 D5:1
+        D#5:2 D5:1 C5:1 C5:4
+        G5:2 A#5:1 C6:1 D#6:2 C6:1 A#5:1
+        G5:2 D#5:1 G5:1 A#5:2 G5:2
+        F5:1 D#5:1 D5:1 C5:1 A#4:1 C5:1 D5:1 D#5:1
+        C5:2 G4:2 C5:4
+        """,
+        """
+        C4:2 G4:2 A#3:2 G4:2
+        C4:2 G4:2 A#3:2 G4:2
+        F3:2 C4:2 G3:2 D4:2
+        D#4:2 A#3:2 C4:2 G3:2
+        C4:2 G4:2 A#3:2 G4:2
+        C4:2 G4:2 A#3:2 G4:2
+        F3:2 C4:2 G3:2 D4:2
+        C4:2 G3:2 C4:4
+        """,
+        """
+        C2:2 C2:2 C2:2 C2:2
+        C2:2 C2:2 A#1:2 A#1:2
+        F2:2 F2:2 G2:2 G2:2
+        D#2:2 D#2:2 C2:2 C2:2
+        C2:2 C2:2 C2:2 C2:2
+        C2:2 C2:2 A#1:2 A#1:2
+        F2:2 F2:2 G2:2 G2:2
+        C2:2 G1:2 C2:4
+        """,
+        {'kick_beats': (1, 3), 'snare_beats': (2, 4)},
+    )
+
+
+def _fanfare(transpose, bpm=150):
+    buf = []
+    lead = parse("""
+        C5:0.5 E5:0.5 G5:0.5 C6:0.5 G5:1 C6:2
+        A5:0.5 B5:0.5 C6:0.5 D6:0.5 E6:2 C6:2
+        F6:1 E6:1 D6:1 C6:1 G5:2 C6:2
+    """)
+    play_pattern(buf, lead, bpm, 'square', 0.25, 0.2, transpose=transpose)
+    harm = parse("""
+        E3:1 G3:1 C4:1 E4:1 G4:2 E4:2
+        F3:1 G3:1 A3:1 B3:1 C4:2 A3:2
+        F4:1 E4:1 D4:1 C4:1 G3:2 C4:2
+    """)
+    play_pattern(buf, harm, bpm, 'square', 0.5, 0.1, transpose=transpose)
+    return buf
+
+
+def victory_wild():
+    return _fanfare(0, 156)
+
+
+def victory_trainer():
+    return _fanfare(2, 150)
+
+
+def victory_leader():
+    b = _fanfare(4, 144)
+    add(b, tone(freq_from('C6', 4), 0.5, 'square', 0.5, 0.18), 3.0)
+    return b
+
+
+def jingle_levelup():
+    buf = []
+    for i, n in enumerate(['C5', 'E5', 'G5', 'C6', 'G5', 'C6']):
+        add(buf, tone(freq_from(n), 0.09, 'square', 0.25, 0.24), i * 0.075)
+    add(buf, tone(freq_from('C6'), 0.30, 'square', 0.5, 0.20), 0.45)
+    return buf
+
+
+def jingle_evolution():
+    buf = []
+    for i, n in enumerate(['G4', 'B4', 'D5', 'G5', 'B5', 'D6', 'G6']):
+        add(buf, tone(freq_from(n), 0.11, 'square', 0.25, 0.20), i * 0.11)
+    add(buf, tone(freq_from('G6'), 0.6, 'tri', 0.5, 0.22), 0.77)
+    add(buf, tone(freq_from('D6'), 0.6, 'square', 0.5, 0.10), 0.77)
+    return buf
+
+
+def jingle_capture():
+    buf = []
+    for i, n in enumerate(['C5', 'E5', 'G5', 'C6']):
+        add(buf, tone(freq_from(n), 0.07, 'square', 0.25, 0.24), i * 0.06)
+    for i, n in enumerate(['G5', 'C6', 'E6']):
+        add(buf, tone(freq_from(n), 0.08, 'square', 0.25, 0.22), 0.26 + i * 0.07)
+    add(buf, tone(freq_from('C6'), 0.22, 'square', 0.5, 0.18), 0.48)
+    return buf
+
+
+def jingle_defeat():
+    buf = []
+    for i, n in enumerate(['G4', 'F4', 'D#4', 'D4', 'C4']):
+        add(buf, tone(freq_from(n), 0.20, 'tri', 0.5, 0.22), i * 0.18)
+    add(buf, tone(freq_from('C3'), 0.6, 'tri', 0.5, 0.20), 0.9)
+    return buf
+
+
+def jingle_heal():
+    buf = []
+    for i, n in enumerate(['F5', 'A5', 'C6', 'A5', 'F5', 'C6', 'F6']):
+        add(buf, tone(freq_from(n), 0.10, 'sine', 0.5, 0.22), i * 0.09)
+    add(buf, tone(freq_from('F6'), 0.35, 'sine', 0.5, 0.18), 0.63)
+    return buf
+
+
 # ------------------------------------------------------------------ efeitos
 def sfx(name, buf):
     save(name, buf, fade=0.002)
@@ -478,6 +712,235 @@ def make_sfx():
     sfx('sfx_status.wav', b)
 
 
+def make_battle_sfx():
+    # acerto normal / super efetivo / pouco efetivo
+    for name, f0, f1, vol, seed in [
+        ('sfx_hit_normal.wav', 190, 150, 0.30, 33),
+        ('sfx_hit_super.wav', 240, 90, 0.38, 34),
+        ('sfx_hit_weak.wav', 150, 130, 0.22, 35),
+    ]:
+        b = []
+        add(b, sweep(f0, f1, 0.13, 'square', 0.5, vol), 0)
+        add(b, noise(0.11, vol * 0.7, 28, seed), 0)
+        sfx(name, b)
+
+    # esquiva / erro
+    b = []
+    add(b, sweep(700, 260, 0.20, 'saw', 0.5, 0.16), 0)
+    add(b, noise(0.08, 0.08, 18, 41), 0.04)
+    sfx('sfx_miss.wav', b)
+
+    # atributo subir/descer
+    b = []
+    for i, n in enumerate(['C5', 'E5', 'G5', 'C6']):
+        add(b, tone(freq_from(n), 0.06, 'square', 0.25, 0.22), i * 0.05)
+    sfx('sfx_stat_up.wav', b)
+    b = []
+    for i, n in enumerate(['C6', 'G5', 'E5', 'C5']):
+        add(b, tone(freq_from(n), 0.06, 'square', 0.25, 0.22), i * 0.05)
+    sfx('sfx_stat_down.wav', b)
+
+    # status
+    b = []
+    add(b, sweep(300, 520, 0.18, 'tri', 0.5, 0.20), 0)
+    add(b, noise(0.10, 0.06, 12, 51), 0.03)
+    sfx('sfx_status_poison.wav', b)
+    b = []
+    add(b, noise(0.22, 0.18, 9, 52), 0)
+    add(b, sweep(240, 120, 0.22, 'saw', 0.5, 0.12), 0)
+    sfx('sfx_status_burn.wav', b)
+    b = []
+    for i in range(5):
+        add(b, tone(1100 - i * 120, 0.035, 'square', 0.125, 0.18), i * 0.035)
+    sfx('sfx_status_paralysis.wav', b)
+    b = []
+    for i, n in enumerate(['E5', 'D5', 'C5', 'G4']):
+        add(b, tone(freq_from(n), 0.14, 'sine', 0.5, 0.16), i * 0.13)
+    sfx('sfx_status_sleep.wav', b)
+    b = []
+    for i, n in enumerate(['E6', 'C6', 'G5', 'E6']):
+        add(b, tone(freq_from(n), 0.08, 'tri', 0.5, 0.18), i * 0.07)
+    sfx('sfx_status_freeze.wav', b)
+
+    # HP baixo (bipe curto em loop)
+    b = []
+    add(b, tone(880, 0.06, 'square', 0.5, 0.18), 0)
+    add(b, tone(660, 0.06, 'square', 0.5, 0.16), 0.10)
+    sfx('sfx_low_hp.wav', b)
+
+    # cura / poção / troca
+    b = []
+    for i, n in enumerate(['C6', 'E6', 'G6']):
+        add(b, tone(freq_from(n), 0.10, 'sine', 0.5, 0.20), i * 0.07)
+    sfx('sfx_heal.wav', b)
+    b = []
+    add(b, noise(0.18, 0.14, 10, 61), 0)
+    add(b, tone(520, 0.10, 'tri', 0.5, 0.14), 0.05)
+    sfx('sfx_switch.wav', b)
+
+    # esfera: arremesso, abertura, balanço, clique, falha, sucesso
+    b = []
+    add(b, noise(0.26, 0.14, 8, 71), 0)
+    add(b, sweep(500, 900, 0.20, 'tri', 0.5, 0.10), 0.02)
+    sfx('sfx_ball_throw.wav', b)
+    b = []
+    add(b, sweep(300, 1000, 0.18, 'square', 0.25, 0.18), 0)
+    add(b, noise(0.10, 0.10, 20, 72), 0.08)
+    sfx('sfx_ball_open.wav', b)
+    b = []
+    add(b, tone(1000, 0.03, 'square', 0.5, 0.20), 0)
+    add(b, tone(780, 0.04, 'square', 0.5, 0.16), 0.03)
+    sfx('sfx_ball_shake.wav', b)
+    b = []
+    add(b, tone(1400, 0.03, 'square', 0.25, 0.24), 0)
+    add(b, tone(1800, 0.05, 'square', 0.25, 0.18), 0.03)
+    sfx('sfx_ball_click.wav', b)
+    b = []
+    add(b, sweep(700, 160, 0.30, 'saw', 0.5, 0.18), 0)
+    add(b, noise(0.20, 0.12, 10, 73), 0.05)
+    sfx('sfx_ball_break.wav', b)
+    b = []
+    for i, n in enumerate(['C5', 'E5', 'G5', 'C6', 'E6', 'G6']):
+        add(b, tone(freq_from(n), 0.07, 'square', 0.25, 0.22), i * 0.06)
+    sfx('sfx_ball_success.wav', b)
+
+    # cursor / seleção / cancelar / erro
+    b = []
+    add(b, tone(1040, 0.025, 'square', 0.5, 0.16), 0)
+    sfx('sfx_cursor.wav', b)
+    b = []
+    add(b, tone(1180, 0.03, 'square', 0.5, 0.16), 0)
+    sfx('sfx_cancel.wav', b)
+    b = []
+    add(b, tone(180, 0.10, 'square', 0.5, 0.24), 0)
+    add(b, tone(150, 0.12, 'square', 0.5, 0.20), 0.09)
+    sfx('sfx_menu_error.wav', b)
+
+    # sons por categoria de golpe
+    for name, wave, f0, f1, dur, vol in [
+        ('sfx_move_contact.wav', 'square', 320, 180, 0.14, 0.16),
+        ('sfx_move_fire.wav', 'saw', 240, 620, 0.22, 0.16),
+        ('sfx_move_water.wav', 'tri', 520, 360, 0.20, 0.16),
+        ('sfx_move_grass.wav', 'square', 440, 700, 0.18, 0.14),
+        ('sfx_move_poison.wav', 'tri', 300, 520, 0.22, 0.14),
+        ('sfx_move_ice.wav', 'sine', 900, 1400, 0.18, 0.16),
+        ('sfx_move_status.wav', 'tri', 520, 380, 0.18, 0.14),
+        ('sfx_move_quick.wav', 'square', 700, 260, 0.10, 0.14),
+        ('sfx_move_multi.wav', 'square', 380, 240, 0.09, 0.14),
+    ]:
+        b = []
+        add(b, sweep(f0, f1, dur, wave, 0.5, vol), 0)
+        add(b, noise(dur * 0.5, vol * 0.35, 26, 81), 0)
+        sfx(name, b)
+
+
+def cry_for(sp):
+    p = sp.get('cry') or {}
+    base = float(p.get('base', 220))
+    duty = float(p.get('duty', 0.5))
+    sweep_to = float(p.get('sweep', 1.4))
+    vib = float(p.get('vibrato', 12))
+    dur = float(p.get('dur', 0.55))
+    b = []
+    steps = 7
+    for i in range(steps):
+        f = base * (sweep_to ** (i / max(1, steps - 1)))
+        wobble = 1 + 0.04 * math.sin(i * vib)
+        add(b, tone(f * wobble, dur / steps, 'square', duty, 0.22),
+            i * dur / steps)
+    add(b, noise(dur * 0.6, 0.10, 6, int(base) + 5), 0)
+    add(b, sweep(base * 0.8, base * sweep_to * 0.8, dur * 0.5, 'tri',
+                 0.5, 0.10), 0)
+    return b
+
+
+def make_cries():
+    path = os.path.join(BASE, '..', 'assets', 'data', 'species.json')
+    with open(path, encoding='utf-8') as f:
+        data = json.load(f)
+    for sp in data.get('species', []):
+        sfx('cry_%s.wav' % sp['id'], cry_for(sp))
+
+
+SFX_IDS = [
+    # menus / mundo
+    'sfx_select', 'sfx_move', 'sfx_cursor', 'sfx_cancel', 'sfx_menu_error',
+    'sfx_encounter', 'sfx_attack', 'sfx_hit', 'sfx_crit', 'sfx_faint',
+    'sfx_warp', 'sfx_alert', 'sfx_buy', 'sfx_switch',
+    # acerto por efetividade / erro / atributo / status
+    'sfx_hit_normal', 'sfx_hit_super', 'sfx_hit_weak', 'sfx_miss',
+    'sfx_stat_up', 'sfx_stat_down', 'sfx_status',
+    'sfx_status_poison', 'sfx_status_burn', 'sfx_status_paralysis',
+    'sfx_status_sleep', 'sfx_status_freeze',
+    # HP / cura / esfera / jingles curtos legados
+    'sfx_low_hp', 'sfx_heal', 'sfx_levelup', 'sfx_evolve', 'sfx_capture',
+    'sfx_throw', 'sfx_shake', 'sfx_fail',
+    'sfx_ball_throw', 'sfx_ball_open', 'sfx_ball_shake', 'sfx_ball_click',
+    'sfx_ball_break', 'sfx_ball_success',
+    # golpes por categoria
+    'sfx_move_contact', 'sfx_move_fire', 'sfx_move_water', 'sfx_move_grass',
+    'sfx_move_poison', 'sfx_move_ice', 'sfx_move_status', 'sfx_move_quick',
+    'sfx_move_multi',
+]
+
+BGM_IDS = [
+    'bgm_title', 'bgm_world', 'bgm_route', 'bgm_center',
+    'bgm_battle', 'bgm_battle_wild', 'bgm_battle_trainer', 'bgm_battle_leader',
+    'bgm_victory', 'bgm_victory_wild', 'bgm_victory_trainer',
+    'bgm_victory_leader',
+]
+
+JINGLE_IDS = [
+    'jingle_levelup', 'jingle_evolution', 'jingle_capture',
+    'jingle_defeat', 'jingle_heal',
+]
+
+PRIORITY = {
+    'sfx_hit_normal': 80, 'sfx_hit_super': 82, 'sfx_hit_weak': 78,
+    'sfx_crit': 85, 'sfx_faint': 84, 'sfx_alert': 70,
+    'sfx_encounter': 75, 'sfx_low_hp': 65, 'sfx_heal': 60,
+    'sfx_ball_throw': 60, 'sfx_ball_open': 62, 'sfx_ball_shake': 60,
+    'sfx_ball_click': 66, 'sfx_ball_break': 64, 'sfx_ball_success': 68,
+    'sfx_status': 55, 'sfx_status_poison': 55, 'sfx_status_burn': 55,
+    'sfx_status_paralysis': 55, 'sfx_status_sleep': 55,
+    'sfx_status_freeze': 55,
+    'sfx_stat_up': 52, 'sfx_stat_down': 52, 'sfx_miss': 50,
+    'sfx_move_contact': 40, 'sfx_move_fire': 40, 'sfx_move_water': 40,
+    'sfx_move_grass': 40, 'sfx_move_poison': 40, 'sfx_move_ice': 40,
+    'sfx_move_status': 40, 'sfx_move_quick': 40, 'sfx_move_multi': 40,
+}
+
+
+def write_manifest(cry_ids):
+    entries = {}
+    for id in BGM_IDS:
+        entries[id] = {
+            'asset': id + '.wav', 'kind': 'bgm', 'loop': True,
+            'volume': 1.0, 'priority': 0, 'channel': 'bgm',
+        }
+    for id in JINGLE_IDS:
+        entries[id] = {
+            'asset': id + '.wav', 'kind': 'jingle', 'loop': False,
+            'volume': 1.0, 'priority': 70, 'channel': 'jingle',
+        }
+    for id in SFX_IDS:
+        entries[id] = {
+            'asset': id + '.wav', 'kind': 'sfx', 'loop': False,
+            'volume': 1.0, 'priority': PRIORITY.get(id, 30),
+            'channel': 'sfx',
+        }
+    for id in cry_ids:
+        entries[id] = {
+            'asset': id + '.wav', 'kind': 'cry', 'loop': False,
+            'volume': 1.0, 'priority': 90, 'channel': 'cry',
+        }
+    path = os.path.join(BASE, '..', 'assets', 'data', 'audio_manifest.json')
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump({'version': 1, 'generatedBy': 'tools/generate_audio.py',
+                   'entries': entries}, f, ensure_ascii=False, indent=2)
+    print('manifesto:', len(entries), 'entradas')
+
+
 def main():
     for name, fn in [
         ('bgm_title.wav', title),
@@ -486,11 +949,34 @@ def main():
         ('bgm_battle.wav', battle),
         ('bgm_center.wav', center),
         ('bgm_victory.wav', victory),
+        ('bgm_battle_wild.wav', battle_wild),
+        ('bgm_battle_trainer.wav', battle_trainer),
+        ('bgm_battle_leader.wav', battle_leader),
+        ('bgm_victory_wild.wav', victory_wild),
+        ('bgm_victory_trainer.wav', victory_trainer),
+        ('bgm_victory_leader.wav', victory_leader),
     ]:
         buf = fn()
         normalize(buf)
         save(name, buf)
+    for name, fn in [
+        ('jingle_levelup.wav', jingle_levelup),
+        ('jingle_evolution.wav', jingle_evolution),
+        ('jingle_capture.wav', jingle_capture),
+        ('jingle_defeat.wav', jingle_defeat),
+        ('jingle_heal.wav', jingle_heal),
+    ]:
+        buf = fn()
+        normalize(buf, 0.85)
+        save(name, buf, fade=0.01)
     make_sfx()
+    make_battle_sfx()
+    make_cries()
+    species_path = os.path.join(BASE, '..', 'assets', 'data', 'species.json')
+    with open(species_path, encoding='utf-8') as f:
+        species = json.load(f).get('species', [])
+    cry_ids = ['cry_%s' % sp['id'] for sp in species]
+    write_manifest(cry_ids)
     print('Áudio gerado em', os.path.abspath(OUT))
 
 
