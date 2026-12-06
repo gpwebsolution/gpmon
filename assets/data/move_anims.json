@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generatedBy": "tools/generate_battle_fx.py",
   "moves": {
     "investida": {
-      "frames": 26,
-      "impactAt": 0.45,
+      "frames": 24,
+      "impactAt": 0.42,
       "color": "type",
-      "impactSprite": "star_mid",
-      "impactCount": 7,
-      "sfx": "sfx_move_contact",
+      "impactSprite": "star_small",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 1,
       "atoms": [
         {
           "at": 0,
@@ -24,17 +24,22 @@
         {
           "atImpact": true,
           "kind": "flash",
-          "amount": 0.35,
-          "frames": 7
+          "amount": 0.3,
+          "frames": 6
         }
       ]
     },
     "rabada": {
-      "frames": 30,
-      "impactAt": 0.48,
+      "frames": 28,
+      "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_large",
       "impactCount": 8,
+      "projectile": "speed_line",
+      "projectiles": 5,
+      "path": "linear",
+      "arc": 0,
+      "trail": 4,
       "atoms": [
         {
           "at": 0,
@@ -56,8 +61,8 @@
       ]
     },
     "mordida": {
-      "frames": 30,
-      "impactAt": 0.5,
+      "frames": 32,
+      "impactAt": 0.52,
       "color": "type",
       "impactSprite": "star_large",
       "impactCount": 9,
@@ -82,16 +87,16 @@
       ]
     },
     "brasa": {
-      "frames": 34,
+      "frames": 32,
       "impactAt": 0.6,
       "color": "type",
+      "impactSprite": "explosion",
+      "impactCount": 1,
       "projectile": "flame",
       "projectiles": 2,
       "path": "arc",
       "arc": 16,
       "trail": 2,
-      "impactSprite": "explosion",
-      "impactCount": 1,
       "atoms": [
         {
           "at": 0,
@@ -113,16 +118,16 @@
       ]
     },
     "lanca": {
-      "frames": 42,
+      "frames": 44,
       "impactAt": 0.66,
       "color": "type",
+      "impactSprite": "explosion",
+      "impactCount": 1,
       "projectile": "flame",
       "projectiles": 4,
       "path": "arc",
       "arc": 18,
       "trail": 3,
-      "impactSprite": "explosion",
-      "impactCount": 1,
       "atoms": [
         {
           "at": 0,
@@ -146,20 +151,26 @@
           "kind": "tint",
           "amount": 0.2,
           "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 1,
+          "frames": 10
         }
       ]
     },
     "jato": {
-      "frames": 34,
+      "frames": 32,
       "impactAt": 0.6,
       "color": "type",
+      "impactSprite": "wave",
+      "impactCount": 5,
       "projectile": "drop",
       "projectiles": 3,
       "path": "arc",
       "arc": 8,
       "trail": 2,
-      "impactSprite": "wave",
-      "impactCount": 5,
       "atoms": [
         {
           "at": 0,
@@ -181,16 +192,16 @@
       ]
     },
     "hidro": {
-      "frames": 42,
+      "frames": 44,
       "impactAt": 0.66,
       "color": "type",
+      "impactSprite": "wave",
+      "impactCount": 6,
       "projectile": "drop",
       "projectiles": 5,
       "path": "arc",
       "arc": 10,
       "trail": 2,
-      "impactSprite": "wave",
-      "impactCount": 6,
       "atoms": [
         {
           "at": 0,
@@ -208,21 +219,27 @@
           "kind": "flash",
           "amount": 0.45,
           "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.18,
+          "frames": 10
         }
       ]
     },
     "vinha": {
-      "frames": 40,
+      "frames": 38,
       "impactAt": 0.62,
       "color": "type",
+      "impactSprite": "leaf",
+      "impactCount": 6,
       "projectile": "leaf",
       "projectiles": 3,
       "path": "arc",
       "arc": 18,
       "trail": 1,
       "spin": true,
-      "impactSprite": "leaf",
-      "impactCount": 6,
       "atoms": [
         {
           "at": 0,
@@ -244,17 +261,17 @@
       ]
     },
     "folha": {
-      "frames": 36,
+      "frames": 34,
       "impactAt": 0.58,
       "color": "type",
+      "impactSprite": "leaf",
+      "impactCount": 8,
       "projectile": "leaf",
       "projectiles": 5,
       "path": "arc",
       "arc": 22,
       "trail": 2,
       "spin": true,
-      "impactSprite": "leaf",
-      "impactCount": 8,
       "atoms": [
         {
           "at": 0,
@@ -279,12 +296,12 @@
       "frames": 18,
       "impactAt": 0.4,
       "color": "type",
+      "impactSprite": "star_small",
+      "impactCount": 6,
       "projectile": "speed_line",
       "projectiles": 3,
       "path": "linear",
       "trail": 2,
-      "impactSprite": "star_small",
-      "impactCount": 6,
       "atoms": [
         {
           "at": 0,
@@ -300,7 +317,7 @@
       ]
     },
     "furia": {
-      "frames": 34,
+      "frames": 36,
       "impactAt": 0.36,
       "color": "type",
       "impactSprite": "star_small",
@@ -318,6 +335,18 @@
           "frames": 5
         },
         {
+          "at": 10,
+          "kind": "shake",
+          "amount": 1,
+          "frames": 4
+        },
+        {
+          "at": 20,
+          "kind": "shake",
+          "amount": 1,
+          "frames": 4
+        },
+        {
           "atImpact": true,
           "kind": "flash",
           "amount": 0.25,
@@ -329,12 +358,12 @@
       "frames": 40,
       "impactAt": 0.3,
       "color": "type",
+      "impactSprite": "zzz_small",
+      "impactCount": 4,
       "projectile": "zzz_small",
       "projectiles": 3,
       "path": "rain",
       "trail": 1,
-      "impactSprite": "zzz_small",
-      "impactCount": 4,
       "ring": true,
       "status": true,
       "atoms": [
@@ -360,12 +389,12 @@
       "frames": 38,
       "impactAt": 0.48,
       "color": "type",
+      "impactSprite": "bolt_a",
+      "impactCount": 6,
       "projectile": "bolt_a",
       "projectiles": 3,
       "path": "linear",
       "trail": 1,
-      "impactSprite": "bolt_a",
-      "impactCount": 6,
       "ring": true,
       "status": true,
       "atoms": [
@@ -397,12 +426,12 @@
       "frames": 36,
       "impactAt": 0.6,
       "color": "type",
+      "impactSprite": "poison_bubble",
+      "impactCount": 7,
       "projectile": "poison_bubble",
       "projectiles": 3,
       "path": "rain",
       "trail": 1,
-      "impactSprite": "poison_bubble",
-      "impactCount": 7,
       "atoms": [
         {
           "at": 0,
@@ -427,12 +456,12 @@
       "frames": 34,
       "impactAt": 0.55,
       "color": "type",
+      "impactSprite": "ice",
+      "impactCount": 7,
       "projectile": "ice",
       "projectiles": 4,
       "path": "linear",
       "trail": 2,
-      "impactSprite": "ice",
-      "impactCount": 7,
       "atoms": [
         {
           "at": 0,
@@ -450,6 +479,11 @@
           "kind": "tint",
           "amount": 0.16,
           "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "invert",
+          "frames": 6
         }
       ]
     },
@@ -457,14 +491,14 @@
       "frames": 44,
       "impactAt": 0.64,
       "color": "type",
-      "projectile": "leaf",
+      "impactSprite": "heal_shine",
+      "impactCount": 4,
+      "projectile": "heal_shine",
       "projectiles": 2,
       "path": "arc",
       "arc": 20,
       "trail": 2,
       "spin": true,
-      "impactSprite": "heal_shine",
-      "impactCount": 4,
       "atoms": [
         {
           "at": 0,
@@ -476,15 +510,22 @@
           "kind": "flash",
           "amount": 0.3,
           "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
         }
       ]
     },
     "impulso": {
-      "frames": 30,
+      "frames": 32,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_large",
       "impactCount": 10,
+      "path": "linear",
       "atoms": [
         {
           "at": 0,
@@ -511,6 +552,10 @@
       "color": "type",
       "impactSprite": "arrow_up_l",
       "impactCount": 4,
+      "projectile": "speed_line",
+      "projectiles": 4,
+      "path": "linear",
+      "trail": 3,
       "ring": true,
       "status": true,
       "atoms": [
@@ -528,6 +573,12 @@
           "atImpact": true,
           "kind": "flash",
           "amount": 0.2,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.1,
           "frames": 6
         }
       ]
@@ -614,7 +665,7 @@
       ]
     },
     "struggle": {
-      "frames": 26,
+      "frames": 30,
       "impactAt": 0.45,
       "color": "type",
       "impactSprite": "star_mid",

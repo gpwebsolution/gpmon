@@ -1,5 +1,14 @@
 # GPMON — Progresso
 
+## F11 — T2: animação própria por golpe (concluída)
+
+- **O que fez**: `move_anims.json` com 22 assinaturas únicas e intenção do Red
+  (avanço linear, varrida, darken na mordida, multi-acerto, anéis, projéteis,
+  invert no gelo).
+- **Teste**: contrato de assinatura, ≥1 átomo além de sfx, sprites/sfx e
+  intenção; `flutter analyze` limpo; **101 testes** passando.
+- **Pendência**: avanço do atacante aproximado por caminho linear; segue T3.
+
 ## F11 — T1: prova e documentação do que já foi feito (concluída)
 
 - **O que fez**: testes de desempate de Velocidade (RNG alternado, 50/50), de

@@ -3,6 +3,7 @@ import 'package:gpmon/game/audio/audio_manifest.dart';
 import 'package:gpmon/game/data.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
 import 'package:gpmon/ui/fx/move_anims.dart';
+import 'package:gpmon/ui/fx/move_fx.dart';
 
 void main() {
   late AudioManifest manifest;
@@ -67,5 +68,70 @@ void main() {
     expect(anim.id, 'teste_reserva');
     expect(anim.frames, greaterThan(0));
     expect(anim.atoms.any((a) => a.kind == 'shake'), isTrue);
+  });
+
+  test('contrato: assinaturas únicas e ao menos um átomo além de sfx', () {
+    final signatures = <String, String>{};
+    for (final anim in MoveAnims.all.values) {
+      expect(anim.atoms.any((a) => a.kind != 'sfx'), isTrue,
+          reason: '${anim.id}: só tem sfx');
+      for (final atom in anim.atoms) {
+        if (atom.sprite != null) {
+          expect(FxAtlas.maybe(atom.sprite!), isNotNull,
+              reason: '${anim.id}: sprite ${atom.sprite} ausente');
+        }
+        if (atom.sfx != null) {
+          expect(manifest.byId(atom.sfx!), isNotNull,
+              reason: '${anim.id}: sfx ${atom.sfx} ausente');
+        }
+      }
+      final kinds = anim.atoms.map((a) => a.kind).toSet().toList()..sort();
+      final sig = [
+        anim.projectile ?? '-',
+        anim.impactSprite,
+        anim.frames,
+        anim.path.name,
+        kinds.join(','),
+      ].join('|');
+      expect(signatures.containsKey(sig), isFalse,
+          reason: '${anim.id} repete a assinatura de ${signatures[sig]}: $sig');
+      signatures[sig] = anim.id;
+    }
+  });
+
+  test('contrato: cada golpe do jogo tem animação própria', () {
+    for (final move in Data.moves.values) {
+      expect(MoveAnims.forId(move.id), isNotNull,
+          reason: '${move.id} sem entrada em move_anims.json');
+    }
+  });
+
+  test('intenção visual distinta por golpe', () {
+    MoveAnim a(String id) => MoveAnims.forId(id)!;
+
+    expect(a('investida').path, MoveFxPath.linear);
+    expect(a('impulso').path, MoveFxPath.linear);
+    expect(a('rabada').projectile, 'speed_line');
+    expect(a('mordida').atoms.any((x) => x.kind == 'darken'), isTrue);
+    expect(a('furia').atoms.where((x) => x.kind == 'shake').length,
+        greaterThanOrEqualTo(3));
+    expect(a('encolher').impactSprite, 'arrow_up_s');
+    expect(a('agilidade').projectile, 'speed_line');
+    expect(a('agilidade').ring, isTrue);
+    expect(a('grito').ring, isTrue);
+    expect(a('medo').ring, isTrue);
+    expect(a('sonifero').status, isTrue);
+    expect(a('sonifero').projectile, 'zzz_small');
+    expect(a('estatica').status, isTrue);
+    expect(a('brasa').projectile, 'flame');
+    expect(a('brasa').impactSprite, 'explosion');
+    expect(a('jato').projectile, 'drop');
+    expect(a('hidro').projectile, 'drop');
+    expect(a('vinha').spin, isTrue);
+    expect(a('folha').spin, isTrue);
+    expect(a('absorver').projectile, 'heal_shine');
+    expect(a('congelar').atoms.any((x) => x.kind == 'invert'), isTrue);
+    expect(a('lanca').atoms.any((x) => x.kind == 'darken'), isTrue);
+    expect(a('struggle').frames, isNot(a('investida').frames));
   });
 }
