@@ -14,7 +14,7 @@ e já estão incluídos em `assets/images/`.
 
 ## Pré-requisitos
 - Flutter estável recente (Dart >= 3.3): https://docs.flutter.dev/get-started/install
-- **Linux:** `sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev`
+- **Linux:** `sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev`
 - **Windows:** Visual Studio 2022 com a carga "Desenvolvimento para desktop com C++"
 - **Android:** Android Studio + SDK (aceite licenças: `flutter doctor --android-licenses`)
 - Habilite o desktop se necessário: `flutter config --enable-linux-desktop --enable-windows-desktop`
