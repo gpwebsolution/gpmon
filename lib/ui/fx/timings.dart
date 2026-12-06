@@ -35,6 +35,10 @@ class FxTimings {
   /// Aviso "!" de treinador.
   static const int trainerAlert = 33; // ~0,55 s
 
+  /// Fade de tela para warps e comandos de script (12 frames = 200 ms).
+  static const int fadeOut = 12;
+  static const int fadeIn = 12;
+
   // --------------------------------------------------------------- Texto
   /// Frames por caractere em cada velocidade de texto.
   static int textFramesPerChar(String? speed) => switch (speed) {

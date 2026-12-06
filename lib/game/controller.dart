@@ -451,7 +451,11 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   @override
-  Future<void> fade(bool out) async {}
+  Future<void> fade(bool out) async {
+    final g = game;
+    if (g == null) return;
+    await g.scriptFade(out);
+  }
 
   // ------------------------------------------------------------ NPCs
   void interactNpc(NpcDef npc) {

@@ -1,6 +1,7 @@
 /// Mundo aberto renderizado com Flame: mapas em grade 16x16, jogador e NPCs.
 library;
 
+import 'dart:async';
 import 'dart:math';
 import 'dart:ui';
 import 'package:flame/components.dart';
@@ -11,6 +12,9 @@ import 'controller.dart';
 import 'data.dart';
 import 'maps.dart';
 import '../ui/fx/atlas.dart';
+import '../ui/fx/fade.dart';
+import '../ui/fx/frame_clock.dart';
+import '../ui/fx/timings.dart';
 
 class _Actor {
   int x, y;
@@ -96,8 +100,8 @@ class RpgGame extends FlameGame {
   int _prevX = 0, _prevY = 0;
 
   double _time = 0;
-  double _fade = 0;
-  int _fadeDir = 0;
+  final FrameClock _fxClock = FrameClock();
+  FadeTimeline? _fadeTimeline;
   void Function()? _pendingWarp;
 
   _Actor? _alertNpc;
@@ -116,7 +120,8 @@ class RpgGame extends FlameGame {
   _Actor? _healNurse;
   Dir? _nurseDir;
 
-  bool get _transitioning => _fadeDir != 0;
+  bool get _transitioning => _fadeTimeline != null;
+  double get _fade => _fadeTimeline?.value ?? 0;
 
   @override
   Future<void> onLoad() async {
@@ -167,7 +172,7 @@ class RpgGame extends FlameGame {
     dt = min(dt, 0.05);
     _time += dt;
 
-    _updateFade(dt);
+    _fxClock.tick(dt);
     _updateHealSequence(dt);
 
     if (_alertNpc != null) {
@@ -247,21 +252,66 @@ class RpgGame extends FlameGame {
     _updateCamera();
   }
 
-  void _updateFade(double dt) {
-    if (_fadeDir == 0) return;
-    _fade += dt * 4.0 * _fadeDir;
-    if (_fadeDir > 0) {
-      if (_fade >= 1) {
-        _fade = 1;
-        final pending = _pendingWarp;
-        _pendingWarp = null;
-        pending?.call();
-        _fadeDir = -1;
-      }
-    } else if (_fade <= 0) {
-      _fade = 0;
-      _fadeDir = 0;
+  void _startFadeIn({Completer<void>? completer}) {
+    if (_fadeTimeline != null) {
+      if (completer != null && !completer.isCompleted) completer.complete();
+      return;
     }
+    final fade = FadeTimeline(
+      out: false,
+      totalFrames: FxTimings.fadeIn,
+      onComplete: () {
+        _fadeTimeline = null;
+        if (completer != null && !completer.isCompleted) completer.complete();
+      },
+    );
+    _fadeTimeline = fade;
+    fade.start(_fxClock);
+  }
+
+  void _startFadeOut({
+    bool autoIn = false,
+    void Function()? then,
+    Completer<void>? completer,
+  }) {
+    if (_fadeTimeline != null) {
+      if (completer != null && !completer.isCompleted) completer.complete();
+      return;
+    }
+    _pendingWarp = then;
+    final fade = FadeTimeline(
+      out: true,
+      totalFrames: FxTimings.fadeOut,
+      onComplete: () {
+        final cb = _pendingWarp;
+        _pendingWarp = null;
+        _fadeTimeline = null;
+        cb?.call();
+        if (autoIn) {
+          _startFadeIn();
+        } else if (completer != null && !completer.isCompleted) {
+          completer.complete();
+        }
+      },
+    );
+    _fadeTimeline = fade;
+    fade.start(_fxClock);
+  }
+
+  /// Usado pelos scripts (fadeOut/fadeIn) via controller.
+  Future<void> scriptFade(bool out) {
+    if (ctrl.state.options['battleAnimations'] == false) {
+      _fadeTimeline?.cancel();
+      _fadeTimeline = null;
+      return Future.value();
+    }
+    final completer = Completer<void>();
+    if (out) {
+      _startFadeOut(completer: completer);
+    } else {
+      _startFadeIn(completer: completer);
+    }
+    return completer.future;
   }
 
   bool _canWalk(int x, int y) {
@@ -363,21 +413,23 @@ class RpgGame extends FlameGame {
   void _warpTo(String id, int x, int y, Dir d) {
     if (_transitioning) return;
     AudioService.instance.sfx('sfx_warp');
-    _pendingWarp = () {
-      _loadMap(id);
-      _player
-        ..x = x
-        ..y = y
-        ..toX = x
-        ..toY = y
-        ..dir = d
-        ..moving = false
-        ..t = 0;
-      _prevX = x;
-      _prevY = y;
-      _updateCamera();
-    };
-    _fadeDir = 1;
+    _startFadeOut(
+      autoIn: true,
+      then: () {
+        _loadMap(id);
+        _player
+          ..x = x
+          ..y = y
+          ..toX = x
+          ..toY = y
+          ..dir = d
+          ..moving = false
+          ..t = 0;
+        _prevX = x;
+        _prevY = y;
+        _updateCamera();
+      },
+    );
   }
 
   void warpToNamed(String id, int x, int y, String dir) =>

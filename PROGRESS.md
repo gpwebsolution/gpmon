@@ -1,5 +1,15 @@
 # GPMON — Progresso
 
+## F12 — T4: fade real e warps por frames (concluída)
+
+- **O que fez**: `lib/ui/fx/fade.dart` com `FadeTimeline` no `FrameClock`
+  (12 frames em `FxTimings.fadeOut/fadeIn`), aplicado ao desenho do mundo e
+  usado por warps e comandos `fadeOut`/`fadeIn` dos scripts via
+  `GameController.fade`. `battleAnimations:false` torna o comando instantâneo.
+- **Teste**: `test/fade_timeline_test.dart` (duração exata, skip, cancel,
+  duração zero); `flutter analyze` limpo.
+- **Pendência**: nenhuma; segue T5 (conteúdo).
+
 ## F12 — T3: PC de armazenamento (concluída)
 
 - **O que fez**: `lib/game/pc_logic.dart` com depositar/retirar/trocar caixa/
