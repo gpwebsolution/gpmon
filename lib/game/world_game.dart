@@ -113,6 +113,11 @@ class RpgGame extends FlameGame {
   String _emoteText = '';
   double _emoteTimer = 0;
 
+  bool _encounterActive = false;
+  double _encounterT = 0;
+  void Function()? _encounterThen;
+  static const double encounterSeconds = 0.85;
+
   bool _partyWasHurt = false;
   bool _healing = false;
   double _healT = 0;
@@ -175,6 +180,17 @@ class RpgGame extends FlameGame {
     _fxClock.tick(dt);
     _updateHealSequence(dt);
 
+    if (_encounterActive) {
+      _encounterT += dt;
+      if (_encounterT >= encounterSeconds) {
+        _encounterActive = false;
+        _encounterT = 0;
+        final then = _encounterThen;
+        _encounterThen = null;
+        then?.call();
+      }
+    }
+
     if (_alertNpc != null) {
       _alertTimer -= dt;
       final n = _alertNpc!;
@@ -233,7 +249,7 @@ class RpgGame extends FlameGame {
       }
     }
 
-    final busy = _transitioning || _alertTimer > 0;
+    final busy = _transitioning || _alertTimer > 0 || _encounterActive;
     if (!_player.moving && !ctrl.modal && !_pendingArrive && !busy) {
       final d = ctrl.input.heldDir;
       if (d != null) {
@@ -363,6 +379,16 @@ class RpgGame extends FlameGame {
 
     if (map.isTallGrass(_player.x, _player.y) &&
         ctrl.state.team.any((c) => !c.fainted)) {
+      final rareId = map.rareEncounterId;
+      final rare = rareId == null ? null : Data.encounters[rareId];
+      if (rare != null &&
+          rare.unlockedBy(ctrl.state.flags) &&
+          rare.slots.isNotEmpty &&
+          rare.rate > 0 &&
+          _rng.nextInt(256) < rare.rate) {
+        ctrl.startWild(map, tableId: rareId);
+        return;
+      }
       final table = Data.encounters[map.encounterId ?? map.id];
       final rate = table?.rate ?? map.encounterRate;
       final hasPool =
@@ -437,6 +463,20 @@ class RpgGame extends FlameGame {
 
   /// Usado após derrota para voltar ao Centro de Cura.
   void teleport(String id, int x, int y) => _warpTo(id, x, y, Dir.down);
+
+  /// Transição de encontro selvagem: congela o jogador, toca o jingle e o cry,
+  /// pisca a tela e só então chama [then] (início da batalha).
+  void startEncounter(String species, void Function() then) {
+    if (_encounterActive || _transitioning) {
+      then();
+      return;
+    }
+    _encounterActive = true;
+    _encounterT = 0;
+    _encounterThen = then;
+    AudioService.instance.playJingle('jingle_encounter');
+    AudioService.instance.cry(species, priority: 96);
+  }
 
   void showEmote(String npcId, String emote) {
     for (final n in _npcs) {
@@ -662,6 +702,7 @@ class RpgGame extends FlameGame {
     if (_alertNpc != null) _drawAlert(canvas, _alertNpc!, '!');
     if (_emoteNpc != null) _drawAlert(canvas, _emoteNpc!, _emoteText);
     if (_healing) _drawHealSequence(canvas);
+    if (_encounterActive) _drawEncounterFlash(canvas, cam);
 
     if (_fade > 0) {
       final overlay = Paint()
@@ -670,6 +711,24 @@ class RpgGame extends FlameGame {
         ..isAntiAlias = false;
       canvas.drawRect(Rect.fromLTWH(cam.x - 80, cam.y - 72, 160, 144), overlay);
     }
+  }
+
+  void _drawEncounterFlash(Canvas canvas, Vector2 cam) {
+    final t = _encounterT;
+    final Color color;
+    if (t < 0.10) {
+      color = const Color(0xFFF8F8D8);
+    } else if (t < 0.18) {
+      color = const Color(0xFF071120);
+    } else if (t < 0.26) {
+      color = const Color(0xFFF8F8D8);
+    } else {
+      color = const Color(0xFF071120);
+    }
+    final p = Paint()
+      ..color = color
+      ..isAntiAlias = false;
+    canvas.drawRect(Rect.fromLTWH(cam.x - 80, cam.y - 72, 160, 144), p);
   }
 
   void _drawWorldAnim(Canvas canvas, String key, int x, int y, {int? frame}) {

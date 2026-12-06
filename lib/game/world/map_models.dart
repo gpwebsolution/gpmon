@@ -129,6 +129,7 @@ class MapDef {
   final int wildMin, wildMax;
   final int encounterRate;
   final String? encounterId;
+  final String? rareEncounterId;
   final String bgm;
   final Map<String, dynamic> properties;
 
@@ -151,6 +152,7 @@ class MapDef {
     this.wildMax = 5,
     this.encounterRate = 0,
     this.encounterId,
+    this.rareEncounterId,
     this.bgm = 'bgm_world',
     this.properties = const {},
   });

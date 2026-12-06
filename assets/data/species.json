@@ -3,6 +3,7 @@
     {
       "id": "brasito",
       "name": "Brasito",
+      "rarity": "common",
       "types": [
         "fire"
       ],
@@ -66,6 +67,7 @@
     {
       "id": "chamarao",
       "name": "Chamarão",
+      "rarity": "uncommon",
       "types": [
         "fire"
       ],
@@ -125,6 +127,7 @@
     {
       "id": "gotinha",
       "name": "Gotinha",
+      "rarity": "common",
       "types": [
         "water"
       ],
@@ -188,6 +191,7 @@
     {
       "id": "marezao",
       "name": "Marezão",
+      "rarity": "uncommon",
       "types": [
         "water"
       ],
@@ -247,6 +251,7 @@
     {
       "id": "folhinha",
       "name": "Folhinha",
+      "rarity": "common",
       "types": [
         "grass"
       ],
@@ -310,6 +315,7 @@
     {
       "id": "florestao",
       "name": "Florestão",
+      "rarity": "uncommon",
       "types": [
         "grass"
       ],
@@ -369,6 +375,7 @@
     {
       "id": "vulcarao",
       "name": "Vulcarão",
+      "rarity": "rare",
       "types": [
         "fire"
       ],
@@ -422,6 +429,7 @@
     {
       "id": "abissal",
       "name": "Abissal",
+      "rarity": "rare",
       "types": [
         "water"
       ],
@@ -475,6 +483,7 @@
     {
       "id": "selval",
       "name": "Selval",
+      "rarity": "rare",
       "types": [
         "grass"
       ],
@@ -528,6 +537,7 @@
     {
       "id": "faisca",
       "name": "Faísca",
+      "rarity": "common",
       "types": [
         "electric"
       ],
@@ -583,6 +593,7 @@
     {
       "id": "trovoso",
       "name": "Trovoso",
+      "rarity": "uncommon",
       "types": [
         "electric"
       ],
@@ -642,6 +653,7 @@
     {
       "id": "tempestral",
       "name": "Tempestral",
+      "rarity": "rare",
       "types": [
         "electric",
         "flying"
@@ -696,6 +708,7 @@
     {
       "id": "pedrita",
       "name": "Pedrita",
+      "rarity": "common",
       "types": [
         "rock"
       ],
@@ -747,6 +760,7 @@
     {
       "id": "rochedo",
       "name": "Rochedo",
+      "rarity": "uncommon",
       "types": [
         "rock",
         "ground"
@@ -803,6 +817,7 @@
     {
       "id": "colosso",
       "name": "Colosso",
+      "rarity": "rare",
       "types": [
         "rock",
         "ground"
@@ -853,6 +868,7 @@
     {
       "id": "pipiu",
       "name": "Pipiu",
+      "rarity": "common",
       "types": [
         "normal",
         "flying"
@@ -909,6 +925,7 @@
     {
       "id": "gavio",
       "name": "Gavião",
+      "rarity": "uncommon",
       "types": [
         "normal",
         "flying"
@@ -969,6 +986,7 @@
     {
       "id": "ventor",
       "name": "Ventor",
+      "rarity": "rare",
       "types": [
         "flying"
       ],
@@ -1018,6 +1036,7 @@
     {
       "id": "floco",
       "name": "Floco",
+      "rarity": "common",
       "types": [
         "ice"
       ],
@@ -1073,6 +1092,7 @@
     {
       "id": "geada",
       "name": "Geada",
+      "rarity": "uncommon",
       "types": [
         "ice"
       ],
@@ -1132,6 +1152,7 @@
     {
       "id": "avalanche",
       "name": "Avalanche",
+      "rarity": "rare",
       "types": [
         "ice",
         "rock"
@@ -1177,6 +1198,61 @@
         "sweep": 0.9,
         "vibrato": 7,
         "dur": 0.9
+      }
+    },
+    {
+      "id": "dracoluz",
+      "name": "Dracoluz",
+      "rarity": "legendary",
+      "types": [
+        "dragon",
+        "electric"
+      ],
+      "hp": 90,
+      "atk": 100,
+      "def": 85,
+      "spd": 110,
+      "special": 125,
+      "xpYield": 220,
+      "captureRate": 3,
+      "growth": "slow",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "dracosopro"
+        },
+        {
+          "level": 1,
+          "move": "choque"
+        },
+        {
+          "level": 10,
+          "move": "agilidade"
+        },
+        {
+          "level": 20,
+          "move": "trovao"
+        },
+        {
+          "level": 30,
+          "move": "psico"
+        },
+        {
+          "level": 40,
+          "move": "descanso"
+        }
+      ],
+      "height": 2.4,
+      "weight": 120.0,
+      "category": "Lenda",
+      "description": "Uma criatura lendária que dorme nas nuvens de tempestade; seus olhos acendem a noite.",
+      "cry": {
+        "base": 90,
+        "dur": 1.1,
+        "duty": 0.45,
+        "sweep": 2.0,
+        "vibrato": 7
       }
     }
   ]

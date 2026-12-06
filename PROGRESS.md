@@ -1,5 +1,105 @@
 # GPMON — Progresso
 
+## F13 — Correções críticas de jogabilidade (concluída)
+
+Plano completo em `docs/PLANO_MESTRE.md`; prompt de APK em `docs/PROMPT_APK.md`.
+
+## F15 — T3: lendário pós-campeão (concluída)
+
+- **O que fez**: nova espécie **Dracoluz** (`dragon/electric`, raridade
+  `legendary`, 2,4 m, stats altos) com sprites frente/costas gerados por
+  `tools/generate_assets.py` e cry próprio. Entra apenas em `rare_route2`, com
+  peso baixo, e a tabela exige a flag `champion`.
+- **Teste**: `test/rare_encounter_test.dart` cobre raridade lendária e presença
+  só na tabela rara; áudio em 98 entradas; `flutter analyze` limpo;
+  **164 testes** verdes.
+- **Pendência**: shiny/variante rara (F15-T4) e aviso sonoro exclusivo (F18-T2).
+
+## F15 — T5: aviso "CRIATURA RARA!" (concluída)
+
+- **O que fez**: `Battle.rareWild` adiciona a mensagem "CRIATURA RARA!" antes do
+  texto de entrada do selvagem; `controller.startWild` marca a batalha como rara
+  quando a tabela forçada tem `requiresFlag`. O cry da espécie continua no envio.
+- **Teste**: `test/battle_intro_test.dart` verifica aviso e envio; `flutter
+  analyze` limpo; **163 testes** verdes.
+- **Pendência**: SFX/cry exclusivo de raro (F18-T2).
+
+## F15 — T1: raridade por espécie (concluída)
+
+- **O que fez**: novo enum `Rarity` (`common/uncommon/rare/legendary`) em
+  `Species`, com `isRare`; o loader valida o campo. `species.json` marca
+  7 comuns (iniciais), 7 incomuns (formas intermediárias) e 7 raras (formas
+  finais).
+- **Teste**: `test/rare_encounter_test.dart` cobre raridade válida e formas
+  finais raras; `flutter analyze` limpo; **162 testes** verdes.
+- **Pendência**: usar a raridade nas tabelas/UI e criar lendários (F15-T2/T3/T5).
+
+## F15 — T0: encontros raros liberados após o campeão (concluída)
+
+- **O que fez**: `EncounterTable` ganhou `requiresFlag` + `unlockedBy`; `MapDef`
+  ganhou `rareEncounterId`; `tools/build_maps.py` emite o campo nas rotas;
+  `encounters.json` tem `rare_route1`/`rare_route2` com formas evoluídas e
+  `requiresFlag: "champion"`. `world_game` rola o raro antes do encontro normal;
+  `controller.startWild` aceita `tableId`.
+- **Teste**: `test/rare_encounter_test.dart` (raros bloqueados sem `champion`);
+  `flutter analyze` limpo; **161 testes** verdes.
+- **Pendência**: aviso visual "Criatura rara!" e raridade por espécie (F15-T1/T5).
+
+## F14 — T0: fundo de batalha full-bleed (concluída)
+
+- **O que fez**: quando há batalha, `lib/main.dart` desenha `battle_bg.png` em
+  `BoxFit.cover` atrás do viewport 160×144, cobrindo a moldura preta em retrato
+  e paisagem. Controles de toque permanecem ativos.
+- **Teste**: `flutter analyze` limpo; **161 testes** verdes.
+- **Pendência**: viewport imersivo real (F14-T1), separando o frame do HUD.
+
+## F13 — T2: START/SELECT no toque e no teclado (concluída)
+
+- **O que fez**: `Btn` ganhou `start` e `select` sem afetar direções; novo widget
+  `StartSelect` (pílulas SELECT/START) aparece no deck retrato e na coluna
+  paisagem, com `FittedBox` para não estourar. Teclado: `P` = START e `Shift` =
+  SELECT (mantidos Z/Espaço = A, X/Esc = B). START abre a pausa; SELECT alterna
+  o som. README de controles atualizado.
+- **Teste**: `test/input_test.dart` (3 testes) + `flutter analyze` limpo;
+  **155 testes** verdes.
+- **Pendência**: validar toque em aparelho real.
+
+## F13 — T5: seleção visual de 3 slots de save (concluída)
+
+- **O que fez**: CONTINUAR no título agora abre a lista dos 3 slots com nome,
+  tempo de jogo e insígnias (`SaveSlotInfo`); A carrega o slot, B cancela e slot
+  vazio dispara erro. `VolumeRow` usa `Expanded` no rótulo para não estourar com
+  fontes largas.
+- **Teste**: `test/title_slot_test.dart` (abre, mostra 1 save + 2 vazios, B
+  volta); `flutter analyze` limpo; **158 testes** verdes.
+- **Pendência**: opção de apagar slot com confirmação (fica para a F21).
+
+## F13 — T4: layout responsivo sem overflow (concluída)
+
+- **O que fez**: no retrato, o deck de controles agora fica limitado a
+  `min(30% da tela, 260 px)` e a tela 10:9 ocupa o restante, eliminando overflow;
+  `StartSelect` é envolvido em `FittedBox` no retrato e na paisagem.
+- **Teste**: `test/touch_controls_test.dart` (START/SELECT e tela estreita);
+  `flutter analyze` limpo; **157 testes** verdes.
+- **Pendência**: conferir visualmente em aparelho real.
+
+## F13 — T3: transição e áudio de encontro (concluída)
+
+- **O que fez**: novo `jingle_encounter` (gerado por `tools/generate_audio.py`,
+  manifesto com 97 entradas); `RpgGame.startEncounter` congela o jogador, toca
+  jingle + cry, pisca a tela (~0,85 s) e só então inicia a batalha.
+  `controller.startWild` usa `encounterPending` para não duplicar encontros.
+- **Teste**: `flutter analyze` limpo; testes de áudio verdes; áudio < 7 MB.
+- **Pendência**: validar volume/tempo em aparelho real.
+
+## F13 — T1: porta/escada visível entre quarto e casa (concluída)
+- **O que fez**: o quarto usava `=` (cerca, sólida) como saída em `(6,5)` e a casa
+  tinha a "escada" em piso comum em `(6,2)`, então o jogador começava no quarto e
+  não descia. `tools/build_maps.py` passou a usar porta (`D`) em `(6,5)` nas duas
+  salas, com warps simétricos `home_up(6,5)↔home(6,5)`; mapas regenerados.
+- **Teste**: `flutter test test/data_test.dart` → 10 verdes; mapas reprodutíveis.
+- **Pendência**: trocar a porta por um tile de escada dedicado (F19-T1).
+
 ## F12 — T7: início de duas salas, rival e SFX por tipo (concluída)
 
 - **O que fez**: novo mapa `home_up` (quarto) ligado por escada ao andar de

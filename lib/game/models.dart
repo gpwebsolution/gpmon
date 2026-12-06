@@ -51,6 +51,9 @@ class Creature {
   /// Apelido opcional (P4). Vazio significa usar o nome da espécie.
   String nickname;
 
+  /// Variante rara ("brilhante") com paleta alternativa e som próprio.
+  bool shiny;
+
   /// Determinant Values (0..15) — variam por indivíduo.
   ///
   /// O DV de HP é derivado dos bits menos significativos dos outros DVs na
@@ -70,6 +73,7 @@ class Creature {
     this.status = Status.none,
     this.sleepTurns = 0,
     this.nickname = '',
+    this.shiny = false,
     this.dvHp = 8,
     this.dvAtk = 8,
     this.dvDef = 8,
@@ -82,7 +86,8 @@ class Creature {
     this.evSpecial = 0,
   });
 
-  factory Creature.create(String speciesId, int level, {Random? rng}) {
+  factory Creature.create(String speciesId, int level,
+      {Random? rng, bool shiny = false}) {
     final sp = Data.species[speciesId];
     if (sp == null) {
       throw StateError('Espécie desconhecida: $speciesId');
@@ -111,6 +116,7 @@ class Creature {
       dvDef: dvDef,
       dvSpd: dvSpd,
       dvSpecial: dvSpecial,
+      shiny: shiny,
     );
     c.hp = c.maxHp;
     return c;
@@ -187,6 +193,7 @@ class Creature {
         'status': status.name,
         'sleep': sleepTurns,
         'nickname': nickname,
+        'shiny': shiny,
         'dvh': _hpDv,
         'dva': dvAtk,
         'dvd': dvDef,
@@ -214,6 +221,7 @@ class Creature {
         ),
         sleepTurns: _asInt(j['sleep']),
         nickname: _asString(j['nickname']),
+        shiny: j['shiny'] == true,
         dvHp: _asInt(
                 j['dvh'],
                 hpDvFrom(_asInt(j['dva'], 8), _asInt(j['dvd'], 8),

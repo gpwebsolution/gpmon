@@ -51,6 +51,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   bool dexOpen = false;
   bool pcOpen = false;
   bool endingOpen = false;
+  bool encounterPending = false;
 
   NpcDef? _battleNpc;
   String? _battleTrainerId;
@@ -161,10 +162,16 @@ class GameController extends ChangeNotifier implements ScriptHost {
     input.reset();
     input.onWorldPress = (b) {
       if (modal || game == null) return;
-      if (b == Btn.a) {
-        game!.interact();
-      } else {
-        openPause();
+      switch (b) {
+        case Btn.a:
+          game!.interact();
+        case Btn.b:
+        case Btn.start:
+          openPause();
+        case Btn.select:
+          unawaited(toggleMute());
+        default:
+          break;
       }
     };
     dialog = null;
@@ -172,6 +179,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     activeShop = null;
     dexOpen = false;
     pcOpen = false;
+    encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;
     _battleCompleter = null;
@@ -188,6 +196,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     activeShop = null;
     dexOpen = false;
     pcOpen = false;
+    encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;
     _battleCompleter = null;
@@ -534,8 +543,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   // ------------------------------------------------------------ batalha
-  void startWild(MapDef m) {
-    final table = Data.encounters[m.encounterId ?? m.id];
+  void startWild(MapDef m, {String? tableId}) {
+    if (encounterPending) return;
+    final forced = tableId == null ? null : Data.encounters[tableId];
+    final table = forced ?? Data.encounters[m.encounterId ?? m.id];
+    final rareWild = forced != null && forced.requiresFlag != null;
+    final shiny = rareWild ? _rng.nextInt(64) == 0 : _rng.nextInt(512) == 0;
     String species;
     int level;
     if (table != null && table.slots.isNotEmpty) {
@@ -552,13 +565,24 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _battleNpc = null;
     _battleTrainerId = null;
     _scriptBattle = false;
-    AudioService.instance.sfx('sfx_encounter');
-    _beginBattle(Battle(
+    final battle = Battle(
       playerTeam: state.team,
-      enemyTeam: [Creature.create(species, level, rng: _rng)],
+      enemyTeam: [Creature.create(species, level, rng: _rng, shiny: shiny)],
       state: state,
+      rareWild: rareWild,
       rng: _rng,
-    ));
+    );
+    final g = game;
+    if (g == null) {
+      _beginBattle(battle);
+      return;
+    }
+    encounterPending = true;
+    AudioService.instance.sfx('sfx_encounter', priority: 95);
+    g.startEncounter(species, () {
+      encounterPending = false;
+      _beginBattle(battle);
+    });
   }
 
   void startTrainer(NpcDef npc) {

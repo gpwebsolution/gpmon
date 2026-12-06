@@ -44,6 +44,10 @@
     {
       "name": "encounterId",
       "value": "route2"
+    },
+    {
+      "name": "rareEncounterId",
+      "value": "rare_route2"
     }
   ],
   "tilesets": [

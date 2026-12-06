@@ -52,14 +52,17 @@ flutter build windows --release
 | Ação | Teclado | Android |
 |---|---|---|
 | Mover | Setas ou WASD | D-Pad na tela |
-| Confirmar / Interagir | Z, Enter ou Espaço | Botão A |
-| Cancelar / Menu | X, Esc ou Backspace | Botão B |
+| Confirmar / Interagir | Z ou Espaço | Botão A |
+| Cancelar | X, Esc ou Backspace | Botão B |
+| Menu (START) | P | Botão START |
+| Som rápido (SELECT) | Shift | Botão SELECT |
 | Som liga/desliga | M | Opção **SOM** |
 
-Nos desktops os controles de toque ficam ocultos; no Android aparecem automaticamente.
-Na tela inicial (e no menu de pausa) há as opções **TOQUE: SIM/NÃO** e **SOM: SIM/NÃO**;
-as duas preferências ficam salvas no aparelho. Começar um novo jogo com save existente
-pede confirmação antes de apagar o progresso.
+Nos desktops os controles de toque ficam ocultos; no Android aparecem automaticamente,
+incluindo **START** e **SELECT** no estilo Game Boy. Na tela inicial (e no menu de pausa)
+há as opções **TOQUE: SIM/NÃO** e **SOM: SIM/NÃO**; as duas preferências ficam salvas no
+aparelho. Começar um novo jogo com save existente pede confirmação antes de apagar o
+progresso.
 
 ## Como jogar
 1. **Novo Jogo** → você acorda em casa. Vá à vila e entre no **Laboratório** (porta à direita).
@@ -108,7 +111,7 @@ android/    projeto Android configurado (applicationId com.gpwebsolution.gpmon)
 linux/      runner Linux (janela 800x720)
 windows/    runner Windows (janela 800x720)
 .github/    workflow de CI (formatação, analyze e testes)
-docs/       auditoria de animações/áudio e manual de teste
+docs/       auditoria de animações/áudio, manual de teste, PLANO_MESTRE.md e PROMPT_APK.md
 test/       testes unitários da lógica (tipos, batalha, evolução, save, áudio, loja, PC, GPDex, TMs, fade)
 ```
 

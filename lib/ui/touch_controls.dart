@@ -109,3 +109,44 @@ class ActionButtons extends StatelessWidget {
     );
   }
 }
+
+/// Botões START e SELECT no estilo Game Boy (pílulas horizontais).
+class StartSelect extends StatelessWidget {
+  final InputRouter input;
+  final double height;
+  const StartSelect({super.key, required this.input, this.height = 20});
+
+  @override
+  Widget build(BuildContext context) {
+    Widget pill(Btn btn, String label) => Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerDown: (_) => input.down(btn),
+          onPointerUp: (_) => input.up(btn),
+          onPointerCancel: (_) => input.up(btn),
+          child: Container(
+            height: height,
+            padding: EdgeInsets.symmetric(horizontal: height * 0.5),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: const Color(0xFF2A2A2A),
+              borderRadius: BorderRadius.circular(height),
+              border: Border.all(color: Colors.black, width: 2),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                color: Colors.white70,
+                fontWeight: FontWeight.bold,
+                fontSize: height * 0.42,
+                letterSpacing: 1,
+              ),
+            ),
+          ),
+        );
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      pill(Btn.select, 'SELECT'),
+      SizedBox(width: height * 0.4),
+      pill(Btn.start, 'START'),
+    ]);
+  }
+}

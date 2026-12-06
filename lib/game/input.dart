@@ -3,7 +3,7 @@ library;
 
 import 'maps.dart';
 
-enum Btn { up, down, left, right, a, b }
+enum Btn { up, down, left, right, a, b, start, select }
 
 extension BtnX on Btn {
   bool get isDir => index <= Btn.right.index;

@@ -150,6 +150,13 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         k == LogicalKeyboardKey.backspace) {
       return Btn.b;
     }
+    if (k == LogicalKeyboardKey.keyP) {
+      return Btn.start;
+    }
+    if (k == LogicalKeyboardKey.shiftLeft ||
+        k == LogicalKeyboardKey.shiftRight) {
+      return Btn.select;
+    }
     return null;
   }
 
@@ -214,7 +221,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
             child: ClipRect(
                 child: ColoredBox(color: Colors.black, child: _screen())),
           );
-          return LayoutBuilder(builder: (context, box) {
+          final content = LayoutBuilder(builder: (context, box) {
             final w = box.maxWidth, h = box.maxHeight;
             if (!ctrl.touchControls) return Center(child: screen);
             if (w > h) {
@@ -229,21 +236,42 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                 SizedBox(
                     width: pad,
                     child: Center(
-                        child: ActionButtons(
-                            input: ctrl.input, size: pad * 0.85))),
+                        child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ActionButtons(input: ctrl.input, size: pad * 0.85),
+                        const SizedBox(height: 10),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: StartSelect(
+                              input: ctrl.input,
+                              height: (pad * 0.13).clamp(16.0, 26.0)),
+                        ),
+                      ],
+                    ))),
               ]);
             }
+            final deckH = min(h * 0.30, 260.0);
             return Column(children: [
-              Expanded(
-                flex: 10,
+              SizedBox(
+                height: (h - deckH).clamp(0.0, h),
                 child: Center(child: screen),
               ),
-              Expanded(
-                flex: 9,
-                child: _MobileDeck(ctrl: ctrl),
-              ),
+              SizedBox(height: deckH, child: _MobileDeck(ctrl: ctrl)),
             ]);
           });
+          if (ctrl.battle == null) return content;
+          return DecoratedBox(
+            decoration: const BoxDecoration(
+              color: Color(0xFF071120),
+              image: DecorationImage(
+                image: AssetImage('assets/images/battle_bg.png'),
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.none,
+              ),
+            ),
+            child: content,
+          );
         },
       ),
     );
@@ -267,12 +295,23 @@ class _MobileDeck extends StatelessWidget {
       ),
       child: LayoutBuilder(builder: (context, box) {
         final pad = min(box.maxHeight * 0.72, box.maxWidth * 0.34);
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            DPad(input: ctrl.input, size: pad),
-            ActionButtons(input: ctrl.input, size: pad),
-          ],
+        final small =
+            min(box.maxHeight * 0.26, box.maxWidth * 0.20).clamp(14.0, 30.0);
+        return Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                DPad(input: ctrl.input, size: pad),
+                SizedBox(width: pad * 0.25),
+                StartSelect(input: ctrl.input, height: small),
+                SizedBox(width: pad * 0.25),
+                ActionButtons(input: ctrl.input, size: pad),
+              ],
+            ),
+          ),
         );
       }),
     );

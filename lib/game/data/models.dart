@@ -115,6 +115,19 @@ extension GrowthX on Growth {
       };
 }
 
+enum Rarity { common, uncommon, rare, legendary }
+
+extension RarityX on Rarity {
+  String get id => name;
+  static Rarity fromId(String id) => switch (id) {
+        'common' => Rarity.common,
+        'uncommon' => Rarity.uncommon,
+        'rare' => Rarity.rare,
+        'legendary' => Rarity.legendary,
+        _ => throw ArgumentError('Raridade desconhecida: $id'),
+      };
+}
+
 /// Como uma espécie evolui.
 enum EvoMethod { level, stone, trade }
 
@@ -241,6 +254,7 @@ class Species {
   final int xpYield;
   final int captureRate;
   final Growth growth;
+  final Rarity rarity;
   final List<Learn> learnset;
   final List<Evolution> evolutions;
 
@@ -262,6 +276,7 @@ class Species {
     required this.xpYield,
     required this.captureRate,
     required this.growth,
+    this.rarity = Rarity.common,
     required this.learnset,
     this.evolutions = const [],
     this.height = 0,
@@ -272,6 +287,7 @@ class Species {
 
   ElementType get type => types.first;
   bool get dualType => types.length > 1;
+  bool get isRare => rarity == Rarity.rare || rarity == Rarity.legendary;
 
   String get frontAsset => 'assets/images/creatures/${id}_front.png';
   String get backAsset => 'assets/images/creatures/${id}_back.png';
@@ -383,11 +399,16 @@ class EncounterTable {
   final String id;
   final int rate;
   final List<EncounterSlot> slots;
+  final String? requiresFlag;
   const EncounterTable({
     required this.id,
     required this.rate,
     required this.slots,
+    this.requiresFlag,
   });
+
+  bool unlockedBy(Set<String> flags) =>
+      requiresFlag == null || flags.contains(requiresFlag);
 
   EncounterSlot? pick(Random rng) {
     if (slots.isEmpty) return null;

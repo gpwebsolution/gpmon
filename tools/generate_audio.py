@@ -613,6 +613,16 @@ def jingle_heal():
     return buf
 
 
+def jingle_encounter():
+    """Fanfarra curta de encontro selvagem (urgente, sobe e resolve)."""
+    buf = []
+    for i, n in enumerate(['A4', 'C#5', 'E5', 'A5', 'C#6', 'E6']):
+        add(buf, tone(freq_from(n), 0.07, 'square', 0.25, 0.24), i * 0.06)
+    add(buf, tone(freq_from('A5'), 0.35, 'square', 0.5, 0.18), 0.42)
+    add(buf, tone(freq_from('E5'), 0.35, 'tri', 0.5, 0.12), 0.42)
+    return buf
+
+
 # ------------------------------------------------------------------ efeitos
 def sfx(name, buf):
     save(name, buf, fade=0.002)
@@ -953,7 +963,7 @@ INTRO_BGM_IDS = {
 
 JINGLE_IDS = [
     'jingle_levelup', 'jingle_evolution', 'jingle_capture',
-    'jingle_defeat', 'jingle_heal',
+    'jingle_defeat', 'jingle_heal', 'jingle_encounter',
 ]
 
 PRIORITY = {
@@ -1041,6 +1051,7 @@ def main():
         ('jingle_capture.wav', jingle_capture),
         ('jingle_defeat.wav', jingle_defeat),
         ('jingle_heal.wav', jingle_heal),
+        ('jingle_encounter.wav', jingle_encounter),
     ]:
         buf = fn()
         normalize(buf, 0.85)

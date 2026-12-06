@@ -542,6 +542,7 @@ CREATURES = [
     ('floco',      'ice',      '#90d8e8', '#d8f8ff', '#50a8c8', '#307890', 1),
     ('geada',      'ice',      '#70b8d8', '#c8f0ff', '#4090b8', '#285878', 2),
     ('avalanche',  'ice',      '#5090b0', '#a8d8e8', '#306880', '#204858', 2),
+    ('dracoluz',   'electric', '#f0e060', '#fff8c0', '#70d0ff', '#a08020', 2),
 ]
 for cid, kind, body, belly, acc, dark, stage in CREATURES:
     for back in (False, True):

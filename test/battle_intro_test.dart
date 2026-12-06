@@ -7,6 +7,7 @@ import 'package:gpmon/game/models.dart';
 
 Battle _battle({
   bool trainer = false,
+  bool rare = false,
   List<Creature>? team,
   int seed = 1,
 }) {
@@ -19,6 +20,7 @@ Battle _battle({
     isTrainer: trainer,
     trainerName: trainer ? 'Caio' : '',
     trainerSprite: trainer ? 'trainer_youngster' : '',
+    rareWild: rare,
     rng: Random(seed),
   );
 }
@@ -48,6 +50,16 @@ void main() {
   test('encontro selvagem não anuncia treinador', () {
     final ev = _battle().start();
     expect(ev.any((e) => e.kind == EvKind.trainerIn), isFalse);
+    expect(ev.where((e) => e.kind == EvKind.sendOut).length, 2);
+  });
+
+  test('encontro raro anuncia CRIATURA RARA', () {
+    final ev = _battle(rare: true).start();
+    final texts = [
+      for (final e in ev)
+        if (e.kind == EvKind.msg) e.text
+    ];
+    expect(texts, contains('CRIATURA RARA!'));
     expect(ev.where((e) => e.kind == EvKind.sendOut).length, 2);
   });
 

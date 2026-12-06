@@ -117,6 +117,150 @@
           "weight": 10
         }
       ]
+    },
+    "rare_route1": {
+      "rate": 10,
+      "requiresFlag": "champion",
+      "slots": [
+        {
+          "species": "chamarao",
+          "min": 16,
+          "max": 19,
+          "weight": 30
+        },
+        {
+          "species": "marezao",
+          "min": 16,
+          "max": 19,
+          "weight": 30
+        },
+        {
+          "species": "florestao",
+          "min": 16,
+          "max": 19,
+          "weight": 30
+        },
+        {
+          "species": "trovoso",
+          "min": 16,
+          "max": 19,
+          "weight": 20
+        },
+        {
+          "species": "rochedo",
+          "min": 16,
+          "max": 19,
+          "weight": 20
+        },
+        {
+          "species": "gavio",
+          "min": 16,
+          "max": 19,
+          "weight": 20
+        },
+        {
+          "species": "geada",
+          "min": 16,
+          "max": 19,
+          "weight": 20
+        },
+        {
+          "species": "vulcarao",
+          "min": 20,
+          "max": 23,
+          "weight": 4
+        },
+        {
+          "species": "abissal",
+          "min": 20,
+          "max": 23,
+          "weight": 4
+        },
+        {
+          "species": "selval",
+          "min": 20,
+          "max": 23,
+          "weight": 4
+        }
+      ]
+    },
+    "rare_route2": {
+      "rate": 12,
+      "requiresFlag": "champion",
+      "slots": [
+        {
+          "species": "trovoso",
+          "min": 20,
+          "max": 23,
+          "weight": 25
+        },
+        {
+          "species": "rochedo",
+          "min": 20,
+          "max": 23,
+          "weight": 25
+        },
+        {
+          "species": "gavio",
+          "min": 20,
+          "max": 23,
+          "weight": 25
+        },
+        {
+          "species": "geada",
+          "min": 20,
+          "max": 23,
+          "weight": 25
+        },
+        {
+          "species": "vulcarao",
+          "min": 26,
+          "max": 30,
+          "weight": 8
+        },
+        {
+          "species": "abissal",
+          "min": 26,
+          "max": 30,
+          "weight": 8
+        },
+        {
+          "species": "selval",
+          "min": 26,
+          "max": 30,
+          "weight": 8
+        },
+        {
+          "species": "tempestral",
+          "min": 26,
+          "max": 30,
+          "weight": 8
+        },
+        {
+          "species": "colosso",
+          "min": 26,
+          "max": 30,
+          "weight": 8
+        },
+        {
+          "species": "ventor",
+          "min": 26,
+          "max": 30,
+          "weight": 8
+        },
+        {
+          "species": "avalanche",
+          "min": 26,
+          "max": 30,
+          "weight": 8
+        },
+        {
+          "species": "dracoluz",
+          "min": 30,
+          "max": 32,
+          "weight": 1
+        }
+      ]
     }
   }
 }

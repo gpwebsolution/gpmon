@@ -217,8 +217,14 @@ class VolumeRow extends StatelessWidget {
           SizedBox(
               width: 8,
               child: Text(selected ? '»' : '', style: Gb.text(size: 7))),
-          Text(label, style: Gb.text()),
-          const Spacer(),
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.clip,
+              style: Gb.text(),
+            ),
+          ),
           Row(mainAxisSize: MainAxisSize.min, children: [
             for (var i = 0; i < 8; i++)
               Container(

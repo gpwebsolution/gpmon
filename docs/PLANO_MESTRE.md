@@ -1,0 +1,429 @@
+# GPMON — PLANO MESTRE DE RETOMADA (documento vivo)
+
+> Objetivo deste arquivo: ser a **fonte única de verdade** do que já está pronto,
+> do que falta e da ordem exata de execução. Toda nova conversa deve começar
+> lendo este arquivo, marcar `[x] V` no que foi concluído e seguir a próxima
+> fase pendente. Nada de "loucura": uma tarefa por vez, com teste e commit.
+
+## Legenda de status
+
+| Marca | Significado |
+|---|---|
+| `[x] V` | Concluído e verificado (`flutter analyze` + `flutter test` verdes) |
+| `[~]` | Em andamento nesta conversa |
+| `[ ]` | Pendente |
+| `[!]` | Bug confirmado / bloqueante |
+| `(P0)` | Prioridade máxima (quebra o jogo) |
+| `(P1)` | Prioridade alta (experiência principal) |
+| `(P2)` | Prioridade média (polimento) |
+| `(P3)` | Prioridade baixa (extra) |
+
+---
+
+## 0. COMO RETOMAR EM UMA NOVA CONVERSA (leia isto primeiro)
+
+Cole no início da próxima conversa:
+
+```text
+Continue o GPMON. Leia docs/PLANO_MESTRE.md e PROGRESS.md.
+Regras: (1) execute UMA tarefa por vez na ordem das fases pendentes;
+(2) rode `dart format .`, `flutter analyze` e `flutter test` antes de concluir;
+(3) marque `[x] V` no PLANO_MESTRE e registre a tarefa no PROGRESS.md;
+(4) se algo já estiver feito, confira e marque, não reescreva;
+(5) não quebre assets gerados por tools/ — a fonte é o script Python.
+Estado atual: a FASE 13 está completa (porta/escada, START/SELECT, áudio de
+encontro, layout e 3 slots de save). F14-T0 (fundo full-bleed) e F15-T0
+(tabelas raras pós-campeão) também estão prontos. Próxima tarefa = F14-T1
+(viewport imersivo real, separado do frame 160×144).
+```
+
+Checklist de retomada rápida:
+
+- [ ] `git status` limpo (ou só com o que a conversa anterior deixou)
+- [ ] `flutter analyze` → `No issues found!`
+- [ ] `flutter test` → todos verdes (contagem atual em PROGRESS.md)
+- [ ] Ler a seção **Registro de progresso** no fim deste arquivo
+- [ ] Escolher a primeira tarefa `[ ]` da fase mais baixa ainda aberta
+- [ ] Implementar, testar, marcar `[x] V`, atualizar PROGRESS.md
+
+---
+
+## 1. RETRATO ATUAL DO PROJETO
+
+**Stack:** Dart + Flutter + Flame. Tela lógica Game Boy **160×144** (10:9),
+pixel art, áudio chiptune procedural, mapas estilo Tiled em JSON.
+
+**Alvos:** Android (APK), Windows, Linux. `applicationId` `com.gpwebsolution.gpmon`.
+
+**Números atuais (baseline verde):**
+
+| Item | Quantidade | Observação |
+|---|---|---|
+| Espécies | 22 (7 linhas × 3 estágios + 1 lendário) | `assets/data/species.json` |
+| Golpes | 45 + `struggle` | `assets/data/moves.json` + `move_anims.json` |
+| Mapas | 9 | vila, 2 casas, lab, centro, rota1, rota2, cidade2, ginásio |
+| Ginásios / insígnias | 2 (Rocha e Onda) | falta Elite/Liga |
+| Treinadores | 6 | rival, caio, líder rocha, bento, nilo, líder maré |
+| Áudio | 105 WAV / ~6,7 MB / 98 entradas | `assets/audio` + manifesto |
+| Sprites criatura | 44 PNG (22 frente + 22 costas) | `assets/images/creatures` |
+| Testes | 164 | `test/` |
+| Save | 3 slots, envelope `{savedAt,state}`, v1→v2 | `lib/game/save_storage.dart` |
+| Controles | teclado + D-Pad + A/B + START/SELECT (toque) | `lib/main.dart` |
+
+**Arquitetura relevante:**
+
+```
+lib/main.dart                shell, teclado, layout responsivo, overlays
+lib/game/controller.dart     estado, scripts, batalha, menus, save/listar
+lib/game/world_game.dart     render do mundo, warps, encontros, NPCs, fade
+lib/game/battle.dart         motor de batalha (fórmulas Gen 1)
+lib/game/input.dart          enum Btn + InputRouter (teclado/toque)
+lib/game/audio.dart/audio/   serviço, backend, manifesto/prioridades
+lib/ui/touch_controls.dart   D-Pad e A/B na tela
+lib/ui/battle_overlay.dart   tela de batalha (intro, golpes, captura)
+lib/ui/fx/                   atlas, frame clock, timeline, HUD, fonte pixel
+assets/data/*.json           conteúdo 100% em JSON
+assets/maps/*.json           mapas Tiled
+tools/*.py                   geradores reprodutíveis (arte, áudio, mapas)
+docs/                        auditoria, manual, este plano
+```
+
+---
+
+## 2. DIAGNÓSTICO — BUGS E LACUNAS CONFIRMADOS
+
+### 2.1 Problemas relatados pelo jogador
+
+| # | Relato | Causa técnica | Status |
+|---|---|---|---|
+| B1 | "Jogo sem porta / não vejo saída" | O quarto (`home_up`) usava `=` (tile 11 = cerca, **sólido**) como escada em `(6,5)`; a casa também tinha a "escada" em piso comum invisível em `(6,2)`. O jogador começava no quarto e **não conseguia descer**. | `[x] V` corrigido em F13-T1 |
+| B2 | "Não tem controle START/SELECT de Game Boy" | `Btn` só tem `up/down/left/right/a/b`; `touch_controls.dart` só desenha D-Pad + A/B; `main.dart` mapeia só Z/Enter/Espaço e X/Esc. | `[x] V` F13-T2 |
+| B3 | "Não ouço áudio quando um Pokémon é encontrado" | `startWild()` chamava `sfx_encounter` e trocava a BGM na hora; agora há jingle + cry + flash antes da batalha. | `[x] V` F13-T3 |
+| B4 | "Batalha deve preencher a tela toda e ter áudio" | `BattleOverlay` desenha dentro de `GbScaled` 160×144; em telas grandes sobra moldura preta. F14-T0 cobriu a moldura com `battle_bg` full-bleed; falta o viewport imersivo real (F14-T1). | `[~]` F14-T0 feito / F14-T1 |
+| B5 | "Pokémon raros só aparecem depois das ligas" | F15-T0 adicionou `requiresFlag` e tabelas `rare_route1/2` liberadas pela flag `champion`; falta UI de aviso e raridade por espécie. | `[~]` F15-T0 feito / F15 |
+| B6 | "Faltam imagens no jogo, ligas, pokémons raros" | 22 espécies (inclui o lendário Dracoluz), 2 ginásios, raridade e raro pós-campeão; falta Elite 4/Campeão. | `[~]` F15 feito / F16 |
+| B7 | "Áudios/animações nível muito superior" | Mixagem e animações são procedurais boas, mas curtas; falta camada de polimento (cries únicos por espécie, transições, reverb fake, camadas). | `[ ]` F17/F18 |
+
+### 2.2 Dívidas técnicas observadas no código
+
+- [ ] `main.dart` tem alteração local não commitada no layout (`screen` + `Expanded`). Validar em retrato/paisagem antes de commitar (ver F13-T4).
+- [ ] `world_game.renderWorld` desenha a porta (tile 7) com `world_door`, mas o quarto/casa não tinham porta real (corrigido parcialmente; ver F13-T1 e F19 para tile de escada dedicado).
+- [ ] Teste `test/data_test.dart` fixa `range(0,15)` para tiles — ao adicionar tile novo, atualizar para derivar do tileset.
+- [ ] `BattleOverlay` depende de `GbScaled`; para tela cheia é preciso separar "frame lógico" de "viewport".
+- [ ] Encontros não têm tabela por horário/raridade/shininess.
+- [ ] Não há menu de opções de teclado/remap nem tela de seleção de 3 slots (só usa `selectedSlot`).
+- [ ] `startWild` não registra "seen" antes da animação de encontro; ideal tocar cry/jingle durante a transição.
+
+---
+
+## 3. MATRIZ DE REFERÊNCIA — POKÉMON RED × GPMON
+
+Serve para guiar o escopo "igual ao game, mas original".
+
+| Sistema do Red | GPMON hoje | Falta | Fase |
+|---|---|---|---|
+| 151 criaturas, 8 ginásios + Elite 4 | 22 criaturas (1 lendário), 2 ginásios | volume, liga, campeão | F16/F19 |
+| Encontros por rota/raridade | comum + raro pós-campeão, `rarity` por espécie | lendários condicionais e aviso | F15 |
+| Intro de batalha (flash + jingle + cry) | flash/jingle + cry sincronizado | refinamento por contexto | F13-T3/F17 |
+| Batalha em tela cheia | fundo full-bleed atrás do frame | viewport imersivo real | F14 |
+| Menu START (time, mochila, save) | B abre pausa | START dedicado + SELECT | F13-T2 |
+| Save no menu + 3 slots na UI | save/pause pronto | tela de slots | F13-T5 |
+| BGM por área + loop | pronto (intro/loop) | mais trilhas e mixagem | F18 |
+| Cry distinto por espécie | pronto (procedural) | variação/qualidade | F18 |
+| Animação de golpe por tipo | pronto (declarativo) | mais frames, câmera | F17 |
+| Evolução/captura/level-up | pronto | polir tempos | F17 |
+| Rival, líderes, insígnias | parcial | liga e pós-jogo | F16 |
+| PC/Dex/loja/TM | pronto | UX e ícones | F20 |
+| Opções (texto, som, controles) | parcial | tela cheia de opções | F21 |
+
+---
+
+## 4. FASES CONCLUÍDAS (histórico com V)
+
+> Extraído de `PROGRESS.md`. Não reimplementar; apenas conferir se continua verde.
+
+- [x] V **F1** — Núcleo de animação por frames (`FrameClock`, `Timeline`, `FxLayer`, `PaletteService`).
+- [x] V **F2** — Pipeline de arte de FX (atlas, esferas, partículas, treinadores, HUD, fonte pixel, mundo animado).
+- [x] V **F3** — Transições de batalha e introdução de criaturas.
+- [x] V **F4–F7** — Áudio v2, golpes declarativos, batalha fiel ao Red, captura/evolução.
+- [x] V **F8** — Mecânica Gen 1 e estabilização (crítico, stat exp, esfera bloqueada, sono, insígnias, save).
+- [x] V **F9** — Volume na UI e BGM com intro + loop.
+- [x] V **F10** — Transições por contexto, mundo animado e HUD fiel.
+- [x] V **F11/T1–T7** — Testes, animação por golpe, dano, ducking, transição forte, mundo animado, peso do áudio.
+- [x] V **F12/T0–T7** — Loja, GPDex, PC, fade, conteúdo/TMs, final/CI, duas salas iniciais, SFX por tipo.
+- [x] V **P1** — Arquitetura de dados em JSON, loaders, scripts, save v2, 3 slots, migração v1.
+
+---
+
+## 5. ROADMAP — PRÓXIMAS FASES (uma tarefa por vez)
+
+### FASE 13 — Correções críticas de jogabilidade (P0)
+Objetivo: o jogo precisa ser jogável de ponta a ponta sem travar.
+
+- [x] V **F13-T1** — Porta/escada visível e funcional entre quarto e casa.
+  - **Feito:** `tools/build_maps.py` — quarto (`home_up`) e casa (`home`) usam
+    porta (`D`/tile 7) em `(6,5)`; warps simétricos `home_up(6,5)↔home(6,5)`.
+    Mapas regenerados; `test/data_test.dart` verde (10 testes).
+  - **Arquivos:** `tools/build_maps.py`, `assets/maps/home.json`, `assets/maps/home_up.json`.
+  - **Aceite:** ao começar, o jogador vê uma porta/escada e desce para a casa.
+- [x] V **F13-T2 (P0) — START/SELECT no controle de toque e no teclado.**
+  - **Feito:** `Btn` ganhou `start`/`select`; novo widget `StartSelect` (pílulas)
+    em retrato e paisagem; teclado `P` = START e `Shift` = SELECT; START abre a
+    pausa, SELECT alterna o som. `test/input_test.dart` adicionado.
+  - `touch_controls.dart` mantém D-Pad/A/B; layout com `FittedBox` evita overflow.
+  - **Aceite:** START abre menu; SELECT executa ação; toque e teclado funcionam.
+- [x] V **F13-T3 (P0) — Transição de encontro com áudio audível.**
+  - **Feito:** novo `jingle_encounter` gerado por `tools/generate_audio.py`
+    (manifesto com 97 entradas). `RpgGame.startEncounter` congela o jogador,
+    toca jingle + cry, pisca a tela (~0,85 s) e só então inicia a batalha;
+    `controller.startWild` usa `encounterPending` para não duplicar.
+  - **Arquivos:** `lib/game/world_game.dart`, `lib/game/controller.dart`,
+    `tools/generate_audio.py`, `assets/audio/jingle_encounter.wav`,
+    `assets/data/audio_manifest.json`.
+  - **Aceite:** encontro toca jingle + cry de forma clara antes da BGM; jogador
+    não anda durante a transição. Áudio continua reprodutível e < 7 MB.
+- [x] V **F13-T4 (P1) — Layout responsivo (retrato/paisagem).**
+  - **Feito:** retrato agora limita a altura do deck (`min(30% da tela, 260)`) e
+    reserva o restante para a tela 10:9, eliminando overflow; `StartSelect` fica
+    em `FittedBox` nos dois modos. Teste de widget do controle em tela estreita.
+  - **Aceite:** sem overflow; tela inteira visível; controles acessíveis.
+  - **Pendência:** conferir em aparelho real (visual).
+- [x] V **F13-T5 (P1) — Seleção visual de 3 slots de save.**
+  - **Feito:** CONTINUAR no título abre a lista dos 3 slots com nome, tempo e
+    insígnias; A carrega o slot escolhido, B volta; slots vazios dão erro.
+    `VolumeRow` virou `Expanded` para não estourar com fontes largas.
+  - **Arquivos:** `lib/ui/title_screen.dart`, `lib/ui/gb.dart`,
+    `test/title_slot_test.dart`.
+  - **Aceite:** escolher entre os 3 slots; vazio não carrega; B cancela.
+
+### FASE 14 — Batalha em tela cheia e imersiva (P0/P1)
+Objetivo: batalha preenchendo a tela toda, como pedido.
+
+- [x] V **F14-T0** — Fundo de batalha full-bleed sem moldura preta.
+  - **Feito:** em `lib/main.dart`, quando `ctrl.battle != null`, o fundo do
+    viewport usa `battle_bg.png` em `BoxFit.cover` (pixel nítido), cobrindo as
+    faixas pretas ao redor do frame 160×144. Controles de toque seguem ativos.
+  - **Aceite:** sem moldura preta ao redor da batalha em retrato/paisagem.
+- [ ] **F14-T1** — Separar viewport de batalha do frame 160×144.
+  - `BattleOverlay` recebe um modo "imersivo": usa a área disponível com
+    `FittedBox`/`AspectRatio` e fundo estendido (`battle_bg` escalado) sem moldura
+    preta; HUD continua nítido.
+  - **Arquivos:** `lib/ui/battle_overlay.dart`, `lib/main.dart`, `lib/ui/gb.dart`.
+  - **Aceite:** em celular a batalha ocupa a tela; nada cortado; texto legível.
+- [ ] **F14-T2** — Fundo de batalha por bioma/contexto (grama, água, caverna, ginásio).
+- [ ] **F14-T3** — Moldura/parallax leve e som ambiente por contexto.
+- [ ] **F14-T4** — Barra de "vs treinador" com sprite grande e nome.
+
+### FASE 15 — Raridade, raros e lendários (P1)
+Objetivo: raros só após as ligas, como no Red.
+
+- [x] V **F15-T0** — Encontros raros condicionados à flag `champion`.
+  - **Feito:** `EncounterTable.requiresFlag` + `unlockedBy`; `MapDef.rareEncounterId`;
+    `tools/build_maps.py` emite `rareEncounterId` em `route1`/`route2`;
+    `encounters.json` ganhou `rare_route1`/`rare_route2` (formas evoluídas)
+    liberadas só com a flag `champion`. `world_game` rola o raro antes do normal.
+  - **Arquivos:** `lib/game/data/models.dart`, `lib/game/data/loader.dart`,
+    `lib/game/world/map_models.dart`, `lib/game/world/tiled_loader.dart`,
+    `lib/game/world_game.dart`, `lib/game/controller.dart`,
+    `tools/build_maps.py`, `assets/data/encounters.json`,
+    `test/rare_encounter_test.dart`.
+  - **Aceite:** antes do campeão, nenhum raro aparece; depois, chance por passo.
+- [x] V **F15-T1** — Campo `rarity` em espécies (`common/uncommon/rare/legendary`).
+  - **Feito:** enum `Rarity` + `Species.rarity`/`isRare`; loader valida o campo;
+    `species.json` marca 7 comuns (iniciais), 7 incomuns (formas intermediárias)
+    e 7 raras (formas finais).
+  - **Arquivos:** `lib/game/data/models.dart`, `lib/game/data/loader.dart`,
+    `assets/data/species.json`, `test/rare_encounter_test.dart`.
+  - **Aceite:** toda espécie tem raridade válida; formas finais são raras.
+- [ ] **F15-T2** — Tabelas de encontro por raridade + `requiresBadges`/`requiresFlag`.
+- [x] V **F15-T3** — Lendário com gatilho pós-campeão.
+  - **Feito:** nova espécie **Dracoluz** (`dragon/electric`, raridade
+    `legendary`, 2,4 m) com front/back gerados por `tools/generate_assets.py` e
+    cry próprio (manifesto com 98 entradas). Entra só em `rare_route2`, com peso
+    baixo, liberada pela flag `champion`.
+  - **Arquivos:** `assets/data/species.json`, `assets/data/encounters.json`,
+    `tools/generate_assets.py`, `assets/images/creatures/dracoluz_*.png`,
+    `assets/audio/cry_dracoluz.wav`, `test/rare_encounter_test.dart`.
+  - **Aceite:** antes do campeão é impossível encontrá-lo; depois, raro na Rota 2.
+- [ ] **F15-T4** — "Brilho"/variante rara (shiny original) com SFX e paleta.
+- [x] V **F15-T5** — UI de aviso "Criatura rara!" na transição.
+  - **Feito:** `Battle.rareWild` + mensagem "CRIATURA RARA!" antes do texto de
+    entrada; `startWild` marca `rareWild` quando a tabela forçada tem
+    `requiresFlag`. O cry da espécie continua sendo tocado no envio.
+  - **Arquivos:** `lib/game/battle.dart`, `lib/game/controller.dart`,
+    `test/battle_intro_test.dart`.
+  - **Pendência:** SFX/cry exclusivo de raro fica para a fase de áudio (F18-T2).
+- **Aceite:** antes das ligas os raros/lendários estão bloqueados; depois aparecem.
+
+### FASE 16 — Ligas, Elite e pós-jogo (P1)
+- [ ] **F16-T1** — Estrutura de Liga (4 elites + campeão) em `trainers.json`/scripts.
+- [ ] **F16-T2** — Mapa da Liga + sala do campeão.
+- [ ] **F16-T3** — Insígnias 8 (ou conjunto final) e portão de entrada.
+- [ ] **F16-T4** — Hall da Fama expandido + times salvos.
+- [ ] **F16-T5** — Pós-jogo: encontros raros liberados, rematches, lendário.
+
+### FASE 17 — Animações nível superior (P1)
+- [ ] **F17-T1** — Transições de batalha por contexto com flash/jingle/cry.
+- [ ] **F17-T2** — Golpes com câmera (zoom/shake/parallax) e mais frames.
+- [ ] **F17-T3** — Animações de status/atributo/recall/send-out refinadas.
+- [ ] **F17-T4** — Animações de mundo (portas, escadas, água, clima: chuva/neve).
+- [ ] **F17-T5** — Clima e ciclo dia/noite leve (paleta) afetando encontros.
+
+### FASE 18 — Áudio nível superior (P1)
+- [ ] **F18-T1** — Mais trilhas (cidade, floresta, caverna, liga, lendário).
+- [ ] **F18-T2** — Cries únicos/variação por espécie e estágio (pitch/forma).
+- [ ] **F18-T3** — Mixagem: loudness por grupo, ducking, fade de área.
+- [ ] **F18-T4** — SFX de UI completos (cursor, select, cancel, erro, save).
+- [ ] **F18-T5** — Jingle de encontro e de criatura rara.
+
+### FASE 19 — Conteúdo e mapas (P2)
+- [ ] **F19-T1** — Tile de escada dedicado (substituir porta como escada).
+- [ ] **F19-T2** — Mais rotas/cidades e interiores com portas visíveis.
+- [ ] **F19-T3** — Cavernas, água (Surf), obstáculos e puzzles simples.
+- [ ] **F19-T4** — NPCs com scripts, itens escondidos e placas.
+- [ ] **F19-T5** — Expansão de espécies/golpes/itens (metas: 50+ espécies, 80+ golpes).
+
+### FASE 20 — Arte e imagens (P2)
+- [ ] **F20-T1** — Revisar tileset (mais tiles, transições, sombras).
+- [ ] **F20-T2** — Ícones de item/insígnia/TM no HUD e menus.
+- [ ] **F20-T3** — Retratos de treinadores e telas de VS.
+- [ ] **F20-T4** — Fundos de batalha por bioma e clima.
+- [ ] **F20-T5** — Polir sprites de criaturas e animação de idle.
+- [ ] **F20-T6** — Ícone/splash/loja Android finais.
+
+### FASE 21 — UX/UI e opções (P2)
+- [ ] **F21-T1** — Tela de opções completa (texto, som, animações, paleta, controles).
+- [ ] **F21-T2** — Remapeamento de teclas e sensibilidade do D-Pad.
+- [ ] **F21-T3** — Acessibilidade (contraste, tamanho de texto, sem flashes fortes).
+- [ ] **F21-T4** — Internacionalização PT/EN via `strings_pt.json`.
+- [ ] **F21-T5** — Tutorial inicial curto e dicas contextuais.
+
+### FASE 22 — Qualidade, performance e testes (P1)
+- [ ] **F22-T1** — Testes de fluxo: começar → sair de casa → capturar → 2 insígnias.
+- [ ] **F22-T2** — Testes de encontro (áudio disparado, raridade, bloqueio pré-liga).
+- [ ] **F22-T3** — Testes de input START/SELECT.
+- [ ] **F22-T4** — Profile de memória/CPU; reduzir alocações por frame.
+- [ ] **F22-T5** — Golden tests de HUD/telas principais.
+
+### FASE 23 — APK e release (P0 para entrega)
+- [ ] **F23-T1** — Build debug e release assinado (`flutter build apk --release`).
+- [ ] **F23-T2** — Versionamento (`pubspec.yaml` build number) e changelog.
+- [ ] **F23-T3** — AAB para Play Store + APK sideload documentado.
+- [ ] **F23-T4** — Splash, ícones adaptativos e orientação (retrato/paisagem).
+- [ ] **F23-T5** — Checklist de dispositivo real (MIUI/Xiaomi, áudio, toque).
+- [ ] **F23-T6** — CI publica artefato do APK.
+
+---
+
+## 6. BACKLOG POR SISTEMA (referência rápida de arquivos)
+
+### Controles
+- `lib/game/input.dart` — enum `Btn`, `InputRouter`.
+- `lib/ui/touch_controls.dart` — `DPad`, `ActionButtons` (adicionar `StartSelect`).
+- `lib/main.dart` — `_map()`, `_MobileDeck`, layout.
+- `README.md` — tabela de controles.
+
+### Mundo e portas
+- `lib/game/world_game.dart` — `_arrived`, `_canWalk`, `renderWorld`, `_drawWorldAnim`.
+- `lib/game/world/map_models.dart` — `Warp`, `isSolid`, `warpAt`.
+- `tools/build_maps.py` — fonte dos mapas (`TILE`, `SOLID`, layout, warps).
+- `assets/maps/*.json` — saída gerada (não editar à mão).
+
+### Encontros e raridade
+- `lib/game/controller.dart` — `startWild`, `startTrainer`, `_beginBattle`.
+- `assets/data/encounters.json` — tabelas por rota.
+- `assets/data/species.json` — espécies/evoluções; adicionar `rarity`.
+- `lib/game/data/models.dart` / `loader.dart` — carregar novos campos.
+
+### Batalha
+- `lib/game/battle.dart` — motor/eventos.
+- `lib/ui/battle_overlay.dart` — UI/intro/animações (tela cheia em F14).
+- `assets/data/move_anims.json` — animações declarativas.
+- `tools/generate_battle_fx.py` — atlas de FX/partículas/treinadores.
+
+### Áudio
+- `lib/game/audio.dart`, `lib/game/audio/audio_backend.dart`.
+- `tools/generate_audio.py` — trilhas, jingles, SFX, cries.
+- `assets/data/audio_manifest.json` — manifesto gerado.
+- `test/audio_contract_test.dart` — formato/tamanho.
+
+### Arte
+- `tools/generate_assets.py` — tiles, chars, criaturas, logo/ícone.
+- `assets/images/**` — saída gerada.
+
+### Save/menus
+- `lib/game/models.dart` (`GameState`), `lib/game/save_storage.dart`.
+- `lib/ui/pause_overlay.dart`, `lib/ui/title_screen.dart`, `lib/ui/gb.dart`.
+
+---
+
+## 7. CRITÉRIOS GLOBAIS DE ACEITE
+
+Toda tarefa só fecha quando:
+
+1. `dart format .` sem diffs pendentes.
+2. `flutter analyze` → `No issues found!`.
+3. `flutter test` → todos verdes (nunca reduzir a contagem sem justificar).
+4. Assets alterados continuam **reprodutíveis** por `tools/*.py`.
+5. `[x] V` marcado aqui e entrada adicionada em `PROGRESS.md`.
+6. Sem `Future.delayed`/`DateTime.now` em animações de UI (`lib/ui`), usar `FrameClock`.
+7. Sem regressão de save (v1→v2, 3 slots).
+
+---
+
+## 8. RISCOS E DECISÕES
+
+- **PI (propriedade intelectual):** manter criaturas/nomes/arte originais; não copiar
+  sprites/música do Pokémon. "Referência" = mecânica e sensação, não assets.
+- **Tamanho do APK:** áudio é o maior peso (~6,7 MB). Se passar do alvo, converter
+  SFX/cries para OGG ou reduzir taxa (validar suporte no alvo).
+- **Tela cheia:** priorizar legibilidade e proporção 10:9; não esticar pixel art.
+- **Raros pós-liga:** implementar por flags persistentes (`champion`, insígnias)
+  para não quebrar saves antigos.
+- **Mapas:** sempre editar `tools/build_maps.py` e regenerar; nunca só o JSON.
+
+---
+
+## 9. REGISTRO DE PROGRESSO (append-only)
+
+> Formato: `data — tarefa — resumo — testes`.
+
+- **2026-12-06 — F13-T1 (V)** — Porta/escada visível e funcional entre quarto e
+  casa; `build_maps.py` agora usa porta em `(6,5)` nas duas salas e warps
+  simétricos. Mapas regenerados. `flutter test test/data_test.dart` → 10 verdes.
+- **2026-12-06 — F13-T2 (V)** — START/SELECT no toque e teclado (`P`/`Shift`),
+  widget `StartSelect`, START abre a pausa e SELECT alterna o som. Novo
+  `test/input_test.dart`. `flutter analyze` limpo; `flutter test` → 155 verdes.
+- **2026-12-06 — F13-T3 (V)** — `jingle_encounter` gerado; transição de encontro
+  com flash, jingle + cry, jogador congelado e `encounterPending` contra duplicata.
+  Áudio em 97 entradas e < 7 MB.
+- **2026-12-06 — F13-T4 (V)** — Layout retrato com deck limitado a 30%/260 px e
+  tela 10:9 sem overflow; `test/touch_controls_test.dart`; `flutter test` → 157.
+- **2026-12-06 — F13-T5 (V)** — CONTINUAR abre a lista dos 3 slots (nome, tempo,
+  insígnias); A carrega, B volta, vazio dá erro. `VolumeRow` sem overflow com
+  `Expanded`. `test/title_slot_test.dart`; `flutter test` → 158.
+- **2026-12-06 — F14-T0 (V)** — Fundo de batalha full-bleed: `battle_bg.png` em
+  `BoxFit.cover` atrás do viewport quando há batalha, removendo a moldura preta.
+  `lib/main.dart`; `flutter analyze` limpo; `flutter test` → 161.
+- **2026-12-06 — F15-T0 (V)** — `requiresFlag` em encontros + `rareEncounterId`
+  em mapas; tabelas `rare_route1/2` com evoluídos liberadas pela flag `champion`.
+  `test/rare_encounter_test.dart`; `flutter test` → 161.
+- **2026-12-06 — F15-T1 (V)** — `Rarity` por espécie (7 comuns, 7 incomuns,
+  7 raras) com `Species.isRare`; loader valida `rarity`. `flutter test` → 162.
+- **2026-12-06 — F15-T5 (V)** — `Battle.rareWild` anuncia "CRIATURA RARA!" na
+  intro de encontros raros; `startWild` propaga a origem. `flutter test` → 163.
+- **2026-12-06 — F15-T3 (V)** — Lendário **Dracoluz** (dragon/electric) com
+  sprites front/back e cry gerados; entra só em `rare_route2` pós-`champion`.
+  Áudio em 98 entradas; `flutter test` → 164.
+- **2026-12-06 — Docs (V)** — Criados `docs/PLANO_MESTRE.md` e
+  `docs/PROMPT_APK.md`; plano fase-a-fase com checkpoints.
+
+---
+
+## 10. PROMPT CURTO PARA A PRÓXIMA CONVERSA
+
+```text
+GPMON. Leia docs/PLANO_MESTRE.md e PROGRESS.md. Siga a primeira tarefa `[ ]`
+da fase mais baixa. Faça só ela, teste (format/analyze/test), marque `[x] V`
+e registre no PROGRESS.md. Próxima prevista: F14-T1 (batalha em tela cheia).
+```

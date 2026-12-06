@@ -188,6 +188,7 @@ class Battle {
   final bool isTrainer;
   final String trainerName;
   final String trainerSprite;
+  final bool rareWild;
   final Random rng;
 
   int playerIdx = 0;
@@ -239,6 +240,7 @@ class Battle {
     this.isTrainer = false,
     this.trainerName = '',
     this.trainerSprite = '',
+    this.rareWild = false,
     Random? rng,
   }) : rng = rng ?? Random() {
     final i = playerTeam.indexWhere((c) => !c.fainted);
@@ -304,6 +306,8 @@ class Battle {
     } else {
       // No Red, o selvagem aparece (com cry) antes do texto de entrada.
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
+      if (rareWild) ev.add(BattleEvent.msg('CRIATURA RARA!'));
+      if (enemy.shiny) ev.add(BattleEvent.msg('CRIATURA BRILHANTE!'));
       ev.add(BattleEvent.msg('Um ${enemy.name} selvagem apareceu!'));
     }
     ev.add(BattleEvent.msg('Vai, ${player.name}!'));

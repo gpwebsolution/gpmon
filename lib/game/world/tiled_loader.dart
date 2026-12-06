@@ -251,6 +251,7 @@ class TiledMapLoader {
       wildMax: (mapProps['wildMax'] as num?)?.toInt() ?? 5,
       encounterRate: (mapProps['encounterRate'] as num?)?.toInt() ?? 0,
       encounterId: mapProps['encounterId']?.toString(),
+      rareEncounterId: mapProps['rareEncounterId']?.toString(),
       bgm: bgm,
       properties: mapProps,
     );

@@ -317,6 +317,7 @@ class GameDataLoader {
         xpYield: (s['xpYield'] as num?)?.toInt() ?? 1,
         captureRate: (s['captureRate'] as num?)?.toInt() ?? 255,
         growth: GrowthX.fromId((s['growth'] as String?) ?? 'medium'),
+        rarity: RarityX.fromId((s['rarity'] as String?) ?? 'common'),
         learnset: learnset,
         evolutions: evolutions,
         height: (s['height'] as num?)?.toDouble() ?? 0,
@@ -415,6 +416,9 @@ class GameDataLoader {
         id: id.toString(),
         rate: (value['rate'] as num?)?.toInt() ?? 0,
         slots: slots,
+        requiresFlag: (value['requiresFlag'] as String?)?.trim().isEmpty ?? true
+            ? null
+            : value['requiresFlag'] as String,
       );
     });
     return out;

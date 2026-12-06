@@ -75,10 +75,10 @@ MAPS = {
             'WffffffW',
             'WffrrffW',
             'WffrrffW',
-            'Wfffff=W',
+            'WfffffDW',
             'WWWWWWWW',
         ],
-        'warps': [(6, 5, 'home', 6, 2, 'down', None, None)],
+        'warps': [(6, 5, 'home', 6, 5, 'down', None, None)],
         'signs': [],
         'npcs': [],
     },
@@ -91,12 +91,12 @@ MAPS = {
             'WffffffW',
             'WffrrffW',
             'WffrrffW',
-            'Wfffff=W',
+            'WfffffDW',
             'WWWDWWWW',
         ],
         'warps': [
             (3, 6, 'village', 4, 6, 'down', None, None),
-            (6, 2, 'home_up', 6, 5, 'up', None, None),
+            (6, 5, 'home_up', 6, 5, 'up', None, None),
         ],
         'signs': [],
         'npcs': [
@@ -149,6 +149,7 @@ MAPS = {
         'wildMax': 5,
         'encounterRate': 41,
         'encounterId': 'route1',
+        'rareEncounterId': 'rare_route1',
         'rows': [
             'TTTTTTTTT..TTTTTTTTT',
             'T,,,,....__....,,,,T',
@@ -194,6 +195,7 @@ MAPS = {
         'wildMax': 8,
         'encounterRate': 43,
         'encounterId': 'route2',
+        'rareEncounterId': 'rare_route2',
         'rows': grid(20, 20, features={
             (9, 0): '.', (10, 0): '.', (9, 19): '.', (10, 19): '.',
             **{(x, y): ',' for x in (9, 10) for y in range(1, 19)},
@@ -326,6 +328,8 @@ def build_map(map_id, spec):
         map_props.append(prop('wildMax', spec['wildMax']))
         map_props.append(prop('encounterRate', spec['encounterRate']))
         map_props.append(prop('encounterId', spec['encounterId']))
+        if spec.get('rareEncounterId'):
+            map_props.append(prop('rareEncounterId', spec['rareEncounterId']))
 
     return {
         'type': 'map',

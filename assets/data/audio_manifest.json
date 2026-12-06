@@ -213,6 +213,18 @@
       "channels": 1,
       "bits": 16
     },
+    "jingle_encounter": {
+      "asset": "jingle_encounter.wav",
+      "kind": "jingle",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "jingle",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
     "sfx_select": {
       "asset": "sfx_select.wav",
       "kind": "sfx",
@@ -1151,6 +1163,18 @@
     },
     "cry_avalanche": {
       "asset": "cry_avalanche.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16
+    },
+    "cry_dracoluz": {
+      "asset": "cry_dracoluz.wav",
       "kind": "cry",
       "loop": false,
       "volume": 1.0,

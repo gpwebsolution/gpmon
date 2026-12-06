@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gpmon/game/controller.dart';
+import 'package:gpmon/game/input.dart';
+import 'package:gpmon/game/models.dart';
+import 'package:gpmon/ui/title_screen.dart';
+
+void main() {
+  testWidgets('CONTINUAR abre a lista de 3 slots e B volta', (tester) async {
+    final ctrl = GameController();
+    addTearDown(ctrl.dispose);
+    ctrl.hasSave = true;
+    ctrl.saveSlots = [
+      const SaveSlotInfo(
+        slot: 0,
+        playerName: 'JOGADOR',
+        badges: 2,
+        playTimeSeconds: 3720,
+        seen: 5,
+        owned: 3,
+        teamSize: 2,
+        savedAt: 0,
+      ),
+      null,
+      null,
+    ];
+
+    await tester.pumpWidget(MaterialApp(home: TitleScreen(ctrl: ctrl)));
+
+    // Cursor começa em NOVO JOGO; desce para CONTINUAR e confirma.
+    ctrl.input.down(Btn.down);
+    ctrl.input.down(Btn.a);
+    await tester.pump();
+
+    expect(find.text('A CARREGA   B VOLTA'), findsOneWidget);
+    expect(find.textContaining('JOGADOR'), findsOneWidget);
+    expect(find.textContaining('VAZIO'), findsNWidgets(2));
+
+    ctrl.input.down(Btn.b);
+    await tester.pump();
+
+    expect(find.text('A CARREGA   B VOLTA'), findsNothing);
+  });
+}
