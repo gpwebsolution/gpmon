@@ -34,8 +34,9 @@ Regras: (1) execute UMA tarefa por vez na ordem das fases pendentes;
 Estado atual: FASE 13 completa (porta/escada, START/SELECT, áudio de encontro,
 layout e 3 slots de save). F14-T0/T1 (fundo full-bleed e viewport imersivo em
 `BattleViewport`) e F15-T0/T1/T3/T5 (encontros raros pós-campeão, raridade por
-espécie, lendário Dracoluz e aviso "CRIATURA RARA!") estão prontos. Próxima
-tarefa = F15-T2 (encontros por raridade e `requiresBadges`).
+espécie, lendário Dracoluz e aviso "CRIATURA RARA!") e F15-T2 (encontros por
+raridade e `requiresBadges`) estão prontos. Próxima tarefa = F16-T1 (estrutura
+da Liga: Elite 4 + Campeão em dados/scripts).
 ```
 
 Checklist de retomada rápida:
@@ -67,7 +68,7 @@ pixel art, áudio chiptune procedural, mapas estilo Tiled em JSON.
 | Treinadores | 6 | Rival Davi, Caio, Líder Rocha, Bento, Nilo, Líder Maré |
 | Áudio | 105 WAV / ~6,7 MB / 98 entradas | `assets/audio` + manifesto |
 | Sprites criatura | 44 PNG (22 frente + 22 costas) | `assets/images/creatures` |
-| Testes | 167 | `test/` |
+| Testes | 170 | `test/` |
 | Save | 3 slots, envelope `{savedAt,state}`, v1→v2 | `lib/game/save_storage.dart` |
 | Controles | teclado + D-Pad + A/B + START/SELECT (toque) | `lib/main.dart` |
 
@@ -242,7 +243,20 @@ Objetivo: raros só após as ligas, como no Red.
   - **Arquivos:** `lib/game/data/models.dart`, `lib/game/data/loader.dart`,
     `assets/data/species.json`, `test/rare_encounter_test.dart`.
   - **Aceite:** toda espécie tem raridade válida; formas finais são raras.
-- [ ] **F15-T2** — Tabelas de encontro por raridade + `requiresBadges`/`requiresFlag`.
+- [x] V **F15-T2** — Tabelas de encontro por raridade + `requiresBadges`/`requiresFlag`.
+  - **Feito:** `EncounterTable.requiresBadges` (mínimo de insígnias) somado ao
+    `requiresFlag` em `unlockedBy(flags, {badges})`; `totalWeight`; pesos padrão
+    por `Rarity.baseWeight` quando o slot omite `weight`; loader valida espécie,
+    níveis, peso > 0, soma > 0 e faixa 0–8 de insígnias. `GameState.badgeCount`
+    (popcount) alimenta `world_game`; `startWild` marca `rareWild` também para
+    tabelas por insígnia. `rare_route1/2` exigem 2 insígnias + `champion`.
+  - **Arquivos:** `lib/game/data/models.dart`, `lib/game/data/loader.dart`,
+    `lib/game/models.dart`, `lib/game/world_game.dart`, `lib/game/controller.dart`,
+    `assets/data/encounters.json`, `test/rare_encounter_test.dart`.
+  - **Teste:** bloqueio/liberação por insígnias, soma de pesos > 0, espécies
+    resolvem, pesos por raridade decrescentes; suíte → 170.
+  - **Aceite:** tabelas só entram quando flag + insígnias satisfeitas; dados
+    inválidos falham no loader.
 - [x] V **F15-T3** — Lendário com gatilho pós-campeão.
   - **Feito:** nova espécie **Dracoluz** (`dragon/electric`, raridade
     `legendary`, 2,4 m) com front/back gerados por `tools/generate_assets.py` e
@@ -424,6 +438,10 @@ Toda tarefa só fecha quando:
   Áudio em 98 entradas; `flutter test` → 164.
 - **2026-12-06 — Docs (V)** — Criados `docs/PLANO_MESTRE.md` e
   `docs/PROMPT_APK.md`; plano fase-a-fase com checkpoints.
+- **2026-12-06 — F15-T2 (V)** — `EncounterTable.requiresBadges` +
+  `unlockedBy(flags, badges)`; pesos padrão por `Rarity.baseWeight`; loader
+  valida espécie/nível/peso/soma/insígnias; `GameState.badgeCount` no sorteio.
+  `rare_route1/2` exigem 2 insígnias + `champion`. `flutter test` → 170.
 - **2026-12-06 — F14-T1 (V)** — `BattleViewport` separa o frame 160×144 do
   viewport imersivo; `battle_bg` cobre a área e a cena escala em `FittedBox`
   sem esticar pixel. `main.dart` não força mais 10:9 em batalha. Teste em três

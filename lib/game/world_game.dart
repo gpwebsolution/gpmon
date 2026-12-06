@@ -382,7 +382,7 @@ class RpgGame extends FlameGame {
       final rareId = map.rareEncounterId;
       final rare = rareId == null ? null : Data.encounters[rareId];
       if (rare != null &&
-          rare.unlockedBy(ctrl.state.flags) &&
+          rare.unlockedBy(ctrl.state.flags, badges: ctrl.state.badgeCount) &&
           rare.slots.isNotEmpty &&
           rare.rate > 0 &&
           _rng.nextInt(256) < rare.rate) {

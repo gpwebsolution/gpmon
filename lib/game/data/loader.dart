@@ -400,17 +400,39 @@ class GameDataLoader {
             throw DataException('encounters.json[$id].slots inválido');
           }
           final sp = (s['species'] as String?) ?? '';
-          if (!species.containsKey(sp)) {
+          final speciesDef = species[sp];
+          if (speciesDef == null) {
             throw DataException(
                 'encounters.json[$id]: espécie "$sp" não existe');
           }
+          final minLevel = (s['min'] as num?)?.toInt() ?? 1;
+          final maxLevel = (s['max'] as num?)?.toInt() ?? 1;
+          if (minLevel < 1 || maxLevel < minLevel) {
+            throw DataException(
+                'encounters.json[$id]: níveis inválidos ($minLevel..$maxLevel)');
+          }
+          final weight =
+              (s['weight'] as num?)?.toInt() ?? speciesDef.rarity.baseWeight;
+          if (weight <= 0) {
+            throw DataException(
+                'encounters.json[$id]: peso inválido para "$sp" ($weight)');
+          }
           slots.add(EncounterSlot(
             species: sp,
-            minLevel: (s['min'] as num?)?.toInt() ?? 1,
-            maxLevel: (s['max'] as num?)?.toInt() ?? 1,
-            weight: (s['weight'] as num?)?.toInt() ?? 1,
+            minLevel: minLevel,
+            maxLevel: maxLevel,
+            weight: weight,
           ));
         }
+      }
+      if (slots.isNotEmpty && slots.fold(0, (sum, s) => sum + s.weight) <= 0) {
+        throw DataException(
+            'encounters.json[$id]: soma dos pesos precisa ser > 0');
+      }
+      final requiresBadges = (value['requiresBadges'] as num?)?.toInt() ?? 0;
+      if (requiresBadges < 0 || requiresBadges > 8) {
+        throw DataException(
+            'encounters.json[$id]: requiresBadges deve ficar entre 0 e 8');
       }
       out[id.toString()] = EncounterTable(
         id: id.toString(),
@@ -419,6 +441,7 @@ class GameDataLoader {
         requiresFlag: (value['requiresFlag'] as String?)?.trim().isEmpty ?? true
             ? null
             : value['requiresFlag'] as String,
+        requiresBadges: requiresBadges,
       );
     });
     return out;

@@ -1,5 +1,19 @@
 # GPMON — Progresso
 
+## F15 — T2: encontros por raridade e insígnias (concluída)
+
+- **O que fez**: `EncounterTable` ganhou `requiresBadges` (mínimo de insígnias)
+  além de `requiresFlag`, com `unlockedBy(flags, {badges})` e `totalWeight`.
+  Slots sem `weight` usam `Rarity.baseWeight` (comum 50 → lendário 1). O loader
+  valida espécie, níveis, peso > 0, soma > 0 e faixa 0–8 de insígnias.
+  `GameState.badgeCount` (popcount) alimenta o sorteio em `world_game`, e
+  `startWild` marca `rareWild` também para tabelas por insígnia. `rare_route1/2`
+  exigem 2 insígnias + `champion`.
+- **Teste**: `test/rare_encounter_test.dart` (bloqueio/liberação por insígnias,
+  soma de pesos, espécies, pesos por raridade); `flutter analyze` limpo;
+  **170 testes** verdes.
+- **Pendência**: insígnias finais e portão da Liga ficam na F16.
+
 ## F14 — T1: viewport de batalha imersivo (concluída)
 
 - **O que fez**: extraiu o layout/escala para `lib/ui/battle/battle_viewport.dart`

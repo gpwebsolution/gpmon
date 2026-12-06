@@ -9,16 +9,55 @@ void main() {
     await Maps.load();
   });
 
-  test('encontros raros só liberam após a flag champion', () {
+  test('encontros raros só liberam após a flag champion e as insígnias', () {
     final rare = Data.encounters['rare_route1']!;
     expect(rare.requiresFlag, 'champion');
+    expect(rare.requiresBadges, 2);
     expect(rare.unlockedBy({}), isFalse);
     expect(rare.unlockedBy({'intro'}), isFalse);
-    expect(rare.unlockedBy({'champion'}), isTrue);
+    expect(rare.unlockedBy({'champion'}), isFalse);
+    expect(rare.unlockedBy({'champion'}, badges: 1), isFalse);
+    expect(rare.unlockedBy({}, badges: 2), isFalse);
+    expect(rare.unlockedBy({'champion'}, badges: 2), isTrue);
     for (final slot in rare.slots) {
       expect(Data.species.containsKey(slot.species), isTrue,
           reason: slot.species);
     }
+  });
+
+  test('requiresBadges bloqueia antes do requisito e libera depois', () {
+    const table = EncounterTable(
+      id: 'teste',
+      rate: 10,
+      slots: [
+        EncounterSlot(species: 'brasito', minLevel: 1, maxLevel: 1, weight: 1)
+      ],
+      requiresBadges: 3,
+    );
+    expect(table.unlockedBy({}, badges: 2), isFalse);
+    expect(table.unlockedBy({}, badges: 3), isTrue);
+    expect(table.unlockedBy({}, badges: 8), isTrue);
+  });
+
+  test('toda tabela tem soma de pesos > 0 e espécies válidas', () {
+    for (final table in Data.encounters.values) {
+      if (table.slots.isEmpty) continue;
+      expect(table.totalWeight, greaterThan(0), reason: table.id);
+      for (final slot in table.slots) {
+        expect(slot.weight, greaterThan(0), reason: table.id);
+        expect(slot.minLevel, lessThanOrEqualTo(slot.maxLevel),
+            reason: table.id);
+        expect(Data.species.containsKey(slot.species), isTrue,
+            reason: '${table.id}:${slot.species}');
+      }
+    }
+  });
+
+  test('peso base decresce conforme a raridade', () {
+    expect(Rarity.common.baseWeight, greaterThan(Rarity.uncommon.baseWeight));
+    expect(Rarity.uncommon.baseWeight, greaterThan(Rarity.rare.baseWeight));
+    expect(Rarity.rare.baseWeight, greaterThan(Rarity.legendary.baseWeight));
+    expect(Rarity.legendary.baseWeight, greaterThan(0));
   });
 
   test('rotas têm tabelas raras configuradas', () {

@@ -121,6 +121,7 @@
     "rare_route1": {
       "rate": 10,
       "requiresFlag": "champion",
+      "requiresBadges": 2,
       "slots": [
         {
           "species": "chamarao",
@@ -187,6 +188,7 @@
     "rare_route2": {
       "rate": 12,
       "requiresFlag": "champion",
+      "requiresBadges": 2,
       "slots": [
         {
           "species": "trovoso",

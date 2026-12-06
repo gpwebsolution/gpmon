@@ -119,6 +119,15 @@ enum Rarity { common, uncommon, rare, legendary }
 
 extension RarityX on Rarity {
   String get id => name;
+
+  /// Peso padrão de encontro quando o slot não informa `weight`.
+  int get baseWeight => switch (this) {
+        Rarity.common => 50,
+        Rarity.uncommon => 30,
+        Rarity.rare => 10,
+        Rarity.legendary => 1,
+      };
+
   static Rarity fromId(String id) => switch (id) {
         'common' => Rarity.common,
         'uncommon' => Rarity.uncommon,
@@ -400,15 +409,22 @@ class EncounterTable {
   final int rate;
   final List<EncounterSlot> slots;
   final String? requiresFlag;
+
+  /// Número mínimo de insígnias para a tabela ser sorteada.
+  final int requiresBadges;
   const EncounterTable({
     required this.id,
     required this.rate,
     required this.slots,
     this.requiresFlag,
+    this.requiresBadges = 0,
   });
 
-  bool unlockedBy(Set<String> flags) =>
-      requiresFlag == null || flags.contains(requiresFlag);
+  bool unlockedBy(Set<String> flags, {int badges = 0}) =>
+      (requiresFlag == null || flags.contains(requiresFlag)) &&
+      badges >= requiresBadges;
+
+  int get totalWeight => slots.fold(0, (sum, s) => sum + s.weight);
 
   EncounterSlot? pick(Random rng) {
     if (slots.isEmpty) return null;

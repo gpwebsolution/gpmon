@@ -553,6 +553,17 @@ class GameState {
 
   void setBadge(int index) => badges |= 1 << index;
 
+  /// Quantidade de insígnias conquistadas (bitmask `badges`).
+  int get badgeCount {
+    var n = 0;
+    var bits = badges;
+    while (bits != 0) {
+      n += bits & 1;
+      bits >>= 1;
+    }
+    return n;
+  }
+
   void registerSeen(String speciesId) => dexSeen.add(speciesId);
 
   void registerOwned(String speciesId) {

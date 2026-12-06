@@ -547,7 +547,8 @@ class GameController extends ChangeNotifier implements ScriptHost {
     if (encounterPending) return;
     final forced = tableId == null ? null : Data.encounters[tableId];
     final table = forced ?? Data.encounters[m.encounterId ?? m.id];
-    final rareWild = forced != null && forced.requiresFlag != null;
+    final rareWild = forced != null &&
+        (forced.requiresFlag != null || forced.requiresBadges > 0);
     final shiny = rareWild ? _rng.nextInt(64) == 0 : _rng.nextInt(512) == 0;
     String species;
     int level;
