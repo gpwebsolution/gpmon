@@ -79,6 +79,9 @@ void main() {
       if (name.startsWith('bgm_')) {
         expect(rate, 22050, reason: '$name deve ser 22050 Hz');
         expect(bits, 8, reason: '$name usa PCM 8-bit para caber na meta');
+      } else if (name.startsWith('amb_')) {
+        expect(rate, 22050, reason: '$name deve ser 22050 Hz');
+        expect(bits, 8, reason: '$name usa PCM 8-bit para caber na meta');
       } else if (name.startsWith('sfx_') || name.startsWith('cry_')) {
         expect(rate, 16000, reason: '$name deve ser 16 kHz');
         expect(bits, 16, reason: '$name deve ser PCM 16-bit');

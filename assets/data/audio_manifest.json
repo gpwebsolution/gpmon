@@ -153,6 +153,54 @@
       "channels": 1,
       "bits": 8
     },
+    "amb_battle_grass": {
+      "asset": "amb_battle_grass.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 8
+    },
+    "amb_battle_water": {
+      "asset": "amb_battle_water.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 8
+    },
+    "amb_battle_cave": {
+      "asset": "amb_battle_cave.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 8
+    },
+    "amb_battle_gym": {
+      "asset": "amb_battle_gym.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 8
+    },
     "jingle_levelup": {
       "asset": "jingle_levelup.wav",
       "kind": "jingle",

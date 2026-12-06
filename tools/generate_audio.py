@@ -623,6 +623,55 @@ def jingle_encounter():
     return buf
 
 
+# ------------------------------------------------------------- ambiências
+def ambient_noise(dur, vol, seed, rate=0.5):
+    """Ruído suave e modulado para vento/água/murmúrio (loop curto)."""
+    n = int(dur * SR)
+    rnd = random.Random(seed)
+    out = []
+    last = 0.0
+    for i in range(n):
+        t = i / SR
+        last = last * 0.985 + rnd.uniform(-1, 1) * 0.015
+        env = 0.55 + 0.45 * math.sin(2 * math.pi * rate * t)
+        out.append(last * env * vol)
+    return out
+
+
+def ambient_grass():
+    buf = ambient_noise(1.5, 0.55, 101, 0.45)
+    for start, n in [(0.18, 'E6'), (0.82, 'B6'), (1.22, 'G6')]:
+        add(buf, tone(freq_from(n), 0.05, 'sine', 0.5, 0.05), start)
+        add(buf, tone(freq_from(n), 0.04, 'sine', 0.5, 0.035), start + 0.08)
+    return buf
+
+
+def ambient_water():
+    buf = ambient_noise(1.5, 0.5, 202, 0.35)
+    for start, f0, f1 in [(0.15, 520, 780), (0.58, 420, 640), (1.05, 600, 900)]:
+        add(buf, sweep(f0, f1, 0.10, 'sine', 0.5, 0.05), start)
+    return buf
+
+
+def ambient_cave():
+    buf = []
+    add(buf, tone(55, 1.5, 'sine', 0.5, 0.05), 0)
+    add(buf, tone(82, 1.5, 'sine', 0.5, 0.03), 0)
+    for start, n in [(0.22, 'E6'), (0.74, 'C6'), (1.18, 'G6')]:
+        add(buf, tone(freq_from(n), 0.06, 'sine', 0.5, 0.055), start)
+        add(buf, tone(freq_from(n), 0.10, 'sine', 0.5, 0.02), start + 0.07)
+    return buf
+
+
+def ambient_gym():
+    buf = ambient_noise(1.5, 0.35, 303, 0.25)
+    add(buf, tone(110, 1.5, 'tri', 0.5, 0.025), 0)
+    for start in (0.35, 1.10):
+        add(buf, tone(freq_from('A4'), 0.10, 'tri', 0.5, 0.03), start)
+        add(buf, tone(freq_from('E5'), 0.12, 'tri', 0.5, 0.025), start + 0.10)
+    return buf
+
+
 # ------------------------------------------------------------------ efeitos
 def sfx(name, buf):
     save(name, buf, fade=0.002)
@@ -960,6 +1009,7 @@ BGM_IDS = [
     'bgm_battle', 'bgm_battle_wild', 'bgm_battle_trainer', 'bgm_battle_leader',
     'bgm_victory', 'bgm_victory_wild', 'bgm_victory_trainer',
     'bgm_victory_leader',
+    'amb_battle_grass', 'amb_battle_water', 'amb_battle_cave', 'amb_battle_gym',
 ]
 
 # Trilhas longas de exploração/batalha ganham intro + loop separados.
@@ -1044,6 +1094,10 @@ def main():
         ('bgm_victory_wild.wav', victory_wild),
         ('bgm_victory_trainer.wav', victory_trainer),
         ('bgm_victory_leader.wav', victory_leader),
+        ('amb_battle_grass.wav', ambient_grass),
+        ('amb_battle_water.wav', ambient_water),
+        ('amb_battle_cave.wav', ambient_cave),
+        ('amb_battle_gym.wav', ambient_gym),
     ]:
         buf = fn()
         normalize(buf)

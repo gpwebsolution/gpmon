@@ -30,6 +30,9 @@ class AudioService {
 
   static const int _voiceCount = 8;
   static const int _loopVoice = _voiceCount - 1;
+  static const int _ambientVoice = _voiceCount - 2;
+  static const int _ambientPriority = 5;
+  static const double _ambientMix = 0.35;
   static const int _lowHpPriority = 65;
 
   /// SFX que abaixam a BGM por um instante (crítico, desmaio e esfera).
@@ -55,6 +58,7 @@ class AudioService {
   double _sfxVolume = 0.80;
 
   String? _currentBgm;
+  String? _ambientId;
   bool _bgmPlaying = false;
   bool _jingleActive = false;
   bool _lowHpActive = false;
@@ -172,6 +176,7 @@ class AudioService {
       } catch (_) {}
       _clearVoices();
       _lowHpActive = false;
+      _ambientId = null;
     } else {
       await _applyVolumes();
       final id = _currentBgm;
@@ -328,15 +333,17 @@ class AudioService {
   }
 
   int _pickVoice(int priority) {
-    // Não rouba o loop de HP baixo.
+    // Não rouba os loops de HP baixo nem da ambiência.
     for (var i = 0; i < _voiceCount; i++) {
       if (i == _loopVoice && _lowHpActive) continue;
+      if (i == _ambientVoice && _ambientId != null) continue;
       if (!_busy[i]) return i;
     }
     var victim = -1;
     var lowest = priority;
     for (var i = 0; i < _voiceCount; i++) {
       if (i == _loopVoice && _lowHpActive) continue;
+      if (i == _ambientVoice && _ambientId != null) continue;
       if (_priority[i] <= lowest) {
         lowest = _priority[i];
         victim = i;
@@ -348,6 +355,37 @@ class AudioService {
       _priority[victim] = -1;
     }
     return victim;
+  }
+
+  // ------------------------------------------------------------ ambiência
+  /// Toca um loop ambiente baixo no canal reservado; idempotente por id.
+  Future<void> playAmbient(String id) async {
+    if (!_initialized) return;
+    final entry = _entry(id, fallback: AudioKind.bgm);
+    final key = entry.id;
+    if (_ambientId == key && _busy[_ambientVoice]) return;
+    await stopAmbient();
+    _ambientId = key;
+    if (_muted || _sfxVolume <= 0 || _master <= 0) return;
+    _busy[_ambientVoice] = true;
+    _priority[_ambientVoice] = _ambientPriority;
+    final volume = (_effSfx * entry.volume * _ambientMix).clamp(0.0, 1.0);
+    unawaited(_backend.playSfx(
+      _ambientVoice,
+      entry.asset,
+      volume: volume,
+      loop: true,
+    ));
+  }
+
+  Future<void> stopAmbient() async {
+    _ambientId = null;
+    if (!_busy[_ambientVoice]) return;
+    _busy[_ambientVoice] = false;
+    _priority[_ambientVoice] = -1;
+    try {
+      await _backend.stopSfx(_ambientVoice);
+    } catch (_) {}
   }
 
   // ------------------------------------------------------------ HP baixo
@@ -383,6 +421,7 @@ class AudioService {
     if (!_initialized) return;
     for (var i = 0; i < _voiceCount; i++) {
       if (i == _loopVoice && _lowHpActive) continue;
+      if (i == _ambientVoice && _ambientId != null) continue;
       if (_busy[i] && _priority[i] < 60) {
         _busy[i] = false;
         _priority[i] = -1;
@@ -398,6 +437,7 @@ class AudioService {
     _bgmPlaying = false;
     _jingleActive = false;
     _lowHpActive = false;
+    _ambientId = null;
     _clearVoices();
     try {
       await _backend.stopJingle();

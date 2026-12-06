@@ -138,6 +138,12 @@ AudioManifest manifest() => const AudioManifest({
           kind: AudioKind.sfx,
           loop: true,
           priority: 65),
+      'amb_water': AudioEntry(
+          id: 'amb_water',
+          asset: 'amb_water.wav',
+          kind: AudioKind.bgm,
+          loop: true,
+          volume: 1),
       'cry_brasito': AudioEntry(
           id: 'cry_brasito',
           asset: 'cry_brasito.wav',
@@ -203,6 +209,21 @@ void main() {
     await svc.skipDecorative();
     final newStops = fake.log.where((e) => e.startsWith('sfx:stop:')).length;
     expect(newStops, greaterThan(stops));
+  });
+
+  test('ambiência toca em loop no canal reservado e para', () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    await svc.playAmbient('amb_water');
+    await Future<void>.delayed(Duration.zero);
+    expect(fake.log.any((e) => e.contains('amb_water.wav:loop=true')), isTrue);
+    final plays = fake.log.where((e) => e.contains('amb_water.wav')).length;
+    await svc.playAmbient('amb_water');
+    await Future<void>.delayed(Duration.zero);
+    expect(fake.log.where((e) => e.contains('amb_water.wav')).length, plays);
+    await svc.stopAmbient();
+    expect(fake.log.any((e) => e.startsWith('sfx:stop:')), isTrue);
   });
 
   test('jingle faz ducking e retoma BGM', () async {

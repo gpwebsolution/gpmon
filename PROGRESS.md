@@ -1,7 +1,20 @@
 # GPMON — Progresso
 
-> **Próxima: F14-T3** — moldura/parallax leve e som ambiente por contexto,
-> mantendo a cena 160×144 e o fundo imersivo.
+> **Próxima: F14-T4** — tela "VS treinador" com sprite grande e nome,
+> mantendo a transição de batalha e o viewport imersivo.
+
+## F14 — T3: moldura/parallax e ambiente por contexto (concluída)
+
+- **O que fez**: `BattleViewport` ganhou `_BattleAtmosphere`, uma camada com
+  `FrameClock`/`Ticker` (sem timers) que desenha moldura de cantos e partículas
+  à deriva com cor por tema. O áudio passou a gerar 4 loops ambientes de 1,5 s
+  (grama, água, caverna, ginásio) em 22050 Hz/8-bit; `AudioService.playAmbient`
+  usa um canal reservado (voz 6), mix baixo, é idempotente e não é roubado por
+  SFX. `BattleOverlay` inicia/para o ambiente conforme `battleBg`.
+- **Teste**: ambiente toca em loop no canal reservado e para; contrato de áudio
+  aceita `amb_*` em 22050/8-bit; total 6,91 MB (teto 7 MB); viewport sem
+  overflow nos 3 tamanhos. `flutter analyze` limpo; **188 testes** verdes.
+- **Pendência**: nenhuma; próxima é F14-T4 (tela "VS treinador").
 
 ## F14 — T2: fundo de batalha por contexto (concluída)
 

@@ -302,6 +302,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
       if (mounted) setState(() => _arrowOn = !_arrowOn);
     });
     _clock.addListener(_blink);
+    unawaited(AudioService.instance.playAmbient('amb_battle_${b.battleBg}'));
     widget.ctrl.input.push(_onBtn);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
@@ -317,6 +318,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
     _clock.removeListener(_blink);
     _clock.dispose();
     _fx.dispose();
+    unawaited(AudioService.instance.stopAmbient());
     super.dispose();
   }
 

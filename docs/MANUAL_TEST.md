@@ -25,6 +25,8 @@ OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
 1. Abra o jogo e entre no mundo; a intro de `bgm_world` deve emendar no loop sem clique ou pausa.
 2. Repita em batalha selvagem, treinador e líder.
 3. Saia e volte ao mundo: a BGM retoma sem estalo.
+4. Em batalha, confira o ambiente discreto do contexto (vento/água/caverna/
+   ginásio) sem abafar a BGM; a moldura/parallax leve aparece nas bordas.
 
 ## 2. Ducking
 1. Em batalha, cause um crítico ou desmaio: a BGM abaixa ~0,17 s e volta ao volume anterior.
