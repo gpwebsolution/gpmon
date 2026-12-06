@@ -91,7 +91,7 @@
         8,
         8,
         8,
-        8,
+        11,
         5,
         5,
         5,
@@ -159,7 +159,7 @@
         0,
         0,
         0,
-        0,
+        1,
         1,
         1,
         1,
@@ -270,6 +270,32 @@
             {
               "name": "toDir",
               "value": "down"
+            }
+          ]
+        },
+        {
+          "name": "warp_home_up_6_2",
+          "type": "warp",
+          "x": 6,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "toMap",
+              "value": "home_up"
+            },
+            {
+              "name": "toX",
+              "value": 6
+            },
+            {
+              "name": "toY",
+              "value": 5
+            },
+            {
+              "name": "toDir",
+              "value": "up"
             }
           ]
         },

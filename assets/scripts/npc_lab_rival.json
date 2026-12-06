@@ -1,0 +1,27 @@
+{
+  "id": "npc_lab_rival",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "starter",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Davi: Enquanto você demorava, eu já escolhi a minha!",
+            "Nos vemos na Rota 1 para decidir quem é o melhor treinador!"
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Davi: Demorou! O Professor Carvalho está esperando.",
+            "Escolha logo a sua criatura para eu escolher a minha!"
+          ]
+        }
+      ]
+    }
+  ]
+}

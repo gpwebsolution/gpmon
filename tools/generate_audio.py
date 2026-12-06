@@ -869,6 +869,23 @@ def make_battle_sfx():
         add(b, noise(dur * 0.5, vol * 0.35, 26, 81), 0)
         sfx(name, b)
 
+    # fontes específicas para os tipos que antes reutilizavam contato/status
+    for name, wave, f0, f1, dur, vol, seed in [
+        ('sfx_move_electric.wav', 'square', 1400, 260, 0.12, 0.16, 91),
+        ('sfx_move_rock.wav', 'saw', 150, 70, 0.20, 0.18, 92),
+        ('sfx_move_ground.wav', 'saw', 90, 45, 0.28, 0.20, 93),
+        ('sfx_move_flying.wav', 'tri', 900, 300, 0.16, 0.14, 94),
+        ('sfx_move_psychic.wav', 'sine', 620, 1200, 0.26, 0.14, 95),
+        ('sfx_move_bug.wav', 'square', 220, 520, 0.16, 0.12, 96),
+        ('sfx_move_ghost.wav', 'sine', 300, 110, 0.30, 0.13, 97),
+        ('sfx_move_dragon.wav', 'saw', 180, 900, 0.30, 0.18, 98),
+        ('sfx_move_fighting.wav', 'square', 260, 110, 0.12, 0.18, 99),
+    ]:
+        b = []
+        add(b, sweep(f0, f1, dur, wave, 0.5, vol), 0)
+        add(b, noise(dur * 0.6, vol * 0.30, 22, seed), 0)
+        sfx(name, b)
+
 
 def cry_for(sp):
     p = sp.get('cry') or {}
@@ -916,7 +933,9 @@ SFX_IDS = [
     # golpes por categoria
     'sfx_move_contact', 'sfx_move_fire', 'sfx_move_water', 'sfx_move_grass',
     'sfx_move_poison', 'sfx_move_ice', 'sfx_move_status', 'sfx_move_quick',
-    'sfx_move_multi',
+    'sfx_move_multi', 'sfx_move_electric', 'sfx_move_rock', 'sfx_move_ground',
+    'sfx_move_flying', 'sfx_move_psychic', 'sfx_move_bug', 'sfx_move_ghost',
+    'sfx_move_dragon', 'sfx_move_fighting',
 ]
 
 BGM_IDS = [
@@ -950,6 +969,9 @@ PRIORITY = {
     'sfx_move_contact': 40, 'sfx_move_fire': 40, 'sfx_move_water': 40,
     'sfx_move_grass': 40, 'sfx_move_poison': 40, 'sfx_move_ice': 40,
     'sfx_move_status': 40, 'sfx_move_quick': 40, 'sfx_move_multi': 40,
+    'sfx_move_electric': 40, 'sfx_move_rock': 40, 'sfx_move_ground': 40,
+    'sfx_move_flying': 40, 'sfx_move_psychic': 40, 'sfx_move_bug': 40,
+    'sfx_move_ghost': 40, 'sfx_move_dragon': 40, 'sfx_move_fighting': 40,
 }
 
 

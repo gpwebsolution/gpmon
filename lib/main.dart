@@ -27,6 +27,11 @@ import 'ui/touch_controls.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    systemNavigationBarColor: Colors.transparent,
+  ));
   try {
     await Data.load();
     await Maps.load();
@@ -200,7 +205,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color(0xFF071120),
       body: ListenableBuilder(
         listenable: ctrl,
         builder: (context, _) {
@@ -228,23 +233,48 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                             input: ctrl.input, size: pad * 0.85))),
               ]);
             }
-            final ctrlH = (h * 0.30).clamp(120.0, 240.0);
-            final pad = min(ctrlH, w * 0.42);
             return Column(children: [
-              Expanded(child: Center(child: screen)),
-              SizedBox(
-                height: pad + 8,
-                child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      DPad(input: ctrl.input, size: pad),
-                      ActionButtons(input: ctrl.input, size: pad),
-                    ]),
+              Expanded(
+                flex: 10,
+                child: Center(child: screen),
+              ),
+              Expanded(
+                flex: 9,
+                child: _MobileDeck(ctrl: ctrl),
               ),
             ]);
           });
         },
       ),
+    );
+  }
+}
+
+class _MobileDeck extends StatelessWidget {
+  final GameController ctrl;
+  const _MobileDeck({required this.ctrl});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF0C1C33), Color(0xFF071120)],
+        ),
+        border: Border(top: BorderSide(color: Color(0xFF24425F), width: 1)),
+      ),
+      child: LayoutBuilder(builder: (context, box) {
+        final pad = min(box.maxHeight * 0.72, box.maxWidth * 0.34);
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            DPad(input: ctrl.input, size: pad),
+            ActionButtons(input: ctrl.input, size: pad),
+          ],
+        );
+      }),
     );
   }
 }

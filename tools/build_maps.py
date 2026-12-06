@@ -66,6 +66,22 @@ MAPS = {
             ('ajudante', 13, 8, 'left', 'prof', 'dex', None, None, 0, 'Ajudante'),
         ],
     },
+    'home_up': {
+        'name': 'Quarto',
+        'bgm': 'bgm_world.wav',
+        'rows': [
+            'WWWWWWWW',
+            'WBBffbbW',
+            'WffffffW',
+            'WffrrffW',
+            'WffrrffW',
+            'Wfffff=W',
+            'WWWWWWWW',
+        ],
+        'warps': [(6, 5, 'home', 6, 2, 'down', None, None)],
+        'signs': [],
+        'npcs': [],
+    },
     'home': {
         'name': 'Sua Casa',
         'bgm': 'bgm_world.wav',
@@ -75,10 +91,13 @@ MAPS = {
             'WffffffW',
             'WffrrffW',
             'WffrrffW',
-            'WffffffW',
+            'Wfffff=W',
             'WWWDWWWW',
         ],
-        'warps': [(3, 6, 'village', 4, 6, 'down', None, None)],
+        'warps': [
+            (3, 6, 'village', 4, 6, 'down', None, None),
+            (6, 2, 'home_up', 6, 5, 'up', None, None),
+        ],
         'signs': [],
         'npcs': [
             ('mom', 5, 2, 'down', 'villager', 'talk', 'npc_mom', None, 0, 'Mãe'),
@@ -101,6 +120,7 @@ MAPS = {
         'signs': [],
         'npcs': [
             ('prof', 4, 2, 'down', 'prof', 'prof', 'npc_prof', None, 0, 'Prof. Carvalho'),
+            ('rival_lab', 6, 3, 'left', 'rival', 'talk', 'npc_lab_rival', None, 0, 'Davi'),
         ],
     },
     'center': {

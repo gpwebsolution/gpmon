@@ -90,7 +90,7 @@ void main() {
 
   group('mapas', () {
     test('todos os mapas carregam com dimensões uniformes', () {
-      expect(Maps.all.length, 8);
+      expect(Maps.all.length, 9);
       for (final map in Maps.all.values) {
         expect(map.ground.length, map.width * map.height);
         expect(map.collision.length, map.width * map.height);
@@ -122,6 +122,7 @@ void main() {
       expect(Maps.get('route1').warpAt(9, 0)?.toMap, 'route2');
       expect(Maps.get('route2').warpAt(9, 0)?.toMap, 'town2');
       expect(Maps.get('town2').warpAt(16, 6)?.toMap, 'gym');
+      expect(Maps.get('home_up').warpAt(6, 5)?.toMap, 'home');
     });
 
     test('scripts de NPCs, placas e treinadores existem', () {

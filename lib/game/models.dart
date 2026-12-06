@@ -323,7 +323,7 @@ class GameState {
       for (var i = 0; i < boxCount; i++) <Creature>[],
     ];
     return GameState(
-      mapId: 'home',
+      mapId: 'home_up',
       x: 3,
       y: 4,
       dir: 0,

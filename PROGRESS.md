@@ -1,5 +1,19 @@
 # GPMON — Progresso
 
+## F12 — T7: início de duas salas, rival e SFX por tipo (concluída)
+
+- **O que fez**: novo mapa `home_up` (quarto) ligado por escada ao andar de
+  baixo; novo jogo começa no quarto e o roteiro leva à mãe, ao laboratório e ao
+  rival Davi, que também está no laboratório e comenta a escolha do inicial.
+  Nove SFX de tipo (`electric`, `rock`, `ground`, `flying`, `psychic`, `bug`,
+  `ghost`, `dragon`, `fighting`) gerados em `tools/generate_audio.py`; os 23
+  golpes novos de T5 foram reauditados em `move_anims.json` para usar
+  projétil/impacto/som coerentes. Layout mobile ganhou área de controle
+  dedicada e modo imersivo (sem barras de sistema) para a batalha usar a tela.
+- **Teste**: `flutter analyze` limpo; `flutter test` com **152 testes** verdes;
+  áudio em 6,7 MB / 96 entradas / 103 WAVs; mapas em 9.
+- **Pendência**: validação visual no celular após instalar o novo APK.
+
 ## F12 — T6: final, plataformas, CI e documentação (concluída)
 
 - **O que fez**: Hall da Fama e créditos após as duas insígnias

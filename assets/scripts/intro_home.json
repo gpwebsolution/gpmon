@@ -1,6 +1,12 @@
 {
   "id": "intro_home",
   "commands": [
-    {"cmd": "text", "text": ["Hoje é o grande dia!", "Vá ao laboratório do Professor Carvalho, no lado direito da vila."]}
+    {
+      "cmd": "text",
+      "text": [
+        "Hoje é o grande dia!",
+        "Desça as escadas e fale com a mamãe antes de sair."
+      ]
+    }
   ]
 }

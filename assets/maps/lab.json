@@ -382,6 +382,44 @@
               "value": 0
             }
           ]
+        },
+        {
+          "name": "rival_lab",
+          "type": "npc",
+          "x": 6,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "id",
+              "value": "rival_lab"
+            },
+            {
+              "name": "sprite",
+              "value": "rival"
+            },
+            {
+              "name": "role",
+              "value": "talk"
+            },
+            {
+              "name": "dir",
+              "value": "left"
+            },
+            {
+              "name": "script",
+              "value": "npc_lab_rival"
+            },
+            {
+              "name": "displayName",
+              "value": "Davi"
+            },
+            {
+              "name": "sight",
+              "value": 0
+            }
+          ]
         }
       ]
     }

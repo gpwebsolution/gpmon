@@ -1,6 +1,13 @@
 {
   "id": "npc_mom",
   "commands": [
-    {"cmd": "text", "text": ["Filho! O Professor Carvalho quer te ver no laboratório.", "Fica à direita aqui na vila. Boa sorte na aventura!"]}
+    {
+      "cmd": "text",
+      "text": [
+        "Bom dia, filho! O Professor Carvalho está esperando você no laboratório.",
+        "O Davi já passou por aqui dizendo que também vai escolher uma criatura.",
+        "Vá pela porta e depois siga à direita na vila. Boa sorte!"
+      ]
+    }
   ]
 }

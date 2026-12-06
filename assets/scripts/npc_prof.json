@@ -1,32 +1,124 @@
 {
   "id": "npc_prof",
   "commands": [
-    {"cmd": "ifFlag", "flag": "starter",
+    {
+      "cmd": "ifFlag",
+      "flag": "starter",
       "then": [
-        {"cmd": "text", "text": ["Cuide bem da sua criatura!", "Dica: o Líder Rocha guarda o fim da Rota 1. Derrote-o!", "Aperte X ou Esc para abrir o menu e salvar o jogo."]}
+        {
+          "cmd": "text",
+          "text": [
+            "Cuide bem da sua criatura!",
+            "Dica: o Líder Rocha guarda o fim da Rota 1. Derrote-o!",
+            "Aperte X ou Esc para abrir o menu e salvar o jogo."
+          ]
+        }
       ],
       "else": [
-        {"cmd": "text", "text": ["Olá! Eu sou o Professor Carvalho.", "Este mundo é habitado por criaturas chamadas GPMON.", "Escolha seu parceiro inicial!"]},
-        {"cmd": "choice", "options": [
-          {"label": "BRASITO", "commands": [
-            {"cmd": "giveCreature", "species": "brasito", "level": 5},
-            {"cmd": "setFlag", "flag": "starter"},
-            {"cmd": "setFlag", "flag": "starter:brasito"},
-            {"cmd": "text", "text": ["Você escolheu Brasito!", "Explore a Rota 1 ao norte. Use Esferas na grama alta para capturar!"]}
-          ]},
-          {"label": "GOTINHA", "commands": [
-            {"cmd": "giveCreature", "species": "gotinha", "level": 5},
-            {"cmd": "setFlag", "flag": "starter"},
-            {"cmd": "setFlag", "flag": "starter:gotinha"},
-            {"cmd": "text", "text": ["Você escolheu Gotinha!", "Explore a Rota 1 ao norte. Use Esferas na grama alta para capturar!"]}
-          ]},
-          {"label": "FOLHINHA", "commands": [
-            {"cmd": "giveCreature", "species": "folhinha", "level": 5},
-            {"cmd": "setFlag", "flag": "starter"},
-            {"cmd": "setFlag", "flag": "starter:folhinha"},
-            {"cmd": "text", "text": ["Você escolheu Folhinha!", "Explore a Rota 1 ao norte. Use Esferas na grama alta para capturar!"]}
-          ]}
-        ]}
-      ]}
+        {
+          "cmd": "text",
+          "text": [
+            "Olá! Eu sou o Professor Carvalho.",
+            "Este mundo é habitado por criaturas chamadas GPMON.",
+            "Escolha seu parceiro inicial!"
+          ]
+        },
+        {
+          "cmd": "choice",
+          "options": [
+            {
+              "label": "BRASITO",
+              "commands": [
+                {
+                  "cmd": "giveCreature",
+                  "species": "brasito",
+                  "level": 5
+                },
+                {
+                  "cmd": "setFlag",
+                  "flag": "starter"
+                },
+                {
+                  "cmd": "setFlag",
+                  "flag": "rival_chosen"
+                },
+                {
+                  "cmd": "setFlag",
+                  "flag": "starter:brasito"
+                },
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Você escolheu Brasito!",
+                    "O Davi também escolheu a dele.",
+                    "Explore a Rota 1 ao norte. Use Esferas na grama alta para capturar!"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "GOTINHA",
+              "commands": [
+                {
+                  "cmd": "giveCreature",
+                  "species": "gotinha",
+                  "level": 5
+                },
+                {
+                  "cmd": "setFlag",
+                  "flag": "starter"
+                },
+                {
+                  "cmd": "setFlag",
+                  "flag": "rival_chosen"
+                },
+                {
+                  "cmd": "setFlag",
+                  "flag": "starter:gotinha"
+                },
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Você escolheu Gotinha!",
+                    "O Davi também escolheu a dele.",
+                    "Explore a Rota 1 ao norte. Use Esferas na grama alta para capturar!"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "FOLHINHA",
+              "commands": [
+                {
+                  "cmd": "giveCreature",
+                  "species": "folhinha",
+                  "level": 5
+                },
+                {
+                  "cmd": "setFlag",
+                  "flag": "starter"
+                },
+                {
+                  "cmd": "setFlag",
+                  "flag": "rival_chosen"
+                },
+                {
+                  "cmd": "setFlag",
+                  "flag": "starter:folhinha"
+                },
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Você escolheu Folhinha!",
+                    "O Davi também escolheu a dele.",
+                    "Explore a Rota 1 ao norte. Use Esferas na grama alta para capturar!"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
