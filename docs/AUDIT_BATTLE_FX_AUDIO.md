@@ -90,12 +90,29 @@ caminho de HP (`_emitHp`), garantindo que o som e a barra fiquem sincronizados.
 - Esfera em treinador: `ballThrow` → `ballBlocked` → mensagens, gastando a
   Esfera e passando o turno.
 
+## HUD, mundo e transições (F10)
+
+- **HUD**: caixas 9-slice `hud_box_*`; HP `hud_hp_{green,yellow,red}_*`; EXP
+  `hud_exp_*`; status `hud_status_*`; cursor `hud_cursor_*`; seta
+  `hud_arrow_down_*`. Texto via `pixel_font.json` (`PixelText`), 5x7 em célula
+  8x8, com acentos dobrados para a letra-base. Fallback para `Gb.text` se a
+  fonte não estiver carregada.
+- **Diálogo**: até 2 linhas; ▼ alterna a cada 30 frames por um listener do
+  `FrameClock` (sem `Timer`/`DateTime.now`).
+- **Transições de batalha**: `wipeStyleFor` escolhe selvagem (faixas
+  horizontais), treinador (colunas), rival (diagonais) ou líder (íris).
+- **Mundo**: água, grama alta, flor, árvore, porta e máquina de cura usam
+  `world_anim`; jogador/NPCs usam `world_chars` (3 frames por direção).
+  O treinador que vê o jogador mostra "!" e caminha até ficar adjacente antes
+  da batalha (timeout de 3 s).
+
 ## Verificação
 
-- `python3 tools/generate_audio.py` gera 72 WAVs + manifesto (~6 s).
-- `python3 tools/generate_battle_fx.py` gera atlas/partículas/Esferas.
+- `python3 tools/generate_audio.py` gera 72 entradas / 79 WAVs (7 pares
+  intro+loop) + manifesto (~6 s).
+- `python3 tools/generate_battle_fx.py` gera atlas/partículas/Esferas/HUD.
 - `dart format .`, `flutter analyze`: sem problemas.
-- `flutter test`: 79 testes (contagem real em 2026-12-06; a marca anterior de 66 estava desatualizada).
+- `flutter test`: 91 testes (contagem real em 2026-12-06).
 - `grep -rn "Future.delayed\|DateTime.now" lib/ui`: nenhum resultado.
 
 ## Roteiro manual

@@ -14,6 +14,7 @@ import '../game/input.dart';
 import 'fx/atlas.dart';
 import 'fx/frame_clock.dart';
 import 'fx/fx_layer.dart';
+import 'fx/hud.dart';
 import 'fx/move_anims.dart';
 import 'fx/move_fx.dart';
 import 'fx/timeline.dart';
@@ -62,29 +63,93 @@ class _BurstPainter extends CustomPainter {
       old.t != t || old.color != color || old.count != count;
 }
 
-/// Varredura de entrada/saída: 8 faixas horizontais fecham ou abrem a cena.
+/// Estilo da varredura de entrada, escolhido pelo contexto da batalha.
+enum BattleWipeStyle { wild, trainer, rival, leader }
+
+/// Escolhe o estilo de transição a partir do contexto da batalha.
+BattleWipeStyle wipeStyleFor({
+  required bool isTrainer,
+  required String trainerSprite,
+}) {
+  if (!isTrainer) return BattleWipeStyle.wild;
+  final sprite = trainerSprite.toLowerCase();
+  if (sprite.contains('leader')) return BattleWipeStyle.leader;
+  if (sprite.contains('rival')) return BattleWipeStyle.rival;
+  return BattleWipeStyle.trainer;
+}
+
+/// Varredura de entrada/saída por contexto: faixas, colunas, diagonais ou íris.
 class _WipePainter extends CustomPainter {
   final double t; // 0 = cena visível, 1 = tela preta
-  _WipePainter(this.t);
+  final BattleWipeStyle style;
+  _WipePainter(this.t, [this.style = BattleWipeStyle.wild]);
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..color = Colors.black;
-    const rows = 8;
-    final rowH = size.height / rows;
-    for (var i = 0; i < rows; i++) {
-      final local = ((t - i * 0.06) / 0.6).clamp(0.0, 1.0);
-      if (local <= 0) continue;
-      canvas.drawRect(
-        Rect.fromLTWH(0, i * rowH, size.width * local, rowH),
-        paint,
-      );
+    if (t <= 0) return;
+    switch (style) {
+      case BattleWipeStyle.wild:
+        _strips(canvas, size, paint, vertical: false);
+      case BattleWipeStyle.trainer:
+        _strips(canvas, size, paint, vertical: true);
+      case BattleWipeStyle.rival:
+        _diagonal(canvas, size, paint);
+      case BattleWipeStyle.leader:
+        _iris(canvas, size, paint);
     }
     if (t >= 1) canvas.drawRect(Offset.zero & size, paint);
   }
 
+  void _strips(Canvas canvas, Size size, Paint paint,
+      {required bool vertical}) {
+    const count = 8;
+    final span = (vertical ? size.width : size.height) / count;
+    for (var i = 0; i < count; i++) {
+      final local = ((t - i * 0.06) / 0.6).clamp(0.0, 1.0);
+      if (local <= 0) continue;
+      if (vertical) {
+        canvas.drawRect(
+          Rect.fromLTWH(i * span, 0, span, size.height * local),
+          paint,
+        );
+      } else {
+        canvas.drawRect(
+          Rect.fromLTWH(0, i * span, size.width * local, span),
+          paint,
+        );
+      }
+    }
+  }
+
+  void _diagonal(Canvas canvas, Size size, Paint paint) {
+    const count = 7;
+    final ext = size.width + size.height;
+    final band = ext / count;
+    canvas.save();
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.rotate(0.55);
+    for (var i = 0; i < count; i++) {
+      final local = ((t - i * 0.05) / 0.65).clamp(0.0, 1.0);
+      if (local <= 0) continue;
+      canvas.drawRect(
+        Rect.fromLTWH(-ext, -ext / 2 + i * band, ext * 2, band * local),
+        paint,
+      );
+    }
+    canvas.restore();
+  }
+
+  void _iris(Canvas canvas, Size size, Paint paint) {
+    final maxR = sqrt(size.width * size.width + size.height * size.height) / 2;
+    final r = maxR * t.clamp(0.0, 1.0);
+    if (r <= 0) return;
+    canvas.drawCircle(size.center(Offset.zero), r, paint);
+  }
+
   @override
-  bool shouldRepaint(covariant _WipePainter old) => old.t != t;
+  bool shouldRepaint(covariant _WipePainter old) =>
+      old.t != t || old.style != style;
 }
 
 class BattleOverlay extends StatefulWidget {
@@ -150,6 +215,10 @@ class _BattleOverlayState extends State<BattleOverlay> {
 
   // Transição de entrada (1 = tela preta, 0 = cena visível).
   double _transition = 1;
+  BattleWipeStyle _wipeStyle = BattleWipeStyle.wild;
+
+  bool _arrowOn = true;
+  late final _Blink _blink;
 
   // Treinador adversário (entra antes de enviar a criatura).
   bool _trainerVisible = false;
@@ -178,9 +247,19 @@ class _BattleOverlayState extends State<BattleOverlay> {
 
   Battle get b => widget.battle;
 
+  static BattleWipeStyle _styleFor(Battle battle) => wipeStyleFor(
+        isTrainer: battle.isTrainer,
+        trainerSprite: battle.trainerSprite,
+      );
+
   @override
   void initState() {
     super.initState();
+    _wipeStyle = _styleFor(b);
+    _blink = _Blink(() {
+      if (mounted) setState(() => _arrowOn = !_arrowOn);
+    });
+    _clock.addListener(_blink);
     widget.ctrl.input.push(_onBtn);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
@@ -192,6 +271,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   @override
   void dispose() {
     widget.ctrl.input.remove(_onBtn);
+    _clock.removeListener(_blink);
     _clock.dispose();
     _fx.dispose();
     super.dispose();
@@ -1472,7 +1552,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
             if (_transition > 0)
               Positioned.fill(
                 child: IgnorePointer(
-                  child: CustomPaint(painter: _WipePainter(_transition)),
+                  child: CustomPaint(
+                      painter: _WipePainter(_transition, _wipeStyle)),
                 ),
               ),
           ]),
@@ -1544,42 +1625,67 @@ class _BattleOverlayState extends State<BattleOverlay> {
 
   Widget _infoBox(_Disp d, {required bool player}) {
     if (d.species.isEmpty) return const SizedBox.shrink();
-    return GbBox(
-      padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
+    final statusName = _statusSprite(d.status);
+    return HudBox(
+      padding: const EdgeInsets.fromLTRB(3, 2, 3, 2),
       child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Flexible(
-                  child: Text(d.name.toUpperCase(),
-                      maxLines: 1, style: Gb.text(size: 7.5))),
-              Text('Nv${d.level}', style: Gb.text(size: 7.5)),
+            Row(children: [
+              Expanded(
+                child: PixelText(
+                  d.name.toUpperCase(),
+                  maxWidth: player ? 48 : 46,
+                ),
+              ),
+              if (statusName != null)
+                Padding(
+                  padding: const EdgeInsets.only(right: 2),
+                  child: FxSpriteView(name: statusName, width: 8, height: 8),
+                ),
+              PixelText('Nv${d.level}'),
             ]),
-            if (d.status != Status.none)
-              Text(d.status.short,
-                  style: Gb.text(size: 6, color: const Color(0xFFC04070))),
             const SizedBox(height: 1),
-            HpBar(
+            HudBar(
                 fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp,
-                width: player ? 60 : 56),
-            if (player) ...[
-              Text('${d.hp.round()}/${d.maxHp}', style: Gb.text(size: 7)),
-              XpBar(percent: d.xp, width: 60),
-            ],
+                width: player ? 64.0 : 60.0,
+                height: 6),
+            if (player)
+              Row(children: [
+                PixelText('${d.hp.round()}/${d.maxHp}', scale: 0.8),
+                const Spacer(),
+                HudBar(
+                    fraction: d.xp / 100, width: 34.0, height: 4.0, exp: true),
+                const SizedBox(width: 1),
+                _arrowOn
+                    ? const FxSpriteView(
+                        name: 'hud_arrow_down_a', width: 6, height: 6)
+                    : const FxSpriteView(
+                        name: 'hud_arrow_down_b', width: 6, height: 6),
+              ]),
           ]),
     );
   }
+
+  String? _statusSprite(Status status) => switch (status) {
+        Status.poison => 'hud_status_psn',
+        Status.burn => 'hud_status_brn',
+        Status.paralysis => 'hud_status_par',
+        Status.sleep => 'hud_status_slp',
+        Status.freeze => 'hud_status_frz',
+        Status.none => null,
+      };
 
   Widget _bottom() {
     final move = (_phase == _Phase.moves && _cursor < b.player.moves.length)
         ? b.player.moves[_cursor]
         : null;
-    return GbBox(
+    return HudBox(
       padding: const EdgeInsets.all(4),
       child: switch (_phase) {
         _Phase.main => Row(children: [
-            Expanded(child: Text(_text, style: Gb.text(size: 8))),
+            Expanded(child: _dialogue(_text, cols: 13, arrow: _arrowOn)),
             SizedBox(
               width: 74,
               child: Wrap(children: [
@@ -1655,14 +1761,52 @@ class _BattleOverlayState extends State<BattleOverlay> {
               ]),
             ),
           ]),
-        _ => Text(_text, style: Gb.text(size: 8.5)),
+        _ => _dialogue(_text, cols: 24, arrow: _arrowOn),
       },
     );
   }
 
+  Widget _dialogue(String text, {required int cols, bool arrow = false}) {
+    final lines = _wrapLines(text, cols, 2);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (final line in lines) PixelText(line, scale: 0.9),
+        if (arrow)
+          Align(
+            alignment: Alignment.bottomRight,
+            child: _arrowOn
+                ? const FxSpriteView(
+                    name: 'hud_arrow_down_a', width: 6, height: 6)
+                : const FxSpriteView(
+                    name: 'hud_arrow_down_b', width: 6, height: 6),
+          ),
+      ],
+    );
+  }
+
+  List<String> _wrapLines(String text, int cols, int maxLines) {
+    final words = text.trim().split(RegExp(r'\s+'));
+    final lines = <String>[];
+    var line = '';
+    for (final word in words) {
+      if (word.isEmpty) continue;
+      final candidate = line.isEmpty ? word : '$line $word';
+      if (candidate.length <= cols) {
+        line = candidate;
+      } else {
+        if (line.isNotEmpty) lines.add(line);
+        line = word.length > cols ? word.substring(0, cols) : word;
+        if (lines.length == maxLines) break;
+      }
+    }
+    if (line.isNotEmpty && lines.length < maxLines) lines.add(line);
+    return lines;
+  }
+
   Widget _teamPanel() {
-    return GbBox(
-      color: Gb.bg,
+    return HudBox(
       padding: const EdgeInsets.all(3),
       child: Column(children: [
         for (var i = 0; i < b.playerTeam.length; i++) _teamRow(i),
@@ -1681,20 +1825,28 @@ class _BattleOverlayState extends State<BattleOverlay> {
         color: sel ? Gb.shade : null,
         child: Row(children: [
           SizedBox(
-              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+              width: 8,
+              child: sel ? const HudCursor(size: 8) : const SizedBox.shrink()),
           PixelImage(c.species.frontAsset, size: 13),
           const SizedBox(width: 3),
           Expanded(
-            child: Text(creatureLine(c),
-                maxLines: 1,
-                style: Gb.text(size: 7.5, color: c.fainted ? Gb.mid : Gb.ink)),
+            child: PixelText(
+              creatureLine(c),
+              scale: 0.9,
+              color: c.fainted ? Gb.mid : Gb.ink,
+              maxWidth: 78,
+            ),
           ),
-          HpBar(fraction: c.hp / c.maxHp, width: 28),
+          HudBar(fraction: c.hp / c.maxHp, width: 28, height: 6),
           const SizedBox(width: 3),
           SizedBox(
             width: 30,
-            child: Text('${c.hp}/${c.maxHp}',
-                textAlign: TextAlign.right, style: Gb.text(size: 6.5)),
+            child: PixelText(
+              '${c.hp}/${c.maxHp}',
+              scale: 0.8,
+              maxWidth: 30,
+              color: c.fainted ? Gb.mid : Gb.ink,
+            ),
           ),
         ]),
       ),
@@ -1713,4 +1865,22 @@ class _BottomClip extends CustomClipper<Rect> {
 
   @override
   bool shouldReclip(covariant _BottomClip old) => old.fraction != fraction;
+}
+
+/// Alterna o cursor ▼ a cada 30 frames (0,5 s a 60 Hz).
+class _Blink extends FrameClockListener {
+  _Blink(this.onToggle);
+  final void Function() onToggle;
+  int _frame = 0;
+
+  @override
+  void onClockFrame(int frame) {
+    if (++_frame % 30 == 0) onToggle();
+  }
+
+  @override
+  void onClockSkip() {}
+
+  @override
+  void onClockCancel() {}
 }

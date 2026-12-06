@@ -9,6 +9,7 @@ import 'package:gpmon/game/input.dart';
 import 'package:gpmon/game/models.dart';
 import 'package:gpmon/ui/battle_overlay.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
+import 'package:gpmon/ui/fx/hud.dart';
 import 'package:gpmon/ui/fx/move_anims.dart';
 
 Future<void> _pumpBattle(WidgetTester tester, Battle b) async {
@@ -42,6 +43,7 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     await Data.load();
     await FxAtlas.load();
+    await PixelFont.load();
     await MoveAnims.load();
   });
 

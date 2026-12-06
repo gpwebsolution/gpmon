@@ -10,6 +10,7 @@ import 'audio.dart';
 import 'controller.dart';
 import 'data.dart';
 import 'maps.dart';
+import '../ui/fx/atlas.dart';
 
 class _Actor {
   int x, y;
@@ -65,6 +66,7 @@ class RpgGame extends FlameGame {
   _Actor? _alertNpc;
   NpcDef? _alertTrainer;
   double _alertTimer = 0;
+  double _alertStep = 0;
 
   _Actor? _emoteNpc;
   String _emoteText = '';
@@ -75,6 +77,7 @@ class RpgGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     _tiles = await images.load('tiles.png');
+    await FxAtlas.load();
     for (final n in [
       'player',
       'rival',
@@ -121,13 +124,33 @@ class RpgGame extends FlameGame {
 
     _updateFade(dt);
 
-    if (_alertTimer > 0) {
+    if (_alertNpc != null) {
       _alertTimer -= dt;
-      if (_alertTimer <= 0) {
-        final d = _alertTrainer;
-        _alertTrainer = null;
-        _alertNpc = null;
-        if (d != null) ctrl.startTrainer(d);
+      final n = _alertNpc!;
+      if (n.moving) {
+        n.t += dt / stepTime;
+        if (n.t >= 1) {
+          n.t = 0;
+          n.moving = false;
+          n.x = n.toX;
+          n.y = n.toY;
+        }
+      } else {
+        final dx = _player.x - n.x, dy = _player.y - n.y;
+        if (dx.abs() + dy.abs() <= 1 || _alertTimer <= 0) {
+          final d = _alertTrainer;
+          _alertNpc = null;
+          _alertTrainer = null;
+          _alertTimer = 0;
+          _alertStep = 0;
+          if (d != null) ctrl.startTrainer(d);
+        } else {
+          _alertStep -= dt;
+          if (_alertStep <= 0) {
+            _alertStep = 0.1;
+            _stepToward(n, dx, dy);
+          }
+        }
       }
     }
 
@@ -235,7 +258,8 @@ class RpgGame extends FlameGame {
           _sees(n)) {
         _alertNpc = n;
         _alertTrainer = d;
-        _alertTimer = 0.55;
+        _alertTimer = 3.0;
+        _alertStep = 0.35;
         AudioService.instance.sfx('sfx_alert');
         return;
       }
@@ -262,6 +286,32 @@ class RpgGame extends FlameGame {
       Dir.right => dx > 0 && dx <= d.sight && dy.abs() <= 1,
       Dir.left => dx < 0 && -dx <= d.sight && dy.abs() <= 1,
     };
+  }
+
+  /// Move o treinador um tile na direção do jogador até ficar adjacente.
+  void _stepToward(_Actor n, int dx, int dy) {
+    final moves = <(int, int, Dir)>[];
+    final sx = dx.sign, sy = dy.sign;
+    if (dx.abs() >= dy.abs()) {
+      if (sx != 0) moves.add((sx, 0, sx > 0 ? Dir.right : Dir.left));
+      if (sy != 0) moves.add((0, sy, sy > 0 ? Dir.down : Dir.up));
+    } else {
+      if (sy != 0) moves.add((0, sy, sy > 0 ? Dir.down : Dir.up));
+      if (sx != 0) moves.add((sx, 0, sx > 0 ? Dir.right : Dir.left));
+    }
+    for (final (mx, my, dir) in moves) {
+      final tx = n.x + mx, ty = n.y + my;
+      if (tx == _player.x && ty == _player.y) continue;
+      if (!map.inBounds(tx, ty) || map.isSolid(tx, ty)) continue;
+      if (_npcs.any((o) => o != n && o.x == tx && o.y == ty)) continue;
+      n
+        ..dir = dir
+        ..toX = tx
+        ..toY = ty
+        ..moving = true
+        ..t = 0;
+      return;
+    }
   }
 
   void _warpTo(String id, int x, int y, Dir d) {
@@ -377,11 +427,17 @@ class RpgGame extends FlameGame {
           _paint,
         );
         if (idx == 3) {
-          _drawWater(canvas, x, y);
+          _drawWorldAnim(canvas, 'world_water', x, y);
         } else if (idx == 1) {
-          _drawTallGrass(canvas, x, y);
+          _drawWorldAnim(canvas, 'world_grass', x, y);
         } else if (idx == 10) {
-          _drawFlower(canvas, x, y);
+          _drawWorldAnim(canvas, 'world_flower', x, y);
+        } else if (idx == 4) {
+          _drawWorldAnim(canvas, 'world_tree', x, y);
+        } else if (idx == 7) {
+          _drawWorldAnim(canvas, 'world_door', x, y);
+        } else if (idx == 12) {
+          _drawWorldAnim(canvas, 'world_heal_machine', x, y);
         }
       }
     }
@@ -389,6 +445,19 @@ class RpgGame extends FlameGame {
     final actors = [..._npcs, _player]
       ..sort((a, b) => a.drawY.compareTo(b.drawY));
     for (final a in actors) {
+      final anim = FxAtlas.maybe('world_${a.sprite}');
+      final animImg = anim == null ? null : FxAtlas.decodedImage(anim.image);
+      if (anim != null && animImg != null) {
+        final frame =
+            a.dir.index * 3 + (a.moving ? 1 + ((_time * 8).floor() % 2) : 0);
+        canvas.drawImageRect(
+          animImg,
+          anim.frameRect(frame),
+          Rect.fromLTWH(a.drawX, a.drawY, 16, 16),
+          _paint,
+        );
+        continue;
+      }
       final img = _sprites[a.sprite];
       if (img == null) continue;
       final frame = a.dir.index * 2 + (a.moving && a.t < 0.5 ? 1 : 0);
@@ -425,36 +494,17 @@ class RpgGame extends FlameGame {
     }
   }
 
-  void _drawWater(Canvas canvas, int x, int y) {
-    final p = Paint()..isAntiAlias = false;
-    final phase = _time * 2.2 + x * 0.8 + y * 0.4;
-    final dx = (sin(phase) * 3).roundToDouble();
-    p.color = const Color(0x66CBEAFF);
-    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 3 + dx, y * 16.0 + 4, 6, 1.5), p);
-    p.color = const Color(0x44FFFFFF);
-    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 8 - dx, y * 16.0 + 10, 5, 1.5), p);
-  }
-
-  void _drawTallGrass(Canvas canvas, int x, int y) {
-    final p = Paint()..isAntiAlias = false;
-    final sway = sin(_time * 3 + x * 0.9 + y * 0.5) * 1.3;
-    p.color = const Color(0x66305A28);
-    canvas.drawRect(
-        Rect.fromLTWH(x * 16.0 + 4 + sway, y * 16.0 + 9, 1.5, 4), p);
-    canvas.drawRect(
-        Rect.fromLTWH(x * 16.0 + 9 + sway, y * 16.0 + 8, 1.5, 5), p);
-  }
-
-  void _drawFlower(Canvas canvas, int x, int y) {
-    final p = Paint()..isAntiAlias = false;
-    final sway = sin(_time * 2.6 + x * 1.3 + y) * 0.8;
-    p.color = const Color(0xFF60B048);
-    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 7, y * 16.0 + 8, 1.5, 4), p);
-    p.color = const Color(0xFFE060A0);
-    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 6 + sway, y * 16.0 + 6, 3, 3), p);
-    p.color = const Color(0xFFFFE060);
-    canvas.drawRect(
-        Rect.fromLTWH(x * 16.0 + 7 + sway, y * 16.0 + 7, 1.5, 1.5), p);
+  void _drawWorldAnim(Canvas canvas, String key, int x, int y) {
+    final s = FxAtlas.maybe(key);
+    final img = s == null ? null : FxAtlas.decodedImage(s.image);
+    if (s == null || img == null) return;
+    final frame = s.frames <= 1 ? 0 : ((_time * s.fps).floor() % s.frames);
+    canvas.drawImageRect(
+      img,
+      s.frameRect(frame),
+      Rect.fromLTWH(x * 16.0, y * 16.0, 16, 16),
+      _paint,
+    );
   }
 
   void _drawAlert(Canvas canvas, _Actor n, String text) {

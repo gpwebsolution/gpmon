@@ -16,6 +16,7 @@ import 'ui/battle_overlay.dart';
 import 'ui/dialog_overlay.dart';
 import 'ui/pause_overlay.dart';
 import 'ui/fx/atlas.dart';
+import 'ui/fx/hud.dart';
 import 'ui/fx/move_anims.dart';
 import 'ui/title_screen.dart';
 import 'ui/touch_controls.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
     await Maps.load();
     await Scripts.load();
     await FxAtlas.load();
+    await PixelFont.load();
     final audioManifest = await AudioManifest.load();
     await MoveAnims.load(knownSfx: audioManifest.entries.keys.toSet());
     try {

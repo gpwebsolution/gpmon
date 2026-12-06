@@ -1,5 +1,49 @@
 # GPMON — Progresso
 
+## F10 — Transições por contexto, mundo animado e HUD (concluída)
+
+### O que foi feito
+
+- **Transições por contexto**: `BattleWipeStyle` escolhe 4 varreduras de
+  entrada — selvagem (faixas horizontais), treinador (colunas verticais),
+  rival (diagonais) e líder (íris) — a partir de `isTrainer`/`trainerSprite`.
+  A lógica ficou em `wipeStyleFor`, testável fora da UI.
+- **Mundo animado**: o mundo passou a desenhar `world_anim` para água, grama
+  alta, flor, árvore, porta e máquina de cura, com frames a 4–8 FPS derivados
+  de `_time`. Personagens usam `world_chars` (3 frames por direção) com
+  fallback para os sprites antigos.
+- **"!" de treinador com caminhada**: ao ser visto, o treinador mostra "!" e
+  anda tile a tile até ficar adjacente ao jogador, então inicia a batalha.
+  O jogador fica travado durante a caçada (timeout de 3 s).
+- **HUD fiel**: caixas 9-slice com `hud_box_*`, barras de HP/EXP com
+  `hud_hp_*`/`hud_exp_*`, ícones de status `hud_status_*`, cursor
+  `hud_cursor_*` e seta `hud_arrow_down_*`; textos do HUD usam a fonte bitmap
+  `pixel_font.json` (`PixelText`).
+- **Diálogo**: quebra em até 2 linhas e ▼ piscando a cada 30 frames
+  (`_Blink`, dirigido pelo `FrameClock`, sem `Timer`/`DateTime.now`).
+  O menu de batalha, a equipe e as caixas de informação usam o novo HUD.
+
+### Decisões
+
+- O atlas é carregado no `onLoad` do mundo e no boot; `PixelFont` tem fallback
+  para `Gb.text` caso o JSON não esteja carregado (testes isolados).
+- A fonte 5x7 só tem maiúsculas; acentos são dobrados para a letra-base no HUD.
+- A caminhada do treinador reutiliza a interpolação dos `_Actor` existentes e
+  não bloqueia o jogador por tempo indeterminado (timeout de 3 s).
+
+### Verificação
+
+- `dart format .`, `flutter analyze`: **No issues found**.
+- `flutter test`: **91 testes passando** (84 da F9 + 2 de HUD/fonte + 1 de
+  estilo + 4 de transição por contexto).
+- Testes novos: `wipeStyleFor`, carga/medida da fonte, desenho de
+  `HudBox`/`HudBar`/`PixelText` e as quatro transições de batalha.
+
+### Pendências
+
+- Fase 3: desempate de velocidade, UI de "esquecer qual golpe?" e confirmação
+  ao atingir nível 100.
+
 ## F9 — Áudio: volume na UI e BGM com intro+loop (concluída)
 
 ### O que foi feito
@@ -44,8 +88,6 @@
 
 - Emenda audível em dispositivo real ainda não verificada (sem Java/Android
   neste ambiente); validada por contrato e pela estrutura de dois players.
-- Transições por contexto, "!" de treinador, mundo animado e HUD com
-  `hud.png`/`pixel_font` (Fase 2).
 
 ## F8 — Mecânica Gen 1 e estabilização (concluída)
 
@@ -95,7 +137,7 @@
 
 ### Pendências
 
-- Transições por contexto e HUD com `hud.png`/`pixel_font` (Fase 2).
+- Fase 3 (desempate de velocidade, UI de esquecer golpe, confirmação nível 100).
 
 ## F1 — Núcleo de animação por frames (concluída)
 
