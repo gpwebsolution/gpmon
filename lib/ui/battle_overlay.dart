@@ -64,18 +64,32 @@ class _BurstPainter extends CustomPainter {
 }
 
 /// Estilo da varredura de entrada, escolhido pelo contexto da batalha.
-enum BattleWipeStyle { wild, trainer, rival, leader }
+///
+/// As variantes `*Strong` são usadas quando a criatura inimiga é mais forte
+/// que a líder do jogador: a varredura fica mais longa e com mais faixas.
+enum BattleWipeStyle { wild, wildStrong, trainer, trainerStrong, rival, leader }
 
-/// Escolhe o estilo de transição a partir do contexto da batalha.
+extension BattleWipeStyleX on BattleWipeStyle {
+  bool get strong =>
+      this == BattleWipeStyle.wildStrong ||
+      this == BattleWipeStyle.trainerStrong;
+}
+
+/// Escolhe o estilo de transição a partir do contexto e da força do inimigo.
 BattleWipeStyle wipeStyleFor({
   required bool isTrainer,
   required String trainerSprite,
+  required bool enemyStronger,
 }) {
-  if (!isTrainer) return BattleWipeStyle.wild;
+  if (!isTrainer) {
+    return enemyStronger ? BattleWipeStyle.wildStrong : BattleWipeStyle.wild;
+  }
   final sprite = trainerSprite.toLowerCase();
   if (sprite.contains('leader')) return BattleWipeStyle.leader;
   if (sprite.contains('rival')) return BattleWipeStyle.rival;
-  return BattleWipeStyle.trainer;
+  return enemyStronger
+      ? BattleWipeStyle.trainerStrong
+      : BattleWipeStyle.trainer;
 }
 
 /// Varredura de entrada/saída por contexto: faixas, colunas, diagonais ou íris.
@@ -91,8 +105,12 @@ class _WipePainter extends CustomPainter {
     switch (style) {
       case BattleWipeStyle.wild:
         _strips(canvas, size, paint, vertical: false);
+      case BattleWipeStyle.wildStrong:
+        _strips(canvas, size, paint, vertical: false, strong: true);
       case BattleWipeStyle.trainer:
         _strips(canvas, size, paint, vertical: true);
+      case BattleWipeStyle.trainerStrong:
+        _strips(canvas, size, paint, vertical: true, strong: true);
       case BattleWipeStyle.rival:
         _diagonal(canvas, size, paint);
       case BattleWipeStyle.leader:
@@ -102,11 +120,12 @@ class _WipePainter extends CustomPainter {
   }
 
   void _strips(Canvas canvas, Size size, Paint paint,
-      {required bool vertical}) {
-    const count = 8;
+      {required bool vertical, bool strong = false}) {
+    final count = strong ? 12 : 8;
+    final step = strong ? 0.04 : 0.06;
     final span = (vertical ? size.width : size.height) / count;
     for (var i = 0; i < count; i++) {
-      final local = ((t - i * 0.06) / 0.6).clamp(0.0, 1.0);
+      final local = ((t - i * step) / (strong ? 0.7 : 0.6)).clamp(0.0, 1.0);
       if (local <= 0) continue;
       if (vertical) {
         canvas.drawRect(
@@ -118,6 +137,25 @@ class _WipePainter extends CustomPainter {
           Rect.fromLTWH(0, i * span, size.width * local, span),
           paint,
         );
+      }
+    }
+    if (strong) {
+      // Segunda passada desencontrada deixa a varredura mais intensa.
+      for (var i = 0; i < count; i += 2) {
+        final local = ((t - i * step - 0.12) / 0.7).clamp(0.0, 1.0);
+        if (local <= 0) continue;
+        if (vertical) {
+          canvas.drawRect(
+            Rect.fromLTWH(
+                i * span + span / 2, 0, span / 2, size.height * local),
+            paint,
+          );
+        } else {
+          canvas.drawRect(
+            Rect.fromLTWH(0, i * span + span / 2, size.width * local, span / 2),
+            paint,
+          );
+        }
       }
     }
   }
@@ -251,6 +289,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   static BattleWipeStyle _styleFor(Battle battle) => wipeStyleFor(
         isTrainer: battle.isTrainer,
         trainerSprite: battle.trainerSprite,
+        enemyStronger: battle.enemy.level > battle.player.level,
       );
 
   @override
@@ -309,18 +348,22 @@ class _BattleOverlayState extends State<BattleOverlay> {
       if (mounted) setState(() => _transition = 0);
       return;
     }
-    // A cena começa coberta e é revelada por uma varredura em 8 faixas.
+    // A cena começa coberta e é revelada por uma varredura em faixas.
+    final strong = _wipeStyle.strong;
     if (mounted) setState(() => _transition = 1);
     await _wait(6);
     await _animateFrames(
-      FxTimings.introWipe,
+      FxTimings.introWipeFrames(strong),
       (t) => _transition = 1 - t,
       decorative: true,
     );
     if (!mounted) return;
     setState(() => _transition = 0);
-    _fx.flash(frames: FxTimings.introFlash, maxAlpha: 0.85);
-    await _wait(FxTimings.introFlash);
+    _fx.flash(
+      frames: FxTimings.introFlashFrames(strong),
+      maxAlpha: strong ? 0.95 : 0.85,
+    );
+    await _wait(FxTimings.introFlashFrames(strong));
   }
 
   Future<void> _trainerEnter(String sprite) async {

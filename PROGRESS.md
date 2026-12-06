@@ -1,5 +1,14 @@
 # GPMON — Progresso
 
+## F11 — T5: transição de entrada reage à força do inimigo (concluída)
+
+- **O que fez**: eixo `enemyStronger` em `wipeStyleFor` cria `wildStrong` e
+  `trainerStrong` (12 faixas + segunda passada); rival/líder mantêm os estilos;
+  durações `introWipeStrong`/`introFlashStrong` em `FxTimings`.
+- **Teste**: matriz contexto × força e widget de transição forte;
+  `flutter analyze` limpo; **114 testes** passando.
+- **Pendência**: nenhuma; segue T6.
+
 ## F11 — T4: ducking de BGM em cry/crítico/desmaio/esfera (concluída)
 
 - **O que fez**: ducking curto (50% por 10 frames) em cry, `sfx_crit`,

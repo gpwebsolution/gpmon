@@ -49,6 +49,14 @@ class FxTimings {
   // --------------------------------------------------------------- Batalha
   static const int introFlash = 23; // ~380 ms
   static const int introWipe = 26; // ~430 ms (transição de entrada)
+  static const int introFlashStrong = 31; // ~520 ms (inimigo mais forte)
+  static const int introWipeStrong = 40; // ~670 ms (inimigo mais forte)
+
+  static int introWipeFrames(bool strong) =>
+      strong ? introWipeStrong : introWipe;
+
+  static int introFlashFrames(bool strong) =>
+      strong ? introFlashStrong : introFlash;
   static const int trainerSlide = 22; // ~370 ms (treinador entra)
   static const int trainerExit = 12; // ~200 ms (treinador sai)
   static const int sendOutPause = 8; // ~130 ms antes de arremessar
