@@ -25,6 +25,7 @@ flutter:
     - assets/images/
     - assets/images/chars/
     - assets/images/creatures/
+    - assets/images/fx/
     - assets/audio/
     - assets/data/
     - assets/maps/

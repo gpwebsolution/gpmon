@@ -1,0 +1,159 @@
+/// Atlas de FX gerado por `tools/generate_battle_fx.py`.
+///
+/// O JSON em `assets/data/fx_atlas.json` descreve cada sprite: imagem, retângulo
+/// base (`x,y,w,h`), quantidade de frames, colunas e FPS. Nada de coordenadas
+/// hardcoded: batalha/mundo consultam [FxAtlas.sprite].
+library;
+
+import 'dart:convert';
+import 'dart:ui' show Image, Rect, instantiateImageCodec;
+
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+
+class FxSprite {
+  const FxSprite({
+    required this.name,
+    required this.image,
+    required this.x,
+    required this.y,
+    required this.w,
+    required this.h,
+    required this.frames,
+    required this.columns,
+    required this.rows,
+    required this.fps,
+  });
+
+  final String name;
+  final String image;
+  final int x;
+  final int y;
+  final int w;
+  final int h;
+  final int frames;
+  final int columns;
+  final int rows;
+  final int fps;
+
+  /// Retângulo do [frame] dentro do sheet (frame é ciclado).
+  Rect frameRect(int frame) {
+    if (frames <= 0) {
+      return Rect.fromLTWH(
+          x.toDouble(), y.toDouble(), w.toDouble(), h.toDouble());
+    }
+    final f = frame % frames;
+    final col = f % columns;
+    final row = f ~/ columns;
+    return Rect.fromLTWH(
+      (x + col * w).toDouble(),
+      (y + row * h).toDouble(),
+      w.toDouble(),
+      h.toDouble(),
+    );
+  }
+
+  @override
+  String toString() => 'FxSprite($name ${w}x$h frames=$frames)';
+}
+
+class FxAtlas {
+  FxAtlas._();
+
+  static const _path = 'assets/data/fx_atlas.json';
+
+  static final Map<String, String> _images = {};
+  static final Map<String, FxSprite> _sprites = {};
+  static final Map<String, Image> _decoded = {};
+  static bool _loaded = false;
+
+  static bool get isLoaded => _loaded;
+  static Map<String, String> get images => Map.unmodifiable(_images);
+  static Map<String, FxSprite> get sprites => Map.unmodifiable(_sprites);
+
+  static Future<void> load({AssetBundle? bundle}) async {
+    if (_loaded) return;
+    final b = bundle ?? rootBundle;
+    final raw = await b.loadString(_path);
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map<String, dynamic>) {
+      throw StateError('fx_atlas.json não contém um objeto JSON');
+    }
+    final images = decoded['images'];
+    if (images is! Map) {
+      throw StateError('fx_atlas.json sem "images"');
+    }
+    images.forEach((key, value) {
+      if (value is String) _images[key.toString()] = value;
+    });
+
+    final sprites = decoded['sprites'];
+    if (sprites is! Map) {
+      throw StateError('fx_atlas.json sem "sprites"');
+    }
+    sprites.forEach((name, value) {
+      if (value is! Map) return;
+      final image = value['image'] as String?;
+      if (image == null || !_images.containsKey(image)) {
+        throw StateError('Sprite "$name" aponta para imagem inexistente');
+      }
+      final frames = _int(value['frames'], 1);
+      final columns = _int(value['columns'], frames);
+      _sprites[name.toString()] = FxSprite(
+        name: name.toString(),
+        image: image,
+        x: _int(value['x'], 0),
+        y: _int(value['y'], 0),
+        w: _int(value['w'], 1),
+        h: _int(value['h'], 1),
+        frames: frames,
+        columns: columns > 0 ? columns : 1,
+        rows: _int(value['rows'], 1),
+        fps: _int(value['fps'], 12),
+      );
+    });
+    _loaded = true;
+  }
+
+  static int _int(dynamic value, int fallback) =>
+      value is int ? value : int.tryParse('$value') ?? fallback;
+
+  static FxSprite sprite(String name) {
+    final s = _sprites[name];
+    if (s == null) {
+      throw StateError('Sprite de FX "$name" não existe no atlas');
+    }
+    return s;
+  }
+
+  static FxSprite? maybe(String name) => _sprites[name];
+
+  static String imagePath(String key) {
+    final path = _images[key];
+    if (path == null) {
+      throw StateError('Imagem de FX "$key" não existe no atlas');
+    }
+    return path;
+  }
+
+  /// Decodifica (uma vez) a imagem de um sprite para desenho em Canvas.
+  static Future<Image> decode(String imageKey, {AssetBundle? bundle}) async {
+    final cached = _decoded[imageKey];
+    if (cached != null) return cached;
+    final b = bundle ?? rootBundle;
+    final data = await b.load(imagePath(imageKey));
+    final codec = await instantiateImageCodec(
+      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+    );
+    final frame = await codec.getNextFrame();
+    _decoded[imageKey] = frame.image;
+    return frame.image;
+  }
+
+  /// Limpa cache (testes/quente-reload).
+  static void reset() {
+    _images.clear();
+    _sprites.clear();
+    _decoded.clear();
+    _loaded = false;
+  }
+}

@@ -13,6 +13,7 @@ import 'game/world_game.dart';
 import 'ui/battle_overlay.dart';
 import 'ui/dialog_overlay.dart';
 import 'ui/pause_overlay.dart';
+import 'ui/fx/atlas.dart';
 import 'ui/title_screen.dart';
 import 'ui/touch_controls.dart';
 
@@ -22,6 +23,7 @@ Future<void> main() async {
     await Data.load();
     await Maps.load();
     await Scripts.load();
+    await FxAtlas.load();
     try {
       SaveService.storage = await FileSaveStorage.create();
     } catch (_) {

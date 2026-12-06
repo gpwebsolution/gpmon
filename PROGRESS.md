@@ -57,6 +57,78 @@
 - `FxLayer` já desenha shake/filtros, mas o fundo de batalha ainda é o
   `battle_bg.png` atual (arte da F2/F3).
 
+## F2 — Pipeline de arte de animações (concluída)
+
+### O que foi feito
+
+- **`tools/generate_battle_fx.py`** (reprodutível, Pillow, sem dependências
+  externas): gera **16 PNGs / 184 sprites** em `assets/images/fx/` e o
+  `assets/data/fx_atlas.json`. Todo o desenho é procedural (retângulos/pixels),
+  sem copiar nenhum sprite de jogo existente.
+- **Esferas** (`sphere_{ember,leaf,drop,gale,volt}.png`): 12 frames 8×8 cada
+  (fechada girando, aberta, balanço E/D, escurecida) + ícone 16×16
+  (`*_icon.png`).
+- **Partículas** (`particles.png`): 31 grupos — estrelas 3 tamanhos, faísca,
+  chama, gota, bolha, onda, folha (8), 3 raios, gelo, pedra, anel psíquico,
+  bolha de veneno, Zzz 3 tamanhos, setas ↑↓ 2 tamanhos, suor, estrela de
+  confusão, coração, brilho de cura, nuvem de envio (6), explosão (6), linha de
+  velocidade e fio de captura (6).
+- **Treinadores** (`trainers.png`): 22 entradas 56×56 — player de costas (5
+  frames de arremesso), player de frente, rival, professor, 8 classes, 8 líderes,
+  Elite e Campeão. Silhuetas e paletas distintas por classe/tipo.
+- **HUD** (`hud.png`): 78 tiles 8×8 (molduras 9-slice de caixa/info), barras de
+  HP verde/amarelo/vermelho (esquerda/meio/direita + fill + parciais 1–7), EXP,
+  cursores ▶/▷, seta ▼, ícones de status PSN/BRN/PAR/SLP/FRZ, ♂/♀ e o tile
+  `:L` (16×8).
+- **Fonte de pixel** (`pixel_font.png` + `pixel_font.json`): 5×7 em células 8×8,
+  maiúsculas, dígitos e pontuação usada pela UI.
+- **Mundo animado** (`world_anim.png`): água (4), flores (3), árvore e grama
+  (3 cada), porta (3), luz da torre (4), ondas da costa (4), máquina de cura
+  (4), PC on/off (2), balcão e sombra.
+- **Personagens do mundo** (`world_chars.png`): 6 personagens × 12 frames
+  (3 por direção, frames 0–2/3–5/6–8/9–11) + poses especiais (ledge, surf,
+  bike, pesca 3) — compatível com `world_game.dart`.
+- **`lib/ui/fx/atlas.dart`**: `FxAtlas.load()` lê `fx_atlas.json` via
+  `rootBundle`, valida caminho de imagem e expõe `sprite`/`maybe`/`decode`.
+  `FxSprite.frameRect(i)` calcula o recorte ciclando `frames`, respeitando
+  `columns`/`rows`.
+- **Integração**: `assets/images/fx/` adicionado ao `pubspec.yaml`; `main()`
+  chama `await FxAtlas.load()` depois de `Data`/`Maps`/`Scripts`.
+- **`tools/preview_fx.py`**: folha de contato 4× em `build/fx_preview.png`
+  para inspeção visual.
+- **`test/fx_atlas_test.dart`**: atlas carrega, grupos essenciais existem,
+  player de costas tem 5 frames, todos os sprites cabem nas imagens decodificadas
+  e `frameRect` avança/cicla corretamente.
+
+### Decisões
+
+- Assets 100% gerados por código com sementes fixas; a fonte da verdade é o
+  script + JSON, então dá para regenerar tudo sem binários "misteriosos".
+- Packer simples em prateleiras com 1 px de margem; o teste de bounds garante
+  que nenhum sprite sai da imagem.
+- Tiles de mundo em 16×16 para casar com o `tiles.png`/mapas atuais; o
+  escalonamento para 2× fica no render (F8).
+- `fx_atlas.json` descreve imagem, retângulo, `frames`, `columns`/`rows` e
+  `fps`; nenhum nome/coordenada fica hardcoded em Dart.
+- O atlas é carregado uma única vez no boot; `decode()` usa
+  `offsetInBytes`/`lengthInBytes` corretamente.
+
+### Verificação
+
+- `python3 tools/generate_battle_fx.py` → `OK: 16 imagens, 184 sprites`.
+- `python3 tools/preview_fx.py` → `build/fx_preview.png`.
+- `dart format .`, `flutter analyze`: **No issues found**.
+- `flutter test`: **38 testes passando** (34 + 4 do atlas).
+
+### Pendências / próximos passos
+
+- **F3**: transições de batalha e entrada/saída de criaturas consumindo
+  `trainers.png`, esferas e `FrameClock`.
+- **F4**: animações por tipo de golpe (usar `particles.png` e o campo `anim`
+  de `moves.json`).
+- **F8**: trocar o desenho do mundo por `world_anim.png`/`world_chars.png`.
+- **F10**: montar as caixas reais de batalha/HUD com `hud.png` + `pixel_font`.
+
 ## P1 — Arquitetura de dados e fundações (concluída)
 
 ### O que foi feito
