@@ -1,10 +1,85 @@
 {
   "items": [
-    {"id": "potion", "name": "Poção", "desc": "Restaura 20 HP de uma criatura.", "category": "medicine", "pocket": "items", "price": 300, "effect": {"kind": "heal", "amount": 20}},
-    {"id": "superpotion", "name": "Super Poção", "desc": "Restaura 50 HP de uma criatura.", "category": "medicine", "pocket": "items", "price": 700, "effect": {"kind": "heal", "amount": 50}},
-    {"id": "ball", "name": "Esfera", "desc": "Tenta capturar uma criatura selvagem.", "category": "ball", "pocket": "balls", "price": 200, "effect": {"kind": "capture", "rate": 255}},
-    {"id": "fire_stone", "name": "Pedra do Fogo", "desc": "Evolui certas criaturas de fogo.", "category": "stone", "pocket": "items", "price": 2100, "effect": {"kind": "evolve", "method": "stone"}},
-    {"id": "water_stone", "name": "Pedra da Água", "desc": "Evolui certas criaturas de água.", "category": "stone", "pocket": "items", "price": 2100, "effect": {"kind": "evolve", "method": "stone"}},
-    {"id": "leaf_stone", "name": "Pedra da Folha", "desc": "Evolui certas criaturas de planta.", "category": "stone", "pocket": "items", "price": 2100, "effect": {"kind": "evolve", "method": "stone"}}
+    {
+      "id": "potion",
+      "name": "Poção",
+      "desc": "Restaura 20 HP de uma criatura.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 300,
+      "effect": {
+        "kind": "heal",
+        "amount": 20
+      }
+    },
+    {
+      "id": "superpotion",
+      "name": "Super Poção",
+      "desc": "Restaura 50 HP de uma criatura.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 700,
+      "effect": {
+        "kind": "heal",
+        "amount": 50
+      }
+    },
+    {
+      "id": "ball",
+      "name": "Esfera",
+      "desc": "Tenta capturar uma criatura selvagem.",
+      "category": "ball",
+      "pocket": "balls",
+      "price": 200,
+      "effect": {
+        "kind": "capture",
+        "rate": 255
+      }
+    },
+    {
+      "id": "fire_stone",
+      "name": "Pedra do Fogo",
+      "desc": "Evolui certas criaturas de fogo.",
+      "category": "stone",
+      "pocket": "items",
+      "price": 2100,
+      "effect": {
+        "kind": "evolve",
+        "method": "stone"
+      }
+    },
+    {
+      "id": "water_stone",
+      "name": "Pedra da Água",
+      "desc": "Evolui certas criaturas de água.",
+      "category": "stone",
+      "pocket": "items",
+      "price": 2100,
+      "effect": {
+        "kind": "evolve",
+        "method": "stone"
+      }
+    },
+    {
+      "id": "leaf_stone",
+      "name": "Pedra da Folha",
+      "desc": "Evolui certas criaturas de planta.",
+      "category": "stone",
+      "pocket": "items",
+      "price": 2100,
+      "effect": {
+        "kind": "evolve",
+        "method": "stone"
+      }
+    },
+    {
+      "id": "chave_vila",
+      "name": "Chave da Vila",
+      "desc": "Uma chave antiga que abre portas da vila.",
+      "category": "key",
+      "pocket": "key",
+      "price": 0,
+      "effect": {}
+    }
   ]
 }

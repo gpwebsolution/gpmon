@@ -15,6 +15,7 @@ import 'game/world_game.dart';
 import 'ui/battle_overlay.dart';
 import 'ui/dialog_overlay.dart';
 import 'ui/pause_overlay.dart';
+import 'ui/shop_overlay.dart';
 import 'ui/fx/atlas.dart';
 import 'ui/fx/hud.dart';
 import 'ui/fx/move_anims.dart';
@@ -181,6 +182,11 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           return BattleOverlay(key: ObjectKey(bt), ctrl: ctrl, battle: bt);
         },
         'pause': (context, g) => PauseOverlay(ctrl: ctrl),
+        'shop': (context, g) {
+          final shop = ctrl.activeShop;
+          if (shop == null) return const SizedBox.shrink();
+          return ShopOverlay(key: ObjectKey(shop), ctrl: ctrl, shop: shop);
+        },
       },
     );
   }

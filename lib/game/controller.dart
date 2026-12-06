@@ -46,6 +46,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   DialogRequest? dialog;
   Battle? battle;
+  ShopDef? activeShop;
 
   NpcDef? _battleNpc;
   String? _battleTrainerId;
@@ -164,6 +165,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     };
     dialog = null;
     battle = null;
+    activeShop = null;
     _battleNpc = null;
     _battleTrainerId = null;
     _battleCompleter = null;
@@ -177,6 +179,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     game = null;
     dialog = null;
     battle = null;
+    activeShop = null;
     _battleNpc = null;
     _battleTrainerId = null;
     _battleCompleter = null;
@@ -392,7 +395,22 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   @override
   void openShop(String shopId) {
-    showDialog(['A loja ainda não está disponível nesta versão.']);
+    final shop = Data.shops[shopId];
+    if (shop == null) {
+      showDialog(['Não há loja aqui.', 'Volte mais tarde!']);
+      return;
+    }
+    activeShop = shop;
+    screens.push(AppScreen.shop);
+    game?.overlays.add('shop');
+    notifyListeners();
+  }
+
+  void closeShop() {
+    activeShop = null;
+    game?.overlays.remove('shop');
+    if (screens.top == AppScreen.shop) screens.pop();
+    notifyListeners();
   }
 
   @override

@@ -3,8 +3,18 @@
     "village": {
       "name": "Loja da Vila",
       "items": [
-        {"item": "potion", "price": 300},
-        {"item": "ball", "price": 200}
+        {
+          "item": "potion",
+          "price": 300
+        },
+        {
+          "item": "superpotion",
+          "price": 700
+        },
+        {
+          "item": "ball",
+          "price": 200
+        }
       ]
     }
   }

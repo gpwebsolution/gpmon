@@ -51,6 +51,8 @@ MAPS = {
         'npcs': [
             ('v1', 9, 8, 'down', 'villager', 'talk', 'npc_v1', None, 0, 'Morador'),
             ('v2', 12, 13, 'left', 'trainer', 'talk', 'npc_v2', None, 0, 'Morador'),
+            ('lojista', 11, 8, 'down', 'villager', 'shop', None, None, 0, 'Lojista',
+             'village'),
         ],
     },
     'home': {
@@ -191,12 +193,17 @@ def build_map(map_id, spec):
                         'x': x, 'y': y, 'width': 1, 'height': 1,
                         'properties': [prop('text', text), prop('script', script)]})
 
-    for npc_id, x, y, direction, sprite, role, script, trainer, sight, display in spec.get('npcs', []):
+    for npc in spec.get('npcs', []):
+        (npc_id, x, y, direction, sprite, role, script, trainer, sight,
+         display) = npc[:10]
+        extra = npc[10] if len(npc) > 10 else None
         props = [prop('id', npc_id), prop('sprite', sprite), prop('role', role),
                  prop('dir', direction), prop('script', script),
                  prop('displayName', display), prop('sight', sight)]
         if trainer:
             props.append(prop('trainer', trainer))
+        if role == 'shop':
+            props.append(prop('shopId', extra if isinstance(extra, str) else 'village'))
         objects.append({'name': npc_id, 'type': 'npc',
                         'x': x, 'y': y, 'width': 1, 'height': 1,
                         'properties': props})

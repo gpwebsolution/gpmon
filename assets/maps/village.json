@@ -1296,6 +1296,48 @@
               "value": 0
             }
           ]
+        },
+        {
+          "name": "lojista",
+          "type": "npc",
+          "x": 11,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "id",
+              "value": "lojista"
+            },
+            {
+              "name": "sprite",
+              "value": "villager"
+            },
+            {
+              "name": "role",
+              "value": "shop"
+            },
+            {
+              "name": "dir",
+              "value": "down"
+            },
+            {
+              "name": "script",
+              "value": null
+            },
+            {
+              "name": "displayName",
+              "value": "Lojista"
+            },
+            {
+              "name": "sight",
+              "value": 0
+            },
+            {
+              "name": "shopId",
+              "value": "village"
+            }
+          ]
         }
       ]
     }

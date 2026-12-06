@@ -1,5 +1,9 @@
 {
-  "starters": ["brasito", "gotinha", "folhinha"],
+  "starters": [
+    "brasito",
+    "gotinha",
+    "folhinha"
+  ],
   "struggle": "struggle",
   "strings": {
     "game_title": "GPMON",
@@ -13,6 +17,14 @@
     "yes": "SIM",
     "no": "NÃO",
     "saved": "Jogo salvo!",
-    "save_failed": "Falha ao salvar."
+    "save_failed": "Falha ao salvar.",
+    "shop_no_money": "Você não tem dinheiro suficiente.",
+    "shop_limit": "Você não pode carregar mais de 99 unidades.",
+    "shop_key_item": "Você não pode vender um item importante.",
+    "shop_no_item": "Você não tem tantas unidades.",
+    "shop_buy_thanks": "Aqui está! Obrigado!",
+    "shop_sell_thanks": "Obrigado pela venda!",
+    "shop_cancel": "Compra cancelada.",
+    "shop_unknown_item": "Este item não está à venda."
   }
 }

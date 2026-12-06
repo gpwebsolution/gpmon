@@ -1,5 +1,17 @@
 # GPMON — Progresso
 
+## F12 — T1: loja funcional (concluída)
+
+- **O que fez**: `lib/game/shop_logic.dart` com compra/venda puros (falta de
+  dinheiro, teto de 99, item-chave não vendável, venda pela metade);
+  `lib/ui/shop_overlay.dart` com COMPRAR/VENDER/SAIR, lista, quantidade
+  (↑↓ ±1, ←→ ±10), confirmação e mensagem. `openShop`/`closeShop` no
+  controller, overlay registrado no `main.dart`, NPC lojista na vila
+  (gerado por `tools/build_maps.py`) e `shops.json` com Super Poção.
+- **Teste**: `test/shop_logic_test.dart` (6 testes de lógica + smoke de
+  widget); `flutter analyze` limpo.
+- **Pendência**: nenhuma; segue T2 (GPDex).
+
 ## F12 — T0: linha de base verde (concluída)
 
 - **O que fez**: conferiu o repositório limpo no commit `melhorando`; rodou

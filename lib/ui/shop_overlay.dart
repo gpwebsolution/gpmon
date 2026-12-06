@@ -1,0 +1,441 @@
+/// Tela da loja: comprar, vender e sair, no estilo Game Boy.
+library;
+
+import 'package:flutter/material.dart';
+import '../game/audio.dart';
+import '../game/controller.dart';
+import '../game/data.dart';
+import '../game/input.dart';
+import '../game/models.dart';
+import '../game/shop_logic.dart';
+import 'gb.dart';
+
+enum _ShopPhase { menu, list, quantity, confirm, done }
+
+class ShopOverlay extends StatefulWidget {
+  final GameController ctrl;
+  final ShopDef shop;
+  const ShopOverlay({super.key, required this.ctrl, required this.shop});
+
+  @override
+  State<ShopOverlay> createState() => _ShopOverlayState();
+}
+
+class _ShopOverlayState extends State<ShopOverlay> {
+  late final ShopLogic _logic = ShopLogic(
+    shop: widget.shop,
+    state: widget.ctrl.state,
+  );
+
+  _ShopPhase _phase = _ShopPhase.menu;
+  bool _buying = true;
+  int _cursor = 0;
+  int _qty = 1;
+  String _message = '';
+
+  GameController get c => widget.ctrl;
+  GameState get s => c.state;
+
+  List<String> get _ids {
+    if (_buying) return [for (final e in widget.shop.entries) e.item];
+    final out = <String>[];
+    for (final entry in s.items.entries) {
+      if (entry.value > 0 && _logic.canSell(entry.key)) out.add(entry.key);
+    }
+    out.sort();
+    return out;
+  }
+
+  List<String> get _menu => const ['COMPRAR', 'VENDER', 'SAIR'];
+
+  @override
+  void initState() {
+    super.initState();
+    c.input.push(_onBtn);
+  }
+
+  @override
+  void dispose() {
+    c.input.remove(_onBtn);
+    super.dispose();
+  }
+
+  int get _maxQty {
+    final id = _selected;
+    if (id == null) return 0;
+    return _buying ? _logic.maxBuy(id) : _logic.maxSell(id);
+  }
+
+  String? get _selected {
+    final ids = _ids;
+    if (ids.isEmpty) return null;
+    final i = _cursor.clamp(0, ids.length - 1);
+    return ids[i];
+  }
+
+  void _onBtn(Btn b) {
+    switch (_phase) {
+      case _ShopPhase.menu:
+        _menuInput(b);
+      case _ShopPhase.list:
+        _listInput(b);
+      case _ShopPhase.quantity:
+        _qtyInput(b);
+      case _ShopPhase.confirm:
+        _confirmInput(b);
+      case _ShopPhase.done:
+        if (b == Btn.a || b == Btn.b) {
+          AudioService.instance.sfx('sfx_select');
+          setState(() {
+            _phase = _ShopPhase.list;
+            _message = '';
+          });
+        }
+    }
+  }
+
+  void _menuInput(Btn b) {
+    if (b == Btn.up || b == Btn.down) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _cursor =
+            (_cursor + (b == Btn.up ? -1 : 1) + _menu.length) % _menu.length;
+      });
+      return;
+    }
+    if (b == Btn.a) _selectMenu(_cursor);
+    if (b == Btn.b) c.closeShop();
+  }
+
+  void _selectMenu(int i) {
+    AudioService.instance.sfx('sfx_select');
+    if (i == 2) {
+      c.closeShop();
+      return;
+    }
+    setState(() {
+      _buying = i == 0;
+      _phase = _ShopPhase.list;
+      _cursor = 0;
+      _message = _ids.isEmpty
+          ? (_buying ? 'A loja está vazia.' : 'Nada para vender.')
+          : '';
+    });
+  }
+
+  void _listInput(Btn b) {
+    final ids = _ids;
+    if (ids.isEmpty) {
+      if (b == Btn.b) {
+        setState(() {
+          _phase = _ShopPhase.menu;
+          _cursor = 0;
+          _message = '';
+        });
+      }
+      return;
+    }
+    if (b == Btn.up || b == Btn.down) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _cursor = (_cursor + (b == Btn.up ? -1 : 1) + ids.length) % ids.length;
+      });
+      return;
+    }
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _phase = _ShopPhase.menu;
+        _cursor = 0;
+        _message = '';
+      });
+      return;
+    }
+    if (b == Btn.a) _startQuantity();
+  }
+
+  void _startQuantity() {
+    final id = _selected;
+    if (id == null) return;
+    final maxQty = _buying ? _logic.maxBuy(id) : _logic.maxSell(id);
+    if (maxQty <= 0) {
+      AudioService.instance.sfx('sfx_menu_error');
+      setState(() {
+        _message = _buying
+            ? (_logic.spaceFor(id) <= 0
+                ? 'Você já tem 99 unidades.'
+                : 'Você não tem dinheiro suficiente.')
+            : 'Você não tem esse item.';
+      });
+      return;
+    }
+    AudioService.instance.sfx('sfx_select');
+    setState(() {
+      _phase = _ShopPhase.quantity;
+      _qty = 1;
+      _message = '';
+    });
+  }
+
+  void _qtyInput(Btn b) {
+    final maxQty = _maxQty;
+    if (maxQty <= 0) {
+      _startQuantity();
+      return;
+    }
+    if (b == Btn.up || b == Btn.down) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _qty = (_qty + (b == Btn.up ? 1 : -1)).clamp(1, maxQty);
+      });
+      return;
+    }
+    if (b == Btn.right || b == Btn.left) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _qty = (_qty + (b == Btn.right ? 10 : -10)).clamp(1, maxQty);
+      });
+      return;
+    }
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _phase = _ShopPhase.list;
+        _qty = 1;
+      });
+      return;
+    }
+    if (b == Btn.a) {
+      AudioService.instance.sfx('sfx_select');
+      setState(() => _phase = _ShopPhase.confirm);
+    }
+  }
+
+  void _confirmInput(Btn b) {
+    if (b == Btn.up || b == Btn.down || b == Btn.left || b == Btn.right) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() => _cursor = _cursor == 0 ? 1 : 0);
+      return;
+    }
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() => _phase = _ShopPhase.quantity);
+      return;
+    }
+    if (b != Btn.a) return;
+    if (_cursor != 0) {
+      AudioService.instance.sfx('sfx_cancel');
+      setState(() => _phase = _ShopPhase.quantity);
+      return;
+    }
+    final id = _selected;
+    if (id == null) return;
+    final result = _buying ? _logic.buy(id, _qty) : _logic.sell(id, _qty);
+    AudioService.instance.sfx(result.ok ? 'sfx_buy' : 'sfx_menu_error');
+    setState(() {
+      _phase = _ShopPhase.done;
+      _message = result.message;
+      _qty = 1;
+      _cursor = 0;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GbScaled(
+      child: Stack(children: [
+        Positioned.fill(
+          bottom: _message.isNotEmpty ? 26 : 0,
+          child: GbBox(
+            padding: const EdgeInsets.fromLTRB(4, 3, 4, 3),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _header(),
+                const Divider(height: 7, thickness: 1, color: Gb.mid),
+                Expanded(child: _body()),
+              ],
+            ),
+          ),
+        ),
+        if (_message.isNotEmpty)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 24,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _onBtn(Btn.a),
+              child: GbBox(
+                padding: const EdgeInsets.fromLTRB(5, 4, 5, 2),
+                child: Text(_message, style: Gb.text(size: 8)),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+
+  Widget _header() {
+    return Row(children: [
+      Expanded(
+        child: Text(widget.shop.name.toUpperCase(),
+            maxLines: 1, style: Gb.text(size: 8)),
+      ),
+      Text('¥${s.money}', style: Gb.text(size: 8)),
+    ]);
+  }
+
+  Widget _body() {
+    switch (_phase) {
+      case _ShopPhase.menu:
+        return _menuBody();
+      case _ShopPhase.list:
+        return _listBody();
+      case _ShopPhase.quantity:
+        return _quantityBody();
+      case _ShopPhase.confirm:
+        return _confirmBody();
+      case _ShopPhase.done:
+        return Center(
+          child: Text(_message,
+              textAlign: TextAlign.center, style: Gb.text(size: 9)),
+        );
+    }
+  }
+
+  Widget _menuBody() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 6),
+        for (var i = 0; i < _menu.length; i++)
+          MenuRow(
+            label: _menu[i],
+            selected: i == _cursor,
+            height: 15,
+            onTap: () {
+              setState(() => _cursor = i);
+              _selectMenu(i);
+            },
+          ),
+        const Spacer(),
+        Text('Bem-vindo! O que deseja?', style: Gb.text(size: 7.5)),
+      ],
+    );
+  }
+
+  Widget _listBody() {
+    final ids = _ids;
+    if (ids.isEmpty) {
+      return Center(
+        child: Text(
+          _buying ? 'A loja está vazia.' : 'Nada para vender.',
+          style: Gb.text(size: 8),
+        ),
+      );
+    }
+    final start = (_cursor - 3).clamp(0, (ids.length - 6).clamp(0, ids.length));
+    final visible = ids.skip(start).take(6).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var i = 0; i < visible.length; i++)
+          _itemRow(visible[i], start + i),
+        const Spacer(),
+        Text(
+          _buying ? 'COMPRAR  A: escolher' : 'VENDER  A: escolher',
+          style: Gb.text(size: 7, color: Gb.mid),
+        ),
+      ],
+    );
+  }
+
+  Widget _itemRow(String id, int index) {
+    final item = Data.items[id];
+    final sel = index == _cursor;
+    final count = s.itemCount(id);
+    final price = _buying ? _logic.priceOf(id) : _logic.sellPrice(id);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        setState(() => _cursor = index);
+        _startQuantity();
+      },
+      child: Container(
+        height: 15,
+        color: sel ? Gb.shade : null,
+        child: Row(children: [
+          SizedBox(
+              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          Expanded(
+            child: Text(
+              '${item?.name ?? id}  x$count',
+              maxLines: 1,
+              style: Gb.text(size: 7.5),
+            ),
+          ),
+          Text('¥$price', style: Gb.text(size: 7.5)),
+        ]),
+      ),
+    );
+  }
+
+  Widget _quantityBody() {
+    final id = _selected;
+    if (id == null) return const SizedBox.shrink();
+    final item = Data.items[id];
+    final unit = _buying ? _logic.priceOf(id) : _logic.sellPrice(id);
+    final total = unit * _qty;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(item?.name.toUpperCase() ?? id.toUpperCase(),
+            style: Gb.text(size: 9)),
+        Text(_buying ? 'Preço unitário: ¥$unit' : 'Venda unitária: ¥$unit',
+            style: Gb.text(size: 7.5)),
+        const Spacer(),
+        Center(
+          child: Text('QUANTIDADE  $_qty',
+              style: Gb.text(size: 11, color: Gb.mid)),
+        ),
+        const Spacer(),
+        Row(children: [
+          Text('TOTAL', style: Gb.text(size: 8)),
+          const Spacer(),
+          Text('¥$total', style: Gb.text(size: 9)),
+        ]),
+        Text('↑↓ ±1   ←→ ±10', style: Gb.text(size: 7, color: Gb.mid)),
+      ],
+    );
+  }
+
+  Widget _confirmBody() {
+    final id = _selected;
+    if (id == null) return const SizedBox.shrink();
+    final item = Data.items[id];
+    final unit = _buying ? _logic.priceOf(id) : _logic.sellPrice(id);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '${_buying ? 'Comprar' : 'Vender'} ${item?.name ?? id} x$_qty?',
+          style: Gb.text(size: 8.5),
+        ),
+        Text('Total: ¥${unit * _qty}', style: Gb.text(size: 8)),
+        const SizedBox(height: 6),
+        for (var i = 0; i < 2; i++)
+          MenuRow(
+            label: i == 0 ? 'SIM' : 'NÃO',
+            selected: i == _cursor,
+            height: 15,
+            onTap: () {
+              setState(() => _cursor = i);
+              _confirmInput(Btn.a);
+            },
+          ),
+      ],
+    );
+  }
+}
