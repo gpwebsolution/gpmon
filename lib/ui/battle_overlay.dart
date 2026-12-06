@@ -3,7 +3,6 @@
 /// desmaio, evolução) e oferece o menu de ações.
 library;
 
-import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../game/audio.dart';
@@ -11,6 +10,10 @@ import '../game/battle.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
 import '../game/input.dart';
+import 'fx/frame_clock.dart';
+import 'fx/fx_layer.dart';
+import 'fx/timeline.dart';
+import 'fx/timings.dart';
 import 'gb.dart';
 
 enum _Phase { busy, main, moves, bag, team, forced, bagTarget }
@@ -70,12 +73,15 @@ class _BattleOverlayState extends State<BattleOverlay> {
   _Phase _phase = _Phase.busy;
   int _cursor = 0;
   String _text = '';
-  bool _skip = false;
   bool _needSwitch = false;
   BattleResult? _pendingEnd;
 
-  // Animação de entrada.
-  double _whiteFlash = 1.0;
+  // Núcleo de animação por frames (60 FPS) e camada de efeitos.
+  final FrameClock _clock = FrameClock();
+  final FxLayerController _fx = FxLayerController();
+
+  bool get _animations =>
+      widget.ctrl.state.options['battleAnimations'] != false;
 
   // Transformações dos sprites.
   double _enemyDx = 0,
@@ -118,35 +124,51 @@ class _BattleOverlayState extends State<BattleOverlay> {
   @override
   void dispose() {
     widget.ctrl.input.remove(_onBtn);
+    _clock.dispose();
+    _fx.dispose();
     super.dispose();
   }
 
   // ------------------------------------------------------------ animação base
-  Future<void> _animate(int ms, void Function(double t) apply) async {
-    final steps = max(1, ms ~/ 16);
-    for (var i = 1; i <= steps; i++) {
-      if (!mounted) return;
-      if (_skip) {
-        _skip = false;
-        setState(() => apply(1));
-        return;
-      }
-      final t = i / steps;
-      setState(() => apply(t));
-      await Future<void>.delayed(const Duration(milliseconds: 16));
+  /// Executa uma animação por frames. Se [decorative] e as animações de
+  /// batalha estiverem desligadas, aplica apenas o estado final.
+  Future<void> _animateFrames(
+    int frames,
+    void Function(double t) apply, {
+    bool decorative = false,
+  }) async {
+    if (!mounted) return;
+    if (frames <= 0 || (decorative && !_animations)) {
+      setState(() => apply(1));
+      return;
     }
+    await Timeline(_clock)
+        .add(FxTracks.d(
+          frames,
+          from: 0,
+          to: 1,
+          onUpdate: (t) {
+            if (mounted) setState(() => apply(t));
+          },
+        ))
+        .play();
   }
 
   Future<void> _introTransition() async {
-    await _animate(380, (t) {
-      final flicker = 0.75 + 0.25 * (0.5 + 0.5 * sin(t * 42));
-      _whiteFlash = (1 - t) * flicker;
-    });
-    if (mounted) setState(() => _whiteFlash = 0);
+    if (!_animations) return;
+    // Piscar de paleta (3 ciclos) + flash branco de entrada.
+    for (var i = 0; i < 3; i++) {
+      _fx.flash(frames: 2, maxAlpha: 0.85);
+      await _wait(2);
+    }
+    _fx.flash(frames: FxTimings.introFlash, maxAlpha: 1);
+    await _wait(FxTimings.introFlash);
   }
 
   Future<void> _burst(Offset center, Color color,
-      {int count = 8, int ms = 340}) async {
+      {int count = 8, int frames = FxTimings.burst}) async {
+    if (!mounted) return;
+    if (!_animations) return;
     setState(() {
       _fxActive = true;
       _fxCenter = center;
@@ -154,7 +176,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
       _fxCount = count;
       _fxT = 0;
     });
-    await _animate(ms, (t) => _fxT = t);
+    await _animateFrames(frames, (t) => _fxT = t, decorative: true);
     if (mounted) setState(() => _fxActive = false);
   }
 
@@ -162,6 +184,14 @@ class _BattleOverlayState extends State<BattleOverlay> {
     final color = (type ?? ElementType.normal).color;
     final target =
         side == Side.player ? const Offset(124, 34) : const Offset(38, 64);
+    if (_animations && power > 0) {
+      _fx.shake(
+        ampX: power >= 60 ? 3 : 1.5,
+        frames: power >= 60
+            ? FxTimings.screenShakeStrong
+            : FxTimings.screenShakeShort,
+      );
+    }
     setState(() {
       _fxActive = true;
       _fxCenter = target;
@@ -169,7 +199,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
       _fxCount = power > 0 ? 9 : 6;
       _fxT = 0;
     });
-    await _animate(240, (t) {
+    await _animateFrames(FxTimings.attackFx, (t) {
       _fxT = t;
       if (power > 0) {
         final k = sin(pi * t);
@@ -181,7 +211,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
           _enemyDy = 10 * k;
         }
       }
-    });
+    }, decorative: true);
     if (!mounted) return;
     setState(() {
       _fxActive = false;
@@ -192,7 +222,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   Future<void> _hitFlash(BattleEvent e) async {
     final side = e.side ?? Side.enemy;
     final damage = e.value > 0;
-    await _animate(180, (t) {
+    await _animateFrames(FxTimings.hitFlash, (t) {
       final k = sin(pi * t);
       if (side == Side.enemy) {
         if (damage) {
@@ -209,7 +239,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
           _playerScale = 1 + 0.10 * k;
         }
       }
-    });
+    }, decorative: true);
     if (!mounted) return;
     setState(() {
       _enemyFlash = _playerFlash = 0;
@@ -230,7 +260,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
       _playerRot = 0;
       _playerScale = 1;
     }
-    await _animate(260, (t) {
+    await _animateFrames(FxTimings.slideIn, (t) {
       final ease = 1 - (1 - t) * (1 - t) * (1 - t);
       if (side == Side.enemy) {
         _enemyDx = 72 * (1 - ease);
@@ -239,7 +269,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
         _playerDx = -72 * (1 - ease);
         _playerOpacity = t;
       }
-    });
+    }, decorative: true);
     if (!mounted) return;
     setState(() {
       if (side == Side.enemy) {
@@ -253,7 +283,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   }
 
   Future<void> _fall(Side side) async {
-    await _animate(430, (t) {
+    await _animateFrames(FxTimings.faintFall, (t) {
       if (side == Side.enemy) {
         _enemyDy = 48 * t;
         _enemyRot = 0.7 * t;
@@ -263,7 +293,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
         _playerRot = -0.7 * t;
         _playerOpacity = 1 - t;
       }
-    });
+    }, decorative: true);
     if (!mounted) return;
     setState(() {
       _disp(side).visible = false;
@@ -274,7 +304,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   }
 
   Future<void> _evolveFx() async {
-    await _animate(720, (t) {
+    await _animateFrames(FxTimings.evolveFx, (t) {
       final k = sin(pi * t);
       _playerFlash = k;
       _playerScale = 1 + 0.30 * k;
@@ -285,7 +315,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
         _fxCount = 10;
         _fxT = t;
       }
-    });
+    }, decorative: true);
     if (!mounted) return;
     setState(() {
       _playerFlash = 0;
@@ -304,12 +334,12 @@ class _BattleOverlayState extends State<BattleOverlay> {
       _ballScale = 1;
       _pe.visible = false;
     });
-    await _animate(460, (t) {
+    await _animateFrames(FxTimings.throwBall, (t) {
       _ballX = 28 + (124 - 28) * t;
       _ballY = 82 + (34 - 82) * t - 46 * sin(pi * t);
       _ballRot = t * 6 * pi;
       if (t > 0.7) _pe.visible = false;
-    });
+    }, decorative: true);
     if (!mounted) return;
     setState(() {
       _ballX = 124;
@@ -320,18 +350,18 @@ class _BattleOverlayState extends State<BattleOverlay> {
 
   Future<void> _shakeBall(BattleEvent e) async {
     for (var i = 0; i < e.value; i++) {
-      await _animate(210, (t) {
+      await _animateFrames(FxTimings.shakeBall, (t) {
         _ballRot = sin(t * pi * 2) * 0.5;
         _ballScale = 1 + 0.12 * sin(t * pi);
-      });
+      }, decorative: true);
       if (!mounted) return;
       setState(() {
         _ballRot = 0;
         _ballScale = 1;
       });
       // "Clique" da Esfera.
-      await _burst(Offset(_ballX, _ballY), Colors.white, count: 5, ms: 150);
-      await _wait(70);
+      await _burst(Offset(_ballX, _ballY), Colors.white, count: 5, frames: 9);
+      await _wait(4);
     }
   }
 
@@ -343,11 +373,11 @@ class _BattleOverlayState extends State<BattleOverlay> {
       _enemyOpacity = 0;
       _enemyScale = 1;
     });
-    await _animate(240, (t) {
+    await _animateFrames(FxTimings.ballBreak, (t) {
       final ease = 1 - (1 - t) * (1 - t) * (1 - t);
       _enemyDx = -26 * (1 - ease);
       _enemyOpacity = t;
-    });
+    }, decorative: true);
     if (!mounted) return;
     setState(() {
       _enemyDx = 0;
@@ -356,14 +386,16 @@ class _BattleOverlayState extends State<BattleOverlay> {
   }
 
   Future<void> _captureSuccess() async {
-    await _animate(280, (t) => _ballScale = 1 + 0.20 * sin(pi * t));
+    await _animateFrames(
+        FxTimings.captureSuccess, (t) => _ballScale = 1 + 0.20 * sin(pi * t),
+        decorative: true);
     if (!mounted) return;
     setState(() => _ballScale = 1);
     await _burst(
       Offset(_ballX, _ballY),
       const Color(0xFFFFD838),
       count: 12,
-      ms: 520,
+      frames: 31,
     );
   }
 
@@ -377,7 +409,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
     }
     if (!mounted) return;
     if (_pendingEnd != null) {
-      await _wait(450);
+      await _wait(FxTimings.endPause);
       if (mounted) widget.ctrl.finishBattle(_pendingEnd!);
       return;
     }
@@ -427,7 +459,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
                 : const Offset(124, 34),
             const Color(0xFFC04070),
             count: 6,
-            ms: 260,
+            frames: 16,
           );
         }
       case EvKind.statChange:
@@ -451,7 +483,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
         await _slideIn(e.side ?? Side.player);
       case EvKind.xp:
         setState(() => _pp.xp = e.value);
-        await _wait(250);
+        await _wait(FxTimings.mediumPause);
       case EvKind.levelUp:
         final evolved = _pp.species.isNotEmpty && e.species != _pp.species;
         AudioService.instance
@@ -468,7 +500,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ..xp = e.value
             ..status = e.status;
         });
-        await _wait(260);
+        await _wait(FxTimings.longPause);
       case EvKind.shake:
         AudioService.instance.sfx('sfx_shake.wav');
         await _shakeBall(e);
@@ -489,29 +521,36 @@ class _BattleOverlayState extends State<BattleOverlay> {
   }
 
   Future<void> _say(String t) async {
-    for (var i = 1; i <= t.length; i++) {
-      if (!mounted) return;
-      if (_skip) {
-        _skip = false;
-        break;
-      }
-      setState(() => _text = t.substring(0, i));
-      await Future<void>.delayed(const Duration(milliseconds: 22));
+    if (!mounted) return;
+    if (t.isEmpty) {
+      await _wait(FxTimings.messageHold);
+      return;
     }
+    final perChar = FxTimings.textFramesPerChar(
+      widget.ctrl.state.options['textSpeed'] as String?,
+    );
+    final total = max(1, t.length * perChar);
+    await Timeline(_clock)
+        .add(FxTracks.integer(
+          total,
+          from: 0,
+          to: t.length,
+          onUpdate: (n) {
+            if (!mounted) return;
+            final end = n.clamp(0, t.length);
+            setState(() => _text = t.substring(0, end));
+          },
+        ))
+        .play();
     if (!mounted) return;
     setState(() => _text = t);
-    await _wait(650);
+    await _wait(FxTimings.messageHold);
   }
 
-  Future<void> _wait(int ms) async {
-    final end = DateTime.now().add(Duration(milliseconds: ms));
-    while (mounted && DateTime.now().isBefore(end)) {
-      if (_skip) {
-        _skip = false;
-        return;
-      }
-      await Future<void>.delayed(const Duration(milliseconds: 16));
-    }
+  /// Espera em frames (cancelável por [FrameClock.skip]).
+  Future<void> _wait(int frames) async {
+    if (!mounted || frames <= 0) return;
+    await Timeline(_clock).add(wait(frames)).play();
   }
 
   Future<void> _animateHp(BattleEvent e) async {
@@ -519,10 +558,11 @@ class _BattleOverlayState extends State<BattleOverlay> {
     final start = d.hp;
     final target = e.hp.toDouble();
     setState(() => d.maxHp = e.maxHp);
-    await _animate(210, (t) => d.hp = start + (target - start) * t);
+    await _animateFrames(
+        FxTimings.hpDrain, (t) => d.hp = start + (target - start) * t);
     if (!mounted) return;
     setState(() => d.hp = target);
-    await _wait(90);
+    await _wait(FxTimings.hpPause);
   }
 
   // ------------------------------------------------------------ entrada
@@ -539,7 +579,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
     }
     switch (_phase) {
       case _Phase.busy:
-        if (btn == Btn.a || btn == Btn.b) _skip = true;
+        if (btn == Btn.a || btn == Btn.b) _clock.skip();
       case _Phase.main:
         _grid(btn, 4);
         if (btn == Btn.a) _selectMain();
@@ -689,84 +729,85 @@ class _BattleOverlayState extends State<BattleOverlay> {
         _phase == _Phase.forced ||
         _phase == _Phase.bagTarget;
     return GbScaled(
-      child: Container(
-        color: Gb.bg,
-        child: Stack(children: [
-          Positioned(
-            left: 0,
-            top: 0,
-            width: Gb.screenW,
-            height: 98,
-            child: Image.asset(
-              'assets/images/battle_bg.png',
+      child: FxLayer(
+        clock: _clock,
+        controller: _fx,
+        child: Container(
+          color: Gb.bg,
+          child: Stack(children: [
+            Positioned(
+              left: 0,
+              top: 0,
               width: Gb.screenW,
               height: 98,
-              fit: BoxFit.fill,
-              filterQuality: FilterQuality.none,
+              child: Image.asset(
+                'assets/images/battle_bg.png',
+                width: Gb.screenW,
+                height: 98,
+                fit: BoxFit.fill,
+                filterQuality: FilterQuality.none,
+              ),
             ),
-          ),
-          // inimigo
-          Positioned(
-              left: 4, top: 6, width: 84, child: _infoBox(_pe, player: false)),
-          Positioned(
-            left: 92 + _enemyDx,
-            top: 2 + _enemyDy,
-            width: 64,
-            height: 64,
-            child: _creatureSprite(_pe, enemy: true),
-          ),
-          // jogador
-          Positioned(
-            left: 6 + _playerDx,
-            top: 33 + _playerDy,
-            width: 64,
-            height: 64,
-            child: _creatureSprite(_pp, enemy: false),
-          ),
-          Positioned(
-              left: 72, top: 64, width: 86, child: _infoBox(_pp, player: true)),
-          // efeitos
-          if (_fxActive)
+            // inimigo
             Positioned(
-              left: _fxCenter.dx - 32,
-              top: _fxCenter.dy - 32,
+                left: 4,
+                top: 6,
+                width: 84,
+                child: _infoBox(_pe, player: false)),
+            Positioned(
+              left: 92 + _enemyDx,
+              top: 2 + _enemyDy,
               width: 64,
               height: 64,
-              child: IgnorePointer(
-                child: CustomPaint(
-                    painter: _BurstPainter(_fxT, _fxColor, _fxCount)),
-              ),
+              child: _creatureSprite(_pe, enemy: true),
             ),
-          // esfera
-          if (_ballVisible)
+            // jogador
             Positioned(
-              left: _ballX - 12,
-              top: _ballY - 12,
-              width: 24,
-              height: 24,
-              child: Transform.rotate(
-                angle: _ballRot,
-                child: Transform.scale(
-                  scale: _ballScale,
-                  child: const PixelImage('assets/images/ball.png', size: 24),
+              left: 6 + _playerDx,
+              top: 33 + _playerDy,
+              width: 64,
+              height: 64,
+              child: _creatureSprite(_pp, enemy: false),
+            ),
+            Positioned(
+                left: 72,
+                top: 64,
+                width: 86,
+                child: _infoBox(_pp, player: true)),
+            // efeitos
+            if (_fxActive)
+              Positioned(
+                left: _fxCenter.dx - 32,
+                top: _fxCenter.dy - 32,
+                width: 64,
+                height: 64,
+                child: IgnorePointer(
+                  child: CustomPaint(
+                      painter: _BurstPainter(_fxT, _fxColor, _fxCount)),
                 ),
               ),
-            ),
-          // caixa inferior
-          Positioned(left: 0, right: 0, top: 98, bottom: 0, child: _bottom()),
-          if (showTeam)
-            Positioned(
-                left: 0, right: 0, top: 0, height: 98, child: _teamPanel()),
-          // flash de entrada
-          if (_whiteFlash > 0.001)
-            Positioned.fill(
-              child: IgnorePointer(
-                child: ColoredBox(
-                    color: Colors.white
-                        .withValues(alpha: _whiteFlash.clamp(0.0, 1.0))),
+            // esfera
+            if (_ballVisible)
+              Positioned(
+                left: _ballX - 12,
+                top: _ballY - 12,
+                width: 24,
+                height: 24,
+                child: Transform.rotate(
+                  angle: _ballRot,
+                  child: Transform.scale(
+                    scale: _ballScale,
+                    child: const PixelImage('assets/images/ball.png', size: 24),
+                  ),
+                ),
               ),
-            ),
-        ]),
+            // caixa inferior
+            Positioned(left: 0, right: 0, top: 98, bottom: 0, child: _bottom()),
+            if (showTeam)
+              Positioned(
+                  left: 0, right: 0, top: 0, height: 98, child: _teamPanel()),
+          ]),
+        ),
       ),
     );
   }

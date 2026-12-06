@@ -1,5 +1,62 @@
 # GPMON — Progresso
 
+## F1 — Núcleo de animação por frames (concluída)
+
+> Decisão: como nenhuma fase tinha sido executada ainda e o pedido não indicava
+> um número, comecei pela **F1** (fundação). F3 depende de `FrameClock`,
+> `Timeline` e `FxLayer`; executá-la antes exigiria reimplementar tudo isso
+> escondido na própria F3.
+
+### O que foi feito
+
+- **`lib/ui/fx/timings.dart`**: todas as durações em frames a 60 FPS
+  (`FxTimings`), incluindo velocidade de texto (1/2/3 frames por caractere),
+  piscadas (3 on / 3 off), tremor curto/forte, passo do mundo e pausas de
+  batalha. `framesForMs` apenas para adaptar código legado.
+- **`lib/ui/fx/frame_clock.dart`**: `FrameClock` com acumulador de passo fixo
+  (dt variável → frames de 1/60 s), limite de passos por tick, `speed`
+  global (0.5×/1×/2×/4×), `skip()` para concluir timelines ativas, `advance()`
+  para testes manuais e `dispose()` seguro (cancela listeners).
+- **`lib/ui/fx/timeline.dart`**: `FxAction`, `FxTween`, `FxTrack` com
+  keyframes, easings (linear/stepped/stepEnd/in-out), `sequence`, `parallel`,
+  `wait`, `call`, `repeat`, `CancelToken` e `Timeline.play()` → `Future<void>`.
+  Cancelar conclui o Future sem exceção; `skip` aplica o estado final.
+- **`lib/ui/fx/palette.dart`**: `PaletteService` com 4 tons GB, conversão
+  aproximada para GB, e `ColorFilter.matrix` para inversão, grayscale,
+  escurecer 1–3 degraus, tonalizar por tipo e flash branco.
+- **`lib/ui/fx/fx_layer.dart`**: `FxLayer` com `Ticker` + `CustomPainter`,
+  `RepaintBoundary` na cena e efeitos: `screenShake` (linear/alternado/decay),
+  flash, fade em tons (4 passos), máscara, scanline, inversão/tonalização,
+  `paletteCycle`, partículas por `SpriteSheet` (line/arc/zigzag/spiral/fall/
+  rise/radial/stationary) e `ScanlineImage.draw` (recorte por faixas).
+  Nada disso aloca imagens por frame; o repaint é restrito à camada.
+- **`lib/ui/battle_overlay.dart`**: removidos `_animate`, `_wait` e `_say`
+  baseados em `Future.delayed`/`DateTime.now`. Todas as animações usam
+  `FrameClock` + `Timeline`. Texto digita por frames conforme
+  `options['textSpeed']`; A/B chama `clock.skip()`. `FxLayer` aplica o flash de
+  entrada e o tremor de golpes fortes. `battleAnimations: false` pula apenas as
+  animações decorativas (texto e HP continuam).
+- **`test/fx_timeline_test.dart`**: duração exata em frames, ordem de
+  `sequence`, duração de `parallel`, `skip`, cancelamento, `call()` de 0 frames,
+  keyframes e velocidades de texto.
+
+### Verificação
+
+- `dart format .` sem mudanças pendentes.
+- `flutter analyze`: **No issues found**.
+- `flutter test`: **34 testes passando**.
+- `grep -rn "Future.delayed|DateTime.now" lib/ui`: nenhum resultado.
+
+### Pendências / próximos passos
+
+- **F2**: gerar atlas de FX/treinadores/partículas/HUD em `tools/` (ainda não
+  existe `assets/images/fx/`); `FxLayer` já consome `SpriteSheet`.
+- **F3**: transições de entrada/saída e envio de criaturas usando o núcleo.
+- O modo GB ainda é utilitário (`PaletteService`), sem chave global de opções;
+  a integração visual fica para a F5/F13.
+- `FxLayer` já desenha shake/filtros, mas o fundo de batalha ainda é o
+  `battle_bg.png` atual (arte da F2/F3).
+
 ## P1 — Arquitetura de dados e fundações (concluída)
 
 ### O que foi feito
