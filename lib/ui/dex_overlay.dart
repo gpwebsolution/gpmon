@@ -1,0 +1,217 @@
+/// GPDex: lista de espécies vistas/capturadas e ficha detalhada.
+library;
+
+import 'package:flutter/material.dart';
+import '../game/audio.dart';
+import '../game/controller.dart';
+import '../game/data/models.dart';
+import '../game/dex_logic.dart';
+import '../game/input.dart';
+import 'gb.dart';
+
+class DexOverlay extends StatefulWidget {
+  final GameController ctrl;
+  const DexOverlay({super.key, required this.ctrl});
+
+  @override
+  State<DexOverlay> createState() => _DexOverlayState();
+}
+
+class _DexOverlayState extends State<DexOverlay> {
+  bool _detail = false;
+  int _cursor = 0;
+
+  GameController get c => widget.ctrl;
+
+  List<DexEntry> get _entries => buildDex(c.state);
+
+  @override
+  void initState() {
+    super.initState();
+    c.input.push(_onBtn);
+  }
+
+  @override
+  void dispose() {
+    c.input.remove(_onBtn);
+    super.dispose();
+  }
+
+  void _onBtn(Btn b) {
+    final entries = _entries;
+    if (_detail) {
+      if (b == Btn.a) {
+        if (entries.isNotEmpty) {
+          AudioService.instance.cry(entries[_cursor].species.id);
+        }
+        return;
+      }
+      if (b == Btn.b) {
+        AudioService.instance.sfx('sfx_move');
+        setState(() => _detail = false);
+      }
+      return;
+    }
+    if (entries.isEmpty) {
+      if (b == Btn.b) c.closeDex();
+      return;
+    }
+    if (b == Btn.up || b == Btn.down) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _cursor = (_cursor + (b == Btn.up ? -1 : 1) + entries.length) %
+            entries.length;
+      });
+      return;
+    }
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_move');
+      c.closeDex();
+      return;
+    }
+    if (b == Btn.a) {
+      AudioService.instance.sfx('sfx_select');
+      setState(() => _detail = true);
+      AudioService.instance.cry(entries[_cursor].species.id);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GbScaled(
+      child: GbBox(
+        padding: const EdgeInsets.fromLTRB(4, 3, 4, 3),
+        child: _detail ? _detailBody() : _listBody(),
+      ),
+    );
+  }
+
+  Widget _listBody() {
+    final entries = _entries;
+    final seen = entries.where((e) => e.seen).length;
+    final caught = entries.where((e) => e.caught).length;
+    final start =
+        (_cursor - 2).clamp(0, (entries.length - 5).clamp(0, entries.length));
+    final visible = entries.skip(start).take(5).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(children: [
+          Text('GPDEX', style: Gb.text(size: 9)),
+          const Spacer(),
+          Text('VISTOS $seen  CAPT. $caught', style: Gb.text(size: 7)),
+        ]),
+        const Divider(height: 6, thickness: 1, color: Gb.mid),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var i = 0; i < visible.length; i++)
+                _listRow(visible[i], start + i),
+            ],
+          ),
+        ),
+        Text('A: ficha   B: sair', style: Gb.text(size: 7, color: Gb.mid)),
+      ],
+    );
+  }
+
+  Widget _listRow(DexEntry e, int index) {
+    final sel = index == _cursor;
+    final mark = switch (e.status) {
+      DexStatus.caught => '●',
+      DexStatus.seen => '○',
+      DexStatus.unknown => '-',
+    };
+    final name = e.seen ? e.species.name.toUpperCase() : '-----';
+    final color = e.caught ? Gb.ink : Gb.mid;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        setState(() {
+          _cursor = index;
+          _detail = true;
+        });
+        AudioService.instance.cry(e.species.id);
+      },
+      child: Container(
+        height: 15,
+        color: sel ? Gb.shade : null,
+        child: Row(children: [
+          SizedBox(
+              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          SizedBox(width: 26, child: Text(e.label, style: Gb.text(size: 7.5))),
+          Text(mark, style: Gb.text(size: 9, color: color)),
+          const SizedBox(width: 4),
+          Expanded(
+            child: Text(name,
+                maxLines: 1, style: Gb.text(size: 7.5, color: color)),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _detailBody() {
+    final entries = _entries;
+    if (entries.isEmpty) return const SizedBox.shrink();
+    final e = entries[_cursor.clamp(0, entries.length - 1)];
+    final sp = e.species;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(children: [
+          Text('No.${e.label}', style: Gb.text(size: 8)),
+          const Spacer(),
+          Text(e.caught ? 'CAPTURADO' : 'VISTO',
+              style: Gb.text(size: 7, color: Gb.mid)),
+        ]),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(
+            width: 58,
+            child: Column(children: [
+              e.seen
+                  ? PixelImage(sp.frontAsset, size: 56)
+                  : Container(
+                      width: 56,
+                      height: 56,
+                      alignment: Alignment.center,
+                      child: Text('?', style: Gb.text(size: 28)),
+                    ),
+              Text(sp.name.toUpperCase(),
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: Gb.text(size: 8)),
+            ]),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final t in sp.types)
+                  Text(t.label, style: Gb.text(size: 7.5, color: t.color)),
+                const SizedBox(height: 2),
+                Text('Categoria: ${sp.category}',
+                    maxLines: 1, style: Gb.text(size: 7)),
+                Text('Altura: ${sp.height.toStringAsFixed(1)} m',
+                    style: Gb.text(size: 7)),
+                Text('Peso: ${sp.weight.toStringAsFixed(1)} kg',
+                    style: Gb.text(size: 7)),
+              ],
+            ),
+          ),
+        ]),
+        const SizedBox(height: 2),
+        Expanded(
+          child: Text(
+            e.seen ? sp.description : 'Ainda não há dados sobre esta criatura.',
+            maxLines: 4,
+            overflow: TextOverflow.clip,
+            style: Gb.text(size: 7),
+          ),
+        ),
+        Text('A: cry   B: voltar', style: Gb.text(size: 7, color: Gb.mid)),
+      ],
+    );
+  }
+}

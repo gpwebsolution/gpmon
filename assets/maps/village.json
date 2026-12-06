@@ -1338,6 +1338,44 @@
               "value": "village"
             }
           ]
+        },
+        {
+          "name": "ajudante",
+          "type": "npc",
+          "x": 13,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "id",
+              "value": "ajudante"
+            },
+            {
+              "name": "sprite",
+              "value": "prof"
+            },
+            {
+              "name": "role",
+              "value": "dex"
+            },
+            {
+              "name": "dir",
+              "value": "left"
+            },
+            {
+              "name": "script",
+              "value": null
+            },
+            {
+              "name": "displayName",
+              "value": "Ajudante"
+            },
+            {
+              "name": "sight",
+              "value": 0
+            }
+          ]
         }
       ]
     }

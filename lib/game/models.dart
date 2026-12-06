@@ -445,8 +445,11 @@ class GameState {
     final seen = <String>{};
     final owned = <String>{};
     if (j['dexSeen'] is List) seen.addAll(_asStringList(j['dexSeen']));
-    if (j['dexOwned'] is List) owned.addAll(_asStringList(j['dexOwned']));
-    if (version < 2) {
+    final hasOwnedField = j['dexOwned'] is List;
+    if (hasOwnedField) owned.addAll(_asStringList(j['dexOwned']));
+    // Save v1 (ou v2 sem o campo) deriva o que foi capturado das criaturas
+    // que o jogador já possui, sem inventar espécies que ele nunca viu.
+    if (version < 2 || !hasOwnedField) {
       for (final c in [...team, ...boxes.expand((b) => b)]) {
         seen.add(c.speciesId);
         owned.add(c.speciesId);
@@ -548,6 +551,12 @@ class GameState {
     dexSeen.add(speciesId);
     dexOwned.add(speciesId);
   }
+
+  /// Alias de leitura/escrita usado pelo GPDex: capturado ≠ apenas visto.
+  Set<String> get dexCaught => dexOwned;
+  set dexCaught(Set<String> value) => dexOwned = value;
+
+  void registerCaught(String speciesId) => registerOwned(speciesId);
 
   /// Adiciona à equipe ou à caixa atual (criando/avançando caixas se preciso).
   /// Retorna o número da caixa (0-based) ou -1 se entrou na equipe.

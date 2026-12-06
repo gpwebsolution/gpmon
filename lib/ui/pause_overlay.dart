@@ -44,6 +44,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
   List<String> get _menu => [
         'CRIATURAS',
         'MOCHILA',
+        'GPDEX',
         'SALVAR',
         'MÚSICA',
         'EFEITOS',
@@ -63,11 +64,11 @@ class _PauseOverlayState extends State<PauseOverlay> {
 
   void _onBtn(Btn b) {
     if (_ph == _Ph.menu && (b == Btn.left || b == Btn.right)) {
-      if (_cursor == 3 || _cursor == 4) {
+      if (_cursor == 4 || _cursor == 5) {
         final delta = b == Btn.left ? -1 : 1;
         AudioService.instance.sfx('sfx_move');
         setState(() {
-          if (_cursor == 3) {
+          if (_cursor == 4) {
             c.adjustBgm(delta);
           } else {
             c.adjustSfx(delta);
@@ -133,30 +134,33 @@ class _PauseOverlayState extends State<PauseOverlay> {
               _cursor = 0;
             });
           case 2:
+            c.closePause();
+            c.openDex();
+          case 3:
             setState(() => _msg = 'Salvando...');
             final ok = await c.saveGame();
             if (mounted) {
               setState(() => _msg = ok ? 'Jogo salvo!' : 'Falha ao salvar.');
             }
-          case 3:
+          case 4:
             c.adjustBgm(1);
             setState(() {});
-          case 4:
+          case 5:
             c.adjustSfx(1);
             setState(() {});
-          case 5:
+          case 6:
             c.toggleMute();
             setState(() {});
-          case 6:
+          case 7:
             c.toggleTouch();
             setState(() {});
-          case 7:
+          case 8:
             setState(() {
               _ph = _Ph.confirm;
               _cursor = 1;
               _msg = 'Sair sem salvar?';
             });
-          case 8:
+          case 9:
             c.closePause();
         }
       case _Ph.team:
@@ -237,11 +241,11 @@ class _PauseOverlayState extends State<PauseOverlay> {
             Text(Maps.get(s.mapId).name.toUpperCase(),
                 style: Gb.text(size: 7, color: Gb.mid)),
             for (var i = 0; i < items.length; i++)
-              if (!confirm && (i == 3 || i == 4))
+              if (!confirm && (i == 4 || i == 5))
                 VolumeRow(
                   label: items[i],
                   selected: i == _cursor,
-                  value: i == 3 ? c.bgmStep / 8 : c.sfxStep / 8,
+                  value: i == 4 ? c.bgmStep / 8 : c.sfxStep / 8,
                   height: 13,
                   onTap: () {
                     setState(() => _cursor = i);

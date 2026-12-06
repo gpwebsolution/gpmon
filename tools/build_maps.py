@@ -53,6 +53,7 @@ MAPS = {
             ('v2', 12, 13, 'left', 'trainer', 'talk', 'npc_v2', None, 0, 'Morador'),
             ('lojista', 11, 8, 'down', 'villager', 'shop', None, None, 0, 'Lojista',
              'village'),
+            ('ajudante', 13, 8, 'left', 'prof', 'dex', None, None, 0, 'Ajudante'),
         ],
     },
     'home': {

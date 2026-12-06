@@ -1,5 +1,17 @@
 # GPMON — Progresso
 
+## F12 — T2: GPDex e dexCaught (concluída)
+
+- **O que fez**: `GameState.dexCaught` (alias persistido de `dexOwned`) e
+  `registerCaught`; migração deriva capturados de time/caixas quando o save
+  não tem o campo; batalhas de treinador marcam vistos e evoluções/capturas
+  marcam capturados. `lib/game/dex_logic.dart` (ordem/estados/contadores) e
+  `lib/ui/dex_overlay.dart` (lista 001…N, ficha, cry, toque). Acesso no menu
+  de pausa (GPDEX) e NPC Ajudante na vila (role `dex`).
+- **Teste**: `test/dex_logic_test.dart` (ordenação, visto × capturado,
+  contadores) + migração v1 existente; `flutter analyze` limpo.
+- **Pendência**: nenhuma; segue T3 (PC).
+
 ## F12 — T1: loja funcional (concluída)
 
 - **O que fez**: `lib/game/shop_logic.dart` com compra/venda puros (falta de

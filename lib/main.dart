@@ -13,6 +13,7 @@ import 'game/save_storage.dart';
 import 'game/script/scripts.dart';
 import 'game/world_game.dart';
 import 'ui/battle_overlay.dart';
+import 'ui/dex_overlay.dart';
 import 'ui/dialog_overlay.dart';
 import 'ui/pause_overlay.dart';
 import 'ui/shop_overlay.dart';
@@ -187,6 +188,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           if (shop == null) return const SizedBox.shrink();
           return ShopOverlay(key: ObjectKey(shop), ctrl: ctrl, shop: shop);
         },
+        'dex': (context, g) => DexOverlay(ctrl: ctrl),
       },
     );
   }

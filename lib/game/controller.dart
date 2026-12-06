@@ -47,6 +47,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   DialogRequest? dialog;
   Battle? battle;
   ShopDef? activeShop;
+  bool dexOpen = false;
 
   NpcDef? _battleNpc;
   String? _battleTrainerId;
@@ -166,6 +167,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     dialog = null;
     battle = null;
     activeShop = null;
+    dexOpen = false;
     _battleNpc = null;
     _battleTrainerId = null;
     _battleCompleter = null;
@@ -180,6 +182,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     dialog = null;
     battle = null;
     activeShop = null;
+    dexOpen = false;
     _battleNpc = null;
     _battleTrainerId = null;
     _battleCompleter = null;
@@ -305,6 +308,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _battleTrainerId = trainerId;
     _scriptBattle = true;
     _battleCompleter = Completer<BattleResult>();
+    _registerTrainerSeen(trainer);
     _beginBattle(Battle(
       playerTeam: state.team,
       enemyTeam: _buildTrainerTeam(trainer),
@@ -420,7 +424,17 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   @override
   void openDex() {
-    showDialog(['O GPDex ainda não está disponível nesta versão.']);
+    dexOpen = true;
+    screens.push(AppScreen.dex);
+    game?.overlays.add('dex');
+    notifyListeners();
+  }
+
+  void closeDex() {
+    dexOpen = false;
+    game?.overlays.remove('dex');
+    if (screens.top == AppScreen.dex) screens.pop();
+    notifyListeners();
   }
 
   @override
@@ -546,6 +560,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _battleNpc = npc;
     _battleTrainerId = trainerId;
     _scriptBattle = false;
+    _registerTrainerSeen(trainer);
     showDialog(npc.lines, onDone: () {
       _beginBattle(Battle(
         playerTeam: state.team,
@@ -557,6 +572,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
         rng: _rng,
       ));
     });
+  }
+
+  void _registerTrainerSeen(TrainerDef trainer) {
+    for (final mon in trainer.team) {
+      state.registerSeen(_resolveTrainerSpecies(mon.species));
+    }
   }
 
   void _beginBattle(Battle b) {
@@ -614,6 +635,9 @@ class GameController extends ChangeNotifier implements ScriptHost {
         }
         AudioService.instance.playMap(state.mapId);
       case BattleResult.win:
+        for (final c in state.team) {
+          state.registerCaught(c.speciesId);
+        }
         if (trainerId != null && trainer != null) {
           state.flags.add('beat:$trainerId');
           if (trainerId == 'lider') state.flags.add('champion');
