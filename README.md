@@ -72,17 +72,37 @@ pede confirmação antes de apagar o progresso.
 
 Tipos: Fogo > Planta > Água > Fogo (2x de dano; o inverso 0.5x). Evolução no nível 12.
 
+## Batalha fiel ao Red
+- **Ritmo**: texto do golpe antes da animação; crítico e efetividade depois da
+  barra de HP; status/atributos em seguida. Tudo em frames de 60 FPS.
+- **Animações declarativas**: `assets/data/move_anims.json` descreve cada golpe
+  (frames, impacto, projétil, partículas e átomos de som/tremor/flash). Golpes
+  novos não exigem Dart; IDs desconhecidos usam uma animação de reserva.
+- **Áudio**: manifesto em `assets/data/audio_manifest.json` (72 sons gerados por
+  script), pool de 8 canais com prioridade, loop de HP baixo, jingles de
+  vitória/nível/evolução/captura e BGM por contexto (selvagem/treinador/líder).
+- **Captura/evolução**: Esfera tipada pelo elemento da criatura; evolução com
+  silhuetas alternadas e cancelamento por **B**.
+- **Acessibilidade**: `battleAnimations:false` pula apenas visuais decorativos;
+  textos, HP e SFX essenciais continuam. **A/B** acelera e corta sons
+  decorativos (prioridade < 60).
+- Detalhes e roteiro de teste: `docs/AUDIT_BATTLE_FX_AUDIO.md`.
+
 ## Estrutura
 ```
 lib/game/   data.dart (tipos, golpes, espécies) · models.dart (criaturas, save) · battle.dart (motor de batalha)
-            maps.dart · input.dart · controller.dart · world_game.dart (Flame) · audio.dart (BGM/SFX)
+            maps.dart · input.dart · controller.dart · world_game.dart (Flame)
+            audio.dart + audio/ (serviço, backend e manifesto de áudio)
 lib/ui/     overlays Flutter: title, dialog, battle, pause, touch_controls
-tools/      generate_assets.py (Pillow) · generate_audio.py (chiptune) · setup_platforms.sh/.ps1
-assets/images/  tiles.png, chars/, creatures/, logo.png, icon.png
-assets/audio/   BGMs e efeitos sonoros originais (WAV gerado por script)
+lib/ui/fx/  atlas, frame clock, timeline, efeitos e animações declarativas de golpe
+tools/      generate_assets.py (Pillow) · generate_battle_fx.py (FX/Esferas) · generate_audio.py (chiptune) · setup_platforms.sh/.ps1
+assets/images/  tiles.png, chars/, creatures/, logo.png, icon.png, fx/ (atlas gerado)
+assets/audio/   BGMs, jingles, SFX e cries originais (WAV gerado por script)
+assets/data/    JSON do jogo, incluindo audio_manifest.json e move_anims.json
 assets/fonts/   Pixelify Sans (Regular/Bold) + licença OFL
 android/    projeto Android configurado (applicationId com.gpwebsolution.gpmon)
-test/       testes unitários da lógica (tipos, batalha, evolução, save)
+docs/       auditoria de animações/áudio de batalha
+test/       testes unitários da lógica (tipos, batalha, evolução, save, áudio)
 ```
 
 Para regenerar sprites e ícones: `pip install pillow && python3 tools/generate_assets.py`.
@@ -90,8 +110,10 @@ O script usa `assets/images/gpmon1.png` (arte da marca) para recriar `logo.png`,
 e os ícones do Android quando presentes.
 
 Para regenerar a trilha e os efeitos (sem dependências externas): `python3 tools/generate_audio.py`.
-O script escreve os WAVs em `assets/audio/`; os nomes seguem `bgm_*.wav` (trilhas, em loop)
-e `sfx_*.wav` (efeitos).
+O script escreve os WAVs em `assets/audio/`, os cries procedurais por espécie e o
+`assets/data/audio_manifest.json` (tipo, loop, volume e prioridade de cada som).
+As animações de golpe ficam em `assets/data/move_anims.json`; o atlas/Esferas em
+`assets/images/fx/` são gerados por `python3 tools/generate_battle_fx.py`.
 
 ## Problemas comuns
 - *"No such file ... windows/"* ou `linux/`: rode o passo 2 (`tools/setup_platforms.sh`).

@@ -188,6 +188,77 @@
   no overworld.
 - **F10**: substituir `GbBox`/`HpBar` provisórios por `hud.png` + `pixel_font`.
 
+## F4–F7 — Áudio, golpes declarativos e batalha fiel ao Red (concluída)
+
+> Executada em sete etapas (A–G): fundação de áudio, geração de assets,
+> animações declarativas, eventos do motor, UI de batalha, contexto de áudio e
+> documentação/testes.
+
+### O que foi feito
+
+- **Áudio v2** (`lib/game/audio.dart` + `lib/game/audio/`):
+  - `audio_manifest.json` gerado por `tools/generate_audio.py` (72 entradas:
+    BGMs selvagem/treinador/líder e vitórias, jingles de nível/evolução/captura/
+    derrota/cura, SFX de golpes/status/captura, cries procedurais por espécie).
+  - `AudioBackend` abstrato + `AudioplayersBackend`; `FakeAudioBackend` nos testes.
+  - Pool de 8 vozes com prioridade, fade, ducking de BGM em jingles, loop de HP
+    baixo na voz reservada, `skipDecorative()` (prioridade < 60), ciclo de vida,
+    volumes master/BGM/SFX persistidos em `GameState.options`.
+  - Contexto de batalha no controller: selvagem/treinador/líder e jingles de
+    vitória correspondentes, retomando a BGM do mapa.
+- **Golpes declarativos** (`assets/data/move_anims.json`):
+  - 21 golpes + `struggle` com `frames`, `impactAt`, cor, projétil, partículas,
+    sprite de impacto e átomos (`sfx`, `shake`, `flash`, `tint`, `darken`,
+    `invert`, `hideTarget`) em frames absolutos ou `atImpact`.
+  - `lib/ui/fx/move_anims.dart`: loader com validação contra `FxAtlas` e o
+    manifesto de SFX, fallback seguro e `MoveAnimPlayer` sobre `FrameClock`.
+- **Motor** (`lib/game/battle.dart`):
+  - Novos eventos `effectiveness`, `statusTick`, `statusBlock`, `lowHp`,
+    `multiHitCount`, `recoil`, `drain`, `cry`; `moveId` e `multiplier`.
+  - Ordem do Red: usou golpe → animação → erro/imune → múltiplos acertos → HP
+    (`lowHp` ao cruzar 1/5) → crítico → efetividade → status/atributo → dreno/
+    recuo → desmaio com cry. Fim de turno usa `statusTick` + HP.
+- **UI** (`lib/ui/battle_overlay.dart`):
+  - Golpes reproduzidos por `MoveAnimPlayer`, com SFX nos frames exatos.
+  - Acerto pisca o sprite (sem flash branco); desmaio afunda com recorte inferior;
+    atributo usa `StatFxPainter`; status tinge/treme/pisca por tipo.
+  - Captura com Esfera tipada pelo elemento (`closed/open/swing_l/swing_r`),
+    arremesso em arco, balanços com clique e estrelas de sucesso.
+  - Evolução com silhuetas alternando espécie antiga/nova, jingle e **B para
+    cancelar**; level-up e captura com jingles próprios.
+  - `battleAnimations:false` mantém textos/HP/SFX essenciais; A/B acelera e corta
+    SFX decorativos.
+- **Testes**: `test/audio_service_test.dart` (10) e `test/move_anims_test.dart`
+  (4), além dos testes de batalha/UI existentes. `fake` controla completions.
+
+### Decisões
+
+- BGM em arquivo único com `ReleaseMode.loop` (sem intro/loop separados por ora);
+  o campo `intro` do manifesto já prepara essa evolução.
+- Variante de acerto (normal/super/weak) toca no evento `effectiveness`, após a
+  barra de HP, como no Red; os átomos de impacto cuidam de flash/tremor/tinta.
+- Crítico e efetividade vêm depois da barra de HP; texto "usou golpe" vem antes
+  da animação.
+- `MoveAnimPlayer` dispara SFX uma única vez por átomo; `skipDecorative()` não
+  interrompe cries, críticos, desmaios nem jingles de progressão.
+- A evolução mantém a espécie antiga quando B é pressionado durante a animação.
+
+### Verificação
+
+- `python3 tools/generate_audio.py` → 72 WAVs + manifesto; `assets/audio` ~12 MB.
+- `python3 tools/generate_battle_fx.py` → atlas/Esferas/partículas.
+- `dart format .`, `flutter analyze`: **No issues found**.
+- `flutter test`: **66 testes passando** (48 base + 10 áudio + 4 move_anims + 3 ordem + 1 UI).
+- `grep -rn "Future.delayed\|DateTime.now" lib/ui`: nenhum resultado.
+
+### Pendências / próximos passos
+
+- Auditar visualmente em dispositivo real o timing fino de cada golpe e o volume
+  relativo das BGMs (a mixagem é procedural).
+- Evoluir para BGM com intro + loop separados usando o campo `intro`.
+- Substituir as caixas provisórias de batalha por `hud.png` + `pixel_font` (F10).
+- Roteiro manual e limitações detalhadas em `docs/AUDIT_BATTLE_FX_AUDIO.md`.
+
 ## P1 — Arquitetura de dados e fundações (concluída)
 
 ### O que foi feito
@@ -237,7 +308,7 @@
 ### Pendências (para as próximas fases)
 
 - P2: o motor de batalha ainda usa as fórmulas antigas (a matriz de 15 tipos já está carregada, mas dano/captura/status serão reescritos).
-- P3: animações de batalha ainda usam `Future.delayed`; migrar para timeline/Ticker.
+- P3: ~~animações de batalha ainda usam `Future.delayed`~~ — resolvido em F1/F4–F7 (tudo em frames).
 - P5/P10: telas reais de loja, PC, GPDex, opções e seleção de 3 slots.
 - P7: apenas 6 espécies/21 golpes; conteúdo em escala ainda não iniciado.
 - Strings de UI ainda estão em vários arquivos; `strings_pt.json` existe, mas a centralização total fica para P5.
