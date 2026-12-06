@@ -1,0 +1,445 @@
+/// PC de armazenamento: depositar, retirar, trocar caixa e soltar.
+library;
+
+import 'package:flutter/material.dart';
+import '../game/audio.dart';
+import '../game/controller.dart';
+import '../game/input.dart';
+import '../game/models.dart';
+import '../game/pc_logic.dart';
+import 'gb.dart';
+
+enum _PcPhase { menu, team, box, browse, confirm, done }
+
+class PcOverlay extends StatefulWidget {
+  final GameController ctrl;
+  const PcOverlay({super.key, required this.ctrl});
+
+  @override
+  State<PcOverlay> createState() => _PcOverlayState();
+}
+
+class _PcOverlayState extends State<PcOverlay> {
+  late final PcLogic _logic = PcLogic(widget.ctrl.state);
+
+  _PcPhase _phase = _PcPhase.menu;
+  int _cursor = 0;
+  int _confirmStage = 1;
+  String _message = '';
+
+  GameController get c => widget.ctrl;
+  GameState get s => c.state;
+
+  List<String> get _menu => const [
+        'DEPOSITAR',
+        'RETIRAR',
+        'TROCAR CAIXA',
+        'SOLTAR',
+        'SAIR',
+      ];
+
+  @override
+  void initState() {
+    super.initState();
+    c.input.push(_onBtn);
+  }
+
+  @override
+  void dispose() {
+    c.input.remove(_onBtn);
+    super.dispose();
+  }
+
+  void _onBtn(Btn b) {
+    switch (_phase) {
+      case _PcPhase.menu:
+        _menuInput(b);
+      case _PcPhase.team:
+        _itemInput(b, s.team.length, _deposit);
+      case _PcPhase.box:
+        _itemInput(b, _logic.currentBox.length, _boxAction);
+      case _PcPhase.browse:
+        _browseInput(b);
+      case _PcPhase.confirm:
+        _confirmInput(b);
+      case _PcPhase.done:
+        if (b == Btn.a || b == Btn.b) {
+          AudioService.instance.sfx('sfx_select');
+          setState(() {
+            _phase = _PcPhase.menu;
+            _cursor = 0;
+            _message = '';
+          });
+        }
+    }
+  }
+
+  void _menuInput(Btn b) {
+    if (b == Btn.up || b == Btn.down) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _cursor =
+            (_cursor + (b == Btn.up ? -1 : 1) + _menu.length) % _menu.length;
+        _message = '';
+      });
+      return;
+    }
+    if (b == Btn.b) {
+      c.closePc();
+      return;
+    }
+    if (b != Btn.a) return;
+    AudioService.instance.sfx('sfx_select');
+    switch (_cursor) {
+      case 0:
+        setState(() {
+          _phase = _PcPhase.team;
+          _cursor = 0;
+          _message = '';
+        });
+      case 1:
+        if (!_logic.hasAnyBoxItem) {
+          _error('As caixas estão vazias.');
+          return;
+        }
+        setState(() {
+          _releaseMode = false;
+          _phase = _PcPhase.box;
+          _cursor = 0;
+          _message = '';
+        });
+      case 2:
+        setState(() {
+          _phase = _PcPhase.browse;
+          _message = '';
+        });
+      case 3:
+        if (!_logic.hasAnyBoxItem) {
+          _error('Não há criaturas para soltar.');
+          return;
+        }
+        setState(() {
+          _releaseMode = true;
+          _phase = _PcPhase.box;
+          _cursor = 0;
+          _message = '';
+        });
+      case 4:
+        c.closePc();
+    }
+  }
+
+  void _error(String message) {
+    AudioService.instance.sfx('sfx_menu_error');
+    setState(() => _message = message);
+  }
+
+  void _itemInput(Btn b, int length, void Function(int) onSelect) {
+    if (b == Btn.up || b == Btn.down) {
+      if (length == 0) return;
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _cursor = (_cursor + (b == Btn.up ? -1 : 1) + length) % length;
+        _message = '';
+      });
+      return;
+    }
+    if (b == Btn.left || b == Btn.right) {
+      if (_phase == _PcPhase.box) _changeBox(b == Btn.left ? -1 : 1);
+      return;
+    }
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _phase = _PcPhase.menu;
+        _cursor = 0;
+        _message = '';
+      });
+      return;
+    }
+    if (b == Btn.a) onSelect(_cursor);
+  }
+
+  void _browseInput(Btn b) {
+    if (b == Btn.left || b == Btn.right) {
+      _changeBox(b == Btn.left ? -1 : 1);
+      return;
+    }
+    if (b == Btn.a || b == Btn.b) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() {
+        _phase = _PcPhase.menu;
+        _cursor = 0;
+        _message = '';
+      });
+    }
+  }
+
+  void _changeBox(int delta) {
+    AudioService.instance.sfx('sfx_move');
+    final r = _logic.switchBox(delta);
+    setState(() {
+      _message = r.message;
+      _cursor = 0;
+    });
+  }
+
+  void _deposit(int index) {
+    final r = _logic.deposit(index);
+    AudioService.instance.sfx(r.ok ? 'sfx_buy' : 'sfx_menu_error');
+    setState(() {
+      _message = r.message;
+      _phase = r.ok ? _PcPhase.menu : _PcPhase.team;
+      _cursor = 0;
+    });
+  }
+
+  void _boxAction(int index) {
+    if (_releaseMode) {
+      AudioService.instance.sfx('sfx_select');
+      setState(() {
+        _phase = _PcPhase.confirm;
+        _confirmStage = 1;
+      });
+      return;
+    }
+    final r = _logic.withdraw(index);
+    AudioService.instance.sfx(r.ok ? 'sfx_buy' : 'sfx_menu_error');
+    setState(() {
+      _message = r.message;
+      _phase = r.ok ? _PcPhase.menu : _PcPhase.box;
+      _cursor = 0;
+    });
+  }
+
+  bool _releaseMode = false;
+
+  void _confirmInput(Btn b) {
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_move');
+      setState(() => _phase = _PcPhase.box);
+      return;
+    }
+    if (b != Btn.a) return;
+    if (_confirmStage == 1) {
+      AudioService.instance.sfx('sfx_select');
+      setState(() => _confirmStage = 2);
+      return;
+    }
+    final r = _logic.release(_cursor);
+    AudioService.instance.sfx(r.ok ? 'sfx_cancel' : 'sfx_menu_error');
+    setState(() {
+      _phase = r.ok ? _PcPhase.done : _PcPhase.box;
+      _message = r.message;
+      _cursor = 0;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GbScaled(
+      child: Stack(children: [
+        Positioned.fill(
+          bottom: _message.isNotEmpty ? 26 : 0,
+          child: GbBox(
+            padding: const EdgeInsets.fromLTRB(4, 3, 4, 3),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _header(),
+                const Divider(height: 7, thickness: 1, color: Gb.mid),
+                Expanded(child: _body()),
+              ],
+            ),
+          ),
+        ),
+        if (_message.isNotEmpty)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 24,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _onBtn(Btn.a),
+              child: GbBox(
+                padding: const EdgeInsets.fromLTRB(5, 4, 5, 2),
+                child: Text(_message, style: Gb.text(size: 8)),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+
+  Widget _header() {
+    return Row(children: [
+      Text('PC', style: Gb.text(size: 9)),
+      const Spacer(),
+      Text('CAIXA ${_logic.currentBoxNumber}/${_logic.boxCount}',
+          style: Gb.text(size: 7.5)),
+    ]);
+  }
+
+  Widget _body() {
+    switch (_phase) {
+      case _PcPhase.menu:
+        return _menuBody();
+      case _PcPhase.team:
+        return _teamBody();
+      case _PcPhase.box:
+        return _boxBody();
+      case _PcPhase.browse:
+        return _boxBody(browse: true);
+      case _PcPhase.confirm:
+        return _confirmBody();
+      case _PcPhase.done:
+        return Center(
+          child: Text(_message,
+              textAlign: TextAlign.center, style: Gb.text(size: 9)),
+        );
+    }
+  }
+
+  Widget _menuBody() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 2),
+        for (var i = 0; i < _menu.length; i++)
+          MenuRow(
+            label: _menu[i],
+            selected: i == _cursor,
+            height: 14,
+            onTap: () {
+              setState(() => _cursor = i);
+              _onBtn(Btn.a);
+            },
+          ),
+        const Spacer(),
+        Text('Equipe: ${s.team.length}/6   Guardados: ${_logic.totalStored}',
+            style: Gb.text(size: 7, color: Gb.mid)),
+      ],
+    );
+  }
+
+  Widget _teamBody() {
+    if (s.team.isEmpty) {
+      return Center(
+          child: Text('Sua equipe está vazia.', style: Gb.text(size: 8)));
+    }
+    final start = _windowStart(s.team.length);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('DEPOSITAR QUEM?', style: Gb.text(size: 8)),
+        for (var i = start; i < s.team.length && i < start + 5; i++)
+          _creatureRow(s.team[i], i),
+        const Spacer(),
+        Text('B: voltar', style: Gb.text(size: 7, color: Gb.mid)),
+      ],
+    );
+  }
+
+  Widget _boxBody({bool browse = false}) {
+    final box = _logic.currentBox;
+    if (box.isEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _boxTitle(),
+          const Spacer(),
+          Center(child: Text('Caixa vazia.', style: Gb.text(size: 8))),
+          const Spacer(),
+          Text(browse ? '←→ trocar   B: voltar' : 'B: voltar',
+              style: Gb.text(size: 7, color: Gb.mid)),
+        ],
+      );
+    }
+    final start = _windowStart(box.length);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _boxTitle(),
+        for (var i = start; i < box.length && i < start + 5; i++)
+          _creatureRow(box[i], i),
+        const Spacer(),
+        Text(
+          browse ? '←→ trocar caixa   B: voltar' : '←→ trocar   B: voltar',
+          style: Gb.text(size: 7, color: Gb.mid),
+        ),
+      ],
+    );
+  }
+
+  Widget _boxTitle() {
+    final mode = _releaseMode ? 'SOLTAR' : 'RETIRAR';
+    return Row(children: [
+      Text('$mode  CAIXA ${_logic.currentBoxNumber}', style: Gb.text(size: 8)),
+      const Spacer(),
+      Text('${_logic.currentBox.length}/${_logic.boxSize}',
+          style: Gb.text(size: 7)),
+    ]);
+  }
+
+  int _windowStart(int length) =>
+      (_cursor - 2).clamp(0, (length - 5).clamp(0, length));
+
+  Widget _creatureRow(Creature cr, int index) {
+    final sel = index == _cursor;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        setState(() => _cursor = index);
+        if (_phase == _PcPhase.team) {
+          _deposit(index);
+        } else {
+          _boxAction(index);
+        }
+      },
+      child: Container(
+        height: 16,
+        color: sel ? Gb.shade : null,
+        child: Row(children: [
+          SizedBox(
+              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          PixelImage(cr.species.frontAsset, size: 14),
+          const SizedBox(width: 3),
+          Expanded(
+            child: Text(
+              '${cr.name.toUpperCase()} Nv${cr.level}',
+              maxLines: 1,
+              style: Gb.text(size: 7.5, color: cr.fainted ? Gb.mid : Gb.ink),
+            ),
+          ),
+          Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 6.5)),
+        ]),
+      ),
+    );
+  }
+
+  Widget _confirmBody() {
+    final box = _logic.currentBox;
+    final cr = _cursor < box.length ? box[_cursor] : null;
+    final name = cr?.name ?? '?';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('SOLTAR ${name.toUpperCase()}?', style: Gb.text(size: 9)),
+        const SizedBox(height: 5),
+        Text(
+          _confirmStage == 1
+              ? 'Ele sairá da caixa e não poderá voltar.'
+              : 'Tem certeza? Esta ação é definitiva!',
+          style: Gb.text(size: 8),
+        ),
+        const Spacer(),
+        Text(
+            _confirmStage == 1
+                ? 'A: continuar   B: voltar'
+                : 'A: soltar   B: voltar',
+            style: Gb.text(size: 7, color: Gb.mid)),
+      ],
+    );
+  }
+}

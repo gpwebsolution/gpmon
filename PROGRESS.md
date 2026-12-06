@@ -1,5 +1,17 @@
 # GPMON — Progresso
 
+## F12 — T3: PC de armazenamento (concluída)
+
+- **O que fez**: `lib/game/pc_logic.dart` com depositar/retirar/trocar caixa/
+  soltar e as regras (última criatura, última saudável, time máx. 6, caixa
+  cheia avança para a próxima com espaço, giro 1–12). `lib/ui/pc_overlay.dart`
+  com menu, listas roláveis, confirmação dupla ao soltar e toque. NPC PC no
+  Centro de Cura (gerado por `tools/build_maps.py`), overlay no `main.dart` e
+  `openPc`/`closePc` no controller. Tudo persiste no save atual.
+- **Teste**: `test/pc_logic_test.dart` (8 testes de regras, limites e
+  persistência); `flutter analyze` limpo.
+- **Pendência**: nenhuma; segue T4 (fade).
+
 ## F12 — T2: GPDex e dexCaught (concluída)
 
 - **O que fez**: `GameState.dexCaught` (alias persistido de `dexOwned`) e

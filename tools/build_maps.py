@@ -108,6 +108,7 @@ MAPS = {
         'signs': [],
         'npcs': [
             ('nurse', 3, 2, 'down', 'nurse', 'nurse', 'npc_nurse', None, 0, 'Enfermeira'),
+            ('pc', 5, 3, 'down', 'villager', 'pc', None, None, 0, 'PC'),
         ],
     },
     'route1': {

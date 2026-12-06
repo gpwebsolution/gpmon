@@ -48,6 +48,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   Battle? battle;
   ShopDef? activeShop;
   bool dexOpen = false;
+  bool pcOpen = false;
 
   NpcDef? _battleNpc;
   String? _battleTrainerId;
@@ -168,6 +169,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     battle = null;
     activeShop = null;
     dexOpen = false;
+    pcOpen = false;
     _battleNpc = null;
     _battleTrainerId = null;
     _battleCompleter = null;
@@ -183,6 +185,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     battle = null;
     activeShop = null;
     dexOpen = false;
+    pcOpen = false;
     _battleNpc = null;
     _battleTrainerId = null;
     _battleCompleter = null;
@@ -419,7 +422,17 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   @override
   void openPc() {
-    showDialog(['O PC ainda não está disponível nesta versão.']);
+    pcOpen = true;
+    screens.push(AppScreen.pc);
+    game?.overlays.add('pc');
+    notifyListeners();
+  }
+
+  void closePc() {
+    pcOpen = false;
+    game?.overlays.remove('pc');
+    if (screens.top == AppScreen.pc) screens.pop();
+    notifyListeners();
   }
 
   @override
