@@ -598,4 +598,122 @@ void main() {
     expect(up, greaterThan(upMsg));
     expect(prompt, greaterThan(up));
   });
+
+  test('efetividade de tipo trunca a cada tipo do defensor (Gen 1)', () {
+    expect(
+        Battle.applyTypeMultipliers(7, ElementType.fire, [ElementType.water]),
+        3);
+    expect(
+        Battle.applyTypeMultipliers(
+            7, ElementType.fire, [ElementType.water, ElementType.grass]),
+        6);
+    final combined = (7 *
+            typeMultiplier(ElementType.fire, ElementType.water) *
+            typeMultiplier(ElementType.fire, ElementType.grass))
+        .floor();
+    expect(combined, 7);
+  });
+
+  test('dano tem teto de 997', () {
+    const capMove = Move(
+      id: 'teste_cap',
+      name: 'Teste',
+      type: ElementType.normal,
+      category: MoveCategory.physical,
+      power: 9999,
+      accuracy: 100,
+      pp: 10,
+    );
+    Data.moves['teste_cap'] = capMove;
+    addTearDown(() => Data.moves.remove('teste_cap'));
+    final p = Creature.create('brasito', 100)
+      ..moves = [MoveSlot('teste_cap', 10)];
+    final s = GameState.newGame()..team.add(p);
+    final b = Battle(
+      playerTeam: s.team,
+      enemyTeam: [Creature.create('gotinha', 100)],
+      state: s,
+      rng: _NoCritRandom(),
+    );
+    b.start();
+    final ev = b.fight(0);
+    final hit =
+        ev.firstWhere((e) => e.kind == EvKind.hp && e.side == Side.enemy);
+    expect(hit.value, 997);
+  });
+
+  test('dano tem piso de 1', () {
+    const weakMove = Move(
+      id: 'teste_weak',
+      name: 'Teste',
+      type: ElementType.fire,
+      category: MoveCategory.special,
+      power: 1,
+      accuracy: 100,
+      pp: 10,
+      priority: 1,
+    );
+    Data.moves['teste_weak'] = weakMove;
+    addTearDown(() => Data.moves.remove('teste_weak'));
+    final p = Creature.create('brasito', 1)
+      ..moves = [MoveSlot('teste_weak', 10)];
+    final s = GameState.newGame()..team.add(p);
+    final b = Battle(
+      playerTeam: s.team,
+      enemyTeam: [Creature.create('gotinha', 100)],
+      state: s,
+      rng: _NoCritRandom(),
+    );
+    b.start();
+    final ev = b.fight(0);
+    final hit =
+        ev.firstWhere((e) => e.kind == EvKind.hp && e.side == Side.enemy);
+    expect(hit.value, 1);
+  });
+
+  test('estágio para em +6 com mensagem', () {
+    final p = Creature.create('brasito', 100)
+      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    final b = _battle([p], enemyLevel: 1, enemyId: 'folhinha', seed: 5);
+    b.start();
+    late List<BattleEvent> ev;
+    for (var i = 0; i < 4; i++) {
+      ev = b.fight(0);
+    }
+    expect(b.stage(Side.player, StatKind.speed), 6);
+    expect(
+        ev.any((e) =>
+            e.kind == EvKind.msg && e.text.contains('não pode mudar mais')),
+        isTrue);
+  });
+
+  test('não dá para fugir de batalha de treinador', () {
+    final s = GameState.newGame()..team.add(Creature.create('brasito', 20));
+    final b = Battle(
+      playerTeam: s.team,
+      enemyTeam: [Creature.create('folhinha', 5)],
+      state: s,
+      isTrainer: true,
+      trainerName: 'Davi',
+      rng: _NoCritRandom(),
+    );
+    final ev = b.run();
+    expect(b.over, isFalse);
+    expect(
+        ev.any((e) =>
+            e.kind == EvKind.msg && e.text.contains('Não dá para fugir')),
+        isTrue);
+  });
+
+  test('estágios resetam ao trocar de criatura', () {
+    final a = Creature.create('brasito', 50)
+      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    final d = Creature.create('gotinha', 50);
+    final b = _battle([a, d], enemyLevel: 50, enemyId: 'folhinha', seed: 7);
+    b.start();
+    b.fight(0);
+    expect(b.stage(Side.player, StatKind.speed), 2);
+    b.forceSwitch(1);
+    expect(b.stage(Side.player, StatKind.speed), 0);
+  });
 }

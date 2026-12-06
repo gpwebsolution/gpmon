@@ -1,5 +1,13 @@
 # GPMON — Progresso
 
+## F11 — T3: fidelidade de dano (concluída)
+
+- **O que fez**: teto 997 e piso 1; efetividade por tipo do defensor com floor
+  em cada passo (`Battle.applyTypeMultipliers`); testes de limite ±6, fuga de
+  treinador e reset de estágios na troca.
+- **Teste**: `flutter analyze` limpo; **107 testes** passando.
+- **Pendência**: nenhuma; segue T4.
+
 ## F11 — T2: animação própria por golpe (concluída)
 
 - **O que fez**: `move_anims.json` com 22 assinaturas únicas e intenção do Red

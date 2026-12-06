@@ -619,7 +619,7 @@ class Battle {
       for (var i = 0; i < hits; i++) {
         if (def.fainted) break;
         final before = def.hp;
-        final dealt = _damage(atk, def, move, crit: crit, eff: eff);
+        final dealt = _damage(atk, def, move, crit: crit);
         def.hp = max(0, def.hp - dealt);
         totalDealt += dealt;
         _emitHp(ev, defSide, def, before, dealt);
@@ -740,8 +740,18 @@ class Battle {
     return rng.nextInt(256) < threshold;
   }
 
-  int _damage(Creature atk, Creature def, Move move,
-      {required bool crit, required double eff}) {
+  /// Aplica a efetividade de tipo em sequência, truncando a cada tipo do
+  /// defensor como na Geração 1 (não é o produto com um único floor no fim).
+  static int applyTypeMultipliers(
+      int damage, ElementType attack, List<ElementType> defenseTypes) {
+    var d = damage;
+    for (final t in defenseTypes) {
+      d = (d * typeMultiplier(attack, t)).floor();
+    }
+    return d;
+  }
+
+  int _damage(Creature atk, Creature def, Move move, {required bool crit}) {
     final atkSide = _sideOf(atk);
     final defSide = _sideOf(def);
     final special = move.category == MoveCategory.special;
@@ -767,10 +777,10 @@ class Battle {
     var dmg =
         ((2 * level ~/ 5 + 2) * move.power * max(1, a) ~/ max(1, d)) ~/ 50 + 2;
     if (atk.types.contains(move.type)) dmg = dmg * 3 ~/ 2;
-    dmg = (dmg * eff).floor();
+    dmg = applyTypeMultipliers(dmg, move.type, def.types);
     final roll = 217 + rng.nextInt(39);
     dmg = dmg * roll ~/ 255;
-    return max(1, dmg);
+    return min(997, max(1, dmg));
   }
 
   Side _sideOf(Creature c) => identical(c, player) ? Side.player : Side.enemy;
