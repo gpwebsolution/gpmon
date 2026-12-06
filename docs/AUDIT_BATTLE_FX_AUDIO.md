@@ -24,7 +24,7 @@ caminho de HP (`_emitHp`), garantindo que o som e a barra fiquem sincronizados.
 
 ## Áudio
 
-- **Manifesto** `assets/data/audio_manifest.json`: 72 entradas geradas por
+- **Manifesto** `assets/data/audio_manifest.json`: 87 entradas geradas por
   `tools/generate_audio.py`. Cada entrada tem `asset`, `kind`
   (`bgm`/`jingle`/`sfx`/`cry`), `loop`, `volume` e `priority`.
 - **Backends** (`lib/game/audio/audio_backend.dart`): `AudioBackend` abstrato +
@@ -108,11 +108,11 @@ caminho de HP (`_emitHp`), garantindo que o som e a barra fiquem sincronizados.
 
 ## Verificação
 
-- `python3 tools/generate_audio.py` gera 72 entradas / 79 WAVs (7 pares
+- `python3 tools/generate_audio.py` gera 87 entradas / 94 WAVs (7 pares
   intro+loop) + manifesto (~6 s).
 - `python3 tools/generate_battle_fx.py` gera atlas/partículas/Esferas/HUD.
 - `dart format .`, `flutter analyze`: sem problemas.
-- `flutter test`: 91 testes (contagem real em 2026-12-06).
+- `flutter test`: suíte completa verde (contagem real em 2026-12-06).
 - `grep -rn "Future.delayed\|DateTime.now" lib/ui`: nenhum resultado.
 
 ## Roteiro manual

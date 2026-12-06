@@ -1,5 +1,17 @@
 # GPMON — Progresso
 
+## F12 — T6: final, plataformas, CI e documentação (concluída)
+
+- **O que fez**: Hall da Fama e créditos após as duas insígnias
+  (`lib/ui/ending_overlay.dart`, `openEnding`/`showCredits`/`closeEnding`),
+  insígnias dos líderes Rocha e Maré, BGM de líder para ambos; pastas
+  `linux/` e `windows/` versionadas (janela 800×720); workflow
+  `.github/workflows/ci.yml` (format, analyze, test); README, manual e
+  auditoria de áudio atualizados (21 espécies, 45 golpes, 87 sons/6,6 MB).
+- **Teste**: `test/ending_test.dart`; 152 testes verdes; `flutter analyze`
+  limpo; `dart format` sem alterações.
+- **Pendência**: builds de desktop/Android não executados neste ambiente.
+
 ## F12 — T5: conteúdo, Rotas 2 e ginásio (concluída)
 
 - **O que fez**: 21 espécies (7 linhas com terceira evolução), 45 golpes

@@ -15,6 +15,7 @@ import 'game/world_game.dart';
 import 'ui/battle_overlay.dart';
 import 'ui/dex_overlay.dart';
 import 'ui/dialog_overlay.dart';
+import 'ui/ending_overlay.dart';
 import 'ui/pause_overlay.dart';
 import 'ui/pc_overlay.dart';
 import 'ui/shop_overlay.dart';
@@ -191,6 +192,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         },
         'dex': (context, g) => DexOverlay(ctrl: ctrl),
         'pc': (context, g) => PcOverlay(ctrl: ctrl),
+        'ending': (context, g) => EndingOverlay(ctrl: ctrl),
       },
     );
   }

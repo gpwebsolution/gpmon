@@ -50,6 +50,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   ShopDef? activeShop;
   bool dexOpen = false;
   bool pcOpen = false;
+  bool endingOpen = false;
 
   NpcDef? _battleNpc;
   String? _battleTrainerId;
@@ -664,11 +665,10 @@ class GameController extends ChangeNotifier implements ScriptHost {
           state.flags.add('beat:$trainerId');
           if (trainerId == 'lider') {
             state.setBadge(0);
-            state.flags.add('champion');
           } else if (trainerId == 'lider2') {
             state.setBadge(1);
-            state.flags.add('champion');
           }
+          _maybeFinish();
           state.addMoney(trainer.strongestLevel * trainer.moneyBonus);
           if (!scripted && npc != null && npc.afterLines.isNotEmpty) {
             showDialog(npc.afterLines);
@@ -710,6 +710,60 @@ class GameController extends ChangeNotifier implements ScriptHost {
       AudioService.instance.sfx('sfx_select');
     }
     return result;
+  }
+
+  void _maybeFinish() {
+    if (!state.hasBadge(0) || !state.hasBadge(1)) return;
+    if (state.flags.contains('ending')) return;
+    state.flags
+      ..add('champion')
+      ..add('ending');
+    state.hallOfFame.add({
+      'name': state.playerName,
+      'team': [for (final c in state.team) c.speciesId],
+      'badges': state.badges,
+      'time':
+          '${(state.playTimeSeconds ~/ 3600).toString().padLeft(2, '0')}:${((state.playTimeSeconds % 3600) ~/ 60).toString().padLeft(2, '0')}',
+    });
+    showDialog(
+      [
+        'Você venceu os dois ginásios!',
+        'Uma nova lenda nasce em GPMON.',
+      ],
+      onDone: openEnding,
+    );
+  }
+
+  void openEnding() {
+    endingOpen = true;
+    screens.push(AppScreen.hallOfFame);
+    game?.overlays.add('ending');
+    AudioService.instance.playJingle('bgm_victory_leader');
+    notifyListeners();
+  }
+
+  void showCredits() {
+    if (screens.top == AppScreen.hallOfFame) screens.push(AppScreen.credits);
+    notifyListeners();
+  }
+
+  void showHall() {
+    if (screens.top == AppScreen.credits) screens.pop();
+    notifyListeners();
+  }
+
+  void closeEnding({bool toTitle = false}) {
+    endingOpen = false;
+    game?.overlays.remove('ending');
+    while (screens.top == AppScreen.hallOfFame ||
+        screens.top == AppScreen.credits) {
+      screens.pop();
+    }
+    if (toTitle) {
+      exitToTitle();
+    } else {
+      notifyListeners();
+    }
   }
 
   // ------------------------------------------------------------ pausa

@@ -1,6 +1,6 @@
 # Teste manual em dispositivo — GPMON
 
-Áudio: SFX/cries 16 kHz 16-bit; BGM WAV 22050 mono 8-bit (6,3 MB no total).
+Áudio: SFX/cries 16 kHz 16-bit; BGM WAV 22050 mono 8-bit (6,6 MB no total).
 OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
 
 ## 1. Emenda intro→loop
@@ -23,3 +23,15 @@ OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
 2. Suba de nível com 4 golpes: escolha esquecer um e confirme a troca na tela de time.
 3. Captura: esfera fecha, balança 3×, clique e mensagem; falha quebra a esfera.
 4. Centro de Cura: a enfermeira cura e a máquina acende as 6 esferas com `jingle_heal`.
+
+## 9. Loja, PC, GPDex e TMs
+1. Fale com o Lojista na vila: compre Poção, Super Poção e Esfera; confira o teto de 99.
+2. No Centro de Cura, use o PC: deposite, retire, troque de caixa e solte uma criatura (confirmação dupla).
+3. Abra o GPDEX no menu e no NPC Ajudante: ● capturado, ○ visto, - desconhecido.
+4. Na Cidade Brisa, compre uma TM e use-a pela MOCHILA; com 4 golpes, escolha qual esquecer.
+
+## 10. Rota 2, ginásio e final
+1. Atravesse a Rota 1 para a Rota 2 e confirme encontros com Faísca/Pipiu/Pedrita/Floco.
+2. Vença o Treinador Bento e os treinadores do Ginásio Brisa.
+3. Vença os dois líderes (Rocha e Maré): as insígnias aparecem no save e o
+   Hall da Fama/créditos abre após a mensagem final; A avança e B volta.

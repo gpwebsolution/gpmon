@@ -25,8 +25,8 @@ e já estão incluídos em `assets/images/`.
 # 1) Dependências
 flutter pub get
 
-# 2) (opcional) Gera as pastas windows/ e linux/ que ainda não estão no repositório.
-#    A pasta android/ já está versionada e configurada.
+# 2) (opcional) Regenera android/, windows/ e linux/ se necessário.
+#    As três pastas já estão versionadas e configuradas.
 #    Linux/macOS:
 bash tools/setup_platforms.sh
 #    Windows (PowerShell):
@@ -67,10 +67,14 @@ pede confirmação antes de apagar o progresso.
 3. Saia pela estrada ao norte para a **Rota 1**: grama alta = encontros aleatórios.
 4. Em batalha: **LUTAR**, **MOCHILA** (Poção/Esfera), **CRIATURA** (trocar), **FUGIR**.
 5. Treinadores te desafiam ao ver você (Davi, Caio) e o **Líder Rocha** guarda o fim da rota.
-6. **Centro de Cura** (vila, porta embaixo à esquerda): fale com a enfermeira. Se todas as criaturas desmaiarem, você volta para lá.
-7. **Menu (X/Esc)**: ver o time, usar Poções, **Salvar**, alternar toque, voltar ao título.
+6. Siga pela **Rota 2** até a **Cidade Brisa**; compre TMs na praça e desafie o
+   **Ginásio Brisa** (Líder Maré) depois de vencer o **Líder Rocha**.
+7. Com as duas insígnias, o **Hall da Fama** e os **créditos** são exibidos.
+8. **Centro de Cura** (vila, porta embaixo à esquerda): fale com a enfermeira. Se todas as criaturas desmaiarem, você volta para lá.
+9. **Menu (X/Esc)**: ver o time, usar Poções, ensinar TMs, **Salvar**, alternar toque, voltar ao título.
 
-Tipos: Fogo > Planta > Água > Fogo (2x de dano; o inverso 0.5x). Evolução no nível 12.
+Tipos: Fogo > Planta > Água > Fogo (2x de dano; o inverso 0.5x). Iniciais evoluem
+no nível 12 e ganham a terceira forma no nível 32; outras linhas evoluem em níveis próprios.
 
 ## Batalha fiel ao Red
 - **Ritmo**: texto do golpe antes da animação; crítico e efetividade depois da
@@ -78,7 +82,7 @@ Tipos: Fogo > Planta > Água > Fogo (2x de dano; o inverso 0.5x). Evolução no 
 - **Animações declarativas**: `assets/data/move_anims.json` descreve cada golpe
   (frames, impacto, projétil, partículas e átomos de som/tremor/flash). Golpes
   novos não exigem Dart; IDs desconhecidos usam uma animação de reserva.
-- **Áudio**: manifesto em `assets/data/audio_manifest.json` (72 sons gerados por
+- **Áudio**: manifesto em `assets/data/audio_manifest.json` (87 sons gerados por
   script), pool de 8 canais com prioridade, loop de HP baixo, jingles de
   vitória/nível/evolução/captura e BGM por contexto (selvagem/treinador/líder).
 - **Captura/evolução**: Esfera tipada pelo elemento da criatura; evolução com
@@ -93,16 +97,19 @@ Tipos: Fogo > Planta > Água > Fogo (2x de dano; o inverso 0.5x). Evolução no 
 lib/game/   data.dart (tipos, golpes, espécies) · models.dart (criaturas, save) · battle.dart (motor de batalha)
             maps.dart · input.dart · controller.dart · world_game.dart (Flame)
             audio.dart + audio/ (serviço, backend e manifesto de áudio)
-lib/ui/     overlays Flutter: title, dialog, battle, pause, touch_controls
+lib/ui/     overlays Flutter: title, dialog, battle, pause, loja, PC, GPDex, ending, touch_controls
 lib/ui/fx/  atlas, frame clock, timeline, efeitos e animações declarativas de golpe
-tools/      generate_assets.py (Pillow) · generate_battle_fx.py (FX/Esferas) · generate_audio.py (chiptune) · setup_platforms.sh/.ps1
+tools/      generate_assets.py (Pillow) · generate_battle_fx.py (FX/Esferas) · generate_audio.py (chiptune) · build_maps.py · setup_platforms.sh/.ps1
 assets/images/  tiles.png, chars/, creatures/, logo.png, icon.png, fx/ (atlas gerado)
 assets/audio/   BGMs, jingles, SFX e cries originais (WAV gerado por script)
 assets/data/    JSON do jogo, incluindo audio_manifest.json e move_anims.json
 assets/fonts/   Pixelify Sans (Regular/Bold) + licença OFL
 android/    projeto Android configurado (applicationId com.gpwebsolution.gpmon)
-docs/       auditoria de animações/áudio de batalha
-test/       testes unitários da lógica (tipos, batalha, evolução, save, áudio)
+linux/      runner Linux (janela 800x720)
+windows/    runner Windows (janela 800x720)
+.github/    workflow de CI (formatação, analyze e testes)
+docs/       auditoria de animações/áudio e manual de teste
+test/       testes unitários da lógica (tipos, batalha, evolução, save, áudio, loja, PC, GPDex, TMs, fade)
 ```
 
 Para regenerar sprites e ícones: `pip install pillow && python3 tools/generate_assets.py`.
@@ -116,7 +123,7 @@ As animações de golpe ficam em `assets/data/move_anims.json`; o atlas/Esferas 
 `assets/images/fx/` são gerados por `python3 tools/generate_battle_fx.py`.
 
 ## Problemas comuns
-- *"No such file ... windows/"* ou `linux/`: rode o passo 2 (`tools/setup_platforms.sh`).
+- *"No such file ... windows/"* ou `linux/`: as pastas já estão no repositório; se necessário, rode o passo 2 (`tools/setup_platforms.sh`).
 - Linux sem janela/erro GTK: instale `libgtk-3-dev`.
 - Android sem JDK: o build precisa de um **JDK completo** (com `jlink`). Se você tem o Android
   Studio, aponte `JAVA_HOME` para o JBR dele, por exemplo:
