@@ -110,6 +110,13 @@ AudioManifest manifest() => const AudioManifest({
           kind: AudioKind.bgm,
           loop: true,
           volume: 1),
+      'bgm_c': AudioEntry(
+          id: 'bgm_c',
+          asset: 'bgm_c_loop.wav',
+          intro: 'bgm_c_intro.wav',
+          kind: AudioKind.bgm,
+          loop: true,
+          volume: 1),
       'jingle_win': AudioEntry(
           id: 'jingle_win',
           asset: 'jingle_win.wav',
@@ -235,6 +242,15 @@ void main() {
     await svc.playBgm('bgm_a');
     await Future<void>.delayed(Duration.zero);
     expect(fake.bgmFades.last, closeTo(0.5 * 0.4, 0.001));
+  });
+
+  test('trilha com intro entrega intro e loop ao backend', () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    await svc.playBgm('bgm_c');
+    expect(fake.log,
+        contains('bgm:bgm_c_loop.wav:intro=bgm_c_intro.wav:loop=true'));
   });
 
   test('lifecycle pausa e retoma a trilha', () async {

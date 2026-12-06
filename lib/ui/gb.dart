@@ -188,8 +188,56 @@ class MenuRow extends StatelessWidget {
   }
 }
 
-String creatureLine(Creature c) => '${c.name.toUpperCase()} Nv${c.level}';
+/// Linha de volume estilo Game Boy: rótulo + barra de 8 passos.
+class VolumeRow extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final double value;
+  final VoidCallback? onTap;
+  final double height;
 
+  const VolumeRow({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.value,
+    this.onTap,
+    this.height = 11,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final filled = (value.clamp(0.0, 1.0) * 8).round().clamp(0, 8);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox(
+        height: height,
+        child: Row(children: [
+          SizedBox(
+              width: 8,
+              child: Text(selected ? '»' : '', style: Gb.text(size: 7))),
+          Text(label, style: Gb.text()),
+          const Spacer(),
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            for (var i = 0; i < 8; i++)
+              Container(
+                width: 3,
+                height: 7,
+                margin: const EdgeInsets.only(left: 1),
+                decoration: BoxDecoration(
+                  color: i < filled ? Gb.ink : Gb.shade,
+                  border: Border.all(color: Gb.ink, width: 0.5),
+                ),
+              ),
+          ]),
+        ]),
+      ),
+    );
+  }
+}
+
+String creatureLine(Creature c) => '${c.name.toUpperCase()} Nv${c.level}';
 String moveLabel(MoveSlot s) => s.move.name;
 
 String typeLabel(ElementType t) => t.label;

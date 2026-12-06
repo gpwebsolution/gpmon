@@ -209,6 +209,26 @@ def save(name, buf, fade=0.006):
     print(f'{name}: {n / SR:.1f}s')
 
 
+def save_bgm_split(base, buf, intro_seconds=1.2):
+    """Grava `<base>_intro.wav` + `<base>_loop.wav`.
+
+    O trecho de introdução é a cauda da própria trilha (o turnaround que já
+    leva de volta ao início), com fade-in curto para evitar clique. O loop é a
+    faixa inteira, então a emenda loop→início continua idêntica à original.
+    """
+    full = list(buf)
+    n = int(intro_seconds * SR)
+    intro = list(full[-n:]) if len(full) > n else list(full)
+    fade = max(1, int(0.03 * SR))
+    for i in range(min(fade, len(intro))):
+        intro[i] *= i / fade
+    save(f'{base}_intro.wav', intro, fade=0.0)
+    save(f'{base}_loop.wav', full, fade=0.006)
+    legacy = os.path.join(OUT, base + '.wav')
+    if os.path.exists(legacy):
+        os.remove(legacy)
+
+
 # ------------------------------------------------------------------ músicas
 def title():
     bpm = 108
@@ -890,6 +910,12 @@ BGM_IDS = [
     'bgm_victory_leader',
 ]
 
+# Trilhas longas de exploração/batalha ganham intro + loop separados.
+INTRO_BGM_IDS = {
+    'bgm_title', 'bgm_world', 'bgm_route', 'bgm_center',
+    'bgm_battle_wild', 'bgm_battle_trainer', 'bgm_battle_leader',
+}
+
 JINGLE_IDS = [
     'jingle_levelup', 'jingle_evolution', 'jingle_capture',
     'jingle_defeat', 'jingle_heal',
@@ -914,10 +940,14 @@ PRIORITY = {
 def write_manifest(cry_ids):
     entries = {}
     for id in BGM_IDS:
-        entries[id] = {
+        entry = {
             'asset': id + '.wav', 'kind': 'bgm', 'loop': True,
             'volume': 1.0, 'priority': 0, 'channel': 'bgm',
         }
+        if id in INTRO_BGM_IDS:
+            entry['asset'] = id + '_loop.wav'
+            entry['intro'] = id + '_intro.wav'
+        entries[id] = entry
     for id in JINGLE_IDS:
         entries[id] = {
             'asset': id + '.wav', 'kind': 'jingle', 'loop': False,
@@ -958,7 +988,11 @@ def main():
     ]:
         buf = fn()
         normalize(buf)
-        save(name, buf)
+        base = name[:-4]
+        if base in INTRO_BGM_IDS:
+            save_bgm_split(base, buf)
+        else:
+            save(name, buf)
     for name, fn in [
         ('jingle_levelup.wav', jingle_levelup),
         ('jingle_evolution.wav', jingle_evolution),

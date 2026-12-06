@@ -1,5 +1,52 @@
 # GPMON — Progresso
 
+## F9 — Áudio: volume na UI e BGM com intro+loop (concluída)
+
+### O que foi feito
+
+- **Menu de volume**: título e pausa ganharam itens **MÚSICA** e **EFEITOS**
+  com barras de 8 passos no estilo Game Boy (`VolumeRow` em `gb.dart`).
+  Esquerda/direita ajustam em tempo real; `A` sobe um passo. O SOM geral
+  continua como alternância separada.
+- **Persistência**: `GameController.setBgmVolume/setSfxVolume/setMasterVolume`
+  atualizam `state.options` e o `AudioService` (que grava em
+  `SharedPreferences`). `newGame()` preserva os volumes escolhidos no título.
+- **Intro + loop**: o backend `AudioplayersBackend` agora usa dois players
+  (`_bgmIntro` e `_bgmLoop`). O loop é pré-carregado enquanto a introdução toca
+  e retoma sem reabrir o asset, evitando o gap de carga na emenda.
+- **Trilhas divididas**: 7 BGMs longas (título, mundo, rota, centro e as três
+  de batalha selvagem/treinador/líder) são geradas como
+  `*_intro.wav` + `*_loop.wav`. A intro é a cauda da própria faixa com
+  fade-in curto; o loop é a faixa inteira, preservando a emenda original.
+  Vitórias continuam em arquivo único.
+- **Contrato de áudio**: teste novo valida que todo asset/intro do manifesto
+  existe em `assets/audio`, que não há WAVs órfãos, que golpes só usam SFX
+  existentes e que os ids de BGM esperados estão presentes.
+
+### Decisões
+
+- O manifesto usa `asset` = arquivo de loop e `intro` = arquivo de entrada;
+  o campo `intro` já existia no modelo/backend, então saves e ids não mudaram.
+- A escolha de 1,2 s de intro mantém o clique de entrada baixo sem alongar
+  demais o começo da trilha. O fade de 30 ms evita estalo no primeiro sample.
+- No título (sem save), os volumes ficam no estado corrente do controller e
+  são copiados para o novo jogo; ao continuar, valem os do save.
+
+### Verificação
+
+- `dart format .`, `flutter analyze`: **No issues found**.
+- `flutter test`: **84 testes passando** (79 da F8 + 1 de intro + 4 de
+  contrato de áudio).
+- `python3 tools/generate_audio.py`: 79 WAVs (72 entradas, 7 pares
+  intro/loop) e manifesto com 72 entradas.
+
+### Pendências
+
+- Emenda audível em dispositivo real ainda não verificada (sem Java/Android
+  neste ambiente); validada por contrato e pela estrutura de dois players.
+- Transições por contexto, "!" de treinador, mundo animado e HUD com
+  `hud.png`/`pixel_font` (Fase 2).
+
 ## F8 — Mecânica Gen 1 e estabilização (concluída)
 
 ### O que foi feito
@@ -48,8 +95,7 @@
 
 ### Pendências
 
-- UI de volume (Fase 1), intro+loop de BGM (Fase 1), transições por contexto e
-  HUD com `hud.png`/`pixel_font` (Fase 2).
+- Transições por contexto e HUD com `hud.png`/`pixel_font` (Fase 2).
 
 ## F1 — Núcleo de animação por frames (concluída)
 

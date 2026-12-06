@@ -3,36 +3,40 @@
   "generatedBy": "tools/generate_audio.py",
   "entries": {
     "bgm_title": {
-      "asset": "bgm_title.wav",
+      "asset": "bgm_title_loop.wav",
       "kind": "bgm",
       "loop": true,
       "volume": 1.0,
       "priority": 0,
-      "channel": "bgm"
+      "channel": "bgm",
+      "intro": "bgm_title_intro.wav"
     },
     "bgm_world": {
-      "asset": "bgm_world.wav",
+      "asset": "bgm_world_loop.wav",
       "kind": "bgm",
       "loop": true,
       "volume": 1.0,
       "priority": 0,
-      "channel": "bgm"
+      "channel": "bgm",
+      "intro": "bgm_world_intro.wav"
     },
     "bgm_route": {
-      "asset": "bgm_route.wav",
+      "asset": "bgm_route_loop.wav",
       "kind": "bgm",
       "loop": true,
       "volume": 1.0,
       "priority": 0,
-      "channel": "bgm"
+      "channel": "bgm",
+      "intro": "bgm_route_intro.wav"
     },
     "bgm_center": {
-      "asset": "bgm_center.wav",
+      "asset": "bgm_center_loop.wav",
       "kind": "bgm",
       "loop": true,
       "volume": 1.0,
       "priority": 0,
-      "channel": "bgm"
+      "channel": "bgm",
+      "intro": "bgm_center_intro.wav"
     },
     "bgm_battle": {
       "asset": "bgm_battle.wav",
@@ -43,28 +47,31 @@
       "channel": "bgm"
     },
     "bgm_battle_wild": {
-      "asset": "bgm_battle_wild.wav",
+      "asset": "bgm_battle_wild_loop.wav",
       "kind": "bgm",
       "loop": true,
       "volume": 1.0,
       "priority": 0,
-      "channel": "bgm"
+      "channel": "bgm",
+      "intro": "bgm_battle_wild_intro.wav"
     },
     "bgm_battle_trainer": {
-      "asset": "bgm_battle_trainer.wav",
+      "asset": "bgm_battle_trainer_loop.wav",
       "kind": "bgm",
       "loop": true,
       "volume": 1.0,
       "priority": 0,
-      "channel": "bgm"
+      "channel": "bgm",
+      "intro": "bgm_battle_trainer_intro.wav"
     },
     "bgm_battle_leader": {
-      "asset": "bgm_battle_leader.wav",
+      "asset": "bgm_battle_leader_loop.wav",
       "kind": "bgm",
       "loop": true,
       "volume": 1.0,
       "priority": 0,
-      "channel": "bgm"
+      "channel": "bgm",
+      "intro": "bgm_battle_leader_intro.wav"
     },
     "bgm_victory": {
       "asset": "bgm_victory.wav",

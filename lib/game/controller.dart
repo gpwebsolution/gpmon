@@ -76,11 +76,41 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   bool get muted => AudioService.instance.muted;
 
+  int get bgmStep => (AudioService.instance.bgmVolume * 8).round().clamp(0, 8);
+  int get sfxStep => (AudioService.instance.sfxVolume * 8).round().clamp(0, 8);
+  int get masterStep =>
+      (AudioService.instance.masterVolume * 8).round().clamp(0, 8);
+
   Future<void> toggleMute() async {
     await AudioService.instance.toggleMute();
     if (inGame) state.options['sound'] = !AudioService.instance.muted;
     notifyListeners();
   }
+
+  Future<void> setBgmVolume(double value) async {
+    final v = value.clamp(0.0, 1.0);
+    state.options['volumeBgm'] = v;
+    await AudioService.instance.setBgmVolume(v);
+    notifyListeners();
+  }
+
+  Future<void> setSfxVolume(double value) async {
+    final v = value.clamp(0.0, 1.0);
+    state.options['volumeSfx'] = v;
+    await AudioService.instance.setSfxVolume(v);
+    notifyListeners();
+  }
+
+  Future<void> setMasterVolume(double value) async {
+    final v = value.clamp(0.0, 1.0);
+    state.options['volumeMaster'] = v;
+    await AudioService.instance.setMasterVolume(v);
+    notifyListeners();
+  }
+
+  Future<void> adjustBgm(int delta) => setBgmVolume((bgmStep + delta) / 8);
+
+  Future<void> adjustSfx(int delta) => setSfxVolume((sfxStep + delta) / 8);
 
   /// Aplica volumes/SOM salvos no estado ao [AudioService].
   Future<void> applyAudioOptions() async {
@@ -103,7 +133,13 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   // ------------------------------------------------------------ ciclo de jogo
   void newGame() {
+    // Preserva volume/SOM escolhidos antes de começar (título não tem save).
+    final audio = <String, dynamic>{
+      for (final k in const ['sound', 'volumeMaster', 'volumeBgm', 'volumeSfx'])
+        if (state.options.containsKey(k)) k: state.options[k],
+    };
     state = GameState.newGame();
+    state.options.addAll(audio);
     _enter();
   }
 

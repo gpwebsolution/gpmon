@@ -44,6 +44,8 @@ class _TitleScreenState extends State<TitleScreen> {
   List<String> get _items => [
         'NOVO JOGO',
         'CONTINUAR',
+        'MÚSICA',
+        'EFEITOS',
         'TOQUE: ${c.touchControls ? 'SIM' : 'NÃO'}',
         'SOM: ${c.muted ? 'NÃO' : 'SIM'}',
       ];
@@ -52,6 +54,20 @@ class _TitleScreenState extends State<TitleScreen> {
 
   void _onBtn(Btn b) {
     final n = _confirmNew ? 2 : _items.length;
+    if (!_confirmNew && (b == Btn.left || b == Btn.right)) {
+      if (_cursor == 2 || _cursor == 3) {
+        final delta = b == Btn.left ? -1 : 1;
+        AudioService.instance.sfx('sfx_move');
+        setState(() {
+          if (_cursor == 2) {
+            c.adjustBgm(delta);
+          } else {
+            c.adjustSfx(delta);
+          }
+        });
+        return;
+      }
+    }
     if (b == Btn.up || b == Btn.down) {
       AudioService.instance.sfx('sfx_move');
       setState(() {
@@ -97,8 +113,14 @@ class _TitleScreenState extends State<TitleScreen> {
       case 1:
         c.continueGame();
       case 2:
-        c.toggleTouch();
+        c.adjustBgm(1);
+        setState(() {});
       case 3:
+        c.adjustSfx(1);
+        setState(() {});
+      case 4:
+        c.toggleTouch();
+      case 5:
         c.toggleMute();
     }
   }
@@ -146,16 +168,28 @@ class _TitleScreenState extends State<TitleScreen> {
                 padding: const EdgeInsets.fromLTRB(2, 3, 4, 3),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   for (var i = 0; i < items.length; i++)
-                    MenuRow(
-                      label: items[i],
-                      selected: i == _cursor,
-                      enabled: _enabled(i),
-                      height: 10,
-                      onTap: () {
-                        setState(() => _cursor = i);
-                        _select(i);
-                      },
-                    ),
+                    if (i == 2 || i == 3)
+                      VolumeRow(
+                        label: items[i],
+                        selected: i == _cursor,
+                        value: i == 2 ? c.bgmStep / 8 : c.sfxStep / 8,
+                        height: 10,
+                        onTap: () {
+                          setState(() => _cursor = i);
+                          _select(i);
+                        },
+                      )
+                    else
+                      MenuRow(
+                        label: items[i],
+                        selected: i == _cursor,
+                        enabled: _enabled(i),
+                        height: 10,
+                        onTap: () {
+                          setState(() => _cursor = i);
+                          _select(i);
+                        },
+                      ),
                 ]),
               ),
             ),

@@ -45,6 +45,8 @@ class _PauseOverlayState extends State<PauseOverlay> {
         'CRIATURAS',
         'MOCHILA',
         'SALVAR',
+        'MÚSICA',
+        'EFEITOS',
         'SOM: ${c.muted ? 'NÃO' : 'SIM'}',
         'TOQUE: ${c.touchControls ? 'SIM' : 'NÃO'}',
         'TÍTULO',
@@ -60,6 +62,20 @@ class _PauseOverlayState extends State<PauseOverlay> {
       };
 
   void _onBtn(Btn b) {
+    if (_ph == _Ph.menu && (b == Btn.left || b == Btn.right)) {
+      if (_cursor == 3 || _cursor == 4) {
+        final delta = b == Btn.left ? -1 : 1;
+        AudioService.instance.sfx('sfx_move');
+        setState(() {
+          if (_cursor == 3) {
+            c.adjustBgm(delta);
+          } else {
+            c.adjustSfx(delta);
+          }
+        });
+        return;
+      }
+    }
     if (b == Btn.up || b == Btn.down) {
       final n = _count;
       if (n > 0) {
@@ -123,18 +139,24 @@ class _PauseOverlayState extends State<PauseOverlay> {
               setState(() => _msg = ok ? 'Jogo salvo!' : 'Falha ao salvar.');
             }
           case 3:
-            c.toggleMute();
+            c.adjustBgm(1);
             setState(() {});
           case 4:
-            c.toggleTouch();
+            c.adjustSfx(1);
             setState(() {});
           case 5:
+            c.toggleMute();
+            setState(() {});
+          case 6:
+            c.toggleTouch();
+            setState(() {});
+          case 7:
             setState(() {
               _ph = _Ph.confirm;
               _cursor = 1;
               _msg = 'Sair sem salvar?';
             });
-          case 6:
+          case 8:
             c.closePause();
         }
       case _Ph.team:
@@ -215,15 +237,27 @@ class _PauseOverlayState extends State<PauseOverlay> {
             Text(Maps.get(s.mapId).name.toUpperCase(),
                 style: Gb.text(size: 7, color: Gb.mid)),
             for (var i = 0; i < items.length; i++)
-              MenuRow(
-                label: items[i],
-                selected: i == _cursor,
-                height: 13,
-                onTap: () {
-                  setState(() => _cursor = i);
-                  _select(i);
-                },
-              ),
+              if (!confirm && (i == 3 || i == 4))
+                VolumeRow(
+                  label: items[i],
+                  selected: i == _cursor,
+                  value: i == 3 ? c.bgmStep / 8 : c.sfxStep / 8,
+                  height: 13,
+                  onTap: () {
+                    setState(() => _cursor = i);
+                    _select(i);
+                  },
+                )
+              else
+                MenuRow(
+                  label: items[i],
+                  selected: i == _cursor,
+                  height: 13,
+                  onTap: () {
+                    setState(() => _cursor = i);
+                    _select(i);
+                  },
+                ),
           ]),
         ),
       ),

@@ -48,7 +48,8 @@ abstract class AudioBackend {
 }
 
 class AudioplayersBackend implements AudioBackend {
-  AudioPlayer? _bgm;
+  AudioPlayer? _bgmIntro;
+  AudioPlayer? _bgmLoop;
   AudioPlayer? _jingle;
   final List<AudioPlayer> _sfx = [];
   final List<Completer<void>> _sfxDone = [];
@@ -63,11 +64,14 @@ class AudioplayersBackend implements AudioBackend {
 
   @override
   Future<void> init({required int sfxVoices}) async {
-    _bgm = AudioPlayer();
+    _bgmIntro = AudioPlayer();
+    _bgmLoop = AudioPlayer();
     _jingle = AudioPlayer();
     try {
-      await _bgm!.setReleaseMode(ReleaseMode.loop);
-      await _bgm!.setVolume(0.45);
+      await _bgmIntro!.setReleaseMode(ReleaseMode.stop);
+      await _bgmLoop!.setReleaseMode(ReleaseMode.loop);
+      await _bgmIntro!.setVolume(0.45);
+      await _bgmLoop!.setVolume(0.45);
       await _jingle!.setReleaseMode(ReleaseMode.stop);
       await _jingle!.setVolume(0.55);
     } catch (_) {}
@@ -90,12 +94,11 @@ class AudioplayersBackend implements AudioBackend {
   @override
   Future<void> preload(Iterable<String> assets) async {
     // `AssetSource` já usa o cache de assets do pacote. O aquecimento aqui
-    // prepara a fonte no player de BGM e nos primeiros SFX, sem tocar nada.
+    // prepara a fonte no player de loop e nos primeiros SFX, sem tocar nada.
     final list = assets.toList();
     if (list.isEmpty) return;
     try {
-      final first = list.first;
-      await _bgm?.setSource(AssetSource(_path(first)));
+      await _bgmLoop?.setSource(AssetSource(_path(list.first)));
     } catch (_) {}
     for (var i = 0; i < _sfx.length && i < list.length; i++) {
       try {
@@ -113,23 +116,31 @@ class AudioplayersBackend implements AudioBackend {
   }) async {
     final token = ++_bgmToken;
     _fade?.cancel();
-    final player = _bgm;
-    if (player == null) return;
+    final introPlayer = _bgmIntro;
+    final loopPlayer = _bgmLoop;
+    if (loopPlayer == null) return;
     try {
-      await player.stop();
-      await player.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.stop);
+      await loopPlayer.stop();
+      await introPlayer?.stop();
+      await loopPlayer
+          .setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.stop);
       _bgmVolume = volume;
-      await player.setVolume(volume);
-      if (intro != null && intro.isNotEmpty) {
-        await player.play(AssetSource(_path(intro)));
-        // Espera a introdução acabar; se outra BGM começou, aborta.
-        await player.onPlayerComplete.first;
+      await loopPlayer.setVolume(volume);
+      await introPlayer?.setVolume(volume);
+      if (intro != null && intro.isNotEmpty && introPlayer != null) {
+        // Pré-carrega o loop enquanto a introdução toca; ao terminar, o loop
+        // começa do início sem reabrir o asset (emenda sem gap de carga).
+        await loopPlayer.setSource(AssetSource(_path(asset)));
+        await loopPlayer.setVolume(volume);
+        await introPlayer.setReleaseMode(ReleaseMode.stop);
+        await introPlayer.play(AssetSource(_path(intro)));
+        await introPlayer.onPlayerComplete.first;
         if (token != _bgmToken) return;
-        await player.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.stop);
-        await player.play(AssetSource(_path(asset)));
+        await loopPlayer.setVolume(_bgmVolume);
+        await loopPlayer.resume();
         return;
       }
-      await player.play(AssetSource(_path(asset)));
+      await loopPlayer.play(AssetSource(_path(asset)));
     } catch (_) {}
   }
 
@@ -138,21 +149,24 @@ class AudioplayersBackend implements AudioBackend {
     _bgmToken++;
     _fade?.cancel();
     try {
-      await _bgm?.stop();
+      await _bgmIntro?.stop();
+      await _bgmLoop?.stop();
     } catch (_) {}
   }
 
   @override
   Future<void> pauseBgm() async {
     try {
-      await _bgm?.pause();
+      await _bgmIntro?.pause();
+      await _bgmLoop?.pause();
     } catch (_) {}
   }
 
   @override
   Future<void> resumeBgm() async {
     try {
-      await _bgm?.resume();
+      await _bgmIntro?.resume();
+      await _bgmLoop?.resume();
     } catch (_) {}
   }
 
@@ -160,15 +174,17 @@ class AudioplayersBackend implements AudioBackend {
   Future<void> setBgmVolume(double volume) async {
     _bgmVolume = volume.clamp(0.0, 1.0);
     try {
-      await _bgm?.setVolume(_bgmVolume);
+      await _bgmIntro?.setVolume(_bgmVolume);
+      await _bgmLoop?.setVolume(_bgmVolume);
     } catch (_) {}
   }
 
   @override
   Future<void> fadeBgmTo(double volume, int milliseconds) async {
     _fade?.cancel();
-    final player = _bgm;
-    if (player == null) return;
+    final introPlayer = _bgmIntro;
+    final loopPlayer = _bgmLoop;
+    if (loopPlayer == null) return;
     final current = _bgmVolume;
     final target = volume.clamp(0.0, 1.0);
     final steps = max(1, milliseconds ~/ 16);
@@ -179,7 +195,8 @@ class AudioplayersBackend implements AudioBackend {
       final t = (i / steps).clamp(0.0, 1.0);
       try {
         _bgmVolume = current + (target - current) * t;
-        await player.setVolume(_bgmVolume);
+        await introPlayer?.setVolume(_bgmVolume);
+        await loopPlayer.setVolume(_bgmVolume);
       } catch (_) {}
       if (i >= steps) {
         timer.cancel();
@@ -264,7 +281,8 @@ class AudioplayersBackend implements AudioBackend {
     _fade?.cancel();
     _jingleSub?.cancel();
     try {
-      await _bgm?.dispose();
+      await _bgmIntro?.dispose();
+      await _bgmLoop?.dispose();
       await _jingle?.dispose();
       for (final p in _sfx) {
         await p.dispose();
