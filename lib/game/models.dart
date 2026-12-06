@@ -52,9 +52,13 @@ class Creature {
   String nickname;
 
   /// Determinant Values (0..15) — variam por indivíduo.
+  ///
+  /// O DV de HP é derivado dos bits menos significativos dos outros DVs na
+  /// Geração 1; [dvHp] é mantido apenas para compatibilidade de save.
   int dvHp, dvAtk, dvDef, dvSpd, dvSpecial;
 
-  /// Effort Values (0..65535 na Gen 1; aqui limitado a 252 até a P2).
+  /// Stat experience (0..65535 na Gen 1), concedida pelas estatísticas-base
+  /// da criatura derrotada.
   int evHp, evAtk, evDef, evSpd, evSpecial;
 
   Creature({
@@ -90,6 +94,10 @@ class Creature {
     final last = ids.length > 4 ? ids.sublist(ids.length - 4) : ids;
     final r = rng ?? Random();
     int dv() => r.nextInt(16);
+    final dvAtk = dv();
+    final dvDef = dv();
+    final dvSpd = dv();
+    final dvSpecial = dv();
     final c = Creature(
       speciesId: speciesId,
       level: level,
@@ -98,11 +106,11 @@ class Creature {
       moves: [
         for (final id in last) MoveSlot(id, Data.moves[id]?.pp ?? 1),
       ],
-      dvHp: dv(),
-      dvAtk: dv(),
-      dvDef: dv(),
-      dvSpd: dv(),
-      dvSpecial: dv(),
+      dvHp: hpDvFrom(dvAtk, dvDef, dvSpd, dvSpecial),
+      dvAtk: dvAtk,
+      dvDef: dvDef,
+      dvSpd: dvSpd,
+      dvSpecial: dvSpecial,
     );
     c.hp = c.maxHp;
     return c;
@@ -116,15 +124,30 @@ class Creature {
   Growth get growth => species.growth;
   int get captureRate => species.captureRate;
 
-  static int _clampEv(int v) => v.clamp(0, 252);
+  static int _clampEv(int v) => v.clamp(0, 65535);
   static int _clampDv(int v) => v.clamp(0, 15);
 
-  int _stat(int base, int dv, int ev) =>
-      ((base * 2 + _clampDv(dv) + _clampEv(ev) ~/ 4) * level) ~/ 100 + 5;
-  int get maxHp =>
-      ((species.hp * 2 + _clampDv(dvHp) + _clampEv(evHp) ~/ 4) * level) ~/ 100 +
-      level +
-      10;
+  /// DV de HP da Gen 1: bits 3..0 de Ataque, Defesa, Velocidade e Especial.
+  static int hpDvFrom(int atk, int def, int spd, int special) =>
+      ((atk & 1) << 3) | ((def & 1) << 2) | ((spd & 1) << 1) | (special & 1);
+
+  int get _hpDv => hpDvFrom(dvAtk, dvDef, dvSpd, dvSpecial);
+
+  /// Bônus de stat experience da Gen 1: floor(sqrt(EV) / 4).
+  static int _evBonus(int ev) => (sqrt(_clampEv(ev)) / 4).floor();
+
+  int _stat(int base, int dv, int ev) {
+    final v = (((base + _clampDv(dv)) * 2 + _evBonus(ev)) * level) ~/ 100 + 5;
+    return min(999, v);
+  }
+
+  int get maxHp {
+    final v = (((species.hp + _hpDv) * 2 + _evBonus(evHp)) * level) ~/ 100 +
+        level +
+        10;
+    return min(999, v);
+  }
+
   int get attack => _stat(species.atk, dvAtk, evAtk);
   int get defense => _stat(species.def, dvDef, evDef);
   int get speed => _stat(species.spd, dvSpd, evSpd);

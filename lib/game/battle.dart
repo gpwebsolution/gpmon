@@ -221,7 +221,7 @@ class Battle {
   int _effectiveSpeed(Side s) {
     final c = _creature(s);
     var spd = c.speed * _stageMul(stage(s, StatKind.speed));
-    if (c.status == Status.paralysis) spd *= 0.5;
+    if (c.status == Status.paralysis) spd *= 0.25;
     return max(1, spd.round());
   }
 
@@ -232,10 +232,12 @@ class Battle {
       ev.add(BattleEvent.trainerIn(trainerSprite));
       ev.add(BattleEvent.msg('$trainerName quer lutar!'));
       ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
+      ev.add(BattleEvent.sendOut(Side.enemy, enemy));
     } else {
+      // No Red, o selvagem aparece (com cry) antes do texto de entrada.
+      ev.add(BattleEvent.sendOut(Side.enemy, enemy));
       ev.add(BattleEvent.msg('Um ${enemy.name} selvagem apareceu!'));
     }
-    ev.add(BattleEvent.sendOut(Side.enemy, enemy));
     ev.add(BattleEvent.msg('Vai, ${player.name}!'));
     ev.add(BattleEvent.sendOut(Side.player, player));
     return ev;
@@ -272,13 +274,18 @@ class Battle {
   }
 
   List<BattleEvent> useBall() {
-    if (isTrainer) {
-      return [
-        BattleEvent.msg('Não dá para capturar a criatura de outro treinador!')
-      ];
-    }
     if (state.itemCount('ball') <= 0) {
       return [BattleEvent.msg('Você não tem Esferas!')];
+    }
+    if (isTrainer) {
+      // Red: a esfera é gasta e o treinador a bloqueia; o turno passa.
+      state.useItem('ball');
+      final ev = <BattleEvent>[
+        BattleEvent.msg('O treinador bloqueou a Esfera!'),
+        BattleEvent.msg('Não seja um ladrão!'),
+      ];
+      _round(ev, null);
+      return ev;
     }
     state.useItem('ball');
     final ev = <BattleEvent>[
@@ -286,16 +293,19 @@ class Battle {
       BattleEvent.ballThrow(),
     ];
     final e = enemy;
-    var a = ((3 * e.maxHp - 2 * e.hp) * 180) / (3 * e.maxHp);
-    // Status facilita a captura.
-    a *= switch (e.status) {
-      Status.sleep || Status.freeze => 2.5,
-      Status.poison || Status.paralysis || Status.burn => 1.5,
-      Status.none => 1.0,
+    // Fórmula exata da Geração 1 para a Poké Ball (divisor 12).
+    final statusBonus = switch (e.status) {
+      Status.sleep || Status.freeze => 25,
+      Status.poison || Status.paralysis || Status.burn => 12,
+      Status.none => 0,
     };
-    final p = min(1.0, a * 1.5 / 255);
-    final caught = rng.nextDouble() < p;
-    final shakes = caught ? 3 : rng.nextInt(3) + 1;
+    final r1 = rng.nextInt(256);
+    final f = (((e.maxHp * 255) ~/ 12) ~/ max(1, e.hp ~/ 4)).clamp(1, 255);
+    var caught = r1 < statusBonus;
+    if (!caught && r1 - statusBonus <= e.captureRate) {
+      caught = rng.nextInt(256) <= f;
+    }
+    final shakes = caught ? 3 : _captureShakes(e, f);
     ev.add(BattleEvent.shake(shakes, caught));
     if (caught) {
       ev.add(BattleEvent.caught());
@@ -309,6 +319,22 @@ class Battle {
       _round(ev, null);
     }
     return ev;
+  }
+
+  /// Número de balanços da esfera quando a captura falha (Geração 1).
+  int _captureShakes(Creature e, int f) {
+    final d = (e.captureRate * 100) ~/ 255;
+    if (d >= 256) return 3;
+    final s = switch (e.status) {
+      Status.sleep || Status.freeze => 10,
+      Status.poison || Status.paralysis || Status.burn => 5,
+      Status.none => 0,
+    };
+    final x = (d * f) ~/ 255 + s;
+    if (x < 10) return 0;
+    if (x < 30) return 1;
+    if (x < 70) return 2;
+    return 3;
   }
 
   List<BattleEvent> switchTo(int idx) {
@@ -343,8 +369,14 @@ class Battle {
     _runAttempts++;
     final ps = _effectiveSpeed(Side.player);
     final es = _effectiveSpeed(Side.enemy);
-    final a = ps * 128 ~/ max(1, es) + 30 * _runAttempts;
-    if (a >= 256 || rng.nextInt(256) < a) {
+    // Fórmula de fuga da Geração 1.
+    var escaped = ps >= es;
+    if (!escaped) {
+      final denom = max(1, (es ~/ 4) % 256);
+      final f = ps * 32 ~/ denom + 30 * _runAttempts;
+      escaped = f > 255 || rng.nextInt(256) < f;
+    }
+    if (escaped) {
       over = true;
       return [
         BattleEvent.msg('Você fugiu em segurança!'),
@@ -413,7 +445,7 @@ class Battle {
       chosen.add(scoreOf(s));
     }
     double score(Move m) {
-      final eff = typeMultiplier(m.type, player.type);
+      final eff = typeMultiplierAgainst(m.type, player.types);
       var v = (m.power == 0 ? 20 : m.power) * eff;
       if (m.inflicts != null && player.status == Status.none) v += 35;
       if (m.stat != null) v += 18;
@@ -455,13 +487,13 @@ class Battle {
   double _matchupScore(Creature c) {
     var best = 0.0;
     for (final m in c.moves) {
-      final eff = typeMultiplier(m.move.type, player.type);
+      final eff = typeMultiplierAgainst(m.move.type, player.types);
       final power = m.move.power == 0 ? 20 : m.move.power;
       final v = eff * power;
       if (v > best) best = v;
     }
     // Quanto o tipo do jogador machuca esta criatura.
-    final weakness = typeMultiplier(player.type, c.type);
+    final weakness = typeMultiplierAgainst(player.type, c.types);
     return best - weakness * 45;
   }
 
@@ -487,7 +519,8 @@ class Battle {
     ev.add(BattleEvent.msg('${_label(side)} usou ${move.name}!'));
     ev.add(BattleEvent.useMove(side, move));
 
-    if (move.damaging && !_hits(move, side, defSide)) {
+    final checksAccuracy = move.damaging || !move.targetSelf;
+    if (checksAccuracy && !_hits(move, side, defSide)) {
       ev.add(BattleEvent.miss(side));
       ev.add(BattleEvent.msg('Mas errou!'));
       return;
@@ -495,7 +528,7 @@ class Battle {
 
     var totalDealt = 0;
     if (move.damaging) {
-      final eff = typeMultiplier(move.type, def.type);
+      final eff = typeMultiplierAgainst(move.type, def.types);
       if (eff <= 0) {
         ev.add(BattleEvent.effectiveness(defSide, 0));
         ev.add(BattleEvent.msg('Não afeta ${_label(defSide)}!'));
@@ -504,7 +537,7 @@ class Battle {
       final hits = move.multiHit
           ? move.minHits + rng.nextInt(move.maxHits - move.minHits + 1)
           : 1;
-      final crit = _isCrit(move);
+      final crit = _isCrit(atk, move);
       if (hits > 1) ev.add(BattleEvent.multiHitCount(hits));
       for (var i = 0; i < hits; i++) {
         if (def.fainted) break;
@@ -514,6 +547,14 @@ class Battle {
         totalDealt += dealt;
         _emitHp(ev, defSide, def, before, dealt);
         if (def.fainted) break;
+      }
+      // Um golpe de Fogo descongela o alvo na Geração 1.
+      if (!def.fainted &&
+          def.status == Status.freeze &&
+          move.type == ElementType.fire) {
+        def.status = Status.none;
+        ev.add(BattleEvent.statusChange(defSide, Status.none));
+        ev.add(BattleEvent.msg('${_label(defSide)} descongelou!'));
       }
       // Crítico e efetividade vêm depois da barra de HP, como no Red.
       if (crit) {
@@ -584,12 +625,7 @@ class Battle {
         ev.add(BattleEvent.statusChange(side, Status.none));
         return true;
       case Status.freeze:
-        if (rng.nextDouble() < 0.2) {
-          ev.add(BattleEvent.msg('${_label(side)} descongelou!'));
-          c.status = Status.none;
-          ev.add(BattleEvent.statusChange(side, Status.none));
-          return true;
-        }
+        // Na Geração 1 o congelamento não termina sozinho.
         ev.add(BattleEvent.statusBlock(side, Status.freeze));
         ev.add(BattleEvent.msg('${_label(side)} está congelado!'));
         return false;
@@ -613,28 +649,47 @@ class Battle {
     final eva = stage(defSide, StatKind.evasion);
     final chance =
         (move.accuracy * _stageMul(acc) / _stageMul(eva)).clamp(0, 100);
-    return rng.nextDouble() * 100 < chance;
+    // Bug de 1/256 da Geração 1: 100% vira 255/256.
+    final threshold = (chance * 255 / 100).floor();
+    return rng.nextInt(256) < threshold;
   }
 
-  bool _isCrit(Move move) => rng.nextInt(move.highCrit ? 8 : 16) == 0;
+  /// Crítico da Geração 1: chance tirada da Velocidade-base da espécie.
+  bool _isCrit(Creature atk, Move move) {
+    final base = atk.species.spd;
+    final threshold = move.highCrit ? min(255, base * 8) : base ~/ 2;
+    return rng.nextInt(256) < threshold;
+  }
 
   int _damage(Creature atk, Creature def, Move move,
       {required bool crit, required double eff}) {
     final atkSide = _sideOf(atk);
     final defSide = _sideOf(def);
-    final aStage = stage(atkSide, StatKind.attack);
-    final dStage = stage(defSide, StatKind.defense);
-    var a = atk.attack * _stageMul(crit ? max(0, aStage) : aStage);
-    var d = def.defense * _stageMul(dStage);
-    if (atk.status == Status.burn) a *= 0.5;
-    if (crit) d = def.defense.toDouble();
+    final special = move.category == MoveCategory.special;
+    final aKind = special ? StatKind.special : StatKind.attack;
+    final dKind = special ? StatKind.special : StatKind.defense;
+    final aStage = stage(atkSide, aKind);
+    final dStage = stage(defSide, dKind);
 
-    var dmg = ((2 * atk.level / 5 + 2) * move.power * a / max(1.0, d)) / 50 + 2;
-    if (move.type == atk.type) dmg *= 1.5;
-    dmg *= eff;
-    if (crit) dmg *= 1.5;
-    dmg *= 0.85 + rng.nextDouble() * 0.15;
-    return max(1, dmg.floor());
+    var a = special ? atk.special : atk.attack;
+    var d = special ? def.special : def.defense;
+    var level = atk.level;
+    if (crit) {
+      // Crítico dobra o nível e ignora estágios, queimadura e modificadores.
+      level *= 2;
+    } else {
+      a = (a * _stageMul(aStage)).floor();
+      d = (d * _stageMul(dStage)).floor();
+      if (!special && atk.status == Status.burn) a = (a / 2).floor();
+    }
+
+    var dmg =
+        ((2 * level ~/ 5 + 2) * move.power * max(1, a) ~/ max(1, d)) ~/ 50 + 2;
+    if (atk.types.contains(move.type)) dmg = dmg * 3 ~/ 2;
+    dmg = (dmg * eff).floor();
+    final roll = 217 + rng.nextInt(39);
+    dmg = dmg * roll ~/ 255;
+    return max(1, dmg);
   }
 
   Side _sideOf(Creature c) => identical(c, player) ? Side.player : Side.enemy;
@@ -644,13 +699,26 @@ class Battle {
     if (status == null || move.inflictChance <= 0) return;
     final c = _creature(targetSide);
     if (c.fainted || c.status != Status.none) return;
-    if (status == Status.burn && c.type == ElementType.fire) {
-      ev.add(BattleEvent.msg('${_label(targetSide)} não pode ser queimado!'));
-      return;
+    // Bug da Geração 1: efeito secundário não afeta alvo do mesmo tipo do golpe.
+    if (move.damaging && c.types.contains(move.type)) return;
+    switch (status) {
+      case Status.burn when c.types.contains(ElementType.fire):
+        ev.add(BattleEvent.msg('${_label(targetSide)} não pode ser queimado!'));
+        return;
+      case Status.freeze when c.types.contains(ElementType.ice):
+        ev.add(
+            BattleEvent.msg('${_label(targetSide)} não pode ser congelado!'));
+        return;
+      case Status.poison when c.types.contains(ElementType.poison):
+        ev.add(
+            BattleEvent.msg('${_label(targetSide)} não pode ser envenenado!'));
+        return;
+      default:
+        break;
     }
     if (rng.nextInt(100) >= move.inflictChance) return;
     c.status = status;
-    if (status == Status.sleep) c.sleepTurns = 2 + rng.nextInt(3);
+    if (status == Status.sleep) c.sleepTurns = 1 + rng.nextInt(7);
     ev.add(BattleEvent.statusChange(targetSide, status));
     ev.add(BattleEvent.msg('${_label(targetSide)} ficou ${status.label}!'));
   }
@@ -681,8 +749,8 @@ class Battle {
       final c = _creature(side);
       if (c.fainted) continue;
       if (c.status != Status.poison && c.status != Status.burn) continue;
-      final denom = c.status == Status.poison ? 8 : 16;
-      final dmg = max(1, c.maxHp ~/ denom);
+      // Na Geração 1, veneno e queimadura causam 1/16 do HP máximo.
+      final dmg = max(1, c.maxHp ~/ 16);
       final before = c.hp;
       c.hp = max(0, c.hp - dmg);
       ev.add(BattleEvent.statusTick(side, c.status, dmg));
@@ -760,23 +828,13 @@ class Battle {
   }
 
   void _gainEv(Creature c) {
-    // EV simples: reforça o maior atributo-base do inimigo derrotado.
+    // Gen 1: cada participante ganha stat exp igual às bases do derrotado.
     final sp = enemy.species;
-    final values = [sp.hp, sp.atk, sp.def, sp.spd];
-    var idx = 0;
-    for (var i = 1; i < values.length; i++) {
-      if (values[i] > values[idx]) idx = i;
-    }
-    switch (idx) {
-      case 0:
-        c.evHp = (c.evHp + 1).clamp(0, 252);
-      case 1:
-        c.evAtk = (c.evAtk + 1).clamp(0, 252);
-      case 2:
-        c.evDef = (c.evDef + 1).clamp(0, 252);
-      case 3:
-        c.evSpd = (c.evSpd + 1).clamp(0, 252);
-    }
+    c.evHp = (c.evHp + sp.hp).clamp(0, 65535);
+    c.evAtk = (c.evAtk + sp.atk).clamp(0, 65535);
+    c.evDef = (c.evDef + sp.def).clamp(0, 65535);
+    c.evSpd = (c.evSpd + sp.spd).clamp(0, 65535);
+    c.evSpecial = (c.evSpecial + sp.special).clamp(0, 65535);
   }
 
   void _giveXp(Creature c, int gain, List<BattleEvent> ev,

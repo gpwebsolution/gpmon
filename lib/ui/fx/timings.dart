@@ -65,8 +65,21 @@ class FxTimings {
   static const int shakeBall = 13; // ~210 ms
   static const int ballBreak = 14; // ~240 ms
   static const int captureSuccess = 17; // ~280 ms
-  static const int hpDrain = 13; // ~210 ms
+  static const int hpDrain = 13; // ~210 ms (fallback)
   static const int hpPause = 5; // ~90 ms
+
+  /// A barra de HP do Red tem 48 pixels e anima 2 frames por pixel.
+  static const int hpBarPixels = 48;
+  static const int hpBarFramesPerPixel = 2;
+
+  /// Duração da animação de HP proporcional à variação da barra.
+  static int hpBarFrames(int from, int to, int maxHp) {
+    if (maxHp <= 0 || from == to) return 0;
+    final diff = (from - to).abs();
+    final pixels = (diff * hpBarPixels / maxHp).round().clamp(0, hpBarPixels);
+    return pixels * hpBarFramesPerPixel;
+  }
+
   static const int ballPause = 4; // ~70 ms
   static const int shortPause = 9; // ~150 ms
   static const int mediumPause = 15; // ~250 ms

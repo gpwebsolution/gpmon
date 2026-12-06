@@ -368,7 +368,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
     final hpFull = d.hp;
     setState(() => d.hp = 0);
     await _animateFrames(
-      FxTimings.hpDrain,
+      FxTimings.hpBarFrames(0, hpFull.round(), d.maxHp),
       (t) => d.hp = hpFull * t,
       decorative: true,
     );
@@ -1108,7 +1108,9 @@ class _BattleOverlayState extends State<BattleOverlay> {
     final target = e.hp.toDouble();
     setState(() => d.maxHp = e.maxHp);
     await _animateFrames(
-        FxTimings.hpDrain, (t) => d.hp = start + (target - start) * t);
+      FxTimings.hpBarFrames(start.round(), target.round(), e.maxHp),
+      (t) => d.hp = start + (target - start) * t,
+    );
     if (!mounted) return;
     setState(() => d.hp = target);
     await _wait(FxTimings.hpPause);
@@ -1207,15 +1209,15 @@ class _BattleOverlayState extends State<BattleOverlay> {
         });
       case 1:
         setState(() {
-          _phase = _Phase.bag;
-          _cursor = 0;
-          _text = '';
-        });
-      case 2:
-        setState(() {
           _phase = _Phase.team;
           _cursor = b.playerIdx;
           _text = 'Escolha uma criatura.';
+        });
+      case 2:
+        setState(() {
+          _phase = _Phase.bag;
+          _cursor = 0;
+          _text = '';
         });
       case 3:
         _play(b.run());
@@ -1557,7 +1559,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
                   SizedBox(
                     width: 37,
                     child: MenuRow(
-                      label: const ['LUTAR', 'MOCHILA', 'CRIATURA', 'FUGIR'][i],
+                      label: const ['LUTAR', 'CRIATURA', 'MOCHILA', 'FUGIR'][i],
                       selected: i == _cursor,
                       height: 18,
                       onTap: () => _tap(i),

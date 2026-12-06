@@ -37,18 +37,32 @@ void main() {
   });
 
   test('DV influencia os atributos', () {
-    final low = Creature.create('brasito', 50)
-      ..dvAtk = 0
+    Creature make(int atkDv) => Creature.create('brasito', 50)
+      ..dvAtk = atkDv
+      ..dvDef = 8
+      ..dvSpd = 8
+      ..dvSpecial = 8
       ..dvHp = 8
       ..evAtk = 0
       ..evHp = 0;
-    final high = Creature.create('brasito', 50)
-      ..dvAtk = 15
-      ..dvHp = 8
-      ..evAtk = 0
-      ..evHp = 0;
+    final low = make(0);
+    final high = make(14);
     expect(high.attack, greaterThan(low.attack));
     expect(high.maxHp, equals(low.maxHp));
+    // O DV de HP da Gen 1 é derivado do bit menos significativo dos outros.
+    final odd = make(15);
+    expect(odd.maxHp, isNot(equals(low.maxHp)));
+  });
+
+  test('fórmula de atributos da Gen 1 usa (base + DV) * 2', () {
+    final c = Creature.create('brasito', 50)
+      ..dvAtk = 0
+      ..evAtk = 0;
+    expect(c.attack, 57); // ((52 + 0) * 2 * 50) / 100 + 5
+    final d = Creature.create('brasito', 50)
+      ..dvAtk = 15
+      ..evAtk = 0;
+    expect(d.attack, 72); // ((52 + 15) * 2 * 50) / 100 + 5
   });
 
   test('status e DVs persistem no JSON', () {
@@ -188,7 +202,7 @@ void main() {
     expect(d.xp, greaterThan(dxp));
   });
 
-  test('captura bloqueada em batalha de treinador', () {
+  test('captura em batalha de treinador gasta a esfera', () {
     final s = GameState.newGame()..team.add(Creature.create('brasito', 20));
     final b = Battle(
       playerTeam: s.team,
@@ -198,8 +212,68 @@ void main() {
       trainerName: 'Davi',
       rng: Random(3),
     );
+    final before = s.itemCount('ball');
     final ev = b.useBall();
-    expect(ev.first.text, contains('outro treinador'));
-    expect(s.itemCount('ball'), 5);
+    expect(ev.first.text, contains('bloqueou a Esfera'));
+    expect(s.itemCount('ball'), before - 1);
+  });
+
+  test('dano especial usa o atributo Especial', () {
+    int damage(int specialDv) {
+      final p = Creature.create('brasito', 50)
+        ..moves = [MoveSlot('brasa', Data.moves['brasa']!.pp)]
+        ..dvAtk = 8
+        ..dvDef = 8
+        ..dvSpd = 8
+        ..dvSpecial = specialDv;
+      final b = _battle([p], enemyLevel: 50, enemyId: 'gotinha', seed: 99);
+      b.start();
+      final ev = b.fight(0);
+      return ev
+          .firstWhere((e) => e.kind == EvKind.hp && e.side == Side.enemy)
+          .value;
+    }
+
+    expect(damage(14), greaterThan(damage(0)));
+  });
+
+  test('congelamento não termina sozinho na Gen 1', () {
+    final p = Creature.create('brasito', 100)
+      ..status = Status.freeze
+      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+    final b = _battle([p], enemyLevel: 1, enemyId: 'gotinha', seed: 11);
+    b.start();
+    for (var i = 0; i < 5; i++) {
+      b.fight(0);
+    }
+    expect(p.status, Status.freeze);
+  });
+
+  test('sono dura de 1 a 7 turnos', () {
+    var found = false;
+    for (var seed = 2; seed < 80; seed++) {
+      final p = Creature.create('brasito', 100)
+        ..moves = [MoveSlot('sonifero', Data.moves['sonifero']!.pp)];
+      final b = _battle([p], enemyLevel: 100, enemyId: 'folhinha', seed: seed);
+      b.start();
+      b.fight(0);
+      if (b.enemy.status == Status.sleep) {
+        expect(b.enemy.sleepTurns, inInclusiveRange(1, 7));
+        found = true;
+        break;
+      }
+    }
+    expect(found, isTrue);
+  });
+
+  test('efeito secundário não afeta alvo do mesmo tipo do golpe', () {
+    for (var seed = 0; seed < 100; seed++) {
+      final p = Creature.create('gotinha', 100)
+        ..moves = [MoveSlot('veneno', Data.moves['veneno']!.pp)];
+      final b = _battle([p], enemyLevel: 100, enemyId: 'folhinha', seed: seed);
+      b.start();
+      b.fight(0);
+      expect(b.enemy.status, isNot(Status.poison));
+    }
   });
 }
