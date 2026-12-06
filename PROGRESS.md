@@ -1,9 +1,22 @@
 # GPMON — Progresso
 
-> **Próxima: F16-T2/T3** — criar o mapa da Liga via `tools/build_maps.py`
-> (`league_gate`, 4 salas de Elite, `champion_room`, warps bidirecionais e cura
-> entre salas com `league_heal`) e o portão por insígnias usando `ifBadge`.
-> Depois F16-T4/T5 (final real no Campeão + pós-jogo).
+> **Próxima: F16-T4/T5** — mover o gatilho do final de "2 insígnias" para a
+> vitória sobre o Campeão (setando `champion` ali, compatível com saves), ampliar
+> o Hall da Fama (nível/espécie/data), créditos e pós-jogo (raros/lendário e
+> rematch). Teste de scripts até `champion` + migração de save.
+
+## F16 — T2/T3: mapa da Liga, portão e sala do Campeão (concluída)
+
+- **O que fez**: `tools/build_maps.py` ganhou `league_room` e os mapas
+  `league_gate`, `league_elite1..4` e `champion_room` (portas ao sul/norte,
+  warps bidirecionais, atendente de cura com `league_heal`). A Cidade Brisa
+  ganhou saída norte para o portão. O guarda da Liga roda `league_gate`:
+  `ifBadge` 2 → `league_open`; as portas para a Elite 1 exigem a flag, com texto
+  de bloqueio. Mapas regenerados pelo script (15 no total).
+- **Teste**: `test/map_warps_test.dart` percorre todos os warps (destino válido,
+  não sólido e retorno) e confere a cadeia da Liga; `data_test` atualizado para
+  15 mapas; `flutter analyze` limpo; **178 testes** verdes.
+- **Pendência**: gatilho do final ainda é 2 insígnias (corrigir em F16-T4/T5).
 
 ## F16 — T1: estrutura da Liga em dados (concluída)
 

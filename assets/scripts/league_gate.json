@@ -11,6 +11,10 @@
             "O portão da Liga reconhece suas insígnias.",
             "Bem-vindo à Liga GPMON!"
           ]
+        },
+        {
+          "cmd": "setFlag",
+          "flag": "league_open"
         }
       ],
       "else": [

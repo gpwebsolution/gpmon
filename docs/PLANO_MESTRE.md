@@ -35,9 +35,10 @@ Estado atual: FASE 13 completa (porta/escada, START/SELECT, áudio de encontro,
 layout e 3 slots de save). F14-T0/T1 (fundo full-bleed e viewport imersivo em
 `BattleViewport`) e F15-T0/T1/T3/T5 (encontros raros pós-campeão, raridade por
 espécie, lendário Dracoluz e aviso "CRIATURA RARA!"), F15-T2 (encontros por
-raridade e `requiresBadges`) e F16-T1 (Elite 4 + Campeão em dados/scripts) estão
-prontos. Próxima tarefa = F16-T2/T3 (mapa da Liga, portão por insígnias e sala
-do Campeão).
+raridade e `requiresBadges`), F16-T1 (Elite 4 + Campeão em dados/scripts) e
+F16-T2/T3 (mapa da Liga, portão por insígnias e sala do Campeão) estão prontos.
+Próxima tarefa = F16-T4/T5 (final real na vitória sobre o Campeão, Hall da Fama
+expandido e pós-jogo).
 ```
 
 Checklist de retomada rápida:
@@ -64,13 +65,13 @@ pixel art, áudio chiptune procedural, mapas estilo Tiled em JSON.
 |---|---|---|
 | Espécies | 22 (7 linhas × 3 estágios + 1 lendário) | `assets/data/species.json` |
 | Golpes | 45 + `struggle` | `assets/data/moves.json` + `move_anims.json` |
-| Mapas | 9 | vila, 2 casas, lab, centro, rota1, rota2, cidade2, ginásio |
+| Mapas | 15 | 9 da jornada + portão, 4 salas de Elite e sala do Campeão |
 | Ginásios / insígnias | 2 (Rocha e Maré) | Liga com 4 Elites + Campeão nos dados |
 | Treinadores | 11 | 6 da jornada + 4 Elites + Campeão Aurélio |
 | Scripts | 29 | inclui `league_gate`, `league_heal` e NPCs da Liga |
 | Áudio | 105 WAV / ~6,7 MB / 98 entradas | `assets/audio` + manifesto |
 | Sprites criatura | 44 PNG (22 frente + 22 costas) | `assets/images/creatures` |
-| Testes | 175 | `test/` |
+| Testes | 178 | `test/` |
 | Save | 3 slots, envelope `{savedAt,state}`, v1→v2 | `lib/game/save_storage.dart` |
 | Controles | teclado + D-Pad + A/B + START/SELECT (toque) | `lib/main.dart` |
 
@@ -294,8 +295,22 @@ Objetivo: raros só após as ligas, como no Red.
   - **Teste:** times acima do `lider2`, espécies/golpes/scripts resolvem, portão
     exige 2 insígnias; suíte → 175.
   - **Aceite:** dados da Liga completos e validados; mapa/portão ficam na F16-T2.
-- [ ] **F16-T2** — Mapa da Liga + sala do campeão.
-- [ ] **F16-T3** — Insígnias 8 (ou conjunto final) e portão de entrada.
+- [x] V **F16-T2** — Mapa da Liga + sala do campeão.
+  - **Feito:** `tools/build_maps.py` ganhou o helper `league_room` e os mapas
+    `league_gate`, `league_elite1..4` e `champion_room`, com portas ao sul/norte,
+    warps bidirecionais e atendente de cura (`league_heal`) em cada sala. A
+    Cidade Brisa ganhou a saída norte para o portão da Liga.
+  - **Arquivos:** `tools/build_maps.py`, `assets/maps/*.json` (regenerados),
+    `assets/maps/index.json`, `test/map_warps_test.dart`.
+  - **Teste:** todos os warps com destino válido, caminho de volta e destino não
+    sólido; suíte → 178.
+- [x] V **F16-T3** — Insígnias 8 (ou conjunto final) e portão de entrada.
+  - **Feito:** o conjunto final atual é 2 insígnias; `league_gate` usa `ifBadge`
+    (count 2) e, ao reconhecer, grava a flag `league_open`; as portas do portão
+    para a Elite 1 exigem `league_open` (texto de bloqueio quando faltam
+    insígnias). O guarda da Liga roda o script por interação.
+  - **Aceite:** sem as 2 insígnias o portão não abre; com elas, a Liga fica
+    acessível.
 - [ ] **F16-T4** — Hall da Fama expandido + times salvos.
 - [ ] **F16-T5** — Pós-jogo: encontros raros liberados, rematches, lendário.
 
@@ -454,6 +469,9 @@ Toda tarefa só fecha quando:
   Áudio em 98 entradas; `flutter test` → 164.
 - **2026-12-06 — Docs (V)** — Criados `docs/PLANO_MESTRE.md` e
   `docs/PROMPT_APK.md`; plano fase-a-fase com checkpoints.
+- **2026-12-06 — F16-T2/T3 (V)** — 6 mapas da Liga via `build_maps.py`
+  (portão, 4 salas e sala do Campeão), warps bidirecionais, cura por sala e
+  portão `ifBadge`/`league_open`. `flutter test` → 178.
 - **2026-12-06 — F16-T1 (V)** — Elite 4 + Campeão em `trainers.json`, scripts
   de batalha e portão, comando `ifBadge`/`badgeCount` e BGM de líder para
   `elite*`/`champion`. `flutter test` → 175.

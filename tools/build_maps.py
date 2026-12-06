@@ -23,6 +23,31 @@ def grid(width, height, fill='.', border='T', features=None):
     return [''.join(row) for row in g]
 
 
+def league_room(name, bottom_map, top_map, trainer_id, display, script):
+    """Sala padrão da Liga: portas ao sul/norte, Elite e atendente de cura."""
+    return {
+        'name': name,
+        'bgm': 'bgm_battle_leader.wav',
+        'rows': grid(12, 10, fill='.', border='W', features={
+            (5, 0): 'D', (6, 0): 'D', (5, 9): 'D', (6, 9): 'D',
+            (5, 3): 'r', (6, 3): 'r',
+        }),
+        'warps': [
+            (5, 9, bottom_map, 5, 1, 'down', None, None),
+            (6, 9, bottom_map, 6, 1, 'down', None, None),
+            (5, 0, top_map, 5, 8, 'up', None, None),
+            (6, 0, top_map, 6, 8, 'up', None, None),
+        ],
+        'signs': [],
+        'npcs': [
+            (trainer_id, 5, 3, 'down', 'trainer', 'trainer', script,
+             trainer_id, 4, display),
+            (f'heal_{trainer_id}', 2, 2, 'down', 'nurse', 'talk',
+             'league_heal', None, 0, 'Atendente da Liga'),
+        ],
+    }
+
+
 MAPS = {
     'village': {
         'name': 'Vila Origem',
@@ -224,8 +249,8 @@ MAPS = {
         'name': 'Cidade Brisa',
         'bgm': 'bgm_world.wav',
         'rows': grid(22, 18, features={
-            (10, 17): '.', (11, 17): '.',
-            **{(x, y): '.' for x in (10, 11) for y in range(8, 17)},
+            (10, 0): '.', (11, 0): '.', (10, 17): '.', (11, 17): '.',
+            **{(x, y): '.' for x in (10, 11) for y in range(1, 17)},
             **{(x, y): '.' for x in range(2, 20) for y in (9, 10)},
             **{(x, y): 'W' for x in range(14, 20) for y in range(3, 7)},
             (16, 6): 'D', (16, 7): '.',
@@ -237,9 +262,12 @@ MAPS = {
             (10, 17, 'route2', 9, 1, 'down', None, None),
             (11, 17, 'route2', 10, 1, 'down', None, None),
             (16, 6, 'gym', 4, 10, 'up', None, None),
+            (10, 0, 'league_gate', 5, 8, 'up', None, None),
+            (11, 0, 'league_gate', 6, 8, 'up', None, None),
         ],
         'signs': [
             (9, 12, 'CIDADE BRISA - O ginásio fica a leste. TMs à venda na praça.', 'sign_town2'),
+            (9, 1, 'LIGA GPMON - Ao norte. Exige as duas insígnias dos ginásios.', None),
         ],
         'npcs': [
             ('loja_tm', 7, 9, 'down', 'villager', 'shop', None, None, 0, 'Vendedor de TMs', 'tm'),
@@ -263,6 +291,62 @@ MAPS = {
         'npcs': [
             ('lider2', 4, 2, 'down', 'trainer', 'trainer', 'npc_lider2', 'lider2', 4, 'Líder Maré'),
             ('gym1', 4, 7, 'down', 'trainer', 'trainer', 'npc_gym1', 'gym1', 3, 'Treinador Nilo'),
+        ],
+    },
+    'league_gate': {
+        'name': 'Liga GPMON - Portão',
+        'bgm': 'bgm_battle_leader.wav',
+        'rows': grid(12, 10, fill='.', border='W', features={
+            (5, 0): 'D', (6, 0): 'D', (5, 9): 'D', (6, 9): 'D',
+            (4, 4): 'r', (7, 4): 'r',
+        }),
+        'warps': [
+            (5, 9, 'town2', 10, 1, 'down', None, None),
+            (6, 9, 'town2', 11, 1, 'down', None, None),
+            (5, 0, 'league_elite1', 5, 8, 'up', 'league_open',
+             'O portão exige as duas insígnias dos ginásios.'),
+            (6, 0, 'league_elite1', 6, 8, 'up', 'league_open',
+             'O portão exige as duas insígnias dos ginásios.'),
+        ],
+        'signs': [
+            (1, 8, 'LIGA GPMON - Vença os quatro Elites e o Campeão.', None),
+        ],
+        'npcs': [
+            ('guarda_liga', 4, 4, 'right', 'villager', 'talk', 'league_gate',
+             None, 0, 'Guarda da Liga'),
+        ],
+    },
+    'league_elite1': league_room(
+        'Liga GPMON - Elite Bruma', 'league_gate', 'league_elite2',
+        'elite1', 'Elite Bruma', 'npc_elite1'),
+    'league_elite2': league_room(
+        'Liga GPMON - Elite Brasa', 'league_elite1', 'league_elite3',
+        'elite2', 'Elite Brasa', 'npc_elite2'),
+    'league_elite3': league_room(
+        'Liga GPMON - Elite Vendaval', 'league_elite2', 'league_elite4',
+        'elite3', 'Elite Vendaval', 'npc_elite3'),
+    'league_elite4': league_room(
+        'Liga GPMON - Elite Muralha', 'league_elite3', 'champion_room',
+        'elite4', 'Elite Muralha', 'npc_elite4'),
+    'champion_room': {
+        'name': 'Liga GPMON - Sala do Campeão',
+        'bgm': 'bgm_battle_leader.wav',
+        'rows': grid(14, 11, fill='.', border='W', features={
+            (5, 10): 'D', (6, 10): 'D',
+            (6, 3): 'r', (7, 3): 'r',
+        }),
+        'warps': [
+            (5, 10, 'league_elite4', 5, 1, 'down', None, None),
+            (6, 10, 'league_elite4', 6, 1, 'down', None, None),
+        ],
+        'signs': [
+            (1, 9, 'SALA DO CAMPEÃO - A última batalha da Liga.', None),
+        ],
+        'npcs': [
+            ('champion', 6, 3, 'down', 'trainer', 'trainer', 'npc_champion',
+             'champion', 4, 'Campeão Aurélio'),
+            ('heal_champion', 2, 8, 'down', 'nurse', 'talk', 'league_heal',
+             None, 0, 'Atendente da Liga'),
         ],
     },
 }

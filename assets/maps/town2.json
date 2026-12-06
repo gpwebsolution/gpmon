@@ -55,8 +55,8 @@
         4,
         4,
         4,
-        4,
-        4,
+        0,
+        0,
         4,
         4,
         4,
@@ -463,8 +463,8 @@
         1,
         1,
         1,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
         1,
@@ -1346,6 +1346,58 @@
           ]
         },
         {
+          "name": "warp_league_gate_10_0",
+          "type": "warp",
+          "x": 10,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "toMap",
+              "value": "league_gate"
+            },
+            {
+              "name": "toX",
+              "value": 5
+            },
+            {
+              "name": "toY",
+              "value": 8
+            },
+            {
+              "name": "toDir",
+              "value": "up"
+            }
+          ]
+        },
+        {
+          "name": "warp_league_gate_11_0",
+          "type": "warp",
+          "x": 11,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "toMap",
+              "value": "league_gate"
+            },
+            {
+              "name": "toX",
+              "value": 6
+            },
+            {
+              "name": "toY",
+              "value": 8
+            },
+            {
+              "name": "toDir",
+              "value": "up"
+            }
+          ]
+        },
+        {
           "name": "sign_9_12",
           "type": "sign",
           "x": 9,
@@ -1360,6 +1412,24 @@
             {
               "name": "script",
               "value": "sign_town2"
+            }
+          ]
+        },
+        {
+          "name": "sign_9_1",
+          "type": "sign",
+          "x": 9,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "text",
+              "value": "LIGA GPMON - Ao norte. Exige as duas insígnias dos ginásios."
+            },
+            {
+              "name": "script",
+              "value": null
             }
           ]
         },
