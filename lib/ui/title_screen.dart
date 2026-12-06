@@ -25,7 +25,7 @@ class _TitleScreenState extends State<TitleScreen> {
   @override
   void initState() {
     super.initState();
-    AudioService.instance.playBgm('bgm_title.wav');
+    AudioService.instance.playBgm('bgm_title');
     c.input.push(_onBtn);
     c.addListener(_onCtrl);
   }
@@ -53,7 +53,7 @@ class _TitleScreenState extends State<TitleScreen> {
   void _onBtn(Btn b) {
     final n = _confirmNew ? 2 : _items.length;
     if (b == Btn.up || b == Btn.down) {
-      AudioService.instance.sfx('sfx_move.wav');
+      AudioService.instance.sfx('sfx_move');
       setState(() {
         final step = b == Btn.up ? -1 : 1;
         if (_confirmNew) {
@@ -65,13 +65,13 @@ class _TitleScreenState extends State<TitleScreen> {
       return;
     }
     if (b == Btn.b && _confirmNew) {
-      AudioService.instance.sfx('sfx_move.wav');
+      AudioService.instance.sfx('sfx_move');
       setState(() => _confirmNew = false);
       return;
     }
     if (b == Btn.a) {
       if (_confirmNew) {
-        AudioService.instance.sfx('sfx_select.wav');
+        AudioService.instance.sfx('sfx_select');
         final start = _confirmCursor == 0;
         setState(() => _confirmNew = false);
         if (start) c.newGame();
@@ -83,7 +83,7 @@ class _TitleScreenState extends State<TitleScreen> {
 
   void _select(int i) {
     if (!_enabled(i)) return;
-    AudioService.instance.sfx('sfx_select.wav');
+    AudioService.instance.sfx('sfx_select');
     switch (i) {
       case 0:
         if (c.hasSave) {
@@ -179,7 +179,7 @@ class _TitleScreenState extends State<TitleScreen> {
                         selected: _confirmCursor == 0,
                         height: 10,
                         onTap: () {
-                          AudioService.instance.sfx('sfx_select.wav');
+                          AudioService.instance.sfx('sfx_select');
                           setState(() => _confirmNew = false);
                           c.newGame();
                         },
@@ -189,7 +189,7 @@ class _TitleScreenState extends State<TitleScreen> {
                         selected: _confirmCursor == 1,
                         height: 10,
                         onTap: () {
-                          AudioService.instance.sfx('sfx_move.wav');
+                          AudioService.instance.sfx('sfx_move');
                           setState(() => _confirmNew = false);
                         },
                       ),

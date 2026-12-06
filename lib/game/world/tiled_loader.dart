@@ -230,7 +230,7 @@ class TiledMapLoader {
     }
 
     final wildPool = _stringList(mapProps['wildPool']);
-    final bgm = mapProps['bgm']?.toString() ?? 'bgm_world.wav';
+    final bgm = mapProps['bgm']?.toString() ?? 'bgm_world';
 
     return MapDef(
       id: id,

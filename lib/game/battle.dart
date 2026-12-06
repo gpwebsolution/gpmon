@@ -22,6 +22,14 @@ enum EvKind {
   miss,
   statusChange,
   statChange,
+  effectiveness,
+  statusTick,
+  statusBlock,
+  lowHp,
+  multiHitCount,
+  recoil,
+  drain,
+  cry,
   faint,
   sendOut,
   trainerIn,
@@ -47,6 +55,8 @@ class BattleEvent {
   final String name;
   final String sprite;
   final String anim;
+  final String moveId;
+  final double multiplier;
   final int value; // xp%, número de balanços ou dano/cura
   final bool ok;
   final bool self;
@@ -67,6 +77,8 @@ class BattleEvent {
     this.name = '',
     this.sprite = '',
     this.anim = 'contact',
+    this.moveId = '',
+    this.multiplier = 1,
     this.value = 0,
     this.ok = false,
     this.self = false,
@@ -81,6 +93,7 @@ class BattleEvent {
   factory BattleEvent.useMove(Side s, Move m) => BattleEvent._(EvKind.useMove,
       side: s,
       name: m.name,
+      moveId: m.id,
       value: m.power,
       moveType: m.type,
       anim: m.anim,
@@ -89,12 +102,31 @@ class BattleEvent {
   factory BattleEvent.hp(Side s, int hp, int maxHp, {int amount = 0}) =>
       BattleEvent._(EvKind.hp, side: s, hp: hp, maxHp: maxHp, value: amount);
   factory BattleEvent.crit(Side s) => BattleEvent._(EvKind.crit, side: s);
-  factory BattleEvent.miss(Side s) => BattleEvent._(EvKind.miss, side: s);
+  factory BattleEvent.miss(Side s, {bool avoided = true}) =>
+      BattleEvent._(EvKind.miss, side: s, ok: avoided);
   factory BattleEvent.statusChange(Side s, Status status) =>
       BattleEvent._(EvKind.statusChange, side: s, status: status);
   factory BattleEvent.statChange(Side s, StatKind stat, int delta) =>
       BattleEvent._(EvKind.statChange, side: s, stat: stat, value: delta);
-  factory BattleEvent.faint(Side s) => BattleEvent._(EvKind.faint, side: s);
+  factory BattleEvent.effectiveness(Side s, double mult) =>
+      BattleEvent._(EvKind.effectiveness,
+          side: s, multiplier: mult, value: (mult * 100).round());
+  factory BattleEvent.statusTick(Side s, Status status, int damage) =>
+      BattleEvent._(EvKind.statusTick, side: s, status: status, value: damage);
+  factory BattleEvent.statusBlock(Side s, Status status) =>
+      BattleEvent._(EvKind.statusBlock, side: s, status: status);
+  factory BattleEvent.lowHp(Side s, int hp, int maxHp) =>
+      BattleEvent._(EvKind.lowHp, side: s, hp: hp, maxHp: maxHp);
+  factory BattleEvent.multiHitCount(int hits) =>
+      BattleEvent._(EvKind.multiHitCount, value: hits);
+  factory BattleEvent.recoil(Side s, int damage) =>
+      BattleEvent._(EvKind.recoil, side: s, value: damage);
+  factory BattleEvent.drain(Side s, int heal) =>
+      BattleEvent._(EvKind.drain, side: s, value: heal);
+  factory BattleEvent.cry(Side s, String species) =>
+      BattleEvent._(EvKind.cry, side: s, species: species);
+  factory BattleEvent.faint(Side s, [String species = '']) =>
+      BattleEvent._(EvKind.faint, side: s, species: species);
   factory BattleEvent.sendOut(Side s, Creature c) =>
       BattleEvent._(EvKind.sendOut,
           side: s,
@@ -451,8 +483,9 @@ class Battle {
     if (atk.fainted || def.fainted) return;
     if (!_canAct(side, ev)) return;
 
-    ev.add(BattleEvent.useMove(side, move));
+    // Ordem do Red: texto "usou o golpe", depois animação/som do golpe.
     ev.add(BattleEvent.msg('${_label(side)} usou ${move.name}!'));
+    ev.add(BattleEvent.useMove(side, move));
 
     if (move.damaging && !_hits(move, side, defSide)) {
       ev.add(BattleEvent.miss(side));
@@ -462,25 +495,32 @@ class Battle {
 
     var totalDealt = 0;
     if (move.damaging) {
+      final eff = typeMultiplier(move.type, def.type);
+      if (eff <= 0) {
+        ev.add(BattleEvent.effectiveness(defSide, 0));
+        ev.add(BattleEvent.msg('Não afeta ${_label(defSide)}!'));
+        return;
+      }
       final hits = move.multiHit
           ? move.minHits + rng.nextInt(move.maxHits - move.minHits + 1)
           : 1;
       final crit = _isCrit(move);
-      final eff = typeMultiplier(move.type, def.type);
-      if (hits > 1) ev.add(BattleEvent.msg('Acertou $hits vezes!'));
+      if (hits > 1) ev.add(BattleEvent.multiHitCount(hits));
       for (var i = 0; i < hits; i++) {
         if (def.fainted) break;
+        final before = def.hp;
         final dealt = _damage(atk, def, move, crit: crit, eff: eff);
         def.hp = max(0, def.hp - dealt);
         totalDealt += dealt;
-        ev.add(BattleEvent.hp(defSide, def.hp, def.maxHp, amount: dealt));
-        if (crit && i == 0) {
-          ev.add(BattleEvent.crit(side));
-          ev.add(BattleEvent.msg('Golpe crítico!'));
-        }
+        _emitHp(ev, defSide, def, before, dealt);
+        if (def.fainted) break;
       }
-      if (eff > 1) ev.add(BattleEvent.msg('É super efetivo!'));
-      if (eff < 1) ev.add(BattleEvent.msg('Não é muito efetivo...'));
+      // Crítico e efetividade vêm depois da barra de HP, como no Red.
+      if (crit) {
+        ev.add(BattleEvent.crit(side));
+        ev.add(BattleEvent.msg('Golpe crítico!'));
+      }
+      ev.add(BattleEvent.effectiveness(defSide, eff));
 
       if (!def.fainted) {
         _tryInflict(defSide, move, ev);
@@ -500,14 +540,27 @@ class Battle {
       final gained = atk.hp - before;
       if (gained > 0) {
         ev.add(BattleEvent.hp(side, atk.hp, atk.maxHp, amount: -gained));
+        ev.add(BattleEvent.drain(side, gained));
         ev.add(BattleEvent.msg('${_label(side)} recuperou energia!'));
       }
     }
     if (move.recoil > 0 && totalDealt > 0 && !atk.fainted) {
       final rec = max(1, totalDealt * move.recoil ~/ 100);
+      final before = atk.hp;
       atk.hp = max(0, atk.hp - rec);
-      ev.add(BattleEvent.hp(side, atk.hp, atk.maxHp, amount: rec));
+      _emitHp(ev, side, atk, before, rec);
+      ev.add(BattleEvent.recoil(side, rec));
       ev.add(BattleEvent.msg('${_label(side)} sofreu dano de recuo!'));
+    }
+  }
+
+  /// Emite HP e, quando cruza 1/5 do máximo, o evento [EvKind.lowHp].
+  void _emitHp(
+      List<BattleEvent> ev, Side side, Creature c, int before, int delta) {
+    ev.add(BattleEvent.hp(side, c.hp, c.maxHp, amount: delta));
+    final threshold = max(1, c.maxHp ~/ 5);
+    if (delta > 0 && c.hp > 0 && before > threshold && c.hp <= threshold) {
+      ev.add(BattleEvent.lowHp(side, c.hp, c.maxHp));
     }
   }
 
@@ -518,6 +571,7 @@ class Battle {
         if (c.sleepTurns > 0) {
           c.sleepTurns--;
           if (c.sleepTurns > 0) {
+            ev.add(BattleEvent.statusBlock(side, Status.sleep));
             ev.add(BattleEvent.msg('${_label(side)} está dormindo...'));
             return false;
           }
@@ -527,6 +581,7 @@ class Battle {
           return true;
         }
         c.status = Status.none;
+        ev.add(BattleEvent.statusChange(side, Status.none));
         return true;
       case Status.freeze:
         if (rng.nextDouble() < 0.2) {
@@ -535,10 +590,12 @@ class Battle {
           ev.add(BattleEvent.statusChange(side, Status.none));
           return true;
         }
+        ev.add(BattleEvent.statusBlock(side, Status.freeze));
         ev.add(BattleEvent.msg('${_label(side)} está congelado!'));
         return false;
       case Status.paralysis:
         if (rng.nextDouble() < 0.25) {
+          ev.add(BattleEvent.statusBlock(side, Status.paralysis));
           ev.add(BattleEvent.msg(
               '${_label(side)} está paralisado e não conseguiu agir!'));
           return false;
@@ -626,10 +683,12 @@ class Battle {
       if (c.status != Status.poison && c.status != Status.burn) continue;
       final denom = c.status == Status.poison ? 8 : 16;
       final dmg = max(1, c.maxHp ~/ denom);
+      final before = c.hp;
       c.hp = max(0, c.hp - dmg);
+      ev.add(BattleEvent.statusTick(side, c.status, dmg));
       ev.add(BattleEvent.msg(
           '${_label(side)} sofre com ${c.status == Status.poison ? 'o veneno' : 'a queimadura'}!'));
-      ev.add(BattleEvent.hp(side, c.hp, c.maxHp, amount: dmg));
+      _emitHp(ev, side, c, before, dmg);
       if (c.fainted) {
         _resolveFaints(ev);
         return;
@@ -651,7 +710,7 @@ class Battle {
   }
 
   void _checkEnemyFaint(List<BattleEvent> ev) {
-    ev.add(BattleEvent.faint(Side.enemy));
+    ev.add(BattleEvent.faint(Side.enemy, enemy.speciesId));
     ev.add(BattleEvent.msg('${_label(Side.enemy)} foi derrotado!'));
     final gain = max(
         1,
@@ -672,7 +731,7 @@ class Battle {
   }
 
   void _checkPlayerFaint(List<BattleEvent> ev) {
-    ev.add(BattleEvent.faint(Side.player));
+    ev.add(BattleEvent.faint(Side.player, player.speciesId));
     ev.add(BattleEvent.msg('${player.name} desmaiou!'));
     if (playerTeam.any((c) => !c.fainted)) {
       ev.add(BattleEvent.needSwitch());

@@ -5,9 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/battle.dart';
 import 'package:gpmon/game/controller.dart';
 import 'package:gpmon/game/data.dart';
+import 'package:gpmon/game/input.dart';
 import 'package:gpmon/game/models.dart';
 import 'package:gpmon/ui/battle_overlay.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
+import 'package:gpmon/ui/fx/move_anims.dart';
 
 Future<void> _pumpBattle(WidgetTester tester, Battle b) async {
   await tester.pumpWidget(
@@ -40,6 +42,7 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     await Data.load();
     await FxAtlas.load();
+    await MoveAnims.load();
   });
 
   testWidgets('intro de treinador roda sem exceções', (tester) async {
@@ -47,6 +50,29 @@ void main() {
     await _pumpBattle(tester, _battle(_ctrl!, trainer: true));
     expect(tester.takeException(), isNull);
     expect(find.byType(BattleOverlay), findsOneWidget);
+  });
+
+  testWidgets('golpe com animações declarativas roda sem exceções',
+      (tester) async {
+    _ctrl = GameController();
+    final b = _battle(_ctrl!);
+    b.state.options['battleAnimations'] = true;
+    b.player.moves = [
+      MoveSlot('brasa', Data.moves['brasa']!.pp),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: BattleOverlay(ctrl: _ctrl!, battle: b))),
+    );
+    for (var i = 0; i < 400; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    _ctrl!.input.down(Btn.a);
+    await tester.pump(const Duration(milliseconds: 32));
+    _ctrl!.input.down(Btn.a);
+    for (var i = 0; i < 600; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('intro selvagem roda sem exceções', (tester) async {

@@ -64,6 +64,47 @@ void main() {
     expect(r.evSpd, 40);
   });
 
+  test('texto "usou" vem antes da animação e carrega moveId', () {
+    final p = Creature.create('brasito', 20)
+      ..moves = [MoveSlot('brasa', Data.moves['brasa']!.pp)];
+    final b = _battle([p], enemyLevel: 20, enemyId: 'folhinha', seed: 21);
+    b.start();
+    final ev = b.fight(0);
+    final say =
+        ev.indexWhere((e) => e.kind == EvKind.msg && e.text.contains('usou'));
+    final use = ev.indexWhere((e) => e.kind == EvKind.useMove);
+    expect(say, greaterThanOrEqualTo(0));
+    expect(use, greaterThan(say));
+    expect(ev[use].moveId, 'brasa');
+  });
+
+  test('efetividade vem depois da barra de HP', () {
+    final p = Creature.create('brasito', 50)
+      ..moves = [MoveSlot('brasa', Data.moves['brasa']!.pp)];
+    final b = _battle([p], enemyLevel: 5, enemyId: 'folhinha', seed: 23);
+    b.start();
+    final ev = b.fight(0);
+    final hp =
+        ev.indexWhere((e) => e.kind == EvKind.hp && e.side == Side.enemy);
+    final eff = ev.indexWhere((e) => e.kind == EvKind.effectiveness);
+    expect(hp, greaterThanOrEqualTo(0));
+    expect(eff, greaterThan(hp));
+    expect(ev[eff].multiplier, greaterThan(1));
+  });
+
+  test('veneno também emite statusTick antes do dano de fim de turno', () {
+    final p = Creature.create('brasito', 50)
+      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    final b = _battle([p], enemyLevel: 50, seed: 29);
+    b.enemy.status = Status.poison;
+    b.start();
+    final ev = b.fight(0);
+    final tick = ev.indexWhere((e) => e.kind == EvKind.statusTick);
+    final hp = ev.indexWhere((e) => e.kind == EvKind.hp);
+    expect(tick, greaterThanOrEqualTo(0));
+    expect(hp, greaterThan(tick));
+  });
+
   test('golpe de prioridade age antes de inimigo mais rápido', () {
     final p = Creature.create('brasito', 5)
       ..moves = [MoveSlot('rapido', Data.moves['rapido']!.pp)];

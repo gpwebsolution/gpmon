@@ -236,7 +236,7 @@ class RpgGame extends FlameGame {
         _alertNpc = n;
         _alertTrainer = d;
         _alertTimer = 0.55;
-        AudioService.instance.sfx('sfx_alert.wav');
+        AudioService.instance.sfx('sfx_alert');
         return;
       }
     }
@@ -266,7 +266,7 @@ class RpgGame extends FlameGame {
 
   void _warpTo(String id, int x, int y, Dir d) {
     if (_transitioning) return;
-    AudioService.instance.sfx('sfx_warp.wav');
+    AudioService.instance.sfx('sfx_warp');
     _pendingWarp = () {
       _loadMap(id);
       _player
@@ -315,7 +315,7 @@ class RpgGame extends FlameGame {
         }
         ctrl.giveItem(item.itemId, item.count);
         final name = Data.items[item.itemId]?.name ?? item.itemId;
-        AudioService.instance.sfx('sfx_buy.wav');
+        AudioService.instance.sfx('sfx_buy');
         ctrl.showDialog(['Você achou $name!']);
         return;
       }

@@ -65,21 +65,21 @@ class _DialogOverlayState extends State<DialogOverlay> {
     if (_choosing) {
       final n = widget.req.choices.length;
       if (b == Btn.up) {
-        AudioService.instance.sfx('sfx_move.wav');
+        AudioService.instance.sfx('sfx_move');
         setState(() => _cursor = (_cursor - 1 + n) % n);
       }
       if (b == Btn.down) {
-        AudioService.instance.sfx('sfx_move.wav');
+        AudioService.instance.sfx('sfx_move');
         setState(() => _cursor = (_cursor + 1) % n);
       }
       if (b == Btn.a) {
-        AudioService.instance.sfx('sfx_select.wav');
+        AudioService.instance.sfx('sfx_select');
         widget.ctrl.closeDialog(_cursor);
       }
       return;
     }
     if (b != Btn.a && b != Btn.b) return;
-    AudioService.instance.sfx(b == Btn.a ? 'sfx_select.wav' : 'sfx_move.wav');
+    AudioService.instance.sfx(b == Btn.a ? 'sfx_select' : 'sfx_move');
     if (_typing) {
       _typeTimer?.cancel();
       setState(() => _shown = _text.length);
@@ -134,7 +134,7 @@ class _DialogOverlayState extends State<DialogOverlay> {
                       label: choices[i],
                       selected: i == _cursor,
                       onTap: () {
-                        AudioService.instance.sfx('sfx_select.wav');
+                        AudioService.instance.sfx('sfx_select');
                         setState(() => _cursor = i);
                         widget.ctrl.closeDialog(i);
                       },

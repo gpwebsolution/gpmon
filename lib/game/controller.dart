@@ -78,7 +78,22 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   Future<void> toggleMute() async {
     await AudioService.instance.toggleMute();
+    if (inGame) state.options['sound'] = !AudioService.instance.muted;
     notifyListeners();
+  }
+
+  /// Aplica volumes/SOM salvos no estado ao [AudioService].
+  Future<void> applyAudioOptions() async {
+    final o = state.options;
+    await AudioService.instance.setVolumes(
+      master: (o['volumeMaster'] as num?)?.toDouble(),
+      bgm: (o['volumeBgm'] as num?)?.toDouble(),
+      sfx: (o['volumeSfx'] as num?)?.toDouble(),
+    );
+    final sound = o['sound'] != false;
+    if (sound == AudioService.instance.muted) {
+      await AudioService.instance.setMuted(!sound);
+    }
   }
 
   void setSelectedSlot(int slot) {
@@ -118,6 +133,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _battleCompleter = null;
     screens.resetTo(AppScreen.overworld);
     game = RpgGame(this);
+    unawaited(applyAudioOptions());
     notifyListeners();
   }
 
@@ -317,7 +333,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   @override
   void healParty() {
     state.healAll();
-    AudioService.instance.sfx('sfx_heal.wav');
+    AudioService.instance.sfx('sfx_heal');
   }
 
   @override
@@ -371,7 +387,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
           onChoice: (i) {
             if (i == 0) {
               state.healAll();
-              AudioService.instance.sfx('sfx_heal.wav');
+              AudioService.instance.sfx('sfx_heal');
               showDialog(
                   ['Pronto! Suas criaturas estão saudáveis!', 'Volte sempre!']);
             } else {
@@ -449,7 +465,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _battleNpc = null;
     _battleTrainerId = null;
     _scriptBattle = false;
-    AudioService.instance.sfx('sfx_encounter.wav');
+    AudioService.instance.sfx('sfx_encounter');
     _beginBattle(Battle(
       playerTeam: state.team,
       enemyTeam: [Creature.create(species, level, rng: _rng)],
@@ -492,9 +508,21 @@ class GameController extends ChangeNotifier implements ScriptHost {
   void _beginBattle(Battle b) {
     battle = b;
     screens.push(AppScreen.battle);
-    AudioService.instance.playBgm('bgm_battle.wav');
+    AudioService.instance.playBgm(_battleBgm(b));
     game?.overlays.add('battle');
     notifyListeners();
+  }
+
+  String _battleBgm(Battle b) {
+    if (!b.isTrainer) return 'bgm_battle_wild';
+    if (_battleTrainerId == 'lider') return 'bgm_battle_leader';
+    return 'bgm_battle_trainer';
+  }
+
+  String _victoryJingle(Battle b) {
+    if (!b.isTrainer) return 'bgm_victory_wild';
+    if (_battleTrainerId == 'lider') return 'bgm_victory_leader';
+    return 'bgm_victory_trainer';
   }
 
   void finishBattle(BattleResult r) {
@@ -541,13 +569,13 @@ class GameController extends ChangeNotifier implements ScriptHost {
           }
         }
         AudioService.instance.playJingle(
-          'bgm_victory.wav',
+          _victoryJingle(b),
           thenBgm: AudioService.instance.mapBgmAsset(state.mapId),
         );
       case BattleResult.lose:
         state.healAll();
         game?.teleport(state.healMap, state.healX, state.healY);
-        AudioService.instance.sfx('sfx_heal.wav');
+        AudioService.instance.sfx('sfx_heal');
         AudioService.instance.playMap(state.healMap);
         showDialog([
           'Você ficou sem criaturas aptas...',

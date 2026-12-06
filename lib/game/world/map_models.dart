@@ -151,7 +151,7 @@ class MapDef {
     this.wildMax = 5,
     this.encounterRate = 0,
     this.encounterId,
-    this.bgm = 'bgm_world.wav',
+    this.bgm = 'bgm_world',
     this.properties = const {},
   });
 

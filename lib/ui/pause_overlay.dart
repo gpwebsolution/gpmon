@@ -63,7 +63,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
     if (b == Btn.up || b == Btn.down) {
       final n = _count;
       if (n > 0) {
-        AudioService.instance.sfx('sfx_move.wav');
+        AudioService.instance.sfx('sfx_move');
         setState(() {
           _msg = '';
           _cursor = (_cursor + (b == Btn.up ? -1 : 1) + n) % n;
@@ -72,7 +72,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
       return;
     }
     if (b == Btn.b) {
-      AudioService.instance.sfx('sfx_move.wav');
+      AudioService.instance.sfx('sfx_move');
       _back();
       return;
     }
@@ -101,7 +101,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
   }
 
   Future<void> _select(int i) async {
-    AudioService.instance.sfx('sfx_select.wav');
+    AudioService.instance.sfx('sfx_select');
     switch (_ph) {
       case _Ph.menu:
         switch (i) {
