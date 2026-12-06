@@ -13,6 +13,7 @@ import '../game/input.dart';
 import 'fx/atlas.dart';
 import 'fx/frame_clock.dart';
 import 'fx/fx_layer.dart';
+import 'fx/move_fx.dart';
 import 'fx/timeline.dart';
 import 'fx/timings.dart';
 import 'gb.dart';
@@ -148,6 +149,12 @@ class _BattleOverlayState extends State<BattleOverlay> {
   Color _fxColor = Colors.white;
   double _fxT = 0;
   int _fxCount = 8;
+
+  // Animação do golpe (partículas por tipo).
+  MoveFxSpec? _moveSpec;
+  double _moveT = 0;
+  Offset _moveFrom = Offset.zero;
+  Offset _moveTo = Offset.zero;
 
   Battle get b => widget.battle;
 
@@ -400,41 +407,72 @@ class _BattleOverlayState extends State<BattleOverlay> {
     if (mounted) setState(() => _fxActive = false);
   }
 
-  Future<void> _attackFx(Side side, ElementType? type, int power) async {
-    final color = (type ?? ElementType.normal).color;
-    final target =
+  Future<void> _attackFx(BattleEvent e) async {
+    final side = e.side ?? Side.player;
+    final power = e.value;
+    final spec = moveFxFor(
+      e.anim,
+      e.moveType ?? ElementType.normal,
+      power: power,
+      self: e.self,
+      drain: e.drain,
+    );
+    final attacker =
+        side == Side.player ? const Offset(38, 64) : const Offset(124, 34);
+    final defender =
         side == Side.player ? const Offset(124, 34) : const Offset(38, 64);
-    if (_animations && power > 0) {
-      _fx.shake(
-        ampX: power >= 60 ? 3 : 1.5,
-        frames: power >= 60
-            ? FxTimings.screenShakeStrong
-            : FxTimings.screenShakeShort,
-      );
+    final from = e.self ? attacker : (e.drain ? defender : attacker);
+    final to = e.self ? attacker : (e.drain ? attacker : defender);
+
+    if (_animations) {
+      if (power > 0 && !e.self) {
+        _fx.shake(
+          ampX: power >= 60 ? 3 : 1.5,
+          frames: power >= 60
+              ? FxTimings.screenShakeStrong
+              : FxTimings.screenShakeShort,
+        );
+      }
+      if (e.self) _fx.flash(color: spec.color, frames: 7, maxAlpha: 0.20);
     }
+
+    var impact = false;
     setState(() {
-      _fxActive = true;
-      _fxCenter = target;
-      _fxColor = color;
-      _fxCount = power > 0 ? 9 : 6;
-      _fxT = 0;
+      _moveSpec = spec;
+      _moveT = 0;
+      _moveFrom = from;
+      _moveTo = to;
     });
-    await _animateFrames(FxTimings.attackFx, (t) {
-      _fxT = t;
-      if (power > 0) {
-        final k = sin(pi * t);
+    await _animateFrames(spec.frames, (t) {
+      _moveT = t;
+      if (!impact && t >= spec.impactAt) {
+        impact = true;
+        if (_animations) {
+          if (spec.tintAmount > 0) {
+            _fx.tint(spec.color, frames: 10, amount: spec.tintAmount);
+          }
+          if (spec.flashAlpha > 0) {
+            _fx.flash(color: spec.color, frames: 7, maxAlpha: spec.flashAlpha);
+          }
+        }
+      }
+      if (power > 0 && !e.self) {
+        final lunge = t < 0.5 ? sin(pi * t) : sin(pi * (1 - t));
+        final dx = 20 * lunge;
+        final dy = -10 * lunge;
         if (side == Side.player) {
-          _playerDx = 20 * k;
-          _playerDy = -10 * k;
+          _playerDx = dx;
+          _playerDy = dy;
         } else {
-          _enemyDx = -20 * k;
-          _enemyDy = 10 * k;
+          _enemyDx = -dx;
+          _enemyDy = -dy;
         }
       }
     }, decorative: true);
     if (!mounted) return;
     setState(() {
-      _fxActive = false;
+      _moveSpec = null;
+      _moveT = 0;
       _playerDx = _playerDy = _enemyDx = _enemyDy = 0;
     });
   }
@@ -444,16 +482,17 @@ class _BattleOverlayState extends State<BattleOverlay> {
     final damage = e.value > 0;
     await _animateFrames(FxTimings.hitFlash, (t) {
       final k = sin(pi * t);
+      final blink = (t * FxTimings.hitBlinks * 2).floor().isEven ? 0.9 : 0.0;
       if (side == Side.enemy) {
         if (damage) {
-          _enemyFlash = k;
+          _enemyFlash = blink;
           _enemyDx = t < 0.5 ? 2 : -2;
         } else {
           _enemyScale = 1 + 0.10 * k;
         }
       } else {
         if (damage) {
-          _playerFlash = k;
+          _playerFlash = blink;
           _playerDx = t < 0.5 ? 2 : -2;
         } else {
           _playerScale = 1 + 0.10 * k;
@@ -629,7 +668,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
       case EvKind.useMove:
         AudioService.instance
             .sfx(e.value > 0 ? 'sfx_attack.wav' : 'sfx_status.wav');
-        await _attackFx(e.side ?? Side.player, e.moveType, e.value);
+        await _attackFx(e);
       case EvKind.hp:
         if (e.value > 0) AudioService.instance.sfx('sfx_hit.wav');
         await _hitFlash(e);
@@ -1006,6 +1045,20 @@ class _BattleOverlayState extends State<BattleOverlay> {
                 child: IgnorePointer(
                   child: CustomPaint(
                       painter: _BurstPainter(_fxT, _fxColor, _fxCount)),
+                ),
+              ),
+            // animação do golpe (partículas por tipo)
+            if (_moveSpec != null)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: MoveFxPainter(
+                      spec: _moveSpec!,
+                      t: _moveT,
+                      from: _moveFrom,
+                      to: _moveTo,
+                    ),
+                  ),
                 ),
               ),
             // esfera

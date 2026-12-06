@@ -46,8 +46,11 @@ class BattleEvent {
   final String species;
   final String name;
   final String sprite;
+  final String anim;
   final int value; // xp%, número de balanços ou dano/cura
   final bool ok;
+  final bool self;
+  final bool drain;
   final BattleResult? result;
   final Status status;
   final StatKind? stat;
@@ -63,8 +66,11 @@ class BattleEvent {
     this.species = '',
     this.name = '',
     this.sprite = '',
+    this.anim = 'contact',
     this.value = 0,
     this.ok = false,
+    this.self = false,
+    this.drain = false,
     this.result,
     this.status = Status.none,
     this.stat,
@@ -73,7 +79,13 @@ class BattleEvent {
 
   factory BattleEvent.msg(String t) => BattleEvent._(EvKind.msg, text: t);
   factory BattleEvent.useMove(Side s, Move m) => BattleEvent._(EvKind.useMove,
-      side: s, name: m.name, value: m.power, moveType: m.type);
+      side: s,
+      name: m.name,
+      value: m.power,
+      moveType: m.type,
+      anim: m.anim,
+      self: m.targetSelf,
+      drain: m.drain > 0);
   factory BattleEvent.hp(Side s, int hp, int maxHp, {int amount = 0}) =>
       BattleEvent._(EvKind.hp, side: s, hp: hp, maxHp: maxHp, value: amount);
   factory BattleEvent.crit(Side s) => BattleEvent._(EvKind.crit, side: s);
