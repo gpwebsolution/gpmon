@@ -1,0 +1,12 @@
+{
+  "id": "npc_guia",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "Bem-vindo ao Ginásio Brisa!",
+        "O Líder Maré usa criaturas de água. Leve tipos de planta ou elétrico."
+      ]
+    }
+  ]
+}

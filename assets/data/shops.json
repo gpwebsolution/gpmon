@@ -16,6 +16,43 @@
           "price": 200
         }
       ]
+    },
+    "tm": {
+      "name": "Loja de TMs",
+      "items": [
+        {
+          "item": "item_tm01",
+          "price": 3000
+        },
+        {
+          "item": "item_tm02",
+          "price": 3000
+        },
+        {
+          "item": "item_tm03",
+          "price": 3000
+        },
+        {
+          "item": "item_tm04",
+          "price": 3000
+        },
+        {
+          "item": "item_tm05",
+          "price": 3000
+        },
+        {
+          "item": "item_tm06",
+          "price": 3000
+        },
+        {
+          "item": "item_tm07",
+          "price": 3000
+        },
+        {
+          "item": "item_tm08",
+          "price": 3000
+        }
+      ]
     }
   }
 }

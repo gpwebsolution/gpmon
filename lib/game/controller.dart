@@ -16,6 +16,7 @@ import 'models.dart';
 import 'platform_info.dart';
 import 'script/script_engine.dart';
 import 'script/scripts.dart';
+import 'tm_logic.dart';
 import 'world_game.dart';
 
 class DialogRequest {
@@ -607,13 +608,17 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   String _battleBgm(Battle b) {
     if (!b.isTrainer) return 'bgm_battle_wild';
-    if (_battleTrainerId == 'lider') return 'bgm_battle_leader';
+    if (_battleTrainerId == 'lider' || _battleTrainerId == 'lider2') {
+      return 'bgm_battle_leader';
+    }
     return 'bgm_battle_trainer';
   }
 
   String _victoryJingle(Battle b) {
     if (!b.isTrainer) return 'bgm_victory_wild';
-    if (_battleTrainerId == 'lider') return 'bgm_victory_leader';
+    if (_battleTrainerId == 'lider' || _battleTrainerId == 'lider2') {
+      return 'bgm_victory_leader';
+    }
     return 'bgm_victory_trainer';
   }
 
@@ -657,7 +662,13 @@ class GameController extends ChangeNotifier implements ScriptHost {
         }
         if (trainerId != null && trainer != null) {
           state.flags.add('beat:$trainerId');
-          if (trainerId == 'lider') state.flags.add('champion');
+          if (trainerId == 'lider') {
+            state.setBadge(0);
+            state.flags.add('champion');
+          } else if (trainerId == 'lider2') {
+            state.setBadge(1);
+            state.flags.add('champion');
+          }
           state.addMoney(trainer.strongestLevel * trainer.moneyBonus);
           if (!scripted && npc != null && npc.afterLines.isNotEmpty) {
             showDialog(npc.afterLines);
@@ -681,6 +692,24 @@ class GameController extends ChangeNotifier implements ScriptHost {
     }
 
     if (completer != null && !completer.isCompleted) completer.complete(r);
+  }
+
+  /// Ensina o golpe de um TM e consome o item apenas quando o golpe entra.
+  TmTeachResult teachTm(String tmId, Creature creature, {int? replaceSlot}) {
+    final tm = Data.tms[tmId];
+    if (tm == null) {
+      return const TmTeachResult(TmTeachStatus.invalid, 'TM desconhecida.');
+    }
+    if (state.itemCount(tm.item) <= 0) {
+      return const TmTeachResult(
+          TmTeachStatus.invalid, 'Você não tem essa TM.');
+    }
+    final result = TmLogic.teach(creature, tm.move, replaceSlot: replaceSlot);
+    if (result.learned) {
+      state.useItem(tm.item);
+      AudioService.instance.sfx('sfx_select');
+    }
+    return result;
   }
 
   // ------------------------------------------------------------ pausa

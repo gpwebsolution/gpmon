@@ -81,7 +81,13 @@
       "weight": 19.0,
       "category": "Chama",
       "description": "Seu pelo esquenta ao anoitecer; dizem que ele acende trilhas para viajantes perdidos.",
-      "evolutions": [],
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "vulcarao",
+          "level": 32
+        }
+      ],
       "learnset": [
         {
           "level": 1,
@@ -197,7 +203,13 @@
       "weight": 34.0,
       "category": "Maré",
       "description": "Carrega marés nas costas; um único passo seu pode acalmar uma tempestade no cais.",
-      "evolutions": [],
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "abissal",
+          "level": 32
+        }
+      ],
       "learnset": [
         {
           "level": 1,
@@ -313,7 +325,13 @@
       "weight": 42.0,
       "category": "Bosque",
       "description": "O tronco em suas costas abriga pequenos pássaros; ele ronrona como uma floresta inteira.",
-      "evolutions": [],
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "selval",
+          "level": 32
+        }
+      ],
       "learnset": [
         {
           "level": 1,
@@ -346,6 +364,819 @@
         "sweep": 1.1,
         "vibrato": 12,
         "dur": 0.7
+      }
+    },
+    {
+      "id": "vulcarao",
+      "name": "Vulcarão",
+      "types": [
+        "fire"
+      ],
+      "hp": 70,
+      "atk": 85,
+      "def": 70,
+      "spd": 85,
+      "special": 85,
+      "xpYield": 200,
+      "captureRate": 45,
+      "growth": "medium",
+      "height": 1.7,
+      "weight": 52.0,
+      "category": "Vulcão",
+      "description": "O vulcão em suas costas ronca antes das tempestades; dizem que ele aquece vilas inteiras no inverno.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "brasa"
+        },
+        {
+          "level": 1,
+          "move": "lanca"
+        },
+        {
+          "level": 30,
+          "move": "impulso"
+        },
+        {
+          "level": 34,
+          "move": "pancada"
+        },
+        {
+          "level": 38,
+          "move": "terremoto"
+        }
+      ],
+      "cry": {
+        "base": 130,
+        "duty": 0.5,
+        "sweep": 1.6,
+        "vibrato": 9,
+        "dur": 0.8
+      }
+    },
+    {
+      "id": "abissal",
+      "name": "Abissal",
+      "types": [
+        "water"
+      ],
+      "hp": 75,
+      "atk": 80,
+      "def": 95,
+      "spd": 65,
+      "special": 90,
+      "xpYield": 200,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.9,
+      "weight": 88.0,
+      "category": "Abismo",
+      "description": "Nada nas fossas mais fundas; a luz de sua gota ilumina cardumes perdidos há séculos.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "jato"
+        },
+        {
+          "level": 1,
+          "move": "hidro"
+        },
+        {
+          "level": 30,
+          "move": "congelar"
+        },
+        {
+          "level": 34,
+          "move": "gelo"
+        },
+        {
+          "level": 38,
+          "move": "nevasca"
+        }
+      ],
+      "cry": {
+        "base": 110,
+        "duty": 0.25,
+        "sweep": 0.8,
+        "vibrato": 7,
+        "dur": 0.85
+      }
+    },
+    {
+      "id": "selval",
+      "name": "Selval",
+      "types": [
+        "grass"
+      ],
+      "hp": 78,
+      "atk": 88,
+      "def": 80,
+      "spd": 75,
+      "special": 85,
+      "xpYield": 200,
+      "captureRate": 45,
+      "growth": "fast",
+      "height": 1.8,
+      "weight": 70.0,
+      "category": "Selva",
+      "description": "Cada passo seu faz brotar flores; os animais da floresta dormem sob sua sombra gigante.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "vinha"
+        },
+        {
+          "level": 1,
+          "move": "folha"
+        },
+        {
+          "level": 30,
+          "move": "absorver"
+        },
+        {
+          "level": 34,
+          "move": "presa"
+        },
+        {
+          "level": 38,
+          "move": "descanso"
+        }
+      ],
+      "cry": {
+        "base": 200,
+        "duty": 0.5,
+        "sweep": 1.2,
+        "vibrato": 14,
+        "dur": 0.8
+      }
+    },
+    {
+      "id": "faisca",
+      "name": "Faísca",
+      "types": [
+        "electric"
+      ],
+      "hp": 40,
+      "atk": 50,
+      "def": 40,
+      "spd": 70,
+      "special": 55,
+      "xpYield": 64,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 5.0,
+      "category": "Faísca",
+      "description": "Guarda uma centelha na cauda; quando corre, deixa um rastro de luz que dura uma noite.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "trovoso",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "centelha"
+        },
+        {
+          "level": 6,
+          "move": "rapido"
+        },
+        {
+          "level": 10,
+          "move": "choque"
+        },
+        {
+          "level": 14,
+          "move": "agilidade"
+        }
+      ],
+      "cry": {
+        "base": 520,
+        "duty": 0.125,
+        "sweep": 1.5,
+        "vibrato": 22,
+        "dur": 0.5
+      }
+    },
+    {
+      "id": "trovoso",
+      "name": "Trovoso",
+      "types": [
+        "electric"
+      ],
+      "hp": 60,
+      "atk": 70,
+      "def": 60,
+      "spd": 85,
+      "special": 75,
+      "xpYield": 142,
+      "captureRate": 90,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 18.0,
+      "category": "Trovão",
+      "description": "Seu pelo eriçado captura raios; ele avisa a tempestade com um estalo antes de chover.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "tempestral",
+          "level": 30
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "centelha"
+        },
+        {
+          "level": 1,
+          "move": "choque"
+        },
+        {
+          "level": 16,
+          "move": "rapido"
+        },
+        {
+          "level": 22,
+          "move": "trovao"
+        },
+        {
+          "level": 28,
+          "move": "agilidade"
+        }
+      ],
+      "cry": {
+        "base": 360,
+        "duty": 0.25,
+        "sweep": 1.4,
+        "vibrato": 16,
+        "dur": 0.65
+      }
+    },
+    {
+      "id": "tempestral",
+      "name": "Tempestral",
+      "types": [
+        "electric",
+        "flying"
+      ],
+      "hp": 75,
+      "atk": 85,
+      "def": 70,
+      "spd": 100,
+      "special": 95,
+      "xpYield": 205,
+      "captureRate": 45,
+      "growth": "medium",
+      "height": 1.6,
+      "weight": 40.0,
+      "category": "Tempestade",
+      "description": "Voa dentro das nuvens de tempestade; seus gritos viram trovões e suas asas, relâmpagos.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "centelha"
+        },
+        {
+          "level": 1,
+          "move": "choque"
+        },
+        {
+          "level": 1,
+          "move": "ventania"
+        },
+        {
+          "level": 30,
+          "move": "trovao"
+        },
+        {
+          "level": 34,
+          "move": "bico"
+        },
+        {
+          "level": 38,
+          "move": "agilidade"
+        }
+      ],
+      "cry": {
+        "base": 280,
+        "duty": 0.5,
+        "sweep": 1.5,
+        "vibrato": 12,
+        "dur": 0.8
+      }
+    },
+    {
+      "id": "pedrita",
+      "name": "Pedrita",
+      "types": [
+        "rock"
+      ],
+      "hp": 52,
+      "atk": 62,
+      "def": 80,
+      "spd": 25,
+      "special": 35,
+      "xpYield": 66,
+      "captureRate": 190,
+      "growth": "slow",
+      "height": 0.5,
+      "weight": 40.0,
+      "category": "Pedrinha",
+      "description": "Rola morro abaixo sem parar; quanto mais alto o morro, mais forte fica sua casca.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "rochedo",
+          "level": 18
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "cristal"
+        },
+        {
+          "level": 8,
+          "move": "areia"
+        },
+        {
+          "level": 14,
+          "move": "pancada"
+        }
+      ],
+      "cry": {
+        "base": 190,
+        "duty": 0.5,
+        "sweep": 0.8,
+        "vibrato": 9,
+        "dur": 0.5
+      }
+    },
+    {
+      "id": "rochedo",
+      "name": "Rochedo",
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "hp": 70,
+      "atk": 82,
+      "def": 105,
+      "spd": 30,
+      "special": 45,
+      "xpYield": 150,
+      "captureRate": 90,
+      "growth": "slow",
+      "height": 1.2,
+      "weight": 120.0,
+      "category": "Rocha",
+      "description": "Dorme encostado em montanhas; ao acordar, seu corpo já está coberto de musgo e penas.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "colosso",
+          "level": 34
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "cristal"
+        },
+        {
+          "level": 1,
+          "move": "areia"
+        },
+        {
+          "level": 18,
+          "move": "terremoto"
+        },
+        {
+          "level": 24,
+          "move": "pancada"
+        }
+      ],
+      "cry": {
+        "base": 140,
+        "duty": 0.25,
+        "sweep": 0.7,
+        "vibrato": 6,
+        "dur": 0.7
+      }
+    },
+    {
+      "id": "colosso",
+      "name": "Colosso",
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "hp": 95,
+      "atk": 105,
+      "def": 130,
+      "spd": 35,
+      "special": 55,
+      "xpYield": 210,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 2.2,
+      "weight": 260.0,
+      "category": "Colosso",
+      "description": "Seu passo abre vales; por onde passa, deixa trilhas que viram caminhos para viajantes.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "cristal"
+        },
+        {
+          "level": 1,
+          "move": "terremoto"
+        },
+        {
+          "level": 30,
+          "move": "pancada"
+        },
+        {
+          "level": 34,
+          "move": "soco"
+        },
+        {
+          "level": 38,
+          "move": "descanso"
+        }
+      ],
+      "cry": {
+        "base": 100,
+        "duty": 0.5,
+        "sweep": 0.6,
+        "vibrato": 5,
+        "dur": 0.9
+      }
+    },
+    {
+      "id": "pipiu",
+      "name": "Pipiu",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "hp": 45,
+      "atk": 45,
+      "def": 40,
+      "spd": 65,
+      "special": 40,
+      "xpYield": 60,
+      "captureRate": 220,
+      "growth": "fast",
+      "height": 0.3,
+      "weight": 2.5,
+      "category": "Passarinho",
+      "description": "Canta para chamar o sol; se o dia amanhece nublado, ele canta até o céu abrir.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "gavio",
+          "level": 18
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "ventania"
+        },
+        {
+          "level": 6,
+          "move": "rapido"
+        },
+        {
+          "level": 10,
+          "move": "bico"
+        },
+        {
+          "level": 14,
+          "move": "poeira"
+        }
+      ],
+      "cry": {
+        "base": 600,
+        "duty": 0.125,
+        "sweep": 1.3,
+        "vibrato": 20,
+        "dur": 0.45
+      }
+    },
+    {
+      "id": "gavio",
+      "name": "Gavião",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "hp": 62,
+      "atk": 72,
+      "def": 55,
+      "spd": 88,
+      "special": 50,
+      "xpYield": 145,
+      "captureRate": 90,
+      "growth": "fast",
+      "height": 0.9,
+      "weight": 16.0,
+      "category": "Ave",
+      "description": "Enxerga uma criatura a quilômetros; desce em espiral sem fazer barulho antes do bote.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "ventor",
+          "level": 34
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "ventania"
+        },
+        {
+          "level": 1,
+          "move": "bico"
+        },
+        {
+          "level": 18,
+          "move": "rapido"
+        },
+        {
+          "level": 24,
+          "move": "areia"
+        },
+        {
+          "level": 28,
+          "move": "agilidade"
+        }
+      ],
+      "cry": {
+        "base": 450,
+        "duty": 0.25,
+        "sweep": 1.2,
+        "vibrato": 15,
+        "dur": 0.6
+      }
+    },
+    {
+      "id": "ventor",
+      "name": "Ventor",
+      "types": [
+        "flying"
+      ],
+      "hp": 80,
+      "atk": 90,
+      "def": 70,
+      "spd": 105,
+      "special": 65,
+      "xpYield": 205,
+      "captureRate": 45,
+      "growth": "fast",
+      "height": 1.7,
+      "weight": 38.0,
+      "category": "Vendaval",
+      "description": "Suas asas cortam o ar como lâminas; uma batida forte é capaz de virar pequenas canoas.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "ventania"
+        },
+        {
+          "level": 1,
+          "move": "bico"
+        },
+        {
+          "level": 30,
+          "move": "agilidade"
+        },
+        {
+          "level": 34,
+          "move": "chute"
+        },
+        {
+          "level": 38,
+          "move": "sombra"
+        }
+      ],
+      "cry": {
+        "base": 320,
+        "duty": 0.5,
+        "sweep": 1.4,
+        "vibrato": 11,
+        "dur": 0.8
+      }
+    },
+    {
+      "id": "floco",
+      "name": "Floco",
+      "types": [
+        "ice"
+      ],
+      "hp": 48,
+      "atk": 48,
+      "def": 55,
+      "spd": 45,
+      "special": 65,
+      "xpYield": 63,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 6.0,
+      "category": "Floco",
+      "description": "Flutua sem tocar o chão; onde pousa, deixa um pequeno círculo de gelo que não derrete.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "geada",
+          "level": 18
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "congelar"
+        },
+        {
+          "level": 8,
+          "move": "gelo"
+        },
+        {
+          "level": 14,
+          "move": "encolher"
+        },
+        {
+          "level": 18,
+          "move": "nevasca"
+        }
+      ],
+      "cry": {
+        "base": 640,
+        "duty": 0.125,
+        "sweep": 1.2,
+        "vibrato": 24,
+        "dur": 0.5
+      }
+    },
+    {
+      "id": "geada",
+      "name": "Geada",
+      "types": [
+        "ice"
+      ],
+      "hp": 70,
+      "atk": 65,
+      "def": 75,
+      "spd": 55,
+      "special": 95,
+      "xpYield": 150,
+      "captureRate": 90,
+      "growth": "medium",
+      "height": 1.1,
+      "weight": 30.0,
+      "category": "Geada",
+      "description": "Sopra cristais de gelo que brilham como estrelas; seu hálito congela rios em uma noite.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "avalanche",
+          "level": 34
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "congelar"
+        },
+        {
+          "level": 1,
+          "move": "gelo"
+        },
+        {
+          "level": 18,
+          "move": "nevasca"
+        },
+        {
+          "level": 24,
+          "move": "encolher"
+        },
+        {
+          "level": 28,
+          "move": "psico"
+        }
+      ],
+      "cry": {
+        "base": 500,
+        "duty": 0.25,
+        "sweep": 1.1,
+        "vibrato": 18,
+        "dur": 0.7
+      }
+    },
+    {
+      "id": "avalanche",
+      "name": "Avalanche",
+      "types": [
+        "ice",
+        "rock"
+      ],
+      "hp": 90,
+      "atk": 85,
+      "def": 100,
+      "spd": 45,
+      "special": 100,
+      "xpYield": 210,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.9,
+      "weight": 180.0,
+      "category": "Avalanche",
+      "description": "Carrega uma montanha de gelo nas costas; quando ruge, as encostas inteiras descem com ele.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "nevasca"
+        },
+        {
+          "level": 1,
+          "move": "gelo"
+        },
+        {
+          "level": 30,
+          "move": "terremoto"
+        },
+        {
+          "level": 34,
+          "move": "cristal"
+        },
+        {
+          "level": 38,
+          "move": "descanso"
+        }
+      ],
+      "cry": {
+        "base": 120,
+        "duty": 0.5,
+        "sweep": 0.9,
+        "vibrato": 7,
+        "dur": 0.9
       }
     }
   ]

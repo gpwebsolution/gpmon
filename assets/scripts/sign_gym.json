@@ -1,0 +1,11 @@
+{
+  "id": "sign_gym",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "GINÁSIO BRISA - Líder Maré. Vença para conquistar a Insígnia Onda."
+      ]
+    }
+  ]
+}

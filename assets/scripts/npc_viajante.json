@@ -1,0 +1,12 @@
+{
+  "id": "npc_viajante",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "Dizem que o Líder Maré treina no ginásio da Cidade Brisa.",
+        "Uma TM bem escolhida muda tudo."
+      ]
+    }
+  ]
+}

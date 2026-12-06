@@ -1,0 +1,52 @@
+/// Ensino de golpes por Máquina Técnica (TM).
+library;
+
+import 'data.dart';
+import 'models.dart';
+
+enum TmTeachStatus { taught, replaced, alreadyKnown, needsSlot, invalid }
+
+class TmTeachResult {
+  final TmTeachStatus status;
+  final String message;
+  final String? moveId;
+  const TmTeachResult(this.status, this.message, [this.moveId]);
+
+  bool get learned =>
+      status == TmTeachStatus.taught || status == TmTeachStatus.replaced;
+}
+
+/// Regras puras de aprendizado: sem itens, save ou UI.
+class TmLogic {
+  static TmTeachResult teach(
+    Creature creature,
+    String moveId, {
+    int? replaceSlot,
+  }) {
+    final move = Data.moves[moveId];
+    if (move == null) {
+      return const TmTeachResult(TmTeachStatus.invalid, 'Golpe desconhecido.');
+    }
+    if (creature.moves.any((slot) => slot.id == moveId)) {
+      return TmTeachResult(TmTeachStatus.alreadyKnown,
+          '${creature.name} já conhece ${move.name}.', moveId);
+    }
+    if (creature.moves.length < 4) {
+      creature.moves.add(MoveSlot(moveId, move.pp));
+      return TmTeachResult(TmTeachStatus.taught,
+          '${creature.name} aprendeu ${move.name}!', moveId);
+    }
+    if (replaceSlot == null ||
+        replaceSlot < 0 ||
+        replaceSlot >= creature.moves.length) {
+      return TmTeachResult(
+          TmTeachStatus.needsSlot, 'Escolha um golpe para esquecer.', moveId);
+    }
+    final old = creature.moves[replaceSlot];
+    creature.moves[replaceSlot] = MoveSlot(moveId, move.pp);
+    return TmTeachResult(
+        TmTeachStatus.replaced,
+        '${creature.name} esqueceu ${old.move.name} e aprendeu ${move.name}!',
+        moveId);
+  }
+}

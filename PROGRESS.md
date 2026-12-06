@@ -1,5 +1,16 @@
 # GPMON — Progresso
 
+## F12 — T5: conteúdo, Rotas 2 e ginásio (concluída)
+
+- **O que fez**: 21 espécies (7 linhas com terceira evolução), 45 golpes
+  todos com animação própria, 8 TMs compráveis e ensináveis pelo menu
+  (substituindo golpe quando o time está cheio), Rota 2, Cidade Brisa e
+  Ginásio Brisa com dois líderes, treinadores eventuais, encontros e scripts.
+  Sprites e cries novos gerados por `tools/`.
+- **Teste**: `test/content_t5_test.dart` e `test/tm_logic_test.dart`;
+  151 testes verdes; `flutter analyze` limpo; áudio em 6,6 MB.
+- **Pendência**: nenhuma; segue T6 (final, plataformas, CI e documentação).
+
 ## F12 — T4: fade real e warps por frames (concluída)
 
 - **O que fez**: `lib/ui/fx/fade.dart` com `FadeTimeline` no `FrameClock`

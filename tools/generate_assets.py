@@ -430,7 +430,7 @@ def creature(kind, body, belly, accent, dark, stage, back):
                 b.ell(9, 14, 22, 28, accent)
                 b.ell(12, 16, 19, 25, belly)
 
-    else:  # grass
+    elif kind == 'grass':
         if big:
             b.poly([(16, 3), (8, 0), (12, 10)], accent)
             b.poly([(16, 3), (24, 0), (20, 10)], accent)
@@ -442,6 +442,45 @@ def creature(kind, body, belly, accent, dark, stage, back):
         if back:
             b.ell(11, 12, 21, 23, accent)
             b.ell(13, 14, 19, 20, belly)
+
+    elif kind == 'electric':
+        b.poly([(15, 1), (11, 7), (15, 6), (13, 12), (20, 4), (16, 5), (19, 0)],
+               accent)
+        b.px(15, 5, '#fff8b0')
+        if back:
+            b.rect(12, 16, 14, 26, accent)
+            b.rect(18, 16, 20, 26, accent)
+
+    elif kind == 'rock':
+        b.poly([(8, 6), (4, 10), (9, 13)], accent)
+        b.poly([(24, 6), (28, 10), (23, 13)], accent)
+        if big:
+            b.poly([(5, 16), (1, 22), (7, 26)], dark)
+            b.poly([(27, 16), (31, 22), (25, 26)], dark)
+            b.rect(13, 12, 19, 13, dark)
+
+    elif kind == 'ice':
+        b.poly([(16, 0), (12, 5), (16, 8)], accent)
+        b.poly([(16, 0), (20, 5), (16, 8)], '#e8ffff')
+        if big:
+            b.poly([(6, 8), (2, 3), (9, 14)], accent)
+            b.poly([(26, 8), (30, 3), (23, 14)], accent)
+        if back:
+            b.poly([(12, 14), (16, 24), (20, 14)], accent)
+
+    elif kind == 'flying':
+        b.poly([(9, 9), (0, 5), (8, 16)], accent)
+        b.poly([(23, 9), (32, 5), (24, 16)], accent)
+        b.poly([(17, 12), (23, 14), (17, 15)], '#e0a020')
+        if back:
+            b.poly([(10, 12), (3, 20), (12, 22)], accent)
+            b.poly([(22, 12), (29, 20), (20, 22)], accent)
+
+    else:  # normal
+        b.poly([(10, 5), (7, 0), (14, 5)], body)
+        b.poly([(22, 5), (25, 0), (18, 5)], body)
+        b.poly([(10, 4), (9, 1), (13, 4)], accent)
+        b.poly([(22, 4), (23, 1), (19, 4)], accent)
 
     # ---- contorno
     im, b = outlined(im)
@@ -456,8 +495,10 @@ def creature(kind, body, belly, accent, dark, stage, back):
         else:
             if kind == 'water':
                 b.rect(15, 14, 17, 14, '#102060')
-            else:
+            elif kind == 'grass':
                 b.rect(15, 14, 17, 14, '#1a4a1a')
+            else:
+                b.rect(15, 14, 17, 14, '#403020')
 
     # ---- detalhes internos
     if kind == 'water':
@@ -480,12 +521,27 @@ def creature(kind, body, belly, accent, dark, stage, back):
 
 
 CREATURES = [
-    ('brasito',   'fire',  '#f08030', '#f8d078', '#e03020', '#a04010', 1),
-    ('chamarao',  'fire',  '#e05020', '#f8c060', '#ffb020', '#8a2008', 2),
-    ('gotinha',   'water', '#4890f0', '#a8d8f8', '#2050c0', '#183070', 1),
-    ('marezao',   'water', '#3060d0', '#90c0f0', '#40d0e0', '#142452', 2),
-    ('folhinha',  'grass', '#58b848', '#d0f0a0', '#30a030', '#205820', 1),
-    ('florestao', 'grass', '#389038', '#b8e080', '#e05080', '#104818', 2),
+    ('brasito',    'fire',     '#f08030', '#f8d078', '#e03020', '#a04010', 1),
+    ('chamarao',   'fire',     '#e05020', '#f8c060', '#ffb020', '#8a2008', 2),
+    ('vulcarao',   'fire',     '#c83810', '#f8a040', '#ffd040', '#701800', 2),
+    ('gotinha',    'water',    '#4890f0', '#a8d8f8', '#2050c0', '#183070', 1),
+    ('marezao',    'water',    '#3060d0', '#90c0f0', '#40d0e0', '#142452', 2),
+    ('abissal',    'water',    '#2048a8', '#70a8e8', '#30c8d8', '#0c1c48', 2),
+    ('folhinha',   'grass',    '#58b848', '#d0f0a0', '#30a030', '#205820', 1),
+    ('florestao',  'grass',    '#389038', '#b8e080', '#e05080', '#104818', 2),
+    ('selval',     'grass',    '#287828', '#a8d870', '#f078a0', '#083810', 2),
+    ('faisca',     'electric', '#f8d030', '#fff0a0', '#e0a000', '#a07000', 1),
+    ('trovoso',    'electric', '#e0b020', '#fff0c0', '#f0e040', '#8a6000', 2),
+    ('tempestral', 'electric', '#e8c030', '#fff8d0', '#70d0f0', '#806000', 2),
+    ('pedrita',    'rock',     '#a89070', '#d0b898', '#807058', '#605040', 1),
+    ('rochedo',    'rock',     '#908070', '#c8b8a0', '#706050', '#504030', 2),
+    ('colosso',    'rock',     '#7a7058', '#b8a888', '#605040', '#403828', 2),
+    ('pipiu',      'normal',   '#c8a878', '#f0e0c0', '#a07850', '#806040', 1),
+    ('gavio',      'normal',   '#a08060', '#d8c0a0', '#704820', '#604030', 2),
+    ('ventor',     'flying',   '#b8a8d8', '#e8e0f8', '#8060b0', '#605080', 2),
+    ('floco',      'ice',      '#90d8e8', '#d8f8ff', '#50a8c8', '#307890', 1),
+    ('geada',      'ice',      '#70b8d8', '#c8f0ff', '#4090b8', '#285878', 2),
+    ('avalanche',  'ice',      '#5090b0', '#a8d8e8', '#306880', '#204858', 2),
 ]
 for cid, kind, body, belly, acc, dark, stage in CREATURES:
     for back in (False, True):

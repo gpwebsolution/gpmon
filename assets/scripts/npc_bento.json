@@ -1,0 +1,30 @@
+{
+  "id": "npc_bento",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:bento",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Boa batalha! A cidade fica logo ao norte."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "A Rota 2 não é para iniciantes!",
+            "Mostre o que aprendeu!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "bento"
+        }
+      ]
+    }
+  ]
+}

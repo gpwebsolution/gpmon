@@ -13,6 +13,16 @@ TILE = {
 }
 SOLID = set('~TWR S=Bb'.replace(' ', ''))
 
+
+def grid(width, height, fill='.', border='T', features=None):
+    """Monta um mapa retangular com borda e recursos pontuais."""
+    g = [[border if x in (0, width - 1) or y in (0, height - 1) else fill
+          for x in range(width)] for y in range(height)]
+    for (x, y), ch in (features or {}).items():
+        g[y][x] = ch
+    return [''.join(row) for row in g]
+
+
 MAPS = {
     'village': {
         'name': 'Vila Origem',
@@ -120,7 +130,7 @@ MAPS = {
         'encounterRate': 41,
         'encounterId': 'route1',
         'rows': [
-            'TTTTTTTTTTTTTTTTTTTT',
+            'TTTTTTTTT..TTTTTTTTT',
             'T,,,,....__....,,,,T',
             'T,,,,....__....,,,,T',
             'T..,,....__....,,..T',
@@ -144,6 +154,8 @@ MAPS = {
         'warps': [
             (9, 19, 'village', 9, 1, 'down', None, None),
             (10, 19, 'village', 10, 1, 'down', None, None),
+            (9, 0, 'route2', 9, 18, 'up', None, None),
+            (10, 0, 'route2', 10, 18, 'up', None, None),
         ],
         'signs': [
             (7, 17, 'ROTA 1 - Cuidado com a grama alta! Criaturas selvagens à vista.', 'sign_route1'),
@@ -152,6 +164,83 @@ MAPS = {
             ('rival', 9, 10, 'down', 'rival', 'trainer', 'npc_rival', 'rival', 3, 'Rival Davi'),
             ('caio', 4, 8, 'right', 'trainer', 'trainer', 'npc_caio', 'caio', 4, 'Treinador Caio'),
             ('lider', 9, 2, 'down', 'prof', 'trainer', 'npc_lider', 'lider', 4, 'Líder Rocha'),
+        ],
+    },
+    'route2': {
+        'name': 'Rota 2',
+        'bgm': 'bgm_route.wav',
+        'wildPool': ['faisca', 'pipiu', 'pedrita', 'floco'],
+        'wildMin': 5,
+        'wildMax': 8,
+        'encounterRate': 43,
+        'encounterId': 'route2',
+        'rows': grid(20, 20, features={
+            (9, 0): '.', (10, 0): '.', (9, 19): '.', (10, 19): '.',
+            **{(x, y): ',' for x in (9, 10) for y in range(1, 19)},
+            **{(x, y): ',' for x in range(2, 8) for y in range(3, 8)},
+            **{(x, y): ',' for x in range(12, 18) for y in range(8, 14)},
+            **{(x, y): ',' for x in range(2, 7) for y in range(12, 17)},
+            **{(x, y): '~' for x in range(3, 7) for y in range(12, 16)},
+            **{(x, y): 'T' for x in range(13, 18) for y in range(3, 7)},
+            (5, 9): '*', (16, 15): '*', (4, 17): '*',
+        }),
+        'warps': [
+            (9, 19, 'route1', 9, 1, 'down', None, None),
+            (10, 19, 'route1', 10, 1, 'down', None, None),
+            (9, 0, 'town2', 10, 17, 'up', None, None),
+            (10, 0, 'town2', 11, 17, 'up', None, None),
+        ],
+        'signs': [
+            (5, 10, 'ROTA 2 - Grama alta e treinadores experientes. Siga ao norte para a cidade.', 'sign_route2'),
+        ],
+        'npcs': [
+            ('bento', 7, 10, 'down', 'trainer', 'trainer', 'npc_bento', 'bento', 3, 'Treinador Bento'),
+            ('viajante', 14, 14, 'left', 'villager', 'talk', 'npc_viajante', None, 0, 'Viajante'),
+        ],
+    },
+    'town2': {
+        'name': 'Cidade Brisa',
+        'bgm': 'bgm_world.wav',
+        'rows': grid(22, 18, features={
+            (10, 17): '.', (11, 17): '.',
+            **{(x, y): '.' for x in (10, 11) for y in range(8, 17)},
+            **{(x, y): '.' for x in range(2, 20) for y in (9, 10)},
+            **{(x, y): 'W' for x in range(14, 20) for y in range(3, 7)},
+            (16, 6): 'D', (16, 7): '.',
+            **{(x, y): 'T' for x in range(2, 6) for y in range(3, 7)},
+            **{(x, y): 'T' for x in range(18, 21) for y in range(12, 16)},
+            (3, 14): '*', (18, 14): '*', (12, 11): '*',
+        }),
+        'warps': [
+            (10, 17, 'route2', 9, 1, 'down', None, None),
+            (11, 17, 'route2', 10, 1, 'down', None, None),
+            (16, 6, 'gym', 4, 10, 'up', None, None),
+        ],
+        'signs': [
+            (9, 12, 'CIDADE BRISA - O ginásio fica a leste. TMs à venda na praça.', 'sign_town2'),
+        ],
+        'npcs': [
+            ('loja_tm', 7, 9, 'down', 'villager', 'shop', None, None, 0, 'Vendedor de TMs', 'tm'),
+            ('morador2', 4, 10, 'right', 'villager', 'talk', 'npc_morador2', None, 0, 'Morador'),
+            ('guia', 16, 8, 'down', 'villager', 'talk', 'npc_guia', None, 0, 'Guia do Ginásio'),
+        ],
+    },
+    'gym': {
+        'name': 'Ginásio Brisa',
+        'bgm': 'bgm_battle_leader.wav',
+        'rows': grid(9, 12, fill='.', border='W', features={
+            (4, 11): 'D',
+            (2, 4): 'R', (6, 4): 'R', (2, 8): 'R', (6, 8): 'R',
+        }),
+        'warps': [
+            (4, 11, 'town2', 16, 7, 'down', None, None),
+        ],
+        'signs': [
+            (1, 10, 'GINÁSIO BRISA - Líder Maré. Vença para conquistar a Insígnia Onda.', 'sign_gym'),
+        ],
+        'npcs': [
+            ('lider2', 4, 2, 'down', 'trainer', 'trainer', 'npc_lider2', 'lider2', 4, 'Líder Maré'),
+            ('gym1', 4, 7, 'down', 'trainer', 'trainer', 'npc_gym1', 'gym1', 3, 'Treinador Nilo'),
         ],
     },
 }

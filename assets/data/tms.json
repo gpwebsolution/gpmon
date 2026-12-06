@@ -1,3 +1,44 @@
 {
-  "tms": []
+  "tms": [
+    {
+      "id": "tm01",
+      "move": "terremoto",
+      "item": "item_tm01"
+    },
+    {
+      "id": "tm02",
+      "move": "trovao",
+      "item": "item_tm02"
+    },
+    {
+      "id": "tm03",
+      "move": "nevasca",
+      "item": "item_tm03"
+    },
+    {
+      "id": "tm04",
+      "move": "psico",
+      "item": "item_tm04"
+    },
+    {
+      "id": "tm05",
+      "move": "soco",
+      "item": "item_tm05"
+    },
+    {
+      "id": "tm06",
+      "move": "sombra",
+      "item": "item_tm06"
+    },
+    {
+      "id": "tm07",
+      "move": "dracosopro",
+      "item": "item_tm07"
+    },
+    {
+      "id": "tm08",
+      "move": "chute",
+      "item": "item_tm08"
+    }
+  ]
 }

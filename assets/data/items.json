@@ -80,6 +80,102 @@
       "pocket": "key",
       "price": 0,
       "effect": {}
+    },
+    {
+      "id": "item_tm01",
+      "name": "TM01 Terremoto",
+      "desc": "Ensina o golpe Terremoto a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm01"
+      }
+    },
+    {
+      "id": "item_tm02",
+      "name": "TM02 Trovão",
+      "desc": "Ensina o golpe Trovão a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm02"
+      }
+    },
+    {
+      "id": "item_tm03",
+      "name": "TM03 Nevasca",
+      "desc": "Ensina o golpe Nevasca a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm03"
+      }
+    },
+    {
+      "id": "item_tm04",
+      "name": "TM04 Psico",
+      "desc": "Ensina o golpe Psico a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm04"
+      }
+    },
+    {
+      "id": "item_tm05",
+      "name": "TM05 Soco",
+      "desc": "Ensina o golpe Soco a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm05"
+      }
+    },
+    {
+      "id": "item_tm06",
+      "name": "TM06 Sombra",
+      "desc": "Ensina o golpe Sombra a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm06"
+      }
+    },
+    {
+      "id": "item_tm07",
+      "name": "TM07 Sopro do Dragão",
+      "desc": "Ensina o golpe Sopro do Dragão a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm07"
+      }
+    },
+    {
+      "id": "item_tm08",
+      "name": "TM08 Chute",
+      "desc": "Ensina o golpe Chute a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm08"
+      }
     }
   ]
 }

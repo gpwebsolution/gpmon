@@ -3,16 +3,119 @@
     "route1": {
       "rate": 41,
       "slots": [
-        {"species": "folhinha", "min": 3, "max": 4, "weight": 51},
-        {"species": "folhinha", "min": 4, "max": 5, "weight": 51},
-        {"species": "gotinha", "min": 3, "max": 4, "weight": 39},
-        {"species": "gotinha", "min": 4, "max": 5, "weight": 25},
-        {"species": "brasito", "min": 3, "max": 4, "weight": 25},
-        {"species": "folhinha", "min": 5, "max": 5, "weight": 25},
-        {"species": "gotinha", "min": 5, "max": 5, "weight": 13},
-        {"species": "brasito", "min": 4, "max": 5, "weight": 13},
-        {"species": "brasito", "min": 5, "max": 5, "weight": 11},
-        {"species": "folhinha", "min": 5, "max": 5, "weight": 3}
+        {
+          "species": "folhinha",
+          "min": 3,
+          "max": 4,
+          "weight": 51
+        },
+        {
+          "species": "folhinha",
+          "min": 4,
+          "max": 5,
+          "weight": 51
+        },
+        {
+          "species": "gotinha",
+          "min": 3,
+          "max": 4,
+          "weight": 39
+        },
+        {
+          "species": "gotinha",
+          "min": 4,
+          "max": 5,
+          "weight": 25
+        },
+        {
+          "species": "brasito",
+          "min": 3,
+          "max": 4,
+          "weight": 25
+        },
+        {
+          "species": "folhinha",
+          "min": 5,
+          "max": 5,
+          "weight": 25
+        },
+        {
+          "species": "gotinha",
+          "min": 5,
+          "max": 5,
+          "weight": 13
+        },
+        {
+          "species": "brasito",
+          "min": 4,
+          "max": 5,
+          "weight": 13
+        },
+        {
+          "species": "brasito",
+          "min": 5,
+          "max": 5,
+          "weight": 11
+        },
+        {
+          "species": "folhinha",
+          "min": 5,
+          "max": 5,
+          "weight": 3
+        }
+      ]
+    },
+    "route2": {
+      "rate": 43,
+      "slots": [
+        {
+          "species": "faisca",
+          "min": 5,
+          "max": 7,
+          "weight": 35
+        },
+        {
+          "species": "pipiu",
+          "min": 5,
+          "max": 7,
+          "weight": 35
+        },
+        {
+          "species": "pedrita",
+          "min": 5,
+          "max": 7,
+          "weight": 28
+        },
+        {
+          "species": "floco",
+          "min": 5,
+          "max": 8,
+          "weight": 22
+        },
+        {
+          "species": "folhinha",
+          "min": 6,
+          "max": 8,
+          "weight": 18
+        },
+        {
+          "species": "gotinha",
+          "min": 6,
+          "max": 8,
+          "weight": 18
+        },
+        {
+          "species": "brasito",
+          "min": 6,
+          "max": 8,
+          "weight": 14
+        },
+        {
+          "species": "faisca",
+          "min": 7,
+          "max": 8,
+          "weight": 10
+        }
       ]
     }
   }

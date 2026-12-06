@@ -1,0 +1,30 @@
+{
+  "id": "npc_gym1",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:gym1",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "O Líder Maré está esperando no fundo."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Pedras não se movem, mas eu sim!",
+            "Prepare-se!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "gym1"
+        }
+      ]
+    }
+  ]
+}

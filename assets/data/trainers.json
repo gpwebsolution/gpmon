@@ -7,9 +7,20 @@
       "sprite": "trainer_rival",
       "sight": 3,
       "moneyBonus": 30,
-      "lines": ["Ei! Eu sou o Davi, seu rival!", "Vamos ver quem é o melhor treinador!"],
-      "afterLines": ["Perdi... Você é forte!", "Vou treinar bastante e voltar mais forte!"],
-      "team": [{"species": "rivalStarter", "level": 5}]
+      "lines": [
+        "Ei! Eu sou o Davi, seu rival!",
+        "Vamos ver quem é o melhor treinador!"
+      ],
+      "afterLines": [
+        "Perdi... Você é forte!",
+        "Vou treinar bastante e voltar mais forte!"
+      ],
+      "team": [
+        {
+          "species": "rivalStarter",
+          "level": 5
+        }
+      ]
     },
     {
       "id": "caio",
@@ -18,9 +29,23 @@
       "sprite": "trainer_youngster",
       "sight": 4,
       "moneyBonus": 20,
-      "lines": ["Seus olhos cruzaram com os meus!", "Agora você vai ter que lutar!"],
-      "afterLines": ["Nossa! Você me derrotou!"],
-      "team": [{"species": "folhinha", "level": 4}, {"species": "gotinha", "level": 4}]
+      "lines": [
+        "Seus olhos cruzaram com os meus!",
+        "Agora você vai ter que lutar!"
+      ],
+      "afterLines": [
+        "Nossa! Você me derrotou!"
+      ],
+      "team": [
+        {
+          "species": "folhinha",
+          "level": 4
+        },
+        {
+          "species": "gotinha",
+          "level": 4
+        }
+      ]
     },
     {
       "id": "lider",
@@ -29,9 +54,108 @@
       "sprite": "trainer_leader_rock",
       "sight": 4,
       "moneyBonus": 50,
-      "lines": ["Eu sou o Líder Rocha, guardião da Rota 1!", "Mostre a força da sua equipe!"],
-      "afterLines": ["Incrível! Você venceu o desafio da Rota 1!", "PARABÉNS! Você é um verdadeiro Mestre GPMON!"],
-      "team": [{"species": "folhinha", "level": 7}, {"species": "gotinha", "level": 8}]
+      "lines": [
+        "Eu sou o Líder Rocha, guardião da Rota 1!",
+        "Mostre a força da sua equipe!"
+      ],
+      "afterLines": [
+        "Incrível! Você venceu o desafio da Rota 1!",
+        "Leve a Insígnia Rocha e siga para a Cidade Brisa!"
+      ],
+      "team": [
+        {
+          "species": "pedrita",
+          "level": 7
+        },
+        {
+          "species": "rochedo",
+          "level": 9
+        }
+      ]
+    },
+    {
+      "id": "bento",
+      "name": "Treinador Bento",
+      "class": "Colegial",
+      "sprite": "trainer_class_youngster",
+      "sight": 3,
+      "moneyBonus": 24,
+      "lines": [
+        "A Rota 2 não é para iniciantes!",
+        "Mostre o que aprendeu!"
+      ],
+      "afterLines": [
+        "Boa batalha! A cidade fica logo ao norte."
+      ],
+      "team": [
+        {
+          "species": "faisca",
+          "level": 7
+        },
+        {
+          "species": "pipiu",
+          "level": 7
+        },
+        {
+          "species": "pedrita",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "id": "gym1",
+      "name": "Treinador Nilo",
+      "class": "Montanhista",
+      "sprite": "trainer_class_hiker",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Pedras não se movem, mas eu sim!",
+        "Prepare-se!"
+      ],
+      "afterLines": [
+        "O Líder Maré está esperando no fundo."
+      ],
+      "team": [
+        {
+          "species": "pedrita",
+          "level": 8
+        },
+        {
+          "species": "floco",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "id": "lider2",
+      "name": "Líder Maré",
+      "class": "Líder",
+      "sprite": "trainer_leader_water",
+      "sight": 4,
+      "moneyBonus": 60,
+      "lines": [
+        "Eu sou a Líder Maré, guardiã do Ginásio Brisa!",
+        "A maré não perdoa quem hesita!"
+      ],
+      "afterLines": [
+        "A correnteza virou... Você venceu!",
+        "Receba a Insígnia Onda. O mar é seu aliado agora."
+      ],
+      "team": [
+        {
+          "species": "gotinha",
+          "level": 10
+        },
+        {
+          "species": "marezao",
+          "level": 12
+        },
+        {
+          "species": "abissal",
+          "level": 14
+        }
+      ]
     }
   ]
 }

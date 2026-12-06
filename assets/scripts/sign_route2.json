@@ -1,0 +1,11 @@
+{
+  "id": "sign_route2",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "ROTA 2 - Grama alta e treinadores experientes. Siga ao norte para a cidade."
+      ]
+    }
+  ]
+}

@@ -8,9 +8,10 @@ import '../game/data.dart';
 import '../game/input.dart';
 import '../game/maps.dart';
 import '../game/models.dart';
+import '../game/tm_logic.dart';
 import 'gb.dart';
 
-enum _Ph { menu, team, bag, bagTarget, summary, confirm }
+enum _Ph { menu, team, bag, bagTarget, summary, confirm, tm, tmTarget, tmSlot }
 
 class PauseOverlay extends StatefulWidget {
   final GameController ctrl;
@@ -24,7 +25,14 @@ class _PauseOverlayState extends State<PauseOverlay> {
   _Ph _ph = _Ph.menu;
   int _cursor = 0;
   int _summaryIdx = 0;
+  int _tmTarget = 0;
+  String _tmId = '';
   String _msg = '';
+
+  List<TmDef> get _ownedTms => [
+        for (final tm in Data.tms.values)
+          if (s.itemCount(tm.item) > 0) tm,
+      ];
 
   GameController get c => widget.ctrl;
   GameState get s => c.state;
@@ -56,10 +64,12 @@ class _PauseOverlayState extends State<PauseOverlay> {
 
   int get _count => switch (_ph) {
         _Ph.menu => _menu.length,
-        _Ph.team || _Ph.bagTarget => s.team.length,
-        _Ph.bag => 3,
+        _Ph.team || _Ph.bagTarget || _Ph.tmTarget => s.team.length,
+        _Ph.bag => 4,
         _Ph.confirm => 2,
         _Ph.summary => 1,
+        _Ph.tmSlot => s.team.isEmpty ? 0 : s.team[_tmTarget].moves.length,
+        _Ph.tm => _ownedTms.length,
       };
 
   void _onBtn(Btn b) {
@@ -113,6 +123,15 @@ class _PauseOverlayState extends State<PauseOverlay> {
         case _Ph.summary:
           _ph = _Ph.team;
           _cursor = _summaryIdx;
+        case _Ph.tm:
+          _ph = _Ph.bag;
+          _cursor = 2;
+        case _Ph.tmTarget:
+          _ph = _Ph.tm;
+          _cursor = 0;
+        case _Ph.tmSlot:
+          _ph = _Ph.tmTarget;
+          _cursor = _tmTarget;
       }
     });
   }
@@ -185,6 +204,16 @@ class _PauseOverlayState extends State<PauseOverlay> {
           }
         } else if (i == 1) {
           setState(() => _msg = 'Use Esferas durante uma batalha selvagem.');
+        } else if (i == 2) {
+          if (_ownedTms.isEmpty) {
+            setState(() => _msg = 'Você ainda não tem TMs.');
+          } else {
+            setState(() {
+              _ph = _Ph.tm;
+              _cursor = 0;
+              _msg = 'Usar qual TM?';
+            });
+          }
         } else {
           _back();
         }
@@ -192,6 +221,41 @@ class _PauseOverlayState extends State<PauseOverlay> {
         if (i < s.team.length) {
           final m = c.usePotionOutside(s.team[i]);
           setState(() => _msg = m);
+        }
+      case _Ph.tm:
+        if (i < _ownedTms.length) {
+          setState(() {
+            _tmId = _ownedTms[i].id;
+            _ph = _Ph.tmTarget;
+            _cursor = 0;
+            _msg = 'Ensinar a quem?';
+          });
+        }
+      case _Ph.tmTarget:
+        if (i < s.team.length) {
+          final result = c.teachTm(_tmId, s.team[i]);
+          setState(() {
+            _msg = result.message;
+            if (result.status == TmTeachStatus.needsSlot) {
+              _tmTarget = i;
+              _ph = _Ph.tmSlot;
+              _cursor = 0;
+            } else if (result.learned) {
+              _ph = _Ph.tm;
+              _cursor = 0;
+            }
+          });
+        }
+      case _Ph.tmSlot:
+        if (i < s.team[_tmTarget].moves.length) {
+          final result = c.teachTm(_tmId, s.team[_tmTarget], replaceSlot: i);
+          setState(() {
+            _msg = result.message;
+            if (result.learned) {
+              _ph = _Ph.tm;
+              _cursor = 0;
+            }
+          });
         }
       case _Ph.confirm:
         if (i == 0) {
@@ -210,8 +274,11 @@ class _PauseOverlayState extends State<PauseOverlay> {
     return GbScaled(
       child: Stack(children: [
         if (_ph == _Ph.menu || _ph == _Ph.confirm) _menuBox(),
-        if (_ph == _Ph.team || _ph == _Ph.bagTarget) _teamScreen(),
+        if (_ph == _Ph.team || _ph == _Ph.bagTarget || _ph == _Ph.tmTarget)
+          _teamScreen(),
         if (_ph == _Ph.bag) _bagScreen(),
+        if (_ph == _Ph.tm) _tmScreen(),
+        if (_ph == _Ph.tmSlot) _tmSlotScreen(),
         if (_ph == _Ph.summary) _summaryScreen(),
         if (_msg.isNotEmpty)
           Positioned(
@@ -323,7 +390,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('MOCHILA', style: Gb.text(size: 9)),
           const SizedBox(height: 4),
-          for (var i = 0; i < 2; i++)
+          for (var i = 0; i < 3; i++)
             GestureDetector(
               onTap: () {
                 setState(() => _cursor = i);
@@ -342,7 +409,9 @@ class _PauseOverlayState extends State<PauseOverlay> {
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
-                    '${Data.items[i == 0 ? 'potion' : 'ball']!.name.toUpperCase()}  x${s.itemCount(i == 0 ? 'potion' : 'ball')}',
+                    i == 2
+                        ? 'TMs  x${_ownedTms.length}'
+                        : '${Data.items[i == 0 ? 'potion' : 'ball']!.name.toUpperCase()}  x${s.itemCount(i == 0 ? 'potion' : 'ball')}',
                     style: Gb.text(),
                   ),
                 ),
@@ -350,16 +419,87 @@ class _PauseOverlayState extends State<PauseOverlay> {
             ),
           MenuRow(
               label: 'VOLTAR',
-              selected: _cursor == 2,
+              selected: _cursor == 3,
               height: 16,
-              onTap: () => _select(2)),
+              onTap: () => _select(3)),
           const Spacer(),
           Text(
-            _cursor < 2
-                ? Data.items[_cursor == 0 ? 'potion' : 'ball']!.desc
-                : '',
+            switch (_cursor) {
+              0 => Data.items['potion']!.desc,
+              1 => Data.items['ball']!.desc,
+              2 => 'Máquinas Técnicas ensinam golpes.',
+              _ => '',
+            },
             style: Gb.text(size: 7.5),
           ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _tmScreen() {
+    final tms = _ownedTms;
+    return Positioned.fill(
+      bottom: _msg.isNotEmpty ? 24 : 0,
+      child: GbBox(
+        padding: const EdgeInsets.all(3),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('MÁQUINAS TÉCNICAS', style: Gb.text(size: 8)),
+          const SizedBox(height: 2),
+          for (var i = 0; i < tms.length; i++)
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                setState(() => _cursor = i);
+                _select(i);
+              },
+              child: Container(
+                height: 15,
+                color: i == _cursor ? Gb.shade : null,
+                child: Row(children: [
+                  SizedBox(
+                      width: 7,
+                      child: Text(i == _cursor ? '»' : '',
+                          style: Gb.text(size: 7))),
+                  Expanded(
+                    child: Text(
+                      Data.moves[tms[i].move]!.name.toUpperCase(),
+                      maxLines: 1,
+                      style: Gb.text(size: 7.5),
+                    ),
+                  ),
+                  Text('x${s.itemCount(tms[i].item)}', style: Gb.text(size: 7)),
+                ]),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _tmSlotScreen() {
+    final cr = s.team[_tmTarget];
+    final move = Data.moves[Data.tms[_tmId]!.move]!;
+    return Positioned.fill(
+      bottom: _msg.isNotEmpty ? 24 : 0,
+      child: GbBox(
+        padding: const EdgeInsets.all(4),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('${cr.name} quer aprender ${move.name}.',
+              style: Gb.text(size: 7.5)),
+          Text('Esquecer qual golpe?', style: Gb.text(size: 7)),
+          const SizedBox(height: 3),
+          for (var i = 0; i < cr.moves.length; i++)
+            MenuRow(
+              label:
+                  '${cr.moves[i].move.name}  ${cr.moves[i].pp}/${cr.moves[i].move.pp}',
+              selected: i == _cursor,
+              height: 17,
+              onTap: () {
+                setState(() => _cursor = i);
+                _select(i);
+              },
+            ),
         ]),
       ),
     );

@@ -1,0 +1,12 @@
+{
+  "id": "npc_morador2",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "O vendedor da praça tem TMs raras!",
+        "Junte moedas e ensine golpes novos ao seu time."
+      ]
+    }
+  ]
+}

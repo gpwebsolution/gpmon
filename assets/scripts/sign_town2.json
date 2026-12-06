@@ -1,0 +1,11 @@
+{
+  "id": "sign_town2",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "CIDADE BRISA - O ginásio fica a leste. TMs à venda na praça."
+      ]
+    }
+  ]
+}

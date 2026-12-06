@@ -1,0 +1,31 @@
+{
+  "id": "npc_lider2",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:lider2",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A correnteza virou... Você venceu!",
+            "Receba a Insígnia Onda. O mar é seu aliado agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou a Líder Maré, guardiã do Ginásio Brisa!",
+            "A maré não perdoa quem hesita!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "lider2"
+        }
+      ]
+    }
+  ]
+}
