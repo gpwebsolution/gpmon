@@ -36,6 +36,7 @@ enum EvKind {
   recall,
   xp,
   levelUp,
+  learnPrompt,
   shake,
   ballThrow,
   ballBlocked,
@@ -151,6 +152,14 @@ class BattleEvent {
       name: c.name,
       value: c.xpPercent,
       status: c.status);
+  factory BattleEvent.learnPrompt(Creature c, Move m) =>
+      BattleEvent._(EvKind.learnPrompt,
+          side: Side.player,
+          name: c.name,
+          moveId: m.id,
+          level: c.level,
+          text: m.name,
+          species: c.speciesId);
   factory BattleEvent.shake(int n, bool caught) =>
       BattleEvent._(EvKind.shake, value: n, ok: caught);
   factory BattleEvent.ballThrow() => const BattleEvent._(EvKind.ballThrow);
@@ -184,6 +193,34 @@ class Battle {
 
   /// Criaturas do jogador que participaram (dividem o XP).
   final Set<Creature> _participants = {};
+
+  /// Aprendizados aguardando o jogador escolher qual golpe esquecer.
+  final List<({Creature creature, String moveId})> _pendingLearns = [];
+
+  bool get hasPendingLearn => _pendingLearns.isNotEmpty;
+  Creature? get pendingLearnCreature =>
+      _pendingLearns.isEmpty ? null : _pendingLearns.first.creature;
+  Move? get pendingLearnMove {
+    if (_pendingLearns.isEmpty) return null;
+    return Data.moves[_pendingLearns.first.moveId];
+  }
+
+  List<MoveSlot> get pendingLearnMoves =>
+      List.unmodifiable(pendingLearnCreature?.moves ?? const <MoveSlot>[]);
+
+  /// Resolve o aprendizado pendente. [index] < 0 descarta o golpe novo.
+  String resolveForget(int index) {
+    if (_pendingLearns.isEmpty) return '';
+    final pending = _pendingLearns.removeAt(0);
+    final c = pending.creature;
+    final m = Data.moves[pending.moveId]!;
+    if (index < 0 || c.moves.isEmpty) {
+      return '${c.name} não aprendeu ${m.name}.';
+    }
+    final old = c.moves.removeAt(index.clamp(0, c.moves.length - 1));
+    c.moves.add(MoveSlot(pending.moveId, m.pp));
+    return '${c.name} esqueceu ${old.move.name} e aprendeu ${m.name}!';
+  }
 
   Battle({
     required this.playerTeam,
@@ -880,8 +917,11 @@ class Battle {
       c.level++;
       c.hp += c.maxHp - oldMax;
       ev.add(BattleEvent.msg('${c.name} subiu para o nível ${c.level}!'));
+      if (c.level >= 100) {
+        ev.add(BattleEvent.msg('${c.name} chegou ao nível máximo!'));
+      }
       for (final l in c.species.learnset) {
-        if (l.level == c.level) _learn(c, l.move, ev);
+        if (l.level == c.level) _learn(c, l.move, ev, interactive: active);
       }
       final evo = c.species.evolvesTo;
       if (evo != null &&
@@ -894,17 +934,23 @@ class Battle {
         c.hp += c.maxHp - oldMax2;
         ev.add(BattleEvent.msg('$before evoluiu para ${c.name}!'));
         for (final l in c.species.learnset) {
-          if (l.level == c.level) _learn(c, l.move, ev);
+          if (l.level == c.level) {
+            _learn(c, l.move, ev, interactive: active);
+          }
         }
       }
       if (active) {
         ev.add(BattleEvent.levelUp(c));
       }
     }
+    if (c.level >= 100) {
+      c.xp = min(c.xp, Data.xpForLevel(100, c.growth));
+    }
     if (active) ev.add(BattleEvent.xp(c.xpPercent));
   }
 
-  void _learn(Creature c, String id, List<BattleEvent> ev) {
+  void _learn(Creature c, String id, List<BattleEvent> ev,
+      {required bool interactive}) {
     if (c.moves.any((m) => m.id == id)) return;
     final m = Data.moves[id]!;
     if (c.moves.length < 4) {
@@ -912,7 +958,13 @@ class Battle {
       ev.add(BattleEvent.msg('${c.name} aprendeu ${m.name}!'));
       return;
     }
-    // Esquece o golpe mais fraco (status contam pouco).
+    if (interactive) {
+      _pendingLearns.add((creature: c, moveId: id));
+      ev.add(BattleEvent.learnPrompt(c, m));
+      return;
+    }
+    // Participantes fora de campo esquecem o golpe mais fraco (status contam
+    // pouco), enquanto o jogador escolhe qual esquecer na UI.
     var worst = 0;
     var worstScore = double.infinity;
     for (var i = 0; i < c.moves.length; i++) {

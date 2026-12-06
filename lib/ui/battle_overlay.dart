@@ -21,7 +21,7 @@ import 'fx/timeline.dart';
 import 'fx/timings.dart';
 import 'gb.dart';
 
-enum _Phase { busy, main, moves, bag, team, forced, bagTarget }
+enum _Phase { busy, main, moves, bag, team, forced, bagTarget, forget }
 
 class _Disp {
   String name = '';
@@ -169,6 +169,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   String _text = '';
   bool _needSwitch = false;
   BattleResult? _pendingEnd;
+  Completer<String>? _forget;
 
   // Núcleo de animação por frames (60 FPS) e camada de efeitos.
   final FrameClock _clock = FrameClock();
@@ -270,6 +271,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
 
   @override
   void dispose() {
+    if (_forget != null && !_forget!.isCompleted) _forget!.complete('');
     widget.ctrl.input.remove(_onBtn);
     _clock.removeListener(_blink);
     _clock.dispose();
@@ -964,6 +966,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
         await _wait(FxTimings.mediumPause);
       case EvKind.levelUp:
         await _levelUp(e);
+      case EvKind.learnPrompt:
+        await _forgetMove(e);
       case EvKind.shake:
         AudioService.instance.sfx('sfx_ball_shake');
         await _shakeBall(e);
@@ -987,6 +991,24 @@ class _BattleOverlayState extends State<BattleOverlay> {
         _pendingEnd = e.result;
         await AudioService.instance.stopLowHp();
     }
+  }
+
+  Future<void> _forgetMove(BattleEvent e) async {
+    final move = b.pendingLearnMove;
+    if (move == null) return;
+    final done = Completer<String>();
+    _forget = done;
+    if (mounted) {
+      setState(() {
+        _phase = _Phase.forget;
+        _cursor = 0;
+        _text = '${e.name} quer aprender ${move.name}!';
+      });
+    }
+    final msg = await done.future;
+    if (!mounted) return;
+    setState(() => _phase = _Phase.busy);
+    if (msg.isNotEmpty) await _say(msg);
   }
 
   Future<void> _levelUp(BattleEvent e) async {
@@ -1235,6 +1257,26 @@ class _BattleOverlayState extends State<BattleOverlay> {
       } else if (btn == Btn.a) {
         AudioService.instance.sfx('sfx_select');
       }
+    }
+    if (_phase == _Phase.forget) {
+      final n = b.player.moves.length + 1;
+      if (btn == Btn.up || btn == Btn.down) {
+        AudioService.instance.sfx('sfx_move');
+        setState(() {
+          final step = btn == Btn.up ? -1 : 1;
+          _cursor = (_cursor + step + n) % n;
+        });
+      } else if (btn == Btn.a || btn == Btn.b) {
+        AudioService.instance.sfx('sfx_select');
+        final choice = btn == Btn.b
+            ? -1
+            : (_cursor >= b.player.moves.length ? -1 : _cursor);
+        setState(() => _phase = _Phase.busy);
+        final done = _forget;
+        _forget = null;
+        done?.complete(b.resolveForget(choice));
+      }
+      return;
     }
     switch (_phase) {
       case _Phase.busy:
@@ -1758,6 +1800,27 @@ class _BattleOverlayState extends State<BattleOverlay> {
                     selected: _cursor == 2,
                     height: 12,
                     onTap: () => _tap(2)),
+              ]),
+            ),
+          ]),
+        _Phase.forget => Row(children: [
+            Expanded(child: _dialogue(_text, cols: 10)),
+            SizedBox(
+              width: 86,
+              child: Column(children: [
+                for (var i = 0; i < b.player.moves.length; i++)
+                  MenuRow(
+                    label: b.player.moves[i].move.name,
+                    selected: i == _cursor,
+                    height: 7,
+                    onTap: () => _tap(i),
+                  ),
+                MenuRow(
+                  label: 'NÃO APRENDER',
+                  selected: _cursor == b.player.moves.length,
+                  height: 7,
+                  onTap: () => _tap(b.player.moves.length),
+                ),
               ]),
             ),
           ]),
