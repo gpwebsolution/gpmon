@@ -1,5 +1,14 @@
 # GPMON — Progresso
 
+## F11 — T4: ducking de BGM em cry/crítico/desmaio/esfera (concluída)
+
+- **O que fez**: ducking curto (50% por 10 frames) em cry, `sfx_crit`,
+  `sfx_faint` e `sfx_ball_break`; restaura o volume do slider e usa geração
+  para não acumular em sons seguidos.
+- **Teste**: FakeAudioBackend cobre disparo, restauração, cries seguidos e
+  mute; `flutter analyze` limpo; **111 testes** passando.
+- **Pendência**: nenhuma; segue T5.
+
 ## F11 — T3: fidelidade de dano (concluída)
 
 - **O que fez**: teto 997 e piso 1; efetividade por tipo do defensor com floor

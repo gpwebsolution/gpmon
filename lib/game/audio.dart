@@ -32,6 +32,17 @@ class AudioService {
   static const int _loopVoice = _voiceCount - 1;
   static const int _lowHpPriority = 65;
 
+  /// SFX que abaixam a BGM por um instante (crítico, desmaio e esfera).
+  static const Set<String> _duckingSfx = {
+    'sfx_crit',
+    'sfx_faint',
+    'sfx_ball_break',
+  };
+
+  /// Ducking curto: 50% do volume atual por 10 frames (~166 ms).
+  static const int _duckFrames = 10;
+  static const int _duckPercent = 50;
+
   final AudioBackend _backend;
   AudioManifest _manifest;
 
@@ -47,6 +58,7 @@ class AudioService {
   bool _bgmPlaying = false;
   bool _jingleActive = false;
   bool _lowHpActive = false;
+  int _duckGen = 0;
 
   final List<bool> _busy = List<bool>.filled(_voiceCount, false);
   final List<int> _priority = List<int>.filled(_voiceCount, -1);
@@ -267,9 +279,30 @@ class AudioService {
     }
   }
 
+  /// Abaixa a BGM por [_duckFrames] e restaura o volume do slider do usuário.
+  ///
+  /// Um contador de geração evita que cries/golpes seguidos acumulem ducks ou
+  /// restaurem cedo demais. Jingles já controlam o próprio ducking.
+  Future<void> _duckBgm() async {
+    if (!_initialized || _muted || _jingleActive || !_bgmPlaying) return;
+    final id = _currentBgm;
+    if (id == null) return;
+    final gen = ++_duckGen;
+    final base = _effBgm * _entry(id, fallback: AudioKind.bgm).volume;
+    final hold = _duckFrames * 1000 ~/ 60;
+    unawaited(_backend.fadeBgmTo(base * (_duckPercent / 100), 30));
+    await Future<void>.delayed(Duration(milliseconds: hold));
+    if (gen != _duckGen || _muted || _jingleActive || !_bgmPlaying) return;
+    final current = _currentBgm;
+    if (current == null) return;
+    unawaited(_backend.fadeBgmTo(
+        _effBgm * _entry(current, fallback: AudioKind.bgm).volume, 90));
+  }
+
   // ------------------------------------------------------------ cries
   Future<void> cry(String speciesId, {int priority = 90}) async {
     if (speciesId.isEmpty) return;
+    unawaited(_duckBgm());
     await sfx('cry_$speciesId', priority: priority);
   }
 
@@ -281,6 +314,7 @@ class AudioService {
     final p = priority ?? entry.priority;
     final voice = _pickVoice(p);
     if (voice < 0) return;
+    if (_duckingSfx.contains(entry.id)) unawaited(_duckBgm());
     _busy[voice] = true;
     _priority[voice] = p;
     final volume = (_effSfx * entry.volume).clamp(0.0, 1.0);

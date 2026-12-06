@@ -220,6 +220,62 @@ void main() {
     expect(fake.bgmFades.last, greaterThan(0.2));
   });
 
+  test('cry faz ducking curto e restaura o volume do slider', () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    await svc.setVolumes(master: 0.5, bgm: 0.4);
+    await svc.playBgm('bgm_a');
+    await Future<void>.delayed(Duration.zero);
+    fake.bgmFades.clear();
+    await svc.cry('brasito');
+    await Future<void>.delayed(const Duration(milliseconds: 220));
+    expect(fake.bgmFades.any((v) => v < 0.2 * 0.6), isTrue);
+    expect(fake.bgmFades.last, closeTo(0.2, 0.001));
+    expect(fake.log.any((e) => e == 'bgm:stop'), isFalse);
+  });
+
+  test('crítico, desmaio e esfera bloqueada fazem ducking', () async {
+    for (final id in ['sfx_crit', 'sfx_faint', 'sfx_ball_break']) {
+      final fake = FakeAudioBackend();
+      final svc = service(fake);
+      await svc.init(loadPrefs: false);
+      await svc.playBgm('bgm_a');
+      await Future<void>.delayed(Duration.zero);
+      fake.bgmFades.clear();
+      await svc.sfx(id);
+      await Future<void>.delayed(const Duration(milliseconds: 220));
+      expect(fake.bgmFades.any((v) => v < 0.55 * 0.6), isTrue, reason: id);
+      expect(fake.bgmFades.last, closeTo(0.55, 0.001), reason: id);
+    }
+  });
+
+  test('cries seguidos não acumulam ducking', () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    await svc.playBgm('bgm_a');
+    await Future<void>.delayed(Duration.zero);
+    fake.bgmFades.clear();
+    await svc.cry('brasito');
+    await svc.cry('brasito');
+    await Future<void>.delayed(const Duration(milliseconds: 220));
+    expect(fake.bgmFades.every((v) => v >= 0.55 * 0.49), isTrue);
+    expect(fake.bgmFades.last, closeTo(0.55, 0.001));
+  });
+
+  test('mute desliga o ducking de cry', () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    await svc.playBgm('bgm_a');
+    await svc.setMuted(true);
+    fake.bgmFades.clear();
+    await svc.cry('brasito');
+    await Future<void>.delayed(const Duration(milliseconds: 220));
+    expect(fake.bgmFades, isEmpty);
+  });
+
   test('mute zera SFX e BGM, e retoma a BGM ao desmutar', () async {
     final fake = FakeAudioBackend();
     final svc = service(fake);
