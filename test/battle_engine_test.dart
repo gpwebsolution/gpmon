@@ -41,6 +41,42 @@ class _NoCritRandom implements Random {
   }
 }
 
+/// RNG que alterna o desempate de velocidade e mantém os demais rolagens
+/// previsíveis (acerta, não critica, dano fixo).
+class _TieRandom implements Random {
+  int ties = 0;
+
+  @override
+  bool nextBool() => (ties++).isEven;
+
+  @override
+  double nextDouble() => 0.5;
+
+  @override
+  int nextInt(int max) {
+    if (max == 256) return 200;
+    if (max == 39) return 10;
+    return max ~/ 2;
+  }
+}
+
+Battle _winAgainstDummy(Creature c, {int dummyLevel = 1}) {
+  final s = GameState.newGame()..team.add(c);
+  final foe = Creature.create('folhinha', dummyLevel)..hp = 1;
+  final b = Battle(
+    playerTeam: s.team,
+    enemyTeam: [foe],
+    state: s,
+    rng: _NoCritRandom(),
+  );
+  b.start();
+  var guard = 0;
+  while (!b.over && guard++ < 10) {
+    b.fight(0);
+  }
+  return b;
+}
+
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -355,7 +391,7 @@ void main() {
   test('XP de treinador vale 1,5× o de selvagem', () {
     int gain(bool trainer) {
       final s = GameState.newGame();
-      final p = Creature.create('brasito', 100)
+      final p = Creature.create('brasito', 99)
         ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
       s.team.add(p);
       final b = Battle(
@@ -412,5 +448,154 @@ void main() {
       b.fight(0);
       expect(b.enemy.status, isNot(Status.poison));
     }
+  });
+
+  test('desempate de velocidade usa RNG e não favorece o jogador', () {
+    final rng = _TieRandom();
+    var playerFirst = 0;
+    const runs = 100;
+    for (var i = 0; i < runs; i++) {
+      final p = Creature.create('brasito', 20)
+        ..dvSpd = 8
+        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+      final e = Creature.create('brasito', 20)
+        ..dvSpd = 8
+        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+      final s = GameState.newGame()..team.add(p);
+      final b = Battle(
+        playerTeam: s.team,
+        enemyTeam: [e],
+        state: s,
+        rng: rng,
+      );
+      b.start();
+      final ev = b.fight(0);
+      final first = ev.firstWhere((x) => x.kind == EvKind.useMove);
+      if (first.side == Side.player) playerFirst++;
+    }
+    expect(rng.ties, runs);
+    expect(playerFirst, runs ~/ 2);
+  });
+
+  test('resolveForget troca o golpe escolhido pelo novo', () {
+    final c = Creature.create('brasito', 9)
+      ..xp = Data.xpForLevel(10) - 1
+      ..moves = [
+        MoveSlot('investida', Data.moves['investida']!.pp),
+        MoveSlot('brasa', Data.moves['brasa']!.pp),
+        MoveSlot('encolher', Data.moves['encolher']!.pp),
+        MoveSlot('grito', Data.moves['grito']!.pp),
+      ];
+    final b = _winAgainstDummy(c);
+    expect(b.hasPendingLearn, isTrue);
+    expect(b.pendingLearnMove?.id, 'mordida');
+    final msg = b.resolveForget(1);
+    expect(c.moves.last.id, 'mordida');
+    expect(c.moves.any((m) => m.id == 'brasa'), isFalse);
+    expect(msg, contains('esqueceu Brasa'));
+    expect(msg, contains('aprendeu Mordida'));
+    expect(b.hasPendingLearn, isFalse);
+  });
+
+  test('resolveForget(-1) descarta o golpe novo', () {
+    final c = Creature.create('brasito', 9)
+      ..xp = Data.xpForLevel(10) - 1
+      ..moves = [
+        MoveSlot('investida', Data.moves['investida']!.pp),
+        MoveSlot('brasa', Data.moves['brasa']!.pp),
+        MoveSlot('encolher', Data.moves['encolher']!.pp),
+        MoveSlot('grito', Data.moves['grito']!.pp),
+      ];
+    final b = _winAgainstDummy(c);
+    final msg = b.resolveForget(-1);
+    expect(c.moves.any((m) => m.id == 'mordida'), isFalse);
+    expect(c.moves.length, 4);
+    expect(msg, contains('não aprendeu Mordida'));
+    expect(b.hasPendingLearn, isFalse);
+  });
+
+  test('fila de dois aprendizados resolve em ordem', () {
+    final c = Creature.create('brasito', 5)
+      ..xp = Data.xpForLevel(11) - 1
+      ..moves = [
+        MoveSlot('investida', Data.moves['investida']!.pp),
+        MoveSlot('brasa', Data.moves['brasa']!.pp),
+        MoveSlot('encolher', Data.moves['encolher']!.pp),
+        MoveSlot('grito', Data.moves['grito']!.pp),
+      ];
+    final b = _winAgainstDummy(c);
+    expect(c.level, 11);
+    expect(b.pendingLearnMove?.id, 'rapido');
+    b.resolveForget(-1);
+    expect(b.pendingLearnMove?.id, 'mordida');
+    b.resolveForget(-1);
+    expect(b.hasPendingLearn, isFalse);
+  });
+
+  test('nível 100 trava o XP e não sobe mais', () {
+    final p = Creature.create('brasito', 100)
+      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+    final b = _winAgainstDummy(p, dummyLevel: 1);
+    expect(p.level, 100);
+    expect(p.xp, Data.xpForLevel(100, p.growth));
+    expect(b.hasPendingLearn, isFalse);
+  });
+
+  test('participante fora de campo esquece o mais fraco sem prompt', () {
+    final a = Creature.create('brasito', 5)
+      ..xp = Data.xpForLevel(6) - 1
+      ..moves = [
+        MoveSlot('investida', Data.moves['investida']!.pp),
+        MoveSlot('brasa', Data.moves['brasa']!.pp),
+        MoveSlot('encolher', Data.moves['encolher']!.pp),
+        MoveSlot('grito', Data.moves['grito']!.pp),
+      ];
+    final d = Creature.create('gotinha', 50)
+      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+    final s = GameState.newGame()..team.addAll([a, d]);
+    final foe = Creature.create('folhinha', 1)..hp = 1;
+    final b = Battle(
+      playerTeam: s.team,
+      enemyTeam: [foe],
+      state: s,
+      rng: _NoCritRandom(),
+    );
+    b.start();
+    b.forceSwitch(1);
+    final ev = b.fight(0);
+    expect(b.hasPendingLearn, isFalse);
+    expect(ev.any((e) => e.kind == EvKind.learnPrompt), isFalse);
+    expect(a.moves.any((m) => m.id == 'rapido'), isTrue);
+    expect(a.moves.length, 4);
+    expect(ev.any((e) => e.kind == EvKind.msg && e.text.contains('esqueceu')),
+        isTrue);
+  });
+
+  test('ordem do Red: subiu → levelUp → prompt de golpe', () {
+    final c = Creature.create('brasito', 9)
+      ..xp = Data.xpForLevel(10) - 1
+      ..moves = [
+        MoveSlot('investida', Data.moves['investida']!.pp),
+        MoveSlot('brasa', Data.moves['brasa']!.pp),
+        MoveSlot('encolher', Data.moves['encolher']!.pp),
+        MoveSlot('grito', Data.moves['grito']!.pp),
+      ];
+    final s = GameState.newGame()..team.add(c);
+    final foe = Creature.create('folhinha', 1)..hp = 1;
+    final b = Battle(
+      playerTeam: s.team,
+      enemyTeam: [foe],
+      state: s,
+      rng: _NoCritRandom(),
+    );
+    b.start();
+    final ev = b.fight(0);
+    final upMsg = ev.indexWhere(
+        (e) => e.kind == EvKind.msg && e.text.contains('subiu para o nível'));
+    final up = ev.indexWhere((e) => e.kind == EvKind.levelUp);
+    final prompt = ev.indexWhere((e) => e.kind == EvKind.learnPrompt);
+    expect(upMsg, greaterThanOrEqualTo(0));
+    expect(up, greaterThan(upMsg));
+    expect(prompt, greaterThan(up));
   });
 }

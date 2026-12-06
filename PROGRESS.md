@@ -1,5 +1,15 @@
 # GPMON — Progresso
 
+## F11 — T1: prova e documentação do que já foi feito (concluída)
+
+- **O que fez**: testes de desempate de Velocidade (RNG alternado, 50/50), de
+  `resolveForget(i)`/`-1`/fila de dois, de nível 100 travando XP e de
+  participante fora de campo esquecendo o mais fraco sem prompt. Corrigida a
+  ordem do Red com `EvKind.evolve`: subiu → levelUp/jingle → prompt de golpe.
+- **Teste**: `dart format .`, `flutter analyze` limpo; `flutter test` com
+  **98 testes** passando.
+- **Pendência**: nenhuma nesta tarefa; segue T2.
+
 ## F10 — Transições por contexto, mundo animado e HUD (concluída)
 
 ### O que foi feito

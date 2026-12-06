@@ -36,6 +36,7 @@ enum EvKind {
   recall,
   xp,
   levelUp,
+  evolve,
   learnPrompt,
   shake,
   ballThrow,
@@ -144,6 +145,15 @@ class BattleEvent {
   factory BattleEvent.recall(Side s) => BattleEvent._(EvKind.recall, side: s);
   factory BattleEvent.xp(int pct) => BattleEvent._(EvKind.xp, value: pct);
   factory BattleEvent.levelUp(Creature c) => BattleEvent._(EvKind.levelUp,
+      side: Side.player,
+      hp: c.hp,
+      maxHp: c.maxHp,
+      level: c.level,
+      species: c.speciesId,
+      name: c.name,
+      value: c.xpPercent,
+      status: c.status);
+  factory BattleEvent.evolve(Creature c) => BattleEvent._(EvKind.evolve,
       side: Side.player,
       hp: c.hp,
       maxHp: c.maxHp,
@@ -917,6 +927,8 @@ class Battle {
       c.level++;
       c.hp += c.maxHp - oldMax;
       ev.add(BattleEvent.msg('${c.name} subiu para o nível ${c.level}!'));
+      // Ordem do Red: o jingle/atributos do nível vem antes do prompt de golpe.
+      if (active) ev.add(BattleEvent.levelUp(c));
       if (c.level >= 100) {
         ev.add(BattleEvent.msg('${c.name} chegou ao nível máximo!'));
       }
@@ -938,9 +950,9 @@ class Battle {
             _learn(c, l.move, ev, interactive: active);
           }
         }
-      }
-      if (active) {
-        ev.add(BattleEvent.levelUp(c));
+        // A animação de evolução é dirigida por um evento próprio, depois do
+        // levelUp normal e dos golpes aprendidos na forma antiga.
+        if (active) ev.add(BattleEvent.evolve(c));
       }
     }
     if (c.level >= 100) {

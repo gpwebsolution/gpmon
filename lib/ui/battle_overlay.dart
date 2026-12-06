@@ -966,6 +966,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
         await _wait(FxTimings.mediumPause);
       case EvKind.levelUp:
         await _levelUp(e);
+      case EvKind.evolve:
+        await _levelUp(e);
       case EvKind.learnPrompt:
         await _forgetMove(e);
       case EvKind.shake:
@@ -1311,6 +1313,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
           });
         }
         if (btn == Btn.a) _selectTeam();
+      case _Phase.forget:
+        break;
     }
   }
 
