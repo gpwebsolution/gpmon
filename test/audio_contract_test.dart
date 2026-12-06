@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -65,6 +66,34 @@ void main() {
             reason: 'golpe ${entry.key} usa sfx inexistente: $id');
       }
     }
+  });
+
+  test('SFX/cries a 16 kHz; BGM 22050 mono e leve', () {
+    for (final name in files) {
+      final bytes = File('assets/audio/$name').readAsBytesSync();
+      final header = ByteData.sublistView(bytes);
+      final channels = header.getUint16(22, Endian.little);
+      final rate = header.getUint32(24, Endian.little);
+      final bits = header.getUint16(34, Endian.little);
+      expect(channels, 1, reason: '$name deve ser mono');
+      if (name.startsWith('bgm_')) {
+        expect(rate, 22050, reason: '$name deve ser 22050 Hz');
+        expect(bits, 8, reason: '$name usa PCM 8-bit para caber na meta');
+      } else if (name.startsWith('sfx_') || name.startsWith('cry_')) {
+        expect(rate, 16000, reason: '$name deve ser 16 kHz');
+        expect(bits, 16, reason: '$name deve ser PCM 16-bit');
+      } else {
+        expect(rate, 22050, reason: '$name deve ser 22050 Hz');
+        expect(bits, 16, reason: '$name deve ser PCM 16-bit');
+      }
+    }
+  });
+
+  test('áudio total cabe em 7 MB', () {
+    final total = files
+        .map((n) => File('assets/audio/$n').lengthSync())
+        .fold<int>(0, (a, b) => a + b);
+    expect(total, lessThanOrEqualTo(7 * 1000 * 1000));
   });
 
   test('ids de BGM esperados existem no manifesto', () {

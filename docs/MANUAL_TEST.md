@@ -1,0 +1,25 @@
+# Teste manual em dispositivo — GPMON
+
+Áudio: SFX/cries 16 kHz 16-bit; BGM WAV 22050 mono 8-bit (6,3 MB no total).
+OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
+
+## 1. Emenda intro→loop
+1. Abra o jogo e entre no mundo; a intro de `bgm_world` deve emendar no loop sem clique ou pausa.
+2. Repita em batalha selvagem, treinador e líder.
+3. Saia e volte ao mundo: a BGM retoma sem estalo.
+
+## 2. Ducking
+1. Em batalha, cause um crítico ou desmaio: a BGM abaixa ~0,17 s e volta ao volume anterior.
+2. Jogue uma Esfera contra treinador (bloqueada): mesmo ducking.
+3. Repita cries seguidos: o volume não cai em cascata.
+
+## 3. Volumes
+1. Menu (X/Esc) → SOM: alterne BGM/SFX e mudo.
+2. Confirme que o volume do slider é restaurado após jingles/ducking.
+3. Mudo silencia tudo, inclusive cries.
+
+## 4. Mundo, golpes e captura
+1. Treinador com linha de visão: "!" aparece e ele caminha até ficar adjacente.
+2. Suba de nível com 4 golpes: escolha esquecer um e confirme a troca na tela de time.
+3. Captura: esfera fecha, balança 3×, clique e mensagem; falha quebra a esfera.
+4. Centro de Cura: a enfermeira cura e a máquina acende as 6 esferas com `jingle_heal`.

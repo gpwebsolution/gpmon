@@ -1,5 +1,15 @@
 # GPMON — Progresso
 
+## F11 — T7: peso e emenda do áudio (concluída)
+
+- **O que fez**: SFX/cries a 16 kHz 16-bit; BGM WAV 22050 mono 8-bit
+  (**6,30 MB** no total, meta ≤7 MB). OGG não aplicável: audioplayers no
+  Windows (Media Foundation) não garante OGG; manifesto ganhou
+  formato/rate/bits; `docs/MANUAL_TEST.md` com 25 linhas.
+- **Teste**: `audio_contract_test` valida taxas/canais/bits e teto de 7 MB;
+  `flutter analyze` limpo; **121 testes** passando.
+- **Pendência**: sem dispositivo; emenda/ducking não ouvidos em tela.
+
 ## F11 — T6: mundo animado restante (concluída)
 
 - **O que fez**: água vira `world_coast` perto da terra; luz da torre no canto

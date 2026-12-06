@@ -11,13 +11,26 @@ import json
 import math
 import os
 import random
+import shutil
 import struct
 import wave
 
 SR = 22050
+SFX_SR = 16000
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, '..', 'assets', 'audio')
 os.makedirs(OUT, exist_ok=True)
+
+def at_rate(rate, fn):
+    """Executa a geração com outra taxa de amostragem (SFX/cries)."""
+    global SR
+    old = SR
+    SR = rate
+    try:
+        fn()
+    finally:
+        SR = old
+
 
 SEMI = {'C': 0, 'C#': 1, 'D': 2, 'D#': 3, 'E': 4, 'F': 5,
         'F#': 6, 'G': 7, 'G#': 8, 'A': 9, 'A#': 10, 'B': 11}
@@ -189,7 +202,7 @@ def normalize(buf, peak=0.9):
         buf[i] *= scale
 
 
-def save(name, buf, fade=0.006):
+def save(name, buf, fade=0.006, bits=16):
     n = len(buf)
     f = int(fade * SR)
     for i in range(min(f, n)):
@@ -199,12 +212,15 @@ def save(name, buf, fade=0.006):
     path = os.path.join(OUT, name)
     with wave.open(path, 'w') as w:
         w.setnchannels(1)
-        w.setsampwidth(2)
+        w.setsampwidth(2 if bits == 16 else 1)
         w.setframerate(SR)
         frames = bytearray()
         for v in buf:
-            s = int(max(-1.0, min(1.0, v)) * 32767)
-            frames += struct.pack('<h', s)
+            v = max(-1.0, min(1.0, v))
+            if bits == 16:
+                frames += struct.pack('<h', int(v * 32767))
+            else:
+                frames += struct.pack('<B', int((v * 0.5 + 0.5) * 255))
         w.writeframes(frames)
     print(f'{name}: {n / SR:.1f}s')
 
@@ -222,8 +238,8 @@ def save_bgm_split(base, buf, intro_seconds=1.2):
     fade = max(1, int(0.03 * SR))
     for i in range(min(fade, len(intro))):
         intro[i] *= i / fade
-    save(f'{base}_intro.wav', intro, fade=0.0)
-    save(f'{base}_loop.wav', full, fade=0.006)
+    save(f'{base}_intro.wav', intro, fade=0.0, bits=8)
+    save(f'{base}_loop.wav', full, fade=0.006, bits=8)
     legacy = os.path.join(OUT, base + '.wav')
     if os.path.exists(legacy):
         os.remove(legacy)
@@ -943,6 +959,7 @@ def write_manifest(cry_ids):
         entry = {
             'asset': id + '.wav', 'kind': 'bgm', 'loop': True,
             'volume': 1.0, 'priority': 0, 'channel': 'bgm',
+            'format': 'wav', 'sampleRate': SR, 'channels': 1, 'bits': 8,
         }
         if id in INTRO_BGM_IDS:
             entry['asset'] = id + '_loop.wav'
@@ -952,17 +969,20 @@ def write_manifest(cry_ids):
         entries[id] = {
             'asset': id + '.wav', 'kind': 'jingle', 'loop': False,
             'volume': 1.0, 'priority': 70, 'channel': 'jingle',
+            'format': 'wav', 'sampleRate': SR, 'channels': 1, 'bits': 16,
         }
     for id in SFX_IDS:
         entries[id] = {
             'asset': id + '.wav', 'kind': 'sfx', 'loop': False,
             'volume': 1.0, 'priority': PRIORITY.get(id, 30),
             'channel': 'sfx',
+            'format': 'wav', 'sampleRate': SFX_SR, 'channels': 1, 'bits': 16,
         }
     for id in cry_ids:
         entries[id] = {
             'asset': id + '.wav', 'kind': 'cry', 'loop': False,
             'volume': 1.0, 'priority': 90, 'channel': 'cry',
+            'format': 'wav', 'sampleRate': SFX_SR, 'channels': 1, 'bits': 16,
         }
     path = os.path.join(BASE, '..', 'assets', 'data', 'audio_manifest.json')
     with open(path, 'w', encoding='utf-8') as f:
@@ -992,7 +1012,7 @@ def main():
         if base in INTRO_BGM_IDS:
             save_bgm_split(base, buf)
         else:
-            save(name, buf)
+            save(name, buf, bits=8)
     for name, fn in [
         ('jingle_levelup.wav', jingle_levelup),
         ('jingle_evolution.wav', jingle_evolution),
@@ -1003,14 +1023,19 @@ def main():
         buf = fn()
         normalize(buf, 0.85)
         save(name, buf, fade=0.01)
-    make_sfx()
-    make_battle_sfx()
-    make_cries()
+    at_rate(SFX_SR, make_sfx)
+    at_rate(SFX_SR, make_battle_sfx)
+    at_rate(SFX_SR, make_cries)
     species_path = os.path.join(BASE, '..', 'assets', 'data', 'species.json')
     with open(species_path, encoding='utf-8') as f:
         species = json.load(f).get('species', [])
     cry_ids = ['cry_%s' % sp['id'] for sp in species]
     write_manifest(cry_ids)
+    if shutil.which('ffmpeg'):
+        print('OGG: ffmpeg presente, mas audioplayers/Windows não garante '
+              'OGG (Media Foundation); mantendo WAV (não aplicável).')
+    else:
+        print('OGG: ffmpeg ausente; mantendo WAV (não aplicável).')
     print('Áudio gerado em', os.path.abspath(OUT))
 
 
