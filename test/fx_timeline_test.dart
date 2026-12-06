@@ -195,5 +195,12 @@ void main() {
       expect(FxTimings.textFramesPerChar('slow'), 3);
       expect(FxTimings.framesForMs(1000), FxTimings.fps);
     });
+
+    test('barra de HP sem variação retorna 0 frames (estado final)', () {
+      expect(FxTimings.hpBarFrames(10, 10, 100), 0);
+      expect(FxTimings.hpBarFrames(0, 0, 0), 0);
+      expect(FxTimings.hpBarFrames(100, 0, 100), 96);
+      expect(FxTimings.hpBarFrames(100, 99, 100), 0); // < 1 px
+    });
   });
 }

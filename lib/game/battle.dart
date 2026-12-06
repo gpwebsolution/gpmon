@@ -38,6 +38,7 @@ enum EvKind {
   levelUp,
   shake,
   ballThrow,
+  ballBlocked,
   ballBreak,
   caught,
   needSwitch,
@@ -153,6 +154,7 @@ class BattleEvent {
   factory BattleEvent.shake(int n, bool caught) =>
       BattleEvent._(EvKind.shake, value: n, ok: caught);
   factory BattleEvent.ballThrow() => const BattleEvent._(EvKind.ballThrow);
+  factory BattleEvent.ballBlocked() => const BattleEvent._(EvKind.ballBlocked);
   factory BattleEvent.ballBreak() => const BattleEvent._(EvKind.ballBreak);
   factory BattleEvent.caught() => const BattleEvent._(EvKind.caught);
   factory BattleEvent.needSwitch() => const BattleEvent._(EvKind.needSwitch);
@@ -220,10 +222,29 @@ class Battle {
 
   int _effectiveSpeed(Side s) {
     final c = _creature(s);
-    var spd = c.speed * _stageMul(stage(s, StatKind.speed));
+    var spd = _applyBadge(c.speed, s, StatKind.speed) *
+        _stageMul(stage(s, StatKind.speed));
     if (c.status == Status.paralysis) spd *= 0.25;
     return max(1, spd.round());
   }
+
+  /// Bônus de insígnia da Geração 1: ×1,125 (9/8) no atributo indicado.
+  ///
+  /// No Red, Boulder sobe Ataque, Thunder Defesa, Soul Velocidade e
+  /// Marsh/Volcano o Especial. O bônus não acumula entre insígnias.
+  bool _badgeBoosts(Side side, StatKind kind) {
+    if (side != Side.player) return false;
+    return switch (kind) {
+      StatKind.attack => state.hasBadge(0),
+      StatKind.defense => state.hasBadge(2),
+      StatKind.speed => state.hasBadge(4),
+      StatKind.special => state.hasBadge(5) || state.hasBadge(6),
+      _ => false,
+    };
+  }
+
+  int _applyBadge(int value, Side side, StatKind kind) =>
+      _badgeBoosts(side, kind) ? value * 9 ~/ 8 : value;
 
   // ------------------------------------------------------------ início
   List<BattleEvent> start() {
@@ -278,9 +299,11 @@ class Battle {
       return [BattleEvent.msg('Você não tem Esferas!')];
     }
     if (isTrainer) {
-      // Red: a esfera é gasta e o treinador a bloqueia; o turno passa.
+      // Red: a esfera é gasta, o treinador a desvia e o turno passa.
       state.useItem('ball');
       final ev = <BattleEvent>[
+        BattleEvent.ballThrow(),
+        BattleEvent.ballBlocked(),
         BattleEvent.msg('O treinador bloqueou a Esfera!'),
         BattleEvent.msg('Não seja um ladrão!'),
       ];
@@ -469,7 +492,10 @@ class Battle {
       if (i != enemyIdx && !enemyTeam[i].fainted) bench.add(i);
     }
     if (bench.isEmpty) return null;
-    if (rng.nextDouble() >= 0.3) return null;
+    // Congelado/sem PP: a IA troca para não ficar travada a batalha toda.
+    final trapped =
+        enemy.status == Status.freeze || enemy.moves.every((m) => m.pp <= 0);
+    if (!trapped && rng.nextDouble() >= 0.3) return null;
 
     final currentScore = _matchupScore(enemy);
     var bestIdx = -1;
@@ -480,6 +506,10 @@ class Battle {
         bestScore = s;
         bestIdx = i;
       }
+    }
+    if (bestIdx < 0 && trapped) {
+      // Mesmo sem vantagem clara, sair do congelamento é melhor que não agir.
+      return bench.first;
     }
     return bestIdx < 0 ? null : bestIdx;
   }
@@ -609,21 +639,17 @@ class Battle {
     final c = _creature(side);
     switch (c.status) {
       case Status.sleep:
+        if (c.sleepTurns > 0) c.sleepTurns--;
         if (c.sleepTurns > 0) {
-          c.sleepTurns--;
-          if (c.sleepTurns > 0) {
-            ev.add(BattleEvent.statusBlock(side, Status.sleep));
-            ev.add(BattleEvent.msg('${_label(side)} está dormindo...'));
-            return false;
-          }
-          ev.add(BattleEvent.msg('${_label(side)} acordou!'));
-          c.status = Status.none;
-          ev.add(BattleEvent.statusChange(side, Status.none));
-          return true;
+          ev.add(BattleEvent.statusBlock(side, Status.sleep));
+          ev.add(BattleEvent.msg('${_label(side)} está dormindo...'));
+          return false;
         }
+        // Na Geração 1, acordar consome o turno: não ataca nesse turno.
+        ev.add(BattleEvent.msg('${_label(side)} acordou!'));
         c.status = Status.none;
         ev.add(BattleEvent.statusChange(side, Status.none));
-        return true;
+        return false;
       case Status.freeze:
         // Na Geração 1 o congelamento não termina sozinho.
         ev.add(BattleEvent.statusBlock(side, Status.freeze));
@@ -655,9 +681,15 @@ class Battle {
   }
 
   /// Crítico da Geração 1: chance tirada da Velocidade-base da espécie.
+  ///
+  /// Normal: `base ~/ 2`. Golpe de crítico alto: `min(255, (base ~/ 2) * 8)`.
+  static int critThreshold(int baseSpeed, {required bool highCrit}) {
+    final normal = baseSpeed ~/ 2;
+    return highCrit ? min(255, normal * 8) : normal;
+  }
+
   bool _isCrit(Creature atk, Move move) {
-    final base = atk.species.spd;
-    final threshold = move.highCrit ? min(255, base * 8) : base ~/ 2;
+    final threshold = critThreshold(atk.species.spd, highCrit: move.highCrit);
     return rng.nextInt(256) < threshold;
   }
 
@@ -673,6 +705,8 @@ class Battle {
 
     var a = special ? atk.special : atk.attack;
     var d = special ? def.special : def.defense;
+    a = _applyBadge(a, atkSide, aKind);
+    d = _applyBadge(d, defSide, dKind);
     var level = atk.level;
     if (crit) {
       // Crítico dobra o nível e ignora estágios, queimadura e modificadores.

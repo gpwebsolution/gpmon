@@ -694,6 +694,31 @@ class _BattleOverlayState extends State<BattleOverlay> {
     }
   }
 
+  Future<void> _ballBlocked() async {
+    // O treinador desvia a Esfera antes dela tocar a criatura.
+    setState(() {
+      _pe.visible = true;
+      _ballVisible = true;
+      _ballOpen = false;
+      _ballRot = 0;
+      _ballScale = 1;
+    });
+    await _animateFrames(FxTimings.ballBreak + 6, (t) {
+      _ballX = 124 + 46 * t;
+      _ballY = 34 - 34 * sin(pi * t) + 44 * t;
+      _ballRot = t * 10 * pi;
+      _ballScale = 1 - 0.35 * t;
+    }, decorative: true);
+    if (!mounted) return;
+    setState(() {
+      _ballVisible = false;
+      _ballRot = 0;
+      _ballScale = 1;
+    });
+    await _burst(const Offset(140, 52), const Color(0xFFE8C020),
+        count: 6, frames: 12);
+  }
+
   Future<void> _ballBreak() async {
     setState(() {
       _ballVisible = false;
@@ -865,6 +890,9 @@ class _BattleOverlayState extends State<BattleOverlay> {
       case EvKind.ballThrow:
         AudioService.instance.sfx('sfx_ball_throw');
         await _throwBall();
+      case EvKind.ballBlocked:
+        AudioService.instance.sfx('sfx_ball_break', priority: 72);
+        await _ballBlocked();
       case EvKind.ballBreak:
         AudioService.instance.sfx('sfx_ball_break');
         await _ballBreak();

@@ -200,13 +200,19 @@ class GameDataLoader {
         }
       }
 
+      final type = _type(m['type'], 'moves.json[$id].type');
+      final power = (m['power'] as num?)?.toInt() ?? 0;
+      final declared =
+          MoveCategoryX.fromId((m['category'] as String?) ?? 'physical');
+      // Gen 1 decide a categoria pelo tipo; só golpes de status fogem disso.
+      final category = power > 0 ? _gen1Category(type) : declared;
+
       out[id] = Move(
         id: id,
         name: (m['name'] as String?) ?? id,
-        type: _type(m['type'], 'moves.json[$id].type'),
-        category:
-            MoveCategoryX.fromId((m['category'] as String?) ?? 'physical'),
-        power: (m['power'] as num?)?.toInt() ?? 0,
+        type: type,
+        category: category,
+        power: power,
         accuracy: (m['accuracy'] as num?)?.toInt() ?? 100,
         pp: (m['pp'] as num?)?.toInt() ?? 1,
         priority: (m['priority'] as num?)?.toInt() ?? 0,
@@ -469,3 +475,16 @@ class GameDataLoader {
     return out;
   }
 }
+
+/// Na Geração 1, o tipo define se um golpe que causa dano é físico ou especial.
+MoveCategory _gen1Category(ElementType type) => switch (type) {
+      ElementType.fire ||
+      ElementType.water ||
+      ElementType.grass ||
+      ElementType.electric ||
+      ElementType.psychic ||
+      ElementType.ice ||
+      ElementType.dragon =>
+        MoveCategory.special,
+      _ => MoveCategory.physical,
+    };

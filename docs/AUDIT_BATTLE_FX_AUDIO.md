@@ -69,17 +69,33 @@ caminho de HP (`_emitHp`), garantindo que o som e a barra fiquem sincronizados.
 - **Captura**: Esfera tipada (`sphere_{ember,drop,leaf,gale,volt}`) com frames
   `closed`/`open`/`swing_l`/`swing_r`; arremesso em arco, abertura, balanços,
   cliques, quebra ou estrelas de sucesso. O nome da Esfera vem do tipo da
-  espécie, não de arte fixa.
+  espécie, não de arte fixa. Contra treinador, a Esfera é gasta e desviada
+  (`ballBlocked`) com som e animação de arremesso, sem capturar.
 - **Evolução**: silhuetas alternando espécie antiga/nova, jingle de evolução e
   **B cancela** (mantém a espécie antiga). A opção `battleAnimations: false`
   mantém os estados finais e os SFX essenciais.
+
+## Mecânica Gen 1 (F8)
+
+- Crítico: normal `Velocidade-base ~/ 2`; crítico alto
+  `min(255, (Velocidade-base ~/ 2) * 8)`.
+- Stat exp: bônus `floor(ceil(sqrt(EV)) / 4)`, EVs em 0–65535, `dvh` derivado.
+- Dano inteiro como no Red: crítico dobra o nível, queimadura corta Ataque
+  físico pela metade, precisão usa o bug 255/256.
+- Sono dura 1–7 turnos e acordar consome o turno; congelamento só sai por
+  golpe de Fogo e a IA de treinador troca quando está congelada/sem PP.
+- Veneno/queimadura causam 1/16 do HP máximo no fim do turno.
+- Insígnias dão ×1,125 a Ataque/Defesa/Velocidade/Especial do jogador.
+- Categoria de dano é derivada do tipo (regra da Gen 1), não do JSON.
+- Esfera em treinador: `ballThrow` → `ballBlocked` → mensagens, gastando a
+  Esfera e passando o turno.
 
 ## Verificação
 
 - `python3 tools/generate_audio.py` gera 72 WAVs + manifesto (~6 s).
 - `python3 tools/generate_battle_fx.py` gera atlas/partículas/Esferas.
 - `dart format .`, `flutter analyze`: sem problemas.
-- `flutter test`: 66 testes (48 de base + 10 de áudio + 4 de `move_anims` + 3 de ordem de eventos + 1 smoke de animação na UI).
+- `flutter test`: 79 testes (contagem real em 2026-12-06; a marca anterior de 66 estava desatualizada).
 - `grep -rn "Future.delayed\|DateTime.now" lib/ui`: nenhum resultado.
 
 ## Roteiro manual

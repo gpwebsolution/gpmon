@@ -133,16 +133,22 @@ class Creature {
 
   int get _hpDv => hpDvFrom(dvAtk, dvDef, dvSpd, dvSpecial);
 
-  /// Bônus de stat experience da Gen 1: floor(sqrt(EV) / 4).
-  static int _evBonus(int ev) => (sqrt(_clampEv(ev)) / 4).floor();
+  /// Bônus de stat experience da Gen 1: `floor(ceil(sqrt(EV)) / 4)`.
+  ///
+  /// O arredondamento para cima da raiz é parte da fórmula original; usar
+  /// `floor(sqrt(EV) / 4)` subestima o bônus em EVs não quadrados perfeitos.
+  static int statExpBonus(int ev) => (sqrt(_clampEv(ev)).ceil() / 4).floor();
+
+  static int _evBonusFor(int ev) => statExpBonus(ev);
 
   int _stat(int base, int dv, int ev) {
-    final v = (((base + _clampDv(dv)) * 2 + _evBonus(ev)) * level) ~/ 100 + 5;
+    final v =
+        (((base + _clampDv(dv)) * 2 + _evBonusFor(ev)) * level) ~/ 100 + 5;
     return min(999, v);
   }
 
   int get maxHp {
-    final v = (((species.hp + _hpDv) * 2 + _evBonus(evHp)) * level) ~/ 100 +
+    final v = (((species.hp + _hpDv) * 2 + _evBonusFor(evHp)) * level) ~/ 100 +
         level +
         10;
     return min(999, v);
@@ -181,7 +187,7 @@ class Creature {
         'status': status.name,
         'sleep': sleepTurns,
         'nickname': nickname,
-        'dvh': dvHp,
+        'dvh': _hpDv,
         'dva': dvAtk,
         'dvd': dvDef,
         'dvs': dvSpd,
@@ -208,16 +214,20 @@ class Creature {
         ),
         sleepTurns: _asInt(j['sleep']),
         nickname: _asString(j['nickname']),
-        dvHp: _asInt(j['dvh'], 8),
-        dvAtk: _asInt(j['dva'], 8),
-        dvDef: _asInt(j['dvd'], 8),
-        dvSpd: _asInt(j['dvs'], 8),
-        dvSpecial: _asInt(j['dvspe'], 8),
-        evHp: _asInt(j['evh']),
-        evAtk: _asInt(j['eva']),
-        evDef: _asInt(j['evd']),
-        evSpd: _asInt(j['evs']),
-        evSpecial: _asInt(j['evspe']),
+        dvHp: _asInt(
+                j['dvh'],
+                hpDvFrom(_asInt(j['dva'], 8), _asInt(j['dvd'], 8),
+                    _asInt(j['dvs'], 8), _asInt(j['dvspe'], 8)))
+            .clamp(0, 15),
+        dvAtk: _asInt(j['dva'], 8).clamp(0, 15),
+        dvDef: _asInt(j['dvd'], 8).clamp(0, 15),
+        dvSpd: _asInt(j['dvs'], 8).clamp(0, 15),
+        dvSpecial: _asInt(j['dvspe'], 8).clamp(0, 15),
+        evHp: _asInt(j['evh']).clamp(0, 65535),
+        evAtk: _asInt(j['eva']).clamp(0, 65535),
+        evDef: _asInt(j['evd']).clamp(0, 65535),
+        evSpd: _asInt(j['evs']).clamp(0, 65535),
+        evSpecial: _asInt(j['evspe']).clamp(0, 65535),
       );
 }
 

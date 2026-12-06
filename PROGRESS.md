@@ -1,5 +1,56 @@
 # GPMON — Progresso
 
+## F8 — Mecânica Gen 1 e estabilização (concluída)
+
+### O que foi feito
+
+- **Crítico Gen 1 corrigido**: o golpe de crítico alto usa
+  `min(255, (Velocidade-base ~/ 2) * 8)`; o crítico normal usa `base ~/ 2`.
+  O cálculo virou `Battle.critThreshold`, testável de forma pura.
+- **Stat exp Gen 1 corrigida**: bônus agora é
+  `floor(ceil(sqrt(EV)) / 4)` (`Creature.statExpBonus`), com EVs persistidos
+  em 0–65535 e clamp na carga de saves antigos.
+- **Esfera em batalha de treinador**: gasta a Esfera e emite
+  `ballThrow` + novo `ballBlocked`; a UI desvia a Esfera com SFX, mantendo as
+  mensagens do Red ("O treinador bloqueou a Esfera!" / "Não seja um ladrão!").
+- **Sono**: acordar consome o turno (não ataca no turno em que acorda).
+- **Congelamento**: a IA de treinador troca de criatura quando está congelada
+  (ou sem PP), em vez de ficar travada a batalha inteira.
+- **Insígnias**: bônus ×1,125 (9/8) em Ataque (Boulder), Defesa (Thunder),
+  Velocidade (Soul) e Especial (Marsh/Volcano) para o lado do jogador.
+- **Categoria de golpe**: o loader deriva físico/especial do tipo na Gen 1
+  (Fogo/Água/Planta/Elétrico/Psíquico/Gelo/Dragão = especial); `moves.json`
+  já estava coerente e agora é validado pela regra.
+- **Save antigo**: `Creature.fromJson` deriva/valida `dvh`, faz clamp de EVs e
+  lê saves v2 antigos (EV 252, sem `dvh`) sem exceção.
+- **Barra de HP**: confirmado que `hpBarFrames == 0` aplica o estado final
+  (`_animateFrames` chama `apply(1)`), sem divisão por zero.
+- **Menu**: confirmado LUTAR/CRIATURA/MOCHILA/FUGIR na UI, no teclado, no toque
+  e em `_selectMain` (índices 0–3).
+
+### Decisões
+
+- Mantivemos a fórmula de dano inteira e o bug de precisão 255/256 já
+  existentes; os testes novos usam um `Random` falso (`_NoCritRandom`) para não
+  depender de seed nem sofrer com o 1/256.
+- O bônus de insígnia não acumula entre insígnias do mesmo atributo; é aplicado
+  antes dos estágios e da queimadura, como no cálculo do Red.
+- Saves v1 continuam migrando para o slot 0; saves v2 antigos são apenas
+  normalizados na leitura, sem reescrever o arquivo.
+
+### Verificação
+
+- `dart format .`, `flutter analyze`: **No issues found**.
+- `flutter test`: **79 testes passando**.
+- Testes novos: limiar de crítico, bônus de stat exp, dano especial
+  determinístico, insígnia, esfera bloqueada, sono, IA congelada, XP de
+  treinador, save v2 antigo e barra de HP com 0 frames.
+
+### Pendências
+
+- UI de volume (Fase 1), intro+loop de BGM (Fase 1), transições por contexto e
+  HUD com `hud.png`/`pixel_font` (Fase 2).
+
 ## F1 — Núcleo de animação por frames (concluída)
 
 > Decisão: como nenhuma fase tinha sido executada ainda e o pedido não indicava
@@ -248,7 +299,7 @@
 - `python3 tools/generate_audio.py` → 72 WAVs + manifesto; `assets/audio` ~12 MB.
 - `python3 tools/generate_battle_fx.py` → atlas/Esferas/partículas.
 - `dart format .`, `flutter analyze`: **No issues found**.
-- `flutter test`: **66 testes passando** (48 base + 10 áudio + 4 move_anims + 3 ordem + 1 UI).
+- `flutter test`: **79 testes passando** (contagem real após F8; a marca antiga de 66 ficou desatualizada).
 - `grep -rn "Future.delayed\|DateTime.now" lib/ui`: nenhum resultado.
 
 ### Pendências / próximos passos

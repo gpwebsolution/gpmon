@@ -181,6 +181,51 @@ void main() {
       expect(r.hallOfFame, hasLength(1));
     });
 
+    test('save v2 antigo com EV 252 e sem dvh carrega sem exceção', () {
+      final creature = {
+        'species': 'brasito',
+        'level': 20,
+        'xp': Data.xpForLevel(20, Growth.medium),
+        'hp': 50,
+        'moves': [
+          {'id': 'investida', 'pp': 35}
+        ],
+        'status': 'none',
+        'sleep': 0,
+        'nickname': '',
+        'dva': 15,
+        'dvd': 0,
+        'dvs': 0,
+        'dvspe': 0,
+        'evh': 252,
+        'eva': 252,
+        'evd': 252,
+        'evs': 252,
+        'evspe': 252,
+      };
+      final raw = {
+        'saveVersion': 2,
+        'mapId': 'village',
+        'x': 4,
+        'y': 12,
+        'dir': 0,
+        'team': [creature],
+        'boxes': const <Object>[],
+        'items': {'ball': 1},
+        'options': {'volumeBgm': 0.25},
+      };
+      final s = GameState.fromJson(raw);
+      final c = s.team.first;
+      expect(c.evAtk, 252);
+      expect(c.dvAtk, 15);
+      // DV de HP vem derivado (Ataque ímpar => bit 3).
+      expect(c.maxHp, greaterThan(0));
+      final back = Creature.fromJson(c.toJson());
+      expect(back.toJson()['dvh'], c.toJson()['dvh']);
+      expect(s.options['volumeBgm'], 0.25);
+      expect(s.options['volumeSfx'], isNotNull);
+    });
+
     test('save em 3 slots e listagem', () async {
       final a = GameState.newGame()..playerName = 'SLOT0';
       final b = GameState.newGame()..playerName = 'SLOT2';

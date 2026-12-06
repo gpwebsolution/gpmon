@@ -20,6 +20,27 @@ Battle _battle(
   );
 }
 
+/// RNG determinístico: nunca erra golpe de 100%, nunca tira crítico e usa
+/// sempre o mesmo rolamento de dano (227/255). Substitui seeds frágeis.
+class _NoCritRandom implements Random {
+  @override
+  bool nextBool() => false;
+
+  @override
+  double nextDouble() => 0.5;
+
+  @override
+  int nextInt(int max) {
+    if (max == 256) {
+      return 200; // acerta precisão 100%, abaixo de qualquer crítico
+    }
+    if (max == 39) {
+      return 10; // rolamento fixo de dano
+    }
+    return max ~/ 2;
+  }
+}
+
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +84,22 @@ void main() {
       ..dvAtk = 15
       ..evAtk = 0;
     expect(d.attack, 72); // ((52 + 15) * 2 * 50) / 100 + 5
+  });
+
+  test('bônus de stat exp usa ceil(sqrt(EV)) / 4', () {
+    expect(Creature.statExpBonus(0), 0);
+    expect(Creature.statExpBonus(10), 1); // ceil(3.16) = 4, 4 / 4 = 1
+    expect(Creature.statExpBonus(16), 1);
+    expect(Creature.statExpBonus(64), 2);
+    expect(Creature.statExpBonus(144), 3);
+    expect(Creature.statExpBonus(65535), 64);
+  });
+
+  test('limiar de crítico alto usa metade da Velocidade-base', () {
+    expect(Battle.critThreshold(100, highCrit: false), 50);
+    expect(Battle.critThreshold(100, highCrit: true), 255);
+    expect(Battle.critThreshold(20, highCrit: true), 80);
+    expect(Battle.critThreshold(20, highCrit: false), 10);
   });
 
   test('status e DVs persistem no JSON', () {
@@ -202,7 +239,7 @@ void main() {
     expect(d.xp, greaterThan(dxp));
   });
 
-  test('captura em batalha de treinador gasta a esfera', () {
+  test('captura em batalha de treinador gasta a esfera e desvia', () {
     final s = GameState.newGame()..team.add(Creature.create('brasito', 20));
     final b = Battle(
       playerTeam: s.team,
@@ -214,27 +251,127 @@ void main() {
     );
     final before = s.itemCount('ball');
     final ev = b.useBall();
-    expect(ev.first.text, contains('bloqueou a Esfera'));
+    expect(ev.any((e) => e.kind == EvKind.ballThrow), isTrue);
+    expect(ev.any((e) => e.kind == EvKind.ballBlocked), isTrue);
+    expect(ev.any((e) => e.kind == EvKind.msg && e.text.contains('bloqueou')),
+        isTrue);
     expect(s.itemCount('ball'), before - 1);
   });
 
-  test('dano especial usa o atributo Especial', () {
+  test('dano especial é determinístico sem crítico (RNG fake)', () {
     int damage(int specialDv) {
-      final p = Creature.create('brasito', 50)
+      final s = GameState.newGame();
+      final p = Creature.create('brasito', 50, rng: Random(1))
         ..moves = [MoveSlot('brasa', Data.moves['brasa']!.pp)]
         ..dvAtk = 8
         ..dvDef = 8
         ..dvSpd = 8
         ..dvSpecial = specialDv;
-      final b = _battle([p], enemyLevel: 50, enemyId: 'gotinha', seed: 99);
-      b.start();
+      final foe = Creature.create('gotinha', 50, rng: Random(2))
+        ..dvDef = 8
+        ..dvSpecial = 8;
+      s.team.add(p);
+      final b = Battle(
+        playerTeam: s.team,
+        enemyTeam: [foe],
+        state: s,
+        rng: _NoCritRandom(),
+      );
       final ev = b.fight(0);
       return ev
           .firstWhere((e) => e.kind == EvKind.hp && e.side == Side.enemy)
           .value;
     }
 
-    expect(damage(14), greaterThan(damage(0)));
+    expect(damage(15), greaterThan(damage(0)));
+  });
+
+  test('insígnia de Ataque aumenta o dano físico do jogador', () {
+    int damage(int badges) {
+      final s = GameState.newGame()..badges = badges;
+      final p = Creature.create('brasito', 50, rng: Random(1))
+        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)]
+        ..dvAtk = 8
+        ..dvDef = 8
+        ..dvSpd = 8
+        ..dvSpecial = 8;
+      final foe = Creature.create('gotinha', 50, rng: Random(2))
+        ..dvAtk = 8
+        ..dvDef = 8
+        ..dvSpd = 8
+        ..dvSpecial = 8;
+      s.team.add(p);
+      final b = Battle(
+        playerTeam: s.team,
+        enemyTeam: [foe],
+        state: s,
+        rng: _NoCritRandom(),
+      );
+      final ev = b.fight(0);
+      return ev
+          .firstWhere((e) => e.kind == EvKind.hp && e.side == Side.enemy)
+          .value;
+    }
+
+    expect(damage(1), greaterThan(damage(0)));
+  });
+
+  test('acordar consome o turno na Gen 1', () {
+    final p = Creature.create('brasito', 100)
+      ..status = Status.sleep
+      ..sleepTurns = 1
+      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+    final b = _battle([p], enemyLevel: 1, enemyId: 'folhinha', seed: 13);
+    b.start();
+    final ev = b.fight(0);
+    expect(ev.any((e) => e.kind == EvKind.useMove && e.side == Side.player),
+        isFalse);
+    expect(p.status, Status.none);
+    expect(ev.any((e) => e.kind == EvKind.msg && e.text.contains('acordou')),
+        isTrue);
+  });
+
+  test('IA troca de criatura quando está congelada', () {
+    final s = GameState.newGame();
+    final p = Creature.create('brasito', 50)
+      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    s.team.add(p);
+    final congelada = Creature.create('folhinha', 20)..status = Status.freeze;
+    final b = Battle(
+      playerTeam: s.team,
+      enemyTeam: [congelada, Creature.create('gotinha', 20)],
+      state: s,
+      isTrainer: true,
+      trainerName: 'Davi',
+      rng: Random(4),
+    );
+    final ev = b.fight(0);
+    expect(
+        ev.any((e) => e.kind == EvKind.recall && e.side == Side.enemy), isTrue);
+    expect(ev.any((e) => e.kind == EvKind.sendOut && e.side == Side.enemy),
+        isTrue);
+  });
+
+  test('XP de treinador vale 1,5× o de selvagem', () {
+    int gain(bool trainer) {
+      final s = GameState.newGame();
+      final p = Creature.create('brasito', 100)
+        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+      s.team.add(p);
+      final b = Battle(
+        playerTeam: s.team,
+        enemyTeam: [Creature.create('folhinha', 5)],
+        state: s,
+        isTrainer: trainer,
+        trainerName: trainer ? 'Davi' : '',
+        rng: _NoCritRandom(),
+      );
+      final before = p.xp;
+      b.fight(0);
+      return p.xp - before;
+    }
+
+    expect(gain(true), greaterThan(gain(false)));
   });
 
   test('congelamento não termina sozinho na Gen 1', () {
