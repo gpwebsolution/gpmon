@@ -373,6 +373,9 @@ class GameController extends ChangeNotifier implements ScriptHost {
   bool hasFlag(String flag) => state.flags.contains(flag);
 
   @override
+  int get badgeCount => state.badgeCount;
+
+  @override
   void giveItem(String itemId, int count) {
     if (itemId.isEmpty) return;
     state.addItem(itemId, count);
@@ -632,19 +635,21 @@ class GameController extends ChangeNotifier implements ScriptHost {
     notifyListeners();
   }
 
+  bool _isLeaderBattle(String? id) =>
+      id == 'lider' ||
+      id == 'lider2' ||
+      id == 'champion' ||
+      (id?.startsWith('elite') ?? false);
+
   String _battleBgm(Battle b) {
     if (!b.isTrainer) return 'bgm_battle_wild';
-    if (_battleTrainerId == 'lider' || _battleTrainerId == 'lider2') {
-      return 'bgm_battle_leader';
-    }
+    if (_isLeaderBattle(_battleTrainerId)) return 'bgm_battle_leader';
     return 'bgm_battle_trainer';
   }
 
   String _victoryJingle(Battle b) {
     if (!b.isTrainer) return 'bgm_victory_wild';
-    if (_battleTrainerId == 'lider' || _battleTrainerId == 'lider2') {
-      return 'bgm_victory_leader';
-    }
+    if (_isLeaderBattle(_battleTrainerId)) return 'bgm_victory_leader';
     return 'bgm_victory_trainer';
   }
 

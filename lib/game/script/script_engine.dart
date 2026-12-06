@@ -1,8 +1,8 @@
 /// Sistema de scripts de eventos (assets/scripts/*.json).
 ///
-/// Comandos suportados: text, choice, setFlag, clearFlag, ifFlag, giveItem,
-/// giveCreature, giveMoney, battle, warp, heal, playBgm, playSfx, emote, wait,
-/// shop, pc, dex, fadeOut, fadeIn, end.
+/// Comandos suportados: text, choice, setFlag, clearFlag, ifFlag, ifBadge,
+/// giveItem, giveCreature, giveMoney, battle, warp, heal, playBgm, playSfx,
+/// emote, wait, shop, pc, dex, fadeOut, fadeIn, end.
 library;
 
 import 'dart:async';
@@ -44,6 +44,7 @@ abstract class ScriptHost {
   void setFlag(String flag);
   void clearFlag(String flag);
   bool hasFlag(String flag);
+  int get badgeCount;
   void giveItem(String itemId, int count);
   void giveCreature(String species, int level);
   void giveMoney(int amount);
@@ -95,6 +96,14 @@ class ScriptEngine {
         final flag = c.args['flag']?.toString() ?? '';
         if (flag.isEmpty) throw DataException('ifFlag sem flag');
         final branch = host.hasFlag(flag) ? c.thenCommands : c.elseCommands;
+        return _run(branch, host);
+      case 'ifBadge':
+        final count = _int(c.args['count']);
+        if (count < 0 || count > 8) {
+          throw DataException('ifBadge: count deve ficar entre 0 e 8');
+        }
+        final branch =
+            host.badgeCount >= count ? c.thenCommands : c.elseCommands;
         return _run(branch, host);
       case 'setFlag':
         host.setFlag(c.args['flag']?.toString() ?? '');
@@ -192,6 +201,7 @@ class ScriptLoader {
     'setFlag',
     'clearFlag',
     'ifFlag',
+    'ifBadge',
     'giveItem',
     'giveCreature',
     'giveMoney',

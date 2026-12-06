@@ -1,0 +1,31 @@
+{
+  "id": "npc_elite1",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:elite1",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "O gelo não mente: você é forte.",
+            "A próxima sala fica logo à frente."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Sou a Elite Bruma, guardiã do gelo.",
+            "Sinta o frio da Liga GPMON!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "elite1"
+        }
+      ]
+    }
+  ]
+}

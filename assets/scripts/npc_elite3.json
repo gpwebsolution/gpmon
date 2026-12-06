@@ -1,0 +1,31 @@
+{
+  "id": "npc_elite3",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:elite3",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "O vendaval cessou.",
+            "Você é digno de enfrentar a última Elite."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Elite Vendaval, ao seu dispor.",
+            "O vento decide quem fica!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "elite3"
+        }
+      ]
+    }
+  ]
+}

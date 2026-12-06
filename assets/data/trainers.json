@@ -156,6 +156,164 @@
           "level": 14
         }
       ]
+    },
+    {
+      "id": "elite1",
+      "name": "Elite Bruma",
+      "class": "Elite",
+      "sprite": "trainer_elite",
+      "sight": 4,
+      "moneyBonus": 80,
+      "lines": [
+        "Sou a Elite Bruma, guardiã do gelo.",
+        "Sinta o frio da Liga GPMON!"
+      ],
+      "afterLines": [
+        "O degelo chegou... Você venceu!",
+        "Siga para a próxima sala."
+      ],
+      "team": [
+        {
+          "species": "geada",
+          "level": 16
+        },
+        {
+          "species": "marezao",
+          "level": 17
+        },
+        {
+          "species": "avalanche",
+          "level": 18
+        }
+      ]
+    },
+    {
+      "id": "elite2",
+      "name": "Elite Brasa",
+      "class": "Elite",
+      "sprite": "trainer_elite",
+      "sight": 4,
+      "moneyBonus": 80,
+      "lines": [
+        "Eu sou a Elite Brasa.",
+        "Nada resiste ao meu fogo!"
+      ],
+      "afterLines": [
+        "Minha chama se apagou...",
+        "A próxima Elite espera por você."
+      ],
+      "team": [
+        {
+          "species": "chamarao",
+          "level": 18
+        },
+        {
+          "species": "trovoso",
+          "level": 19
+        },
+        {
+          "species": "vulcarao",
+          "level": 20
+        }
+      ]
+    },
+    {
+      "id": "elite3",
+      "name": "Elite Vendaval",
+      "class": "Elite",
+      "sprite": "trainer_elite",
+      "sight": 4,
+      "moneyBonus": 80,
+      "lines": [
+        "Elite Vendaval, ao seu dispor.",
+        "O vento decide quem fica!"
+      ],
+      "afterLines": [
+        "O vendaval cessou.",
+        "Você é digno de enfrentar a última Elite."
+      ],
+      "team": [
+        {
+          "species": "gavio",
+          "level": 20
+        },
+        {
+          "species": "tempestral",
+          "level": 21
+        },
+        {
+          "species": "ventor",
+          "level": 22
+        }
+      ]
+    },
+    {
+      "id": "elite4",
+      "name": "Elite Muralha",
+      "class": "Elite",
+      "sprite": "trainer_elite",
+      "sight": 4,
+      "moneyBonus": 90,
+      "lines": [
+        "Elite Muralha.",
+        "Ninguém atravessa esta sala sem me vencer!"
+      ],
+      "afterLines": [
+        "A muralha caiu...",
+        "O Campeão está na sala final."
+      ],
+      "team": [
+        {
+          "species": "rochedo",
+          "level": 22
+        },
+        {
+          "species": "geada",
+          "level": 23
+        },
+        {
+          "species": "colosso",
+          "level": 24
+        }
+      ]
+    },
+    {
+      "id": "champion",
+      "name": "Campeão Aurélio",
+      "class": "Campeão",
+      "sprite": "trainer_champion",
+      "sight": 4,
+      "moneyBonus": 120,
+      "lines": [
+        "Eu sou Aurélio, o Campeão da Liga GPMON.",
+        "Mostre que sua jornada valeu a pena!"
+      ],
+      "afterLines": [
+        "Incrível... Uma nova lenda nasceu hoje!",
+        "O Hall da Fama é seu."
+      ],
+      "team": [
+        {
+          "species": "vulcarao",
+          "level": 26
+        },
+        {
+          "species": "abissal",
+          "level": 26
+        },
+        {
+          "species": "selval",
+          "level": 26
+        },
+        {
+          "species": "tempestral",
+          "level": 27
+        },
+        {
+          "species": "colosso",
+          "level": 28
+        }
+      ]
     }
   ]
 }

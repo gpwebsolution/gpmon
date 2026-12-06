@@ -37,6 +37,11 @@ class Scripts {
     for (final c in commands) {
       String arg(String key) => c.args[key]?.toString() ?? '';
       switch (c.cmd) {
+        case 'ifBadge':
+          final count = int.tryParse(arg('count')) ?? 0;
+          if (count < 0 || count > 8) {
+            throw DataException('$where: ifBadge count fora de 0..8');
+          }
         case 'giveItem':
           final id = arg('item');
           if (!Data.items.containsKey(id)) {

@@ -1,0 +1,31 @@
+{
+  "id": "npc_elite2",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:elite2",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Minha chama se apagou...",
+            "Continue, a próxima Elite espera."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou a Elite Brasa.",
+            "Nada resiste ao meu fogo!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "elite2"
+        }
+      ]
+    }
+  ]
+}

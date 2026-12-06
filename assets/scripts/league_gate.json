@@ -1,0 +1,27 @@
+{
+  "id": "league_gate",
+  "commands": [
+    {
+      "cmd": "ifBadge",
+      "count": 2,
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "O portão da Liga reconhece suas insígnias.",
+            "Bem-vindo à Liga GPMON!"
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "O portão da Liga está selado.",
+            "Volte com as duas insígnias dos ginásios."
+          ]
+        }
+      ]
+    }
+  ]
+}

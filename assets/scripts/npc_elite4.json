@@ -1,0 +1,31 @@
+{
+  "id": "npc_elite4",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:elite4",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A muralha caiu...",
+            "O Campeão está na sala final."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Elite Muralha.",
+            "Ninguém atravessa esta sala sem me vencer!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "elite4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,23 @@
 # GPMON — Progresso
 
-> **Próxima: F16-T1** — criar Elite 4 + Campeão em `assets/data/trainers.json`
-> (times escalonados acima do `lider2`), scripts em `assets/scripts/` e teste de
-> dados que resolva treinador/espécie/golpe/script. Depois F16-T2/T3
-> (mapa da Liga + portão por insígnias).
+> **Próxima: F16-T2/T3** — criar o mapa da Liga via `tools/build_maps.py`
+> (`league_gate`, 4 salas de Elite, `champion_room`, warps bidirecionais e cura
+> entre salas com `league_heal`) e o portão por insígnias usando `ifBadge`.
+> Depois F16-T4/T5 (final real no Campeão + pós-jogo).
+
+## F16 — T1: estrutura da Liga em dados (concluída)
+
+- **O que fez**: adicionou `elite1`–`elite4` e `champion` em `trainers.json`
+  (níveis 16–24 e 26–28, acima do `lider2`) com sprites `trainer_elite` e
+  `trainer_champion` existentes. Criou scripts `npc_elite1..4`, `npc_champion`,
+  `league_gate` e `league_heal`. Novo comando `ifBadge` no `ScriptEngine` e
+  `ScriptHost.badgeCount`; o portão exige 2 insígnias. `_battleBgm` e
+  `_victoryJingle` usam a trilha de líder para `elite*`/`champion` (sem áudio
+  novo, dentro do teto).
+- **Teste**: `test/league_data_test.dart` (times, espécies, golpes, scripts,
+  portão) + `test/script_engine_test.dart` (ifBadge); `flutter analyze` limpo;
+  **175 testes** verdes.
+- **Pendência**: mapa/salas/warps e portão físico (F16-T2/T3).
 
 ## F15 — T2: encontros por raridade e insígnias (concluída)
 

@@ -20,5 +20,12 @@
   "npc_lider2",
   "sign_route2",
   "sign_town2",
-  "sign_gym"
+  "sign_gym",
+  "npc_elite1",
+  "npc_elite2",
+  "npc_elite3",
+  "npc_elite4",
+  "npc_champion",
+  "league_gate",
+  "league_heal"
 ]

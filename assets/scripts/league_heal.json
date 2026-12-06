@@ -1,0 +1,15 @@
+{
+  "id": "league_heal",
+  "commands": [
+    {
+      "cmd": "heal"
+    },
+    {
+      "cmd": "text",
+      "text": [
+        "Sua equipe foi curada.",
+        "A Elite 4 aguarda na próxima sala."
+      ]
+    }
+  ]
+}

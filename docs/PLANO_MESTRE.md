@@ -34,9 +34,10 @@ Regras: (1) execute UMA tarefa por vez na ordem das fases pendentes;
 Estado atual: FASE 13 completa (porta/escada, START/SELECT, áudio de encontro,
 layout e 3 slots de save). F14-T0/T1 (fundo full-bleed e viewport imersivo em
 `BattleViewport`) e F15-T0/T1/T3/T5 (encontros raros pós-campeão, raridade por
-espécie, lendário Dracoluz e aviso "CRIATURA RARA!") e F15-T2 (encontros por
-raridade e `requiresBadges`) estão prontos. Próxima tarefa = F16-T1 (estrutura
-da Liga: Elite 4 + Campeão em dados/scripts).
+espécie, lendário Dracoluz e aviso "CRIATURA RARA!"), F15-T2 (encontros por
+raridade e `requiresBadges`) e F16-T1 (Elite 4 + Campeão em dados/scripts) estão
+prontos. Próxima tarefa = F16-T2/T3 (mapa da Liga, portão por insígnias e sala
+do Campeão).
 ```
 
 Checklist de retomada rápida:
@@ -64,11 +65,12 @@ pixel art, áudio chiptune procedural, mapas estilo Tiled em JSON.
 | Espécies | 22 (7 linhas × 3 estágios + 1 lendário) | `assets/data/species.json` |
 | Golpes | 45 + `struggle` | `assets/data/moves.json` + `move_anims.json` |
 | Mapas | 9 | vila, 2 casas, lab, centro, rota1, rota2, cidade2, ginásio |
-| Ginásios / insígnias | 2 (Rocha e Maré) | falta Elite/Liga |
-| Treinadores | 6 | Rival Davi, Caio, Líder Rocha, Bento, Nilo, Líder Maré |
+| Ginásios / insígnias | 2 (Rocha e Maré) | Liga com 4 Elites + Campeão nos dados |
+| Treinadores | 11 | 6 da jornada + 4 Elites + Campeão Aurélio |
+| Scripts | 29 | inclui `league_gate`, `league_heal` e NPCs da Liga |
 | Áudio | 105 WAV / ~6,7 MB / 98 entradas | `assets/audio` + manifesto |
 | Sprites criatura | 44 PNG (22 frente + 22 costas) | `assets/images/creatures` |
-| Testes | 170 | `test/` |
+| Testes | 175 | `test/` |
 | Save | 3 slots, envelope `{savedAt,state}`, v1→v2 | `lib/game/save_storage.dart` |
 | Controles | teclado + D-Pad + A/B + START/SELECT (toque) | `lib/main.dart` |
 
@@ -277,7 +279,21 @@ Objetivo: raros só após as ligas, como no Red.
 - **Aceite:** antes das ligas os raros/lendários estão bloqueados; depois aparecem.
 
 ### FASE 16 — Ligas, Elite e pós-jogo (P1)
-- [ ] **F16-T1** — Estrutura de Liga (4 elites + campeão) em `trainers.json`/scripts.
+- [x] V **F16-T1** — Estrutura de Liga (4 elites + campeão) em `trainers.json`/scripts.
+  - **Feito:** `elite1`–`elite4` (níveis 16–24) e `champion` (26–28) em
+    `trainers.json`, todos acima do `lider2` (14), com sprites `trainer_elite`/
+    `trainer_champion` já existentes. Scripts `npc_elite1..4`, `npc_champion`,
+    `league_gate` e `league_heal` no índice. Novo comando `ifBadge` no
+    `ScriptEngine` + `ScriptHost.badgeCount`; o portão exige 2 insígnias.
+    `_battleBgm`/`_victoryJingle` tratam `elite*` e `champion` com as trilhas de
+    líder existentes (sem áudio novo, dentro do teto).
+  - **Arquivos:** `assets/data/trainers.json`, `assets/scripts/*`,
+    `lib/game/script/script_engine.dart`, `lib/game/script/scripts.dart`,
+    `lib/game/controller.dart`, `test/league_data_test.dart`,
+    `test/script_engine_test.dart`.
+  - **Teste:** times acima do `lider2`, espécies/golpes/scripts resolvem, portão
+    exige 2 insígnias; suíte → 175.
+  - **Aceite:** dados da Liga completos e validados; mapa/portão ficam na F16-T2.
 - [ ] **F16-T2** — Mapa da Liga + sala do campeão.
 - [ ] **F16-T3** — Insígnias 8 (ou conjunto final) e portão de entrada.
 - [ ] **F16-T4** — Hall da Fama expandido + times salvos.
@@ -438,6 +454,9 @@ Toda tarefa só fecha quando:
   Áudio em 98 entradas; `flutter test` → 164.
 - **2026-12-06 — Docs (V)** — Criados `docs/PLANO_MESTRE.md` e
   `docs/PROMPT_APK.md`; plano fase-a-fase com checkpoints.
+- **2026-12-06 — F16-T1 (V)** — Elite 4 + Campeão em `trainers.json`, scripts
+  de batalha e portão, comando `ifBadge`/`badgeCount` e BGM de líder para
+  `elite*`/`champion`. `flutter test` → 175.
 - **2026-12-06 — F15-T2 (V)** — `EncounterTable.requiresBadges` +
   `unlockedBy(flags, badges)`; pesos padrão por `Rarity.baseWeight`; loader
   valida espécie/nível/peso/soma/insígnias; `GameState.badgeCount` no sorteio.

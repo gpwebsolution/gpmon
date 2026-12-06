@@ -1,0 +1,31 @@
+{
+  "id": "npc_champion",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:champion",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Incrível... Uma nova lenda nasceu hoje!",
+            "O Hall da Fama é seu."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou Aurélio, o Campeão da Liga GPMON.",
+            "Mostre que sua jornada valeu a pena!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "champion"
+        }
+      ]
+    }
+  ]
+}
