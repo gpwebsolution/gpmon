@@ -1,5 +1,15 @@
 # GPMON — Progresso
 
+## F11 — T6: mundo animado restante (concluída)
+
+- **O que fez**: água vira `world_coast` perto da terra; luz da torre no canto
+  do telhado (`world_tower`); PC liga/desliga nas prateleiras (`world_pc` a
+  2 FPS); sequência da máquina de cura no Centro (6 esferas + `jingle_heal` +
+  coração da enfermeira), tudo derivado de `_time`.
+- **Teste**: `test/world_anim_test.dart` cobre costa, torre, PC e esferas;
+  `flutter analyze` limpo; **119 testes** passando.
+- **Pendência**: sem dispositivo; sequência visual não inspecionada em tela.
+
 ## F11 — T5: transição de entrada reage à força do inimigo (concluída)
 
 - **O que fez**: eixo `enemyStronger` em `wipeStyleFor` cria `wildStrong` e

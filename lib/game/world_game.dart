@@ -28,6 +28,43 @@ class _Actor {
   double get drawY => y * 16.0 + (toY - y) * 16.0 * (moving ? t : 0);
 }
 
+/// Água vira onda de costa quando encosta em terra firme.
+String waterAnimFor({required bool nearLand}) =>
+    nearLand ? 'world_coast' : 'world_water';
+
+/// A luz da torre fica no canto superior esquerdo de cada bloco de telhado.
+bool towerLightAt({
+  required int tile,
+  required int above,
+  required int left,
+}) =>
+    tile == 6 && above != 6 && left != 6;
+
+/// O PC ocupa o início de cada fileira de prateleiras (tile 14).
+bool pcAt({required int tile, required int left}) => tile == 14 && left != 14;
+
+/// Alterna a tela do PC (ligado/desligado) a 2 FPS.
+bool pcScreenOn(double time) => (time * 2).floor().isOdd;
+
+/// Sequência da máquina de cura: 6 esferas acendem uma a uma, depois pausa.
+class WorldHealSequence {
+  WorldHealSequence._();
+
+  static const int balls = 6;
+  static const int framesPerBall = 8;
+  static const int holdFrames = 18;
+  static const int totalFrames = balls * framesPerBall + holdFrames;
+  static const double totalSeconds = totalFrames / 60.0;
+
+  /// Índice da esfera acesa em [elapsed] segundos (-1 na pausa final).
+  static int litBall(double elapsed) {
+    if (elapsed < 0 || elapsed >= totalSeconds) return -1;
+    final frame = (elapsed * 60).floor();
+    if (frame >= balls * framesPerBall) return -1;
+    return frame ~/ framesPerBall;
+  }
+}
+
 class _WorldView extends Component {
   final RpgGame game;
   _WorldView(this.game);
@@ -72,6 +109,13 @@ class RpgGame extends FlameGame {
   String _emoteText = '';
   double _emoteTimer = 0;
 
+  bool _partyWasHurt = false;
+  bool _healing = false;
+  double _healT = 0;
+  (int, int)? _healMachine;
+  _Actor? _healNurse;
+  Dir? _nurseDir;
+
   bool get _transitioning => _fadeDir != 0;
 
   @override
@@ -106,6 +150,7 @@ class RpgGame extends FlameGame {
   }
 
   void _loadMap(String id) {
+    _endHealSequence();
     map = Maps.get(id);
     ctrl.state.mapId = id;
     AudioService.instance.playBgm(map.bgm);
@@ -123,6 +168,7 @@ class RpgGame extends FlameGame {
     _time += dt;
 
     _updateFade(dt);
+    _updateHealSequence(dt);
 
     if (_alertNpc != null) {
       _alertTimer -= dt;
@@ -407,6 +453,71 @@ class RpgGame extends FlameGame {
     camera.viewfinder.position = Vector2(cx, cy);
   }
 
+  // -------------------------------------------------- máquina de cura
+  void _updateHealSequence(double dt) {
+    final team = ctrl.state.team;
+    final hurt = team.any((c) => c.hp < c.maxHp);
+    if (hurt) _partyWasHurt = true;
+
+    if (_healing) {
+      _healT += dt;
+      if (_healT >= WorldHealSequence.totalSeconds) _endHealSequence();
+      return;
+    }
+    if (_partyWasHurt && team.isNotEmpty && !hurt && map.id == 'center') {
+      _partyWasHurt = false;
+      _startHealSequence();
+    }
+  }
+
+  void _startHealSequence() {
+    (int, int)? spot;
+    for (var y = 0; y < map.height && spot == null; y++) {
+      for (var x = 0; x < map.width; x++) {
+        if (map.tileAt(x, y) == 12) {
+          spot = (x, y);
+          break;
+        }
+      }
+    }
+    if (spot == null) return;
+
+    _Actor? nurse;
+    for (final n in _npcs) {
+      if (n.def?.role == NpcRole.nurse) {
+        nurse = n;
+        break;
+      }
+    }
+    _healing = true;
+    _healT = 0;
+    _healMachine = spot;
+    _healNurse = nurse;
+    _nurseDir = nurse?.dir;
+    if (nurse != null) nurse.dir = Dir.up;
+    AudioService.instance.playJingle('jingle_heal');
+  }
+
+  void _endHealSequence() {
+    if (!_healing) return;
+    _healing = false;
+    _healT = 0;
+    _healMachine = null;
+    final nurse = _healNurse;
+    final dir = _nurseDir;
+    if (nurse != null && dir != null) nurse.dir = dir;
+    _healNurse = null;
+    _nurseDir = null;
+  }
+
+  bool _nearLand(int x, int y) {
+    for (final (dx, dy) in const [(-1, 0), (1, 0), (0, -1), (0, 1)]) {
+      final t = map.tileAt(x + dx, y + dy);
+      if (t >= 0 && t != 3) return true;
+    }
+    return false;
+  }
+
   // ------------------------------------------------------------ desenho
   void renderWorld(Canvas canvas) {
     if (!_ready) return;
@@ -427,7 +538,12 @@ class RpgGame extends FlameGame {
           _paint,
         );
         if (idx == 3) {
-          _drawWorldAnim(canvas, 'world_water', x, y);
+          _drawWorldAnim(
+            canvas,
+            waterAnimFor(nearLand: _nearLand(x, y)),
+            x,
+            y,
+          );
         } else if (idx == 1) {
           _drawWorldAnim(canvas, 'world_grass', x, y);
         } else if (idx == 10) {
@@ -436,6 +552,15 @@ class RpgGame extends FlameGame {
           _drawWorldAnim(canvas, 'world_tree', x, y);
         } else if (idx == 7) {
           _drawWorldAnim(canvas, 'world_door', x, y);
+        } else if (towerLightAt(
+          tile: idx,
+          above: map.tileAt(x, y - 1),
+          left: map.tileAt(x - 1, y),
+        )) {
+          _drawWorldAnim(canvas, 'world_tower', x, y);
+        } else if (pcAt(tile: idx, left: map.tileAt(x - 1, y))) {
+          _drawWorldAnim(canvas, 'world_pc', x, y,
+              frame: pcScreenOn(_time) ? 1 : 0);
         } else if (idx == 12) {
           _drawWorldAnim(canvas, 'world_heal_machine', x, y);
         }
@@ -484,6 +609,7 @@ class RpgGame extends FlameGame {
 
     if (_alertNpc != null) _drawAlert(canvas, _alertNpc!, '!');
     if (_emoteNpc != null) _drawAlert(canvas, _emoteNpc!, _emoteText);
+    if (_healing) _drawHealSequence(canvas);
 
     if (_fade > 0) {
       final overlay = Paint()
@@ -494,17 +620,59 @@ class RpgGame extends FlameGame {
     }
   }
 
-  void _drawWorldAnim(Canvas canvas, String key, int x, int y) {
+  void _drawWorldAnim(Canvas canvas, String key, int x, int y, {int? frame}) {
     final s = FxAtlas.maybe(key);
     final img = s == null ? null : FxAtlas.decodedImage(s.image);
     if (s == null || img == null) return;
-    final frame = s.frames <= 1 ? 0 : ((_time * s.fps).floor() % s.frames);
+    final f = s.frames <= 1 ? 0 : (frame ?? (_time * s.fps).floor()) % s.frames;
     canvas.drawImageRect(
       img,
-      s.frameRect(frame),
+      s.frameRect(f),
       Rect.fromLTWH(x * 16.0, y * 16.0, 16, 16),
       _paint,
     );
+  }
+
+  void _drawHealSequence(Canvas canvas) {
+    final machine = _healMachine;
+    if (machine == null) return;
+    final (mx, my) = machine;
+    final lit = WorldHealSequence.litBall(_healT);
+    final p = Paint()..isAntiAlias = false;
+    final baseX = mx * 16.0 + 1;
+    final baseY = my * 16.0 + 6;
+    for (var i = 0; i < WorldHealSequence.balls; i++) {
+      final x = baseX + i * 5;
+      final on = i == lit;
+      p.color = const Color(0xFF1B241A);
+      canvas.drawRect(Rect.fromLTWH(x - 1, baseY - 1, 7, 7), p);
+      p.color = on ? const Color(0xFFF8D038) : const Color(0xFFB03030);
+      canvas.drawRect(Rect.fromLTWH(x, baseY, 5, 3), p);
+      p.color = on ? const Color(0xFFFFFFFF) : const Color(0xFFD8D8D8);
+      canvas.drawRect(Rect.fromLTWH(x, baseY + 3, 5, 2), p);
+      p.color = const Color(0xFF1B241A);
+      canvas.drawRect(Rect.fromLTWH(x, baseY + 2, 5, 1), p);
+      if (on) {
+        p.color = const Color(0xFFFFFFFF);
+        canvas.drawRect(Rect.fromLTWH(x + 2, baseY - 3, 1, 2), p);
+        canvas.drawRect(Rect.fromLTWH(x + 1, baseY - 2, 3, 1), p);
+      }
+    }
+
+    final nurse = _healNurse;
+    if (nurse != null) {
+      final bob = sin(_healT * 10).abs() * 2;
+      _drawHeart(canvas, nurse.drawX + 6, nurse.drawY - 10 - bob, p);
+    }
+  }
+
+  void _drawHeart(Canvas canvas, double x, double y, Paint p) {
+    p.color = const Color(0xFFE84858);
+    canvas.drawRect(Rect.fromLTWH(x, y, 5, 4), p);
+    canvas.drawRect(Rect.fromLTWH(x - 1, y + 1, 7, 2), p);
+    canvas.drawRect(Rect.fromLTWH(x + 1, y + 4, 3, 1), p);
+    p.color = const Color(0xFFFFB0B8);
+    canvas.drawRect(Rect.fromLTWH(x + 1, y + 1, 1, 1), p);
   }
 
   void _drawAlert(Canvas canvas, _Actor n, String text) {
