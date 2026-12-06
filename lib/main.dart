@@ -3,7 +3,12 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'game/controller.dart';
+import 'game/data.dart';
 import 'game/input.dart';
+import 'game/maps.dart';
+import 'game/models.dart';
+import 'game/save_storage.dart';
+import 'game/script/scripts.dart';
 import 'game/world_game.dart';
 import 'ui/battle_overlay.dart';
 import 'ui/dialog_overlay.dart';
@@ -11,9 +16,47 @@ import 'ui/pause_overlay.dart';
 import 'ui/title_screen.dart';
 import 'ui/touch_controls.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await Data.load();
+    await Maps.load();
+    await Scripts.load();
+    try {
+      SaveService.storage = await FileSaveStorage.create();
+    } catch (_) {
+      SaveService.storage = SharedPreferencesSaveStorage();
+    }
+  } catch (e) {
+    runApp(DataErrorApp(message: e.toString()));
+    return;
+  }
   runApp(const GpmonApp());
+}
+
+class DataErrorApp extends StatelessWidget {
+  final String message;
+  const DataErrorApp({super.key, required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        backgroundColor: const Color(0xFF071120),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              'Falha ao carregar os dados do jogo:\n\n$message',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white, fontSize: 14),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class GpmonApp extends StatelessWidget {
@@ -59,10 +102,18 @@ class _ShellState extends State<Shell> {
   }
 
   Btn? _map(LogicalKeyboardKey k) {
-    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.keyW) return Btn.up;
-    if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.keyS) return Btn.down;
-    if (k == LogicalKeyboardKey.arrowLeft || k == LogicalKeyboardKey.keyA) return Btn.left;
-    if (k == LogicalKeyboardKey.arrowRight || k == LogicalKeyboardKey.keyD) return Btn.right;
+    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.keyW) {
+      return Btn.up;
+    }
+    if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.keyS) {
+      return Btn.down;
+    }
+    if (k == LogicalKeyboardKey.arrowLeft || k == LogicalKeyboardKey.keyA) {
+      return Btn.left;
+    }
+    if (k == LogicalKeyboardKey.arrowRight || k == LogicalKeyboardKey.keyD) {
+      return Btn.right;
+    }
     if (k == LogicalKeyboardKey.keyZ ||
         k == LogicalKeyboardKey.enter ||
         k == LogicalKeyboardKey.numpadEnter ||
@@ -127,7 +178,8 @@ class _ShellState extends State<Shell> {
         builder: (context, _) {
           final screen = AspectRatio(
             aspectRatio: 160 / 144,
-            child: ClipRect(child: ColoredBox(color: Colors.black, child: _screen())),
+            child: ClipRect(
+                child: ColoredBox(color: Colors.black, child: _screen())),
           );
           return LayoutBuilder(builder: (context, box) {
             final w = box.maxWidth, h = box.maxHeight;
@@ -136,11 +188,16 @@ class _ShellState extends State<Shell> {
               final side = (w - h * 10 / 9) / 2;
               final pad = side.clamp(110.0, 220.0);
               return Row(children: [
-                SizedBox(width: pad, child: Center(child: DPad(input: ctrl.input, size: pad * 0.85))),
+                SizedBox(
+                    width: pad,
+                    child: Center(
+                        child: DPad(input: ctrl.input, size: pad * 0.85))),
                 Expanded(child: Center(child: screen)),
                 SizedBox(
                     width: pad,
-                    child: Center(child: ActionButtons(input: ctrl.input, size: pad * 0.85))),
+                    child: Center(
+                        child: ActionButtons(
+                            input: ctrl.input, size: pad * 0.85))),
               ]);
             }
             final ctrlH = (h * 0.30).clamp(120.0, 240.0);
@@ -149,10 +206,12 @@ class _ShellState extends State<Shell> {
               Expanded(child: Center(child: screen)),
               SizedBox(
                 height: pad + 8,
-                child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                  DPad(input: ctrl.input, size: pad),
-                  ActionButtons(input: ctrl.input, size: pad),
-                ]),
+                child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      DPad(input: ctrl.input, size: pad),
+                      ActionButtons(input: ctrl.input, size: pad),
+                    ]),
               ),
             ]);
           });

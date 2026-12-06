@@ -1,9 +1,31 @@
 /// Modelos de dados persistentes: criaturas, inventário e estado do jogo.
 library;
+
 import 'dart:convert';
 import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
+import 'save_storage.dart';
+
+int _asInt(Object? v, [int fallback = 0]) {
+  if (v is int) return v;
+  if (v is num) return v.toInt();
+  if (v is String) return int.tryParse(v) ?? fallback;
+  return fallback;
+}
+
+String _asString(Object? v, [String fallback = '']) =>
+    v is String ? v : fallback;
+
+Map<String, dynamic> _asMap(Object? v) {
+  if (v is Map) return Map<String, dynamic>.from(v);
+  return <String, dynamic>{};
+}
+
+List<String> _asStringList(Object? v) {
+  if (v is List) return [for (final e in v) e.toString()];
+  return const [];
+}
 
 class MoveSlot {
   final String id;
@@ -12,7 +34,7 @@ class MoveSlot {
   Move get move => Data.moves[id]!;
   Map<String, dynamic> toJson() => {'id': id, 'pp': pp};
   factory MoveSlot.fromJson(Map<String, dynamic> j) =>
-      MoveSlot(j['id'] as String, j['pp'] as int);
+      MoveSlot(_asString(j['id']), _asInt(j['pp'], 1));
 }
 
 class Creature {
@@ -26,11 +48,14 @@ class Creature {
   Status status;
   int sleepTurns;
 
-  /// Determinant Values (0..15) — variam por indivíduo.
-  int dvHp, dvAtk, dvDef, dvSpd;
+  /// Apelido opcional (P4). Vazio significa usar o nome da espécie.
+  String nickname;
 
-  /// Effort Values (0..252) — ganhos ao derrotar criaturas.
-  int evHp, evAtk, evDef, evSpd;
+  /// Determinant Values (0..15) — variam por indivíduo.
+  int dvHp, dvAtk, dvDef, dvSpd, dvSpecial;
+
+  /// Effort Values (0..65535 na Gen 1; aqui limitado a 252 até a P2).
+  int evHp, evAtk, evDef, evSpd, evSpecial;
 
   Creature({
     required this.speciesId,
@@ -40,44 +65,56 @@ class Creature {
     required this.moves,
     this.status = Status.none,
     this.sleepTurns = 0,
+    this.nickname = '',
     this.dvHp = 8,
     this.dvAtk = 8,
     this.dvDef = 8,
     this.dvSpd = 8,
+    this.dvSpecial = 8,
     this.evHp = 0,
     this.evAtk = 0,
     this.evDef = 0,
     this.evSpd = 0,
+    this.evSpecial = 0,
   });
 
-  factory Creature.create(String speciesId, int level) {
-    final sp = Data.species[speciesId]!;
+  factory Creature.create(String speciesId, int level, {Random? rng}) {
+    final sp = Data.species[speciesId];
+    if (sp == null) {
+      throw StateError('Espécie desconhecida: $speciesId');
+    }
     final ids = <String>[];
     for (final l in sp.learnset) {
       if (l.level <= level && !ids.contains(l.move)) ids.add(l.move);
     }
     final last = ids.length > 4 ? ids.sublist(ids.length - 4) : ids;
-    final r = Random();
+    final r = rng ?? Random();
     int dv() => r.nextInt(16);
     final c = Creature(
       speciesId: speciesId,
       level: level,
       xp: Data.xpForLevel(level, sp.growth),
       hp: 1,
-      moves: [for (final id in last) MoveSlot(id, Data.moves[id]!.pp)],
+      moves: [
+        for (final id in last) MoveSlot(id, Data.moves[id]?.pp ?? 1),
+      ],
       dvHp: dv(),
       dvAtk: dv(),
       dvDef: dv(),
       dvSpd: dv(),
+      dvSpecial: dv(),
     );
     c.hp = c.maxHp;
     return c;
   }
 
   Species get species => Data.species[speciesId]!;
-  String get name => species.name;
+  String get speciesName => species.name;
+  String get name => nickname.isEmpty ? species.name : nickname;
   ElementType get type => species.type;
+  List<ElementType> get types => species.types;
   Growth get growth => species.growth;
+  int get captureRate => species.captureRate;
 
   static int _clampEv(int v) => v.clamp(0, 252);
   static int _clampDv(int v) => v.clamp(0, 15);
@@ -91,6 +128,7 @@ class Creature {
   int get attack => _stat(species.atk, dvAtk, evAtk);
   int get defense => _stat(species.def, dvDef, evDef);
   int get speed => _stat(species.spd, dvSpd, evSpd);
+  int get special => _stat(species.special, dvSpecial, evSpecial);
   bool get fainted => hp <= 0;
 
   /// Progresso (0..100) dentro do nível atual.
@@ -119,118 +157,328 @@ class Creature {
         'moves': [for (final m in moves) m.toJson()],
         'status': status.name,
         'sleep': sleepTurns,
+        'nickname': nickname,
         'dvh': dvHp,
         'dva': dvAtk,
         'dvd': dvDef,
         'dvs': dvSpd,
+        'dvspe': dvSpecial,
         'evh': evHp,
         'eva': evAtk,
         'evd': evDef,
         'evs': evSpd,
+        'evspe': evSpecial,
       };
 
   factory Creature.fromJson(Map<String, dynamic> j) => Creature(
-        speciesId: j['species'] as String,
-        level: j['level'] as int,
-        xp: j['xp'] as int,
-        hp: j['hp'] as int,
+        speciesId: _asString(j['species']),
+        level: _asInt(j['level'], 1),
+        xp: _asInt(j['xp']),
+        hp: _asInt(j['hp'], 1),
         moves: [
-          for (final m in (j['moves'] as List))
-            MoveSlot.fromJson(Map<String, dynamic>.from(m as Map))
+          for (final m in (j['moves'] as List? ?? const []))
+            MoveSlot.fromJson(_asMap(m))
         ],
         status: Status.values.firstWhere(
-          (s) => s.name == (j['status'] ?? 'none'),
+          (s) => s.name == _asString(j['status'], 'none'),
           orElse: () => Status.none,
         ),
-        sleepTurns: (j['sleep'] as int?) ?? 0,
-        dvHp: (j['dvh'] as int?) ?? 8,
-        dvAtk: (j['dva'] as int?) ?? 8,
-        dvDef: (j['dvd'] as int?) ?? 8,
-        dvSpd: (j['dvs'] as int?) ?? 8,
-        evHp: (j['evh'] as int?) ?? 0,
-        evAtk: (j['eva'] as int?) ?? 0,
-        evDef: (j['evd'] as int?) ?? 0,
-        evSpd: (j['evs'] as int?) ?? 0,
+        sleepTurns: _asInt(j['sleep']),
+        nickname: _asString(j['nickname']),
+        dvHp: _asInt(j['dvh'], 8),
+        dvAtk: _asInt(j['dva'], 8),
+        dvDef: _asInt(j['dvd'], 8),
+        dvSpd: _asInt(j['dvs'], 8),
+        dvSpecial: _asInt(j['dvspe'], 8),
+        evHp: _asInt(j['evh']),
+        evAtk: _asInt(j['eva']),
+        evDef: _asInt(j['evd']),
+        evSpd: _asInt(j['evs']),
+        evSpecial: _asInt(j['evspe']),
       );
 }
 
+class SaveSlotInfo {
+  final int slot;
+  final String playerName;
+  final int badges;
+  final int playTimeSeconds;
+  final int seen;
+  final int owned;
+  final int teamSize;
+  final int savedAt;
+  const SaveSlotInfo({
+    required this.slot,
+    required this.playerName,
+    required this.badges,
+    required this.playTimeSeconds,
+    required this.seen,
+    required this.owned,
+    required this.teamSize,
+    required this.savedAt,
+  });
+
+  String get playTimeLabel {
+    final h = playTimeSeconds ~/ 3600;
+    final m = (playTimeSeconds % 3600) ~/ 60;
+    return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
+  }
+}
+
 class GameState {
+  static const currentSaveVersion = 2;
+  static const boxCount = 12;
+  static const boxSize = 20;
+
+  int saveVersion;
   String mapId;
   int x;
   int y;
   int dir; // índice de Dir
+
+  String playerName;
+  String rivalName;
+  int trainerId;
+  int money;
+  int badges; // bitmask de 8 insígnias
+  Set<String> dexSeen;
+  Set<String> dexOwned;
+  int playTimeSeconds;
+
   List<Creature> team;
-  List<Creature> box;
+  List<List<Creature>> boxes;
+  int currentBox;
+
   Map<String, int> items;
   Set<String> flags;
-  String healMap;
-  int healX;
-  int healY;
+  Map<String, dynamic> options;
+
+  String lastCenterMap;
+  int lastCenterX;
+  int lastCenterY;
+
+  List<Map<String, dynamic>> hallOfFame;
 
   GameState({
+    this.saveVersion = currentSaveVersion,
     required this.mapId,
     required this.x,
     required this.y,
     required this.dir,
     required this.team,
-    required this.box,
+    required this.boxes,
+    required this.currentBox,
     required this.items,
     required this.flags,
-    required this.healMap,
-    required this.healX,
-    required this.healY,
+    required this.playerName,
+    required this.rivalName,
+    required this.trainerId,
+    required this.money,
+    required this.badges,
+    required this.dexSeen,
+    required this.dexOwned,
+    required this.playTimeSeconds,
+    required this.options,
+    required this.lastCenterMap,
+    required this.lastCenterX,
+    required this.lastCenterY,
+    required this.hallOfFame,
   });
 
-  factory GameState.newGame() => GameState(
-        mapId: 'home',
-        x: 3,
-        y: 4,
-        dir: 0,
-        team: [],
-        box: [],
-        items: {'potion': 3, 'superpotion': 1, 'ball': 5},
-        flags: {},
-        healMap: 'village',
-        healX: 4,
-        healY: 12,
-      );
+  factory GameState.newGame() {
+    final boxes = [
+      for (var i = 0; i < boxCount; i++) <Creature>[],
+    ];
+    return GameState(
+      mapId: 'home',
+      x: 3,
+      y: 4,
+      dir: 0,
+      team: [],
+      boxes: boxes,
+      currentBox: 0,
+      items: {'potion': 3, 'superpotion': 1, 'ball': 5},
+      flags: {},
+      playerName: 'JOGADOR',
+      rivalName: 'DAVI',
+      trainerId: Random().nextInt(99999),
+      money: 3000,
+      badges: 0,
+      dexSeen: {},
+      dexOwned: {},
+      playTimeSeconds: 0,
+      options: {
+        'textSpeed': 'medium',
+        'battleAnimations': true,
+        'sound': true,
+        'touchControls': false,
+        'colorMode': 'gbc',
+        'classicMode': false,
+      },
+      lastCenterMap: 'village',
+      lastCenterX: 4,
+      lastCenterY: 12,
+      hallOfFame: [],
+    );
+  }
+
+  // Compatibilidade com o save v1 e com a UI atual.
+  String get healMap => lastCenterMap;
+  set healMap(String value) => lastCenterMap = value;
+  int get healX => lastCenterX;
+  set healX(int value) => lastCenterX = value;
+  int get healY => lastCenterY;
+  set healY(int value) => lastCenterY = value;
+
+  List<Creature> get box => boxes[currentBox];
+  set box(List<Creature> value) => boxes[currentBox] = value;
 
   Map<String, dynamic> toJson() => {
+        'saveVersion': currentSaveVersion,
         'mapId': mapId,
         'x': x,
         'y': y,
         'dir': dir,
+        'playerName': playerName,
+        'rivalName': rivalName,
+        'trainerId': trainerId,
+        'money': money,
+        'badges': badges,
+        'dexSeen': dexSeen.toList(),
+        'dexOwned': dexOwned.toList(),
+        'playTimeSeconds': playTimeSeconds,
         'team': [for (final c in team) c.toJson()],
-        'box': [for (final c in box) c.toJson()],
+        'boxes': [
+          for (final box in boxes) [for (final c in box) c.toJson()]
+        ],
+        'currentBox': currentBox,
         'items': items,
         'flags': flags.toList(),
-        'healMap': healMap,
-        'healX': healX,
-        'healY': healY,
+        'options': options,
+        'lastCenter': {
+          'map': lastCenterMap,
+          'x': lastCenterX,
+          'y': lastCenterY,
+        },
+        'hallOfFame': hallOfFame,
+        // Campos legados, mantidos para leitura por versões antigas.
+        'box': [for (final c in box) c.toJson()],
+        'healMap': lastCenterMap,
+        'healX': lastCenterX,
+        'healY': lastCenterY,
       };
 
-  factory GameState.fromJson(Map<String, dynamic> j) => GameState(
-        mapId: j['mapId'] as String,
-        x: j['x'] as int,
-        y: j['y'] as int,
-        dir: j['dir'] as int,
-        team: [
-          for (final c in (j['team'] as List))
-            Creature.fromJson(Map<String, dynamic>.from(c as Map))
-        ],
-        box: [
-          for (final c in (j['box'] as List))
-            Creature.fromJson(Map<String, dynamic>.from(c as Map))
-        ],
-        items: Map<String, int>.from(j['items'] as Map),
-        flags: Set<String>.from(j['flags'] as List),
-        healMap: j['healMap'] as String,
-        healX: j['healX'] as int,
-        healY: j['healY'] as int,
-      );
+  factory GameState.fromJson(Map<String, dynamic> j) {
+    final version = _asInt(j['saveVersion'], 1);
+    final legacyBox = [
+      for (final c in (j['box'] as List? ?? const []))
+        Creature.fromJson(_asMap(c))
+    ];
+
+    List<List<Creature>> boxes;
+    final rawBoxes = j['boxes'];
+    if (rawBoxes is List) {
+      boxes = [
+        for (final box in rawBoxes)
+          if (box is List)
+            [for (final c in box) Creature.fromJson(_asMap(c))]
+          else
+            <Creature>[]
+      ];
+    } else {
+      boxes = [
+        for (var i = 0; i < boxCount; i++) <Creature>[],
+      ];
+      if (legacyBox.isNotEmpty) boxes[0] = legacyBox;
+    }
+    while (boxes.length < boxCount) {
+      boxes.add(<Creature>[]);
+    }
+
+    final team = [
+      for (final c in (j['team'] as List? ?? const []))
+        Creature.fromJson(_asMap(c))
+    ];
+
+    final lastCenter = _asMap(j['lastCenter']);
+    final lastMap =
+        _asString(lastCenter['map'], _asString(j['healMap'], 'village'));
+    final lastX = _asInt(lastCenter['x'], _asInt(j['healX'], 4));
+    final lastY = _asInt(lastCenter['y'], _asInt(j['healY'], 12));
+
+    final seen = <String>{};
+    final owned = <String>{};
+    if (j['dexSeen'] is List) seen.addAll(_asStringList(j['dexSeen']));
+    if (j['dexOwned'] is List) owned.addAll(_asStringList(j['dexOwned']));
+    if (version < 2) {
+      for (final c in [...team, ...boxes.expand((b) => b)]) {
+        seen.add(c.speciesId);
+        owned.add(c.speciesId);
+      }
+    }
+
+    final options = _asMap(j['options']);
+    final mergedOptions = <String, dynamic>{
+      'textSpeed': 'medium',
+      'battleAnimations': true,
+      'sound': true,
+      'touchControls': false,
+      'colorMode': 'gbc',
+      'classicMode': false,
+      ...options,
+    };
+
+    return GameState(
+      saveVersion: currentSaveVersion,
+      mapId: _asString(j['mapId'], 'home'),
+      x: _asInt(j['x'], 3),
+      y: _asInt(j['y'], 4),
+      dir: _asInt(j['dir']),
+      playerName: _asString(j['playerName'], 'JOGADOR'),
+      rivalName: _asString(j['rivalName'], 'DAVI'),
+      trainerId: _asInt(j['trainerId']),
+      money: _asInt(j['money'], 3000),
+      badges: _asInt(j['badges']),
+      dexSeen: seen,
+      dexOwned: owned,
+      playTimeSeconds: _asInt(j['playTimeSeconds']),
+      team: team,
+      boxes: boxes,
+      currentBox: _asInt(j['currentBox']).clamp(0, boxCount - 1),
+      items: {
+        for (final e in _asMap(j['items']).entries) e.key: _asInt(e.value)
+      },
+      flags: _asStringList(j['flags']).toSet(),
+      options: mergedOptions,
+      lastCenterMap: lastMap,
+      lastCenterX: lastX,
+      lastCenterY: lastY,
+      hallOfFame: [
+        for (final h in (j['hallOfFame'] as List? ?? const [])) _asMap(h)
+      ],
+    );
+  }
 
   int itemCount(String id) => items[id] ?? 0;
-  void addItem(String id, int n) => items[id] = itemCount(id) + n;
+
+  /// Itens agrupados por bolso (items, balls, key, ...), ignorando zeros.
+  Map<String, Map<String, int>> get pockets {
+    final out = <String, Map<String, int>>{};
+    for (final entry in items.entries) {
+      if (entry.value <= 0) continue;
+      final pocket = Data.items[entry.key]?.pocket ?? 'items';
+      (out[pocket] ??= <String, int>{})[entry.key] = entry.value;
+    }
+    return out;
+  }
+
+  Map<String, int> pocket(String id) => pockets[id] ?? const {};
+
+  void addItem(String id, int n) {
+    if (n <= 0) return;
+    items[id] = itemCount(id) + n;
+  }
+
   bool useItem(String id) {
     if (itemCount(id) <= 0) return false;
     items[id] = itemCount(id) - 1;
@@ -242,47 +490,180 @@ class GameState {
       c.heal();
     }
   }
+
+  void addMoney(int amount) => money = max(0, money + amount);
+
+  bool spendMoney(int amount) {
+    if (money < amount) return false;
+    money -= amount;
+    return true;
+  }
+
+  bool hasBadge(int index) => (badges & (1 << index)) != 0;
+
+  void setBadge(int index) => badges |= 1 << index;
+
+  void registerSeen(String speciesId) => dexSeen.add(speciesId);
+
+  void registerOwned(String speciesId) {
+    dexSeen.add(speciesId);
+    dexOwned.add(speciesId);
+  }
+
+  /// Adiciona à equipe ou à caixa atual (criando/avançando caixas se preciso).
+  /// Retorna o número da caixa (0-based) ou -1 se entrou na equipe.
+  int addCreature(Creature c) {
+    registerOwned(c.speciesId);
+    if (team.length < 6) {
+      team.add(c);
+      return -1;
+    }
+    for (var i = 0; i < boxes.length; i++) {
+      final idx = (currentBox + i) % boxes.length;
+      if (boxes[idx].length < boxSize) {
+        boxes[idx].add(c);
+        currentBox = idx;
+        return idx;
+      }
+    }
+    throw StateError('Todas as caixas estão cheias.');
+  }
+
+  bool get hasPlayableCreature => team.any((c) => !c.fainted);
 }
 
 class SaveService {
-  static const _key = 'gpmon_save_v1';
-  static const _legacyKey = 'lumina_quest_save_v1';
+  SaveService._();
+
+  static SaveStorage storage = SharedPreferencesSaveStorage();
+  static const slotCount = 3;
+  static const _slotPrefix = 'gpmon_save_v2_slot';
+  static const _legacyKeys = ['gpmon_save_v1', 'lumina_quest_save_v1'];
+
+  static String _slotKey(int slot) => '$_slotPrefix$slot';
 
   static Future<bool> hasSave() async {
-    try {
-      final p = await SharedPreferences.getInstance();
-      return p.containsKey(_key) || p.containsKey(_legacyKey);
-    } catch (_) {
-      return false;
+    for (var i = 0; i < slotCount; i++) {
+      if (await storage.read(_slotKey(i)) != null) return true;
     }
+    for (final key in _legacyKeys) {
+      if (await _readLegacyRaw(key) != null) return true;
+    }
+    return false;
   }
 
-  static Future<bool> save(GameState s) async {
-    try {
-      final p = await SharedPreferences.getInstance();
-      final ok = await p.setString(_key, jsonEncode(s.toJson()));
-      if (p.containsKey(_legacyKey)) await p.remove(_legacyKey);
-      return ok;
-    } catch (_) {
-      return false;
+  static Future<List<SaveSlotInfo?>> listSlots() async {
+    final out = <SaveSlotInfo?>[];
+    for (var i = 0; i < slotCount; i++) {
+      out.add(await slotInfo(i));
     }
+    return out;
   }
 
-  static Future<GameState?> load() async {
+  static Future<SaveSlotInfo?> slotInfo(int slot) async {
+    final raw = await storage.read(_slotKey(slot));
+    if (raw == null) return null;
     try {
-      final p = await SharedPreferences.getInstance();
-      var raw = p.getString(_key);
-      if (raw == null) {
-        raw = p.getString(_legacyKey);
-        if (raw != null) {
-          await p.setString(_key, raw);
-          await p.remove(_legacyKey);
-        }
-      }
-      if (raw == null) return null;
-      return GameState.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final state = _decodeState(raw);
+      if (state == null) return null;
+      return SaveSlotInfo(
+        slot: slot,
+        playerName: state.playerName,
+        badges: state.badges,
+        playTimeSeconds: state.playTimeSeconds,
+        seen: state.dexSeen.length,
+        owned: state.dexOwned.length,
+        teamSize: state.team.length,
+        savedAt: _savedAt(raw),
+      );
     } catch (_) {
       return null;
     }
+  }
+
+  static Future<bool> save(GameState s, {int slot = 0}) async {
+    if (slot < 0 || slot >= slotCount) return false;
+    try {
+      final envelope = jsonEncode({
+        'savedAt': DateTime.now().millisecondsSinceEpoch,
+        'state': s.toJson(),
+      });
+      await storage.write(_slotKey(slot), envelope);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<GameState?> load({int slot = 0}) async {
+    if (slot < 0 || slot >= slotCount) return null;
+    try {
+      final raw = await storage.read(_slotKey(slot));
+      if (raw != null) return _decodeState(raw);
+
+      // Migração de saves v1: só para o slot 0.
+      if (slot == 0) {
+        for (final key in _legacyKeys) {
+          final legacy = await _readLegacyRaw(key);
+          if (legacy == null) continue;
+          final migrated = _decodeState(legacy);
+          if (migrated == null) continue;
+          await save(migrated, slot: 0);
+          await _removeLegacy(key);
+          return migrated;
+        }
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<bool> delete(int slot) async {
+    if (slot < 0 || slot >= slotCount) return false;
+    try {
+      await storage.delete(_slotKey(slot));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static GameState? _decodeState(String raw) {
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map) return null;
+    final map = Map<String, dynamic>.from(decoded);
+    final stateJson = map['state'];
+    if (stateJson is Map) {
+      return GameState.fromJson(Map<String, dynamic>.from(stateJson));
+    }
+    // Formato antigo: o JSON inteiro era o estado.
+    return GameState.fromJson(map);
+  }
+
+  static int _savedAt(String raw) {
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map && decoded['savedAt'] is num) {
+        return (decoded['savedAt'] as num).toInt();
+      }
+    } catch (_) {}
+    return 0;
+  }
+
+  static Future<String?> _readLegacyRaw(String key) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> _removeLegacy(String key) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(key);
+    } catch (_) {}
   }
 }

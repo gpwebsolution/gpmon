@@ -1,0 +1,26 @@
+{
+  "moves": [
+    {"id": "investida", "name": "Investida", "type": "normal", "category": "physical", "power": 40, "accuracy": 100, "pp": 35, "priority": 0, "effects": [], "anim": "contact"},
+    {"id": "rabada", "name": "Rabada", "type": "normal", "category": "physical", "power": 50, "accuracy": 95, "pp": 25, "priority": 0, "effects": [], "anim": "contact"},
+    {"id": "mordida", "name": "Mordida", "type": "normal", "category": "physical", "power": 60, "accuracy": 100, "pp": 15, "priority": 0, "effects": [], "anim": "contact"},
+    {"id": "brasa", "name": "Brasa", "type": "fire", "category": "special", "power": 40, "accuracy": 100, "pp": 25, "priority": 0, "effects": [{"kind": "inflictStatus", "status": "burn", "chance": 10}], "anim": "fire"},
+    {"id": "lanca", "name": "Lança-Chamas", "type": "fire", "category": "special", "power": 70, "accuracy": 90, "pp": 10, "priority": 0, "effects": [{"kind": "inflictStatus", "status": "burn", "chance": 10}], "anim": "fire"},
+    {"id": "jato", "name": "Jato Dágua", "type": "water", "category": "special", "power": 40, "accuracy": 100, "pp": 25, "priority": 0, "effects": [], "anim": "water"},
+    {"id": "hidro", "name": "Hidropulso", "type": "water", "category": "special", "power": 65, "accuracy": 90, "pp": 10, "priority": 0, "effects": [], "anim": "water"},
+    {"id": "vinha", "name": "Chicote de Vinha", "type": "grass", "category": "special", "power": 45, "accuracy": 100, "pp": 25, "priority": 0, "effects": [], "anim": "grass"},
+    {"id": "folha", "name": "Folha Navalha", "type": "grass", "category": "special", "power": 55, "accuracy": 95, "pp": 20, "priority": 0, "effects": [{"kind": "highCrit"}], "anim": "grass"},
+    {"id": "rapido", "name": "Ataque Rápido", "type": "normal", "category": "physical", "power": 40, "accuracy": 100, "pp": 30, "priority": 1, "effects": [], "anim": "contact"},
+    {"id": "furia", "name": "Fúria", "type": "normal", "category": "physical", "power": 15, "accuracy": 85, "pp": 20, "priority": 0, "effects": [{"kind": "multiHit", "min": 2, "max": 5}], "anim": "contact"},
+    {"id": "sonifero", "name": "Sonífero", "type": "normal", "category": "status", "power": 0, "accuracy": 75, "pp": 15, "priority": 0, "effects": [{"kind": "inflictStatus", "status": "sleep", "chance": 100}], "anim": "status"},
+    {"id": "estatica", "name": "Estática", "type": "normal", "category": "status", "power": 0, "accuracy": 90, "pp": 20, "priority": 0, "effects": [{"kind": "inflictStatus", "status": "paralysis", "chance": 100}], "anim": "status"},
+    {"id": "veneno", "name": "Ferrão Venenoso", "type": "grass", "category": "special", "power": 20, "accuracy": 90, "pp": 20, "priority": 0, "effects": [{"kind": "inflictStatus", "status": "poison", "chance": 40}], "anim": "poison"},
+    {"id": "congelar", "name": "Raio Gelado", "type": "water", "category": "special", "power": 55, "accuracy": 90, "pp": 10, "priority": 0, "effects": [{"kind": "inflictStatus", "status": "freeze", "chance": 10}], "anim": "ice"},
+    {"id": "absorver", "name": "Absorver", "type": "grass", "category": "special", "power": 40, "accuracy": 100, "pp": 20, "priority": 0, "effects": [{"kind": "drain", "percent": 50}], "anim": "grass"},
+    {"id": "impulso", "name": "Ímpeto", "type": "normal", "category": "physical", "power": 70, "accuracy": 90, "pp": 15, "priority": 0, "effects": [{"kind": "recoil", "percent": 25}], "anim": "contact"},
+    {"id": "agilidade", "name": "Agilidade", "type": "normal", "category": "status", "power": 0, "accuracy": 100, "pp": 30, "priority": 0, "effects": [{"kind": "statStage", "stat": "speed", "delta": 2, "target": "self"}], "anim": "status"},
+    {"id": "encolher", "name": "Encolher", "type": "normal", "category": "status", "power": 0, "accuracy": 100, "pp": 30, "priority": 0, "effects": [{"kind": "statStage", "stat": "defense", "delta": 1, "target": "self"}], "anim": "status"},
+    {"id": "grito", "name": "Grito", "type": "normal", "category": "status", "power": 0, "accuracy": 100, "pp": 40, "priority": 0, "effects": [{"kind": "statStage", "stat": "attack", "delta": -1, "target": "target"}], "anim": "status"},
+    {"id": "medo", "name": "Olhar Amedrontador", "type": "normal", "category": "status", "power": 0, "accuracy": 100, "pp": 20, "priority": 0, "effects": [{"kind": "statStage", "stat": "defense", "delta": -2, "target": "target"}], "anim": "status"},
+    {"id": "struggle", "name": "Esforço", "type": "normal", "category": "physical", "power": 35, "accuracy": 100, "pp": 1, "priority": 0, "effects": [], "anim": "contact"}
+  ]
+}

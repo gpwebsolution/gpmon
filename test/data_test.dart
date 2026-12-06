@@ -1,0 +1,230 @@
+import 'dart:convert';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gpmon/game/data.dart';
+import 'package:gpmon/game/maps.dart';
+import 'package:gpmon/game/models.dart';
+import 'package:gpmon/game/save_storage.dart';
+import 'package:gpmon/game/script/scripts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await Data.load();
+    await Maps.load();
+    await Scripts.load();
+  });
+
+  setUp(() {
+    SaveService.storage = MemorySaveStorage();
+  });
+
+  group('dados', () {
+    test('15 tipos e matriz completa', () {
+      expect(ElementType.values.length, 15);
+      for (final atk in ElementType.values) {
+        for (final def in ElementType.values) {
+          final m = typeMultiplier(atk, def);
+          expect(m, anyOf(0.0, 0.5, 1.0, 2.0));
+        }
+      }
+      expect(typeMultiplier(ElementType.fire, ElementType.grass), 2.0);
+      expect(typeMultiplier(ElementType.ghost, ElementType.psychic), 0.0);
+      expect(typeMultiplier(ElementType.electric, ElementType.ground), 0.0);
+      expect(typeMultiplier(ElementType.normal, ElementType.rock), 0.5);
+      expect(
+          typeMultiplierAgainst(
+            ElementType.fire,
+            const [ElementType.grass, ElementType.rock],
+          ),
+          1.0);
+    });
+
+    test('espécies, golpes e itens referenciados existem', () {
+      expect(Data.species.length, greaterThanOrEqualTo(6));
+      expect(Data.moves.containsKey('investida'), isTrue);
+      expect(Data.struggle.id, 'struggle');
+      for (final sp in Data.species.values) {
+        for (final learn in sp.learnset) {
+          expect(Data.moves.containsKey(learn.move), isTrue,
+              reason: '${sp.id} aprende ${learn.move}');
+        }
+        for (final evo in sp.evolutions) {
+          expect(Data.species.containsKey(evo.to), isTrue,
+              reason: '${sp.id} evolui para ${evo.to}');
+        }
+        expect(sp.captureRate, inInclusiveRange(1, 255));
+      }
+      for (final starter in Data.starters) {
+        expect(Data.species.containsKey(starter), isTrue);
+      }
+      for (final trainer in Data.trainers.values) {
+        for (final mon in trainer.team) {
+          if (mon.species != 'rivalStarter') {
+            expect(Data.species.containsKey(mon.species), isTrue);
+          }
+        }
+      }
+    });
+
+    test('efeitos declarativos são derivados para o motor atual', () {
+      final brasa = Data.moves['brasa']!;
+      expect(brasa.effects.single.kind, 'inflictStatus');
+      expect(brasa.inflicts, Status.burn);
+      expect(brasa.inflictChance, 10);
+
+      final furia = Data.moves['furia']!;
+      expect(furia.multiHit, isTrue);
+      expect(furia.minHits, 2);
+      expect(furia.maxHits, 5);
+
+      final impulso = Data.moves['impulso']!;
+      expect(impulso.recoil, 25);
+
+      final agilidade = Data.moves['agilidade']!;
+      expect(agilidade.stat, StatKind.speed);
+      expect(agilidade.statDelta, 2);
+      expect(agilidade.targetSelf, isTrue);
+    });
+  });
+
+  group('mapas', () {
+    test('todos os mapas carregam com dimensões uniformes', () {
+      expect(Maps.all.length, 5);
+      for (final map in Maps.all.values) {
+        expect(map.ground.length, map.width * map.height);
+        expect(map.collision.length, map.width * map.height);
+        expect(map.above.length, map.width * map.height);
+        for (var y = 0; y < map.height; y++) {
+          for (var x = 0; x < map.width; x++) {
+            expect(map.tileAt(x, y), inInclusiveRange(0, 15));
+          }
+        }
+      }
+    });
+
+    test('warps de ida e volta e destinos existem', () {
+      for (final map in Maps.all.values) {
+        for (final warp in map.warps) {
+          final target = Maps.all[warp.toMap];
+          expect(target, isNotNull, reason: '${map.id} -> ${warp.toMap}');
+          expect(target!.inBounds(warp.toX, warp.toY), isTrue,
+              reason: '${map.id} -> ${warp.toMap} (${warp.toX},${warp.toY})');
+          final back = target.warps.any((w) => w.toMap == map.id);
+          expect(back, isTrue,
+              reason: '${map.id} -> ${warp.toMap} não tem warp de volta');
+        }
+      }
+      final home = Maps.get('home');
+      final village = Maps.get('village');
+      expect(home.warpAt(3, 6)?.toMap, 'village');
+      expect(village.warpAt(4, 5)?.toMap, 'home');
+    });
+
+    test('scripts de NPCs, placas e treinadores existem', () {
+      final engine = Scripts.engine;
+      for (final map in Maps.all.values) {
+        for (final npc in map.npcs) {
+          if (npc.script != null) {
+            expect(engine.get(npc.script!), isNotNull,
+                reason: '${map.id}/${npc.id}');
+          }
+          if (npc.trainerId != null) {
+            expect(Data.trainers.containsKey(npc.trainerId), isTrue,
+                reason: '${map.id}/${npc.id}');
+          }
+        }
+        for (final script in map.signScripts.values) {
+          expect(engine.get(script), isNotNull, reason: map.id);
+        }
+      }
+      expect(engine.get('intro_home'), isNotNull);
+      expect(engine.get('npc_prof'), isNotNull);
+    });
+  });
+
+  group('estado e save v2', () {
+    test('round-trip do GameState v2 preserva campos novos', () {
+      final s = GameState.newGame()
+        ..playerName = 'ANA'
+        ..rivalName = 'BIA'
+        ..money = 1234
+        ..badges = 3
+        ..playTimeSeconds = 3661;
+      s.team.add(Creature.create('brasito', 9));
+      s.registerSeen('gotinha');
+      s.registerOwned('folhinha');
+      s.addItem('superpotion', 2);
+      s.boxes[2].add(Creature.create('gotinha', 4));
+      s.currentBox = 2;
+      s.flags.add('starter');
+      s.options['classicMode'] = true;
+      s.hallOfFame.add({
+        'name': 'ANA',
+        'team': ['brasito']
+      });
+
+      final r = GameState.fromJson(s.toJson());
+      expect(r.playerName, 'ANA');
+      expect(r.rivalName, 'BIA');
+      expect(r.money, 1234);
+      expect(r.badges, 3);
+      expect(r.playTimeSeconds, 3661);
+      expect(r.team.first.speciesId, 'brasito');
+      expect(r.boxes[2].first.speciesId, 'gotinha');
+      expect(r.currentBox, 2);
+      expect(r.dexSeen, contains('gotinha'));
+      expect(r.dexOwned, contains('folhinha'));
+      expect(r.itemCount('superpotion'), 3);
+      expect(r.flags, contains('starter'));
+      expect(r.options['classicMode'], isTrue);
+      expect(r.hallOfFame, hasLength(1));
+    });
+
+    test('save em 3 slots e listagem', () async {
+      final a = GameState.newGame()..playerName = 'SLOT0';
+      final b = GameState.newGame()..playerName = 'SLOT2';
+      expect(await SaveService.save(a, slot: 0), isTrue);
+      expect(await SaveService.save(b, slot: 2), isTrue);
+      final slots = await SaveService.listSlots();
+      expect(slots[0]?.playerName, 'SLOT0');
+      expect(slots[1], isNull);
+      expect(slots[2]?.playerName, 'SLOT2');
+      final loaded = await SaveService.load(slot: 2);
+      expect(loaded?.playerName, 'SLOT2');
+      expect(await SaveService.delete(2), isTrue);
+      expect(await SaveService.load(slot: 2), isNull);
+    });
+
+    test('migra save v1 e grava no formato v2', () async {
+      SharedPreferences.setMockInitialValues({
+        'gpmon_save_v1': jsonEncode({
+          'mapId': 'route1',
+          'x': 9,
+          'y': 10,
+          'dir': 1,
+          'team': [Creature.create('brasito', 8).toJson()],
+          'box': [Creature.create('gotinha', 3).toJson()],
+          'items': {'potion': 2, 'ball': 1},
+          'flags': ['starter', 'starter:brasito'],
+          'healMap': 'village',
+          'healX': 4,
+          'healY': 12,
+        }),
+      });
+      final loaded = await SaveService.load(slot: 0);
+      expect(loaded, isNotNull);
+      expect(loaded!.saveVersion, GameState.currentSaveVersion);
+      expect(loaded.mapId, 'route1');
+      expect(loaded.team.first.speciesId, 'brasito');
+      expect(loaded.boxes[0].first.speciesId, 'gotinha');
+      expect(loaded.dexOwned, contains('gotinha'));
+      expect(loaded.lastCenterMap, 'village');
+      expect(loaded.playerName, 'JOGADOR');
+      final raw = await SaveService.storage.read('gpmon_save_v2_slot0');
+      expect(raw, isNotNull);
+      final envelope = jsonDecode(raw!) as Map<String, dynamic>;
+      expect(envelope['state'], isNotNull);
+    });
+  });
+}

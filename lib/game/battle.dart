@@ -5,6 +5,7 @@
 /// estágios de atributo, precisão/evasão, prioridade, golpes múltiplos,
 /// recuo/dreno, DV/EV, curvas de XP, divisão de XP e IA de troca de treinador.
 library;
+
 import 'dart:math';
 import 'data.dart';
 import 'models.dart';
@@ -78,15 +79,16 @@ class BattleEvent {
   factory BattleEvent.statChange(Side s, StatKind stat, int delta) =>
       BattleEvent._(EvKind.statChange, side: s, stat: stat, value: delta);
   factory BattleEvent.faint(Side s) => BattleEvent._(EvKind.faint, side: s);
-  factory BattleEvent.sendOut(Side s, Creature c) => BattleEvent._(EvKind.sendOut,
-      side: s,
-      hp: c.hp,
-      maxHp: c.maxHp,
-      level: c.level,
-      species: c.speciesId,
-      name: c.name,
-      value: c.xpPercent,
-      status: c.status);
+  factory BattleEvent.sendOut(Side s, Creature c) =>
+      BattleEvent._(EvKind.sendOut,
+          side: s,
+          hp: c.hp,
+          maxHp: c.maxHp,
+          level: c.level,
+          species: c.speciesId,
+          name: c.name,
+          value: c.xpPercent,
+          status: c.status);
   factory BattleEvent.xp(int pct) => BattleEvent._(EvKind.xp, value: pct);
   factory BattleEvent.levelUp(Creature c) => BattleEvent._(EvKind.levelUp,
       side: Side.player,
@@ -103,7 +105,8 @@ class BattleEvent {
   factory BattleEvent.ballBreak() => const BattleEvent._(EvKind.ballBreak);
   factory BattleEvent.caught() => const BattleEvent._(EvKind.caught);
   factory BattleEvent.needSwitch() => const BattleEvent._(EvKind.needSwitch);
-  factory BattleEvent.end(BattleResult r) => BattleEvent._(EvKind.end, result: r);
+  factory BattleEvent.end(BattleResult r) =>
+      BattleEvent._(EvKind.end, result: r);
 }
 
 class Battle {
@@ -146,8 +149,9 @@ class Battle {
 
   Creature _creature(Side s) => s == Side.player ? player : enemy;
 
-  String _label(Side s) =>
-      s == Side.player ? player.name : (isTrainer ? enemy.name : '${enemy.name} selvagem');
+  String _label(Side s) => s == Side.player
+      ? player.name
+      : (isTrainer ? enemy.name : '${enemy.name} selvagem');
 
   // ------------------------------------------------------------ estágios
   int stage(Side s, StatKind k) => _stages[s]![k]!;
@@ -215,7 +219,9 @@ class Battle {
 
   List<BattleEvent> useBall() {
     if (isTrainer) {
-      return [BattleEvent.msg('Não dá para capturar a criatura de outro treinador!')];
+      return [
+        BattleEvent.msg('Não dá para capturar a criatura de outro treinador!')
+      ];
     }
     if (state.itemCount('ball') <= 0) {
       return [BattleEvent.msg('Você não tem Esferas!')];
@@ -332,7 +338,9 @@ class Battle {
   }
 
   bool _goesFirst(Move pMove, Move eMove) {
-    if (pMove.priority != eMove.priority) return pMove.priority > eMove.priority;
+    if (pMove.priority != eMove.priority) {
+      return pMove.priority > eMove.priority;
+    }
     final ps = _effectiveSpeed(Side.player);
     final es = _effectiveSpeed(Side.enemy);
     if (ps != es) return ps > es;
@@ -505,7 +513,8 @@ class Battle {
         return false;
       case Status.paralysis:
         if (rng.nextDouble() < 0.25) {
-          ev.add(BattleEvent.msg('${_label(side)} está paralisado e não conseguiu agir!'));
+          ev.add(BattleEvent.msg(
+              '${_label(side)} está paralisado e não conseguiu agir!'));
           return false;
         }
         return true;
@@ -519,7 +528,8 @@ class Battle {
   bool _hits(Move move, Side atkSide, Side defSide) {
     final acc = stage(atkSide, StatKind.accuracy);
     final eva = stage(defSide, StatKind.evasion);
-    final chance = (move.accuracy * _stageMul(acc) / _stageMul(eva)).clamp(0, 100);
+    final chance =
+        (move.accuracy * _stageMul(acc) / _stageMul(eva)).clamp(0, 100);
     return rng.nextDouble() * 100 < chance;
   }
 
@@ -570,7 +580,8 @@ class Battle {
     final cur = stage(targetSide, stat);
     final next = (cur + move.statDelta).clamp(-6, 6);
     if (next == cur) {
-      ev.add(BattleEvent.msg('${stat.label} de ${_label(targetSide)} não pode mudar mais!'));
+      ev.add(BattleEvent.msg(
+          '${stat.label} de ${_label(targetSide)} não pode mudar mais!'));
       return;
     }
     _stages[targetSide]![stat] = next;
@@ -683,7 +694,8 @@ class Battle {
     }
   }
 
-  void _giveXp(Creature c, int gain, List<BattleEvent> ev, {required bool active}) {
+  void _giveXp(Creature c, int gain, List<BattleEvent> ev,
+      {required bool active}) {
     ev.add(BattleEvent.msg('${c.name} ganhou $gain XP!'));
     c.xp += gain;
     while (c.level < 100 && c.xp >= Data.xpForLevel(c.level + 1, c.growth)) {
@@ -728,7 +740,9 @@ class Battle {
     var worstScore = double.infinity;
     for (var i = 0; i < c.moves.length; i++) {
       final mv = c.moves[i].move;
-      final score = mv.power + (mv.inflicts != null ? 25 : 0) + (mv.stat != null ? 15 : 0);
+      final score = mv.power +
+          (mv.inflicts != null ? 25 : 0) +
+          (mv.stat != null ? 15 : 0);
       if (score < worstScore) {
         worstScore = score.toDouble();
         worst = i;
@@ -736,6 +750,7 @@ class Battle {
     }
     final old = c.moves.removeAt(worst);
     c.moves.add(MoveSlot(id, m.pp));
-    ev.add(BattleEvent.msg('${c.name} esqueceu ${old.move.name} e aprendeu ${m.name}!'));
+    ev.add(BattleEvent.msg(
+        '${c.name} esqueceu ${old.move.name} e aprendeu ${m.name}!'));
   }
 }

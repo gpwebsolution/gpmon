@@ -1,0 +1,13 @@
+{
+  "id": "npc_lider",
+  "commands": [
+    {"cmd": "ifFlag", "flag": "beat:lider",
+      "then": [
+        {"cmd": "text", "text": ["Incrível! Você venceu o desafio da Rota 1!", "PARABÉNS! Você é um verdadeiro Mestre GPMON!"]}
+      ],
+      "else": [
+        {"cmd": "text", "text": ["Eu sou o Líder Rocha, guardião da Rota 1!", "Mostre a força da sua equipe!"]},
+        {"cmd": "battle", "trainer": "lider"}
+      ]}
+  ]
+}

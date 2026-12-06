@@ -1,0 +1,459 @@
+/// Modelos de dados carregados dos arquivos JSON em assets/data.
+///
+/// Nada aqui contém conteúdo de jogo: nomes, números e tabelas vêm dos JSON.
+/// As classes existem apenas para dar tipo e validação ao que foi carregado.
+library;
+
+import 'dart:math';
+import 'dart:ui' show Color;
+
+/// Os 15 tipos da Geração 1.
+enum ElementType {
+  normal,
+  fire,
+  water,
+  electric,
+  grass,
+  ice,
+  fighting,
+  poison,
+  ground,
+  flying,
+  psychic,
+  bug,
+  rock,
+  ghost,
+  dragon,
+}
+
+extension ElementTypeX on ElementType {
+  String get label => switch (this) {
+        ElementType.normal => 'NORMAL',
+        ElementType.fire => 'FOGO',
+        ElementType.water => 'ÁGUA',
+        ElementType.electric => 'ELÉTRICO',
+        ElementType.grass => 'PLANTA',
+        ElementType.ice => 'GELO',
+        ElementType.fighting => 'LUTADOR',
+        ElementType.poison => 'VENENO',
+        ElementType.ground => 'TERRA',
+        ElementType.flying => 'VOADOR',
+        ElementType.psychic => 'PSÍQUICO',
+        ElementType.bug => 'INSETO',
+        ElementType.rock => 'PEDRA',
+        ElementType.ghost => 'FANTASMA',
+        ElementType.dragon => 'DRAGÃO',
+      };
+
+  Color get color => switch (this) {
+        ElementType.normal => const Color(0xFF909090),
+        ElementType.fire => const Color(0xFFE05020),
+        ElementType.water => const Color(0xFF3070E0),
+        ElementType.electric => const Color(0xFFE0B020),
+        ElementType.grass => const Color(0xFF38A038),
+        ElementType.ice => const Color(0xFF60C8D8),
+        ElementType.fighting => const Color(0xFFB04030),
+        ElementType.poison => const Color(0xFF9040A0),
+        ElementType.ground => const Color(0xFFC09040),
+        ElementType.flying => const Color(0xFF8090E0),
+        ElementType.psychic => const Color(0xFFE05090),
+        ElementType.bug => const Color(0xFF90A020),
+        ElementType.rock => const Color(0xFFA08840),
+        ElementType.ghost => const Color(0xFF604080),
+        ElementType.dragon => const Color(0xFF6040E0),
+      };
+}
+
+/// Condições de status que persistem no tempo (e no save).
+enum Status { none, poison, burn, paralysis, sleep, freeze }
+
+extension StatusX on Status {
+  String get label => switch (this) {
+        Status.none => '',
+        Status.poison => 'envenenado',
+        Status.burn => 'queimado',
+        Status.paralysis => 'paralisado',
+        Status.sleep => 'dormindo',
+        Status.freeze => 'congelado',
+      };
+
+  /// Rótulo curto para a caixa de informações.
+  String get short => switch (this) {
+        Status.none => '',
+        Status.poison => 'PSN',
+        Status.burn => 'BRN',
+        Status.paralysis => 'PAR',
+        Status.sleep => 'SLP',
+        Status.freeze => 'FRZ',
+      };
+}
+
+/// Estágios de atributo (-6..+6), redefinidos ao trocar de criatura.
+enum StatKind { attack, defense, speed, special, accuracy, evasion }
+
+extension StatKindX on StatKind {
+  String get label => switch (this) {
+        StatKind.attack => 'Ataque',
+        StatKind.defense => 'Defesa',
+        StatKind.speed => 'Velocidade',
+        StatKind.special => 'Especial',
+        StatKind.accuracy => 'Precisão',
+        StatKind.evasion => 'Evasão',
+      };
+}
+
+/// Curvas de experiência por espécie.
+enum Growth { fast, medium, slow }
+
+extension GrowthX on Growth {
+  String get id => name;
+  static Growth fromId(String id) => switch (id) {
+        'fast' => Growth.fast,
+        'medium' || 'medium_fast' => Growth.medium,
+        'slow' => Growth.slow,
+        _ => throw ArgumentError('Curva de experiência desconhecida: $id'),
+      };
+}
+
+/// Como uma espécie evolui.
+enum EvoMethod { level, stone, trade }
+
+extension EvoMethodX on EvoMethod {
+  String get id => name;
+  static EvoMethod fromId(String id) => switch (id) {
+        'level' => EvoMethod.level,
+        'stone' => EvoMethod.stone,
+        'trade' => EvoMethod.trade,
+        _ => throw ArgumentError('Método de evolução desconhecido: $id'),
+      };
+}
+
+/// Categoria de um golpe (a Geração 1 decide pelo tipo; guardamos explícito).
+enum MoveCategory { physical, special, status }
+
+extension MoveCategoryX on MoveCategory {
+  static MoveCategory fromId(String id) => switch (id) {
+        'physical' => MoveCategory.physical,
+        'special' => MoveCategory.special,
+        'status' => MoveCategory.status,
+        _ => throw ArgumentError('Categoria de golpe desconhecida: $id'),
+      };
+}
+
+/// Efeito declarativo de um golpe. O motor interpreta por [kind].
+class MoveEffect {
+  final String kind;
+  final Map<String, dynamic> params;
+  const MoveEffect(this.kind, [this.params = const {}]);
+
+  int intParam(String key, [int fallback = 0]) {
+    final v = params[key];
+    return v is num ? v.toInt() : fallback;
+  }
+
+  String? stringParam(String key) {
+    final v = params[key];
+    return v is String ? v : null;
+  }
+
+  bool boolParam(String key, [bool fallback = false]) {
+    final v = params[key];
+    return v is bool ? v : fallback;
+  }
+}
+
+class Move {
+  final String id;
+  final String name;
+  final ElementType type;
+  final MoveCategory category;
+  final int power;
+  final int accuracy;
+  final int pp;
+  final int priority;
+  final List<MoveEffect> effects;
+  final String anim;
+
+  // Campos derivados para compatibilidade com o motor atual (P2 usa effects).
+  final Status? inflicts;
+  final int inflictChance;
+  final StatKind? stat;
+  final int statDelta;
+  final bool targetSelf;
+  final int minHits;
+  final int maxHits;
+  final bool highCrit;
+  final int recoil;
+  final int drain;
+
+  const Move({
+    required this.id,
+    required this.name,
+    required this.type,
+    required this.category,
+    required this.power,
+    required this.accuracy,
+    required this.pp,
+    this.priority = 0,
+    this.effects = const [],
+    this.anim = 'contact',
+    this.inflicts,
+    this.inflictChance = 0,
+    this.stat,
+    this.statDelta = 0,
+    this.targetSelf = false,
+    this.minHits = 1,
+    this.maxHits = 1,
+    this.highCrit = false,
+    this.recoil = 0,
+    this.drain = 0,
+  });
+
+  bool get damaging => power > 0;
+  bool get multiHit => maxHits > 1;
+  bool get isStatus => category == MoveCategory.status;
+}
+
+class Learn {
+  final int level;
+  final String move;
+  const Learn(this.level, this.move);
+}
+
+class Evolution {
+  final EvoMethod method;
+  final String to;
+  final int level;
+  final String? item;
+  const Evolution({
+    required this.method,
+    required this.to,
+    this.level = 0,
+    this.item,
+  });
+}
+
+class Species {
+  final String id;
+  final String name;
+  final List<ElementType> types;
+  final int hp, atk, def, spd, special;
+  final int xpYield;
+  final int captureRate;
+  final Growth growth;
+  final List<Learn> learnset;
+  final List<Evolution> evolutions;
+
+  // Dados de GPDex / apresentação.
+  final double height;
+  final double weight;
+  final String category;
+  final String description;
+
+  const Species({
+    required this.id,
+    required this.name,
+    required this.types,
+    required this.hp,
+    required this.atk,
+    required this.def,
+    required this.spd,
+    required this.special,
+    required this.xpYield,
+    required this.captureRate,
+    required this.growth,
+    required this.learnset,
+    this.evolutions = const [],
+    this.height = 0,
+    this.weight = 0,
+    this.category = '',
+    this.description = '',
+  });
+
+  ElementType get type => types.first;
+  bool get dualType => types.length > 1;
+
+  String get frontAsset => 'assets/images/creatures/${id}_front.png';
+  String get backAsset => 'assets/images/creatures/${id}_back.png';
+  String get iconAsset => 'assets/images/creatures/${id}_icon.png';
+
+  /// Primeira evolução por nível (compatibilidade com o motor atual).
+  Evolution? get levelEvolution {
+    for (final e in evolutions) {
+      if (e.method == EvoMethod.level) return e;
+    }
+    return null;
+  }
+
+  String? get evolvesTo => levelEvolution?.to;
+  int get evolveLevel => levelEvolution?.level ?? 0;
+  EvoMethod get evoMethod => levelEvolution?.method ?? EvoMethod.level;
+  String? get evolveItem {
+    for (final e in evolutions) {
+      if (e.method == EvoMethod.stone) return e.item;
+    }
+    return null;
+  }
+}
+
+class Item {
+  final String id;
+  final String name;
+  final String desc;
+  final String category;
+  final String pocket;
+  final int price;
+  final Map<String, dynamic> effect;
+  const Item({
+    required this.id,
+    required this.name,
+    required this.desc,
+    this.category = 'misc',
+    this.pocket = 'items',
+    this.price = 0,
+    this.effect = const {},
+  });
+
+  bool get isKey => pocket == 'key';
+  bool get isBall => category == 'ball';
+  bool get isStone => category == 'stone';
+  bool get isMedicine => category == 'medicine';
+
+  int effectInt(String key, [int fallback = 0]) {
+    final v = effect[key];
+    return v is num ? v.toInt() : fallback;
+  }
+}
+
+/// Matriz completa de tipos. Valores ausentes valem 1.0.
+class TypeChart {
+  final Map<ElementType, Map<ElementType, double>> _chart;
+  const TypeChart(this._chart);
+
+  double multiplier(ElementType attack, ElementType defense) =>
+      _chart[attack]?[defense] ?? 1.0;
+}
+
+class TrainerMon {
+  final String species;
+  final int level;
+  const TrainerMon(this.species, this.level);
+}
+
+class TrainerDef {
+  final String id;
+  final String name;
+  final String trainerClass;
+  final int sight;
+  final int moneyBonus;
+  final List<String> lines;
+  final List<String> afterLines;
+  final List<TrainerMon> team;
+  const TrainerDef({
+    required this.id,
+    required this.name,
+    this.trainerClass = '',
+    this.sight = 0,
+    this.moneyBonus = 20,
+    this.lines = const [],
+    this.afterLines = const [],
+    this.team = const [],
+  });
+
+  int get strongestLevel =>
+      team.fold(0, (best, mon) => mon.level > best ? mon.level : best);
+}
+
+class EncounterSlot {
+  final String species;
+  final int minLevel;
+  final int maxLevel;
+  final int weight;
+  const EncounterSlot({
+    required this.species,
+    required this.minLevel,
+    required this.maxLevel,
+    required this.weight,
+  });
+}
+
+class EncounterTable {
+  final String id;
+  final int rate;
+  final List<EncounterSlot> slots;
+  const EncounterTable({
+    required this.id,
+    required this.rate,
+    required this.slots,
+  });
+
+  EncounterSlot? pick(Random rng) {
+    if (slots.isEmpty) return null;
+    final total = slots.fold(0, (sum, s) => sum + s.weight);
+    if (total <= 0) return slots.first;
+    var roll = rng.nextInt(total);
+    for (final slot in slots) {
+      if (roll < slot.weight) return slot;
+      roll -= slot.weight;
+    }
+    return slots.last;
+  }
+}
+
+class ShopEntry {
+  final String item;
+  final int price;
+  const ShopEntry(this.item, this.price);
+}
+
+class ShopDef {
+  final String id;
+  final String name;
+  final List<ShopEntry> entries;
+  const ShopDef({required this.id, required this.name, required this.entries});
+}
+
+class TmDef {
+  final String id;
+  final String move;
+  final String item;
+  const TmDef({required this.id, required this.move, required this.item});
+}
+
+/// Tudo que é carregado de assets/data de uma vez.
+class GameData {
+  final TypeChart typeChart;
+  final Map<String, Move> moves;
+  final Map<String, Species> species;
+  final Map<String, Item> items;
+  final Map<String, TrainerDef> trainers;
+  final Map<String, EncounterTable> encounters;
+  final Map<String, ShopDef> shops;
+  final Map<String, TmDef> tms;
+  final Map<String, String> strings;
+  final List<String> starters;
+  final Move struggle;
+  final int saveVersion;
+
+  const GameData({
+    required this.typeChart,
+    required this.moves,
+    required this.species,
+    required this.items,
+    required this.trainers,
+    required this.encounters,
+    required this.shops,
+    required this.tms,
+    required this.strings,
+    required this.starters,
+    required this.struggle,
+    this.saveVersion = 2,
+  });
+}
+
+class DataException implements Exception {
+  final String message;
+  DataException(this.message);
+  @override
+  String toString() => 'DataException: $message';
+}

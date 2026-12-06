@@ -1,0 +1,34 @@
+{
+  "trainers": [
+    {
+      "id": "rival",
+      "name": "Rival Davi",
+      "class": "Rival",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": ["Ei! Eu sou o Davi, seu rival!", "Vamos ver quem é o melhor treinador!"],
+      "afterLines": ["Perdi... Você é forte!", "Vou treinar bastante e voltar mais forte!"],
+      "team": [{"species": "rivalStarter", "level": 5}]
+    },
+    {
+      "id": "caio",
+      "name": "Treinador Caio",
+      "class": "Colegial",
+      "sight": 4,
+      "moneyBonus": 20,
+      "lines": ["Seus olhos cruzaram com os meus!", "Agora você vai ter que lutar!"],
+      "afterLines": ["Nossa! Você me derrotou!"],
+      "team": [{"species": "folhinha", "level": 4}, {"species": "gotinha", "level": 4}]
+    },
+    {
+      "id": "lider",
+      "name": "Líder Rocha",
+      "class": "Líder",
+      "sight": 4,
+      "moneyBonus": 50,
+      "lines": ["Eu sou o Líder Rocha, guardião da Rota 1!", "Mostre a força da sua equipe!"],
+      "afterLines": ["Incrível! Você venceu o desafio da Rota 1!", "PARABÉNS! Você é um verdadeiro Mestre GPMON!"],
+      "team": [{"species": "folhinha", "level": 7}, {"species": "gotinha", "level": 8}]
+    }
+  ]
+}

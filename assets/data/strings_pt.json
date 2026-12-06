@@ -1,0 +1,18 @@
+{
+  "starters": ["brasito", "gotinha", "folhinha"],
+  "struggle": "struggle",
+  "strings": {
+    "game_title": "GPMON",
+    "new_game": "NOVO JOGO",
+    "continue": "CONTINUAR",
+    "save": "SALVAR",
+    "bag": "MOCHILA",
+    "team": "CRIATURAS",
+    "options": "OPÇÃO",
+    "exit": "SAIR",
+    "yes": "SIM",
+    "no": "NÃO",
+    "saved": "Jogo salvo!",
+    "save_failed": "Falha ao salvar."
+  }
+}

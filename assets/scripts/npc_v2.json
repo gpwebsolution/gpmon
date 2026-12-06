@@ -1,0 +1,6 @@
+{
+  "id": "npc_v2",
+  "commands": [
+    {"cmd": "text", "text": ["Dizem que a Esfera pega mais fácil quando a criatura está fraca."]}
+  ]
+}

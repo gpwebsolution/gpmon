@@ -1,5 +1,6 @@
 /// D-Pad virtual e botões A/B/MENU para Android (toque).
 library;
+
 import 'package:flutter/material.dart';
 import '../game/input.dart';
 
@@ -33,7 +34,8 @@ class _PadButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: color,
           shape: shape,
-          borderRadius: shape == BoxShape.rectangle ? BorderRadius.circular(8) : null,
+          borderRadius:
+              shape == BoxShape.rectangle ? BorderRadius.circular(8) : null,
           border: Border.all(color: Colors.black, width: 2),
         ),
         child: child,
@@ -60,10 +62,18 @@ class DPad extends StatelessWidget {
       width: size,
       height: size,
       child: Stack(children: [
-        Positioned(top: 0, left: b, child: arrow(Btn.up, Icons.keyboard_arrow_up)),
-        Positioned(bottom: 0, left: b, child: arrow(Btn.down, Icons.keyboard_arrow_down)),
-        Positioned(top: b, left: 0, child: arrow(Btn.left, Icons.keyboard_arrow_left)),
-        Positioned(top: b, right: 0, child: arrow(Btn.right, Icons.keyboard_arrow_right)),
+        Positioned(
+            top: 0, left: b, child: arrow(Btn.up, Icons.keyboard_arrow_up)),
+        Positioned(
+            bottom: 0,
+            left: b,
+            child: arrow(Btn.down, Icons.keyboard_arrow_down)),
+        Positioned(
+            top: b, left: 0, child: arrow(Btn.left, Icons.keyboard_arrow_left)),
+        Positioned(
+            top: b,
+            right: 0,
+            child: arrow(Btn.right, Icons.keyboard_arrow_right)),
       ]),
     );
   }
@@ -85,7 +95,9 @@ class ActionButtons extends StatelessWidget {
           color: const Color(0xFF8B2A3A),
           child: Text(label,
               style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20)),
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 20)),
         );
     return SizedBox(
       width: size,

@@ -1,5 +1,6 @@
 /// Caixa de diálogo estilo Game Boy: texto letra por letra + escolhas.
 library;
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../game/audio.dart';
@@ -108,7 +109,8 @@ class _DialogOverlayState extends State<DialogOverlay> {
             child: GbBox(
               padding: const EdgeInsets.fromLTRB(6, 5, 6, 3),
               child: Stack(children: [
-                Text(_text.substring(0, _shown.clamp(0, _text.length)), style: Gb.text(size: 8.5)),
+                Text(_text.substring(0, _shown.clamp(0, _text.length)),
+                    style: Gb.text(size: 8.5)),
                 if (!_typing && !_choosing)
                   Positioned(
                     right: 0,

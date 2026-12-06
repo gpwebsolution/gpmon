@@ -5,6 +5,11 @@ import 'package:gpmon/game/data.dart';
 import 'package:gpmon/game/models.dart';
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await Data.load();
+  });
+
   test('tabela de tipos', () {
     expect(typeMultiplier(ElementType.fire, ElementType.grass), 2.0);
     expect(typeMultiplier(ElementType.fire, ElementType.water), 0.5);
@@ -46,7 +51,8 @@ void main() {
     final c = Creature.create('brasito', 11)..xp = Data.xpForLevel(12) - 1;
     s.team.add(c);
     final foe = Creature.create('folhinha', 5)..hp = 1;
-    final b = Battle(playerTeam: s.team, enemyTeam: [foe], state: s, rng: Random(2));
+    final b =
+        Battle(playerTeam: s.team, enemyTeam: [foe], state: s, rng: Random(2));
     var guard = 0;
     while (!b.over && guard++ < 20) {
       b.fight(0);

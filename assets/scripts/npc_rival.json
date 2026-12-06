@@ -1,0 +1,13 @@
+{
+  "id": "npc_rival",
+  "commands": [
+    {"cmd": "ifFlag", "flag": "beat:rival",
+      "then": [
+        {"cmd": "text", "text": ["Perdi... Você é forte!", "Vou treinar bastante e voltar mais forte!"]}
+      ],
+      "else": [
+        {"cmd": "text", "text": ["Ei! Eu sou o Davi, seu rival!", "Vamos ver quem é o melhor treinador!"]},
+        {"cmd": "battle", "trainer": "rival"}
+      ]}
+  ]
+}

@@ -1,5 +1,6 @@
 /// Tela inicial: Novo Jogo / Continuar / alternar controles de toque.
 library;
+
 import 'package:flutter/material.dart';
 import '../game/audio.dart';
 import '../game/controller.dart';
@@ -165,30 +166,34 @@ class _TitleScreenState extends State<TitleScreen> {
               bottom: 2,
               child: GbBox(
                 padding: const EdgeInsets.fromLTRB(5, 4, 5, 4),
-                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('COMEÇAR DE NOVO?', style: Gb.text(size: 8)),
-                  Text('O save atual será perdido.', style: Gb.text(size: 7, color: Gb.mid)),
-                  const SizedBox(height: 3),
-                  MenuRow(
-                    label: 'SIM',
-                    selected: _confirmCursor == 0,
-                    height: 10,
-                    onTap: () {
-                      AudioService.instance.sfx('sfx_select.wav');
-                      setState(() => _confirmNew = false);
-                      c.newGame();
-                    },
-                  ),
-                  MenuRow(
-                    label: 'NÃO',
-                    selected: _confirmCursor == 1,
-                    height: 10,
-                    onTap: () {
-                      AudioService.instance.sfx('sfx_move.wav');
-                      setState(() => _confirmNew = false);
-                    },
-                  ),
-                ]),
+                child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('COMEÇAR DE NOVO?', style: Gb.text(size: 8)),
+                      Text('O save atual será perdido.',
+                          style: Gb.text(size: 7, color: Gb.mid)),
+                      const SizedBox(height: 3),
+                      MenuRow(
+                        label: 'SIM',
+                        selected: _confirmCursor == 0,
+                        height: 10,
+                        onTap: () {
+                          AudioService.instance.sfx('sfx_select.wav');
+                          setState(() => _confirmNew = false);
+                          c.newGame();
+                        },
+                      ),
+                      MenuRow(
+                        label: 'NÃO',
+                        selected: _confirmCursor == 1,
+                        height: 10,
+                        onTap: () {
+                          AudioService.instance.sfx('sfx_move.wav');
+                          setState(() => _confirmNew = false);
+                        },
+                      ),
+                    ]),
               ),
             ),
         ]),

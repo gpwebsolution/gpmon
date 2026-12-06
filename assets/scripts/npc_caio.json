@@ -1,0 +1,13 @@
+{
+  "id": "npc_caio",
+  "commands": [
+    {"cmd": "ifFlag", "flag": "beat:caio",
+      "then": [
+        {"cmd": "text", "text": ["Nossa! Você me derrotou!"]}
+      ],
+      "else": [
+        {"cmd": "text", "text": ["Seus olhos cruzaram com os meus!", "Agora você vai ter que lutar!"]},
+        {"cmd": "battle", "trainer": "caio"}
+      ]}
+  ]
+}

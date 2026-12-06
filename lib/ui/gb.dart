@@ -1,5 +1,6 @@
 /// Widgets e estilos comuns no visual Game Boy Color (tela lógica 160x144).
 library;
+
 import 'package:flutter/material.dart';
 import '../game/data.dart';
 import '../game/models.dart';
@@ -15,7 +16,10 @@ class Gb {
   static const pixel = 'PixelifySans';
   static const fonts = ['monospace'];
 
-  static TextStyle text({double size = 8, Color color = ink, FontWeight w = FontWeight.w700}) =>
+  static TextStyle text(
+          {double size = 8,
+          Color color = ink,
+          FontWeight w = FontWeight.w700}) =>
       TextStyle(
         fontFamily: pixel,
         fontFamilyFallback: fonts,
@@ -90,7 +94,8 @@ class HpBar extends StatelessWidget {
       Container(
         width: width,
         height: 5,
-        decoration: BoxDecoration(color: Gb.shade, border: Border.all(color: Gb.ink, width: 1)),
+        decoration: BoxDecoration(
+            color: Gb.shade, border: Border.all(color: Gb.ink, width: 1)),
         alignment: Alignment.centerLeft,
         child: FractionallySizedBox(widthFactor: f, child: Container(color: c)),
       ),
@@ -111,7 +116,8 @@ class XpBar extends StatelessWidget {
       Container(
         width: width,
         height: 3,
-        decoration: BoxDecoration(color: Gb.shade, border: Border.all(color: Gb.ink, width: 1)),
+        decoration: BoxDecoration(
+            color: Gb.shade, border: Border.all(color: Gb.ink, width: 1)),
         alignment: Alignment.centerLeft,
         child: FractionallySizedBox(
           widthFactor: (percent / 100).clamp(0.0, 1.0),
@@ -165,7 +171,9 @@ class MenuRow extends StatelessWidget {
       child: SizedBox(
         height: height,
         child: Row(children: [
-          SizedBox(width: 8, child: Text(selected ? '»' : '', style: Gb.text(size: 7))),
+          SizedBox(
+              width: 8,
+              child: Text(selected ? '»' : '', style: Gb.text(size: 7))),
           Expanded(
             child: Text(
               label,

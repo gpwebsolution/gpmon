@@ -2,6 +2,7 @@
 /// (entrada, investidas, efeitos por tipo, captura com arco/estrelas,
 /// desmaio, evolução) e oferece o menu de ações.
 library;
+
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
@@ -77,9 +78,17 @@ class _BattleOverlayState extends State<BattleOverlay> {
   double _whiteFlash = 1.0;
 
   // Transformações dos sprites.
-  double _enemyDx = 0, _enemyDy = 0, _enemyRot = 0, _enemyOpacity = 1, _enemyScale = 1;
+  double _enemyDx = 0,
+      _enemyDy = 0,
+      _enemyRot = 0,
+      _enemyOpacity = 1,
+      _enemyScale = 1;
   double _enemyFlash = 0;
-  double _playerDx = 0, _playerDy = 0, _playerRot = 0, _playerOpacity = 1, _playerScale = 1;
+  double _playerDx = 0,
+      _playerDy = 0,
+      _playerRot = 0,
+      _playerOpacity = 1,
+      _playerScale = 1;
   double _playerFlash = 0;
 
   // Esfera.
@@ -136,7 +145,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
     if (mounted) setState(() => _whiteFlash = 0);
   }
 
-  Future<void> _burst(Offset center, Color color, {int count = 8, int ms = 340}) async {
+  Future<void> _burst(Offset center, Color color,
+      {int count = 8, int ms = 340}) async {
     setState(() {
       _fxActive = true;
       _fxCenter = center;
@@ -150,7 +160,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
 
   Future<void> _attackFx(Side side, ElementType? type, int power) async {
     final color = (type ?? ElementType.normal).color;
-    final target = side == Side.player ? const Offset(124, 34) : const Offset(38, 64);
+    final target =
+        side == Side.player ? const Offset(124, 34) : const Offset(38, 64);
     setState(() {
       _fxActive = true;
       _fxCenter = target;
@@ -394,7 +405,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
       case EvKind.msg:
         await _say(e.text);
       case EvKind.useMove:
-        AudioService.instance.sfx(e.value > 0 ? 'sfx_attack.wav' : 'sfx_status.wav');
+        AudioService.instance
+            .sfx(e.value > 0 ? 'sfx_attack.wav' : 'sfx_status.wav');
         await _attackFx(e.side ?? Side.player, e.moveType, e.value);
       case EvKind.hp:
         if (e.value > 0) AudioService.instance.sfx('sfx_hit.wav');
@@ -410,7 +422,9 @@ class _BattleOverlayState extends State<BattleOverlay> {
         if (e.status != Status.none) {
           AudioService.instance.sfx('sfx_status.wav');
           await _burst(
-            e.side == Side.player ? const Offset(38, 64) : const Offset(124, 34),
+            e.side == Side.player
+                ? const Offset(38, 64)
+                : const Offset(124, 34),
             const Color(0xFFC04070),
             count: 6,
             ms: 260,
@@ -440,7 +454,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
         await _wait(250);
       case EvKind.levelUp:
         final evolved = _pp.species.isNotEmpty && e.species != _pp.species;
-        AudioService.instance.sfx(evolved ? 'sfx_evolve.wav' : 'sfx_levelup.wav');
+        AudioService.instance
+            .sfx(evolved ? 'sfx_evolve.wav' : 'sfx_levelup.wav');
         if (evolved) await _evolveFx();
         if (!mounted) return;
         setState(() {
@@ -513,7 +528,10 @@ class _BattleOverlayState extends State<BattleOverlay> {
   // ------------------------------------------------------------ entrada
   void _onBtn(Btn btn) {
     if (_phase != _Phase.busy) {
-      if (btn == Btn.up || btn == Btn.down || btn == Btn.left || btn == Btn.right) {
+      if (btn == Btn.up ||
+          btn == Btn.down ||
+          btn == Btn.left ||
+          btn == Btn.right) {
         AudioService.instance.sfx('sfx_move.wav');
       } else if (btn == Btn.a) {
         AudioService.instance.sfx('sfx_select.wav');
@@ -688,7 +706,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ),
           ),
           // inimigo
-          Positioned(left: 4, top: 6, width: 84, child: _infoBox(_pe, player: false)),
+          Positioned(
+              left: 4, top: 6, width: 84, child: _infoBox(_pe, player: false)),
           Positioned(
             left: 92 + _enemyDx,
             top: 2 + _enemyDy,
@@ -704,7 +723,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
             height: 64,
             child: _creatureSprite(_pp, enemy: false),
           ),
-          Positioned(left: 72, top: 64, width: 86, child: _infoBox(_pp, player: true)),
+          Positioned(
+              left: 72, top: 64, width: 86, child: _infoBox(_pp, player: true)),
           // efeitos
           if (_fxActive)
             Positioned(
@@ -713,7 +733,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
               width: 64,
               height: 64,
               child: IgnorePointer(
-                child: CustomPaint(painter: _BurstPainter(_fxT, _fxColor, _fxCount)),
+                child: CustomPaint(
+                    painter: _BurstPainter(_fxT, _fxColor, _fxCount)),
               ),
             ),
           // esfera
@@ -733,12 +754,16 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ),
           // caixa inferior
           Positioned(left: 0, right: 0, top: 98, bottom: 0, child: _bottom()),
-          if (showTeam) Positioned(left: 0, right: 0, top: 0, height: 98, child: _teamPanel()),
+          if (showTeam)
+            Positioned(
+                left: 0, right: 0, top: 0, height: 98, child: _teamPanel()),
           // flash de entrada
           if (_whiteFlash > 0.001)
             Positioned.fill(
               child: IgnorePointer(
-                child: ColoredBox(color: Colors.white.withValues(alpha: _whiteFlash.clamp(0.0, 1.0))),
+                child: ColoredBox(
+                    color: Colors.white
+                        .withValues(alpha: _whiteFlash.clamp(0.0, 1.0))),
               ),
             ),
         ]),
@@ -777,21 +802,28 @@ class _BattleOverlayState extends State<BattleOverlay> {
     if (d.species.isEmpty) return const SizedBox.shrink();
     return GbBox(
       padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Flexible(child: Text(d.name.toUpperCase(), maxLines: 1, style: Gb.text(size: 7.5))),
-          Text('Nv${d.level}', style: Gb.text(size: 7.5)),
-        ]),
-        if (d.status != Status.none)
-          Text(d.status.short,
-              style: Gb.text(size: 6, color: const Color(0xFFC04070))),
-        const SizedBox(height: 1),
-        HpBar(fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp, width: player ? 60 : 56),
-        if (player) ...[
-          Text('${d.hp.round()}/${d.maxHp}', style: Gb.text(size: 7)),
-          XpBar(percent: d.xp, width: 60),
-        ],
-      ]),
+      child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Flexible(
+                  child: Text(d.name.toUpperCase(),
+                      maxLines: 1, style: Gb.text(size: 7.5))),
+              Text('Nv${d.level}', style: Gb.text(size: 7.5)),
+            ]),
+            if (d.status != Status.none)
+              Text(d.status.short,
+                  style: Gb.text(size: 6, color: const Color(0xFFC04070))),
+            const SizedBox(height: 1),
+            HpBar(
+                fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp,
+                width: player ? 60 : 56),
+            if (player) ...[
+              Text('${d.hp.round()}/${d.maxHp}', style: Gb.text(size: 7)),
+              XpBar(percent: d.xp, width: 60),
+            ],
+          ]),
     );
   }
 
@@ -825,15 +857,22 @@ class _BattleOverlayState extends State<BattleOverlay> {
               width: 52,
               child: move == null
                   ? const SizedBox.shrink()
-                  : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('PP ${move.pp}/${move.move.pp}', style: Gb.text(size: 7.5)),
-                      Text(move.move.type.label, style: Gb.text(size: 7, color: move.move.type.color)),
-                      Text('PWR ${move.move.power}', style: Gb.text(size: 7)),
-                    ]),
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                          Text('PP ${move.pp}/${move.move.pp}',
+                              style: Gb.text(size: 7.5)),
+                          Text(move.move.type.label,
+                              style: Gb.text(
+                                  size: 7, color: move.move.type.color)),
+                          Text('PWR ${move.move.power}',
+                              style: Gb.text(size: 7)),
+                        ]),
             ),
             Expanded(
               child: b.player.moves.isEmpty
-                  ? MenuRow(label: 'ESFORÇO', selected: true, onTap: () => _tap(0))
+                  ? MenuRow(
+                      label: 'ESFORÇO', selected: true, onTap: () => _tap(0))
                   : Column(children: [
                       for (var i = 0; i < b.player.moves.length; i++)
                         MenuRow(
@@ -848,7 +887,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
           ]),
         _Phase.bag => Row(children: [
             Expanded(
-              child: Text(_text.isNotEmpty ? _text : _bagDesc, style: Gb.text(size: 8)),
+              child: Text(_text.isNotEmpty ? _text : _bagDesc,
+                  style: Gb.text(size: 8)),
             ),
             SizedBox(
               width: 88,
@@ -863,7 +903,11 @@ class _BattleOverlayState extends State<BattleOverlay> {
                     selected: _cursor == 1,
                     height: 12,
                     onTap: () => _tap(1)),
-                MenuRow(label: 'VOLTAR', selected: _cursor == 2, height: 12, onTap: () => _tap(2)),
+                MenuRow(
+                    label: 'VOLTAR',
+                    selected: _cursor == 2,
+                    height: 12,
+                    onTap: () => _tap(2)),
               ]),
             ),
           ]),
@@ -892,18 +936,21 @@ class _BattleOverlayState extends State<BattleOverlay> {
         height: 14,
         color: sel ? Gb.shade : null,
         child: Row(children: [
-          SizedBox(width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          SizedBox(
+              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
           PixelImage(c.species.frontAsset, size: 13),
           const SizedBox(width: 3),
           Expanded(
             child: Text(creatureLine(c),
-                maxLines: 1, style: Gb.text(size: 7.5, color: c.fainted ? Gb.mid : Gb.ink)),
+                maxLines: 1,
+                style: Gb.text(size: 7.5, color: c.fainted ? Gb.mid : Gb.ink)),
           ),
           HpBar(fraction: c.hp / c.maxHp, width: 28),
           const SizedBox(width: 3),
           SizedBox(
             width: 30,
-            child: Text('${c.hp}/${c.maxHp}', textAlign: TextAlign.right, style: Gb.text(size: 6.5)),
+            child: Text('${c.hp}/${c.maxHp}',
+                textAlign: TextAlign.right, style: Gb.text(size: 6.5)),
           ),
         ]),
       ),

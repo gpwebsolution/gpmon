@@ -1,0 +1,16 @@
+{
+  "id": "npc_nurse",
+  "commands": [
+    {"cmd": "text", "text": ["Bem-vindo ao Centro de Cura!", "Deseja curar suas criaturas?"]},
+    {"cmd": "choice", "options": [
+      {"label": "SIM", "commands": [
+        {"cmd": "heal"},
+        {"cmd": "playSfx", "asset": "sfx_heal.wav"},
+        {"cmd": "text", "text": ["Pronto! Suas criaturas estão saudáveis!", "Volte sempre!"]}
+      ]},
+      {"label": "NÃO", "commands": [
+        {"cmd": "text", "text": ["Até logo!"]}
+      ]}
+    ]}
+  ]
+}

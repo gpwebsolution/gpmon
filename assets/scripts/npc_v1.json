@@ -1,0 +1,6 @@
+{
+  "id": "npc_v1",
+  "commands": [
+    {"cmd": "text", "text": ["A Rota 1 fica ao norte da vila.", "Na grama alta vivem criaturas selvagens!"]}
+  ]
+}

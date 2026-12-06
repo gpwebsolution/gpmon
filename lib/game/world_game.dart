@@ -1,5 +1,6 @@
 /// Mundo aberto renderizado com Flame: mapas em grade 16x16, jogador e NPCs.
 library;
+
 import 'dart:math';
 import 'dart:ui';
 import 'package:flame/components.dart';
@@ -7,6 +8,7 @@ import 'package:flame/extensions.dart';
 import 'package:flame/game.dart';
 import 'audio.dart';
 import 'controller.dart';
+import 'data.dart';
 import 'maps.dart';
 
 class _Actor {
@@ -34,7 +36,9 @@ class _WorldView extends Component {
 
 class RpgGame extends FlameGame {
   RpgGame(this.ctrl)
-      : super(camera: CameraComponent.withFixedResolution(width: 160, height: 144));
+      : super(
+            camera:
+                CameraComponent.withFixedResolution(width: 160, height: 144));
 
   static const double stepTime = 0.2;
 
@@ -53,21 +57,32 @@ class RpgGame extends FlameGame {
   bool _pendingArrive = false;
   int _prevX = 0, _prevY = 0;
 
-  double _time = 0; // relógio para tiles animados
-  double _fade = 0; // escurecimento entre mapas
+  double _time = 0;
+  double _fade = 0;
   int _fadeDir = 0;
   void Function()? _pendingWarp;
 
-  _Actor? _alertNpc; // treinador que viu o jogador ("!")
+  _Actor? _alertNpc;
   NpcDef? _alertTrainer;
   double _alertTimer = 0;
+
+  _Actor? _emoteNpc;
+  String _emoteText = '';
+  double _emoteTimer = 0;
 
   bool get _transitioning => _fadeDir != 0;
 
   @override
   Future<void> onLoad() async {
     _tiles = await images.load('tiles.png');
-    for (final n in ['player', 'rival', 'villager', 'nurse', 'prof', 'trainer']) {
+    for (final n in [
+      'player',
+      'rival',
+      'villager',
+      'nurse',
+      'prof',
+      'trainer'
+    ]) {
       _sprites[n] = await images.load('chars/$n.png');
     }
     camera.viewfinder.anchor = Anchor.center;
@@ -90,7 +105,7 @@ class RpgGame extends FlameGame {
   void _loadMap(String id) {
     map = Maps.get(id);
     ctrl.state.mapId = id;
-    AudioService.instance.playMap(id);
+    AudioService.instance.playBgm(map.bgm);
     _npcs = [
       for (final d in map.npcs) _Actor(d.x, d.y, d.dir, d.sprite, def: d),
     ];
@@ -113,6 +128,14 @@ class RpgGame extends FlameGame {
         _alertTrainer = null;
         _alertNpc = null;
         if (d != null) ctrl.startTrainer(d);
+      }
+    }
+
+    if (_emoteTimer > 0) {
+      _emoteTimer -= dt;
+      if (_emoteTimer <= 0) {
+        _emoteNpc = null;
+        _emoteText = '';
       }
     }
 
@@ -196,6 +219,15 @@ class RpgGame extends FlameGame {
       return;
     }
 
+    final trigger = map.triggerAt(_player.x, _player.y);
+    if (trigger != null &&
+        (trigger.onceFlag == null ||
+            !ctrl.state.flags.contains(trigger.onceFlag))) {
+      if (trigger.onceFlag != null) ctrl.state.flags.add(trigger.onceFlag!);
+      ctrl.runScript(trigger.script);
+      return;
+    }
+
     for (final n in _npcs) {
       final d = n.def!;
       if (d.role == NpcRole.trainer &&
@@ -210,10 +242,14 @@ class RpgGame extends FlameGame {
     }
 
     if (map.isTallGrass(_player.x, _player.y) &&
-        map.wildPool.isNotEmpty &&
-        ctrl.state.team.any((c) => !c.fainted) &&
-        _rng.nextDouble() < 0.16) {
-      ctrl.startWild(map);
+        ctrl.state.team.any((c) => !c.fainted)) {
+      final table = Data.encounters[map.encounterId ?? map.id];
+      final rate = table?.rate ?? map.encounterRate;
+      final hasPool =
+          (table?.slots.isNotEmpty ?? false) || map.wildPool.isNotEmpty;
+      if (hasPool && rate > 0 && _rng.nextInt(256) < rate) {
+        ctrl.startWild(map);
+      }
     }
   }
 
@@ -248,12 +284,43 @@ class RpgGame extends FlameGame {
     _fadeDir = 1;
   }
 
+  void warpToNamed(String id, int x, int y, String dir) =>
+      _warpTo(id, x, y, DirX.fromName(dir));
+
   /// Usado após derrota para voltar ao Centro de Cura.
   void teleport(String id, int x, int y) => _warpTo(id, x, y, Dir.down);
+
+  void showEmote(String npcId, String emote) {
+    for (final n in _npcs) {
+      if (n.def?.id == npcId) {
+        _emoteNpc = n;
+        _emoteText = emote;
+        _emoteTimer = 1.2;
+        return;
+      }
+    }
+  }
 
   void interact() {
     if (!_ready || _player.moving || ctrl.modal) return;
     final tx = _player.x + _player.dir.dx, ty = _player.y + _player.dir.dy;
+
+    final item = map.itemAt(tx, ty);
+    if (item != null) {
+      if (item.flag == null || !ctrl.state.flags.contains(item.flag)) {
+        if (item.flag != null) ctrl.state.flags.add(item.flag!);
+        if (item.script != null && item.script!.isNotEmpty) {
+          ctrl.runScript(item.script!);
+          return;
+        }
+        ctrl.giveItem(item.itemId, item.count);
+        final name = Data.items[item.itemId]?.name ?? item.itemId;
+        AudioService.instance.sfx('sfx_buy.wav');
+        ctrl.showDialog(['Você achou $name!']);
+        return;
+      }
+    }
+
     for (final n in _npcs) {
       if (n.x == tx && n.y == ty) {
         n.dir = _player.dir.opposite;
@@ -261,8 +328,16 @@ class RpgGame extends FlameGame {
         return;
       }
     }
+
+    final signScript = map.signScripts['$tx,$ty'];
+    if (signScript != null) {
+      ctrl.runScript(signScript);
+      return;
+    }
     final sign = map.signs['$tx,$ty'];
-    if (sign != null) ctrl.showDialog([sign]);
+    if (sign != null) {
+      ctrl.showDialog([sign]);
+    }
   }
 
   /// Copia a posição atual para o estado salvável.
@@ -293,25 +368,26 @@ class RpgGame extends FlameGame {
 
     for (var y = y0; y <= y1; y++) {
       for (var x = x0; x <= x1; x++) {
-        final ch = map.charAt(x, y);
-        final idx = MapDef.tileIndex(ch);
+        final idx = map.tileAt(x, y);
+        if (idx < 0) continue;
         canvas.drawImageRect(
           _tiles,
           Rect.fromLTWH(idx * 16.0, 0, 16, 16),
           Rect.fromLTWH(x * 16.0, y * 16.0, 16, 16),
           _paint,
         );
-        if (ch == '~') {
+        if (idx == 3) {
           _drawWater(canvas, x, y);
-        } else if (ch == ',') {
+        } else if (idx == 1) {
           _drawTallGrass(canvas, x, y);
-        } else if (ch == '*') {
+        } else if (idx == 10) {
           _drawFlower(canvas, x, y);
         }
       }
     }
 
-    final actors = [..._npcs, _player]..sort((a, b) => a.drawY.compareTo(b.drawY));
+    final actors = [..._npcs, _player]
+      ..sort((a, b) => a.drawY.compareTo(b.drawY));
     for (final a in actors) {
       final img = _sprites[a.sprite];
       if (img == null) continue;
@@ -324,11 +400,26 @@ class RpgGame extends FlameGame {
       );
     }
 
-    if (_alertNpc != null) _drawAlert(canvas, _alertNpc!);
+    for (var y = y0; y <= y1; y++) {
+      for (var x = x0; x <= x1; x++) {
+        final idx = map.aboveAt(x, y);
+        if (idx < 0) continue;
+        canvas.drawImageRect(
+          _tiles,
+          Rect.fromLTWH(idx * 16.0, 0, 16, 16),
+          Rect.fromLTWH(x * 16.0, y * 16.0, 16, 16),
+          _paint,
+        );
+      }
+    }
+
+    if (_alertNpc != null) _drawAlert(canvas, _alertNpc!, '!');
+    if (_emoteNpc != null) _drawAlert(canvas, _emoteNpc!, _emoteText);
 
     if (_fade > 0) {
       final overlay = Paint()
-        ..color = const Color(0xFF071120).withValues(alpha: _fade.clamp(0.0, 1.0))
+        ..color =
+            const Color(0xFF071120).withValues(alpha: _fade.clamp(0.0, 1.0))
         ..isAntiAlias = false;
       canvas.drawRect(Rect.fromLTWH(cam.x - 80, cam.y - 72, 160, 144), overlay);
     }
@@ -348,8 +439,10 @@ class RpgGame extends FlameGame {
     final p = Paint()..isAntiAlias = false;
     final sway = sin(_time * 3 + x * 0.9 + y * 0.5) * 1.3;
     p.color = const Color(0x66305A28);
-    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 4 + sway, y * 16.0 + 9, 1.5, 4), p);
-    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 9 + sway, y * 16.0 + 8, 1.5, 5), p);
+    canvas.drawRect(
+        Rect.fromLTWH(x * 16.0 + 4 + sway, y * 16.0 + 9, 1.5, 4), p);
+    canvas.drawRect(
+        Rect.fromLTWH(x * 16.0 + 9 + sway, y * 16.0 + 8, 1.5, 5), p);
   }
 
   void _drawFlower(Canvas canvas, int x, int y) {
@@ -360,10 +453,11 @@ class RpgGame extends FlameGame {
     p.color = const Color(0xFFE060A0);
     canvas.drawRect(Rect.fromLTWH(x * 16.0 + 6 + sway, y * 16.0 + 6, 3, 3), p);
     p.color = const Color(0xFFFFE060);
-    canvas.drawRect(Rect.fromLTWH(x * 16.0 + 7 + sway, y * 16.0 + 7, 1.5, 1.5), p);
+    canvas.drawRect(
+        Rect.fromLTWH(x * 16.0 + 7 + sway, y * 16.0 + 7, 1.5, 1.5), p);
   }
 
-  void _drawAlert(Canvas canvas, _Actor n) {
+  void _drawAlert(Canvas canvas, _Actor n, String text) {
     final bounce = sin(_time * 14).abs() * 1.5;
     final left = n.drawX + 4;
     final top = n.drawY - 12 - bounce;

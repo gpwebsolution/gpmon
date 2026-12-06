@@ -1,0 +1,19 @@
+{
+  "encounters": {
+    "route1": {
+      "rate": 41,
+      "slots": [
+        {"species": "folhinha", "min": 3, "max": 4, "weight": 51},
+        {"species": "folhinha", "min": 4, "max": 5, "weight": 51},
+        {"species": "gotinha", "min": 3, "max": 4, "weight": 39},
+        {"species": "gotinha", "min": 4, "max": 5, "weight": 25},
+        {"species": "brasito", "min": 3, "max": 4, "weight": 25},
+        {"species": "folhinha", "min": 5, "max": 5, "weight": 25},
+        {"species": "gotinha", "min": 5, "max": 5, "weight": 13},
+        {"species": "brasito", "min": 4, "max": 5, "weight": 13},
+        {"species": "brasito", "min": 5, "max": 5, "weight": 11},
+        {"species": "folhinha", "min": 5, "max": 5, "weight": 3}
+      ]
+    }
+  }
+}

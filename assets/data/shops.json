@@ -1,0 +1,11 @@
+{
+  "shops": {
+    "village": {
+      "name": "Loja da Vila",
+      "items": [
+        {"item": "potion", "price": 300},
+        {"item": "ball", "price": 200}
+      ]
+    }
+  }
+}

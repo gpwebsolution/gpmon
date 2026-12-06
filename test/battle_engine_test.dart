@@ -21,6 +21,11 @@ Battle _battle(
 }
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await Data.load();
+  });
+
   test('curvas de XP: fast < medium < slow', () {
     for (var lv = 5; lv <= 40; lv += 5) {
       final f = Data.xpForLevel(lv, Growth.fast);
@@ -75,9 +80,8 @@ void main() {
     final b = _battle([p], enemyLevel: 50, enemyId: 'gotinha', seed: 7);
     b.start();
     final ev = b.fight(0);
-    final hits = ev
-        .where((e) => e.kind == EvKind.hp && e.side == Side.enemy)
-        .length;
+    final hits =
+        ev.where((e) => e.kind == EvKind.hp && e.side == Side.enemy).length;
     expect(hits, greaterThanOrEqualTo(2));
   });
 
@@ -119,7 +123,7 @@ void main() {
     final p = Creature.create('folhinha', 50)
       ..hp = 10
       ..moves = [MoveSlot('absorver', Data.moves['absorver']!.pp)];
-    final b = _battle([p], enemyLevel: 50, enemyId: 'gotinha', seed: 13);
+    final b = _battle([p], enemyLevel: 5, enemyId: 'gotinha', seed: 13);
     final before = p.hp;
     b.start();
     b.fight(0);

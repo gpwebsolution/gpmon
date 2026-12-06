@@ -1,16 +1,21 @@
 /// Controlador central: estado do jogo, diálogos, batalhas e ações de menu.
 /// Mantém a lógica separada da interface (widgets apenas observam/chamam).
 library;
-import 'dart:io' show Platform;
+
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'app_state.dart';
 import 'audio.dart';
 import 'battle.dart';
 import 'data.dart';
 import 'input.dart';
 import 'maps.dart';
 import 'models.dart';
+import 'platform_info.dart';
+import 'script/script_engine.dart';
+import 'script/scripts.dart';
 import 'world_game.dart';
 
 class DialogRequest {
@@ -18,42 +23,55 @@ class DialogRequest {
   final List<String> choices;
   final void Function(int)? onChoice;
   final VoidCallback? onDone;
-  DialogRequest(this.pages, {this.choices = const [], this.onChoice, this.onDone});
+  DialogRequest(this.pages,
+      {this.choices = const [], this.onChoice, this.onDone});
 }
 
-class GameController extends ChangeNotifier {
-  GameState state = GameState.newGame();
-  final InputRouter input = InputRouter();
+class GameController extends ChangeNotifier implements ScriptHost {
+  GameController({PlatformInfo? platform})
+      : platform = platform ?? const IoPlatformInfo();
+
+  final PlatformInfo platform;
   final Random _rng = Random();
 
+  GameState state = GameState.newGame();
+  final InputRouter input = InputRouter();
+  final ScreenStack screens = ScreenStack();
+
   RpgGame? game;
-  bool inGame = false;
-  bool modal = false;
   bool hasSave = false;
-  bool touchControls = _defaultTouch();
+  bool touchControls = false;
+  int selectedSlot = 0;
+  List<SaveSlotInfo?> saveSlots = const [null, null, null];
 
   DialogRequest? dialog;
   Battle? battle;
-  NpcDef? _battleNpc;
 
-  static bool _defaultTouch() {
-    try {
-      return Platform.isAndroid || Platform.isIOS;
-    } catch (_) {
-      return false;
-    }
-  }
+  NpcDef? _battleNpc;
+  String? _battleTrainerId;
+  bool _scriptBattle = false;
+  bool _scriptRunning = false;
+  Completer<BattleResult>? _battleCompleter;
+
+  bool get inGame => game != null;
+  bool get modal => screens.top != AppScreen.overworld;
 
   static const _touchKey = 'gpmon_touch';
 
   Future<void> init() async {
+    touchControls = platform.isMobile;
     await AudioService.instance.init();
     try {
       final p = await SharedPreferences.getInstance();
-      touchControls = p.getBool(_touchKey) ?? _defaultTouch();
+      touchControls = p.getBool(_touchKey) ?? platform.isMobile;
     } catch (_) {}
-    hasSave = await SaveService.hasSave();
+    await refreshSaves();
     notifyListeners();
+  }
+
+  Future<void> refreshSaves() async {
+    hasSave = await SaveService.hasSave();
+    saveSlots = await SaveService.listSlots();
   }
 
   bool get muted => AudioService.instance.muted;
@@ -63,15 +81,22 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setSelectedSlot(int slot) {
+    selectedSlot = slot.clamp(0, SaveService.slotCount - 1);
+    notifyListeners();
+  }
+
   // ------------------------------------------------------------ ciclo de jogo
   void newGame() {
     state = GameState.newGame();
     _enter();
   }
 
-  Future<void> continueGame() async {
-    final s = await SaveService.load();
+  Future<void> continueGame({int? slot}) async {
+    final useSlot = slot ?? selectedSlot;
+    final s = await SaveService.load(slot: useSlot);
     if (s == null) return;
+    selectedSlot = useSlot;
     state = s;
     _enter();
   }
@@ -86,20 +111,24 @@ class GameController extends ChangeNotifier {
         openPause();
       }
     };
-    modal = false;
     dialog = null;
     battle = null;
+    _battleNpc = null;
+    _battleTrainerId = null;
+    _battleCompleter = null;
+    screens.resetTo(AppScreen.overworld);
     game = RpgGame(this);
-    inGame = true;
     notifyListeners();
   }
 
   void exitToTitle() {
     game = null;
-    inGame = false;
-    modal = false;
     dialog = null;
     battle = null;
+    _battleNpc = null;
+    _battleTrainerId = null;
+    _battleCompleter = null;
+    screens.resetTo(AppScreen.title);
     input.reset();
     init();
   }
@@ -120,17 +149,22 @@ class GameController extends ChangeNotifier {
   void onGameReady() {
     if (!state.flags.contains('intro')) {
       state.flags.add('intro');
-      showDialog([
-        'Hoje é o grande dia!',
-        'Vá ao laboratório do Professor Carvalho, no lado direito da vila.',
-      ]);
+      runScript('intro_home');
     }
   }
 
-  Future<bool> saveGame() async {
+  Future<bool> saveGame({int? slot}) async {
     game?.syncState();
-    final ok = await SaveService.save(state);
-    if (ok) hasSave = true;
+    final ok = await SaveService.save(state, slot: slot ?? selectedSlot);
+    if (ok) {
+      await refreshSaves();
+    }
+    return ok;
+  }
+
+  Future<bool> deleteSlot(int slot) async {
+    final ok = await SaveService.delete(slot);
+    await refreshSaves();
     return ok;
   }
 
@@ -141,23 +175,193 @@ class GameController extends ChangeNotifier {
     void Function(int)? onChoice,
     VoidCallback? onDone,
   }) {
-    dialog = DialogRequest(pages, choices: choices, onChoice: onChoice, onDone: onDone);
-    modal = true;
+    dialog = DialogRequest(pages,
+        choices: choices, onChoice: onChoice, onDone: onDone);
+    screens.push(AppScreen.dialog);
     game?.overlays.add('dialog');
+    notifyListeners();
+  }
+
+  /// Versão aguardável, usada pelos scripts. Retorna o índice escolhido
+  /// (ou null quando não havia escolhas).
+  Future<int?> showDialogAsync(
+    List<String> pages, {
+    List<String> choices = const [],
+  }) {
+    final completer = Completer<int?>();
+    showDialog(
+      pages.isEmpty ? const [''] : pages,
+      choices: choices,
+      onChoice: (i) {
+        if (!completer.isCompleted) completer.complete(i);
+      },
+      onDone: () {
+        if (!completer.isCompleted) completer.complete(null);
+      },
+    );
+    return completer.future;
   }
 
   void closeDialog(int choice) {
     final d = dialog;
     dialog = null;
     game?.overlays.remove('dialog');
-    modal = false;
+    if (screens.top == AppScreen.dialog) screens.pop();
+    notifyListeners();
     if (d == null) return;
     if (d.choices.isNotEmpty) d.onChoice?.call(choice);
     d.onDone?.call();
   }
 
+  // ------------------------------------------------------------ scripts
+  Future<void> runScript(String id) async {
+    if (!Scripts.isLoaded) return;
+    if (_scriptRunning) return;
+    _scriptRunning = true;
+    try {
+      await Scripts.run(id, this);
+    } catch (e) {
+      showDialog(['Erro no evento: $e']);
+    } finally {
+      _scriptRunning = false;
+    }
+  }
+
+  @override
+  Future<void> showText(List<String> pages) async {
+    if (pages.isEmpty) return;
+    await showDialogAsync(pages);
+  }
+
+  @override
+  Future<int> showChoice(List<String> pages, List<String> labels) async {
+    final choice = await showDialogAsync(pages, choices: labels);
+    return choice ?? -1;
+  }
+
+  @override
+  Future<bool> runBattle(String trainerId) async {
+    final trainer = Data.trainers[trainerId];
+    if (trainer == null) {
+      showDialog(['Treinador desconhecido: $trainerId']);
+      return false;
+    }
+    _battleNpc = null;
+    _battleTrainerId = trainerId;
+    _scriptBattle = true;
+    _battleCompleter = Completer<BattleResult>();
+    _beginBattle(Battle(
+      playerTeam: state.team,
+      enemyTeam: _buildTrainerTeam(trainer),
+      state: state,
+      isTrainer: true,
+      trainerName: trainer.name,
+      rng: _rng,
+    ));
+    final result = await _battleCompleter!.future;
+    if (result == BattleResult.win) {
+      if (trainer.afterLines.isNotEmpty) {
+        await showDialogAsync(trainer.afterLines);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  List<Creature> _buildTrainerTeam(TrainerDef trainer) {
+    return [
+      for (final mon in trainer.team)
+        Creature.create(_resolveTrainerSpecies(mon.species), mon.level,
+            rng: _rng)
+    ];
+  }
+
+  String _resolveTrainerSpecies(String species) {
+    if (species != 'rivalStarter') return species;
+    final starterFlag = state.flags.firstWhere(
+      (f) => f.startsWith('starter:'),
+      orElse: () => 'starter:${Data.starters.first}',
+    );
+    final starter = starterFlag.substring('starter:'.length);
+    return Data.rivalPickFor(starter);
+  }
+
+  @override
+  void setFlag(String flag) {
+    if (flag.isEmpty) return;
+    state.flags.add(flag);
+  }
+
+  @override
+  void clearFlag(String flag) => state.flags.remove(flag);
+
+  @override
+  bool hasFlag(String flag) => state.flags.contains(flag);
+
+  @override
+  void giveItem(String itemId, int count) {
+    if (itemId.isEmpty) return;
+    state.addItem(itemId, count);
+  }
+
+  @override
+  void giveCreature(String species, int level) {
+    final c = Creature.create(species, level, rng: _rng);
+    state.addCreature(c);
+  }
+
+  @override
+  void giveMoney(int amount) => state.addMoney(amount);
+
+  @override
+  void healParty() {
+    state.healAll();
+    AudioService.instance.sfx('sfx_heal.wav');
+  }
+
+  @override
+  Future<void> warp(String mapId, int x, int y, String dir) async {
+    game?.warpToNamed(mapId, x, y, dir);
+  }
+
+  @override
+  void playSfx(String asset) {
+    if (asset.isNotEmpty) AudioService.instance.sfx(asset);
+  }
+
+  @override
+  void playBgm(String asset) {
+    if (asset.isNotEmpty) AudioService.instance.playBgm(asset);
+  }
+
+  @override
+  void emote(String npcId, String emote) => game?.showEmote(npcId, emote);
+
+  @override
+  void openShop(String shopId) {
+    showDialog(['A loja ainda não está disponível nesta versão.']);
+  }
+
+  @override
+  void openPc() {
+    showDialog(['O PC ainda não está disponível nesta versão.']);
+  }
+
+  @override
+  void openDex() {
+    showDialog(['O GPDex ainda não está disponível nesta versão.']);
+  }
+
+  @override
+  Future<void> fade(bool out) async {}
+
   // ------------------------------------------------------------ NPCs
   void interactNpc(NpcDef npc) {
+    final script = npc.script;
+    if (script != null && script.isNotEmpty && Scripts.isLoaded) {
+      runScript(script);
+      return;
+    }
     switch (npc.role) {
       case NpcRole.nurse:
         showDialog(
@@ -167,7 +371,8 @@ class GameController extends ChangeNotifier {
             if (i == 0) {
               state.healAll();
               AudioService.instance.sfx('sfx_heal.wav');
-              showDialog(['Pronto! Suas criaturas estão saudáveis!', 'Volte sempre!']);
+              showDialog(
+                  ['Pronto! Suas criaturas estão saudáveis!', 'Volte sempre!']);
             } else {
               showDialog(['Até logo!']);
             }
@@ -187,11 +392,14 @@ class GameController extends ChangeNotifier {
               'Este mundo é habitado por criaturas chamadas GPMON.',
               'Escolha seu parceiro inicial!',
             ],
-            choices: [for (final id in Data.starters) Data.species[id]!.name.toUpperCase()],
+            choices: [
+              for (final id in Data.starters)
+                Data.species[id]!.name.toUpperCase()
+            ],
             onChoice: (i) {
               final id = Data.starters[i];
-              final c = Creature.create(id, 5);
-              state.team.add(c);
+              final c = Creature.create(id, 5, rng: _rng);
+              state.addCreature(c);
               state.flags
                 ..add('starter')
                 ..add('starter:$id');
@@ -205,75 +413,130 @@ class GameController extends ChangeNotifier {
       case NpcRole.trainer:
         if (state.flags.contains('beat:${npc.id}')) {
           showDialog(npc.afterLines);
-        } else {
+        } else if (npc.trainerId != null) {
           startTrainer(npc);
         }
       case NpcRole.talk:
         showDialog(npc.lines);
+      case NpcRole.shop:
+        openShop(npc.properties['shopId']?.toString() ?? '');
+      case NpcRole.pc:
+        openPc();
+      case NpcRole.dex:
+        openDex();
+      case NpcRole.trigger:
+        break;
     }
   }
 
   // ------------------------------------------------------------ batalha
   void startWild(MapDef m) {
-    final id = m.wildPool[_rng.nextInt(m.wildPool.length)];
-    final lv = m.wildMin + _rng.nextInt(m.wildMax - m.wildMin + 1);
+    final table = Data.encounters[m.encounterId ?? m.id];
+    String species;
+    int level;
+    if (table != null && table.slots.isNotEmpty) {
+      final slot = table.pick(_rng)!;
+      species = slot.species;
+      level = slot.minLevel + _rng.nextInt(slot.maxLevel - slot.minLevel + 1);
+    } else if (m.wildPool.isNotEmpty) {
+      species = m.wildPool[_rng.nextInt(m.wildPool.length)];
+      level = m.wildMin + _rng.nextInt(m.wildMax - m.wildMin + 1);
+    } else {
+      return;
+    }
+    state.registerSeen(species);
     _battleNpc = null;
+    _battleTrainerId = null;
+    _scriptBattle = false;
     AudioService.instance.sfx('sfx_encounter.wav');
     _beginBattle(Battle(
       playerTeam: state.team,
-      enemyTeam: [Creature.create(id, lv)],
+      enemyTeam: [Creature.create(species, level, rng: _rng)],
       state: state,
+      rng: _rng,
     ));
   }
 
   void startTrainer(NpcDef npc) {
-    modal = true;
+    if (npc.script != null && npc.script!.isNotEmpty && Scripts.isLoaded) {
+      runScript(npc.script!);
+      return;
+    }
+    final trainerId = npc.trainerId;
+    if (trainerId == null) {
+      showDialog(npc.lines);
+      return;
+    }
+    final trainer = Data.trainers[trainerId];
+    if (trainer == null) {
+      showDialog(npc.lines);
+      return;
+    }
+    _battleNpc = npc;
+    _battleTrainerId = trainerId;
+    _scriptBattle = false;
     showDialog(npc.lines, onDone: () {
-      _battleNpc = npc;
       _beginBattle(Battle(
         playerTeam: state.team,
-        enemyTeam: npc.team!(state),
+        enemyTeam: _buildTrainerTeam(trainer),
         state: state,
         isTrainer: true,
-        trainerName: npc.name,
+        trainerName: trainer.name,
+        rng: _rng,
       ));
     });
   }
 
   void _beginBattle(Battle b) {
     battle = b;
-    modal = true;
+    screens.push(AppScreen.battle);
     AudioService.instance.playBgm('bgm_battle.wav');
     game?.overlays.add('battle');
+    notifyListeners();
   }
 
   void finishBattle(BattleResult r) {
     final b = battle;
     battle = null;
     game?.overlays.remove('battle');
-    modal = false;
-    if (b == null) return;
+    if (screens.top == AppScreen.battle) screens.pop();
+    notifyListeners();
+
     final npc = _battleNpc;
+    final trainerId = _battleTrainerId;
+    final trainer = trainerId == null ? null : Data.trainers[trainerId];
+    final scripted = _scriptBattle;
+    final completer = _battleCompleter;
     _battleNpc = null;
+    _battleTrainerId = null;
+    _scriptBattle = false;
+    _battleCompleter = null;
+
+    if (b == null) {
+      if (completer != null && !completer.isCompleted) completer.complete(r);
+      return;
+    }
 
     switch (r) {
       case BattleResult.caught:
         final c = b.captured;
         if (c != null) {
-          final toTeam = state.team.length < 6;
-          if (toTeam) {
-            state.team.add(c);
-          } else {
-            state.box.add(c);
-          }
-          showDialog(['${c.name} foi ${toTeam ? 'adicionado à sua equipe' : 'enviado para a caixa'}!']);
+          final box = state.addCreature(c);
+          showDialog([
+            box < 0
+                ? '${c.name} entrou para a sua equipe!'
+                : '${c.name} foi enviado para a caixa ${box + 1}!'
+          ]);
         }
         AudioService.instance.playMap(state.mapId);
       case BattleResult.win:
-        if (npc != null) {
-          state.flags.add('beat:${npc.id}');
-          if (npc.id == 'lider') state.flags.add('champion');
-          showDialog(npc.afterLines);
+        if (trainerId != null && trainer != null) {
+          state.flags.add('beat:$trainerId');
+          if (trainerId == 'lider') state.flags.add('champion');
+          state.addMoney(trainer.strongestLevel * trainer.moneyBonus);
+          if (!scripted && npc != null && npc.afterLines.isNotEmpty) {
+            showDialog(npc.afterLines);
+          }
         }
         AudioService.instance.playJingle(
           'bgm_victory.wav',
@@ -291,18 +554,22 @@ class GameController extends ChangeNotifier {
       case BattleResult.run:
         AudioService.instance.playMap(state.mapId);
     }
+
+    if (completer != null && !completer.isCompleted) completer.complete(r);
   }
 
   // ------------------------------------------------------------ pausa
   void openPause() {
     if (modal || game == null) return;
-    modal = true;
+    screens.push(AppScreen.menu);
     game!.overlays.add('pause');
+    notifyListeners();
   }
 
   void closePause() {
     game?.overlays.remove('pause');
-    modal = false;
+    if (screens.top == AppScreen.menu) screens.pop();
+    notifyListeners();
   }
 
   /// Usa uma Poção fora de batalha. Retorna mensagem para exibir.

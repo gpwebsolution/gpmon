@@ -1,8 +1,10 @@
 /// Serviço de áudio: trilha (loop), jingles e efeitos sonoros originais.
 /// Tudo é gerado por tools/generate_audio.py; nada de mídia de terceiros.
 library;
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'maps.dart';
 
 class AudioService {
   AudioService._();
@@ -60,11 +62,13 @@ class AudioService {
 
   Future<void> toggleMute() => setMuted(!_muted);
 
-  String mapBgmAsset(String mapId) => switch (mapId) {
-        'route1' => 'bgm_route.wav',
-        'center' => 'bgm_center.wav',
-        _ => 'bgm_world.wav',
-      };
+  String mapBgmAsset(String mapId) {
+    try {
+      return Maps.get(mapId).bgm;
+    } catch (_) {
+      return 'bgm_world.wav';
+    }
+  }
 
   Future<void> playMap(String mapId) => playBgm(mapBgmAsset(mapId));
 

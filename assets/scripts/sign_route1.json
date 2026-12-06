@@ -1,0 +1,6 @@
+{
+  "id": "sign_route1",
+  "commands": [
+    {"cmd": "text", "text": ["ROTA 1 - Cuidado com a grama alta! Criaturas selvagens à vista."]}
+  ]
+}

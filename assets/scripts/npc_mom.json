@@ -1,0 +1,6 @@
+{
+  "id": "npc_mom",
+  "commands": [
+    {"cmd": "text", "text": ["Filho! O Professor Carvalho quer te ver no laboratório.", "Fica à direita aqui na vila. Boa sorte na aventura!"]}
+  ]
+}

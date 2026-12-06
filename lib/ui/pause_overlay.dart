@@ -1,5 +1,6 @@
 /// Menu de pausa: criaturas, mochila, salvar, controles e sair.
 library;
+
 import 'package:flutter/material.dart';
 import '../game/audio.dart';
 import '../game/controller.dart';
@@ -118,7 +119,9 @@ class _PauseOverlayState extends State<PauseOverlay> {
           case 2:
             setState(() => _msg = 'Salvando...');
             final ok = await c.saveGame();
-            if (mounted) setState(() => _msg = ok ? 'Jogo salvo!' : 'Falha ao salvar.');
+            if (mounted) {
+              setState(() => _msg = ok ? 'Jogo salvo!' : 'Falha ao salvar.');
+            }
           case 3:
             c.toggleMute();
             setState(() {});
@@ -252,15 +255,21 @@ class _PauseOverlayState extends State<PauseOverlay> {
         height: 21,
         color: sel ? Gb.shade : null,
         child: Row(children: [
-          SizedBox(width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          SizedBox(
+              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
           PixelImage(cr.species.frontAsset, size: 19),
           const SizedBox(width: 3),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text(creatureLine(cr),
-                  maxLines: 1, style: Gb.text(size: 7.5, color: cr.fainted ? Gb.mid : Gb.ink)),
-              HpBar(fraction: cr.hp / cr.maxHp, width: 50),
-            ]),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(creatureLine(cr),
+                      maxLines: 1,
+                      style: Gb.text(
+                          size: 7.5, color: cr.fainted ? Gb.mid : Gb.ink)),
+                  HpBar(fraction: cr.hp / cr.maxHp, width: 50),
+                ]),
           ),
           Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 7)),
         ]),
@@ -283,8 +292,15 @@ class _PauseOverlayState extends State<PauseOverlay> {
                 _select(i);
               },
               child: Row(children: [
-                SizedBox(width: 8, child: Text(i == _cursor ? '»' : '', style: Gb.text(size: 7))),
-                PixelImage(i == 0 ? 'assets/images/potion.png' : 'assets/images/ball.png', size: 14),
+                SizedBox(
+                    width: 8,
+                    child:
+                        Text(i == _cursor ? '»' : '', style: Gb.text(size: 7))),
+                PixelImage(
+                    i == 0
+                        ? 'assets/images/potion.png'
+                        : 'assets/images/ball.png',
+                    size: 14),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
@@ -294,10 +310,16 @@ class _PauseOverlayState extends State<PauseOverlay> {
                 ),
               ]),
             ),
-          MenuRow(label: 'VOLTAR', selected: _cursor == 2, height: 16, onTap: () => _select(2)),
+          MenuRow(
+              label: 'VOLTAR',
+              selected: _cursor == 2,
+              height: 16,
+              onTap: () => _select(2)),
           const Spacer(),
           Text(
-            _cursor < 2 ? Data.items[_cursor == 0 ? 'potion' : 'ball']!.desc : '',
+            _cursor < 2
+                ? Data.items[_cursor == 0 ? 'potion' : 'ball']!.desc
+                : '',
             style: Gb.text(size: 7.5),
           ),
         ]),
@@ -316,7 +338,8 @@ class _PauseOverlayState extends State<PauseOverlay> {
             width: 62,
             child: Column(children: [
               PixelImage(cr.species.frontAsset, size: 60),
-              Text(cr.type.label, style: Gb.text(size: 7.5, color: cr.type.color)),
+              Text(cr.type.label,
+                  style: Gb.text(size: 7.5, color: cr.type.color)),
               const SizedBox(height: 3),
               XpBar(percent: cr.xpPercent, width: 36),
               Text(
@@ -328,17 +351,20 @@ class _PauseOverlayState extends State<PauseOverlay> {
             ]),
           ),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(creatureLine(cr), style: Gb.text(size: 9)),
               HpBar(fraction: cr.hp / cr.maxHp, width: 50),
               Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 7)),
               const SizedBox(height: 2),
-              Text('ATQ ${cr.attack}  DEF ${cr.defense}', style: Gb.text(size: 7.5)),
+              Text('ATQ ${cr.attack}  DEF ${cr.defense}',
+                  style: Gb.text(size: 7.5)),
               Text('VEL ${cr.speed}', style: Gb.text(size: 7.5)),
               const SizedBox(height: 3),
               for (final m in cr.moves)
                 Text('${m.move.name} ${m.pp}/${m.move.pp}',
-                    maxLines: 1, style: Gb.text(size: 7, color: m.move.type.color)),
+                    maxLines: 1,
+                    style: Gb.text(size: 7, color: m.move.type.color)),
             ]),
           ),
         ]),
