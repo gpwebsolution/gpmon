@@ -1,7 +1,21 @@
 # Teste manual em dispositivo — GPMON
 
-Áudio: SFX/cries 16 kHz 16-bit; BGM WAV 22050 mono 8-bit (6,6 MB no total).
+Áudio: SFX/cries 16 kHz 16-bit; BGM WAV 22050 mono 8-bit (6,76 MB no total,
+98 entradas / 105 WAVs).
 OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
+
+## 0. Controles, slots e pós-jogo
+1. Toque: confirme D-Pad, A, B, **START** e **SELECT** visíveis em retrato e
+   paisagem; START abre a pausa e SELECT alterna o som.
+2. Teclado: setas/WASD movem, Z/Enter/Espaço = A, X/Esc = B, P = START,
+   Shift = SELECT; Enter confirma (não abre o menu).
+3. No título, CONTINUAR abre os 3 slots com nome/tempo/insígnias; A carrega,
+   B volta e slot vazio mostra erro.
+4. **Hoje** o Hall da Fama/créditos abre ao vencer os dois líderes (Rocha e
+   Maré) e grava a flag `champion`; a migração de saves antigos com a flag deve
+   continuar carregando. (A Liga/Elite/Campeão entra na F16 e moverá o gatilho.)
+5. Encontro raro: antes da flag `champion` nenhum "CRIATURA RARA!" aparece;
+   depois, a mensagem surge na intro e a espécie entra no GPDex.
 
 ## 1. Emenda intro→loop
 1. Abra o jogo e entre no mundo; a intro de `bgm_world` deve emendar no loop sem clique ou pausa.

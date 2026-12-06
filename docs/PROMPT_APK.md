@@ -26,7 +26,7 @@ REGRAS DE TRABALHO (não negociáveis)
 2. Antes de concluir: `dart format .`, `flutter analyze`, `flutter test` — tudo
    verde. Nunca deixe a linha de base vermelha.
 3. Marque `[x] V` no PLANO_MESTRE e registre a tarefa em PROGRESS.md.
-4. Não quebre saves (v1->v2, 3 slots) nem os 152+ testes existentes.
+4. Não quebre saves (v1->v2, 3 slots) nem os 164 testes existentes.
 5. Animações de UI só com FrameClock/Timeline; proibido Future.delayed/DateTime.now
    em lib/ui.
 6. Nada de copiar assets/nomes/músicas de Pokémon. Só inspiração de mecânica.
@@ -37,8 +37,9 @@ REGRAS DE TRABALHO (não negociáveis)
 ESCOPO MÍNIMO PARA "APK PRONTO" (em ordem)
 F13 - Correções críticas
   T1 porta/escada do quarto (JÁ FEITA - confira e marque).
-  T2 controles Game Boy: START e SELECT no toque e teclado (Enter=START,
-     Shift/Tab=SELECT), START abre menu, SELECT ação rápida; README atualizado.
+  T2 controles Game Boy: START e SELECT no toque e teclado (P=START,
+     Shift=SELECT, Enter/Z/Espaço=A), START abre menu, SELECT ação rápida;
+     README atualizado.
   T3 transição de encontro audível: flash + sfx_encounter + cry antes da BGM de
      batalha; nada de corte.
   T4 layout responsivo retrato/paisagem sem overflow.
@@ -106,7 +107,7 @@ Comece conferindo o status atual (git status, analyze, test) e a primeira tarefa
 
 ### Controles
 - [ ] D-Pad, A, B, **START**, **SELECT** no toque.
-- [ ] Teclado: setas/WASD, Z/Espaço (A), X/Esc (B), Enter (START), Shift (SELECT).
+- [ ] Teclado: setas/WASD, Z/Enter/Espaço (A), X/Esc (B), P (START), Shift (SELECT).
 - [ ] START abre o menu; SELECT ação rápida (som/DEX).
 
 ### Batalha

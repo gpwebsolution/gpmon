@@ -85,7 +85,7 @@ no nível 12 e ganham a terceira forma no nível 32; outras linhas evoluem em n�
 - **Animações declarativas**: `assets/data/move_anims.json` descreve cada golpe
   (frames, impacto, projétil, partículas e átomos de som/tremor/flash). Golpes
   novos não exigem Dart; IDs desconhecidos usam uma animação de reserva.
-- **Áudio**: manifesto em `assets/data/audio_manifest.json` (96 sons gerados por
+- **Áudio**: manifesto em `assets/data/audio_manifest.json` (98 sons gerados por
   script), pool de 8 canais com prioridade, loop de HP baixo, jingles de
   vitória/nível/evolução/captura e BGM por contexto (selvagem/treinador/líder).
 - **Captura/evolução**: Esfera tipada pelo elemento da criatura; evolução com

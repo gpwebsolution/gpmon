@@ -1,6 +1,32 @@
 # GPMON — Progresso
 
+## T0 — Linha de base e sincronia de documentação (concluída)
+
+- **O que fez**: confirmou a base verde (analyze limpo, 164 testes, áudio 98
+  entradas/105 WAVs/6,76 MB) e corrigiu contradições: `PROMPT_APK.md` agora usa
+  P=START/Shift=SELECT/Enter=A e 164 testes; `PLANO_MESTRE.md` reflete F15-T0/T1/
+  T3/T5, dívida do `main.dart` resolvida e líder padronizado como **Maré**;
+  `README.md` e `AUDIT` com 98 entradas/105 WAVs/164 testes; seção F13 do
+  `PROGRESS.md` preenchida; `MANUAL_TEST.md` ganhou controles, 3 slots, raro e
+  final.
+- **Teste**: `dart format .`, `flutter analyze` limpo, `flutter test` → **164
+  verdes**.
+- **Pendência**: próxima tarefa = F14-T1 (viewport imersivo).
+
 ## F13 — Correções críticas de jogabilidade (concluída)
+
+- **T1 — porta/escada:** quarto (`home_up`) e casa (`home`) usam porta (`D`) em
+  `(6,5)` com warps simétricos; `tools/build_maps.py` é a fonte e os mapas foram
+  regenerados. `test/data_test.dart` verde.
+- **T2 — START/SELECT:** `Btn` ganhou `start`/`select`; widget `StartSelect` no
+  toque (retrato/paisagem); teclado `P` = START, `Shift` = SELECT (Enter/Z/Espaço
+  continuam A). START abre a pausa; SELECT alterna o som. `test/input_test.dart`.
+- **T3 — encontro audível:** `jingle_encounter` + cry + flash antes da BGM;
+  `RpgGame.startEncounter` congela o jogador e `encounterPending` evita duplicata.
+- **T4 — layout responsivo:** deck limitado a `min(30%, 260 px)` no retrato e tela
+  10:9 sem overflow; `StartSelect` em `FittedBox`. `test/touch_controls_test.dart`.
+- **T5 — 3 slots de save:** CONTINUAR lista nome/tempo/insígnias; A carrega, B
+  cancela, slot vazio dá erro; `VolumeRow` com `Expanded`. `test/title_slot_test.dart`.
 
 Plano completo em `docs/PLANO_MESTRE.md`; prompt de APK em `docs/PROMPT_APK.md`.
 

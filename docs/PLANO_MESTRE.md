@@ -31,10 +31,11 @@ Regras: (1) execute UMA tarefa por vez na ordem das fases pendentes;
 (3) marque `[x] V` no PLANO_MESTRE e registre a tarefa no PROGRESS.md;
 (4) se algo já estiver feito, confira e marque, não reescreva;
 (5) não quebre assets gerados por tools/ — a fonte é o script Python.
-Estado atual: a FASE 13 está completa (porta/escada, START/SELECT, áudio de
-encontro, layout e 3 slots de save). F14-T0 (fundo full-bleed) e F15-T0
-(tabelas raras pós-campeão) também estão prontos. Próxima tarefa = F14-T1
-(viewport imersivo real, separado do frame 160×144).
+Estado atual: FASE 13 completa (porta/escada, START/SELECT, áudio de encontro,
+layout e 3 slots de save). F14-T0 (fundo full-bleed) e F15-T0/T1/T3/T5
+(encontros raros pós-campeão, raridade por espécie, lendário Dracoluz e aviso
+"CRIATURA RARA!") estão prontos. Próxima tarefa = F14-T1 (viewport imersivo
+real, separado do frame 160×144).
 ```
 
 Checklist de retomada rápida:
@@ -62,8 +63,8 @@ pixel art, áudio chiptune procedural, mapas estilo Tiled em JSON.
 | Espécies | 22 (7 linhas × 3 estágios + 1 lendário) | `assets/data/species.json` |
 | Golpes | 45 + `struggle` | `assets/data/moves.json` + `move_anims.json` |
 | Mapas | 9 | vila, 2 casas, lab, centro, rota1, rota2, cidade2, ginásio |
-| Ginásios / insígnias | 2 (Rocha e Onda) | falta Elite/Liga |
-| Treinadores | 6 | rival, caio, líder rocha, bento, nilo, líder maré |
+| Ginásios / insígnias | 2 (Rocha e Maré) | falta Elite/Liga |
+| Treinadores | 6 | Rival Davi, Caio, Líder Rocha, Bento, Nilo, Líder Maré |
 | Áudio | 105 WAV / ~6,7 MB / 98 entradas | `assets/audio` + manifesto |
 | Sprites criatura | 44 PNG (22 frente + 22 costas) | `assets/images/creatures` |
 | Testes | 164 | `test/` |
@@ -106,7 +107,7 @@ docs/                        auditoria, manual, este plano
 
 ### 2.2 Dívidas técnicas observadas no código
 
-- [ ] `main.dart` tem alteração local não commitada no layout (`screen` + `Expanded`). Validar em retrato/paisagem antes de commitar (ver F13-T4).
+- [x] V `main.dart` — layout (`screen` + `Expanded`) commitado e validado em retrato/paisagem na F13-T4; fundo full-bleed na F14-T0.
 - [ ] `world_game.renderWorld` desenha a porta (tile 7) com `world_door`, mas o quarto/casa não tinham porta real (corrigido parcialmente; ver F13-T1 e F19 para tile de escada dedicado).
 - [ ] Teste `test/data_test.dart` fixa `range(0,15)` para tiles — ao adicionar tile novo, atualizar para derivar do tileset.
 - [ ] `BattleOverlay` depende de `GbScaled`; para tela cheia é preciso separar "frame lógico" de "viewport".
@@ -417,6 +418,10 @@ Toda tarefa só fecha quando:
   Áudio em 98 entradas; `flutter test` → 164.
 - **2026-12-06 — Docs (V)** — Criados `docs/PLANO_MESTRE.md` e
   `docs/PROMPT_APK.md`; plano fase-a-fase com checkpoints.
+- **2026-12-06 — T0 (V)** — Sincronia de documentação com o código real:
+  controles P/Shift/Enter, 164 testes, 98 entradas/105 WAVs/6,76 MB, líder Maré,
+  F15 concluída no retrato, dívida do `main.dart` resolvida, seção F13 do
+  PROGRESS preenchida e manual com START/SELECT, 3 slots, raro e final.
 
 ---
 
