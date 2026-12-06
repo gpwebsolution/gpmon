@@ -786,6 +786,13 @@ def make_battle_sfx():
         add(b, tone(freq_from(n), 0.06, 'square', 0.25, 0.22), i * 0.05)
     sfx('sfx_stat_down.wav', b)
 
+    # variante rara ("brilho"): arpejo cristalino ascendente
+    b = []
+    for i, n in enumerate(['E6', 'G#6', 'B6', 'E7', 'B6', 'G#6', 'E7']):
+        add(b, tone(freq_from(n), 0.05, 'sine', 0.5, 0.18), i * 0.045)
+    add(b, tone(freq_from('E7'), 0.28, 'sine', 0.5, 0.20), 0.32)
+    sfx('sfx_shiny.wav', b)
+
     # status
     b = []
     add(b, sweep(300, 520, 0.18, 'tri', 0.5, 0.20), 0)
@@ -932,7 +939,7 @@ SFX_IDS = [
     'sfx_warp', 'sfx_alert', 'sfx_buy', 'sfx_switch',
     # acerto por efetividade / erro / atributo / status
     'sfx_hit_normal', 'sfx_hit_super', 'sfx_hit_weak', 'sfx_miss',
-    'sfx_stat_up', 'sfx_stat_down', 'sfx_status',
+    'sfx_stat_up', 'sfx_stat_down', 'sfx_shiny', 'sfx_status',
     'sfx_status_poison', 'sfx_status_burn', 'sfx_status_paralysis',
     'sfx_status_sleep', 'sfx_status_freeze',
     # HP / cura / esfera / jingles curtos legados
@@ -975,7 +982,7 @@ PRIORITY = {
     'sfx_status': 55, 'sfx_status_poison': 55, 'sfx_status_burn': 55,
     'sfx_status_paralysis': 55, 'sfx_status_sleep': 55,
     'sfx_status_freeze': 55,
-    'sfx_stat_up': 52, 'sfx_stat_down': 52, 'sfx_miss': 50,
+    'sfx_stat_up': 52, 'sfx_stat_down': 52, 'sfx_shiny': 88, 'sfx_miss': 50,
     'sfx_move_contact': 40, 'sfx_move_fire': 40, 'sfx_move_water': 40,
     'sfx_move_grass': 40, 'sfx_move_poison': 40, 'sfx_move_ice': 40,
     'sfx_move_status': 40, 'sfx_move_quick': 40, 'sfx_move_multi': 40,

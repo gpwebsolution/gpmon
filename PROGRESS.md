@@ -1,7 +1,19 @@
 # GPMON — Progresso
 
-> **Próxima: F15-T4** — variante rara "brilho" com paleta em runtime e SFX
-> próprio, sem estourar o teto de áudio (6,76 MB / 7 MB).
+> **Próxima: F14-T2** — fundo de batalha por bioma/contexto (grama, água,
+> caverna, ginásio), mantendo a cena 160×144 nítida sobre o viewport imersivo.
+
+## F15 — T4: variante rara "brilho" com paleta e SFX (concluída)
+
+- **O que fez**: `PixelImage` ganhou `shiny`, aplicando rotação de matiz (140°)
+  em runtime sem PNG extra; batalha, time/resumo e boxes do PC mostram a paleta
+  alternativa. `BattleEvent.shiny` dispara o novo `sfx_shiny` (arpejo
+  cristalino) e um flash curto antes de "CRIATURA BRILHANTE!". A flag `shiny`
+  já persistia no save e agora tem teste.
+- **Teste**: shiny sobrevive ao save; `PixelImage` só filtra quando shiny;
+  intro emite evento + mensagem e `sendOut` carrega `shiny`. Áudio em 99
+  entradas/106 WAVs (~6,78 MB); `flutter analyze` limpo; **184 testes** verdes.
+- **Pendência**: nenhuma; próxima é F14-T2 (fundo por bioma).
 
 ## F16 — T4/T5: final real, Hall da Fama e pós-jogo (concluída)
 

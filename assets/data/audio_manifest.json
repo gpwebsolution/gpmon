@@ -465,6 +465,18 @@
       "channels": 1,
       "bits": 16
     },
+    "sfx_shiny": {
+      "asset": "sfx_shiny.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 88,
+      "channel": "sfx",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16
+    },
     "sfx_status": {
       "asset": "sfx_status.wav",
       "kind": "sfx",

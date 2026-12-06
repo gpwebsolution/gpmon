@@ -32,6 +32,7 @@ enum EvKind {
   cry,
   faint,
   sendOut,
+  shiny,
   trainerIn,
   recall,
   xp,
@@ -63,6 +64,7 @@ class BattleEvent {
   final int value; // xp%, número de balanços ou dano/cura
   final bool ok;
   final bool self;
+  final bool shiny;
   final bool drain;
   final BattleResult? result;
   final Status status;
@@ -85,6 +87,7 @@ class BattleEvent {
     this.value = 0,
     this.ok = false,
     this.self = false,
+    this.shiny = false,
     this.drain = false,
     this.result,
     this.status = Status.none,
@@ -139,7 +142,9 @@ class BattleEvent {
           species: c.speciesId,
           name: c.name,
           value: c.xpPercent,
-          status: c.status);
+          status: c.status,
+          shiny: c.shiny);
+  factory BattleEvent.shiny() => const BattleEvent._(EvKind.shiny);
   factory BattleEvent.trainerIn(String sprite) =>
       BattleEvent._(EvKind.trainerIn, sprite: sprite);
   factory BattleEvent.recall(Side s) => BattleEvent._(EvKind.recall, side: s);
@@ -307,7 +312,10 @@ class Battle {
       // No Red, o selvagem aparece (com cry) antes do texto de entrada.
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
       if (rareWild) ev.add(BattleEvent.msg('CRIATURA RARA!'));
-      if (enemy.shiny) ev.add(BattleEvent.msg('CRIATURA BRILHANTE!'));
+      if (enemy.shiny) {
+        ev.add(BattleEvent.shiny());
+        ev.add(BattleEvent.msg('CRIATURA BRILHANTE!'));
+      }
       ev.add(BattleEvent.msg('Um ${enemy.name} selvagem apareceu!'));
     }
     ev.add(BattleEvent.msg('Vai, ${player.name}!'));

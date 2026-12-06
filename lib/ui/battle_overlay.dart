@@ -30,6 +30,7 @@ class _Disp {
   double hp = 0;
   int maxHp = 1;
   String species = '';
+  bool shiny = false;
   bool visible = false;
   int xp = 0;
   Status status = Status.none;
@@ -927,6 +928,14 @@ class _BattleOverlayState extends State<BattleOverlay> {
     switch (e.kind) {
       case EvKind.msg:
         await _say(e.text);
+      case EvKind.shiny:
+        AudioService.instance.sfx('sfx_shiny', priority: 88);
+        _fx.flash(
+          color: const Color(0xFFFFF080),
+          frames: 8,
+          maxAlpha: 0.55,
+        );
+        await _wait(FxTimings.shortPause);
       case EvKind.useMove:
         await _attackFx(e);
       case EvKind.hp:
@@ -990,6 +999,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ..name = e.name
             ..level = e.level
             ..species = e.species
+            ..shiny = e.shiny
             ..hp = e.hp.toDouble()
             ..maxHp = e.maxHp
             ..xp = e.value
@@ -1657,7 +1667,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
     if (identical(d, _pp) && _evolving) return const SizedBox.shrink();
     final sp = Data.species[d.species];
     if (sp == null) return const SizedBox.shrink();
-    Widget img = PixelImage(enemy ? sp.frontAsset : sp.backAsset, size: 64);
+    Widget img = PixelImage(enemy ? sp.frontAsset : sp.backAsset,
+        size: 64, shiny: d.shiny);
     final flash = enemy ? _enemyFlash : _playerFlash;
     if (flash > 0.01) {
       img = ColorFiltered(

@@ -17,6 +17,9 @@ OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
    portão da Liga.
 5. Encontro raro: antes da flag `champion` nenhum "CRIATURA RARA!" aparece;
    depois, a mensagem surge na intro e a espécie entra no GPDex.
+6. Variante brilhante (~1/512 normal, ~1/64 em raro): flash + `sfx_shiny` +
+   "CRIATURA BRILHANTE!"; o sprite usa paleta alternativa no time/PC e o
+   `shiny` continua após salvar/carregar.
 
 ## 1. Emenda intro→loop
 1. Abra o jogo e entre no mundo; a intro de `bgm_world` deve emendar no loop sem clique ou pausa.

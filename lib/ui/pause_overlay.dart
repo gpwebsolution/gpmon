@@ -362,7 +362,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         child: Row(children: [
           SizedBox(
               width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
-          PixelImage(cr.species.frontAsset, size: 19),
+          PixelImage(cr.species.frontAsset, size: 19, shiny: cr.shiny),
           const SizedBox(width: 3),
           Expanded(
             child: Column(
@@ -515,7 +515,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
           SizedBox(
             width: 62,
             child: Column(children: [
-              PixelImage(cr.species.frontAsset, size: 60),
+              PixelImage(cr.species.frontAsset, size: 60, shiny: cr.shiny),
               Text(cr.type.label,
                   style: Gb.text(size: 7.5, color: cr.type.color)),
               const SizedBox(height: 3),

@@ -1,6 +1,8 @@
 /// Widgets e estilos comuns no visual Game Boy Color (tela lógica 160x144).
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../game/data.dart';
 import '../game/models.dart';
@@ -132,11 +134,46 @@ class XpBar extends StatelessWidget {
 class PixelImage extends StatelessWidget {
   final String asset;
   final double size;
-  const PixelImage(this.asset, {super.key, required this.size});
+
+  /// Aplica a paleta alternativa da variante rara ("brilho").
+  final bool shiny;
+
+  const PixelImage(this.asset,
+      {super.key, required this.size, this.shiny = false});
+
+  static final ColorFilter _shinyFilter = _hueFilter(140);
+
+  static ColorFilter _hueFilter(double degrees) {
+    final a = degrees * math.pi / 180;
+    final c = math.cos(a);
+    final s = math.sin(a);
+    return ColorFilter.matrix([
+      0.213 + c * 0.787 - s * 0.213,
+      0.715 - c * 0.715 - s * 0.715,
+      0.072 - c * 0.072 + s * 0.928,
+      0,
+      0,
+      0.213 - c * 0.213 + s * 0.143,
+      0.715 + c * 0.285 + s * 0.140,
+      0.072 - c * 0.072 - s * 0.283,
+      0,
+      0,
+      0.213 - c * 0.213 - s * 0.787,
+      0.715 - c * 0.715 + s * 0.715,
+      0.072 + c * 0.928 + s * 0.072,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+    ]);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
+    final img = Image.asset(
       asset,
       width: size,
       height: size,
@@ -144,6 +181,8 @@ class PixelImage extends StatelessWidget {
       isAntiAlias: false,
       errorBuilder: (_, __, ___) => SizedBox(width: size, height: size),
     );
+    if (!shiny) return img;
+    return ColorFiltered(colorFilter: _shinyFilter, child: img);
   }
 }
 

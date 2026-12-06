@@ -403,7 +403,7 @@ class _PcOverlayState extends State<PcOverlay> {
         child: Row(children: [
           SizedBox(
               width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
-          PixelImage(cr.species.frontAsset, size: 14),
+          PixelImage(cr.species.frontAsset, size: 14, shiny: cr.shiny),
           const SizedBox(width: 3),
           Expanded(
             child: Text(
