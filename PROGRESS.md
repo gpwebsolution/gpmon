@@ -1,5 +1,17 @@
 # GPMON — Progresso
 
+## F14 — T1: viewport de batalha imersivo (concluída)
+
+- **O que fez**: extraiu o layout/escala para `lib/ui/battle/battle_viewport.dart`
+  (`BattleViewport`), com `battle_bg` em `BoxFit.cover` cobrindo a área e a cena
+  160×144 centralizada em `FittedBox` (`BoxFit.contain`, pixels nítidos).
+  `BattleOverlay` passou a usá-lo e `main.dart` deixou de forçar `AspectRatio`
+  durante a batalha, liberando a área disponível em retrato/paisagem. Controles
+  continuam no deck/colunas, sem sobrepor a cena.
+- **Teste**: `test/battle_viewport_test.dart` em 360×800, 800×360 e 1280×720
+  sem overflow; `flutter analyze` limpo; **167 testes** verdes.
+- **Pendência**: conferir visual em aparelho real; fundo por bioma (F14-T2).
+
 ## T0 — Linha de base e sincronia de documentação (concluída)
 
 - **O que fez**: confirmou a base verde (analyze limpo, 164 testes, áudio 98

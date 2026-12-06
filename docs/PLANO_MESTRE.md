@@ -32,10 +32,10 @@ Regras: (1) execute UMA tarefa por vez na ordem das fases pendentes;
 (4) se algo já estiver feito, confira e marque, não reescreva;
 (5) não quebre assets gerados por tools/ — a fonte é o script Python.
 Estado atual: FASE 13 completa (porta/escada, START/SELECT, áudio de encontro,
-layout e 3 slots de save). F14-T0 (fundo full-bleed) e F15-T0/T1/T3/T5
-(encontros raros pós-campeão, raridade por espécie, lendário Dracoluz e aviso
-"CRIATURA RARA!") estão prontos. Próxima tarefa = F14-T1 (viewport imersivo
-real, separado do frame 160×144).
+layout e 3 slots de save). F14-T0/T1 (fundo full-bleed e viewport imersivo em
+`BattleViewport`) e F15-T0/T1/T3/T5 (encontros raros pós-campeão, raridade por
+espécie, lendário Dracoluz e aviso "CRIATURA RARA!") estão prontos. Próxima
+tarefa = F15-T2 (encontros por raridade e `requiresBadges`).
 ```
 
 Checklist de retomada rápida:
@@ -67,7 +67,7 @@ pixel art, áudio chiptune procedural, mapas estilo Tiled em JSON.
 | Treinadores | 6 | Rival Davi, Caio, Líder Rocha, Bento, Nilo, Líder Maré |
 | Áudio | 105 WAV / ~6,7 MB / 98 entradas | `assets/audio` + manifesto |
 | Sprites criatura | 44 PNG (22 frente + 22 costas) | `assets/images/creatures` |
-| Testes | 164 | `test/` |
+| Testes | 167 | `test/` |
 | Save | 3 slots, envelope `{savedAt,state}`, v1→v2 | `lib/game/save_storage.dart` |
 | Controles | teclado + D-Pad + A/B + START/SELECT (toque) | `lib/main.dart` |
 
@@ -205,11 +205,17 @@ Objetivo: batalha preenchendo a tela toda, como pedido.
     viewport usa `battle_bg.png` em `BoxFit.cover` (pixel nítido), cobrindo as
     faixas pretas ao redor do frame 160×144. Controles de toque seguem ativos.
   - **Aceite:** sem moldura preta ao redor da batalha em retrato/paisagem.
-- [ ] **F14-T1** — Separar viewport de batalha do frame 160×144.
-  - `BattleOverlay` recebe um modo "imersivo": usa a área disponível com
-    `FittedBox`/`AspectRatio` e fundo estendido (`battle_bg` escalado) sem moldura
-    preta; HUD continua nítido.
-  - **Arquivos:** `lib/ui/battle_overlay.dart`, `lib/main.dart`, `lib/ui/gb.dart`.
+- [x] V **F14-T1** — Separar viewport de batalha do frame 160×144.
+  - **Feito:** novo `lib/ui/battle/battle_viewport.dart` isola o frame lógico
+    160×144 do viewport. `BattleOverlay` usa `BattleViewport` (modo imersivo):
+    `Stack` com `battle_bg` em `BoxFit.cover` cobrindo a área toda e a cena
+    160×144 centralizada em `FittedBox` (`BoxFit.contain`, pixels nítidos).
+    `main.dart` deixa de forçar `AspectRatio` durante a batalha, então o
+    viewport ocupa a área disponível em retrato e paisagem; controles seguem no
+    deck/colunas, fora da cena. `battle_bg` externo removido (agora no viewport).
+  - **Arquivos:** `lib/ui/battle/battle_viewport.dart`, `lib/ui/battle_overlay.dart`,
+    `lib/main.dart`, `test/battle_viewport_test.dart`.
+  - **Teste:** widget em 360×800, 800×360 e 1280×720 sem overflow; suíte → 167.
   - **Aceite:** em celular a batalha ocupa a tela; nada cortado; texto legível.
 - [ ] **F14-T2** — Fundo de batalha por bioma/contexto (grama, água, caverna, ginásio).
 - [ ] **F14-T3** — Moldura/parallax leve e som ambiente por contexto.
@@ -418,6 +424,10 @@ Toda tarefa só fecha quando:
   Áudio em 98 entradas; `flutter test` → 164.
 - **2026-12-06 — Docs (V)** — Criados `docs/PLANO_MESTRE.md` e
   `docs/PROMPT_APK.md`; plano fase-a-fase com checkpoints.
+- **2026-12-06 — F14-T1 (V)** — `BattleViewport` separa o frame 160×144 do
+  viewport imersivo; `battle_bg` cobre a área e a cena escala em `FittedBox`
+  sem esticar pixel. `main.dart` não força mais 10:9 em batalha. Teste em três
+  tamanhos; `flutter test` → 167.
 - **2026-12-06 — T0 (V)** — Sincronia de documentação com o código real:
   controles P/Shift/Enter, 164 testes, 98 entradas/105 WAVs/6,76 MB, líder Maré,
   F15 concluída no retrato, dívida do `main.dart` resolvida, seção F13 do

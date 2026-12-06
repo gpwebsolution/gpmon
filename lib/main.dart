@@ -216,11 +216,11 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       body: ListenableBuilder(
         listenable: ctrl,
         builder: (context, _) {
-          final screen = AspectRatio(
-            aspectRatio: 160 / 144,
-            child: ClipRect(
-                child: ColoredBox(color: Colors.black, child: _screen())),
-          );
+          final gameScreen = ClipRect(
+              child: ColoredBox(color: Colors.black, child: _screen()));
+          final screen = ctrl.battle != null
+              ? SizedBox.expand(child: gameScreen)
+              : AspectRatio(aspectRatio: 160 / 144, child: gameScreen);
           final content = LayoutBuilder(builder: (context, box) {
             final w = box.maxWidth, h = box.maxHeight;
             if (!ctrl.touchControls) return Center(child: screen);
@@ -260,18 +260,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
               SizedBox(height: deckH, child: _MobileDeck(ctrl: ctrl)),
             ]);
           });
-          if (ctrl.battle == null) return content;
-          return DecoratedBox(
-            decoration: const BoxDecoration(
-              color: Color(0xFF071120),
-              image: DecorationImage(
-                image: AssetImage('assets/images/battle_bg.png'),
-                fit: BoxFit.cover,
-                filterQuality: FilterQuality.none,
-              ),
-            ),
-            child: content,
-          );
+          return content;
         },
       ),
     );

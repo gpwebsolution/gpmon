@@ -19,6 +19,7 @@ import 'fx/move_anims.dart';
 import 'fx/move_fx.dart';
 import 'fx/timeline.dart';
 import 'fx/timings.dart';
+import 'battle/battle_viewport.dart';
 import 'gb.dart';
 
 enum _Phase { busy, main, moves, bag, team, forced, bagTarget, forget }
@@ -1483,7 +1484,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
     final showTeam = _phase == _Phase.team ||
         _phase == _Phase.forced ||
         _phase == _Phase.bagTarget;
-    return GbScaled(
+    return BattleViewport(
       child: FxLayer(
         clock: _clock,
         controller: _fx,
