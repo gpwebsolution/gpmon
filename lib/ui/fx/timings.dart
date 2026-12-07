@@ -29,6 +29,11 @@ class FxTimings {
   static const int screenShakeShort = 8;
   static const int screenShakeStrong = 16;
 
+  /// Câmera de golpe: aproximação no impacto e deslocamento (parallax).
+  static const int cameraZoom = 12;
+  static const int cameraZoomStrong = 18;
+  static const int cameraPan = 14;
+
   /// Um passo no overworld leva 16 frames por tile.
   static const int walkStep = 16;
 
@@ -46,6 +51,11 @@ class FxTimings {
         'slow' => 3,
         _ => 2,
       };
+
+  /// Intervalo do efeito de máquina de escrever na velocidade escolhida.
+  static Duration textTypeDelay(String? speed) => Duration(
+        milliseconds: (textFramesPerChar(speed) * 1000 / fps).round(),
+      );
 
   /// Tempo que uma mensagem pronta fica na tela (sem A).
   static const int messageHold = 39; // ~0,65 s
@@ -66,7 +76,15 @@ class FxTimings {
   static const int sendOutPause = 8; // ~130 ms antes de arremessar
   static const int materialize = 18; // ~300 ms (criatura se forma)
   static const int recall = 20; // ~330 ms (feixe de retorno)
+  static const int statusApply = 20; // ~330 ms (status aplicado)
+  static const int statChange = 24; // ~400 ms (setas de atributo)
   static const int battleFadeOut = 24; // ~400 ms (saída da batalha)
+  /// Idle de criaturas: dois frames (0 = base, 1 = leve respiração).
+  static const int idleStep = 45; // ~750 ms por frame
+
+  /// Fase 0/1 do idle para um frame do [FrameClock].
+  static int idlePhaseForFrame(int frame) => (frame ~/ idleStep) & 1;
+
   static const int burst = 20; // ~340 ms
   static const int attackFx = 14; // ~240 ms
   static const int hitFlash = 11; // ~180 ms

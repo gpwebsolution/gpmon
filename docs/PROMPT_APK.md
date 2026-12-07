@@ -26,7 +26,7 @@ REGRAS DE TRABALHO (não negociáveis)
 2. Antes de concluir: `dart format .`, `flutter analyze`, `flutter test` — tudo
    verde. Nunca deixe a linha de base vermelha.
 3. Marque `[x] V` no PLANO_MESTRE e registre a tarefa em PROGRESS.md.
-4. Não quebre saves (v1->v2, 3 slots) nem os 188 testes existentes.
+4. Não quebre saves (v1->v2, 3 slots) nem os 221 testes existentes.
 5. Animações de UI só com FrameClock/Timeline; proibido Future.delayed/DateTime.now
    em lib/ui.
 6. Nada de copiar assets/nomes/músicas de Pokémon. Só inspiração de mecânica.
@@ -46,7 +46,7 @@ F13 - Correções críticas
   T5 seleção visual dos 3 slots de save no título.
 F14 - Batalha em tela cheia
   T1 viewport imersivo (sem moldura preta) mantendo HUD nítido.
-  T2 fundo por bioma/contexto. T3 clima/ambiente. T4 tela "VS treinador".
+  T2 fundo por bioma/contexto. T3 clima/ambiente. T4 barra "VS treinador" (JÁ FEITA).
 F15 - Raridade e lendários
   T1 campo rarity nas espécies. T2 encontros por raridade e por flags/insígnias.
   T3 lendários só após as ligas. T4 variante rara (brilho) com SFX próprio.

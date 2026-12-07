@@ -7,6 +7,8 @@ chunky. Todas as criaturas sao desenhos originais inspirados no genero.
 import os
 from PIL import Image, ImageDraw, ImageFilter
 
+from tileset import TILE_NAMES
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, '..', 'assets', 'images')
 os.makedirs(os.path.join(OUT, 'creatures'), exist_ok=True)
@@ -62,10 +64,7 @@ def outlined(im):
 
 
 # ------------------------------------------------------------------- TILES
-# ordem importa: o indice e usado em lib/game/maps.dart
-TILE_NAMES = ['grass', 'tall', 'path', 'water', 'tree', 'wall', 'roof', 'door',
-              'floor', 'sign', 'flower', 'fence', 'heal', 'rug', 'shelf', 'bed']
-
+# ordem importa: os indices vivem em tools/tileset.py (fonte unica)
 G_BASE, G_DARK, G_LIGHT = '#8ec66e', '#5a9a44', '#b8e694'
 TALL_BASE, TALL_DARK, TALL_LIGHT = '#4e9a3c', '#2f6a24', '#7ac460'
 PATH, PATH_D, PATH_L = '#e8d2a2', '#c9ac78', '#f7edcf'
@@ -224,6 +223,87 @@ def tile(name):
         b.rect(1, 6, 14, 6, '#4060c0')
         b.rect(3, 2, 7, 5, '#ffffff')
         b.rect(8, 2, 12, 5, '#ffffff')
+
+    elif name == 'stairs':
+        b.rect(0, 0, 15, 15, '#d8c8a0')
+        b.rect(0, 0, 15, 1, '#b8a880')
+        b.rect(1, 1, 14, 15, OUTLINE)
+        b.rect(2, 2, 13, 14, '#8a5a2a')
+        b.rect(2, 2, 13, 2, '#c89850')
+        for k in range(4):
+            y = 3 + k * 3
+            b.rect(2, y, 13, y + 1, '#5a3616')
+            b.rect(2, y + 1, 13, y + 2, '#c89850')
+        b.rect(3, 13, 12, 14, '#5a3616')
+
+    elif name == 'sand':
+        b.rect(0, 0, 15, 15, '#e8d48c')
+        for (x, y) in [(1, 3), (6, 1), (11, 4), (14, 8), (4, 10), (9, 12), (13, 14)]:
+            b.px(x, y, '#c9ac68')
+        for (x, y) in [(3, 6), (8, 7), (12, 11), (2, 13)]:
+            b.px(x, y, '#f7e8b0')
+        b.rect(0, 15, 15, 15, '#c9ac68')
+
+    elif name == 'cave':
+        b.rect(0, 0, 15, 15, '#5a5048')
+        for (x, y) in [(1, 2), (5, 4), (9, 1), (13, 6), (3, 9), (8, 11), (12, 13)]:
+            b.px(x, y, '#3c342e')
+        for (x, y) in [(2, 5), (7, 7), (11, 9), (4, 13)]:
+            b.rect(x, y, x + 2, y, '#6e6258')
+        b.px(6, 2, '#8a7c70')
+        b.px(10, 12, '#8a7c70')
+
+    elif name == 'cave_wall':
+        b.rect(0, 0, 15, 15, '#3c342e')
+        b.rect(0, 0, 15, 2, '#5a5048')
+        for (x, y) in [(1, 4), (6, 3), (11, 5), (3, 8), (8, 9), (13, 11), (5, 13)]:
+            b.rect(x, y, x + 2, y + 1, '#2a231f')
+        for (x, y) in [(2, 1), (9, 1), (4, 6), (12, 7), (7, 12)]:
+            b.px(x, y, '#6e6258')
+        b.rect(0, 15, 15, 15, '#1b1714')
+
+    elif name == 'wood':
+        b.rect(0, 0, 15, 15, '#b07a42')
+        for y in range(0, 16, 4):
+            b.rect(0, y, 15, y, '#8a5a2a')
+            b.rect(0, y + 1, 15, y + 1, '#c89050')
+            off = 0 if (y // 4) % 2 == 0 else 5
+            for x in range(off, 16, 10):
+                b.rect(x, y + 1, x, y + 3, '#8a5a2a')
+        b.px(3, 2, '#d8a868')
+        b.px(11, 10, '#d8a868')
+
+    elif name == 'shore':
+        b.rect(0, 0, 15, 15, WATER)
+        for (x, y) in [(1, 2), (8, 2), (3, 7), (11, 7)]:
+            b.rect(x, y, min(x + 2, 15), y, WATER_L)
+        b.rect(0, 10, 15, 15, '#e8d48c')
+        for x in range(0, 16, 3):
+            b.rect(x, 9, x + 1, 10, '#f7e8b0')
+        b.rect(0, 15, 15, 15, '#c9ac68')
+
+    elif name == 'shadow':
+        for y in range(7):
+            alpha = int(96 * (1 - y / 7))
+            b.d.rectangle([0, y, 15, y], fill=(0, 0, 0, alpha))
+        b.d.rectangle([0, 0, 2, 2], fill=(0, 0, 0, 0))
+        b.d.rectangle([13, 0, 15, 2], fill=(0, 0, 0, 0))
+
+    elif name.startswith('path_edge_'):
+        mask = int(name.rsplit('_', 1)[1])
+        im = tile('path')
+        grass = tile('grass')
+        if mask & 1:
+            im.paste(grass.crop((0, 0, 16, 3)), (0, 0))
+        if mask & 2:
+            im.paste(grass.crop((0, 13, 16, 16)), (0, 13))
+        if mask & 4:
+            im.paste(grass.crop((0, 0, 3, 16)), (0, 0))
+        if mask & 8:
+            im.paste(grass.crop((13, 0, 16, 16)), (13, 0))
+        b = Brush(im)
+        for (x, y) in [(4, 6), (10, 7), (7, 11)]:
+            b.px(x, y, PATH_D)
 
     return im
 
@@ -543,6 +623,34 @@ CREATURES = [
     ('geada',      'ice',      '#70b8d8', '#c8f0ff', '#4090b8', '#285878', 2),
     ('avalanche',  'ice',      '#5090b0', '#a8d8e8', '#306880', '#204858', 2),
     ('dracoluz',   'electric', '#f0e060', '#fff8c0', '#70d0ff', '#a08020', 2),
+    ('larvinha',   'grass',    '#b078c8', '#e8d0f0', '#60a040', '#503060', 1),
+    ('casulito',   'grass',    '#9060b8', '#d8c0e8', '#508838', '#402850', 2),
+    ('besouroso',  'rock',     '#685888', '#b8a8d0', '#70a040', '#382848', 2),
+    ('mentinho',   'water',    '#c8a0e0', '#f0e0f8', '#7050c0', '#584070', 1),
+    ('vidente',    'water',    '#a878d0', '#e8d0f8', '#6040b0', '#483060', 2),
+    ('oraculo',    'water',    '#8050b8', '#d8b8f0', '#e0c040', '#382048', 2),
+    ('fumacinha',  'flying',   '#a898c8', '#e0d8f0', '#6858a0', '#504868', 1),
+    ('assombro',   'flying',   '#8878b8', '#d0c8e8', '#5848a0', '#403858', 2),
+    ('espectro',   'flying',   '#6858a8', '#c0b8e0', '#4030a0', '#302848', 2),
+    ('brigolino',  'fire',     '#e0a050', '#f8d8a0', '#c06030', '#805020', 1),
+    ('lutador',    'fire',     '#c88038', '#f0c080', '#a04820', '#684018', 2),
+    ('campeao',    'fire',     '#a86028', '#e8a860', '#803010', '#502810', 2),
+    ('toxinho',    'grass',    '#a060b0', '#e0c0e8', '#8040a0', '#502858', 1),
+    ('peconhento', 'grass',    '#8040a0', '#d0a8e0', '#602080', '#401848', 2),
+    ('venenarca',  'grass',    '#602880', '#c090d8', '#a02070', '#301038', 2),
+    ('brisinha',   'flying',   '#b8d0e8', '#e8f0f8', '#78a0d0', '#607890', 1),
+    ('vendaval',   'flying',   '#90b0d8', '#d8e8f8', '#5078b8', '#485870', 2),
+    ('seixinho',   'rock',     '#b0a088', '#e0d0b8', '#887050', '#685840', 1),
+    ('granito',    'rock',     '#887868', '#c8b8a8', '#685040', '#484038', 2),
+    ('areinha',    'rock',     '#d8c090', '#f0e0b8', '#b09050', '#887040', 1),
+    ('dunazor',    'rock',     '#b89858', '#e0c888', '#907030', '#685020', 2),
+    ('nevinha',    'ice',      '#c8e8f0', '#f0faff', '#88c0d8', '#6090a0', 1),
+    ('glacial',    'ice',      '#98d0e8', '#e0f8ff', '#60a8c8', '#487080', 2),
+    ('chispa',     'electric', '#f8e060', '#fff8b0', '#d0a000', '#a08010', 1),
+    ('folhaco',    'grass',    '#78b850', '#d8f0a0', '#408020', '#305818', 1),
+    ('braseiro',   'fire',     '#e87830', '#f8c880', '#c03010', '#803010', 1),
+    ('marulho',    'water',    '#58a0e0', '#b8d8f8', '#3070c0', '#204870', 1),
+    ('pedregulho', 'rock',     '#988878', '#d0c0a8', '#706048', '#504838', 1),
 ]
 for cid, kind, body, belly, acc, dark, stage in CREATURES:
     for back in (False, True):
@@ -551,34 +659,192 @@ for cid, kind, body, belly, acc, dark, stage in CREATURES:
 
 
 # ------------------------------------------------------------------- ITENS
-def ball():
+ITEMS_DIR = os.path.join(OUT, 'items')
+BADGES_DIR = os.path.join(OUT, 'badges')
+os.makedirs(ITEMS_DIR, exist_ok=True)
+os.makedirs(BADGES_DIR, exist_ok=True)
+
+
+def ball(main='#e03030', accent='#f0f0f0'):
     im = canvas(16, 16)
     b = Brush(im)
     b.ell(1, 1, 14, 14, OUTLINE)
-    b.ell(2, 2, 13, 13, '#f0f0f0')
-    b.d.pieslice([2, 2, 13, 13], 180, 360, fill=rgba('#e03030'))
+    b.ell(2, 2, 13, 13, accent)
+    b.d.pieslice([2, 2, 13, 13], 180, 360, fill=rgba(main))
     b.rect(2, 7, 13, 8, OUTLINE)
     b.ell(6, 6, 9, 9, OUTLINE)
-    b.ell(7, 7, 8, 8, '#f0f0f0')
-    b.px(5, 4, '#ff9090')
+    b.ell(7, 7, 8, 8, accent)
+    b.px(5, 4, '#ffffff')
     return im
 
 
-def potion():
+def bottle(liquid, cap='#c8c8c8', mark='#ffffff', cross=False):
     im = canvas(16, 16)
     b = Brush(im)
-    b.rect(6, 1, 9, 3, '#c8c8c8')
-    b.rect(5, 3, 10, 4, '#909090')
+    b.rect(6, 1, 9, 3, '#909090')
+    b.rect(6, 1, 9, 2, cap)
+    b.rect(5, 3, 10, 4, '#606060')
     b.ell(2, 4, 13, 15, OUTLINE)
-    b.ell(3, 5, 12, 14, '#a050e0')
-    b.rect(5, 8, 10, 9, '#ffffff')
-    b.rect(6, 7, 9, 10, '#ffffff')
-    b.px(4, 6, '#d0a0f0')
+    b.ell(3, 5, 12, 14, liquid)
+    if cross:
+        b.rect(7, 5, 8, 11, mark)
+        b.rect(4, 8, 11, 9, mark)
+    else:
+        b.rect(5, 8, 10, 9, mark)
+        b.rect(6, 7, 9, 10, mark)
+    b.px(4, 6, '#ffffff')
     return im
 
 
+def vial(liquid):
+    im = canvas(16, 16)
+    b = Brush(im)
+    b.rect(6, 1, 9, 2, '#909090')
+    b.rect(5, 3, 10, 5, OUTLINE)
+    b.rect(6, 3, 9, 5, '#d8d8d8')
+    b.ell(4, 5, 11, 14, OUTLINE)
+    b.ell(5, 6, 10, 13, liquid)
+    b.px(6, 8, '#ffffff')
+    return im
+
+
+def revive_icon(color, accent='#ffffff'):
+    im = canvas(16, 16)
+    b = Brush(im)
+    pts = [(8, 1), (10, 6), (15, 7), (11, 10), (13, 15), (8, 12),
+           (3, 15), (5, 10), (1, 7), (6, 6)]
+    b.poly(pts, OUTLINE)
+    pts2 = [(8, 3), (9, 7), (13, 8), (10, 10), (11, 13), (8, 11),
+            (5, 13), (6, 10), (3, 8), (7, 7)]
+    b.poly(pts2, color)
+    b.rect(7, 6, 8, 10, accent)
+    b.rect(5, 8, 10, 9, accent)
+    return im
+
+
+def stone(color, light, dark):
+    im = canvas(16, 16)
+    b = Brush(im)
+    b.poly([(2, 11), (4, 4), (9, 2), (14, 6), (13, 12), (7, 15)], OUTLINE)
+    b.poly([(3, 11), (5, 5), (9, 3), (13, 7), (12, 11), (7, 14)], color)
+    b.poly([(5, 5), (9, 3), (8, 8), (5, 10)], light)
+    b.poly([(8, 8), (13, 7), (12, 11), (7, 14)], dark)
+    b.px(6, 7, '#ffffff')
+    return im
+
+
+def tm_icon(color, label='TM'):
+    im = canvas(16, 16)
+    b = Brush(im)
+    b.rect(1, 2, 14, 14, OUTLINE)
+    b.rect(2, 3, 13, 13, '#404858')
+    b.rect(3, 4, 12, 8, color)
+    b.rect(3, 4, 12, 5, '#ffffff')
+    b.rect(4, 9, 11, 12, '#181c24')
+    b.rect(5, 10, 6, 11, '#d8d8d8')
+    b.rect(8, 10, 9, 11, '#d8d8d8')
+    b.rect(6, 12, 9, 12, '#606878')
+    return im
+
+
+def key(color='#d8b040'):
+    im = canvas(16, 16)
+    b = Brush(im)
+    b.ell(1, 3, 8, 10, OUTLINE)
+    b.ell(2, 4, 7, 9, color)
+    b.ell(4, 6, 5, 7, OUTLINE)
+    b.rect(6, 8, 8, 14, OUTLINE)
+    b.rect(7, 8, 7, 14, color)
+    b.rect(7, 10, 10, 11, OUTLINE)
+    b.rect(7, 10, 10, 10, color)
+    b.rect(7, 13, 9, 14, OUTLINE)
+    b.rect(7, 13, 9, 13, color)
+    return im
+
+
+def item_icon(kind, color):
+    if kind == 'ball':
+        return ball(color)
+    if kind == 'bottle':
+        return bottle(color)
+    if kind == 'bottle_cross':
+        return bottle(color, mark='#ffffff', cross=True)
+    if kind == 'vial':
+        return vial(color)
+    if kind == 'revive':
+        return revive_icon(color)
+    if kind == 'stone':
+        return stone(color, '#ffffff', '#00000030')
+    if kind == 'tm':
+        return tm_icon(color)
+    if kind == 'key':
+        return key(color)
+    return bottle(color)
+
+
+ITEM_ICONS = {
+    'potion': ('bottle', '#a050e0'),
+    'superpotion': ('bottle', '#7050d0'),
+    'hyperpotion': ('bottle', '#e05030'),
+    'maxpotion': ('bottle', '#e0a020'),
+    'fullrestore': ('bottle_cross', '#f0d040'),
+    'antidote': ('vial', '#a060d0'),
+    'parlyz_heal': ('vial', '#e0b020'),
+    'awakening': ('vial', '#60a0e0'),
+    'burn_heal': ('vial', '#e07840'),
+    'ice_heal': ('vial', '#70c8e0'),
+    'full_heal': ('bottle_cross', '#60c060'),
+    'revive': ('revive', '#f0d040'),
+    'maxrevive': ('revive', '#f8f060'),
+    'ball': ('ball', '#e03030'),
+    'ball_great': ('ball', '#3060d0'),
+    'ball_ultra': ('ball', '#f0c020'),
+    'ball_master': ('ball', '#8040b0'),
+    'fire_stone': ('stone', '#e05020'),
+    'water_stone': ('stone', '#3070e0'),
+    'leaf_stone': ('stone', '#40a040'),
+    'chave_vila': ('key', '#d8b040'),
+}
+TM_COLORS = ['#c05030', '#e0b020', '#60b8e0', '#a060d0', '#e07840',
+             '#6858a8', '#f0e060', '#c88038', '#a060b0', '#8050b8',
+             '#e0a050']
+for i, color in enumerate(TM_COLORS, start=1):
+    ITEM_ICONS[f'item_tm{i:02d}'] = ('tm', color)
+
+for item_id, (kind, color) in ITEM_ICONS.items():
+    item_icon(kind, color).save(os.path.join(ITEMS_DIR, f'{item_id}.png'))
+
 ball().save(os.path.join(OUT, 'ball.png'))
-potion().save(os.path.join(OUT, 'potion.png'))
+bottle('#a050e0').save(os.path.join(OUT, 'potion.png'))
+
+
+# ----------------------------------------------------------------- INSIGNIAS
+BADGE_COLORS = [
+    ('#c05030', '#f0a060'),  # Rocha
+    ('#3070e0', '#90c8f8'),  # Onda
+    ('#e07830', '#f8c080'),  # Brasa
+    ('#40a040', '#a8e080'),  # Folha
+    ('#e0c020', '#fff090'),  # Faísca
+    ('#a060d0', '#e0c0f8'),  # Vento
+    ('#60b8e0', '#c8f0ff'),  # Gelo
+    ('#f0d040', '#fff8c0'),  # Liga
+]
+
+
+def badge_icon(main, light):
+    im = canvas(16, 16)
+    b = Brush(im)
+    b.poly([(8, 1), (14, 4), (14, 10), (8, 15), (2, 10), (2, 4)], OUTLINE)
+    b.poly([(8, 2), (13, 5), (13, 9), (8, 14), (3, 9), (3, 5)], main)
+    b.poly([(8, 3), (12, 5), (12, 7), (8, 8), (4, 7), (4, 5)], light)
+    b.rect(7, 8, 8, 12, '#ffffff')
+    b.rect(5, 10, 10, 11, '#ffffff')
+    b.px(6, 4, '#ffffff')
+    return im
+
+
+for i, (main, light) in enumerate(BADGE_COLORS):
+    badge_icon(main, light).save(os.path.join(BADGES_DIR, f'badge_{i}.png'))
 
 
 # --------------------------------------------------------------- CENARIOS
@@ -644,6 +910,80 @@ def battle_bg(theme='grass'):
     elif theme == 'gym':
         for x in range(4, 156, 16):
             b.line(x, 62, x, 96, p['hills'][1])
+    return im
+
+
+VS_THEMES = {
+    # fundo de cada tipo de treinador (cores, faixa diagonal e emblema)
+    'rival': {
+        'top': '#0c1820', 'bot': '#1d4430', 'band': '#1f5a38',
+        'line': '#2f7a4a', 'stage': '#123020', 'accent': '#f4f0e0',
+        'glow': '#3a9a4a',
+    },
+    'leader': {
+        'top': '#1a0e0a', 'bot': '#6a2a1a', 'band': '#8a3a1e',
+        'line': '#b85a2a', 'stage': '#3a170e', 'accent': '#f8e0a0',
+        'glow': '#e08030',
+    },
+    'elite': {
+        'top': '#0e0a1a', 'bot': '#2e1a4a', 'band': '#43286a',
+        'line': '#6a4a9a', 'stage': '#1e1230', 'accent': '#e0d0ff',
+        'glow': '#9060d0',
+    },
+    'champion': {
+        'top': '#141006', 'bot': '#4a380c', 'band': '#6a5010',
+        'line': '#a07a18', 'stage': '#2a2008', 'accent': '#fff8c0',
+        'glow': '#e0b020',
+    },
+    'default': {
+        'top': '#0a1018', 'bot': '#1e3450', 'band': '#284a6a',
+        'line': '#3a6a90', 'stage': '#142438', 'accent': '#d0f0ff',
+        'glow': '#4090c0',
+    },
+}
+
+
+def vs_background(theme='default'):
+    """Tela de VS 160x144 com fundo próprio por tipo de treinador."""
+    p = VS_THEMES.get(theme, VS_THEMES['default'])
+    im = canvas(160, 144)
+    b = Brush(im)
+    top = rgba(p['top'])
+    bot = rgba(p['bot'])
+    for y in range(144):
+        t = y / 143.0
+        c = tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)) + (255,)
+        b.d.line([(0, y), (159, y)], fill=c)
+    # faixa diagonal com bordas claras
+    b.poly([(0, 108), (159, 44), (159, 78), (0, 140)], p['band'])
+    b.line(0, 107, 159, 43, p['accent'])
+    b.line(0, 139, 159, 77, p['accent'])
+    # linhas de velocidade no canto superior esquerdo
+    for i in range(7):
+        x = 4 + i * 9
+        b.line(x, 34, x + 26, 6, p['line'])
+    for i in range(4):
+        y = 54 + i * 9
+        b.line(0, y, 40, y - 14, p['line'])
+    # emblema/aura atrás do retrato (centro à direita; o retrato cobre o miolo)
+    cx, cy = 112, 64
+    b.ell(cx - 58, cy - 58, cx + 58, cy + 58, OUTLINE)
+    b.ell(cx - 57, cy - 57, cx + 57, cy + 57, p['glow'])
+    b.ell(cx - 50, cy - 50, cx + 50, cy + 50, p['band'])
+    b.ell(cx - 42, cy - 42, cx + 42, cy + 42, p['glow'])
+    b.ell(cx - 35, cy - 35, cx + 35, cy + 35, p['top'])
+    for dx, dy in [(-40, -26), (40, -26), (-40, 26), (40, 26),
+                   (0, -42), (0, 42), (-44, 0), (44, 0)]:
+        b.line(cx, cy, cx + dx, cy + dy, p['accent'])
+    # palco na base
+    b.rect(0, 112, 159, 143, OUTLINE)
+    b.rect(0, 113, 159, 142, p['stage'])
+    b.line(0, 119, 159, 119, p['accent'])
+    b.line(0, 120, 159, 120, p['line'])
+    # brilhos
+    for (x, y) in [(8, 8), (18, 24), (30, 12), (42, 30), (10, 44),
+                   (60, 10), (150, 12), (144, 30), (120, 8), (152, 96)]:
+        b.px(x, y, p['accent'])
     return im
 
 
@@ -727,10 +1067,22 @@ def app_icon(src):
     return icon
 
 
+def monochrome_icon(banner):
+    """Silhueta branca do logo para o ícone temático (Android 13+)."""
+    fg = Image.new('RGBA', (108, 108), T)
+    fw = max(1, round(108 * 0.60))
+    fb = banner.resize((fw, round(banner.height * fw / banner.width)), Image.LANCZOS)
+    white = Image.new('RGBA', fb.size, (255, 255, 255, 255))
+    white.putalpha(fb.split()[3])
+    fg.alpha_composite(white, ((fg.width - fw) // 2, (fg.height - fb.height) // 2))
+    return fg
+
+
 def write_android_icons(icon, banner):
     res = os.path.join(BASE, '..', 'android', 'app', 'src', 'main', 'res')
     if not os.path.isdir(res):
         return
+    mono = monochrome_icon(banner)
     for name, scale in {'mdpi': 1.0, 'hdpi': 1.5, 'xhdpi': 2.0,
                         'xxhdpi': 3.0, 'xxxhdpi': 4.0}.items():
         d = os.path.join(res, 'mipmap-' + name)
@@ -750,11 +1102,64 @@ def write_android_icons(icon, banner):
         fb = banner.resize((fw, round(banner.height * fw / banner.width)), Image.LANCZOS)
         fg.alpha_composite(fb, ((fg.width - fw) // 2, (fg.height - fb.height) // 2))
         fg.save(os.path.join(d, 'ic_launcher_foreground.png'))
+        mono.resize(fg.size, Image.LANCZOS).save(
+            os.path.join(d, 'ic_launcher_monochrome.png'))
+
+
+def write_android_splash(logo):
+    """Logo transparente centralizado para o launch screen (px por densidade)."""
+    res = os.path.join(BASE, '..', 'android', 'app', 'src', 'main', 'res')
+    if not os.path.isdir(res):
+        return
+    for name, scale in {'mdpi': 1.0, 'hdpi': 1.5, 'xhdpi': 2.0,
+                        'xxhdpi': 3.0, 'xxxhdpi': 4.0}.items():
+        d = os.path.join(res, 'drawable-' + name)
+        os.makedirs(d, exist_ok=True)
+        w = round(200 * scale)
+        h = max(1, round(logo.height * w / logo.width))
+        logo.resize((w, h), Image.LANCZOS).save(
+            os.path.join(d, 'splash_logo.png'))
+
+
+def write_store_assets(icon, logo):
+    store = os.path.join(BASE, '..', 'assets', 'store')
+    os.makedirs(store, exist_ok=True)
+    icon.resize((512, 512), Image.LANCZOS).save(os.path.join(store, 'icon_512.png'))
+    im = canvas(1024, 500)
+    b = Brush(im)
+    top = rgba('#050914')
+    bot = rgba('#0a1e3e')
+    for y in range(500):
+        t = y / 499.0
+        c = tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)) + (255,)
+        b.d.line([(0, y), (1023, y)], fill=c)
+    # linhas diagonais discretas
+    for x in range(-100, 1124, 64):
+        b.line(x, 500, x + 180, 0, '#0d2a52')
+    # halo atrás da criatura
+    glow = Image.new('RGBA', (1024, 500), T)
+    gd = ImageDraw.Draw(glow)
+    for r in range(170, 0, -4):
+        a = max(0, int(60 * (1 - r / 170) ** 2))
+        gd.ellipse([820 - r, 250 - r, 820 + r, 250 + r], fill=(20, 120, 255, a))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
+    # logo à esquerda e criatura à direita
+    lw = 540
+    logo_im = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
+    im.alpha_composite(logo_im, (56, (500 - logo_im.height) // 2))
+    creature_path = os.path.join(OUT, 'creatures', 'chamarao_front.png')
+    if os.path.exists(creature_path):
+        sp = Image.open(creature_path).convert('RGBA')
+        sp = sp.resize((300, 300), Image.NEAREST)
+        im.alpha_composite(sp, (670, 150))
+    im.save(os.path.join(store, 'feature_1024x500.png'))
 
 
 for theme in ('grass', 'water', 'cave', 'gym'):
     battle_bg(theme).save(os.path.join(OUT, f'battle_bg_{theme}.png'))
 battle_bg('grass').save(os.path.join(OUT, 'battle_bg.png'))
+for theme in ('rival', 'leader', 'elite', 'champion', 'default'):
+    vs_background(theme).save(os.path.join(OUT, f'vs_bg_{theme}.png'))
 title_bg().save(os.path.join(OUT, 'title_bg.png'))
 
 # logo e icone do app: usam a arte GPMON original quando disponivel.
@@ -766,6 +1171,8 @@ if os.path.exists(brand_path):
     icon = app_icon(brand)
     icon.save(os.path.join(OUT, 'icon.png'))
     write_android_icons(icon, icon_banner(brand))
+    write_android_splash(banner)
+    write_store_assets(icon, banner)
 else:
     ic = Image.new('RGBA', (64, 64), rgba('#0A1730'))
     d = ImageDraw.Draw(ic)

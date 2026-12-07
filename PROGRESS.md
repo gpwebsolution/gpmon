@@ -1,7 +1,659 @@
 # GPMON — Progresso
 
-> **Próxima: F14-T4** — tela "VS treinador" com sprite grande e nome,
-> mantendo a transição de batalha e o viewport imersivo.
+> **Próxima: F23-T5** — validar em dispositivo real (MIUI/Xiaomi, áudio, toque).
+> F24-T1/T2/T3/T4 (Pokébolas, medicina, dinheiro e sortimento) concluídas como
+> adiantamento; F24-T5+ e F25 seguem na fila.
+> Lacunas vs. Pokémon Red documentadas na seção 2.3 e nas Fases 24/25 do
+> `PLANO_MESTRE.md`.
+
+## F23 — T5: ajuste mobile (Poco X4 5G Pro) (parcial)
+
+- **O que fez**: a câmera do mundo deixou de usar resolução fixa 160×144 e agora
+  usa `visibleGameSize`: em retrato mantém 160 colunas e revela mais altura; em
+  paisagem mantém 144 linhas e revela mais largura, preenchendo o espaço do jogo
+  sem tarjas. O `Shell` deixa o mundo ocupar toda a área acima do deck (antes ele
+  ficava com só ~40% da tela). O deck subiu de 30%/260 dp para 40% (240–420 dp);
+  `MobileDeck` dimensiona D-Pad/A/B pela largura/altura e coloca START/SELECT
+  acima, sem o `FittedBox` que encolhia tudo. README e `docs/MANUAL_TEST.md`
+  descrevem o layout e a rotação.
+- **Teste**: `test/touch_controls_test.dart` (2) e `test/world_viewport_test.dart`
+  (1); suíte completa **333 testes**; `flutter analyze` limpo. APK/AAB release
+  recompilados com o ajuste.
+- **Pendência**: validar no Poco a instalação, áudio, toque, rotação e saves;
+  o restante do checklist da F23-T5 segue aberto.
+
+## F23 — T4: splash, ícones e orientação (concluída)
+
+- **O que fez**: auditou a arte Android da F20-T6 (ícone adaptativo/redondo,
+  monochrome, splash por densidade e tema Android 12+) e adicionou testes de
+  regressão para o splash `values-v31`/`values-night-v31`, o logo centralizado
+  nos `launch_background` e o manifest sem `android:screenOrientation`, com
+  `orientation`/`screenSize` no `configChanges`. `docs/RELEASE_ANDROID.md`
+  documenta splash, ícones e suporte a retrato/paisagem.
+- **Teste**: `flutter test test/android_assets_test.dart` → 6 verdes; suíte
+  completa **332 testes**; `flutter analyze` limpo.
+- **Pendência**: validação em aparelho real fica na F23-T5.
+
+## F23 — T3: AAB e sideload (concluída)
+
+- **O que fez**: gerou o AAB de release assinado com o mesmo keystore do APK
+  (`build/app/outputs/bundle/release/app-release.aab`, 57,7 MB). Novo
+  `docs/RELEASE_ANDROID.md` documenta build APK/AAB, verificação de versão e
+  assinatura, sideload via `adb`/arquivo, restrições MIUI/Xiaomi, upload no Play
+  Console com Play App Signing e checklist de release; README aponta para ele.
+- **Teste**: `jarsigner -verify -certs` → `jar verified`; `keytool -printcert`
+  mostra `CN=GPMON, O=GP Web Solution` e validade até 2054; `aapt2` confirma
+  `versionCode=1`/`versionName=1.0.0` no APK.
+- **Pendência**: teste em dispositivo real (instalação/áudio/toque) fica na
+  F23-T5; splash/ícones/orientação na F23-T4.
+
+## F23 — T2: versionamento e changelog (concluída)
+
+- **O que fez**: manteve a versão canônica `1.0.0+1` no `pubspec.yaml` (o `+1`
+  vira `versionCode` e `1.0.0` vira `versionName` no APK) e criou `CHANGELOG.md`
+  no formato Keep a Changelog com as notas da versão 1.0.0. README ganhou a
+  política de versionamento (minor/patch e incremento obrigatório do build) e
+  novo `test/version_test.dart` protege a sincronia entre pubspec, changelog e
+  Gradle.
+- **Teste**: `flutter test test/version_test.dart` → 2 verdes; suíte completa
+  **330 testes**; `flutter analyze` limpo. `aapt2 dump badging` confirma
+  `versionCode='1'` e `versionName='1.0.0'` no APK release.
+- **Pendência**: nenhuma; AAB/Play Store seguem na F23-T3.
+
+## F23 — T1: build debug e release assinado (concluída)
+
+- **O que fez**: gerou keystore PKCS12 local (`android/gpmon-release.jks`, 4096
+  bits, alias `gpmon`) e `android/key.properties`, ambos ignorados pelo git.
+  `android/app/build.gradle.kts` passou a ler o keystore e assinar o release com
+  ele, com fallback para as chaves de debug quando o arquivo não existe. README
+  documenta criação do keystore, `JAVA_HOME` e verificação com `apksigner`.
+- **Build**: `flutter build apk --debug` → `app-debug.apk`;
+  `flutter build apk --release` → `app-release.apk` (62,6 MB).
+- **Teste**: `apksigner verify --print-certs` confirma no release
+  `CN=GPMON, O=GP Web Solution` (SHA-256 `4204…52a6e`); debug continua com
+  `CN=Android Debug`.
+- **Pendência**: nenhuma; AAB/Play Store seguem na F23-T3.
+
+## F22 — T5: golden tests de HUD/telas (concluída)
+
+- **O que fez**: novo `test/golden_screens_test.dart` renderiza em 160x144 e
+  compara três goldens: HUD de batalha (`hud.png`), tela de título
+  (`title_screen.png`) e lista de criaturas da pausa (`party.png`). O teste
+  carrega `Data`, `Maps`, `FxAtlas`, a fonte bitmap e a PixelifySans, pré-cacheia
+  as imagens assíncronas e usa `Random(7)` nas criaturas para HP determinístico.
+- **Teste**: `flutter test test/golden_screens_test.dart` → 3 verdes; suíte
+  completa **328 testes**; `flutter analyze` limpo.
+- **Pendência**: nenhuma; próxima é F23-T1 (build debug/release assinado).
+
+## F22 — T4: profile de memória/CPU (concluída)
+
+- **O que fez**: novo `MapRenderCache` pré-computa, por mapa, os `Rect` de
+  origem/destino dos tiles, quais águas encostam em terra, as posições de
+  placas/sinais, os gatilhos de placa e o clima. O laço do mundo reutiliza um
+  buffer de atores e um comparador estático, `Paint`s fixos para sombra, tint,
+  fade e flash, e não reconstrói mais o `Set` de sinais nem reconsulta o clima a
+  cada frame. `FxSprite.frameRect` e `SpriteSheet.drawFrame` guardam os
+  retângulos por frame; a câmera muta o `Vector2` existente em vez de alocar um
+  novo. A chuva usa `Paint`s estáticos e um `Float32List` reaproveitado com
+  `drawRawPoints` (um comando por frame em vez de 48 `Offset`s + `drawLine`).
+- **Teste**: novo `test/render_cache_test.dart` valida identidade dos `Rect` e
+  caches de costa/placas/sinais/clima em todos os mapas reais;
+  `fx_atlas_test` confirma a reutilização dos retângulos de frame. Suíte
+  completa **325 testes**; `flutter analyze` limpo.
+- **Pendência**: nenhuma; goldens adicionados em F22-T5.
+
+## F22 — T3: testes de input START/SELECT (concluída)
+
+- **O que fez**: `test/input_test.dart` passou a cobrir o caminho completo de
+  START/SELECT. Verifica o mapeamento de teclado (`P` → START, `Shift` →
+  SELECT), START abrindo a pausa sem empilhar enquanto modal, SELECT alternando
+  o som e gravando `sound` em `options`, e que nenhum dos dois é tratado como
+  direção. Os testes do `InputRouter` e do toque (`StartSelect`) continuam
+  cobrindo a prioridade da UI e os botões na tela.
+- **Teste**: `test/input_test.dart` → 8 verdes; suíte completa **321 testes**;
+  `flutter analyze` limpo.
+- **Pendência**: nenhuma; performance coberta em F22-T4.
+
+## F22 — T2: testes de encontro (concluída)
+
+- **O que fez**: novo `test/encounter_flow_test.dart` verifica o jingle/cry da
+  transição, o alerta de treinador, a BGM de batalha e de lendário, a tabela
+  rara (`rareWild`), o registro na GPDEX e o bloqueio de encontros raros antes
+  da Liga. `AudioService.init` agora aceita um `AudioBackend` para testes.
+- **Teste**: `test/encounter_flow_test.dart` → 6 verdes; suíte completa **316
+  testes**; `flutter analyze` limpo.
+- **Pendência**: nenhuma; input START/SELECT coberto em F22-T3.
+
+## F22 — T1: teste de fluxo crítico (concluída)
+
+- **O que fez**: novo `test/flow_test.dart` valida o caminho casa → laboratório →
+  Rota 1 → Rota 2 → cidade → Ginásio → Liga, o bloqueio da Rota 1 sem inicial,
+  encontros/espécies válidos, os três iniciais, os líderes dos dois ginásios, a
+  captura/registro na GPDEX e a abertura da Liga com duas insígnias.
+- **Teste**: `test/flow_test.dart` → 5 verdes; suíte completa **310 testes**;
+  `flutter analyze` limpo.
+- **Pendência**: nenhuma; encontros aprofundados em F22-T2.
+
+## F21 — T5: tutorial inicial e dicas contextuais (concluída)
+
+- **O que fez**: o script `intro_home` ensina movimentação, confirmação e menu.
+  Novo `tutorial.dart` escolhe uma dica por mapa/progresso (laboratório, Esferas,
+  grama alta, cura, ginásios, Liga e caverna). Cada dica grava a flag
+  `hint:<id>` no save e aparece uma vez por 7 s em um banner não bloqueante.
+- **Teste**: novo `test/tutorial_test.dart` cobre progressão, não repetição,
+  localização PT/EN, controles no script e o banner. Suíte completa **305
+  testes** verdes; `flutter analyze` limpo.
+- **Pendência**: novas dicas podem ser adicionadas em `tutorial.dart` conforme
+  novas áreas entrarem.
+
+## F21 — T4: internacionalização PT/EN (concluída)
+
+- **O que fez**: `strings_pt.json` foi ampliado para **208 chaves** e recebeu um
+  `strings_en.json` equivalente. O loader carrega os dois locales, `GameData`
+  guarda `stringsEn` e `Data.string`/`Data.format` aplicam o idioma ativo com
+  fallback para PT. A opção **IDIOMA** (PORTUGUÊS/INGLÊS) foi adicionada ao
+  painel, persiste em `options['language']` e alterna na hora. Título, pausa,
+  loja, PC, GPDEX, Hall da Fama, HUD e menus/ações de batalha foram traduzidos.
+- **Teste**: novo `test/i18n_test.dart` cobre paridade PT/EN, fallback,
+  interpolação, ciclo/normalização do idioma e a linha IDIOMA no painel. Suíte
+  completa **298 testes** verdes; `flutter analyze` limpo.
+- **Pendência**: textos de conteúdo (diálogos, nomes, descrições e mensagens do
+  motor de batalha) continuam em PT; localizar conteúdo fica para uma fase
+  futura.
+
+## F21 — T3: acessibilidade (concluída)
+
+- **O que fez**: submenu **ACESSO** com contraste alto, fonte grande e flashes
+  reduzidos. O contraste aplica uma matriz sobre a paleta ativa; a fonte usa
+  `TextScaler` composto com a escala do sistema (validado em título, opções,
+  pausa e diálogo); a redução de flashes limita clarões, remove inversões de
+  tela e preserva tremores/partículas. As opções persistem no save.
+- **Teste**: `test/options_test.dart` cobre ciclos/valores e o submenu;
+  `test/accessibility_test.dart` cobre filtro de contraste, inversão suprimida
+  e layout com fonte grande. Suíte completa **293 testes** verdes;
+  `flutter analyze` limpo.
+- **Pendência**: i18n PT/EN fica em F21-T4.
+
+## F21 — T2: remapeamento de teclas e sensibilidade do D-Pad (concluída)
+
+- **O que fez**: novo `KeyBindings` com padrões e overrides persistidos em
+  `options['keyBindings']`, reset e rótulos legíveis. O `InputRouter` ganhou
+  auto-repeat configurável para menus (delay + intervalo), cancelado ao soltar
+  a direção ou remover a tela. O `Shell` usa os bindings dinâmicos, ignora
+  repeats do SO e respeita a captura de tecla. OPÇÕES ganhou **D-PAD**
+  (lento/normal/rápido) e **TECLAS**, com captura de tecla bruta (ESC cancela)
+  e RESTAURAR.
+- **Teste**: novo `test/key_bindings_test.dart` cobre defaults/overrides,
+  persistência, rótulos, sensibilidade e repetição; `options_test` cobre a
+  captura no painel. Suíte completa **287 testes** verdes; `flutter analyze`
+  limpo.
+- **Pendência**: i18n fica em F21-T4.
+
+## F21 — T1: tela de opções completa (concluída)
+
+- **O que fez**: novo `OptionsPanel` em tela cheia no título e na pausa, com
+  velocidade de texto (lento/médio/rápido), animações de batalha, paleta
+  GBC/GB, controles de toque, SOM e volumes de geral/música/efeitos em 8
+  passos. O controlador preserva as opções ao começar um novo jogo e mantém
+  `touchControls` sincronizado; `PaletteService.apply` envolve a tela do
+  `Shell`, aplicando o modo GB em título, mundo, batalha e menus. A caixa de
+  diálogo usa `FxTimings.textTypeDelay` (17/33/50 ms).
+- **Teste**: novo `test/options_test.dart` cobre normalização/ciclos, volume,
+  atraso do texto, setters e o painel (layout + input). Suíte completa **281
+  testes** verdes; `flutter analyze` limpo.
+- **Pendência**: i18n fica em F21-T4.
+
+## F20 — T7: sprites de NPCs e objetos de mapa (concluída)
+
+- **O que fez**: o gerador ganhou **13 paletas novas de NPC** (lojista,
+  marinheiro, minerador, explorador, guia, mãe, criança, guarda, pescador,
+  viajante, líder, elite e campeão) e duas animações de mundo: `world_plate`
+  (4 frames, solta/pressionada) e `world_sign` (3 frames com brilho). O
+  `build_maps.py` troca o sprite por identidade via `NPC_SPRITES` e marca o
+  gatilho da caverna com `visual: plate`. O mundo desenha sinais em qualquer
+  posição, itens ainda não coletados com ícone real + sombra + flutuação, e a
+  placa afunda/pisca quando o jogador está sobre ela.
+- **Teste**: novo `test/map_objects_test.dart` confere sprite de todo NPC no
+  atlas, ícone/flag de cada item de mapa, frames da placa e arte de
+  placa/sinal; `fx_atlas_test` cobre os novos sprites. Suíte completa **275
+  testes** verdes; `flutter analyze` limpo.
+- **Pendência**: idle animado de NPCs e transições de menu ficam para F25-T3.
+
+## F20 — T6: ícone, splash e arte da loja Android (concluída)
+
+- **O que fez**: `tools/generate_assets.py` passou a gerar a camada
+  **monochrome** do ícone adaptativo (mdpi→xxxhdpi), um **splash logo**
+  transparente próprio (200 dp em mdpi até 800 px em xxxhdpi),
+  `assets/store/icon_512.png` e `assets/store/feature_1024x500.png` (logo +
+  criatura sobre gradiente). O manifest ganhou `roundIcon`; os XMLs
+  `mipmap-anydpi-v26`/`v33` cobrem ícone normal e redondo, com monochrome no
+  Android 13+; `launch_background` usa `@drawable/splash_logo`, centralizado em
+  retrato e paisagem.
+- **Teste**: novo `test/android_assets_test.dart` valida tamanhos dos assets da
+  loja, splash nas 5 densidades, monochrome, XML redondo e referência ao splash.
+  Suíte completa **271 testes** verdes; `flutter analyze` limpo.
+- **Pendência**: assinatura de release e AAB/Play Store ficam na F23-T3.
+
+## F20 — T5: sprites de criaturas com sombra e idle (concluída)
+
+- **O que fez**: novo `CreatureSprite` desenha uma sombra elíptica padronizada
+  sob a criatura e alterna o idle em **2 frames** (base e respiração de −1 px)
+  com `FrameClock` + `ValueNotifier`; a árvore só é reconstruída quando a fase
+  muda (a cada `FxTimings.idleStep` = 45 frames), sem alocação por frame. O
+  `PixelImage` continua aplicando a paleta shiny. O widget entrou na batalha,
+  na ficha da GPDex e no resumo da pausa.
+- **Teste**: novo `test/creature_sprite_test.dart` valida a alternância 0/1 do
+  idle, os **100 PNGs** frente/costas em 32×32 e a presença do contorno padrão
+  `#1b241a`, além do widget com sombra sem exceções. Suíte completa
+  **267 testes** verdes; `flutter analyze` limpo.
+- **Pendência**: a arte ainda reutiliza a base por tipo (fogo/água/grama etc.);
+  silhuetas exclusivas por criatura ficam para uma revisão de arte futura.
+
+## F20 — T4: batalha com bioma + fase do dia + clima (concluída)
+
+- **O que fez**: `Battle` ganhou `battleWeather` e `battleDayPhase`, definidos
+  no início da batalha a partir do mapa (`weatherForMap`) e do tempo de jogo
+  (`dayPhaseForSeconds`). A `BattleViewport` recebe clima/fase e a cena usa
+  `BattleClimateOverlay`, uma camada animada por `FrameClock` que aplica
+  `dayTint` (amanhecer/dia/entardecer/noite) e `drawWeather` (chuva/neve), a
+  mesma função do mapa. O clima também aparece nas margens do viewport
+  imersivo. Os fundos por bioma (grama/água/caverna/ginásio) continuam válidos
+  e agora combinam com o horário e o clima da rota.
+- **Teste**: `test/battle_viewport_test.dart` cobre os parsers de clima/fase,
+  fallbacks e uma batalha noturna com neve sem exceções. Suíte completa
+  **264 testes** verdes; `flutter analyze` limpo.
+- **Pendência**: assinatura de release e AAB/Play Store ficam na F23-T3.
+
+## F20 — T3: retratos e telas de VS completas (concluída)
+
+- **O que fez**: `tools/generate_assets.py` gera **5 fundos de VS 160×144**
+  (`vs_bg_rival`, `vs_bg_leader`, `vs_bg_elite`, `vs_bg_champion`,
+  `vs_bg_default`) com gradiente, faixa diagonal, linhas de velocidade,
+  aura/emblema atrás do retrato e palco. `trainerVsBackdrop(sprite)` e
+  `trainerVsLabel(sprite)` classificam rival/líder/Elite/Campeão pelo sprite.
+  A `TrainerVsBar` agora mostra o fundo próprio, um "VS" grande, o retrato
+  ampliado de **96×96** e um painel inferior com classe + nome, mantendo a
+  animação de entrada (`reveal`, `dx`, `dy`, opacidade).
+- **Teste**: `test/trainer_vs_test.dart` valida fundo/rótulo por tipo, retrato
+  de 96 px, painel/nome e revelação zero. Suíte completa **262 testes** verdes;
+  `flutter analyze` limpo.
+- **Pendência**: os retratos ainda são o sprite 56×56 ampliado; arte exclusiva
+  por personagem fica para uma revisão futura de arte.
+
+## F20 — T2: ícones de item, Esfera, TM e insígnia (concluída)
+
+- **O que fez**: `tools/generate_assets.py` passou a gerar **32 ícones 16×16** em
+  `assets/images/items/<id>.png` — poções/medicina, status, revive, as 4
+  Esferas, as 3 pedras, a chave e as 11 TMs — e **8 insígnias** em
+  `assets/images/badges/badge_<i>.png`. `Item.iconAsset`, `badgeNames` e
+  `badgeIconAsset(i)` centralizam os caminhos. A MOCHILA da pausa virou uma
+  lista real de itens (ícone, quantidade, descrição e rolagem; TMs abrem o
+  seletor de ensino e Poção pode ser usada fora da batalha). A loja mostra o
+  ícone na lista, quantidade, confirmação e resultado; a mochila da batalha
+  mostra o ícone do item selecionado; o diálogo de recompensa no mapa exibe o
+  ícone do item; a pausa e os slots do CONTINUAR mostram as insígnias
+  conquistadas.
+- **Teste**: novo `test/item_icons_test.dart` valida os 32 ícones no bundle,
+  os 8 das insígnias, exclusividade dos caminhos, categorias principais e a
+  contagem de insígnias do save (bitmask em `SaveSlotInfo`).
+  Suíte completa **261 testes** verdes; `flutter analyze` limpo.
+- **Pendência**: o PC guarda criaturas (não itens), então os ícones de item não
+  têm onde aparecer nele; a loja da Liga e os itens de campo seguem em
+  F24-T6.
+
+## F20 — T1: tileset com biomas, transições e sombras (concluída)
+
+- **O que fez**: o tileset passou de **17 para 39 tiles**. `tools/tileset.py`
+  virou a fonte única dos índices; entraram `sand` (areia), `cave`/`cave_wall`
+  (caverna), `wood` (piso de interior), `shore` (costa areia/água) e `shadow`
+  (sombra translúcida), além de 16 variantes `path_edge_*`. O
+  `tools/build_maps.py` escolhe a variante do caminho por uma máscara N/S/W/E
+  dos vizinhos, calcula e emite a nova camada `shadow` (árvores e telhados
+  projetam sombra no piso abaixo) e passou a usar areia na Cidade Porto/Rota 3,
+  caverna nas cavernas e madeira nos interiores. O loader/mapa expõem
+  `tileCount` e `shadowAt`; o mundo desenha a sombra antes dos atores.
+- **Teste**: novo `test/tileset_test.dart` (4 casos) cobre índices, pisos por
+  mapa, transição de caminho e sombras; `test/data_test.dart` agora deriva o
+  range de `map.tileCount` em vez de `stairsTile`. Suíte completa **257 testes**
+  verdes; `flutter analyze` limpo.
+- **Pendência**: os tiles novos são arte procedural simples; falta revisar em
+  dispositivo real e evoluir para autotiles de canto/curva (F20-T1 pode ser
+  revisada numa futura melhoria de autotiles).
+
+## F24 — T4: sortimento progressivo e compra em lote (concluída)
+
+- **O que fez**: `ShopEntry` ganhou `minBadges` e `flag`; `ShopLogic`
+  (`availableEntries`) filtra o sortimento pelo número de insígnias e a loja só
+  lista o que está liberado (comprar item bloqueado falha). Vila libera a Grande
+  Esfera com 1 insígnia; a Loja de TMs libera TMs 6–11 + Hiper Poção/Restaurador
+  com 1; Porto libera Ultra/Hiper/Revive com 1 e Poção Máxima/Restaurador
+  Total/Revive Máximo/Pedra d'Água com 2. A quantidade já aceitava ↑↓ ±1 e
+  ←→ ±10; **SELECT** agora define o máximo (vender/comprar tudo), mantendo o
+  teto de 99 e a confirmação.
+- **Teste**: `test/shop_logic_test.dart` cobre o crescimento do sortimento da
+  Vila (1 insígnia) e os itens finais do Porto (2 insígnias). Suíte completa
+  **252 testes** verdes; `flutter analyze` limpo.
+- **Pendência**: loja exclusiva da Liga precisa de NPC/mapa novo (extensão da F24-T4).
+
+## F24 — T3: dinheiro no HUD e economia de treinadores (concluída)
+
+- **O que fez**: `GameState.maxMoney = 999999` com `addMoney` limitando teto e
+  piso; o load de save também corta valores acima do teto. O saldo `¥` passou a
+  aparecer na pausa, no cabeçalho da MOCHILA e em cada slot do CONTINUAR
+  (`SaveSlotInfo.money`). Ao vencer um treinador, o jogo mostra
+  `Você recebeu ¥N!` antes das falas do NPC; a primeira insígnia de cada líder
+  soma +¥500 e aparece na mensagem. O Campeão mantém o diálogo de final sem
+  sobrescrever o `onDone`.
+- **Teste**: teto/piso de dinheiro, save acima do teto limitado ao carregar e
+  `money` persistido no slot. Suíte completa **250 testes** verdes;
+  `flutter analyze` limpo.
+- **Pendência**: SFX de moeda e flash no valor ficaram na F24-T5; sortimento
+  progressivo na F24-T4.
+
+## F24 — T2: itens de cura, status e revive (concluída)
+
+- **O que fez**: `items.json` ganhou 11 itens — Hiper Poção (200), Poção Máxima
+  (HP cheio), Restaurador Total (HP + status), Antídoto, Cura Paralisia,
+  Despertar, Cura Queimadura, Cura Gelo, Restaurador (todos os status), Revive
+  (metade do HP) e Revive Máximo (cheio). `Battle.useMedicine(idx, itemId)`
+  interpreta `effect.kind` = `heal` (`amount`/`cureStatus`), `status`
+  (`cures`/`curesAll`) e `revive` (`fraction`), consome o item só quando há
+  efeito e passa o turno; `usePotion` virou atalho para ele. A MOCHILA da
+  batalha passou a listar toda medicina possuída (não só poções) e o seletor de
+  alvo aceita criaturas desmaiadas para revive. Vila vende Antídoto/Cura
+  Paralisia; Porto vende Hiper Poção/Restaurador/Revive.
+- **Teste**: novo `test/medicine_test.dart` com 7 casos (status certo/errado,
+  revive metade/cheio, Poção Máxima, Hiper Poção, Restaurador Total e poção que
+  não revive). Suíte completa **248 testes** verdes; `flutter analyze` limpo.
+- **Pendência**: itens de campo (Repelente, Corda de Fuga, Doce Raro) ficaram na
+  F24-T6; usar essas medicines fora da batalha fica para a F26 (menus/save).
+
+## F24 — T1: múltiplos tipos de Esfera (concluída)
+
+- **O que fez**: entraram `ball_great` (Grande Esfera, ¥600, `ballFactor` 8),
+  `ball_ultra` (Ultra Esfera, ¥1200, fator 6) e `ball_master` (Esfera Mestra,
+  fator 1 + `guaranteed`, não comprável). A Esfera básica ganhou `ballFactor`
+  12 e `Battle.useBall([ballId])` usa o divisor do item na fórmula Gen 1
+  (Mestra captura sempre), expõe `ballUsed` e consome o item correto. A loja da
+  Vila passou a vender a Grande Esfera e a Loja Porto vende Grande + Ultra. Na
+  batalha, a MOCHILA virou uma lista dinâmica (poções de cura + todas as
+  esferas possuídas + VOLTAR) com janela de 4 linhas e cursor; `usePotion`
+  aceita o item e usa o `amount` do JSON. A arte de arremesso escolhe
+  `sphere_great`/`sphere_ultra`/`sphere_master`; `generate_battle_fx.py` ganhou
+  as 3 paletas novas (22 imagens/203 sprites no atlas).
+- **Teste**: `test/battle_engine_test.dart` cobre Mestra garantida e consumida,
+  esfera especial aplicando fator/arte e poção usando o `amount` do item. Suíte
+  completa **241 testes** verdes; `flutter analyze` limpo.
+- **Pendência**: Esfera Mestra como recompensa de mapa fica na F24-T4;
+  os ícones por esfera foram feitos na F20-T2.
+
+## F20 — T0: auditoria de lacunas vs. Pokémon Red (documentação)
+
+- **O que fez**: auditoria do catálogo (`items.json`, `shops.json`, `lib/`) contra
+  o Pokémon Red. Confirmado que **dinheiro e loja já existem**: `GameState.money`
+  (inicial 3000), recompensa por treinador
+  (`nível × moneyBonus`), `giveMoney` em scripts, `ShopLogic` com comprar/vender,
+  quantidade, falta de dinheiro, item-chave não vendável e venda pela metade, e
+  `¥` exibido na loja (sem teto máximo explícito). Registrado o que faltava: só
+  **uma Esfera** (`ball`, rate 255; resolvido na F24-T1), apenas 2 poções e 3 pedras (medicina resolvida na F24-T2), sem
+  Revive/status, sem ícones por item (só
+  `potion.png`/`ball.png` na mochila), sem saldo na pausa e sem SFX de moeda.
+  Documentadas também as lacunas de **imagens** (tileset, retratos, ícones,
+  fundo por clima, idle, objetos de mapa) e de **áudio/animações** (moeda, uso de
+  item, insígnia, GPDex, reverb/camadas). Nada foi implementado nesta tarefa.
+- **Teste**: só documentação; nenhuma mudança de código/asset. `PLANO_MESTRE.md`
+  ganhou a seção **2.3** (tabela de lacunas), a Fase 20 foi ampliada e entraram
+  as **Fases 24 (economia/lojas/Pokébolas), 25 (áudio/animações) e 26
+  (menus/save)**; retrato atual e matriz de referência sincronizados (50
+  espécies, 80 golpes, 22 mapas, 12 treinadores, 136 entradas/147 WAVs, 238
+  testes).
+- **Pendência**: nenhuma; próxima continua F20-T1 (tileset). F24/F25 ficam na
+  fila após a arte.
+
+## F19 — T5: Expansão de espécies, golpes e itens (concluída)
+
+- **O que fez**: o catálogo passou de 22 para **50 espécies** (+28) e de 45
+  para **80 golpes** (+35). Entraram linhas de inseto, psíquico, fantasma,
+  lutador e veneno, novas linhas de voador/pedra/terra/gelo e cinco espécies
+  isoladas. Foram adicionadas as TMs `tm09` (Ferroada), `tm10` (Onda Mental) e
+  `tm11` (Golpe Marcial), com itens e entrada na loja `tm`; sprites e cries
+  para todas as espécies; encontros nas Rotas 1–3, Rota Marítima, Caverna
+  Costeira e tabelas raras. `tools/generate_audio.py` ganhou formas de áudio
+  para bug/psychic/ghost/fighting/poison e `tools/generate_assets.py` recebeu as
+  28 criaturas.
+- **Teste**: novo `test/area19_t5_test.dart` cobre sprites/cries, efeitos dos
+  golpes, TMs na loja e presença em encontros/evoluções; `content_t5_test`
+  subiu para 50 espécies/80 golpes/11 TMs/18 itens; `rare_encounter_test`
+  passou a aceitar 8+ espécies raras. Áudio em 136 entradas/147 WAVs
+  (~6,94 MB, abaixo do limite de 7 MB). `flutter analyze` limpo;
+  **238 testes** verdes.
+- **Pendência**: nenhuma; FASE 19 concluída. Próxima é F20-T1 (tileset).
+
+## F19 — T4: NPCs com scripts, itens escondidos e placas (concluída)
+
+- **O que fez**: `tools/build_maps.py` passou a emitir objetos `item` (com
+  `itemId`, `count`, `flag` e `script` opcional). Foram espalhados oito itens
+  escondidos com flag única: Poção na casa e na vila, Esfera nas Rotas 1 e 3,
+  Super Poção nas Rotas 2 e Marítima, Pedra da Folha na Caverna Costeira e
+  TM03 no Fundo da Caverna. Entraram NPCs com scripts (`npc_menino` na Cidade
+  Porto, `npc_cliente_porto` na Loja Porto, `npc_marujo` na Rota Marítima e
+  `npc_minerador` na Caverna Costeira) e a placa `sign_deep` no Fundo da
+  Caverna.
+- **Teste**: novo `test/area19_t4_test.dart` cobre itens em tiles acessíveis,
+  ids válidos, flags únicas, NPCs com scripts carregados e a placa com script.
+  `flutter analyze` limpo; **234 testes** verdes.
+- **Pendência**: nenhuma; próxima é F19-T5 (espécies, golpes e itens).
+
+## F19 — T3: Cavernas, água (Surf) e puzzle simples (concluída)
+
+- **O que fez**: a flag `surf` (ensinada pelo Pescador na Casa do Pescador)
+  libera andar sobre a água e ativa encontros aquáticos; o jogador também passa
+  a usar o sprite de Surf quando está sobre água. Entraram os mapas `sea_route`
+  (Rota Marítima, chuva e encontros de água), `cave1` (Caverna Costeira, com
+  encontros em toda a área) e `cave1_deep` (Fundo da Caverna), ligados por warps
+  e por uma placa de pressão que abre a passagem com a flag `cave_open`.
+  `tools/build_maps.py` agora emite objetos `trigger` (com `script`/`onceFlag`);
+  no fundo da caverna o Explorador entrega uma `water_stone` uma única vez
+  (flag `cave_reward`). Scripts novos: `sign_sea`, `sign_cave`, `cave_plate` e
+  `cave_reward`; `npc_pescador` foi estendido para conceder Surf.
+- **Teste**: novo `test/cave_surf_test.dart` cobre o helper de água/encontros,
+  as conexões `town3`↔`sea_route`↔`cave1`↔`cave1_deep`, o bloqueio por
+  `cave_open` e as recompensas únicas; `data_test` agora espera 22 mapas.
+  `flutter analyze` limpo; **230 testes** verdes.
+- **Pendência**: nenhuma; próxima é F19-T4 (NPCs com scripts, itens escondidos e
+  placas).
+
+## F19 — T2: Rota 3, Cidade Porto e interiores com portas visíveis (concluída)
+
+- **O que fez**: novos mapas `route3` (liga a Cidade Brisa à Cidade Porto),
+  `town3` (Cidade Porto) e dois interiores — `store` (Loja Porto) e
+  `house_porto` (Casa do Pescador) —, com portal visível no prédio externo e no
+  interior. `tools/build_maps.py` abriu a borda oeste de `town2` e montou os
+  prédios (telhado/parede/porta), passagens e cenário. Também entraram o
+  treinador `tino` (Pescador, sprite `trainer_class_sailor`), a loja `porto`
+  (poções, esferas e Pedra da Água), os encontros `route3`/`rare_route3` e os
+  scripts `npc_tino`, `npc_pescador`, `npc_marinheiro`, `sign_route3` e
+  `sign_town3`.
+- **Teste**: novo `test/area19_test.dart` cobre ligações, portas visíveis nos
+  dois lados, warps simétricos, treinador/loja/encontros e scripts. `data_test`
+  agora espera 19 mapas e `rare_encounter_test` inclui `rare_route3`.
+  `flutter analyze` limpo; **225 testes** verdes.
+- **Pendência**: nenhuma; próxima é F19-T4 (NPCs, itens escondidos e placas).
+
+## F19 — T1: tile de escada dedicado (concluída)
+
+- **O que fez**: novo tile `stairs` (índice 16 em `tiles.png`, que passou de 256
+  para 272 px) com arte própria de degraus, animação `world_stairs` (3 frames) e
+  helpers `stairsTile`/`stairsAt` em `world_game.dart`. `tools/build_maps.py`
+  mapeia `X`→16 e usa escada em `(6,5)` no quarto e na casa, mantendo a porta
+  externa da casa em `(3,6)`; o metadata do tileset agora é calculado por
+  `len(TILE)` e o loader valida os tiles 0–16.
+- **Teste**: `data_test` aceita tiles 0–16 e confere a escada nas duas salas (com
+  a porta externa ainda em 7); `world_anim_test` cobre `stairsAt`;
+  `fx_atlas_test` exige `world_stairs`. `flutter analyze` limpo; **222 testes**
+  verdes; assets regenerados por `generate_assets.py`, `generate_battle_fx.py`
+  e `build_maps.py`.
+- **Pendência**: nenhuma; próxima é F19-T2 (mais rotas/cidades e interiores).
+
+## F18 — T5: jingle de encontro e de criatura rara (concluída)
+
+- **O que fez**: novo `jingle_rare` (arpejo de D maior mais longo, acorde final
+  com brilho) e `EncounterKind.rare` com transição de 1,25 s e flash dourado.
+  `encounterKindForWild(battleBg, rare: true)` devolve `rare`; `startWild` passa
+  `rare: rareWild || legendary`, então encontros raros e lendários usam a
+  fanfarra própria, enquanto o encontro comum continua em `jingle_encounter`.
+- **Teste**: `encounter_transition_test` cobre `rare` (jingle/flash/duração
+  distintos) e `audio_contract_test` exige `jingle_encounter` e `jingle_rare`.
+  `flutter analyze` limpo; **221 testes** verdes; áudio em 108 entradas/119 WAVs
+  (~6,80 MB).
+- **Pendência**: nenhuma; próxima é F19-T1 (tile de escada dedicado).
+
+## F18 — T4: SFX de UI completos (concluída)
+
+- **O que fez**: `sfx_save` novo (confirmação ascendente + clique) e
+  `sfx_cancel` virou descendente (900→620 Hz). Toda a UI passou a usar as cinco
+  categorias: navegação → `sfx_cursor`, confirmar/A → `sfx_select`, voltar/B →
+  `sfx_cancel`, inválido → `sfx_menu_error` e salvar → `sfx_save` (com erro
+  usando `sfx_menu_error`). O som legado `sfx_move` deixou de ser usado na UI.
+- **Teste**: `test/audio_contract_test.dart` exige os cinco ids no manifesto e
+  confere que `lib/ui` referencia cada um e não usa mais `sfx_move`.
+  `flutter analyze` limpo; **219 testes** verdes; áudio em 107 entradas/118 WAVs
+  (~6,75 MB).
+- **Pendência**: nenhuma; próxima é F18-T5 (jingle de encontro/raro).
+
+## F18 — T3: mixagem, ducking e fade de área (concluída)
+
+- **O que fez**: novo enum `MixGroup` (`bgm`/`jingle`/`sfx`/`cry`/`ambient`) com
+  ganho fixo de loudness aplicado em toda reprodução: cry 1,08×, jingle 0,90×,
+  SFX/BGM 1,00× e ambiência 0,35× (substitui a antiga `_ambientMix`). O ducking
+  passou a usar o ganho do grupo de BGM no cálculo de profundidade/restauração.
+  `playMap` agora faz **fade de área**: fade-out de um terço do fade antes de
+  trocar de trilha e fade-in de 260 ms na nova; `playBgm` ganhou o parâmetro
+  `crossfade` e `RpgGame._loadMap` passou a usar `playMap` (mesma trilha não
+  reinicia).
+- **Teste**: `test/audio_service_test.dart` cobre a ordem de loudness dos grupos
+  (cry > SFX > jingle > ambiente), o fade-out/fade-in na troca de área, o no-op
+  na mesma trilha e o `playBgm` comum sem fade-out. `flutter analyze` limpo;
+  **218 testes** verdes.
+- **Pendência**: nenhuma; próxima é F18-T4 (SFX de UI).
+
+## F18 — T2: cries por espécie e estágio (concluída)
+
+- **O que fez**: `tools/generate_audio.py` passou a montar cada cry com uma
+  **forma por tipo** (`TYPE_FORMS`: onda, formante e ruído próprios para fogo,
+  água, grama, elétrico, pedra, terra, normal, voador, gelo e dragão), além de
+  uma **camada de formante** que ganha corpo nos estágios finais. O estágio é
+  derivado da linha evolutiva (`evolution_stages`, profundidade 0–2) e inclina
+  pitch (`1,06×/1,00×/0,94×`) e duração (`0,92×/1,00×/1,10×`); lendários sem
+  linha soam como forma final. O manifesto de cada cry ganhou `stage` e `form`.
+- **Teste**: novo caso em `test/audio_contract_test.dart` confere estágio/forma
+  de todas as 22 espécies, exige ≥4 timbres distintos, cries byte a byte únicos
+  e duração crescente por estágio em cada família. `flutter analyze` limpo;
+  **215 testes** verdes; áudio em 106 entradas/117 WAVs (~6,74 MB).
+- **Pendência**: nenhuma; próxima é F18-T3 (mixagem/loudness).
+
+## F18 — T1: mais trilhas por área (concluída)
+
+- **O que fez**: `tools/generate_audio.py` ganhou cinco trilhas novas —
+  `bgm_city`, `bgm_forest`, `bgm_cave`, `bgm_league` e `bgm_legendary` —, cada
+  uma com intro+loop, padrões/andamentos próprios e a mesma saída 22050 Hz mono
+  8-bit; `bgm_route` e `bgm_battle` foram removidas e o script apaga os WAVs
+  antigos. O manifesto passou a listar as novas entradas. `build_maps.py` mapeia
+  as áreas (Vila/Cidade Brisa → cidade, Rota 1/Rota 2 → floresta, Liga/Elites →
+  liga, Sala do Campeão → caverna), e a batalha selvagem usa `bgm_legendary`
+  quando o inimigo tem `rarity == legendary`.
+- **Teste**: `test/audio_contract_test.dart` exige os novos ids de BGM;
+  `test/map_warps_test.dart` confere que todo mapa referencia uma trilha
+  existente no manifesto (com asset presente). `flutter analyze` limpo;
+  **214 testes** verdes; áudio em 106 entradas/117 WAVs (~6,73 MB, sob o teto de
+  7 MB).
+- **Pendência**: nenhuma; próxima é F18-T2 (cries por espécie/estágio).
+
+## F17 — T5: ciclo dia/noite e clima afetando encontros (concluída)
+
+- **O que fez**: novo `lib/game/world/day_cycle.dart` com fases amanhecer/dia/
+  crepúsculo/noite (1 minuto real = 1 hora, começando 08:00), paleta de tinta
+  por fase e multiplicadores de encontro. `GameController.tickPlayTime(dt)`
+  acumula `state.playTimeSeconds`, chamado pelo `RpgGame.update`; o mundo pinta
+  a fase sobre a cena e a checagem de encontro combina fase + clima (noite
+  1,30×, crepúsculo 1,15×, amanhecer 1,10×; chuva 1,15×, neve 1,10×), com
+  clamp em 0–255.
+- **Teste**: `test/day_cycle_test.dart` cobre hora/fases nas fronteiras,
+  multiplicadores, taxa clampada, alfa da paleta e acúmulo de tempo no
+  controller. `flutter analyze` limpo; **213 testes** verdes.
+- **Pendência**: FASE 17 concluída; próxima é F18-T1 (mais trilhas).
+
+## F17 — T4: animações de mundo (concluída)
+
+- **O que fez**: novo `lib/game/world/weather.dart` com `weatherForMap` (lê o
+  campo `weather` do mapa e cai em chuva para biomas de água) e desenho
+  determinístico de chuva/neve por `_time` (48 gotas / 36 flocos + tinta), sem
+  timers ou aleatório. `tools/build_maps.py` exporta `weather` e marca Rota 1
+  como neve e Rota 2 como chuva; portas mostram o frame aberto quando o jogador
+  está sobre o tile e a água continua em `world_water`/`world_coast`.
+  Escadas dedicadas ficam para F19-T1 (hoje usam porta/warp).
+- **Teste**: `test/weather_test.dart` cobre clima explícito e fallback por
+  bioma, contagem de partículas, fase/posição determinística dentro da área e
+  `drawWeather` sem exceção. `flutter analyze` limpo; **208 testes** verdes.
+- **Pendência**: nenhuma; próxima é F17-T5 (clima/ciclo dia-noite).
+
+## F17 — T3: status/atributo/recall/send-out refinadas (concluída)
+
+- **O que fez**: novo `lib/ui/battle/status_fx.dart` com `statusFxFor` (sprite,
+  cor, contagem e movimento por condição) e `StatusFxPainter` — veneno sobe,
+  queimadura vira brasas, paralisia faisca, sono orbita e gelo cai — usado na
+  aplicação, no tick e no bloqueio de status (com flash/tint/zoom curtos).
+  `StatFxPainter` ganhou segunda onda de setas + anel de pulso, e a animação
+  passou a `FxTimings.statChange` (24) com flash/zoom. Recall agora desenha
+  `RecallFxPainter` (feixe vermelho encolhendo + faíscas convergindo) e fecha
+  com burst; o envio usa `SpawnFxPainter` (anel + faíscas) durante a
+  materialização, com zoom de câmera.
+- **Teste**: `test/status_fx_test.dart` confere perfil único/sprite válido por
+  status, movimentos coerentes e que status/recall/spawn/stat desenham sem
+  exceção. `flutter analyze` limpo; **203 testes** verdes.
+- **Pendência**: nenhuma; próxima é F17-T4 (animações de mundo).
+
+## F17 — T2: golpes com câmera e mais frames (concluída)
+
+- **O que fez**: `FxLayerController` ganhou `zoom(amount, frames)` e
+  `pan(dx, dy, frames)`, com getters `cameraScale`/`cameraOffset`; o `FxLayer`
+  aplica a escala centralizada e soma o deslocamento ao shake em pixels de tela.
+  `BattleOverlay` dispara a câmera no frame de impacto (`anim.impactAt`) de cada
+  golpe: zoom proporcional à força (maior em golpes fortes) e pan/parallax na
+  direção do alvo; golpes em si mesmo só aproximam. As animações de
+  `move_anims.json` foram alongadas em ~25% (23–69 frames), reescalando os
+  átomos com tempo explícito para manter o mesmo ritmo relativo.
+- **Teste**: `test/fx_camera_test.dart` cobre zoom no meio/fim, pan com
+  ease-out/expiração, multiplicação de zooms simultâneos e convivência com o
+  shake. `flutter analyze` limpo; **199 testes** verdes.
+- **Pendência**: nenhuma; próxima é F17-T3 (animações de status/recall).
+
+## F17 — T1: transições de batalha por contexto (concluída)
+
+- **O que fez**: novo `lib/game/encounter_transition.dart` classifica o encontro
+  pelo bioma do mapa (grama, água, caverna, ginásio) ou pelo tipo de treinador
+  (comum, rival, líder, Elite, Campeão), definindo jingle, duração, paleta de
+  flash em 4 fases e aviso `sfx_alert`. `RpgGame.startEncounter` agora recebe o
+  `EncounterKind`, toca jingle + cry (espécie) e desenha a paleta do contexto.
+  `GameController` aplica a mesma transição em `startTrainer` e `runBattle`
+  (Liga/scripts), usando o cry da criatura inicial do treinador.
+- **Teste**: `test/encounter_transition_test.dart` cobre contexto por
+  bioma/treinador, jingle e flash de 4 fases para todos os tipos, durações
+  crescentes e cores distintas. `flutter analyze` limpo; **195 testes** verdes.
+- **Pendência**: nenhuma; próxima é F17-T2 (golpes com câmera e mais frames).
+
+## F14 — T4: barra "VS treinador" (concluída)
+
+- **O que fez**: novo `TrainerVsBar` (`lib/ui/battle/trainer_vs.dart`) exibe um
+  painel `HudBox` com "VS" e o nome do treinador (`Battle.trainerName`) ao lado
+  de um sprite ampliado de 80×80 sem suavização. O `BattleOverlay` reutiliza a
+  animação de entrada/saída do treinador (`trainerSlide`/`trainerExit` com
+  `FrameClock`) e agora revela o painel e o sprite juntos, mantendo-os durante
+  as mensagens até o `sendOut`.
+- **Teste**: `test/trainer_vs_test.dart` confere sprite 80×80, painel `HudBox`
+  e os dois `PixelText` (VS + nome), além de revelação/deslocamento zero sem
+  exceção. `flutter analyze` limpo; **190 testes** verdes.
+- **Pendência**: nenhuma; próxima é F17-T1 (transições de batalha por contexto).
 
 ## F14 — T3: moldura/parallax e ambiente por contexto (concluída)
 

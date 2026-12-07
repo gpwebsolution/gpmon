@@ -3,8 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../../game/world/day_cycle.dart';
+import '../../game/world/weather.dart';
 import '../fx/frame_clock.dart';
 import '../gb.dart';
+import 'battle_climate.dart';
 
 const Map<String, String> _battleBgAssets = {
   'grass': 'assets/images/battle_bg_grass.png',
@@ -18,6 +21,34 @@ const Map<String, String> _battleBgAssets = {
 String battleBgAsset(String key) =>
     _battleBgAssets[key] ?? _battleBgAssets['grass']!;
 
+const Map<String, String> _vsBackdropAssets = {
+  'rival': 'assets/images/vs_bg_rival.png',
+  'leader': 'assets/images/vs_bg_leader.png',
+  'elite': 'assets/images/vs_bg_elite.png',
+  'champion': 'assets/images/vs_bg_champion.png',
+  'default': 'assets/images/vs_bg_default.png',
+};
+
+/// Fundo da tela de VS conforme o sprite do treinador.
+String trainerVsBackdrop(String sprite) {
+  final s = sprite.toLowerCase();
+  if (s.contains('champion')) return _vsBackdropAssets['champion']!;
+  if (s.contains('elite')) return _vsBackdropAssets['elite']!;
+  if (s.contains('leader')) return _vsBackdropAssets['leader']!;
+  if (s.contains('rival')) return _vsBackdropAssets['rival']!;
+  return _vsBackdropAssets['default']!;
+}
+
+/// Rótulo de classe exibido na tela de VS.
+String trainerVsLabel(String sprite) {
+  final s = sprite.toLowerCase();
+  if (s.contains('champion')) return 'CAMPEÃO';
+  if (s.contains('elite')) return 'ELITE DOS QUATRO';
+  if (s.contains('leader')) return 'LÍDER DE GINÁSIO';
+  if (s.contains('rival')) return 'RIVAL';
+  return 'TREINADOR';
+}
+
 /// Separa o frame lógico 160×144 do viewport real da batalha.
 ///
 /// No modo [immersive] a cena 160×144 é escalada por [FittedBox] (com pixels
@@ -28,12 +59,16 @@ class BattleViewport extends StatelessWidget {
   final Widget child;
   final bool immersive;
   final String background;
+  final WeatherKind weather;
+  final DayPhase dayPhase;
 
   const BattleViewport({
     super.key,
     required this.child,
     this.immersive = true,
     this.background = 'grass',
+    this.weather = WeatherKind.none,
+    this.dayPhase = DayPhase.day,
   });
 
   @override
@@ -56,6 +91,9 @@ class BattleViewport extends StatelessWidget {
           child: IgnorePointer(
             child: _BattleAtmosphere(theme: background),
           ),
+        ),
+        Positioned.fill(
+          child: BattleClimateOverlay(weather: weather, dayPhase: dayPhase),
         ),
         Center(
           child: FittedBox(

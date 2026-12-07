@@ -1,0 +1,125 @@
+/// Tabelas de renderização pré-computadas por mapa.
+///
+/// O mundo é redesenhado a 60 FPS; criar [Rect]s, reconstruir a lista de placas
+/// e consultar o clima a cada frame gerava lixo desnecessário. Este cache é
+/// montado uma única vez em `_loadMap` e devolve sempre as mesmas instâncias.
+library;
+
+import 'dart:ui' show Rect;
+
+import 'map_models.dart';
+import 'weather.dart';
+
+class MapRenderCache {
+  MapRenderCache._({
+    required this.width,
+    required this.tileSources,
+    required this.tileDestinations,
+    required this.waterCoast,
+    required this.signTiles,
+    required this.plateTriggers,
+    required this.weather,
+  });
+
+  /// Largura do mapa (em tiles), usada para indexar as listas lineares.
+  final int width;
+
+  /// Retângulos de origem (16×16) para cada índice do tileset.
+  final List<Rect> tileSources;
+
+  /// Retângulos de destino por posição `y * width + x` do mapa.
+  final List<Rect> tileDestinations;
+
+  /// `true` quando a água encosta em terra firme (usa a arte de costa).
+  final List<bool> waterCoast;
+
+  /// Posições `(x, y)` de placas/sinais desenhados no mapa.
+  final List<(int, int)> signTiles;
+
+  /// Gatilhos com `visual: plate` (desenhados como placa de pressão).
+  final List<TriggerDef> plateTriggers;
+
+  /// Clima resolvido a partir das propriedades/bioma do mapa.
+  final WeatherKind weather;
+
+  static final Rect _fallback = Rect.fromLTWH(0, 0, 16, 16);
+
+  factory MapRenderCache.build(MapDef map) {
+    var maxTile = 0;
+    for (final t in map.ground) {
+      if (t > maxTile) maxTile = t;
+    }
+    final count = maxTile + 1 > map.tileCount ? maxTile + 1 : map.tileCount;
+    final sources = List<Rect>.generate(
+      count < 1 ? 1 : count,
+      (i) => Rect.fromLTWH(i * 16.0, 0, 16, 16),
+      growable: false,
+    );
+    final destinations = List<Rect>.generate(
+      map.width * map.height,
+      (i) {
+        final x = i % map.width;
+        final y = i ~/ map.width;
+        return Rect.fromLTWH(x * 16.0, y * 16.0, 16, 16);
+      },
+      growable: false,
+    );
+    final coast = List<bool>.generate(
+      map.width * map.height,
+      (i) {
+        final x = i % map.width;
+        final y = i ~/ map.width;
+        if (map.tileAt(x, y) != 3) return false;
+        for (final (dx, dy) in const [(-1, 0), (1, 0), (0, -1), (0, 1)]) {
+          final t = map.tileAt(x + dx, y + dy);
+          if (t >= 0 && t != 3) return true;
+        }
+        return false;
+      },
+      growable: false,
+    );
+
+    final signs = <(int, int)>[];
+    for (final key in {...map.signs.keys, ...map.signScripts.keys}) {
+      final parts = key.split(',');
+      if (parts.length != 2) continue;
+      final x = int.tryParse(parts[0]);
+      final y = int.tryParse(parts[1]);
+      if (x != null && y != null) signs.add((x, y));
+    }
+
+    return MapRenderCache._(
+      width: map.width,
+      tileSources: sources,
+      tileDestinations: destinations,
+      waterCoast: coast,
+      signTiles: signs,
+      plateTriggers: [
+        for (final t in map.triggers)
+          if (t.visual == 'plate') t,
+      ],
+      weather: weatherForMap(
+        map.id,
+        battleBg: map.battleBg,
+        properties: map.properties,
+      ),
+    );
+  }
+
+  Rect source(int tile) =>
+      tile >= 0 && tile < tileSources.length ? tileSources[tile] : _fallback;
+
+  Rect destination(int x, int y) {
+    if (x < 0 || y < 0 || x >= width) return _fallback;
+    final index = y * width + x;
+    return index < tileDestinations.length
+        ? tileDestinations[index]
+        : _fallback;
+  }
+
+  bool isCoast(int x, int y) {
+    if (x < 0 || y < 0 || x >= width) return false;
+    final index = y * width + x;
+    return index < waterCoast.length && waterCoast[index];
+  }
+}

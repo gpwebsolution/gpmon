@@ -10,7 +10,11 @@ import 'package:flame/game.dart';
 import 'audio.dart';
 import 'controller.dart';
 import 'data.dart';
+import 'encounter_transition.dart';
 import 'maps.dart';
+import 'world/day_cycle.dart';
+import 'world/render_cache.dart';
+import 'world/weather.dart';
 import '../ui/fx/atlas.dart';
 import '../ui/fx/fade.dart';
 import '../ui/fx/frame_clock.dart';
@@ -47,8 +51,39 @@ bool towerLightAt({
 /// O PC ocupa o início de cada fileira de prateleiras (tile 14).
 bool pcAt({required int tile, required int left}) => tile == 14 && left != 14;
 
+/// Tile dedicado de escada entre andares (índice 16 em tiles.png).
+const int stairsTile = 16;
+
+bool stairsAt({required int tile}) => tile == stairsTile;
+
+/// Flag que libera andar sobre a água (Surf).
+const String surfFlag = 'surf';
+
+bool canWalkOnWater(Set<String> flags) => flags.contains(surfFlag);
+
+/// Áreas que disparam encontros: grama alta, água com Surf e cavernas.
+bool encounterTile({
+  required bool tallGrass,
+  required bool water,
+  required bool cave,
+  required Set<String> flags,
+}) =>
+    tallGrass || cave || (water && canWalkOnWater(flags));
+
 /// Alterna a tela do PC (ligado/desligado) a 2 FPS.
 bool pcScreenOn(double time) => (time * 2).floor().isOdd;
+
+/// Item no chão continua visível enquanto a flag de coleta não existe.
+bool floorItemVisible(MapItemDef item, Set<String> flags) =>
+    item.flag == null || !flags.contains(item.flag);
+
+/// Pequena flutuação do item no chão (-1..1 px).
+double floorItemBob(double time, int x, int y) =>
+    sin(time * 4 + (x + y) * 0.7).roundToDouble();
+
+/// 0/1 = placa solta; 2/3 = placa pressionada (pisca).
+int plateFrame({required bool pressed, required double time}) =>
+    pressed ? 2 + ((time * 6).floor() % 2) : (time * 3).floor() % 2;
 
 /// Sequência da máquina de cura: 6 esferas acendem uma a uma, depois pausa.
 class WorldHealSequence {
@@ -77,10 +112,7 @@ class _WorldView extends Component {
 }
 
 class RpgGame extends FlameGame {
-  RpgGame(this.ctrl)
-      : super(
-            camera:
-                CameraComponent.withFixedResolution(width: 160, height: 144));
+  RpgGame(this.ctrl) : super(camera: CameraComponent());
 
   static const double stepTime = 0.2;
 
@@ -89,12 +121,24 @@ class RpgGame extends FlameGame {
   final Paint _paint = Paint()
     ..filterQuality = FilterQuality.none
     ..isAntiAlias = false;
+  final Paint _shadowPaint = Paint()
+    ..color = const Color(0x50000000)
+    ..isAntiAlias = false;
+  final Paint _overlayPaint = Paint()..isAntiAlias = false;
+  final Paint _flashPaint = Paint()..isAntiAlias = false;
+  final Paint _tintPaint = Paint()..isAntiAlias = false;
+  final Paint _uiPaint = Paint()..isAntiAlias = false;
+  final List<_Actor> _actorBuffer = [];
 
   late Image _tiles;
   final Map<String, Image> _sprites = {};
+  final Map<String, Image> _itemIcons = {};
   late MapDef map;
+  late MapRenderCache _render;
   late _Actor _player;
   List<_Actor> _npcs = [];
+  static int _compareActorDepth(_Actor a, _Actor b) =>
+      a.drawY.compareTo(b.drawY);
   bool _ready = false;
   bool _pendingArrive = false;
   int _prevX = 0, _prevY = 0;
@@ -116,7 +160,8 @@ class RpgGame extends FlameGame {
   bool _encounterActive = false;
   double _encounterT = 0;
   void Function()? _encounterThen;
-  static const double encounterSeconds = 0.85;
+  EncounterTransition _encounterTransition =
+      EncounterTransition.of(EncounterKind.wild);
 
   bool _partyWasHurt = false;
   bool _healing = false;
@@ -127,6 +172,24 @@ class RpgGame extends FlameGame {
 
   bool get _transitioning => _fadeTimeline != null;
   double get _fade => _fadeTimeline?.value ?? 0;
+
+  @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    if (size.x <= 0 || size.y <= 0) return;
+    // Mantém 160 colunas em retrato e 144 linhas em paisagem, revelando mais
+    // mundo em vez de deixar tarjas pretas. A escala dos tiles continua igual.
+    camera.viewfinder.visibleGameSize =
+        size.x / size.y < 160 / 144 ? Vector2(160, 0) : Vector2(0, 144);
+    if (_ready) _updateCamera();
+  }
+
+  Rect get _viewRect {
+    final rect = camera.visibleWorldRect;
+    if (rect.width > 0 && rect.height > 0) return rect;
+    final cam = camera.viewfinder.position;
+    return Rect.fromLTWH(cam.x - 80, cam.y - 72, 160, 144);
+  }
 
   @override
   Future<void> onLoad() async {
@@ -141,6 +204,9 @@ class RpgGame extends FlameGame {
       'trainer'
     ]) {
       _sprites[n] = await images.load('chars/$n.png');
+    }
+    for (final id in Data.items.keys) {
+      _itemIcons[id] = await images.load('items/$id.png');
     }
     camera.viewfinder.anchor = Anchor.center;
     final s = ctrl.state;
@@ -162,8 +228,9 @@ class RpgGame extends FlameGame {
   void _loadMap(String id) {
     _endHealSequence();
     map = Maps.get(id);
+    _render = MapRenderCache.build(map);
     ctrl.state.mapId = id;
-    AudioService.instance.playBgm(map.bgm);
+    AudioService.instance.playMap(id);
     _npcs = [
       for (final d in map.npcs) _Actor(d.x, d.y, d.dir, d.sprite, def: d),
     ];
@@ -176,13 +243,14 @@ class RpgGame extends FlameGame {
     if (!_ready) return;
     dt = min(dt, 0.05);
     _time += dt;
+    ctrl.tickPlayTime(dt);
 
     _fxClock.tick(dt);
     _updateHealSequence(dt);
 
     if (_encounterActive) {
       _encounterT += dt;
-      if (_encounterT >= encounterSeconds) {
+      if (_encounterT >= _encounterTransition.seconds) {
         _encounterActive = false;
         _encounterT = 0;
         final then = _encounterThen;
@@ -331,7 +399,11 @@ class RpgGame extends FlameGame {
   }
 
   bool _canWalk(int x, int y) {
-    if (!map.inBounds(x, y) || map.isSolid(x, y)) return false;
+    if (!map.inBounds(x, y)) return false;
+    if (map.isSolid(x, y) &&
+        !(map.isWater(x, y) && canWalkOnWater(ctrl.state.flags))) {
+      return false;
+    }
     for (final n in _npcs) {
       if (n.x == x && n.y == y) return false;
     }
@@ -377,20 +449,33 @@ class RpgGame extends FlameGame {
       }
     }
 
-    if (map.isTallGrass(_player.x, _player.y) &&
+    if (encounterTile(
+          tallGrass: map.isTallGrass(_player.x, _player.y),
+          water: map.isWater(_player.x, _player.y),
+          cave: map.battleBg == 'cave' && map.encounterId != null,
+          flags: ctrl.state.flags,
+        ) &&
         ctrl.state.team.any((c) => !c.fainted)) {
+      final phase = dayPhaseForSeconds(ctrl.state.playTimeSeconds);
+      final weather = weatherForMap(
+        map.id,
+        battleBg: map.battleBg,
+        properties: map.properties,
+      );
       final rareId = map.rareEncounterId;
       final rare = rareId == null ? null : Data.encounters[rareId];
       if (rare != null &&
           rare.unlockedBy(ctrl.state.flags, badges: ctrl.state.badgeCount) &&
           rare.slots.isNotEmpty &&
           rare.rate > 0 &&
-          _rng.nextInt(256) < rare.rate) {
+          _rng.nextInt(256) <
+              encounterRateFor(rare.rate, phase: phase, weather: weather)) {
         ctrl.startWild(map, tableId: rareId);
         return;
       }
       final table = Data.encounters[map.encounterId ?? map.id];
-      final rate = table?.rate ?? map.encounterRate;
+      final baseRate = table?.rate ?? map.encounterRate;
+      final rate = encounterRateFor(baseRate, phase: phase, weather: weather);
       final hasPool =
           (table?.slots.isNotEmpty ?? false) || map.wildPool.isNotEmpty;
       if (hasPool && rate > 0 && _rng.nextInt(256) < rate) {
@@ -454,6 +539,7 @@ class RpgGame extends FlameGame {
         _prevX = x;
         _prevY = y;
         _updateCamera();
+        ctrl.onMapEntered(id);
       },
     );
   }
@@ -464,18 +550,30 @@ class RpgGame extends FlameGame {
   /// Usado após derrota para voltar ao Centro de Cura.
   void teleport(String id, int x, int y) => _warpTo(id, x, y, Dir.down);
 
-  /// Transição de encontro selvagem: congela o jogador, toca o jingle e o cry,
-  /// pisca a tela e só então chama [then] (início da batalha).
-  void startEncounter(String species, void Function() then) {
+  /// Transição de encontro: congela o jogador, toca o jingle/aviso e o cry,
+  /// pisca a tela na paleta do [kind] e só então chama [then] (início da
+  /// batalha).
+  void startEncounter(
+    String species,
+    void Function() then, {
+    EncounterKind kind = EncounterKind.wild,
+  }) {
     if (_encounterActive || _transitioning) {
       then();
       return;
     }
+    final transition = EncounterTransition.of(kind);
     _encounterActive = true;
     _encounterT = 0;
     _encounterThen = then;
-    AudioService.instance.playJingle('jingle_encounter');
-    AudioService.instance.cry(species, priority: 96);
+    _encounterTransition = transition;
+    AudioService.instance.playJingle(transition.jingle);
+    if (transition.trainerAlert) {
+      AudioService.instance.sfx('sfx_alert', priority: 70);
+    }
+    if (species.isNotEmpty) {
+      AudioService.instance.cry(species, priority: 96);
+    }
   }
 
   void showEmote(String npcId, String emote) {
@@ -502,9 +600,10 @@ class RpgGame extends FlameGame {
           return;
         }
         ctrl.giveItem(item.itemId, item.count);
-        final name = Data.items[item.itemId]?.name ?? item.itemId;
+        final itemDef = Data.items[item.itemId];
+        final name = itemDef?.name ?? item.itemId;
         AudioService.instance.sfx('sfx_buy');
-        ctrl.showDialog(['Você achou $name!']);
+        ctrl.showDialog(['Você achou $name!'], iconAsset: itemDef?.iconAsset);
         return;
       }
     }
@@ -540,9 +639,14 @@ class RpgGame extends FlameGame {
   void _updateCamera() {
     final px = _player.drawX + 8, py = _player.drawY + 8;
     final mw = map.width * 16.0, mh = map.height * 16.0;
-    final cx = mw <= 160 ? mw / 2 : px.clamp(80.0, mw - 80.0).toDouble();
-    final cy = mh <= 144 ? mh / 2 : py.clamp(72.0, mh - 72.0).toDouble();
-    camera.viewfinder.position = Vector2(cx, cy);
+    final view = _viewRect;
+    final halfW = view.width > 0 ? view.width / 2 : 80.0;
+    final halfH = view.height > 0 ? view.height / 2 : 72.0;
+    final cx =
+        mw <= halfW * 2 ? mw / 2 : px.clamp(halfW, mw - halfW).toDouble();
+    final cy =
+        mh <= halfH * 2 ? mh / 2 : py.clamp(halfH, mh - halfH).toDouble();
+    camera.viewfinder.position.setValues(cx, cy);
   }
 
   // -------------------------------------------------- máquina de cura
@@ -602,22 +706,14 @@ class RpgGame extends FlameGame {
     _nurseDir = null;
   }
 
-  bool _nearLand(int x, int y) {
-    for (final (dx, dy) in const [(-1, 0), (1, 0), (0, -1), (0, 1)]) {
-      final t = map.tileAt(x + dx, y + dy);
-      if (t >= 0 && t != 3) return true;
-    }
-    return false;
-  }
-
   // ------------------------------------------------------------ desenho
   void renderWorld(Canvas canvas) {
     if (!_ready) return;
-    final cam = camera.viewfinder.position;
-    final x0 = max(0, ((cam.x - 80) / 16).floor());
-    final x1 = min(map.width - 1, ((cam.x + 80) / 16).ceil());
-    final y0 = max(0, ((cam.y - 72) / 16).floor());
-    final y1 = min(map.height - 1, ((cam.y + 72) / 16).ceil());
+    final view = _viewRect;
+    final x0 = max(0, (view.left / 16).floor());
+    final x1 = min(map.width - 1, (view.right / 16).ceil());
+    final y0 = max(0, (view.top / 16).floor());
+    final y1 = min(map.height - 1, (view.bottom / 16).ceil());
 
     for (var y = y0; y <= y1; y++) {
       for (var x = x0; x <= x1; x++) {
@@ -625,14 +721,14 @@ class RpgGame extends FlameGame {
         if (idx < 0) continue;
         canvas.drawImageRect(
           _tiles,
-          Rect.fromLTWH(idx * 16.0, 0, 16, 16),
-          Rect.fromLTWH(x * 16.0, y * 16.0, 16, 16),
+          _render.source(idx),
+          _render.destination(x, y),
           _paint,
         );
         if (idx == 3) {
           _drawWorldAnim(
             canvas,
-            waterAnimFor(nearLand: _nearLand(x, y)),
+            waterAnimFor(nearLand: _render.isCoast(x, y)),
             x,
             y,
           );
@@ -643,7 +739,11 @@ class RpgGame extends FlameGame {
         } else if (idx == 4) {
           _drawWorldAnim(canvas, 'world_tree', x, y);
         } else if (idx == 7) {
-          _drawWorldAnim(canvas, 'world_door', x, y);
+          final onDoor = (_player.x == x && _player.y == y) ||
+              (_player.toX == x && _player.toY == y);
+          _drawWorldAnim(canvas, 'world_door', x, y, frame: onDoor ? 2 : null);
+        } else if (stairsAt(tile: idx)) {
+          _drawWorldAnim(canvas, 'world_stairs', x, y);
         } else if (towerLightAt(
           tile: idx,
           above: map.tileAt(x, y - 1),
@@ -659,9 +759,43 @@ class RpgGame extends FlameGame {
       }
     }
 
-    final actors = [..._npcs, _player]
-      ..sort((a, b) => a.drawY.compareTo(b.drawY));
-    for (final a in actors) {
+    for (var y = y0; y <= y1; y++) {
+      for (var x = x0; x <= x1; x++) {
+        final idx = map.shadowAt(x, y);
+        if (idx < 0) continue;
+        canvas.drawImageRect(
+          _tiles,
+          _render.source(idx),
+          _render.destination(x, y),
+          _paint,
+        );
+      }
+    }
+
+    _drawMapObjects(canvas, x0, x1, y0, y1);
+
+    _actorBuffer
+      ..clear()
+      ..addAll(_npcs)
+      ..add(_player)
+      ..sort(_compareActorDepth);
+    for (final a in _actorBuffer) {
+      final surfing = a.sprite == 'player' &&
+          map.isWater(a.x, a.y) &&
+          canWalkOnWater(ctrl.state.flags);
+      if (surfing) {
+        final surf = FxAtlas.maybe('world_player_special');
+        final surfImg = surf == null ? null : FxAtlas.decodedImage(surf.image);
+        if (surf != null && surfImg != null) {
+          canvas.drawImageRect(
+            surfImg,
+            surf.frameRect(1),
+            Rect.fromLTWH(a.drawX, a.drawY, 16, 16),
+            _paint,
+          );
+          continue;
+        }
+      }
       final anim = FxAtlas.maybe('world_${a.sprite}');
       final animImg = anim == null ? null : FxAtlas.decodedImage(anim.image);
       if (anim != null && animImg != null) {
@@ -692,43 +826,76 @@ class RpgGame extends FlameGame {
         if (idx < 0) continue;
         canvas.drawImageRect(
           _tiles,
-          Rect.fromLTWH(idx * 16.0, 0, 16, 16),
-          Rect.fromLTWH(x * 16.0, y * 16.0, 16, 16),
+          _render.source(idx),
+          _render.destination(x, y),
           _paint,
         );
       }
     }
 
+    final screen = view;
+    if (_render.weather != WeatherKind.none) {
+      drawWeather(canvas, screen, _render.weather, _time);
+    }
+
     if (_alertNpc != null) _drawAlert(canvas, _alertNpc!, '!');
     if (_emoteNpc != null) _drawAlert(canvas, _emoteNpc!, _emoteText);
     if (_healing) _drawHealSequence(canvas);
-    if (_encounterActive) _drawEncounterFlash(canvas, cam);
+
+    final phase = dayPhaseForSeconds(ctrl.state.playTimeSeconds);
+    final tint = dayTint(phase);
+    if (tint.a > 0.01) {
+      _tintPaint.color = tint;
+      canvas.drawRect(screen, _tintPaint);
+    }
+
+    if (_encounterActive) _drawEncounterFlash(canvas, view);
 
     if (_fade > 0) {
-      final overlay = Paint()
-        ..color =
-            const Color(0xFF071120).withValues(alpha: _fade.clamp(0.0, 1.0))
-        ..isAntiAlias = false;
-      canvas.drawRect(Rect.fromLTWH(cam.x - 80, cam.y - 72, 160, 144), overlay);
+      _overlayPaint.color =
+          const Color(0xFF071120).withValues(alpha: _fade.clamp(0.0, 1.0));
+      canvas.drawRect(screen, _overlayPaint);
     }
   }
 
-  void _drawEncounterFlash(Canvas canvas, Vector2 cam) {
-    final t = _encounterT;
-    final Color color;
-    if (t < 0.10) {
-      color = const Color(0xFFF8F8D8);
-    } else if (t < 0.18) {
-      color = const Color(0xFF071120);
-    } else if (t < 0.26) {
-      color = const Color(0xFFF8F8D8);
-    } else {
-      color = const Color(0xFF071120);
+  void _drawMapObjects(Canvas canvas, int x0, int x1, int y0, int y1) {
+    for (final trigger in _render.plateTriggers) {
+      final pressed = trigger.contains(_player.x, _player.y);
+      final frame = plateFrame(pressed: pressed, time: _time);
+      for (var y = trigger.y; y < trigger.y + trigger.height; y++) {
+        for (var x = trigger.x; x < trigger.x + trigger.width; x++) {
+          if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+          _drawWorldAnim(canvas, 'world_plate', x, y, frame: frame);
+        }
+      }
     }
-    final p = Paint()
-      ..color = color
-      ..isAntiAlias = false;
-    canvas.drawRect(Rect.fromLTWH(cam.x - 80, cam.y - 72, 160, 144), p);
+
+    for (final (x, y) in _render.signTiles) {
+      if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+      _drawWorldAnim(canvas, 'world_sign', x, y);
+    }
+
+    for (final item in map.items) {
+      if (!floorItemVisible(item, ctrl.state.flags)) continue;
+      if (item.x < x0 || item.x > x1 || item.y < y0 || item.y > y1) continue;
+      final img = _itemIcons[item.itemId];
+      if (img == null) continue;
+      final bob = floorItemBob(_time, item.x, item.y);
+      final left = item.x * 16.0;
+      final top = item.y * 16.0;
+      canvas.drawOval(Rect.fromLTWH(left + 4, top + 12, 8, 3), _shadowPaint);
+      canvas.drawImageRect(
+        img,
+        Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+        Rect.fromLTWH(left, top + bob, 16, 16),
+        _paint,
+      );
+    }
+  }
+
+  void _drawEncounterFlash(Canvas canvas, Rect view) {
+    _flashPaint.color = _encounterTransition.flashColor(_encounterT);
+    canvas.drawRect(view, _flashPaint);
   }
 
   void _drawWorldAnim(Canvas canvas, String key, int x, int y, {int? frame}) {
@@ -739,7 +906,7 @@ class RpgGame extends FlameGame {
     canvas.drawImageRect(
       img,
       s.frameRect(f),
-      Rect.fromLTWH(x * 16.0, y * 16.0, 16, 16),
+      _render.destination(x, y),
       _paint,
     );
   }
@@ -749,7 +916,7 @@ class RpgGame extends FlameGame {
     if (machine == null) return;
     final (mx, my) = machine;
     final lit = WorldHealSequence.litBall(_healT);
-    final p = Paint()..isAntiAlias = false;
+    final p = _uiPaint;
     final baseX = mx * 16.0 + 1;
     final baseY = my * 16.0 + 6;
     for (var i = 0; i < WorldHealSequence.balls; i++) {
@@ -790,7 +957,7 @@ class RpgGame extends FlameGame {
     final bounce = sin(_time * 14).abs() * 1.5;
     final left = n.drawX + 4;
     final top = n.drawY - 12 - bounce;
-    final p = Paint()..isAntiAlias = false;
+    final p = _uiPaint;
     p.color = const Color(0xFFFFFFFF);
     canvas.drawRect(Rect.fromLTWH(left, top, 9, 10), p);
     p.color = const Color(0xFF1B241A);

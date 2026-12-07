@@ -96,6 +96,18 @@ class PaletteService {
     ]);
   }
 
+  /// Aumenta contraste (preto/branco mais fortes) sem trocar a paleta.
+  static ColorFilter highContrast() {
+    const f = 1.4;
+    const t = 128 * (1 - f);
+    return const ColorFilter.matrix(<double>[
+      f, 0, 0, 0, t, //
+      0, f, 0, 0, t, //
+      0, 0, f, 0, t, //
+      0, 0, 0, 1, 0, //
+    ]);
+  }
+
   /// Converte uma cor qualquer para o tom GB mais próximo.
   static Color mapToGb(Color color) {
     final lum = _luminance(color);
@@ -146,13 +158,21 @@ class PaletteService {
     ]);
   }
 
-  /// Aplica o modo de cor a [child] (GB = verde de 4 tons; GBC = original).
-  static Widget apply(PaletteMode mode, Widget child, {Key? key}) {
-    if (mode == PaletteMode.gbc) return child;
-    return ColorFiltered(
-      key: key,
-      colorFilter: gbFilter(),
-      child: child,
-    );
+  /// Aplica o modo de cor e contraste a [child].
+  static Widget apply(
+    PaletteMode mode,
+    Widget child, {
+    Key? key,
+    bool highContrast = false,
+  }) {
+    Widget result = child;
+    if (mode != PaletteMode.gbc) {
+      result = ColorFiltered(colorFilter: gbFilter(), child: result);
+    }
+    if (highContrast) {
+      result = ColorFiltered(
+          colorFilter: PaletteService.highContrast(), child: result);
+    }
+    return key == null ? result : KeyedSubtree(key: key, child: result);
   }
 }

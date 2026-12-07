@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+
+import '../fx/atlas.dart';
+import '../fx/hud.dart';
+import '../gb.dart';
+import 'battle_viewport.dart';
+
+/// Tela de VS exibida na entrada de batalhas contra treinadores.
+///
+/// Tem fundo próprio por tipo de adversário (rival, líder, Elite, Campeão),
+/// um retrato ampliado do sprite, o rótulo da classe e o nome. As animações
+/// são dirigidas por frames pelo [BattleOverlay]; aqui só recebemos os valores
+/// já interpolados.
+class TrainerVsBar extends StatelessWidget {
+  const TrainerVsBar({
+    super.key,
+    required this.name,
+    required this.sprite,
+    this.reveal = 1,
+    this.dx = 0,
+    this.dy = 0,
+    this.spriteOpacity = 1,
+  });
+
+  /// Nome do treinador mostrado no painel.
+  final String name;
+
+  /// Sprite do atlas de FX (ex.: `trainer_champion`).
+  final String sprite;
+
+  /// Revelação do painel, de 0 (escondido) a 1 (visível).
+  final double reveal;
+
+  /// Deslocamento horizontal do sprite (usado na entrada/saída).
+  final double dx;
+
+  /// Deslocamento vertical do sprite (usado na entrada).
+  final double dy;
+
+  /// Opacidade do sprite.
+  final double spriteOpacity;
+
+  /// Tamanho do retrato grande. Maior que os 56 px do atlas para destacar o
+  /// treinador na cena, mantendo o pixel nítido.
+  static const double spriteSize = 96;
+
+  @override
+  Widget build(BuildContext context) {
+    final backdrop = trainerVsBackdrop(sprite);
+    final label = trainerVsLabel(sprite);
+    final r = reveal.clamp(0.0, 1.0);
+    return IgnorePointer(
+      child: Stack(
+        clipBehavior: Clip.hardEdge,
+        children: [
+          Positioned.fill(
+            child: Opacity(
+              opacity: r,
+              child: Image.asset(
+                backdrop,
+                fit: BoxFit.fill,
+                filterQuality: FilterQuality.none,
+              ),
+            ),
+          ),
+          Positioned(
+            left: 6,
+            top: 4,
+            child: Opacity(
+              opacity: r,
+              child: PixelText(
+                'VS',
+                scale: 3,
+                color: const Color(0xFFF8F8D8),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 58 + dx,
+            top: 4 + dy,
+            width: spriteSize,
+            height: spriteSize,
+            child: Opacity(
+              opacity: spriteOpacity.clamp(0.0, 1.0),
+              child: FxSpriteView(
+                name: sprite,
+                width: spriteSize,
+                height: spriteSize,
+              ),
+            ),
+          ),
+          Positioned(
+            left: 4,
+            top: 104,
+            width: 152,
+            height: 36,
+            child: Opacity(
+              opacity: r,
+              child: HudBox(
+                padding: const EdgeInsets.fromLTRB(6, 3, 6, 3),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    PixelText(label, scale: 1, color: Gb.mid),
+                    const SizedBox(height: 2),
+                    SizedBox(
+                      width: 140,
+                      height: 14,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: PixelText(name.toUpperCase(), scale: 1.4),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

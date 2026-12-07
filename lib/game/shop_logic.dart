@@ -25,8 +25,16 @@ class ShopLogic {
 
   static const int maxPerItem = 99;
 
+  /// Itens liberados pelo progresso (insígnias/flags). A ordem é preservada.
+  List<ShopEntry> get availableEntries => [
+        for (final e in shop.entries)
+          if (state.badgeCount >= e.minBadges &&
+              (e.flag == null || state.flags.contains(e.flag)))
+            e,
+      ];
+
   ShopEntry? entryFor(String itemId) {
-    for (final e in shop.entries) {
+    for (final e in availableEntries) {
       if (e.item == itemId) return e;
     }
     return null;

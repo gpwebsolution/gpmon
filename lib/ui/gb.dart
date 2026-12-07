@@ -91,7 +91,7 @@ class HpBar extends StatelessWidget {
             ? const Color(0xFFE8C020)
             : const Color(0xFFE03030);
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      Text('HP', style: Gb.text(size: 6)),
+      Text(Data.string('stat_hp', 'HP'), style: Gb.text(size: 6)),
       const SizedBox(width: 2),
       Container(
         width: width,
@@ -113,7 +113,7 @@ class XpBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      Text('XP', style: Gb.text(size: 6)),
+      Text(Data.string('stat_xp', 'XP'), style: Gb.text(size: 6)),
       const SizedBox(width: 2),
       Container(
         width: width,
@@ -261,7 +261,7 @@ class VolumeRow extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.clip,
-              style: Gb.text(),
+              style: Gb.text(size: 6.8),
             ),
           ),
           Row(mainAxisSize: MainAxisSize.min, children: [
@@ -282,7 +282,8 @@ class VolumeRow extends StatelessWidget {
   }
 }
 
-String creatureLine(Creature c) => '${c.name.toUpperCase()} Nv${c.level}';
+String creatureLine(Creature c) =>
+    '${c.name.toUpperCase()} ${Data.string('stat_level', 'Nv')}${c.level}';
 String moveLabel(MoveSlot s) => s.move.name;
 
 String typeLabel(ElementType t) => t.label;

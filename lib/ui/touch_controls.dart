@@ -1,6 +1,8 @@
 /// D-Pad virtual e botões A/B/MENU para Android (toque).
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../game/input.dart';
 
@@ -148,5 +150,41 @@ class StartSelect extends StatelessWidget {
       SizedBox(width: height * 0.4),
       pill(Btn.start, 'START'),
     ]);
+  }
+}
+
+/// Painel de controles em retrato: START/SELECT em cima e D-Pad/A/B embaixo,
+/// ocupando toda a largura e o espaço restante da tela.
+class MobileDeck extends StatelessWidget {
+  final InputRouter input;
+  const MobileDeck({super.key, required this.input});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, box) {
+      final w = box.maxWidth;
+      final h = box.maxHeight;
+      final startH = (h * 0.12).clamp(20.0, 34.0);
+      const vPad = 8.0;
+      const gap = 6.0;
+      final rowH = math.max(0.0, h - startH - gap - vPad * 2);
+      final pad = math.min(rowH, (w - 16) * 0.48);
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: vPad),
+        child: Column(children: [
+          StartSelect(input: input, height: startH),
+          const SizedBox(height: gap),
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Center(child: DPad(input: input, size: pad)),
+                Center(child: ActionButtons(input: input, size: pad)),
+              ],
+            ),
+          ),
+        ]),
+      );
+    });
   }
 }

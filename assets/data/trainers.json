@@ -103,6 +103,35 @@
       ]
     },
     {
+      "id": "tino",
+      "name": "Pescador Tino",
+      "class": "Pescador",
+      "sprite": "trainer_class_sailor",
+      "sight": 3,
+      "moneyBonus": 28,
+      "lines": [
+        "O mar aqui é traiçoeiro!",
+        "Vamos ver se você aguenta!"
+      ],
+      "afterLines": [
+        "Boa pescaria! A Cidade Porto fica logo a oeste."
+      ],
+      "team": [
+        {
+          "species": "gotinha",
+          "level": 10
+        },
+        {
+          "species": "pipiu",
+          "level": 10
+        },
+        {
+          "species": "floco",
+          "level": 11
+        }
+      ]
+    },
+    {
       "id": "gym1",
       "name": "Treinador Nilo",
       "class": "Montanhista",

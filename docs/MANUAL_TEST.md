@@ -1,23 +1,27 @@
 # Teste manual em dispositivo — GPMON
 
-Áudio: SFX/cries 16 kHz 16-bit; BGM WAV 22050 mono 8-bit (6,76 MB no total,
-98 entradas / 105 WAVs).
+Áudio: SFX/cries 16 kHz 16-bit; BGM WAV 22050 mono 8-bit (6,95 MB no total,
+137 entradas / 148 WAVs).
 OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
 
 ## 0. Controles, slots e pós-jogo
 1. Toque: confirme D-Pad, A, B, **START** e **SELECT** visíveis em retrato e
-   paisagem; START abre a pausa e SELECT alterna o som.
-2. Teclado: setas/WASD movem, Z/Enter/Espaço = A, X/Esc = B, P = START,
+   paisagem; START abre a pausa e SELECT alterna o som. Em retrato, o mundo deve
+   ocupar toda a área acima do deck (sem tarjas) e os botões devem crescer com a
+   tela, sem sobreposição; em paisagem, os controles ficam nas laterais.
+2. Gire o aparelho durante o jogo e nos menus: o mundo deve se readaptar sem
+   cortar o jogador nem sumir com os botões.
+3. Teclado: setas/WASD movem, Z/Enter/Espaço = A, X/Esc = B, P = START,
    Shift = SELECT; Enter confirma (não abre o menu).
-3. No título, CONTINUAR abre os 3 slots com nome/tempo/insígnias; A carrega,
+4. No título, CONTINUAR abre os 3 slots com nome/tempo/insígnias; A carrega,
    B volta e slot vazio mostra erro.
-4. O Hall da Fama/créditos abre **só ao vencer o Campeão da Liga** e grava a
+5. O Hall da Fama/créditos abre **só ao vencer o Campeão da Liga** e grava a
    flag `champion`; a migração de saves antigos com a flag (e Hall no formato
    antigo) deve continuar carregando. Vencer os dois líderes apenas libera o
    portão da Liga.
-5. Encontro raro: antes da flag `champion` nenhum "CRIATURA RARA!" aparece;
+6. Encontro raro: antes da flag `champion` nenhum "CRIATURA RARA!" aparece;
    depois, a mensagem surge na intro e a espécie entra no GPDex.
-6. Variante brilhante (~1/512 normal, ~1/64 em raro): flash + `sfx_shiny` +
+7. Variante brilhante (~1/512 normal, ~1/64 em raro): flash + `sfx_shiny` +
    "CRIATURA BRILHANTE!"; o sprite usa paleta alternativa no time/PC e o
    `shiny` continua após salvar/carregar.
 
@@ -42,15 +46,27 @@ OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
 1. Treinador com linha de visão: "!" aparece e ele caminha até ficar adjacente.
 2. Suba de nível com 4 golpes: escolha esquecer um e confirme a troca na tela de time.
 3. Captura: esfera fecha, balança 3×, clique e mensagem; falha quebra a esfera.
-4. Centro de Cura: a enfermeira cura e a máquina acende as 6 esferas com `jingle_heal`.
-5. Fundo de batalha: Rota 1/vila = grama, Rota 2 = água, ginásio/Liga = ginásio,
+   Na MOCHILA da batalha, use ↑↓ para escolher entre Esfera/Grande/Ultra/Mestra
+   (cada uma gasta o item certo e muda a cor do arremesso).
+4. Itens: envenene uma criatura e use Antídoto (cura); tente em queimadura
+   (falha sem gastar). Desmaie uma criatura e use Revive (metade do HP) ou
+   Revive Máximo (cheio); poções não revivem. Restaurador Total enche HP + limpa
+   status.
+5. Centro de Cura: a enfermeira cura e a máquina acende as 6 esferas com `jingle_heal`.
+6. Fundo de batalha: Rota 1/vila = grama, Rota 2 = água, ginásio/Liga = ginásio,
    Elite 4/Campeão = caverna; o fundo cobre a tela sem moldura preta.
 
 ## 9. Loja, PC, GPDex e TMs
-1. Fale com o Lojista na vila: compre Poção, Super Poção e Esfera; confira o teto de 99.
+1. Fale com o Lojista na vila: compre Poção, Super Poção, Esfera; a Grande
+   Esfera só aparece após a 1ª insígnia. Confira o teto de 99 e use **SELECT**
+   na quantidade para comprar/vender tudo. Na Loja Porto, itens finais (Poção
+   Máxima, Restaurador Total, Revive Máximo, Pedra) exigem 2 insígnias.
 2. No Centro de Cura, use o PC: deposite, retire, troque de caixa e solte uma criatura (confirmação dupla).
 3. Abra o GPDEX no menu e no NPC Ajudante: ● capturado, ○ visto, - desconhecido.
 4. Na Cidade Brisa, compre uma TM e use-a pela MOCHILA; com 4 golpes, escolha qual esquecer.
+5. Dinheiro: o saldo `¥` aparece na pausa, na MOCHILA e nos slots do CONTINUAR.
+   Ao vencer um treinador, aparece `Você recebeu ¥N!`; a primeira insígnia dá
+   +¥500 e o saldo para no teto de ¥999.999.
 
 ## 10. Rota 2, ginásio e final
 1. Atravesse a Rota 1 para a Rota 2 e confirme encontros com Faísca/Pipiu/Pedrita/Floco.

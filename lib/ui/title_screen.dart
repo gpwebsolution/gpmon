@@ -4,8 +4,11 @@ library;
 import 'package:flutter/material.dart';
 import '../game/audio.dart';
 import '../game/controller.dart';
+import '../game/data.dart';
 import '../game/input.dart';
+import '../game/models.dart';
 import 'gb.dart';
+import 'options_panel.dart';
 
 class TitleScreen extends StatefulWidget {
   final GameController ctrl;
@@ -20,6 +23,7 @@ class _TitleScreenState extends State<TitleScreen> {
   bool _confirmNew = false;
   int _confirmCursor = 1;
   bool _slotMode = false;
+  bool _optionsOpen = false;
   int _slotCursor = 0;
 
   GameController get c => widget.ctrl;
@@ -44,12 +48,9 @@ class _TitleScreenState extends State<TitleScreen> {
   }
 
   List<String> get _items => [
-        'NOVO JOGO',
-        'CONTINUAR',
-        'MÚSICA',
-        'EFEITOS',
-        'TOQUE: ${c.touchControls ? 'SIM' : 'NÃO'}',
-        'SOM: ${c.muted ? 'NÃO' : 'SIM'}',
+        Data.string('new_game', 'NOVO JOGO'),
+        Data.string('continue', 'CONTINUAR'),
+        Data.string('options', 'OPÇÕES'),
       ];
 
   bool _enabled(int i) => i != 1 || c.hasSave;
@@ -60,22 +61,8 @@ class _TitleScreenState extends State<TitleScreen> {
       return;
     }
     final n = _confirmNew ? 2 : _items.length;
-    if (!_confirmNew && (b == Btn.left || b == Btn.right)) {
-      if (_cursor == 2 || _cursor == 3) {
-        final delta = b == Btn.left ? -1 : 1;
-        AudioService.instance.sfx('sfx_move');
-        setState(() {
-          if (_cursor == 2) {
-            c.adjustBgm(delta);
-          } else {
-            c.adjustSfx(delta);
-          }
-        });
-        return;
-      }
-    }
     if (b == Btn.up || b == Btn.down) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cursor');
       setState(() {
         final step = b == Btn.up ? -1 : 1;
         if (_confirmNew) {
@@ -87,7 +74,7 @@ class _TitleScreenState extends State<TitleScreen> {
       return;
     }
     if (b == Btn.b && _confirmNew) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cancel');
       setState(() => _confirmNew = false);
       return;
     }
@@ -123,21 +110,13 @@ class _TitleScreenState extends State<TitleScreen> {
           _slotCursor = c.selectedSlot;
         });
       case 2:
-        c.adjustBgm(1);
-        setState(() {});
-      case 3:
-        c.adjustSfx(1);
-        setState(() {});
-      case 4:
-        c.toggleTouch();
-      case 5:
-        c.toggleMute();
+        setState(() => _optionsOpen = true);
     }
   }
 
   void _onSlotBtn(Btn b) {
     if (b == Btn.up || b == Btn.down) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cursor');
       setState(() {
         final step = b == Btn.up ? -1 : 1;
         _slotCursor = (_slotCursor + step + 3) % 3;
@@ -145,7 +124,7 @@ class _TitleScreenState extends State<TitleScreen> {
       return;
     }
     if (b == Btn.b) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cancel');
       setState(() => _slotMode = false);
       return;
     }
@@ -165,8 +144,8 @@ class _TitleScreenState extends State<TitleScreen> {
 
   String _slotLabel(int i) {
     final info = i < c.saveSlots.length ? c.saveSlots[i] : null;
-    if (info == null) return '${i + 1} VAZIO';
-    return '${i + 1} ${info.playerName} ${info.playTimeLabel} I${info.badges}';
+    if (info == null) return '${i + 1} ${Data.string('empty_slot', 'VAZIO')}';
+    return '${i + 1} ${info.playerName} ${info.playTimeLabel} I${info.badgeCount}';
   }
 
   @override
@@ -199,11 +178,11 @@ class _TitleScreenState extends State<TitleScreen> {
             left: 0,
             right: 0,
             child: Center(
-              child: Text('AVENTURA DE CRIATURAS',
+              child: Text(Data.string('subtitle', 'AVENTURA DE CRIATURAS'),
                   style: Gb.text(size: 7, color: const Color(0xFF8FD4FF))),
             ),
           ),
-          if (!_confirmNew && !_slotMode)
+          if (!_confirmNew && !_slotMode && !_optionsOpen)
             Positioned(
               left: 30,
               right: 30,
@@ -212,28 +191,16 @@ class _TitleScreenState extends State<TitleScreen> {
                 padding: const EdgeInsets.fromLTRB(2, 3, 4, 3),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   for (var i = 0; i < items.length; i++)
-                    if (i == 2 || i == 3)
-                      VolumeRow(
-                        label: items[i],
-                        selected: i == _cursor,
-                        value: i == 2 ? c.bgmStep / 8 : c.sfxStep / 8,
-                        height: 10,
-                        onTap: () {
-                          setState(() => _cursor = i);
-                          _select(i);
-                        },
-                      )
-                    else
-                      MenuRow(
-                        label: items[i],
-                        selected: i == _cursor,
-                        enabled: _enabled(i),
-                        height: 10,
-                        onTap: () {
-                          setState(() => _cursor = i);
-                          _select(i);
-                        },
-                      ),
+                    MenuRow(
+                      label: items[i],
+                      selected: i == _cursor,
+                      enabled: _enabled(i),
+                      height: 10,
+                      onTap: () {
+                        setState(() => _cursor = i);
+                        _select(i);
+                      },
+                    ),
                 ]),
               ),
             ),
@@ -248,9 +215,10 @@ class _TitleScreenState extends State<TitleScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('CONTINUAR', style: Gb.text(size: 8)),
+                      Text(Data.string('continue', 'CONTINUAR'),
+                          style: Gb.text(size: 8)),
                       const SizedBox(height: 2),
-                      for (var i = 0; i < 3; i++)
+                      for (var i = 0; i < 3; i++) ...[
                         MenuRow(
                           label: _slotLabel(i),
                           selected: i == _slotCursor,
@@ -262,10 +230,30 @@ class _TitleScreenState extends State<TitleScreen> {
                             _onSlotBtn(Btn.a);
                           },
                         ),
+                        if (i < c.saveSlots.length && c.saveSlots[i] != null)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 10, bottom: 1),
+                            child:
+                                Row(mainAxisSize: MainAxisSize.min, children: [
+                              Text('¥${c.saveSlots[i]!.money}',
+                                  style: Gb.text(size: 6, color: Gb.mid)),
+                              for (var b = 0; b < badgeNames.length; b++)
+                                if (c.saveSlots[i]!.hasBadge(b))
+                                  PixelImage(badgeIconAsset(b), size: 7),
+                            ]),
+                          ),
+                      ],
                       const SizedBox(height: 2),
-                      Text('A CARREGA   B VOLTA',
+                      Text(Data.string('load_hint', 'A CARREGA   B VOLTA'),
                           style: Gb.text(size: 6, color: Gb.mid)),
                     ]),
+              ),
+            ),
+          if (_optionsOpen)
+            Positioned.fill(
+              child: OptionsPanel(
+                ctrl: c,
+                onClose: () => setState(() => _optionsOpen = false),
               ),
             ),
           if (_confirmNew)
@@ -279,12 +267,15 @@ class _TitleScreenState extends State<TitleScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('COMEÇAR DE NOVO?', style: Gb.text(size: 8)),
-                      Text('O save atual será perdido.',
+                      Text(Data.string('confirm_new', 'COMEÇAR DE NOVO?'),
+                          style: Gb.text(size: 8)),
+                      Text(
+                          Data.string(
+                              'confirm_new_warn', 'O save atual será perdido.'),
                           style: Gb.text(size: 7, color: Gb.mid)),
                       const SizedBox(height: 3),
                       MenuRow(
-                        label: 'SIM',
+                        label: Data.string('yes', 'SIM'),
                         selected: _confirmCursor == 0,
                         height: 10,
                         onTap: () {
@@ -294,11 +285,11 @@ class _TitleScreenState extends State<TitleScreen> {
                         },
                       ),
                       MenuRow(
-                        label: 'NÃO',
+                        label: Data.string('no', 'NÃO'),
                         selected: _confirmCursor == 1,
                         height: 10,
                         onTap: () {
-                          AudioService.instance.sfx('sfx_move');
+                          AudioService.instance.sfx('sfx_cancel');
                           setState(() => _confirmNew = false);
                         },
                       ),

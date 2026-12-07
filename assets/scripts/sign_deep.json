@@ -1,0 +1,13 @@
+{
+  "id": "sign_deep",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "FUNDO DA CAVERNA",
+        "O explorador guarda uma recompensa.",
+        "Dizem que uma Pedra da Folha foi perdida por aqui."
+      ]
+    }
+  ]
+}

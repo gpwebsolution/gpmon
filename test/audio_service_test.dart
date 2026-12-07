@@ -58,7 +58,7 @@ class FakeAudioBackend implements AudioBackend {
   @override
   Future<void> playSfx(int voice, String asset,
       {required double volume, required bool loop}) async {
-    log.add('sfx:$voice:$asset:loop=$loop');
+    log.add('sfx:$voice:$asset:loop=$loop:vol=${volume.toStringAsFixed(3)}');
     if (autoCompleteSfx) return;
     final c = Completer<void>();
     sfx[voice] = c;
@@ -81,7 +81,7 @@ class FakeAudioBackend implements AudioBackend {
 
   @override
   Future<void> playJingle(String asset, {required double volume}) async {
-    log.add('jingle:$asset');
+    log.add('jingle:$asset:vol=${volume.toStringAsFixed(3)}');
     if (autoCompleteJingle) return;
     jingle = Completer<void>();
     return jingle!.future;
@@ -361,5 +361,61 @@ void main() {
     await svc.init(loadPrefs: false);
     await svc.cry('brasito');
     expect(fake.log.any((e) => e.contains('cry_brasito.wav')), isTrue);
+  });
+
+  test('loudness por grupo: cry > sfx > jingle > ambiente', () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    await svc.setVolumes(master: 1, bgm: 1, sfx: 0.5);
+    await svc.sfx('sfx_high');
+    await svc.cry('brasito');
+    await svc.playJingle('jingle_win');
+    await svc.playAmbient('amb_water');
+    await Future<void>.delayed(Duration.zero);
+    double volumeOf(String needle) {
+      final line = fake.log.firstWhere((e) => e.contains(needle));
+      return double.parse(line.split('vol=').last);
+    }
+
+    final sfx = volumeOf('sfx_high.wav');
+    final cry = volumeOf('cry_brasito.wav');
+    final jingle = volumeOf('jingle_win.wav');
+    final ambient = volumeOf('amb_water.wav');
+    expect(cry, greaterThan(sfx));
+    expect(sfx, greaterThan(jingle));
+    expect(jingle, greaterThan(ambient));
+    expect(ambient, closeTo(0.5 * 0.35, 0.001));
+  });
+
+  test('fade de área faz fade-out antes do fade-in e ignora mesma trilha',
+      () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    await svc.playBgm('bgm_a');
+    await Future<void>.delayed(Duration.zero);
+    fake.bgmFades.clear();
+
+    await svc.playBgm('bgm_b', fadeMs: 260, crossfade: true);
+    await Future<void>.delayed(Duration.zero);
+    expect(fake.bgmFades.first, 0);
+    expect(fake.bgmFades.last, closeTo(0.55, 0.001));
+
+    final count = fake.bgmFades.length;
+    await svc.playBgm('bgm_b', fadeMs: 260, crossfade: true);
+    await Future<void>.delayed(Duration.zero);
+    expect(fake.bgmFades.length, count);
+  });
+
+  test('playBgm comum não antecipa fade-out de área', () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    await svc.playBgm('bgm_a');
+    fake.bgmFades.clear();
+    await svc.playBgm('bgm_b');
+    await Future<void>.delayed(Duration.zero);
+    expect(fake.bgmFades.first, closeTo(0.55, 0.001));
   });
 }

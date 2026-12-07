@@ -39,6 +39,21 @@
       "id": "tm08",
       "move": "chute",
       "item": "item_tm08"
+    },
+    {
+      "id": "tm09",
+      "move": "ferroada",
+      "item": "item_tm09"
+    },
+    {
+      "id": "tm10",
+      "move": "onda_mental",
+      "item": "item_tm10"
+    },
+    {
+      "id": "tm11",
+      "move": "golpe_marcial",
+      "item": "item_tm11"
     }
   ]
 }

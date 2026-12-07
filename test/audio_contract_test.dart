@@ -7,6 +7,24 @@ import 'package:flutter_test/flutter_test.dart';
 Map<String, dynamic> _readJson(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
+double _wavDuration(String path) {
+  final bytes = File(path).readAsBytesSync();
+  final header = ByteData.sublistView(bytes);
+  final channels = header.getUint16(22, Endian.little);
+  final rate = header.getUint32(24, Endian.little);
+  final bits = header.getUint16(34, Endian.little);
+  var offset = 12;
+  while (offset + 8 <= bytes.length) {
+    final id = String.fromCharCodes(bytes.sublist(offset, offset + 4));
+    final size = header.getUint32(offset + 4, Endian.little);
+    if (id == 'data') {
+      return size / (rate * channels * (bits ~/ 8));
+    }
+    offset += 8 + size + (size.isOdd ? 1 : 0);
+  }
+  throw StateError('sem chunk data: $path');
+}
+
 void main() {
   final manifest = _readJson('assets/data/audio_manifest.json');
   final entries = (manifest['entries'] as Map).cast<String, dynamic>();
@@ -99,11 +117,128 @@ void main() {
     expect(total, lessThanOrEqualTo(7 * 1000 * 1000));
   });
 
+  test('cries têm estágio/forma e duração cresce por linha evolutiva', () {
+    final speciesJson = _readJson('assets/data/species.json');
+    final species =
+        (speciesJson['species'] as List).cast<Map<String, dynamic>>();
+    final parents = <String, String>{};
+    for (final sp in species) {
+      for (final raw in (sp['evolutions'] as List? ?? const [])) {
+        final to = (raw as Map<String, dynamic>)['to'] as String?;
+        if (to != null) parents[to] = sp['id'] as String;
+      }
+    }
+    int stageOf(String id) {
+      var depth = 0;
+      var current = id;
+      final seen = <String>{};
+      while (parents[current] != null && seen.add(current)) {
+        current = parents[current]!;
+        depth++;
+      }
+      return depth;
+    }
+
+    String rootOf(String id) {
+      final seen = <String>{};
+      while (parents[id] != null && seen.add(id)) {
+        id = parents[id]!;
+      }
+      return id;
+    }
+
+    final forms = <String>{};
+    final signatures = <int>{};
+    final durations = <String, double>{};
+    for (final sp in species) {
+      final id = sp['id'] as String;
+      final key = 'cry_$id';
+      expect(entries.containsKey(key), isTrue, reason: 'cry ausente: $key');
+      final entry = entries[key] as Map<String, dynamic>;
+      expect(entry['kind'], 'cry', reason: key);
+      final expectedStage = sp['rarity'] == 'legendary' ? 2 : stageOf(id);
+      expect(entry['stage'], expectedStage, reason: 'estágio de $key');
+      final form = entry['form'] as String?;
+      expect(form, isNotNull, reason: 'forma de $key');
+      forms.add(form!);
+      final path = 'assets/audio/${entry['asset']}';
+      signatures.add(Object.hashAll(File(path).readAsBytesSync()));
+      durations[key] = _wavDuration(path);
+    }
+    expect(forms.length, greaterThanOrEqualTo(4),
+        reason: 'timbre pouco variado entre tipos');
+    expect(signatures.length, species.length,
+        reason: 'cries deveriam ser únicos por espécie');
+
+    final families = <String, List<String>>{};
+    for (final sp in species) {
+      final id = sp['id'] as String;
+      families.putIfAbsent(rootOf(id), () => []).add(id);
+    }
+    int stage(String id) => entries['cry_$id']['stage'] as int;
+    for (final ids in families.values) {
+      ids.sort((a, b) => stage(a).compareTo(stage(b)));
+      for (var i = 1; i < ids.length; i++) {
+        expect(durations['cry_${ids[i]}']!,
+            greaterThan(durations['cry_${ids[i - 1]}']!),
+            reason: 'estágio ${ids[i]} deveria durar mais que ${ids[i - 1]}');
+      }
+    }
+  });
+
+  test('SFX de UI cobrem cursor/select/cancel/erro/save', () {
+    const ids = [
+      'sfx_cursor',
+      'sfx_select',
+      'sfx_cancel',
+      'sfx_menu_error',
+      'sfx_save',
+    ];
+    for (final id in ids) {
+      expect(entries.containsKey(id), isTrue, reason: 'SFX de UI ausente: $id');
+    }
+    final ui = Directory('lib/ui')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'))
+        .map((f) => f.readAsStringSync())
+        .join('\n');
+    for (final id in ids) {
+      expect(ui.contains("'$id'"), isTrue, reason: 'UI não usa $id');
+    }
+    expect(ui.contains("'sfx_move'"), isFalse,
+        reason: 'UI ainda usa o som antigo sfx_move');
+  });
+
+  test('SFX de moeda existe e é usado na loja/recompensa', () {
+    expect(entries.containsKey('sfx_coin'), isTrue);
+    final src = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'))
+        .map((f) => f.readAsStringSync())
+        .join('\n');
+    expect(src.contains("'sfx_coin'"), isTrue);
+  });
+
+  test('jingles de encontro e de criatura rara existem', () {
+    for (final id in ['jingle_encounter', 'jingle_rare']) {
+      expect(entries.containsKey(id), isTrue, reason: 'jingle ausente: $id');
+      expect(entries[id]['kind'], 'jingle');
+    }
+    expect(entries['jingle_rare']['asset'],
+        isNot(entries['jingle_encounter']['asset']));
+  });
+
   test('ids de BGM esperados existem no manifesto', () {
     const required = [
       'bgm_title',
       'bgm_world',
-      'bgm_route',
+      'bgm_city',
+      'bgm_forest',
+      'bgm_cave',
+      'bgm_league',
+      'bgm_legendary',
       'bgm_center',
       'bgm_battle_wild',
       'bgm_battle_trainer',

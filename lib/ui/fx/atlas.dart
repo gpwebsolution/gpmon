@@ -27,7 +27,7 @@ import 'package:flutter/widgets.dart'
         Widget;
 
 class FxSprite {
-  const FxSprite({
+  FxSprite({
     required this.name,
     required this.image,
     required this.x,
@@ -51,22 +51,26 @@ class FxSprite {
   final int rows;
   final int fps;
 
-  /// Retângulo do [frame] dentro do sheet (frame é ciclado).
-  Rect frameRect(int frame) {
-    if (frames <= 0) {
+  /// Rect de cada frame, montado na primeira consulta e reutilizado a 60 FPS.
+  late final List<Rect> _frameRects = List<Rect>.generate(
+    frames <= 0 ? 1 : frames,
+    (f) {
+      final cols = columns > 0 ? columns : 1;
+      final col = f % cols;
+      final row = f ~/ cols;
       return Rect.fromLTWH(
-          x.toDouble(), y.toDouble(), w.toDouble(), h.toDouble());
-    }
-    final f = frame % frames;
-    final col = f % columns;
-    final row = f ~/ columns;
-    return Rect.fromLTWH(
-      (x + col * w).toDouble(),
-      (y + row * h).toDouble(),
-      w.toDouble(),
-      h.toDouble(),
-    );
-  }
+        (x + col * w).toDouble(),
+        (y + row * h).toDouble(),
+        w.toDouble(),
+        h.toDouble(),
+      );
+    },
+    growable: false,
+  );
+
+  /// Retângulo do [frame] dentro do sheet (frame é ciclado).
+  Rect frameRect(int frame) =>
+      frames <= 0 ? _frameRects.first : _frameRects[frame % frames];
 
   @override
   String toString() => 'FxSprite($name ${w}x$h frames=$frames)';

@@ -21,7 +21,7 @@ import 'timings.dart';
 // --------------------------------------------------------------------------
 
 class SpriteSheet {
-  const SpriteSheet({
+  SpriteSheet({
     required this.image,
     required this.frameW,
     required this.frameH,
@@ -34,6 +34,17 @@ class SpriteSheet {
   int get columns => image.width ~/ frameW;
   int get rows => image.height ~/ frameH;
   int get frameCount => columns * rows;
+
+  late final List<Rect> _srcRects = List<Rect>.generate(
+    frameCount,
+    (i) => Rect.fromLTWH(
+      ((i % columns) * frameW).toDouble(),
+      ((i ~/ columns) * frameH).toDouble(),
+      frameW.toDouble(),
+      frameH.toDouble(),
+    ),
+    growable: false,
+  );
 
   static Future<SpriteSheet> load(
     String asset, {
@@ -50,16 +61,7 @@ class SpriteSheet {
 
   void drawFrame(Canvas canvas, int index, Rect dst, Paint paint) {
     if (frameCount <= 0) return;
-    final i = index % frameCount;
-    final col = i % columns;
-    final row = i ~/ columns;
-    final src = Rect.fromLTWH(
-      (col * frameW).toDouble(),
-      (row * frameH).toDouble(),
-      frameW.toDouble(),
-      frameH.toDouble(),
-    );
-    canvas.drawImageRect(image, src, dst, paint);
+    canvas.drawImageRect(image, _srcRects[index % frameCount], dst, paint);
   }
 }
 
@@ -212,7 +214,8 @@ class _FlashEffect extends FxEffect {
 
   @override
   void paint(Canvas canvas, Size size, int frame) {
-    final a = (maxAlpha * (1 - progress(frame))).clamp(0.0, 1.0);
+    final cap = FxLayerController.reduceFlashes ? 0.18 : maxAlpha;
+    final a = (min(maxAlpha, cap) * (1 - progress(frame))).clamp(0.0, 1.0);
     if (a <= 0) return;
     canvas.drawRect(
       Offset.zero & size,
@@ -348,6 +351,39 @@ class _ShakeEffect extends FxEffect {
   }
 }
 
+class _ZoomEffect extends FxEffect {
+  _ZoomEffect({
+    required super.startFrame,
+    required super.frames,
+    required this.amount,
+  });
+
+  final double amount;
+
+  double scaleAt(int frame) {
+    final p = progress(frame);
+    return 1 + amount * sin(pi * p);
+  }
+}
+
+class _PanEffect extends FxEffect {
+  _PanEffect({
+    required super.startFrame,
+    required super.frames,
+    required this.dx,
+    required this.dy,
+  });
+
+  final double dx;
+  final double dy;
+
+  Offset offsetAt(int frame) {
+    final p = progress(frame);
+    final ease = 1 - pow(1 - p, 2);
+    return Offset(dx * ease, dy * ease);
+  }
+}
+
 class _FilterCycleEffect extends FxEffect {
   _FilterCycleEffect({
     required super.startFrame,
@@ -393,6 +429,9 @@ class _TintEffect extends FxEffect {
 // --------------------------------------------------------------------------
 
 class FxLayerController extends ChangeNotifier {
+  /// Acessibilidade: limita flashes fortes e remove inversões de tela.
+  static bool reduceFlashes = false;
+
   final List<FxEffect> _effects = [];
   int _frame = 0;
 
@@ -427,6 +466,28 @@ class FxLayerController extends ChangeNotifier {
         ampX: ampX,
         ampY: ampY,
         pattern: pattern,
+      ));
+
+  void zoom({
+    double amount = 0.05,
+    int frames = FxTimings.cameraZoom,
+  }) =>
+      _add(_ZoomEffect(
+        startFrame: _frame,
+        frames: frames,
+        amount: amount,
+      ));
+
+  void pan({
+    double dx = 0,
+    double dy = 0,
+    int frames = FxTimings.cameraPan,
+  }) =>
+      _add(_PanEffect(
+        startFrame: _frame,
+        frames: frames,
+        dx: dx,
+        dy: dy,
       ));
 
   void flash({
@@ -541,13 +602,40 @@ class FxLayerController extends ChangeNotifier {
     return Offset(dx.roundToDouble(), dy.roundToDouble());
   }
 
+  /// Escala de câmera aplicada à cena (1 = sem zoom).
+  double get cameraScale {
+    var scale = 1.0;
+    for (final e in _effects) {
+      if (e is _ZoomEffect && e.isActive(_frame)) {
+        scale *= e.scaleAt(_frame);
+      }
+    }
+    return scale;
+  }
+
+  /// Deslocamento de câmera (parallax), em pixels de tela.
+  Offset get cameraOffset {
+    var dx = 0.0;
+    var dy = 0.0;
+    for (final e in _effects) {
+      if (e is _PanEffect && e.isActive(_frame)) {
+        final o = e.offsetAt(_frame);
+        dx += o.dx;
+        dy += o.dy;
+      }
+    }
+    return Offset(dx.roundToDouble(), dy.roundToDouble());
+  }
+
   /// Filtros de paleta ativos, do mais externo para o mais interno.
   List<ColorFilter> get activeFilters {
     final filters = <ColorFilter>[];
     for (final e in _effects) {
       if (!e.isActive(_frame)) continue;
       if (e is _InvertEffect) {
-        filters.add(PaletteService.invert());
+        if (!FxLayerController.reduceFlashes) {
+          filters.add(PaletteService.invert());
+        }
       } else if (e is _DarkenEffect) {
         filters.add(PaletteService.darken(e.steps));
       } else if (e is _TintEffect) {
@@ -617,9 +705,18 @@ class _FxLayerState extends State<FxLayer> with SingleTickerProviderStateMixin {
       listenable: widget.controller,
       builder: (context, _) {
         Widget scene = RepaintBoundary(child: widget.child);
-        final shake = widget.controller.shakeOffset;
-        if (shake != Offset.zero) {
-          scene = Transform.translate(offset: shake, child: scene);
+        final scale = widget.controller.cameraScale;
+        if (scale != 1) {
+          scene = Transform.scale(
+            scale: scale,
+            alignment: Alignment.center,
+            child: scene,
+          );
+        }
+        final offset =
+            widget.controller.shakeOffset + widget.controller.cameraOffset;
+        if (offset != Offset.zero) {
+          scene = Transform.translate(offset: offset, child: scene);
         }
         for (final filter in widget.controller.activeFilters) {
           scene = ColorFiltered(colorFilter: filter, child: scene);

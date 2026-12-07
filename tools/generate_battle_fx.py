@@ -137,7 +137,7 @@ class Packer:
 
 
 # ==========================================================================
-# ESFERAS (5 tipos originais, sem Pokébola)
+# ESFERAS (8 tipos: 5 elementais + Great/Ultra/Master originais)
 # ==========================================================================
 SPHERE_TYPES = {
     'ember': ('#e84830', '#ffb060', '#ff7050'),
@@ -145,6 +145,10 @@ SPHERE_TYPES = {
     'drop': ('#3070d8', '#a8d8ff', '#60a0f0'),
     'gale': ('#40b0a8', '#d0fff8', '#80e0d0'),
     'volt': ('#e0b020', '#fff080', '#f0d050'),
+    # Esferas especiais (Great/Ultra/Master), mesma arte, paletas distintas.
+    'great': ('#3060c0', '#a0c0ff', '#5080e0'),
+    'ultra': ('#202020', '#f0d050', '#404040'),
+    'master': ('#8030c0', '#e0a0ff', '#b060e0'),
 }
 
 
@@ -1162,6 +1166,23 @@ def door_tile(i):
     return im
 
 
+def stairs_tile(i):
+    im = canvas(16, 16)
+    b = Brush(im)
+    b.rect(0, 0, 15, 15, '#d8c8a0')
+    b.rect(0, 0, 15, 1, '#b8a880')
+    b.rect(1, 1, 14, 15, OUTLINE)
+    b.rect(2, 2, 13, 14, '#8a5a2a')
+    b.rect(2, 2, 13, 2, '#c89850')
+    for k in range(4):
+        y = 3 + k * 3
+        b.rect(2, y, 13, y + 1, '#5a3616')
+        b.rect(2, y + 1, 13, y + 2, '#c89850')
+    glint = 4 + (i % 3) * 3
+    b.rect(4, glint, 11, glint, '#f8e0a0')
+    return im
+
+
 def tower_tile(i):
     im = canvas(16, 16)
     b = Brush(im)
@@ -1235,6 +1256,45 @@ def shadow_tile():
     return im
 
 
+def plate_tile(frame):
+    im = canvas(16, 16)
+    b = Brush(im)
+    pressed = frame >= 2
+    pulse = frame % 2
+    b.ell(2, 5, 13, 14, '#3a3a44')
+    b.ell(3, 6, 12, 13, '#60606c')
+    b.ell(4, 7, 11, 12, '#8a8a98')
+    rim = '#f8d038' if pressed else '#d8b040'
+    if pulse:
+        rim = '#fff6a0' if pressed else '#f0d060'
+    b.rect(5, 8, 10, 10, rim)
+    b.rect(6, 9, 9, 9, '#fff6d0' if pressed and pulse else '#604020')
+    if pressed:
+        b.rect(5, 9, 10, 10, '#40b060')
+        b.px(7, 9, '#b8ffc0')
+    return im
+
+
+def sign_tile(frame):
+    im = canvas(16, 16)
+    b = Brush(im)
+    b.rect(7, 9, 8, 15, OUTLINE)
+    b.rect(7, 9, 8, 15, '#8a5a2a')
+    b.rect(1, 1, 14, 9, OUTLINE)
+    b.rect(2, 2, 13, 8, '#c89850')
+    b.rect(2, 2, 13, 2, '#e8c070')
+    b.rect(4, 4, 11, 4, '#604020')
+    b.rect(4, 6, 10, 6, '#604020')
+    if frame == 1:
+        b.px(12, 3, '#fff6c0')
+        b.px(11, 4, '#f0d060')
+    elif frame == 2:
+        b.px(12, 3, '#f0d060')
+        b.px(13, 2, '#fff6c0')
+        b.px(11, 5, '#fff6c0')
+    return im
+
+
 def gen_world_anim():
     packer = Packer(200, 1)
     groups = [
@@ -1243,12 +1303,15 @@ def gen_world_anim():
         ('world_tree', [tree_tile(i) for i in range(3)], 3, 4),
         ('world_grass', [grass_tile(i) for i in range(3)], 3, 4),
         ('world_door', [door_tile(i) for i in range(3)], 3, 8),
+        ('world_stairs', [stairs_tile(i) for i in range(3)], 3, 4),
         ('world_tower', [tower_tile(i) for i in range(4)], 4, 6),
         ('world_coast', [coast_tile(i) for i in range(4)], 4, 6),
         ('world_heal_machine', [heal_machine_tile(i) for i in range(4)], 4, 6),
         ('world_pc', [pc_tile(i) for i in range(2)], 2, 2),
         ('world_counter', [counter_tile()], 1, 1),
         ('world_shadow', [shadow_tile()], 1, 1),
+        ('world_plate', [plate_tile(i) for i in range(4)], 4, 6),
+        ('world_sign', [sign_tile(i) for i in range(3)], 3, 3),
     ]
     for name, frames, count, fps in groups:
         w = 16 * count
@@ -1278,6 +1341,33 @@ WORLD_CHARS = {
                  pants='#7a6a4a', glasses=True),
     'trainer': dict(cap='#8040b0', brim='#202020', hair='#202020',
                     shirt='#8040b0', pants='#303030'),
+    'shop': dict(cap=None, hair='#5a3a1a', shirt='#f0e0c0',
+                 pants='#6a4a2a', apron='#c84a30'),
+    'sailor': dict(cap='#f0f0f0', brim='#3060c0', hair='#202020',
+                   shirt='#3060c0', pants='#f0f0f0'),
+    'miner': dict(cap='#f0c030', brim='#a07010', hair='#5a3a1a',
+                  shirt='#b06030', pants='#3a4a6a', beard='#5a3a1a',
+                  lamp='#fff6a0'),
+    'explorer': dict(cap='#c8a060', brim='#8a5a2a', hair='#7a4a22',
+                     shirt='#a07040', pants='#4a5a2a', beard='#7a4a22'),
+    'guide': dict(cap='#d0d0d0', brim='#f0e0c0', hair='#202020',
+                  shirt='#3a6a9a', pants='#303030'),
+    'mom': dict(cap=None, hair='#7a4a22', shirt='#e07090',
+                pants='#6a4a8a', apron='#f8e0e8'),
+    'kid': dict(cap='#f0c030', brim='#d09010', hair='#202020',
+                shirt='#f0a030', pants='#3050a0'),
+    'guard': dict(cap='#606060', brim='#303030', hair='#202020',
+                  shirt='#4060a0', pants='#303030', lamp='#f8d038'),
+    'fisher': dict(cap='#a8d8f8', brim='#f0f0f0', hair='#7a4a22',
+                   shirt='#f0e0a0', pants='#3a6a4a', beard='#7a4a22'),
+    'traveler': dict(cap=None, hair='#a06030', shirt='#c06030',
+                     pants='#5a3a1a'),
+    'leader': dict(cap='#3060c0', brim='#f0f0f0', hair='#202020',
+                   shirt='#3060c0', pants='#303030'),
+    'elite': dict(cap='#d0b040', brim='#202020', hair='#202020',
+                  shirt='#d0b040', pants='#303030'),
+    'champion': dict(cap='#f0d038', brim='#b08010', hair='#202020',
+                     shirt='#f0d038', pants='#202060'),
 }
 
 
@@ -1311,6 +1401,9 @@ def world_char_frame(dr, pose, p):
     b.rect(11, 9 + bob, 12, 12 + bob, shirt)
     b.px(3, 12 + bob, skin)
     b.px(12, 12 + bob, skin)
+    if p.get('apron'):
+        b.rect(5, 9 + bob, 10, 12 + bob, p['apron'])
+        b.rect(5, 9 + bob, 5, 12 + bob, p['apron'])
 
     b.ell(4, top, 11, 7 + bob, skin)
     if dr == 'up':
@@ -1333,6 +1426,9 @@ def world_char_frame(dr, pose, p):
                 b.rect(2, top + 1, 4, top + 2, brim)
             elif dr == 'right':
                 b.rect(11, top + 1, 13, top + 2, brim)
+        if p.get('lamp') and dr != 'up':
+            b.px(7, top + 1, p['lamp'])
+            b.px(8, top + 1, '#fff6d0')
     else:
         b.rect(4, top, 11, top + 1, hair)
 
@@ -1348,6 +1444,10 @@ def world_char_frame(dr, pose, p):
             b.px(6, ey, '#151515')
             b.px(9, ey, '#151515')
         b.rect(7, ey + 2, 8, ey + 2, '#b07050')
+        if p.get('beard'):
+            b.rect(5, ey + 3, 10, ey + 3, p['beard'])
+            b.px(4, ey + 2, p['beard'])
+            b.px(11, ey + 2, p['beard'])
     elif dr == 'left':
         b.px(5, ey, '#151515')
     elif dr == 'right':

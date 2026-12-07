@@ -1254,6 +1254,1607 @@
         "sweep": 2.0,
         "vibrato": 7
       }
+    },
+    {
+      "id": "larvinha",
+      "name": "Larvinha",
+      "rarity": "common",
+      "types": [
+        "bug"
+      ],
+      "hp": 40,
+      "atk": 35,
+      "def": 40,
+      "spd": 45,
+      "special": 30,
+      "xpYield": 52,
+      "captureRate": 255,
+      "growth": "fast",
+      "height": 0.3,
+      "weight": 2.5,
+      "category": "Larva",
+      "description": "Uma larva curiosa que se enrola em folhas para se proteger do frio.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "casulito",
+          "level": 14
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "picada"
+        },
+        {
+          "level": 6,
+          "move": "teia"
+        },
+        {
+          "level": 10,
+          "move": "ferroada"
+        },
+        {
+          "level": 14,
+          "move": "casulo"
+        },
+        {
+          "level": 18,
+          "move": "ferrao"
+        }
+      ],
+      "cry": {
+        "base": 700,
+        "duty": 0.1,
+        "sweep": 0.6,
+        "vibrato": 7,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "casulito",
+      "name": "Casulito",
+      "rarity": "uncommon",
+      "types": [
+        "bug"
+      ],
+      "hp": 52,
+      "atk": 45,
+      "def": 62,
+      "spd": 40,
+      "special": 40,
+      "xpYield": 118,
+      "captureRate": 120,
+      "growth": "fast",
+      "height": 0.7,
+      "weight": 8.0,
+      "category": "Casulo",
+      "description": "Dorme pendurado em galhos; sua casca endurece a cada dia.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "besouroso",
+          "level": 30
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "picada"
+        },
+        {
+          "level": 8,
+          "move": "teia"
+        },
+        {
+          "level": 12,
+          "move": "ferroada"
+        },
+        {
+          "level": 16,
+          "move": "casulo"
+        },
+        {
+          "level": 20,
+          "move": "zumbido"
+        }
+      ],
+      "cry": {
+        "base": 713,
+        "duty": 0.115,
+        "sweep": 0.67,
+        "vibrato": 12,
+        "dur": 0.16
+      }
+    },
+    {
+      "id": "besouroso",
+      "name": "Besouroso",
+      "rarity": "rare",
+      "types": [
+        "bug",
+        "rock"
+      ],
+      "hp": 68,
+      "atk": 78,
+      "def": 92,
+      "spd": 48,
+      "special": 55,
+      "xpYield": 190,
+      "captureRate": 45,
+      "growth": "fast",
+      "height": 1.2,
+      "weight": 42.0,
+      "category": "Besouro",
+      "description": "Sua carapaça mineral resiste a pedras; usa os chifres para escavar.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "ferrao"
+        },
+        {
+          "level": 1,
+          "move": "ferroada"
+        },
+        {
+          "level": 1,
+          "move": "zumbido"
+        },
+        {
+          "level": 20,
+          "move": "cristal"
+        },
+        {
+          "level": 24,
+          "move": "rocha_viva"
+        },
+        {
+          "level": 28,
+          "move": "terremoto"
+        }
+      ],
+      "cry": {
+        "base": 726,
+        "duty": 0.13,
+        "sweep": 0.74,
+        "vibrato": 17,
+        "dur": 0.18
+      }
+    },
+    {
+      "id": "mentinho",
+      "name": "Mentinho",
+      "rarity": "common",
+      "types": [
+        "psychic"
+      ],
+      "hp": 38,
+      "atk": 30,
+      "def": 32,
+      "spd": 52,
+      "special": 62,
+      "xpYield": 58,
+      "captureRate": 255,
+      "growth": "slow",
+      "height": 0.4,
+      "weight": 3.0,
+      "category": "Mente",
+      "description": "Consegue mover colheres com o olhar, mas ainda erra a própria colher.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "vidente",
+          "level": 15
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "confusao"
+        },
+        {
+          "level": 8,
+          "move": "telecinese"
+        },
+        {
+          "level": 12,
+          "move": "onda_mental"
+        },
+        {
+          "level": 16,
+          "move": "hipnose"
+        },
+        {
+          "level": 20,
+          "move": "premunicao"
+        }
+      ],
+      "cry": {
+        "base": 739,
+        "duty": 0.145,
+        "sweep": 0.81,
+        "vibrato": 22,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "vidente",
+      "name": "Vidente",
+      "rarity": "uncommon",
+      "types": [
+        "psychic"
+      ],
+      "hp": 55,
+      "atk": 40,
+      "def": 48,
+      "spd": 62,
+      "special": 88,
+      "xpYield": 138,
+      "captureRate": 120,
+      "growth": "slow",
+      "height": 1.0,
+      "weight": 14.0,
+      "category": "Vidente",
+      "description": "Lê intenções antes do movimento e flutua quando concentra a mente.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "oraculo",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "psico"
+        },
+        {
+          "level": 1,
+          "move": "onda_mental"
+        },
+        {
+          "level": 12,
+          "move": "hipnose"
+        },
+        {
+          "level": 16,
+          "move": "barreira"
+        },
+        {
+          "level": 20,
+          "move": "premunicao"
+        },
+        {
+          "level": 24,
+          "move": "telecinese"
+        }
+      ],
+      "cry": {
+        "base": 752,
+        "duty": 0.16,
+        "sweep": 0.88,
+        "vibrato": 8,
+        "dur": 0.16
+      }
+    },
+    {
+      "id": "oraculo",
+      "name": "Oráculo",
+      "rarity": "rare",
+      "types": [
+        "psychic",
+        "ghost"
+      ],
+      "hp": 72,
+      "atk": 48,
+      "def": 62,
+      "spd": 78,
+      "special": 108,
+      "xpYield": 210,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.5,
+      "weight": 20.0,
+      "category": "Oráculo",
+      "description": "Enxerga ecos do futuro; sua presença faz o ar vibrar em silêncio.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "premunicao"
+        },
+        {
+          "level": 1,
+          "move": "psico"
+        },
+        {
+          "level": 1,
+          "move": "barreira"
+        },
+        {
+          "level": 20,
+          "move": "hipnose"
+        },
+        {
+          "level": 24,
+          "move": "mortalha"
+        },
+        {
+          "level": 28,
+          "move": "onda_mental"
+        }
+      ],
+      "cry": {
+        "base": 765,
+        "duty": 0.175,
+        "sweep": 0.95,
+        "vibrato": 13,
+        "dur": 0.18
+      }
+    },
+    {
+      "id": "fumacinha",
+      "name": "Fumacinha",
+      "rarity": "common",
+      "types": [
+        "ghost"
+      ],
+      "hp": 36,
+      "atk": 42,
+      "def": 34,
+      "spd": 58,
+      "special": 56,
+      "xpYield": 55,
+      "captureRate": 255,
+      "growth": "medium",
+      "height": 0.5,
+      "weight": 1.0,
+      "category": "Fumaça",
+      "description": "Uma fumaça tímida que se esconde em cantos escuros e imita vozes.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "assombro",
+          "level": 14
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "lamber"
+        },
+        {
+          "level": 8,
+          "move": "maldade"
+        },
+        {
+          "level": 12,
+          "move": "susto"
+        },
+        {
+          "level": 16,
+          "move": "mortalha"
+        },
+        {
+          "level": 20,
+          "move": "possessao"
+        }
+      ],
+      "cry": {
+        "base": 778,
+        "duty": 0.19,
+        "sweep": 0.6,
+        "vibrato": 18,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "assombro",
+      "name": "Assombro",
+      "rarity": "uncommon",
+      "types": [
+        "ghost"
+      ],
+      "hp": 54,
+      "atk": 58,
+      "def": 46,
+      "spd": 68,
+      "special": 72,
+      "xpYield": 132,
+      "captureRate": 120,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 3.0,
+      "category": "Sombra",
+      "description": "Arrepia a nuca de quem passa; desaparece quando é observado de perto.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "espectro",
+          "level": 30
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "sombra"
+        },
+        {
+          "level": 1,
+          "move": "lamber"
+        },
+        {
+          "level": 12,
+          "move": "susto"
+        },
+        {
+          "level": 16,
+          "move": "maldade"
+        },
+        {
+          "level": 20,
+          "move": "possessao"
+        },
+        {
+          "level": 24,
+          "move": "sombra_noturna"
+        }
+      ],
+      "cry": {
+        "base": 791,
+        "duty": 0.205,
+        "sweep": 0.67,
+        "vibrato": 23,
+        "dur": 0.16
+      }
+    },
+    {
+      "id": "espectro",
+      "name": "Espectro",
+      "rarity": "rare",
+      "types": [
+        "ghost"
+      ],
+      "hp": 70,
+      "atk": 72,
+      "def": 60,
+      "spd": 88,
+      "special": 94,
+      "xpYield": 205,
+      "captureRate": 45,
+      "growth": "medium",
+      "height": 1.6,
+      "weight": 8.0,
+      "category": "Espectro",
+      "description": "Habita antigas ruínas; dizem que guarda memórias de quem se perdeu.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "sombra"
+        },
+        {
+          "level": 1,
+          "move": "possessao"
+        },
+        {
+          "level": 1,
+          "move": "mortalha"
+        },
+        {
+          "level": 20,
+          "move": "sombra_noturna"
+        },
+        {
+          "level": 24,
+          "move": "hipnose"
+        },
+        {
+          "level": 28,
+          "move": "premunicao"
+        }
+      ],
+      "cry": {
+        "base": 804,
+        "duty": 0.22,
+        "sweep": 0.74,
+        "vibrato": 9,
+        "dur": 0.18
+      }
+    },
+    {
+      "id": "brigolino",
+      "name": "Brigolino",
+      "rarity": "common",
+      "types": [
+        "fighting"
+      ],
+      "hp": 48,
+      "atk": 62,
+      "def": 44,
+      "spd": 50,
+      "special": 30,
+      "xpYield": 60,
+      "captureRate": 255,
+      "growth": "medium",
+      "height": 0.6,
+      "weight": 12.0,
+      "category": "Punho",
+      "description": "Treina golpes nas pedras da vila e nunca recusa um desafio justo.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "lutador",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "soco"
+        },
+        {
+          "level": 8,
+          "move": "golpe_baixo"
+        },
+        {
+          "level": 12,
+          "move": "treino"
+        },
+        {
+          "level": 16,
+          "move": "soco_duplo"
+        },
+        {
+          "level": 20,
+          "move": "contragolpe"
+        }
+      ],
+      "cry": {
+        "base": 817,
+        "duty": 0.235,
+        "sweep": 0.81,
+        "vibrato": 14,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "lutador",
+      "name": "Lutador",
+      "rarity": "uncommon",
+      "types": [
+        "fighting"
+      ],
+      "hp": 66,
+      "atk": 88,
+      "def": 62,
+      "spd": 62,
+      "special": 38,
+      "xpYield": 145,
+      "captureRate": 120,
+      "growth": "medium",
+      "height": 1.2,
+      "weight": 34.0,
+      "category": "Lutador",
+      "description": "Fortalece os punhos com treino diário; respeita quem enfrenta de frente.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "campeao",
+          "level": 34
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "soco"
+        },
+        {
+          "level": 1,
+          "move": "golpe_baixo"
+        },
+        {
+          "level": 10,
+          "move": "treino"
+        },
+        {
+          "level": 14,
+          "move": "soco_duplo"
+        },
+        {
+          "level": 18,
+          "move": "contragolpe"
+        },
+        {
+          "level": 22,
+          "move": "golpe_marcial"
+        }
+      ],
+      "cry": {
+        "base": 830,
+        "duty": 0.1,
+        "sweep": 0.88,
+        "vibrato": 19,
+        "dur": 0.16
+      }
+    },
+    {
+      "id": "campeao",
+      "name": "Campeão",
+      "rarity": "rare",
+      "types": [
+        "fighting"
+      ],
+      "hp": 88,
+      "atk": 112,
+      "def": 82,
+      "spd": 76,
+      "special": 44,
+      "xpYield": 220,
+      "captureRate": 45,
+      "growth": "medium",
+      "height": 1.8,
+      "weight": 58.0,
+      "category": "Campeão",
+      "description": "Um veterano das arenas; cada passo seu faz o chão tremer de respeito.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "golpe_marcial"
+        },
+        {
+          "level": 1,
+          "move": "soco"
+        },
+        {
+          "level": 1,
+          "move": "chute"
+        },
+        {
+          "level": 16,
+          "move": "contragolpe"
+        },
+        {
+          "level": 20,
+          "move": "terremoto"
+        },
+        {
+          "level": 24,
+          "move": "treino"
+        }
+      ],
+      "cry": {
+        "base": 843,
+        "duty": 0.115,
+        "sweep": 0.95,
+        "vibrato": 24,
+        "dur": 0.18
+      }
+    },
+    {
+      "id": "toxinho",
+      "name": "Toxinho",
+      "rarity": "common",
+      "types": [
+        "poison"
+      ],
+      "hp": 42,
+      "atk": 46,
+      "def": 42,
+      "spd": 48,
+      "special": 52,
+      "xpYield": 56,
+      "captureRate": 255,
+      "growth": "fast",
+      "height": 0.4,
+      "weight": 4.0,
+      "category": "Toxina",
+      "description": "Segrega uma toxina pegajosa; vive em poças e frestas úmidas.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "peconhento",
+          "level": 15
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "veneno"
+        },
+        {
+          "level": 8,
+          "move": "agulha_toxica"
+        },
+        {
+          "level": 12,
+          "move": "toxina"
+        },
+        {
+          "level": 16,
+          "move": "nevoa_toxica"
+        },
+        {
+          "level": 20,
+          "move": "golpe_venenoso"
+        }
+      ],
+      "cry": {
+        "base": 856,
+        "duty": 0.13,
+        "sweep": 0.6,
+        "vibrato": 10,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "peconhento",
+      "name": "Peçonhento",
+      "rarity": "uncommon",
+      "types": [
+        "poison"
+      ],
+      "hp": 58,
+      "atk": 64,
+      "def": 56,
+      "spd": 58,
+      "special": 72,
+      "xpYield": 138,
+      "captureRate": 120,
+      "growth": "fast",
+      "height": 0.9,
+      "weight": 18.0,
+      "category": "Peçonha",
+      "description": "O veneno escorre pelas presas; seu cheiro afasta predadores.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "venenarca",
+          "level": 31
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "veneno"
+        },
+        {
+          "level": 1,
+          "move": "agulha_toxica"
+        },
+        {
+          "level": 10,
+          "move": "toxina"
+        },
+        {
+          "level": 14,
+          "move": "acido"
+        },
+        {
+          "level": 18,
+          "move": "nevoa_toxica"
+        },
+        {
+          "level": 22,
+          "move": "golpe_venenoso"
+        }
+      ],
+      "cry": {
+        "base": 869,
+        "duty": 0.145,
+        "sweep": 0.67,
+        "vibrato": 15,
+        "dur": 0.16
+      }
+    },
+    {
+      "id": "venenarca",
+      "name": "Venenarca",
+      "rarity": "rare",
+      "types": [
+        "poison"
+      ],
+      "hp": 76,
+      "atk": 82,
+      "def": 70,
+      "spd": 68,
+      "special": 94,
+      "xpYield": 208,
+      "captureRate": 45,
+      "growth": "fast",
+      "height": 1.7,
+      "weight": 36.0,
+      "category": "Venenarca",
+      "description": "Comanda a umidade dos pântanos; seu veneno pode paralisar árvores.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "golpe_venenoso"
+        },
+        {
+          "level": 1,
+          "move": "toxina"
+        },
+        {
+          "level": 1,
+          "move": "acido"
+        },
+        {
+          "level": 16,
+          "move": "agulha_toxica"
+        },
+        {
+          "level": 20,
+          "move": "terremoto"
+        },
+        {
+          "level": 24,
+          "move": "nevoa_toxica"
+        }
+      ],
+      "cry": {
+        "base": 882,
+        "duty": 0.16,
+        "sweep": 0.74,
+        "vibrato": 20,
+        "dur": 0.18
+      }
+    },
+    {
+      "id": "brisinha",
+      "name": "Brisinha",
+      "rarity": "common",
+      "types": [
+        "flying"
+      ],
+      "hp": 40,
+      "atk": 42,
+      "def": 36,
+      "spd": 70,
+      "special": 40,
+      "xpYield": 50,
+      "captureRate": 255,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 1.5,
+      "category": "Brisa",
+      "description": "Planador leve que cruza as ruas da vila sem tocar o chão.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "vendaval",
+          "level": 22
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "ventania"
+        },
+        {
+          "level": 6,
+          "move": "rapido"
+        },
+        {
+          "level": 10,
+          "move": "bico_afiado"
+        },
+        {
+          "level": 14,
+          "move": "ciclone"
+        },
+        {
+          "level": 18,
+          "move": "agilidade"
+        }
+      ],
+      "cry": {
+        "base": 895,
+        "duty": 0.175,
+        "sweep": 0.81,
+        "vibrato": 25,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "vendaval",
+      "name": "Vendaval",
+      "rarity": "rare",
+      "types": [
+        "flying"
+      ],
+      "hp": 66,
+      "atk": 80,
+      "def": 58,
+      "spd": 108,
+      "special": 70,
+      "xpYield": 200,
+      "captureRate": 45,
+      "growth": "medium",
+      "height": 1.4,
+      "weight": 18.0,
+      "category": "Vendaval",
+      "description": "Bate as asas e ergue redemoinhos; voa mais alto que as nuvens de chuva.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "ventania"
+        },
+        {
+          "level": 1,
+          "move": "bico_afiado"
+        },
+        {
+          "level": 1,
+          "move": "ciclone"
+        },
+        {
+          "level": 16,
+          "move": "bico"
+        },
+        {
+          "level": 20,
+          "move": "agilidade"
+        },
+        {
+          "level": 24,
+          "move": "contragolpe"
+        }
+      ],
+      "cry": {
+        "base": 908,
+        "duty": 0.19,
+        "sweep": 0.88,
+        "vibrato": 11,
+        "dur": 0.18
+      }
+    },
+    {
+      "id": "seixinho",
+      "name": "Seixinho",
+      "rarity": "common",
+      "types": [
+        "rock"
+      ],
+      "hp": 46,
+      "atk": 56,
+      "def": 72,
+      "spd": 26,
+      "special": 28,
+      "xpYield": 54,
+      "captureRate": 255,
+      "growth": "slow",
+      "height": 0.4,
+      "weight": 16.0,
+      "category": "Seixo",
+      "description": "Rola pelas encostas; quando para, parece apenas uma pedra comum.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "granito",
+          "level": 24
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "cristal"
+        },
+        {
+          "level": 8,
+          "move": "areia"
+        },
+        {
+          "level": 12,
+          "move": "rocha_viva"
+        },
+        {
+          "level": 16,
+          "move": "cabecada"
+        },
+        {
+          "level": 20,
+          "move": "terremoto"
+        }
+      ],
+      "cry": {
+        "base": 921,
+        "duty": 0.205,
+        "sweep": 0.95,
+        "vibrato": 16,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "granito",
+      "name": "Granito",
+      "rarity": "rare",
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "hp": 84,
+      "atk": 92,
+      "def": 118,
+      "spd": 34,
+      "special": 40,
+      "xpYield": 198,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.3,
+      "weight": 120.0,
+      "category": "Granito",
+      "description": "Seu corpo é um bloco maciço; terremotos pequenos não o abalam.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "cristal"
+        },
+        {
+          "level": 1,
+          "move": "cabecada"
+        },
+        {
+          "level": 1,
+          "move": "rocha_viva"
+        },
+        {
+          "level": 16,
+          "move": "terremoto"
+        },
+        {
+          "level": 20,
+          "move": "fissura"
+        },
+        {
+          "level": 24,
+          "move": "areia"
+        }
+      ],
+      "cry": {
+        "base": 934,
+        "duty": 0.22,
+        "sweep": 0.6,
+        "vibrato": 21,
+        "dur": 0.18
+      }
+    },
+    {
+      "id": "areinha",
+      "name": "Areinha",
+      "rarity": "common",
+      "types": [
+        "ground"
+      ],
+      "hp": 44,
+      "atk": 50,
+      "def": 54,
+      "spd": 42,
+      "special": 36,
+      "xpYield": 52,
+      "captureRate": 255,
+      "growth": "medium",
+      "height": 0.3,
+      "weight": 5.0,
+      "category": "Areia",
+      "description": "Levanta pequenas tempestades de areia para se esconder de olhares.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "dunazor",
+          "level": 26
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "areia"
+        },
+        {
+          "level": 8,
+          "move": "lama"
+        },
+        {
+          "level": 12,
+          "move": "poeira"
+        },
+        {
+          "level": 16,
+          "move": "fissura"
+        },
+        {
+          "level": 20,
+          "move": "terremoto"
+        }
+      ],
+      "cry": {
+        "base": 947,
+        "duty": 0.235,
+        "sweep": 0.67,
+        "vibrato": 7,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "dunazor",
+      "name": "Dunazor",
+      "rarity": "rare",
+      "types": [
+        "ground",
+        "rock"
+      ],
+      "hp": 76,
+      "atk": 86,
+      "def": 88,
+      "spd": 52,
+      "special": 44,
+      "xpYield": 195,
+      "captureRate": 45,
+      "growth": "medium",
+      "height": 1.4,
+      "weight": 72.0,
+      "category": "Duna",
+      "description": "Escava túneis sob as dunas; sua passagem redesenha o deserto.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "fissura"
+        },
+        {
+          "level": 1,
+          "move": "terremoto"
+        },
+        {
+          "level": 1,
+          "move": "lama"
+        },
+        {
+          "level": 16,
+          "move": "cabecada"
+        },
+        {
+          "level": 20,
+          "move": "areia"
+        },
+        {
+          "level": 24,
+          "move": "poeira"
+        }
+      ],
+      "cry": {
+        "base": 960,
+        "duty": 0.1,
+        "sweep": 0.74,
+        "vibrato": 12,
+        "dur": 0.18
+      }
+    },
+    {
+      "id": "nevinha",
+      "name": "Nevinha",
+      "rarity": "common",
+      "types": [
+        "ice"
+      ],
+      "hp": 44,
+      "atk": 38,
+      "def": 48,
+      "spd": 54,
+      "special": 58,
+      "xpYield": 56,
+      "captureRate": 255,
+      "growth": "slow",
+      "height": 0.4,
+      "weight": 3.0,
+      "category": "Nevada",
+      "description": "Uma bolinha de neve viva que deixa flocos por onde passa.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "glacial",
+          "level": 25
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "gelo"
+        },
+        {
+          "level": 8,
+          "move": "granizo"
+        },
+        {
+          "level": 12,
+          "move": "presa_gelada"
+        },
+        {
+          "level": 16,
+          "move": "congelar"
+        },
+        {
+          "level": 20,
+          "move": "nevasca"
+        }
+      ],
+      "cry": {
+        "base": 973,
+        "duty": 0.115,
+        "sweep": 0.81,
+        "vibrato": 17,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "glacial",
+      "name": "Glacial",
+      "rarity": "rare",
+      "types": [
+        "ice",
+        "water"
+      ],
+      "hp": 74,
+      "atk": 62,
+      "def": 78,
+      "spd": 64,
+      "special": 96,
+      "xpYield": 202,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.5,
+      "weight": 48.0,
+      "category": "Geleira",
+      "description": "Congela a superfície do mar ao redor; navega em blocos de gelo.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "gelo"
+        },
+        {
+          "level": 1,
+          "move": "nevasca"
+        },
+        {
+          "level": 1,
+          "move": "presa_gelada"
+        },
+        {
+          "level": 16,
+          "move": "granizo"
+        },
+        {
+          "level": 20,
+          "move": "congelar"
+        },
+        {
+          "level": 24,
+          "move": "hidro"
+        }
+      ],
+      "cry": {
+        "base": 986,
+        "duty": 0.13,
+        "sweep": 0.88,
+        "vibrato": 22,
+        "dur": 0.18
+      }
+    },
+    {
+      "id": "chispa",
+      "name": "Chispa",
+      "rarity": "uncommon",
+      "types": [
+        "electric"
+      ],
+      "hp": 42,
+      "atk": 44,
+      "def": 38,
+      "spd": 78,
+      "special": 62,
+      "xpYield": 72,
+      "captureRate": 180,
+      "growth": "fast",
+      "height": 0.4,
+      "weight": 2.0,
+      "category": "Faísca",
+      "description": "Salta entre pedras úmidas; adora fazer cócegas com choques fracos.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "centelha"
+        },
+        {
+          "level": 6,
+          "move": "choque"
+        },
+        {
+          "level": 12,
+          "move": "rapido"
+        },
+        {
+          "level": 16,
+          "move": "agilidade"
+        },
+        {
+          "level": 20,
+          "move": "trovao"
+        }
+      ],
+      "cry": {
+        "base": 999,
+        "duty": 0.145,
+        "sweep": 0.95,
+        "vibrato": 8,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "folhaco",
+      "name": "Folhaço",
+      "rarity": "uncommon",
+      "types": [
+        "grass"
+      ],
+      "hp": 50,
+      "atk": 48,
+      "def": 54,
+      "spd": 46,
+      "special": 64,
+      "xpYield": 74,
+      "captureRate": 180,
+      "growth": "medium",
+      "height": 0.5,
+      "weight": 6.0,
+      "category": "Folhagem",
+      "description": "Enrola-se em folhas mornas; sua seiva tem cheiro de terra molhada.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "vinha"
+        },
+        {
+          "level": 6,
+          "move": "folha"
+        },
+        {
+          "level": 10,
+          "move": "drenar"
+        },
+        {
+          "level": 14,
+          "move": "absorver"
+        },
+        {
+          "level": 18,
+          "move": "fotossintese"
+        }
+      ],
+      "cry": {
+        "base": 1012,
+        "duty": 0.16,
+        "sweep": 0.6,
+        "vibrato": 13,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "braseiro",
+      "name": "Braseiro",
+      "rarity": "uncommon",
+      "types": [
+        "fire"
+      ],
+      "hp": 48,
+      "atk": 58,
+      "def": 46,
+      "spd": 54,
+      "special": 58,
+      "xpYield": 76,
+      "captureRate": 180,
+      "growth": "medium",
+      "height": 0.6,
+      "weight": 10.0,
+      "category": "Braseiro",
+      "description": "Carrega uma pequena fornalha no peito; dorme sobre cinzas quentes.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "brasa"
+        },
+        {
+          "level": 8,
+          "move": "lanca"
+        },
+        {
+          "level": 12,
+          "move": "mordida"
+        },
+        {
+          "level": 16,
+          "move": "impulso"
+        },
+        {
+          "level": 20,
+          "move": "descanso"
+        }
+      ],
+      "cry": {
+        "base": 1025,
+        "duty": 0.175,
+        "sweep": 0.67,
+        "vibrato": 18,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "marulho",
+      "name": "Marulho",
+      "rarity": "uncommon",
+      "types": [
+        "water"
+      ],
+      "hp": 54,
+      "atk": 46,
+      "def": 60,
+      "spd": 52,
+      "special": 66,
+      "xpYield": 75,
+      "captureRate": 180,
+      "growth": "medium",
+      "height": 0.6,
+      "weight": 12.0,
+      "category": "Marulho",
+      "description": "Imita o som das ondas para chamar companheiros nas noites de chuva.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "jato"
+        },
+        {
+          "level": 8,
+          "move": "hidro"
+        },
+        {
+          "level": 12,
+          "move": "congelar"
+        },
+        {
+          "level": 16,
+          "move": "encolher"
+        },
+        {
+          "level": 20,
+          "move": "agilidade"
+        }
+      ],
+      "cry": {
+        "base": 1038,
+        "duty": 0.19,
+        "sweep": 0.74,
+        "vibrato": 23,
+        "dur": 0.14
+      }
+    },
+    {
+      "id": "pedregulho",
+      "name": "Pedregulho",
+      "rarity": "uncommon",
+      "types": [
+        "rock"
+      ],
+      "hp": 56,
+      "atk": 72,
+      "def": 80,
+      "spd": 30,
+      "special": 32,
+      "xpYield": 78,
+      "captureRate": 180,
+      "growth": "slow",
+      "height": 0.7,
+      "weight": 38.0,
+      "category": "Pedregulho",
+      "description": "Rola montanha abaixo para se locomover; para o vento com o peso.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "cristal"
+        },
+        {
+          "level": 6,
+          "move": "areia"
+        },
+        {
+          "level": 10,
+          "move": "rocha_viva"
+        },
+        {
+          "level": 14,
+          "move": "cabecada"
+        },
+        {
+          "level": 18,
+          "move": "terremoto"
+        }
+      ],
+      "cry": {
+        "base": 1051,
+        "duty": 0.205,
+        "sweep": 0.81,
+        "vibrato": 9,
+        "dur": 0.14
+      }
     }
   ]
 }

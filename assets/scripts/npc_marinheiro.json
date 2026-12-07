@@ -1,0 +1,14 @@
+{
+  "id": "npc_marinheiro",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "Cidade Porto vive do mar.",
+        "A Loja Porto fica a oeste e a Casa do Pescador a leste.",
+        "O Pescador ensina Surf a quem quer explorar o mar.",
+        "Cuidado com a chuva na Rota 3!"
+      ]
+    }
+  ]
+}

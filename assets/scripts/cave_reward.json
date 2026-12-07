@@ -1,0 +1,36 @@
+{
+  "id": "cave_reward",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "cave_reward",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A caverna guardou seus segredos.",
+            "Volte quando quiser explorar o mar."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você chegou ao fundo da caverna!",
+            "Leve esta Pedra da Água de recompensa."
+          ]
+        },
+        {
+          "cmd": "giveItem",
+          "item": "water_stone",
+          "count": 1
+        },
+        {
+          "cmd": "setFlag",
+          "flag": "cave_reward"
+        }
+      ]
+    }
+  ]
+}

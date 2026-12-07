@@ -12,8 +12,21 @@
           "price": 700
         },
         {
+          "item": "antidote",
+          "price": 100
+        },
+        {
+          "item": "parlyz_heal",
+          "price": 200
+        },
+        {
           "item": "ball",
           "price": 200
+        },
+        {
+          "item": "ball_great",
+          "price": 600,
+          "minBadges": 1
         }
       ]
     },
@@ -42,15 +55,103 @@
         },
         {
           "item": "item_tm06",
-          "price": 3000
+          "price": 3000,
+          "minBadges": 1
         },
         {
           "item": "item_tm07",
-          "price": 3000
+          "price": 3000,
+          "minBadges": 1
         },
         {
           "item": "item_tm08",
-          "price": 3000
+          "price": 3000,
+          "minBadges": 1
+        },
+        {
+          "item": "item_tm09",
+          "price": 3000,
+          "minBadges": 1
+        },
+        {
+          "item": "item_tm10",
+          "price": 3000,
+          "minBadges": 1
+        },
+        {
+          "item": "item_tm11",
+          "price": 3000,
+          "minBadges": 1
+        },
+        {
+          "item": "hyperpotion",
+          "price": 1200,
+          "minBadges": 1
+        },
+        {
+          "item": "full_heal",
+          "price": 600,
+          "minBadges": 1
+        }
+      ]
+    },
+    "porto": {
+      "name": "Loja Porto",
+      "items": [
+        {
+          "item": "potion",
+          "price": 300
+        },
+        {
+          "item": "superpotion",
+          "price": 700
+        },
+        {
+          "item": "hyperpotion",
+          "price": 1200,
+          "minBadges": 1
+        },
+        {
+          "item": "maxpotion",
+          "price": 2500,
+          "minBadges": 2
+        },
+        {
+          "item": "full_heal",
+          "price": 600
+        },
+        {
+          "item": "fullrestore",
+          "price": 3000,
+          "minBadges": 2
+        },
+        {
+          "item": "revive",
+          "price": 1500,
+          "minBadges": 1
+        },
+        {
+          "item": "maxrevive",
+          "price": 4000,
+          "minBadges": 2
+        },
+        {
+          "item": "ball",
+          "price": 200
+        },
+        {
+          "item": "ball_great",
+          "price": 600
+        },
+        {
+          "item": "ball_ultra",
+          "price": 1200,
+          "minBadges": 1
+        },
+        {
+          "item": "water_stone",
+          "price": 2100,
+          "minBadges": 2
         }
       ]
     }

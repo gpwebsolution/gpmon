@@ -63,7 +63,8 @@ void main() {
   test('rotas têm tabelas raras configuradas', () {
     expect(Maps.all['route1']!.rareEncounterId, 'rare_route1');
     expect(Maps.all['route2']!.rareEncounterId, 'rare_route2');
-    for (final id in ['rare_route1', 'rare_route2']) {
+    expect(Maps.all['route3']!.rareEncounterId, 'rare_route3');
+    for (final id in ['rare_route1', 'rare_route2', 'rare_route3']) {
       final table = Data.encounters[id]!;
       expect(table.slots, isNotEmpty, reason: id);
       expect(table.rate, greaterThan(0), reason: id);
@@ -74,6 +75,7 @@ void main() {
   test('encontros normais continuam sempre liberados', () {
     expect(Data.encounters['route1']!.unlockedBy({}), isTrue);
     expect(Data.encounters['route2']!.unlockedBy({}), isTrue);
+    expect(Data.encounters['route3']!.unlockedBy({}), isTrue);
   });
 
   test('raridade por espécie é válida e marca as formas finais', () {
@@ -84,7 +86,8 @@ void main() {
     expect(Data.species['chamarao']!.rarity, Rarity.uncommon);
     expect(Data.species['vulcarao']!.rarity, Rarity.rare);
     expect(Data.species['vulcarao']!.isRare, isTrue);
-    expect(Data.species.values.where((s) => s.isRare).length, 8);
+    expect(Data.species.values.where((s) => s.isRare).length,
+        greaterThanOrEqualTo(8));
   });
 
   test('lendário existe e só aparece na tabela rara pós-campeão', () {

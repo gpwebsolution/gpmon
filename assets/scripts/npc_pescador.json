@@ -1,0 +1,36 @@
+{
+  "id": "npc_pescador",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "surf",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você já aprendeu Surf!",
+            "A Rota Marítima fica no lago ao norte da cidade."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Cresci pescando nesta costa.",
+            "Se quer atravessar o mar, sua criatura precisa aprender a nadar.",
+            "Tome! Agora vocês podem usar Surf no lago ao norte."
+          ]
+        },
+        {
+          "cmd": "setFlag",
+          "flag": "surf"
+        },
+        {
+          "cmd": "playSfx",
+          "asset": "sfx_save.wav"
+        }
+      ]
+    }
+  ]
+}

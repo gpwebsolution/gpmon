@@ -7,11 +7,72 @@ somente assets/maps/*.json em tempo de execução.
 import json
 import os
 
+from tileset import (
+    TILE_COUNT,
+    PATH_EDGE_BASE,
+    SAND_TILE,
+    CAVE_TILE,
+    CAVE_WALL_TILE,
+    WOOD_TILE,
+    SHORE_TILE,
+    SHADOW_TILE,
+)
+
 TILE = {
     '.': 0, ',': 1, '_': 2, '~': 3, 'T': 4, 'W': 5, 'R': 6, 'D': 7,
     'f': 8, 'S': 9, '*': 10, '=': 11, 'H': 12, 'r': 13, 'B': 14, 'b': 15,
+    'X': 16,
+    's': SAND_TILE, 'c': CAVE_TILE, 'k': CAVE_WALL_TILE, 'w': WOOD_TILE,
+    'v': SHORE_TILE,
 }
-SOLID = set('~TWR S=Bb'.replace(' ', ''))
+SOLID = set('~TWRk S=Bb'.replace(' ', ''))
+
+# Sprite próprio para NPCs com papel visual distinto. Treinadores genéricos
+# continuam usando `trainer`; elites/campeão/líderes ganham paletas próprias.
+NPC_SPRITES = {
+    'minerador': 'miner',
+    'explorador': 'explorer',
+    'marujo': 'sailor',
+    'marinheiro': 'sailor',
+    'pescador': 'fisher',
+    'mom': 'mom',
+    'menino': 'kid',
+    'guarda_liga': 'guard',
+    'lojista': 'shop',
+    'lojista_porto': 'shop',
+    'loja_tm': 'shop',
+    'guia': 'guide',
+    'viajante': 'traveler',
+    'champion': 'champion',
+    'elite1': 'elite',
+    'elite2': 'elite',
+    'elite3': 'elite',
+    'elite4': 'elite',
+    'lider2': 'leader',
+    'lider': 'leader',
+}
+
+
+def path_mask(rows, x, y):
+    """Máscara dos lados onde o caminho encosta em outro piso (N/S/W/E)."""
+    height = len(rows)
+    width = len(rows[0])
+    mask = 0
+    if y == 0 or rows[y - 1][x] != '_':
+        mask |= 1
+    if y == height - 1 or rows[y + 1][x] != '_':
+        mask |= 2
+    if x == 0 or rows[y][x - 1] != '_':
+        mask |= 4
+    if x == width - 1 or rows[y][x + 1] != '_':
+        mask |= 8
+    return mask
+
+
+def ground_tile(rows, x, y, ch):
+    if ch == '_':
+        return PATH_EDGE_BASE + path_mask(rows, x, y)
+    return TILE[ch]
 
 
 def grid(width, height, fill='.', border='T', features=None):
@@ -28,7 +89,7 @@ def league_room(name, bottom_map, top_map, trainer_id, display, script,
     """Sala padrão da Liga: portas ao sul/norte, Elite e atendente de cura."""
     return {
         'name': name,
-        'bgm': 'bgm_battle_leader.wav',
+        'bgm': 'bgm_league.wav',
         'battleBg': battle_bg,
         'rows': grid(12, 10, fill='.', border='W', features={
             (5, 0): 'D', (6, 0): 'D', (5, 9): 'D', (6, 9): 'D',
@@ -53,7 +114,7 @@ def league_room(name, bottom_map, top_map, trainer_id, display, script,
 MAPS = {
     'village': {
         'name': 'Vila Origem',
-        'bgm': 'bgm_world.wav',
+        'bgm': 'bgm_city.wav',
         'rows': [
             'TTTTTTTTT__TTTTTTTTT',
             'T........__........T',
@@ -92,17 +153,20 @@ MAPS = {
              'village'),
             ('ajudante', 13, 8, 'left', 'prof', 'dex', None, None, 0, 'Ajudante'),
         ],
+        'items': [
+            (17, 13, 'potion', 1, 'item_village_potion', None),
+        ],
     },
     'home_up': {
         'name': 'Quarto',
         'bgm': 'bgm_world.wav',
         'rows': [
             'WWWWWWWW',
-            'WBBffbbW',
-            'WffffffW',
-            'WffrrffW',
-            'WffrrffW',
-            'WfffffDW',
+            'WBBwwbbW',
+            'WwwwwwwW',
+            'WwwrrwwW',
+            'WwwrrwwW',
+            'WwwwwwXW',
             'WWWWWWWW',
         ],
         'warps': [(6, 5, 'home', 6, 5, 'down', None, None)],
@@ -114,11 +178,11 @@ MAPS = {
         'bgm': 'bgm_world.wav',
         'rows': [
             'WWWWWWWW',
-            'WBBffbbW',
-            'WffffffW',
-            'WffrrffW',
-            'WffrrffW',
-            'WfffffDW',
+            'WBBwwbbW',
+            'WwwwwwwW',
+            'WwwrrwwW',
+            'WwwrrwwW',
+            'WwwwwwXW',
             'WWWDWWWW',
         ],
         'warps': [
@@ -128,6 +192,9 @@ MAPS = {
         'signs': [],
         'npcs': [
             ('mom', 5, 2, 'down', 'villager', 'talk', 'npc_mom', None, 0, 'Mãe'),
+        ],
+        'items': [
+            (2, 2, 'potion', 1, 'item_home_potion', None),
         ],
     },
     'lab': {
@@ -170,13 +237,14 @@ MAPS = {
     },
     'route1': {
         'name': 'Rota 1',
-        'bgm': 'bgm_route.wav',
+        'bgm': 'bgm_forest.wav',
         'wildPool': ['folhinha', 'gotinha', 'brasito'],
         'wildMin': 3,
         'wildMax': 5,
         'encounterRate': 41,
         'encounterId': 'route1',
         'rareEncounterId': 'rare_route1',
+        'weather': 'snow',
         'rows': [
             'TTTTTTTTT..TTTTTTTTT',
             'T,,,,....__....,,,,T',
@@ -213,10 +281,13 @@ MAPS = {
             ('caio', 4, 8, 'right', 'trainer', 'trainer', 'npc_caio', 'caio', 4, 'Treinador Caio'),
             ('lider', 9, 2, 'down', 'prof', 'trainer', 'npc_lider', 'lider', 4, 'Líder Rocha'),
         ],
+        'items': [
+            (16, 4, 'ball', 1, 'item_route1_ball', None),
+        ],
     },
     'route2': {
         'name': 'Rota 2',
-        'bgm': 'bgm_route.wav',
+        'bgm': 'bgm_forest.wav',
         'battleBg': 'water',
         'wildPool': ['faisca', 'pipiu', 'pedrita', 'floco'],
         'wildMin': 5,
@@ -224,6 +295,7 @@ MAPS = {
         'encounterRate': 43,
         'encounterId': 'route2',
         'rareEncounterId': 'rare_route2',
+        'weather': 'rain',
         'rows': grid(20, 20, features={
             (9, 0): '.', (10, 0): '.', (9, 19): '.', (10, 19): '.',
             **{(x, y): ',' for x in (9, 10) for y in range(1, 19)},
@@ -247,12 +319,16 @@ MAPS = {
             ('bento', 7, 10, 'down', 'trainer', 'trainer', 'npc_bento', 'bento', 3, 'Treinador Bento'),
             ('viajante', 14, 14, 'left', 'villager', 'talk', 'npc_viajante', None, 0, 'Viajante'),
         ],
+        'items': [
+            (6, 10, 'superpotion', 1, 'item_route2_superpotion', None),
+        ],
     },
     'town2': {
         'name': 'Cidade Brisa',
-        'bgm': 'bgm_world.wav',
+        'bgm': 'bgm_city.wav',
         'rows': grid(22, 18, features={
             (10, 0): '.', (11, 0): '.', (10, 17): '.', (11, 17): '.',
+            (0, 9): '_', (0, 10): '_',
             **{(x, y): '.' for x in (10, 11) for y in range(1, 17)},
             **{(x, y): '.' for x in range(2, 20) for y in (9, 10)},
             **{(x, y): 'W' for x in range(14, 20) for y in range(3, 7)},
@@ -267,15 +343,224 @@ MAPS = {
             (16, 6, 'gym', 4, 10, 'up', None, None),
             (10, 0, 'league_gate', 5, 8, 'up', None, None),
             (11, 0, 'league_gate', 6, 8, 'up', None, None),
+            (0, 9, 'route3', 18, 9, 'left', None, None),
+            (0, 10, 'route3', 18, 10, 'left', None, None),
         ],
         'signs': [
             (9, 12, 'CIDADE BRISA - O ginásio fica a leste. TMs à venda na praça.', 'sign_town2'),
             (9, 1, 'LIGA GPMON - Ao norte. Exige as duas insígnias dos ginásios.', None),
+            (2, 11, 'ROTA 3 - A oeste, em direção à Cidade Porto.', None),
         ],
         'npcs': [
             ('loja_tm', 7, 9, 'down', 'villager', 'shop', None, None, 0, 'Vendedor de TMs', 'tm'),
             ('morador2', 4, 10, 'right', 'villager', 'talk', 'npc_morador2', None, 0, 'Morador'),
             ('guia', 16, 8, 'down', 'villager', 'talk', 'npc_guia', None, 0, 'Guia do Ginásio'),
+        ],
+    },
+    'route3': {
+        'name': 'Rota 3',
+        'bgm': 'bgm_forest.wav',
+        'battleBg': 'water',
+        'wildPool': ['gotinha', 'faisca', 'pipiu', 'floco'],
+        'wildMin': 9,
+        'wildMax': 12,
+        'encounterRate': 45,
+        'encounterId': 'route3',
+        'rareEncounterId': 'rare_route3',
+        'weather': 'rain',
+        'rows': grid(20, 16, features={
+            (0, 9): '_', (0, 10): '_', (19, 9): '_', (19, 10): '_',
+            **{(x, y): '_' for x in range(1, 19) for y in (9, 10)},
+            **{(x, y): ',' for x in range(2, 7) for y in range(3, 8)},
+            **{(x, y): ',' for x in range(12, 18) for y in range(3, 8)},
+            **{(x, y): ',' for x in range(2, 7) for y in range(11, 14)},
+            **{(x, y): ',' for x in range(12, 18) for y in range(11, 14)},
+            **{(x, y): 's' for x in (7, 12) for y in range(1, 5)},
+            **{(x, y): '~' for x in range(8, 12) for y in range(1, 5)},
+            **{(x, y): 's' for x in range(7, 13) for y in (5,)},
+            **{(x, y): 'v' for x in range(8, 12) for y in (5,)},
+            (7, 11): 'S',
+            (5, 2): '*', (15, 2): '*', (5, 14): '*', (15, 14): '*',
+        }),
+        'warps': [
+            (19, 9, 'town2', 2, 9, 'right', None, None),
+            (19, 10, 'town2', 2, 10, 'right', None, None),
+            (0, 9, 'town3', 20, 9, 'left', None, None),
+            (0, 10, 'town3', 20, 10, 'left', None, None),
+        ],
+        'signs': [
+            (7, 11, 'ROTA 3 - Chuva fina e criaturas de água. Cidade Porto a oeste.', 'sign_route3'),
+        ],
+        'npcs': [
+            ('tino', 9, 8, 'down', 'trainer', 'trainer', 'npc_tino', 'tino', 3, 'Pescador Tino'),
+        ],
+        'items': [
+            (10, 12, 'ball', 1, 'item_route3_ball', None),
+        ],
+    },
+    'town3': {
+        'name': 'Cidade Porto',
+        'bgm': 'bgm_city.wav',
+        'battleBg': 'water',
+        'weather': 'rain',
+        'rows': grid(22, 18, features={
+            (21, 9): '_', (21, 10): '_',
+            **{(x, y): '_' for x in (10, 11) for y in range(1, 17)},
+            **{(x, y): '_' for x in range(1, 21) for y in (9, 10)},
+            **{(x, y): 'R' for x in range(3, 9) for y in (3, 4)},
+            **{(x, y): 'W' for x in range(3, 9) for y in (5,)},
+            (5, 5): 'D', (5, 6): '_',
+            **{(x, y): 'R' for x in range(14, 20) for y in (3, 4)},
+            **{(x, y): 'W' for x in range(14, 20) for y in (5,)},
+            (16, 5): 'D', (16, 6): '_',
+            **{(x, y): 'T' for x in range(2, 7) for y in range(12, 16)},
+            **{(x, y): 's' for x in range(14, 21) for y in (11,)},
+            **{(x, y): 's' for y in range(12, 16) for x in (13, 20)},
+            **{(x, y): '~' for x in range(14, 20) for y in range(12, 16)},
+            **{(x, y): 's' for x in range(13, 21) for y in (16,)},
+            **{(x, y): 'v' for x in range(14, 20) for y in (16,)},
+            (4, 7): 'S', (15, 7): 'S', (13, 11): 'S',
+            (12, 12): '*', (7, 12): '*', (18, 2): '*',
+        }),
+        'warps': [
+            (21, 9, 'route3', 1, 9, 'right', None, None),
+            (21, 10, 'route3', 1, 10, 'right', None, None),
+            (5, 5, 'store', 4, 4, 'up', None, None),
+            (16, 5, 'house_porto', 4, 4, 'up', None, None),
+            (17, 13, 'sea_route', 2, 6, 'left', None, None),
+        ],
+        'signs': [
+            (4, 7, 'CIDADE PORTO - O cheiro do mar anuncia novas aventuras.', 'sign_town3'),
+            (15, 7, 'LOJA PORTO - Poções, Esferas e Pedras evolutivas.', None),
+            (13, 11, 'ROTA MARÍTIMA - Fale com o Pescador e use Surf para atravessar o mar.', 'sign_sea'),
+        ],
+        'npcs': [
+            ('marinheiro', 9, 11, 'right', 'villager', 'talk', 'npc_marinheiro', None, 0, 'Marinheiro'),
+            ('menino', 8, 12, 'down', 'villager', 'talk', 'npc_menino', None, 0, 'Menino'),
+        ],
+    },
+    'store': {
+        'name': 'Loja Porto',
+        'bgm': 'bgm_world.wav',
+        'rows': [
+            'WWWWWWWWWW',
+            'WBBwwwwBBW',
+            'WwwwwwwwwW',
+            'WwwrrrrwwW',
+            'WwwwwwwwwW',
+            'WWWWDWWWWW',
+        ],
+        'warps': [(4, 5, 'town3', 5, 6, 'down', None, None)],
+        'signs': [],
+        'npcs': [
+            ('lojista_porto', 4, 2, 'down', 'villager', 'shop', None, None, 0, 'Lojista do Porto', 'porto'),
+            ('cliente', 7, 3, 'left', 'villager', 'talk', 'npc_cliente_porto', None, 0, 'Cliente'),
+        ],
+    },
+    'house_porto': {
+        'name': 'Casa do Pescador',
+        'bgm': 'bgm_world.wav',
+        'rows': [
+            'WWWWWWWWWW',
+            'WBBwwwwbbW',
+            'WwwwwwwwwW',
+            'WwwrrrrwwW',
+            'WwwwwwwwwW',
+            'WWWWDWWWWW',
+        ],
+        'warps': [(4, 5, 'town3', 16, 6, 'down', None, None)],
+        'signs': [],
+        'npcs': [
+            ('pescador', 6, 2, 'down', 'villager', 'talk', 'npc_pescador', None, 0, 'Pescador'),
+        ],
+    },
+    'sea_route': {
+        'name': 'Rota Marítima',
+        'bgm': 'bgm_forest.wav',
+        'battleBg': 'water',
+        'wildPool': ['gotinha', 'pipiu', 'floco', 'marezao'],
+        'wildMin': 12,
+        'wildMax': 15,
+        'encounterRate': 40,
+        'encounterId': 'sea_route',
+        'weather': 'rain',
+        'rows': grid(20, 14, fill='~', border='~', features={
+            **{(x, y): '.' for x in range(2, 6) for y in range(5, 9)},
+            **{(x, y): '.' for x in range(12, 18) for y in range(5, 10)},
+            (4, 5): 'S', (15, 8): 'X',
+            (2, 8): 'T', (5, 8): 'T', (16, 6): 'T', (17, 6): 'T',
+        }),
+        'warps': [
+            (2, 6, 'town3', 13, 13, 'right', None, None),
+            (15, 8, 'cave1', 5, 11, 'up', None, None),
+        ],
+        'signs': [
+            (4, 5, 'ROTA MARÍTIMA - Use Surf para atravessar. A caverna fica a leste.', 'sign_sea'),
+        ],
+        'npcs': [
+            ('marujo', 13, 6, 'down', 'villager', 'talk', 'npc_marujo', None, 0, 'Marujo'),
+        ],
+        'items': [
+            (14, 7, 'superpotion', 1, 'item_sea_route_superpotion', None),
+        ],
+    },
+    'cave1': {
+        'name': 'Caverna Costeira',
+        'bgm': 'bgm_cave.wav',
+        'battleBg': 'cave',
+        'wildPool': ['pedrita', 'floco', 'geada'],
+        'wildMin': 12,
+        'wildMax': 16,
+        'encounterRate': 38,
+        'encounterId': 'cave1',
+        'rows': grid(16, 14, fill='c', border='k', features={
+            (5, 11): 'X',
+            (7, 3): 'X', (8, 3): 'S',
+            (3, 8): 'r',
+            **{(x, y): 'k' for x in range(10, 14) for y in range(2, 6)},
+            **{(x, y): '~' for x in range(11, 14) for y in range(9, 12)},
+            (6, 6): 'k', (9, 6): 'k', (6, 9): 'k', (9, 9): 'k',
+        }),
+        'warps': [
+            (5, 11, 'sea_route', 15, 7, 'down', None, None),
+            (7, 3, 'cave1_deep', 7, 11, 'up', 'cave_open',
+             'Uma rocha bloqueia a passagem. Pise na placa para abrir.'),
+        ],
+        'signs': [
+            (8, 3, 'A rocha só cede com o mecanismo da caverna. A placa fica a oeste.', 'sign_cave'),
+        ],
+        'triggers': [
+            (3, 8, 1, 1, 'cave_plate', None, 'plate'),
+        ],
+        'npcs': [
+            ('minerador', 4, 5, 'down', 'villager', 'talk', 'npc_minerador', None, 0, 'Minerador'),
+        ],
+        'items': [
+            (12, 7, 'leaf_stone', 1, 'item_cave1_leaf_stone', None),
+        ],
+    },
+    'cave1_deep': {
+        'name': 'Fundo da Caverna',
+        'bgm': 'bgm_cave.wav',
+        'battleBg': 'cave',
+        'rows': grid(14, 14, fill='c', border='k', features={
+            (7, 11): 'X',
+            (7, 3): 'r', (8, 3): 'S',
+            **{(x, y): 'k' for x in range(2, 5) for y in range(2, 5)},
+            **{(x, y): '~' for x in range(9, 12) for y in range(6, 9)},
+        }),
+        'warps': [
+            (7, 11, 'cave1', 7, 4, 'down', None, None),
+        ],
+        'signs': [
+            (8, 3, 'FUNDO DA CAVERNA - O explorador guarda uma recompensa.', 'sign_deep'),
+        ],
+        'npcs': [
+            ('explorador', 6, 4, 'down', 'villager', 'talk', 'cave_reward',
+             None, 0, 'Explorador'),
+        ],
+        'items': [
+            (2, 10, 'item_tm03', 1, 'item_cave1_deep_tm03', None),
         ],
     },
     'gym': {
@@ -299,7 +584,7 @@ MAPS = {
     },
     'league_gate': {
         'name': 'Liga GPMON - Portão',
-        'bgm': 'bgm_battle_leader.wav',
+        'bgm': 'bgm_league.wav',
         'battleBg': 'gym',
         'rows': grid(12, 10, fill='.', border='W', features={
             (5, 0): 'D', (6, 0): 'D', (5, 9): 'D', (6, 9): 'D',
@@ -335,7 +620,7 @@ MAPS = {
         'elite4', 'Elite Muralha', 'npc_elite4', battle_bg='cave'),
     'champion_room': {
         'name': 'Liga GPMON - Sala do Campeão',
-        'bgm': 'bgm_battle_leader.wav',
+        'bgm': 'bgm_cave.wav',
         'battleBg': 'cave',
         'rows': grid(14, 11, fill='.', border='W', features={
             (5, 10): 'D', (6, 10): 'D',
@@ -371,13 +656,23 @@ def build_map(map_id, spec):
             raise SystemExit(f'{map_id}: linha {i} tem {len(row)} colunas, esperado {width}')
     ground = []
     collision = []
-    for row in rows:
-        for ch in row:
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
             if ch not in TILE:
                 raise SystemExit(f'{map_id}: caractere desconhecido {ch!r}')
-            ground.append(TILE[ch])
+            ground.append(ground_tile(rows, x, y, ch))
             collision.append(1 if ch in SOLID else 0)
     above = [-1] * (width * height)
+
+    shadow = [-1] * (width * height)
+    for y in range(height - 1):
+        for x in range(width):
+            ch = rows[y][x]
+            below = rows[y + 1][x]
+            if ch == 'T' and below not in SOLID and below != '~':
+                shadow[(y + 1) * width + x] = SHADOW_TILE
+            elif ch == 'R' and below not in 'R~':
+                shadow[(y + 1) * width + x] = SHADOW_TILE
 
     objects = []
     for x, y, to_map, to_x, to_y, to_dir, requires, blocked in spec.get('warps', []):
@@ -400,6 +695,7 @@ def build_map(map_id, spec):
         (npc_id, x, y, direction, sprite, role, script, trainer, sight,
          display) = npc[:10]
         extra = npc[10] if len(npc) > 10 else None
+        sprite = NPC_SPRITES.get(npc_id, sprite)
         props = [prop('id', npc_id), prop('sprite', sprite), prop('role', role),
                  prop('dir', direction), prop('script', script),
                  prop('displayName', display), prop('sight', sight)]
@@ -411,8 +707,32 @@ def build_map(map_id, spec):
                         'x': x, 'y': y, 'width': 1, 'height': 1,
                         'properties': props})
 
+    for trigger in spec.get('triggers', []):
+        tx, ty, tw, th, script, once = trigger[:6]
+        visual = trigger[6] if len(trigger) > 6 else None
+        props = [prop('script', script)]
+        if once:
+            props.append(prop('onceFlag', once))
+        if visual:
+            props.append(prop('visual', visual))
+        objects.append({'name': f'trigger_{tx}_{ty}', 'type': 'trigger',
+                        'x': tx, 'y': ty, 'width': tw, 'height': th,
+                        'properties': props})
+
+    for ix, iy, item_id, count, flag, script in spec.get('items', []):
+        props = [prop('itemId', item_id), prop('count', count)]
+        if flag:
+            props.append(prop('flag', flag))
+        if script:
+            props.append(prop('script', script))
+        objects.append({'name': f'item_{ix}_{iy}', 'type': 'item',
+                        'x': ix, 'y': iy, 'width': 1, 'height': 1,
+                        'properties': props})
+
     map_props = [prop('displayName', spec['name']), prop('bgm', spec['bgm']),
                  prop('battleBg', spec.get('battleBg', 'grass'))]
+    if spec.get('weather'):
+        map_props.append(prop('weather', spec['weather']))
     if spec.get('wildPool'):
         map_props.append(prop('wildPool', spec['wildPool']))
         map_props.append(prop('wildMin', spec['wildMin']))
@@ -440,12 +760,12 @@ def build_map(map_id, spec):
             'firstgid': 0,
             'name': 'tiles',
             'image': 'tiles.png',
-            'imagewidth': 256,
+            'imagewidth': 16 * TILE_COUNT,
             'imageheight': 16,
             'tilewidth': 16,
             'tileheight': 16,
-            'tilecount': 16,
-            'columns': 16,
+            'tilecount': TILE_COUNT,
+            'columns': TILE_COUNT,
         }],
         'layers': [
             {'type': 'tilelayer', 'name': 'ground', 'width': width, 'height': height,
@@ -454,6 +774,8 @@ def build_map(map_id, spec):
              'visible': False, 'opacity': 1, 'x': 0, 'y': 0, 'data': collision},
             {'type': 'tilelayer', 'name': 'above', 'width': width, 'height': height,
              'visible': True, 'opacity': 1, 'x': 0, 'y': 0, 'data': above},
+            {'type': 'tilelayer', 'name': 'shadow', 'width': width, 'height': height,
+             'visible': True, 'opacity': 1, 'x': 0, 'y': 0, 'data': shadow},
             {'type': 'objectgroup', 'name': 'objects', 'visible': True, 'opacity': 1,
              'x': 0, 'y': 0, 'objects': objects},
         ],

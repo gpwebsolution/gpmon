@@ -18,6 +18,9 @@ class Data {
 
   static bool get isLoaded => _data != null;
 
+  /// Idioma ativo da interface: `pt` (padrão) ou `en`.
+  static String language = 'pt';
+
   static GameData get _g {
     final d = _data;
     if (d == null) {
@@ -47,8 +50,27 @@ class Data {
   static Move get struggle => _g.struggle;
   static TypeChart get typeChart => _g.typeChart;
 
-  static String string(String key, [String fallback = '']) =>
-      _g.strings[key] ?? fallback;
+  static String string(String key, [String fallback = '']) {
+    final g = _data;
+    if (g == null) return fallback;
+    if (language == 'en') {
+      return g.stringsEn[key] ?? g.strings[key] ?? fallback;
+    }
+    return g.strings[key] ?? fallback;
+  }
+
+  /// Substitui `{nome}` em uma string localizada.
+  static String format(
+    String key,
+    Map<String, String> args, [
+    String fallback = '',
+  ]) {
+    var text = string(key, fallback);
+    for (final entry in args.entries) {
+      text = text.replaceAll('{${entry.key}}', entry.value);
+    }
+    return text;
+  }
 
   /// Curva de experiência: experiência total necessária para o nível.
   static int xpForLevel(int level, [Growth growth = Growth.medium]) {

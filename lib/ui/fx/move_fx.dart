@@ -483,18 +483,32 @@ class StatFxPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (t <= 0 || t >= 1) return;
     final name = up ? 'arrow_up_l' : 'arrow_down_l';
-    for (var i = 0; i < 3; i++) {
-      final p = ((t - i * 0.12) / 0.7).clamp(0.0, 1.0);
-      if (p <= 0) continue;
-      final pos = center + Offset((i - 1) * 11.0, (up ? -20 : 20) * p);
-      _draw(
-        canvas,
-        name,
-        pos,
-        frame: (p * 12).floor(),
-        opacity: (1 - p) * 0.95,
-      );
+    for (var wave = 0; wave < 2; wave++) {
+      for (var i = 0; i < 3; i++) {
+        final delay = i * 0.12 + wave * 0.18;
+        final p = ((t - delay) / 0.7).clamp(0.0, 1.0);
+        if (p <= 0) continue;
+        final spread = (i - 1) * 11.0 - wave * 5.5;
+        final rise = (up ? -22 : 22) * p + wave * 4;
+        final pos = center + Offset(spread, rise);
+        _draw(
+          canvas,
+          name,
+          pos,
+          frame: (p * 12).floor(),
+          opacity: (1 - p) * (wave == 0 ? 0.95 : 0.6),
+          scale: wave == 0 ? 1 : 0.75,
+        );
+      }
     }
+    _draw(
+      canvas,
+      'psychic_ring',
+      center,
+      frame: (t * 4).floor(),
+      opacity: (1 - t) * 0.4,
+      scale: 0.5 + 1.2 * t,
+    );
   }
 
   void _draw(
@@ -503,6 +517,7 @@ class StatFxPainter extends CustomPainter {
     Offset pos, {
     int frame = 0,
     double opacity = 1,
+    double scale = 1,
   }) {
     final s = FxAtlas.maybe(name);
     if (s == null) return;
@@ -514,6 +529,7 @@ class StatFxPainter extends CustomPainter {
       Paint()..color = Colors.white.withValues(alpha: opacity.clamp(0.0, 1.0)),
     );
     canvas.translate(pos.dx, pos.dy);
+    if (scale != 1) canvas.scale(scale);
     final paint = Paint()
       ..isAntiAlias = false
       ..filterQuality = FilterQuality.none

@@ -1,0 +1,13 @@
+{
+  "id": "npc_marujo",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "A caverna a leste tem uma placa que abre a passagem.",
+        "Pise na placa e depois suba até a escada bloqueada.",
+        "E fique de olho: há itens escondidos nestas ilhas."
+      ]
+    }
+  ]
+}

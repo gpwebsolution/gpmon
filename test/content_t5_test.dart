@@ -11,10 +11,11 @@ void main() {
     await Scripts.load();
   });
 
-  test('conteúdo mínimo da F12', () {
-    expect(Data.species.length, greaterThanOrEqualTo(18));
-    expect(Data.moves.length, greaterThanOrEqualTo(45));
-    expect(Data.tms.length, greaterThanOrEqualTo(8));
+  test('conteúdo mínimo da F19-T5', () {
+    expect(Data.species.length, greaterThanOrEqualTo(50));
+    expect(Data.moves.length, greaterThanOrEqualTo(80));
+    expect(Data.tms.length, greaterThanOrEqualTo(11));
+    expect(Data.items.length, greaterThanOrEqualTo(18));
     final leaders = Data.trainers.values.where((t) => t.id.startsWith('lider'));
     expect(leaders.length, greaterThanOrEqualTo(2));
     expect(Maps.all.keys, containsAll(['route2', 'town2', 'gym']));

@@ -99,6 +99,9 @@ class TriggerDef {
   final int width, height;
   final String script;
   final String? onceFlag;
+
+  /// Arte opcional desenhada sobre o gatilho (ex.: `plate`).
+  final String? visual;
   const TriggerDef({
     required this.x,
     required this.y,
@@ -106,6 +109,7 @@ class TriggerDef {
     this.width = 1,
     this.height = 1,
     this.onceFlag,
+    this.visual,
   });
 
   bool contains(int px, int py) =>
@@ -116,9 +120,11 @@ class MapDef {
   final String id;
   final String name;
   final int width, height;
+  final int tileCount;
   final List<int> ground;
   final List<int> collision;
   final List<int> above;
+  final List<int> shadow;
   final List<Warp> warps;
   final List<NpcDef> npcs;
   final Map<String, String> signs;
@@ -141,9 +147,11 @@ class MapDef {
     required this.name,
     required this.width,
     required this.height,
+    this.tileCount = 0,
     required this.ground,
     required this.collision,
     required this.above,
+    this.shadow = const [],
     this.warps = const [],
     this.npcs = const [],
     this.signs = const {},
@@ -168,6 +176,10 @@ class MapDef {
   int tileAt(int x, int y) => inBounds(x, y) ? ground[_idx(x, y)] : -1;
 
   int aboveAt(int x, int y) => inBounds(x, y) ? above[_idx(x, y)] : -1;
+
+  int shadowAt(int x, int y) => inBounds(x, y) && shadow.length == ground.length
+      ? shadow[_idx(x, y)]
+      : -1;
 
   bool isSolid(int x, int y) => !inBounds(x, y) || collision[_idx(x, y)] != 0;
 

@@ -1,0 +1,12 @@
+{
+  "id": "sign_route3",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "ROTA 3 - Cidade Porto a oeste e Cidade Brisa a leste.",
+        "A chuva atrai criaturas de água para a grama alta."
+      ]
+    }
+  ]
+}

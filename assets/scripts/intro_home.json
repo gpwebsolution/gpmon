@@ -5,6 +5,9 @@
       "cmd": "text",
       "text": [
         "Hoje é o grande dia!",
+        "Use as setas ou WASD (ou o D-Pad) para andar.",
+        "Aperte Z/Espaço (ou A) para falar e confirmar.",
+        "X/Esc (ou B) abre o menu. P/START também.",
         "Desça as escadas e fale com a mamãe antes de sair."
       ]
     }

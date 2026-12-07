@@ -20,9 +20,12 @@ import 'ui/pause_overlay.dart';
 import 'ui/pc_overlay.dart';
 import 'ui/shop_overlay.dart';
 import 'ui/fx/atlas.dart';
+import 'ui/fx/fx_layer.dart';
 import 'ui/fx/hud.dart';
 import 'ui/fx/move_anims.dart';
+import 'ui/fx/palette.dart';
 import 'ui/title_screen.dart';
+import 'ui/tutorial_hint.dart';
 import 'ui/touch_controls.dart';
 
 Future<void> main() async {
@@ -126,42 +129,13 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  Btn? _map(LogicalKeyboardKey k) {
-    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.keyW) {
-      return Btn.up;
-    }
-    if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.keyS) {
-      return Btn.down;
-    }
-    if (k == LogicalKeyboardKey.arrowLeft || k == LogicalKeyboardKey.keyA) {
-      return Btn.left;
-    }
-    if (k == LogicalKeyboardKey.arrowRight || k == LogicalKeyboardKey.keyD) {
-      return Btn.right;
-    }
-    if (k == LogicalKeyboardKey.keyZ ||
-        k == LogicalKeyboardKey.enter ||
-        k == LogicalKeyboardKey.numpadEnter ||
-        k == LogicalKeyboardKey.space) {
-      return Btn.a;
-    }
-    if (k == LogicalKeyboardKey.keyX ||
-        k == LogicalKeyboardKey.escape ||
-        k == LogicalKeyboardKey.backspace) {
-      return Btn.b;
-    }
-    if (k == LogicalKeyboardKey.keyP) {
-      return Btn.start;
-    }
-    if (k == LogicalKeyboardKey.shiftLeft ||
-        k == LogicalKeyboardKey.shiftRight) {
-      return Btn.select;
-    }
-    return null;
-  }
+  Btn? _map(LogicalKeyboardKey k) => ctrl.keyBindings.buttonFor(k);
 
   bool _onKey(KeyEvent e) {
-    if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.keyM) {
+    if (ctrl.capturingKey) return true;
+    if (e is KeyDownEvent &&
+        e.logicalKey == LogicalKeyboardKey.keyM &&
+        ctrl.keyBindings.buttonFor(e.logicalKey) == null) {
       ctrl.toggleMute();
       return true;
     }
@@ -170,7 +144,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     if (e is KeyDownEvent) {
       ctrl.input.down(b);
     } else if (e is KeyRepeatEvent) {
-      ctrl.input.down(b, repeat: true);
+      // O InputRouter gera a repetição do D-Pad nos menus.
+      return true;
     } else if (e is KeyUpEvent) {
       ctrl.input.up(b);
     }
@@ -205,6 +180,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         'dex': (context, g) => DexOverlay(ctrl: ctrl),
         'pc': (context, g) => PcOverlay(ctrl: ctrl),
         'ending': (context, g) => EndingOverlay(ctrl: ctrl),
+        'hint': (context, g) => TutorialHintOverlay(ctrl: ctrl),
       },
     );
   }
@@ -218,7 +194,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         builder: (context, _) {
           final gameScreen = ClipRect(
               child: ColoredBox(color: Colors.black, child: _screen()));
-          final screen = ctrl.battle != null
+          final screen = ctrl.inGame
               ? SizedBox.expand(child: gameScreen)
               : AspectRatio(aspectRatio: 160 / 144, child: gameScreen);
           final content = LayoutBuilder(builder: (context, box) {
@@ -251,25 +227,41 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                     ))),
               ]);
             }
-            final deckH = min(h * 0.30, 260.0);
+            final deckH = min((h * 0.40).clamp(240.0, 420.0), h * 0.55);
             return Column(children: [
+              Expanded(child: Center(child: screen)),
               SizedBox(
-                height: (h - deckH).clamp(0.0, h),
-                child: Center(child: screen),
+                height: deckH,
+                child: _MobileDeckBackground(
+                  child: MobileDeck(input: ctrl.input),
+                ),
               ),
-              SizedBox(height: deckH, child: _MobileDeck(ctrl: ctrl)),
             ]);
           });
-          return content;
+          final mode =
+              ctrl.colorMode == 'gb' ? PaletteMode.gb : PaletteMode.gbc;
+          FxLayerController.reduceFlashes = ctrl.reduceFlashes;
+          final baseScaler = MediaQuery.textScalerOf(context);
+          final scaled = MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(baseScaler.scale(ctrl.textScale)),
+            ),
+            child: content,
+          );
+          return PaletteService.apply(
+            mode,
+            scaled,
+            highContrast: ctrl.highContrast,
+          );
         },
       ),
     );
   }
 }
 
-class _MobileDeck extends StatelessWidget {
-  final GameController ctrl;
-  const _MobileDeck({required this.ctrl});
+class _MobileDeckBackground extends StatelessWidget {
+  final Widget child;
+  const _MobileDeckBackground({required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -282,27 +274,7 @@ class _MobileDeck extends StatelessWidget {
         ),
         border: Border(top: BorderSide(color: Color(0xFF24425F), width: 1)),
       ),
-      child: LayoutBuilder(builder: (context, box) {
-        final pad = min(box.maxHeight * 0.72, box.maxWidth * 0.34);
-        final small =
-            min(box.maxHeight * 0.26, box.maxWidth * 0.20).clamp(14.0, 30.0);
-        return Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                DPad(input: ctrl.input, size: pad),
-                SizedBox(width: pad * 0.25),
-                StartSelect(input: ctrl.input, height: small),
-                SizedBox(width: pad * 0.25),
-                ActionButtons(input: ctrl.input, size: pad),
-              ],
-            ),
-          ),
-        );
-      }),
+      child: child,
     );
   }
 }

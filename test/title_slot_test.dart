@@ -19,6 +19,7 @@ void main() {
         seen: 5,
         owned: 3,
         teamSize: 2,
+        money: 5000,
         savedAt: 0,
       ),
       null,
@@ -40,5 +41,6 @@ void main() {
     await tester.pump();
 
     expect(find.text('A CARREGA   B VOLTA'), findsNothing);
+    ctrl.input.reset();
   });
 }

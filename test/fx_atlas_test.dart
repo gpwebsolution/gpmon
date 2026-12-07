@@ -35,9 +35,16 @@ void main() {
       'hud_status_psn',
       'world_water',
       'world_door',
+      'world_stairs',
       'world_heal_machine',
       'world_player',
       'world_player_special',
+      'world_plate',
+      'world_sign',
+      'world_shop',
+      'world_miner',
+      'world_elite',
+      'world_champion',
     ];
     for (final name in required) {
       expect(FxAtlas.maybe(name), isNotNull, reason: 'faltou $name');
@@ -80,5 +87,12 @@ void main() {
     expect(s.frameRect(4), r0);
     final r3 = s.frameRect(3);
     expect(r3.left, r0.left + 3 * s.w);
+  });
+
+  test('frameRect reutiliza instâncias (sem alocar por frame)', () {
+    final s = FxAtlas.sprite('flame');
+    expect(identical(s.frameRect(0), s.frameRect(s.frames)), isTrue);
+    expect(identical(s.frameRect(2), s.frameRect(2)), isTrue);
+    expect(s.frameRect(0), isNot(same(s.frameRect(1))));
   });
 }

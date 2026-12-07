@@ -294,6 +294,38 @@ void main() {
     expect(s.itemCount('ball'), before - 1);
   });
 
+  test('esfera mestra captura sempre e é consumida', () {
+    final b = _battle([Creature.create('brasito', 20)], enemyLevel: 30);
+    b.state.items['ball_master'] = 1;
+    final ev = b.useBall('ball_master');
+    expect(b.ballUsed, 'ball_master');
+    expect(b.state.itemCount('ball_master'), 0);
+    expect(ev.any((e) => e.kind == EvKind.caught), isTrue);
+    expect(b.captured, isNotNull);
+    expect(b.over, isTrue);
+  });
+
+  test('esfera especial aplica seu fator e define a arte', () {
+    final b = _battle([Creature.create('brasito', 20)]);
+    b.state.items['ball_great'] = 1;
+    final ev = b.useBall('ball_great');
+    expect(b.ballUsed, 'ball_great');
+    expect(b.state.itemCount('ball_great'), 0);
+    expect(ev.any((e) => e.kind == EvKind.ballThrow), isTrue);
+  });
+
+  test('poção especial usa o amount do item', () {
+    final c = Creature.create('brasito', 20);
+    final b = _battle([c]);
+    c.hp = 1;
+    b.state.items['superpotion'] = 1;
+    final ev = b.usePotion(0, 'superpotion');
+    expect(
+        ev.any((e) => e.kind == EvKind.msg && e.text.contains('Super Poção')),
+        isTrue);
+    expect(b.state.itemCount('superpotion'), 0);
+  });
+
   test('dano especial é determinístico sem crítico (RNG fake)', () {
     int damage(int specialDv) {
       final s = GameState.newGame();

@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 import '../game/audio.dart';
 import '../game/controller.dart';
+import '../game/data.dart';
 import '../game/input.dart';
 import '../game/models.dart';
 import '../game/pc_logic.dart';
@@ -30,12 +31,12 @@ class _PcOverlayState extends State<PcOverlay> {
   GameController get c => widget.ctrl;
   GameState get s => c.state;
 
-  List<String> get _menu => const [
-        'DEPOSITAR',
-        'RETIRAR',
-        'TROCAR CAIXA',
-        'SOLTAR',
-        'SAIR',
+  List<String> get _menu => [
+        Data.string('pc_deposit', 'DEPOSITAR'),
+        Data.string('pc_withdraw', 'RETIRAR'),
+        Data.string('pc_move_box', 'TROCAR CAIXA'),
+        Data.string('pc_release', 'SOLTAR'),
+        Data.string('exit', 'SAIR'),
       ];
 
   @override
@@ -76,7 +77,7 @@ class _PcOverlayState extends State<PcOverlay> {
 
   void _menuInput(Btn b) {
     if (b == Btn.up || b == Btn.down) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cursor');
       setState(() {
         _cursor =
             (_cursor + (b == Btn.up ? -1 : 1) + _menu.length) % _menu.length;
@@ -85,6 +86,7 @@ class _PcOverlayState extends State<PcOverlay> {
       return;
     }
     if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_cancel');
       c.closePc();
       return;
     }
@@ -137,7 +139,7 @@ class _PcOverlayState extends State<PcOverlay> {
   void _itemInput(Btn b, int length, void Function(int) onSelect) {
     if (b == Btn.up || b == Btn.down) {
       if (length == 0) return;
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cursor');
       setState(() {
         _cursor = (_cursor + (b == Btn.up ? -1 : 1) + length) % length;
         _message = '';
@@ -149,7 +151,7 @@ class _PcOverlayState extends State<PcOverlay> {
       return;
     }
     if (b == Btn.b) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cancel');
       setState(() {
         _phase = _PcPhase.menu;
         _cursor = 0;
@@ -166,7 +168,7 @@ class _PcOverlayState extends State<PcOverlay> {
       return;
     }
     if (b == Btn.a || b == Btn.b) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cancel');
       setState(() {
         _phase = _PcPhase.menu;
         _cursor = 0;
@@ -176,7 +178,7 @@ class _PcOverlayState extends State<PcOverlay> {
   }
 
   void _changeBox(int delta) {
-    AudioService.instance.sfx('sfx_move');
+    AudioService.instance.sfx('sfx_cursor');
     final r = _logic.switchBox(delta);
     setState(() {
       _message = r.message;
@@ -216,7 +218,7 @@ class _PcOverlayState extends State<PcOverlay> {
 
   void _confirmInput(Btn b) {
     if (b == Btn.b) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cancel');
       setState(() => _phase = _PcPhase.box);
       return;
     }
@@ -274,9 +276,17 @@ class _PcOverlayState extends State<PcOverlay> {
 
   Widget _header() {
     return Row(children: [
-      Text('PC', style: Gb.text(size: 9)),
+      Text(Data.string('pc_title', 'PC'), style: Gb.text(size: 9)),
       const Spacer(),
-      Text('CAIXA ${_logic.currentBoxNumber}/${_logic.boxCount}',
+      Text(
+          Data.format(
+            'pc_box',
+            {
+              'number': '${_logic.currentBoxNumber}',
+              'total': '${_logic.boxCount}',
+            },
+            'CAIXA ${_logic.currentBoxNumber}/${_logic.boxCount}',
+          ),
           style: Gb.text(size: 7.5)),
     ]);
   }
@@ -317,7 +327,12 @@ class _PcOverlayState extends State<PcOverlay> {
             },
           ),
         const Spacer(),
-        Text('Equipe: ${s.team.length}/6   Guardados: ${_logic.totalStored}',
+        Text(
+            Data.format(
+              'pc_counts',
+              {'team': '${s.team.length}', 'stored': '${_logic.totalStored}'},
+              'Equipe: ${s.team.length}/6   Guardados: ${_logic.totalStored}',
+            ),
             style: Gb.text(size: 7, color: Gb.mid)),
       ],
     );
@@ -326,17 +341,20 @@ class _PcOverlayState extends State<PcOverlay> {
   Widget _teamBody() {
     if (s.team.isEmpty) {
       return Center(
-          child: Text('Sua equipe está vazia.', style: Gb.text(size: 8)));
+          child: Text(Data.string('pc_team_empty', 'Sua equipe está vazia.'),
+              style: Gb.text(size: 8)));
     }
     final start = _windowStart(s.team.length);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('DEPOSITAR QUEM?', style: Gb.text(size: 8)),
+        Text(Data.string('pc_deposit_who', 'DEPOSITAR QUEM?'),
+            style: Gb.text(size: 8)),
         for (var i = start; i < s.team.length && i < start + 5; i++)
           _creatureRow(s.team[i], i),
         const Spacer(),
-        Text('B: voltar', style: Gb.text(size: 7, color: Gb.mid)),
+        Text(Data.string('pc_back', 'B: voltar'),
+            style: Gb.text(size: 7, color: Gb.mid)),
       ],
     );
   }
@@ -349,9 +367,14 @@ class _PcOverlayState extends State<PcOverlay> {
         children: [
           _boxTitle(),
           const Spacer(),
-          Center(child: Text('Caixa vazia.', style: Gb.text(size: 8))),
+          Center(
+              child: Text(Data.string('pc_box_empty', 'Caixa vazia.'),
+                  style: Gb.text(size: 8))),
           const Spacer(),
-          Text(browse ? '←→ trocar   B: voltar' : 'B: voltar',
+          Text(
+              browse
+                  ? Data.string('pc_switch_box_short', '←→ trocar   B: voltar')
+                  : Data.string('pc_back', 'B: voltar'),
               style: Gb.text(size: 7, color: Gb.mid)),
         ],
       );
@@ -365,7 +388,9 @@ class _PcOverlayState extends State<PcOverlay> {
           _creatureRow(box[i], i),
         const Spacer(),
         Text(
-          browse ? '←→ trocar caixa   B: voltar' : '←→ trocar   B: voltar',
+          browse
+              ? Data.string('pc_switch_box', '←→ trocar caixa   B: voltar')
+              : Data.string('pc_switch_box_short', '←→ trocar   B: voltar'),
           style: Gb.text(size: 7, color: Gb.mid),
         ),
       ],
@@ -373,9 +398,18 @@ class _PcOverlayState extends State<PcOverlay> {
   }
 
   Widget _boxTitle() {
-    final mode = _releaseMode ? 'SOLTAR' : 'RETIRAR';
+    final mode = _releaseMode
+        ? Data.string('pc_release', 'SOLTAR')
+        : Data.string('pc_withdraw', 'RETIRAR');
     return Row(children: [
-      Text('$mode  CAIXA ${_logic.currentBoxNumber}', style: Gb.text(size: 8)),
+      Text(
+        '$mode  ${Data.format(
+          'pc_box_short',
+          {'number': '${_logic.currentBoxNumber}'},
+          'CAIXA ${_logic.currentBoxNumber}',
+        )}',
+        style: Gb.text(size: 8),
+      ),
       const Spacer(),
       Text('${_logic.currentBox.length}/${_logic.boxSize}',
           style: Gb.text(size: 7)),
@@ -425,19 +459,32 @@ class _PcOverlayState extends State<PcOverlay> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('SOLTAR ${name.toUpperCase()}?', style: Gb.text(size: 9)),
+        Text(
+          Data.format(
+            'pc_release_confirm',
+            {'name': name.toUpperCase()},
+            'SOLTAR ${name.toUpperCase()}?',
+          ),
+          style: Gb.text(size: 9),
+        ),
         const SizedBox(height: 5),
         Text(
           _confirmStage == 1
-              ? 'Ele sairá da caixa e não poderá voltar.'
-              : 'Tem certeza? Esta ação é definitiva!',
+              ? Data.string(
+                  'pc_release_warn1',
+                  'Ele sairá da caixa e não poderá voltar.',
+                )
+              : Data.string(
+                  'pc_release_warn2',
+                  'Tem certeza? Esta ação é definitiva!',
+                ),
           style: Gb.text(size: 8),
         ),
         const Spacer(),
         Text(
             _confirmStage == 1
-                ? 'A: continuar   B: voltar'
-                : 'A: soltar   B: voltar',
+                ? Data.string('pc_continue', 'A: continuar   B: voltar')
+                : Data.string('pc_release_go', 'A: soltar   B: voltar'),
             style: Gb.text(size: 7, color: Gb.mid)),
       ],
     );

@@ -1,0 +1,14 @@
+{
+  "id": "npc_minerador",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "Esta caverna tem criaturas a cada passo.",
+        "A placa a oeste abre a rocha do fundo.",
+        "O explorador lá embaixo guarda uma recompensa.",
+        "E há uma Pedra da Folha escondida a leste."
+      ]
+    }
+  ]
+}

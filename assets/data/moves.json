@@ -721,6 +721,591 @@
         }
       ],
       "anim": "status"
+    },
+    {
+      "id": "ferroada",
+      "name": "Ferroada",
+      "type": "bug",
+      "category": "physical",
+      "power": 60,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 20
+        }
+      ],
+      "anim": "poison"
+    },
+    {
+      "id": "teia",
+      "name": "Teia",
+      "type": "bug",
+      "category": "status",
+      "power": 0,
+      "accuracy": 95,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "speed",
+          "delta": -2,
+          "target": "target"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "zumbido",
+      "name": "Zumbido",
+      "type": "bug",
+      "category": "special",
+      "power": 55,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "effects": [],
+      "anim": "bug"
+    },
+    {
+      "id": "casulo",
+      "name": "Casulo",
+      "type": "bug",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": 2,
+          "target": "self"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "ferrao",
+      "name": "Ferrão",
+      "type": "bug",
+      "category": "physical",
+      "power": 70,
+      "accuracy": 95,
+      "pp": 10,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "highCrit"
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "hipnose",
+      "name": "Hipnose",
+      "type": "psychic",
+      "category": "status",
+      "power": 0,
+      "accuracy": 60,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "sleep",
+          "chance": 100
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "onda_mental",
+      "name": "Onda Mental",
+      "type": "psychic",
+      "category": "special",
+      "power": 65,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "special",
+          "delta": 1,
+          "target": "self"
+        }
+      ],
+      "anim": "psychic"
+    },
+    {
+      "id": "telecinese",
+      "name": "Telecinese",
+      "type": "psychic",
+      "category": "status",
+      "power": 0,
+      "accuracy": 80,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "speed",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "premunicao",
+      "name": "Premunição",
+      "type": "psychic",
+      "category": "special",
+      "power": 80,
+      "accuracy": 95,
+      "pp": 10,
+      "priority": 0,
+      "effects": [],
+      "anim": "psychic"
+    },
+    {
+      "id": "barreira",
+      "name": "Barreira",
+      "type": "psychic",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": 2,
+          "target": "self"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "susto",
+      "name": "Susto",
+      "type": "ghost",
+      "category": "physical",
+      "power": 50,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 20
+        }
+      ],
+      "anim": "ghost"
+    },
+    {
+      "id": "mortalha",
+      "name": "Mortalha",
+      "type": "ghost",
+      "category": "special",
+      "power": 60,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [],
+      "anim": "ghost"
+    },
+    {
+      "id": "maldade",
+      "name": "Maldade",
+      "type": "ghost",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "possessao",
+      "name": "Possessão",
+      "type": "ghost",
+      "category": "special",
+      "power": 75,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "sleep",
+          "chance": 10
+        }
+      ],
+      "anim": "ghost"
+    },
+    {
+      "id": "sombra_noturna",
+      "name": "Sombra Noturna",
+      "type": "ghost",
+      "category": "physical",
+      "power": 55,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "highCrit"
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "golpe_baixo",
+      "name": "Golpe Baixo",
+      "type": "fighting",
+      "category": "physical",
+      "power": 55,
+      "accuracy": 95,
+      "pp": 20,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "soco_duplo",
+      "name": "Soco Duplo",
+      "type": "fighting",
+      "category": "physical",
+      "power": 35,
+      "accuracy": 90,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "treino",
+      "name": "Treino",
+      "type": "fighting",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": 1,
+          "target": "self"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "contragolpe",
+      "name": "Contragolpe",
+      "type": "fighting",
+      "category": "physical",
+      "power": 65,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "recoil",
+          "percent": 25
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "golpe_marcial",
+      "name": "Golpe Marcial",
+      "type": "fighting",
+      "category": "physical",
+      "power": 85,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "agulha_toxica",
+      "name": "Agulha Tóxica",
+      "type": "poison",
+      "category": "physical",
+      "power": 45,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 30
+        }
+      ],
+      "anim": "poison"
+    },
+    {
+      "id": "nevoa_toxica",
+      "name": "Névoa Tóxica",
+      "type": "poison",
+      "category": "status",
+      "power": 0,
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "accuracy",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "acido",
+      "name": "Ácido",
+      "type": "poison",
+      "category": "special",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "effects": [],
+      "anim": "poison"
+    },
+    {
+      "id": "toxina",
+      "name": "Toxina",
+      "type": "poison",
+      "category": "status",
+      "power": 0,
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 100
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "golpe_venenoso",
+      "name": "Golpe Venenoso",
+      "type": "poison",
+      "category": "physical",
+      "power": 70,
+      "accuracy": 95,
+      "pp": 10,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 20
+        }
+      ],
+      "anim": "poison"
+    },
+    {
+      "id": "bico_afiado",
+      "name": "Bico Afiado",
+      "type": "flying",
+      "category": "physical",
+      "power": 55,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "highCrit"
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "ciclone",
+      "name": "Ciclone",
+      "type": "flying",
+      "category": "special",
+      "power": 65,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "effects": [],
+      "anim": "flying"
+    },
+    {
+      "id": "cabecada",
+      "name": "Cabeçada",
+      "type": "rock",
+      "category": "physical",
+      "power": 70,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "recoil",
+          "percent": 25
+        }
+      ],
+      "anim": "rock"
+    },
+    {
+      "id": "rocha_viva",
+      "name": "Rocha Viva",
+      "type": "rock",
+      "category": "physical",
+      "power": 50,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": 1,
+          "target": "self"
+        }
+      ],
+      "anim": "rock"
+    },
+    {
+      "id": "fissura",
+      "name": "Fissura",
+      "type": "ground",
+      "category": "physical",
+      "power": 85,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "effects": [],
+      "anim": "ground"
+    },
+    {
+      "id": "lama",
+      "name": "Lama",
+      "type": "ground",
+      "category": "special",
+      "power": 45,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "accuracy",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "ground"
+    },
+    {
+      "id": "granizo",
+      "name": "Granizo",
+      "type": "ice",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "speed",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "presa_gelada",
+      "name": "Presa Gelada",
+      "type": "ice",
+      "category": "physical",
+      "power": 65,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "freeze",
+          "chance": 10
+        }
+      ],
+      "anim": "ice"
+    },
+    {
+      "id": "drenar",
+      "name": "Drenar",
+      "type": "grass",
+      "category": "special",
+      "power": 50,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "drain",
+          "percent": 50
+        }
+      ],
+      "anim": "grass"
+    },
+    {
+      "id": "fotossintese",
+      "name": "Fotossíntese",
+      "type": "grass",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "special",
+          "delta": 1,
+          "target": "self"
+        }
+      ],
+      "anim": "status"
     }
   ]
 }

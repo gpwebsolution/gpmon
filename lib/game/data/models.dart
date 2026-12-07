@@ -343,6 +343,10 @@ class Item {
   bool get isBall => category == 'ball';
   bool get isStone => category == 'stone';
   bool get isMedicine => category == 'medicine';
+  bool get isTm => category == 'tm';
+
+  /// Ícone 16x16 gerado por `tools/generate_assets.py`.
+  String get iconAsset => 'assets/images/items/$id.png';
 
   int effectInt(String key, [int fallback = 0]) {
     final v = effect[key];
@@ -442,7 +446,14 @@ class EncounterTable {
 class ShopEntry {
   final String item;
   final int price;
-  const ShopEntry(this.item, this.price);
+
+  /// Insígnias mínimas para o item aparecer na loja (sortimento progressivo).
+  final int minBadges;
+
+  /// Flag opcional que também libera o item (ex.: evento da história).
+  final String? flag;
+
+  const ShopEntry(this.item, this.price, {this.minBadges = 0, this.flag});
 }
 
 class ShopDef {
@@ -470,6 +481,7 @@ class GameData {
   final Map<String, ShopDef> shops;
   final Map<String, TmDef> tms;
   final Map<String, String> strings;
+  final Map<String, String> stringsEn;
   final List<String> starters;
   final Move struggle;
   final int saveVersion;
@@ -484,6 +496,7 @@ class GameData {
     required this.shops,
     required this.tms,
     required this.strings,
+    this.stringsEn = const {},
     required this.starters,
     required this.struggle,
     this.saveVersion = 2,

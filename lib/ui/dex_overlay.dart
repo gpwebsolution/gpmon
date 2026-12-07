@@ -4,9 +4,10 @@ library;
 import 'package:flutter/material.dart';
 import '../game/audio.dart';
 import '../game/controller.dart';
-import '../game/data/models.dart';
+import '../game/data.dart';
 import '../game/dex_logic.dart';
 import '../game/input.dart';
+import 'fx/creature_sprite.dart';
 import 'gb.dart';
 
 class DexOverlay extends StatefulWidget {
@@ -47,17 +48,20 @@ class _DexOverlayState extends State<DexOverlay> {
         return;
       }
       if (b == Btn.b) {
-        AudioService.instance.sfx('sfx_move');
+        AudioService.instance.sfx('sfx_cancel');
         setState(() => _detail = false);
       }
       return;
     }
     if (entries.isEmpty) {
-      if (b == Btn.b) c.closeDex();
+      if (b == Btn.b) {
+        AudioService.instance.sfx('sfx_cancel');
+        c.closeDex();
+      }
       return;
     }
     if (b == Btn.up || b == Btn.down) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cursor');
       setState(() {
         _cursor = (_cursor + (b == Btn.up ? -1 : 1) + entries.length) %
             entries.length;
@@ -65,7 +69,7 @@ class _DexOverlayState extends State<DexOverlay> {
       return;
     }
     if (b == Btn.b) {
-      AudioService.instance.sfx('sfx_move');
+      AudioService.instance.sfx('sfx_cancel');
       c.closeDex();
       return;
     }
@@ -97,9 +101,16 @@ class _DexOverlayState extends State<DexOverlay> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(children: [
-          Text('GPDEX', style: Gb.text(size: 9)),
+          Text(Data.string('dex_title', 'GPDEX'), style: Gb.text(size: 9)),
           const Spacer(),
-          Text('VISTOS $seen  CAPT. $caught', style: Gb.text(size: 7)),
+          Text(
+            Data.format(
+              'dex_counts',
+              {'seen': '$seen', 'caught': '$caught'},
+              'VISTOS $seen  CAPT. $caught',
+            ),
+            style: Gb.text(size: 7),
+          ),
         ]),
         const Divider(height: 6, thickness: 1, color: Gb.mid),
         Expanded(
@@ -111,7 +122,8 @@ class _DexOverlayState extends State<DexOverlay> {
             ],
           ),
         ),
-        Text('A: ficha   B: sair', style: Gb.text(size: 7, color: Gb.mid)),
+        Text(Data.string('dex_hint', 'A: ficha   B: sair'),
+            style: Gb.text(size: 7, color: Gb.mid)),
       ],
     );
   }
@@ -163,7 +175,10 @@ class _DexOverlayState extends State<DexOverlay> {
         Row(children: [
           Text('No.${e.label}', style: Gb.text(size: 8)),
           const Spacer(),
-          Text(e.caught ? 'CAPTURADO' : 'VISTO',
+          Text(
+              e.caught
+                  ? Data.string('dex_captured', 'CAPTURADO')
+                  : Data.string('dex_seen', 'VISTO'),
               style: Gb.text(size: 7, color: Gb.mid)),
         ]),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -171,7 +186,7 @@ class _DexOverlayState extends State<DexOverlay> {
             width: 58,
             child: Column(children: [
               e.seen
-                  ? PixelImage(sp.frontAsset, size: 56)
+                  ? CreatureSprite(asset: sp.frontAsset, size: 56)
                   : Container(
                       width: 56,
                       height: 56,
@@ -191,11 +206,27 @@ class _DexOverlayState extends State<DexOverlay> {
                 for (final t in sp.types)
                   Text(t.label, style: Gb.text(size: 7.5, color: t.color)),
                 const SizedBox(height: 2),
-                Text('Categoria: ${sp.category}',
-                    maxLines: 1, style: Gb.text(size: 7)),
-                Text('Altura: ${sp.height.toStringAsFixed(1)} m',
+                Text(
+                    Data.format(
+                      'dex_category',
+                      {'value': sp.category},
+                      'Categoria: ${sp.category}',
+                    ),
+                    maxLines: 1,
                     style: Gb.text(size: 7)),
-                Text('Peso: ${sp.weight.toStringAsFixed(1)} kg',
+                Text(
+                    Data.format(
+                      'dex_height',
+                      {'value': sp.height.toStringAsFixed(1)},
+                      'Altura: ${sp.height.toStringAsFixed(1)} m',
+                    ),
+                    style: Gb.text(size: 7)),
+                Text(
+                    Data.format(
+                      'dex_weight',
+                      {'value': sp.weight.toStringAsFixed(1)},
+                      'Peso: ${sp.weight.toStringAsFixed(1)} kg',
+                    ),
                     style: Gb.text(size: 7)),
               ],
             ),
@@ -204,13 +235,19 @@ class _DexOverlayState extends State<DexOverlay> {
         const SizedBox(height: 2),
         Expanded(
           child: Text(
-            e.seen ? sp.description : 'Ainda não há dados sobre esta criatura.',
+            e.seen
+                ? sp.description
+                : Data.string(
+                    'dex_unknown',
+                    'Ainda não há dados sobre esta criatura.',
+                  ),
             maxLines: 4,
             overflow: TextOverflow.clip,
             style: Gb.text(size: 7),
           ),
         ),
-        Text('A: cry   B: voltar', style: Gb.text(size: 7, color: Gb.mid)),
+        Text(Data.string('dex_cry_hint', 'A: cry   B: voltar'),
+            style: Gb.text(size: 7, color: Gb.mid)),
       ],
     );
   }

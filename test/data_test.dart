@@ -5,6 +5,7 @@ import 'package:gpmon/game/maps.dart';
 import 'package:gpmon/game/models.dart';
 import 'package:gpmon/game/save_storage.dart';
 import 'package:gpmon/game/script/scripts.dart';
+import 'package:gpmon/game/world_game.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -90,14 +91,18 @@ void main() {
 
   group('mapas', () {
     test('todos os mapas carregam com dimensões uniformes', () {
-      expect(Maps.all.length, 15);
+      expect(Maps.all.length, 22);
       for (final map in Maps.all.values) {
         expect(map.ground.length, map.width * map.height);
         expect(map.collision.length, map.width * map.height);
         expect(map.above.length, map.width * map.height);
+        expect(map.shadow.length, map.width * map.height);
+        expect(map.tileCount, greaterThan(stairsTile));
         for (var y = 0; y < map.height; y++) {
           for (var x = 0; x < map.width; x++) {
-            expect(map.tileAt(x, y), inInclusiveRange(0, 15));
+            expect(map.tileAt(x, y), inInclusiveRange(0, map.tileCount - 1));
+            expect(map.aboveAt(x, y), inInclusiveRange(-1, map.tileCount - 1));
+            expect(map.shadowAt(x, y), inInclusiveRange(-1, map.tileCount - 1));
           }
         }
       }
@@ -123,6 +128,9 @@ void main() {
       expect(Maps.get('route2').warpAt(9, 0)?.toMap, 'town2');
       expect(Maps.get('town2').warpAt(16, 6)?.toMap, 'gym');
       expect(Maps.get('home_up').warpAt(6, 5)?.toMap, 'home');
+      expect(Maps.get('home').tileAt(6, 5), stairsTile);
+      expect(Maps.get('home_up').tileAt(6, 5), stairsTile);
+      expect(Maps.get('home').tileAt(3, 6), 7);
     });
 
     test('scripts de NPCs, placas e treinadores existem', () {
@@ -232,15 +240,19 @@ void main() {
 
     test('save em 3 slots e listagem', () async {
       final a = GameState.newGame()..playerName = 'SLOT0';
-      final b = GameState.newGame()..playerName = 'SLOT2';
+      final b = GameState.newGame()
+        ..playerName = 'SLOT2'
+        ..money = 4321;
       expect(await SaveService.save(a, slot: 0), isTrue);
       expect(await SaveService.save(b, slot: 2), isTrue);
       final slots = await SaveService.listSlots();
       expect(slots[0]?.playerName, 'SLOT0');
       expect(slots[1], isNull);
       expect(slots[2]?.playerName, 'SLOT2');
+      expect(slots[2]?.money, 4321);
       final loaded = await SaveService.load(slot: 2);
       expect(loaded?.playerName, 'SLOT2');
+      expect(loaded?.money, 4321);
       expect(await SaveService.delete(2), isTrue);
       expect(await SaveService.load(slot: 2), isNull);
     });

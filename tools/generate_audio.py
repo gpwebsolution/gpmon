@@ -27,7 +27,7 @@ def at_rate(rate, fn):
     old = SR
     SR = rate
     try:
-        fn()
+        return fn()
     finally:
         SR = old
 
@@ -225,7 +225,7 @@ def save(name, buf, fade=0.006, bits=16):
     print(f'{name}: {n / SR:.1f}s')
 
 
-def save_bgm_split(base, buf, intro_seconds=1.2):
+def save_bgm_split(base, buf, intro_seconds=0.8):
     """Grava `<base>_intro.wav` + `<base>_loop.wav`.
 
     O trecho de introdução é a cauda da própria trilha (o turnaround que já
@@ -340,6 +340,108 @@ def route():
     """)
     play_pattern(buf, bass, bpm, 'tri', 0.5, 0.2)
     drums(buf, bpm, 32)
+    return buf
+
+
+def city():
+    bpm = 112
+    buf = []
+    lead = parse("""
+        G4:1 A4:1 C5:1 D5:1 E5:2 D5:1 C5:1 A4:1
+        G4:1 A4:1 C5:1 E5:1 D5:2 C5:1 A4:1 G4:1
+    """)
+    play_pattern(buf, lead, bpm, 'square', 0.25, 0.15)
+    bass = parse("""
+        C3:2 G3:2 A3:2 F3:2
+        C3:2 G3:2 F3:2 G3:2
+    """)
+    play_pattern(buf, bass, bpm, 'tri', 0.5, 0.2)
+    drums(buf, bpm, 16, kick_beats=(1, 3), snare_beats=(2, 4))
+    return buf
+
+
+def forest():
+    bpm = 126
+    buf = []
+    lead = parse("""
+        D5:1 E5:1 F5:1 A5:1 G5:2 F5:1 E5:1
+        D5:1 F5:1 A5:1 C6:1 A5:2 G5:1 F5:1
+    """)
+    play_pattern(buf, lead, bpm, 'square', 0.125, 0.15)
+    harm = parse("""
+        D4:1 E4:1 F4:1 A4:1 G4:2 F4:1 E4:1
+        D4:1 F4:1 A4:1 C5:1 A4:2 G4:1 F4:1
+    """)
+    play_pattern(buf, harm, bpm, 'square', 0.5, 0.07)
+    bass = parse("""
+        D3:2 A3:2 G3:2 D3:2
+        D3:2 A3:2 C4:2 A3:2
+    """)
+    play_pattern(buf, bass, bpm, 'tri', 0.5, 0.2)
+    drums(buf, bpm, 16)
+    return buf
+
+
+def cave():
+    bpm = 96
+    buf = []
+    lead = parse("""
+        A4:2 C5:1 E5:1 D5:2 C5:1 B4:1
+        A4:1 C5:1 E5:1 G5:1 E5:2 C5:1 A4:1
+    """)
+    play_pattern(buf, lead, bpm, 'square', 0.25, 0.12)
+    bass = parse("""
+        A2:2 E3:2 F2:2 G2:2
+        A2:2 E3:2 D3:2 E2:2
+    """)
+    play_pattern(buf, bass, bpm, 'tri', 0.5, 0.22)
+    return buf
+
+
+def league():
+    bpm = 132
+    buf = []
+    lead = parse("""
+        G4:1 A#4:1 C5:1 D5:1 D#5:2 D5:1 C5:1
+        A#4:1 C5:1 D5:1 G5:1 F5:2 D#5:1 D5:1
+    """)
+    play_pattern(buf, lead, bpm, 'square', 0.25, 0.16)
+    harm = parse("""
+        G3:1 A#3:1 C4:1 D4:1 D#4:2 D4:1 C4:1
+        A#3:1 C4:1 D4:1 G4:1 F4:2 D#4:1 D4:1
+    """)
+    play_pattern(buf, harm, bpm, 'square', 0.5, 0.07)
+    bass = parse("""
+        C3:2 G3:2 A#2:2 F3:2
+        C3:2 G3:2 A#2:2 G2:2
+    """)
+    play_pattern(buf, bass, bpm, 'tri', 0.5, 0.22)
+    drums(buf, bpm, 16, kick_beats=(1, 3), snare_beats=(2, 4))
+    return buf
+
+
+def legendary():
+    bpm = 144
+    buf = []
+    lead = parse("""
+        A4:1 A4:1 C5:1 E5:1 A5:2 G5:1 E5:1
+        F5:1 E5:1 D5:1 C5:1 B4:2 C5:1 D5:1
+        E5:4
+    """)
+    play_pattern(buf, lead, bpm, 'square', 0.25, 0.17)
+    harm = parse("""
+        A3:1 A3:1 E4:1 A4:1 C5:2 B4:1 G4:1
+        F4:1 E4:1 D4:1 C4:1 G4:2 G4:1 B4:1
+        C5:4
+    """)
+    play_pattern(buf, harm, bpm, 'square', 0.5, 0.07)
+    bass = parse("""
+        A2:1 A2:1 A2:1 A2:1 A2:2 E3:1 A2:1
+        F2:1 F2:1 C3:1 C3:1 G2:2 G2:1 G2:1
+        A2:4
+    """)
+    play_pattern(buf, bass, bpm, 'tri', 0.5, 0.22)
+    drums(buf, bpm, 20, kick_beats=(1, 2, 3), snare_beats=(2, 4))
     return buf
 
 
@@ -623,6 +725,18 @@ def jingle_encounter():
     return buf
 
 
+def jingle_rare():
+    """Fanfarra de criatura rara: arpejo brilhante mais longo e acorde final."""
+    buf = []
+    notes = ['D5', 'F#5', 'A5', 'D6', 'F#6', 'A6', 'D7']
+    for i, n in enumerate(notes):
+        add(buf, tone(freq_from(n), 0.09, 'square', 0.25, 0.22), i * 0.085)
+    add(buf, tone(freq_from('D6'), 0.50, 'tri', 0.5, 0.20), 0.60)
+    add(buf, tone(freq_from('A6'), 0.50, 'square', 0.5, 0.12), 0.60)
+    add(buf, tone(freq_from('D7'), 0.45, 'sine', 0.5, 0.10), 0.68)
+    return buf
+
+
 # ------------------------------------------------------------- ambiências
 def ambient_noise(dur, vol, seed, rate=0.5):
     """Ruído suave e modulado para vento/água/murmúrio (loop curto)."""
@@ -800,6 +914,12 @@ def make_sfx():
     add(b, tone(1600, 0.09, 'square', 0.25, 0.22), 0.05)
     sfx('sfx_buy.wav', b)
 
+    # moeda (compra/venda/prêmio)
+    b = []
+    add(b, tone(1568, 0.045, 'square', 0.25, 0.24), 0)
+    add(b, tone(2093, 0.08, 'square', 0.25, 0.22), 0.045)
+    sfx('sfx_coin.wav', b)
+
     # status
     b = []
     add(b, tone(520, 0.08, 'tri', 0.5, 0.22), 0)
@@ -911,12 +1031,19 @@ def make_battle_sfx():
     add(b, tone(1040, 0.025, 'square', 0.5, 0.16), 0)
     sfx('sfx_cursor.wav', b)
     b = []
-    add(b, tone(1180, 0.03, 'square', 0.5, 0.16), 0)
+    add(b, sweep(900, 620, 0.06, 'square', 0.5, 0.16), 0)
+    add(b, tone(520, 0.05, 'square', 0.5, 0.14), 0.06)
     sfx('sfx_cancel.wav', b)
     b = []
     add(b, tone(180, 0.10, 'square', 0.5, 0.24), 0)
     add(b, tone(150, 0.12, 'square', 0.5, 0.20), 0.09)
     sfx('sfx_menu_error.wav', b)
+    # salvar: confirmação ascendente curta + clique
+    b = []
+    add(b, tone(freq_from('E5'), 0.06, 'square', 0.5, 0.18), 0)
+    add(b, tone(freq_from('A5'), 0.08, 'square', 0.5, 0.18), 0.06)
+    add(b, tone(freq_from('C6'), 0.10, 'tri', 0.5, 0.14), 0.14)
+    sfx('sfx_save.wav', b)
 
     # sons por categoria de golpe
     for name, wave, f0, f1, dur, vol in [
@@ -953,21 +1080,76 @@ def make_battle_sfx():
         sfx(name, b)
 
 
-def cry_for(sp):
+# Forma (timbre) do cry por tipo primário: onda, formante e ruído próprios.
+TYPE_FORMS = {
+    'fire':     {'wave': 'saw',    'harm': 2.0,  'decay': 1.15, 'noise': 0.12},
+    'water':    {'wave': 'tri',    'harm': 1.5,  'decay': 0.90, 'noise': 0.06},
+    'grass':    {'wave': 'square', 'harm': 1.25, 'decay': 1.00, 'noise': 0.08},
+    'electric': {'wave': 'square', 'harm': 2.5,  'decay': 0.75, 'noise': 0.16},
+    'rock':     {'wave': 'saw',    'harm': 0.75, 'decay': 1.35, 'noise': 0.18},
+    'ground':   {'wave': 'saw',    'harm': 0.60, 'decay': 1.45, 'noise': 0.20},
+    'normal':   {'wave': 'tri',    'harm': 1.0,  'decay': 1.00, 'noise': 0.05},
+    'flying':   {'wave': 'sine',   'harm': 1.5,  'decay': 0.90, 'noise': 0.10},
+    'ice':      {'wave': 'sine',   'harm': 2.2,  'decay': 0.80, 'noise': 0.12},
+    'dragon':   {'wave': 'saw',    'harm': 2.0,  'decay': 1.30, 'noise': 0.16},
+    'bug':      {'wave': 'square', 'harm': 1.8,  'decay': 0.85, 'noise': 0.10},
+    'psychic':  {'wave': 'sine',   'harm': 2.4,  'decay': 0.95, 'noise': 0.05},
+    'ghost':    {'wave': 'tri',    'harm': 1.2,  'decay': 1.20, 'noise': 0.14},
+    'fighting': {'wave': 'saw',    'harm': 1.1,  'decay': 1.05, 'noise': 0.12},
+    'poison':   {'wave': 'square', 'harm': 1.6,  'decay': 1.10, 'noise': 0.15},
+}
+
+# Cada estágio evolutivo inclina o pitch e a duração na direção do porte.
+STAGE_PITCH = {0: 1.06, 1: 1.00, 2: 0.94}
+STAGE_LENGTH = {0: 0.92, 1: 1.00, 2: 1.10}
+
+
+def cry_form_for(sp):
+    types = sp.get('types') or []
+    return TYPE_FORMS.get(types[0] if types else 'normal', TYPE_FORMS['normal'])
+
+
+def evolution_stages(species):
+    """Profundidade de cada espécie na própria linha evolutiva (0, 1, 2)."""
+    parents = {}
+    for sp in species:
+        for evo in sp.get('evolutions') or []:
+            to = evo.get('to')
+            if to:
+                parents[to] = sp['id']
+    stages = {}
+    for sp in species:
+        depth = 0
+        cur = sp['id']
+        seen = set()
+        while cur in parents and cur not in seen:
+            seen.add(cur)
+            cur = parents[cur]
+            depth += 1
+        stages[sp['id']] = depth
+    return stages
+
+
+def cry_for(sp, stage=1):
     p = sp.get('cry') or {}
-    base = float(p.get('base', 220))
+    form = cry_form_for(sp)
+    base = float(p.get('base', 220)) * STAGE_PITCH.get(stage, 1.0)
     duty = float(p.get('duty', 0.5))
     sweep_to = float(p.get('sweep', 1.4))
     vib = float(p.get('vibrato', 12))
-    dur = float(p.get('dur', 0.55))
+    dur = float(p.get('dur', 0.55)) * STAGE_LENGTH.get(stage, 1.0)
+    wave = p.get('wave', form['wave'])
     b = []
     steps = 7
     for i in range(steps):
         f = base * (sweep_to ** (i / max(1, steps - 1)))
         wobble = 1 + 0.04 * math.sin(i * vib)
-        add(b, tone(f * wobble, dur / steps, 'square', duty, 0.22),
+        add(b, tone(f * wobble, dur / steps, wave, duty, 0.22),
             i * dur / steps)
-    add(b, noise(dur * 0.6, 0.10, 6, int(base) + 5), 0)
+        # Camada de formante do tipo; ganha corpo nos estágios finais.
+        add(b, tone(f * form['harm'], dur / steps, 'tri', 0.5,
+                    0.05 + 0.02 * stage), i * dur / steps)
+    add(b, noise(dur * 0.6, form['noise'], 6, int(base) + 5), 0)
     add(b, sweep(base * 0.8, base * sweep_to * 0.8, dur * 0.5, 'tri',
                  0.5, 0.10), 0)
     return b
@@ -977,15 +1159,25 @@ def make_cries():
     path = os.path.join(BASE, '..', 'assets', 'data', 'species.json')
     with open(path, encoding='utf-8') as f:
         data = json.load(f)
-    for sp in data.get('species', []):
-        sfx('cry_%s.wav' % sp['id'], cry_for(sp))
+    species = data.get('species', [])
+    stages = evolution_stages(species)
+    meta = {}
+    for sp in species:
+        stage = stages.get(sp['id'], 1)
+        if sp.get('rarity') == 'legendary':
+            stage = 2  # lendário sem linha evolutiva soa como forma final
+        form = cry_form_for(sp)
+        sfx('cry_%s.wav' % sp['id'], cry_for(sp, stage))
+        meta['cry_%s' % sp['id']] = {'stage': stage, 'form': form['wave']}
+    return meta
 
 
 SFX_IDS = [
     # menus / mundo
     'sfx_select', 'sfx_move', 'sfx_cursor', 'sfx_cancel', 'sfx_menu_error',
+    'sfx_save',
     'sfx_encounter', 'sfx_attack', 'sfx_hit', 'sfx_crit', 'sfx_faint',
-    'sfx_warp', 'sfx_alert', 'sfx_buy', 'sfx_switch',
+    'sfx_warp', 'sfx_alert', 'sfx_buy', 'sfx_coin', 'sfx_switch',
     # acerto por efetividade / erro / atributo / status
     'sfx_hit_normal', 'sfx_hit_super', 'sfx_hit_weak', 'sfx_miss',
     'sfx_stat_up', 'sfx_stat_down', 'sfx_shiny', 'sfx_status',
@@ -1005,8 +1197,9 @@ SFX_IDS = [
 ]
 
 BGM_IDS = [
-    'bgm_title', 'bgm_world', 'bgm_route', 'bgm_center',
-    'bgm_battle', 'bgm_battle_wild', 'bgm_battle_trainer', 'bgm_battle_leader',
+    'bgm_title', 'bgm_world', 'bgm_city', 'bgm_forest', 'bgm_cave',
+    'bgm_league', 'bgm_legendary', 'bgm_center',
+    'bgm_battle_wild', 'bgm_battle_trainer', 'bgm_battle_leader',
     'bgm_victory', 'bgm_victory_wild', 'bgm_victory_trainer',
     'bgm_victory_leader',
     'amb_battle_grass', 'amb_battle_water', 'amb_battle_cave', 'amb_battle_gym',
@@ -1014,19 +1207,21 @@ BGM_IDS = [
 
 # Trilhas longas de exploração/batalha ganham intro + loop separados.
 INTRO_BGM_IDS = {
-    'bgm_title', 'bgm_world', 'bgm_route', 'bgm_center',
+    'bgm_title', 'bgm_world', 'bgm_city', 'bgm_forest', 'bgm_cave',
+    'bgm_league', 'bgm_legendary', 'bgm_center',
     'bgm_battle_wild', 'bgm_battle_trainer', 'bgm_battle_leader',
 }
 
 JINGLE_IDS = [
     'jingle_levelup', 'jingle_evolution', 'jingle_capture',
-    'jingle_defeat', 'jingle_heal', 'jingle_encounter',
+    'jingle_defeat', 'jingle_heal', 'jingle_encounter', 'jingle_rare',
 ]
 
 PRIORITY = {
     'sfx_hit_normal': 80, 'sfx_hit_super': 82, 'sfx_hit_weak': 78,
     'sfx_crit': 85, 'sfx_faint': 84, 'sfx_alert': 70,
     'sfx_encounter': 75, 'sfx_low_hp': 65, 'sfx_heal': 60,
+    'sfx_coin': 45,
     'sfx_ball_throw': 60, 'sfx_ball_open': 62, 'sfx_ball_shake': 60,
     'sfx_ball_click': 66, 'sfx_ball_break': 64, 'sfx_ball_success': 68,
     'sfx_status': 55, 'sfx_status_poison': 55, 'sfx_status_burn': 55,
@@ -1042,7 +1237,8 @@ PRIORITY = {
 }
 
 
-def write_manifest(cry_ids):
+def write_manifest(cry_ids, cry_meta=None):
+    cry_meta = cry_meta or {}
     entries = {}
     for id in BGM_IDS:
         entry = {
@@ -1068,11 +1264,13 @@ def write_manifest(cry_ids):
             'format': 'wav', 'sampleRate': SFX_SR, 'channels': 1, 'bits': 16,
         }
     for id in cry_ids:
-        entries[id] = {
+        entry = {
             'asset': id + '.wav', 'kind': 'cry', 'loop': False,
             'volume': 1.0, 'priority': 90, 'channel': 'cry',
             'format': 'wav', 'sampleRate': SFX_SR, 'channels': 1, 'bits': 16,
         }
+        entry.update(cry_meta.get(id, {}))
+        entries[id] = entry
     path = os.path.join(BASE, '..', 'assets', 'data', 'audio_manifest.json')
     with open(path, 'w', encoding='utf-8') as f:
         json.dump({'version': 1, 'generatedBy': 'tools/generate_audio.py',
@@ -1081,11 +1279,19 @@ def write_manifest(cry_ids):
 
 
 def main():
+    for stale in ('bgm_route.wav', 'bgm_route_intro.wav', 'bgm_route_loop.wav',
+                  'bgm_battle.wav'):
+        path = os.path.join(OUT, stale)
+        if os.path.exists(path):
+            os.remove(path)
     for name, fn in [
         ('bgm_title.wav', title),
         ('bgm_world.wav', world),
-        ('bgm_route.wav', route),
-        ('bgm_battle.wav', battle),
+        ('bgm_city.wav', city),
+        ('bgm_forest.wav', forest),
+        ('bgm_cave.wav', cave),
+        ('bgm_league.wav', league),
+        ('bgm_legendary.wav', legendary),
         ('bgm_center.wav', center),
         ('bgm_victory.wav', victory),
         ('bgm_battle_wild.wav', battle_wild),
@@ -1113,18 +1319,19 @@ def main():
         ('jingle_defeat.wav', jingle_defeat),
         ('jingle_heal.wav', jingle_heal),
         ('jingle_encounter.wav', jingle_encounter),
+        ('jingle_rare.wav', jingle_rare),
     ]:
         buf = fn()
         normalize(buf, 0.85)
         save(name, buf, fade=0.01)
     at_rate(SFX_SR, make_sfx)
     at_rate(SFX_SR, make_battle_sfx)
-    at_rate(SFX_SR, make_cries)
+    cry_meta = at_rate(SFX_SR, make_cries)
     species_path = os.path.join(BASE, '..', 'assets', 'data', 'species.json')
     with open(species_path, encoding='utf-8') as f:
         species = json.load(f).get('species', [])
     cry_ids = ['cry_%s' % sp['id'] for sp in species]
-    write_manifest(cry_ids)
+    write_manifest(cry_ids, cry_meta)
     if shutil.which('ffmpeg'):
         print('OGG: ffmpeg presente, mas audioplayers/Windows não garante '
               'OGG (Media Foundation); mantendo WAV (não aplicável).')

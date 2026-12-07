@@ -247,6 +247,7 @@ class SaveSlotInfo {
   final int seen;
   final int owned;
   final int teamSize;
+  final int money;
   final int savedAt;
   const SaveSlotInfo({
     required this.slot,
@@ -256,6 +257,7 @@ class SaveSlotInfo {
     required this.seen,
     required this.owned,
     required this.teamSize,
+    required this.money,
     required this.savedAt,
   });
 
@@ -264,12 +266,40 @@ class SaveSlotInfo {
     final m = (playTimeSeconds % 3600) ~/ 60;
     return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
   }
+
+  bool hasBadge(int index) => (badges & (1 << index)) != 0;
+
+  /// Quantidade de insígnias conquistadas (o campo [badges] é bitmask).
+  int get badgeCount {
+    var n = 0;
+    for (var i = 0; i < badgeNames.length; i++) {
+      if (hasBadge(i)) n++;
+    }
+    return n;
+  }
 }
+
+/// Nomes e ícones das oito insígnias (bitmask em [GameState.badges]).
+const List<String> badgeNames = [
+  'Rocha',
+  'Onda',
+  'Brasa',
+  'Folha',
+  'Faísca',
+  'Vento',
+  'Gelo',
+  'Liga',
+];
+
+String badgeIconAsset(int index) => 'assets/images/badges/badge_$index.png';
 
 class GameState {
   static const currentSaveVersion = 2;
   static const boxCount = 12;
   static const boxSize = 20;
+
+  /// Teto de dinheiro exibível no HUD (¥999.999).
+  static const maxMoney = 999999;
 
   int saveVersion;
   String mapId;
@@ -487,7 +517,7 @@ class GameState {
       playerName: _asString(j['playerName'], 'JOGADOR'),
       rivalName: _asString(j['rivalName'], 'DAVI'),
       trainerId: _asInt(j['trainerId']),
-      money: _asInt(j['money'], 3000),
+      money: max(0, min(maxMoney, _asInt(j['money'], 3000))),
       badges: _asInt(j['badges']),
       dexSeen: seen,
       dexOwned: owned,
@@ -541,7 +571,7 @@ class GameState {
     }
   }
 
-  void addMoney(int amount) => money = max(0, money + amount);
+  void addMoney(int amount) => money = min(maxMoney, max(0, money + amount));
 
   bool spendMoney(int amount) {
     if (money < amount) return false;
@@ -641,6 +671,7 @@ class SaveService {
         seen: state.dexSeen.length,
         owned: state.dexOwned.length,
         teamSize: state.team.length,
+        money: state.money,
         savedAt: _savedAt(raw),
       );
     } catch (_) {

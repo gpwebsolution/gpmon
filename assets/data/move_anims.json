@@ -2,7 +2,7 @@
   "version": 1,
   "moves": {
     "investida": {
-      "frames": 24,
+      "frames": 30,
       "impactAt": 0.42,
       "color": "type",
       "impactSprite": "star_small",
@@ -30,7 +30,7 @@
       ]
     },
     "rabada": {
-      "frames": 28,
+      "frames": 35,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_large",
@@ -61,7 +61,7 @@
       ]
     },
     "mordida": {
-      "frames": 32,
+      "frames": 40,
       "impactAt": 0.52,
       "color": "type",
       "impactSprite": "star_large",
@@ -87,7 +87,7 @@
       ]
     },
     "brasa": {
-      "frames": 32,
+      "frames": 40,
       "impactAt": 0.6,
       "color": "type",
       "impactSprite": "explosion",
@@ -118,7 +118,7 @@
       ]
     },
     "lanca": {
-      "frames": 44,
+      "frames": 55,
       "impactAt": 0.66,
       "color": "type",
       "impactSprite": "explosion",
@@ -161,7 +161,7 @@
       ]
     },
     "jato": {
-      "frames": 32,
+      "frames": 40,
       "impactAt": 0.6,
       "color": "type",
       "impactSprite": "wave",
@@ -192,7 +192,7 @@
       ]
     },
     "hidro": {
-      "frames": 44,
+      "frames": 55,
       "impactAt": 0.66,
       "color": "type",
       "impactSprite": "wave",
@@ -229,7 +229,7 @@
       ]
     },
     "vinha": {
-      "frames": 38,
+      "frames": 48,
       "impactAt": 0.62,
       "color": "type",
       "impactSprite": "leaf",
@@ -261,7 +261,7 @@
       ]
     },
     "folha": {
-      "frames": 34,
+      "frames": 43,
       "impactAt": 0.58,
       "color": "type",
       "impactSprite": "leaf",
@@ -293,7 +293,7 @@
       ]
     },
     "rapido": {
-      "frames": 18,
+      "frames": 23,
       "impactAt": 0.4,
       "color": "type",
       "impactSprite": "star_small",
@@ -317,7 +317,7 @@
       ]
     },
     "furia": {
-      "frames": 36,
+      "frames": 45,
       "impactAt": 0.36,
       "color": "type",
       "impactSprite": "star_small",
@@ -335,13 +335,13 @@
           "frames": 5
         },
         {
-          "at": 10,
+          "at": 13,
           "kind": "shake",
           "amount": 1,
           "frames": 4
         },
         {
-          "at": 20,
+          "at": 25,
           "kind": "shake",
           "amount": 1,
           "frames": 4
@@ -355,7 +355,7 @@
       ]
     },
     "sonifero": {
-      "frames": 40,
+      "frames": 50,
       "impactAt": 0.3,
       "color": "type",
       "impactSprite": "zzz_small",
@@ -386,7 +386,7 @@
       ]
     },
     "estatica": {
-      "frames": 38,
+      "frames": 48,
       "impactAt": 0.48,
       "color": "type",
       "impactSprite": "bolt_a",
@@ -423,7 +423,7 @@
       ]
     },
     "veneno": {
-      "frames": 36,
+      "frames": 45,
       "impactAt": 0.6,
       "color": "type",
       "impactSprite": "poison_bubble",
@@ -453,7 +453,7 @@
       ]
     },
     "congelar": {
-      "frames": 34,
+      "frames": 43,
       "impactAt": 0.55,
       "color": "type",
       "impactSprite": "ice",
@@ -488,7 +488,7 @@
       ]
     },
     "absorver": {
-      "frames": 44,
+      "frames": 55,
       "impactAt": 0.64,
       "color": "type",
       "impactSprite": "heal_shine",
@@ -520,7 +520,7 @@
       ]
     },
     "impulso": {
-      "frames": 32,
+      "frames": 40,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_large",
@@ -547,7 +547,7 @@
       ]
     },
     "agilidade": {
-      "frames": 34,
+      "frames": 43,
       "impactAt": 0.3,
       "color": "type",
       "impactSprite": "arrow_up_l",
@@ -584,7 +584,7 @@
       ]
     },
     "encolher": {
-      "frames": 34,
+      "frames": 43,
       "impactAt": 0.3,
       "color": "type",
       "impactSprite": "arrow_up_s",
@@ -611,7 +611,7 @@
       ]
     },
     "grito": {
-      "frames": 34,
+      "frames": 43,
       "impactAt": 0.3,
       "color": "type",
       "impactSprite": "spark",
@@ -638,7 +638,7 @@
       ]
     },
     "medo": {
-      "frames": 34,
+      "frames": 43,
       "impactAt": 0.3,
       "color": "type",
       "impactSprite": "arrow_down_l",
@@ -665,7 +665,7 @@
       ]
     },
     "struggle": {
-      "frames": 30,
+      "frames": 38,
       "impactAt": 0.45,
       "color": "type",
       "impactSprite": "star_mid",
@@ -691,7 +691,7 @@
       ]
     },
     "centelha": {
-      "frames": 25,
+      "frames": 31,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "spark",
@@ -721,7 +721,7 @@
       "projectiles": 2
     },
     "choque": {
-      "frames": 26,
+      "frames": 33,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "bolt_a",
@@ -751,7 +751,7 @@
       "projectiles": 2
     },
     "trovao": {
-      "frames": 27,
+      "frames": 34,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "explosion",
@@ -787,7 +787,7 @@
       "projectiles": 3
     },
     "cristal": {
-      "frames": 29,
+      "frames": 36,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_mid",
@@ -817,7 +817,7 @@
       "projectiles": 2
     },
     "terremoto": {
-      "frames": 31,
+      "frames": 39,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_large",
@@ -845,7 +845,7 @@
       ]
     },
     "areia": {
-      "frames": 33,
+      "frames": 41,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "sweat",
@@ -874,7 +874,7 @@
       "projectiles": 3
     },
     "ventania": {
-      "frames": 35,
+      "frames": 44,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "spark",
@@ -904,7 +904,7 @@
       "projectiles": 2
     },
     "bico": {
-      "frames": 37,
+      "frames": 46,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_mid",
@@ -932,7 +932,7 @@
       ]
     },
     "psico": {
-      "frames": 39,
+      "frames": 49,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "psychic_ring",
@@ -967,7 +967,7 @@
       "projectiles": 2
     },
     "confusao": {
-      "frames": 41,
+      "frames": 51,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "confuse_star",
@@ -996,7 +996,7 @@
       "projectiles": 3
     },
     "picada": {
-      "frames": 42,
+      "frames": 53,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "poison_bubble",
@@ -1025,7 +1025,7 @@
       "projectiles": 2
     },
     "enxame": {
-      "frames": 43,
+      "frames": 54,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "spark",
@@ -1050,13 +1050,13 @@
           "sfx": "sfx_move_multi"
         },
         {
-          "at": 8,
+          "at": 10,
           "kind": "shake",
           "amount": 1.1,
           "frames": 5
         },
         {
-          "at": 18,
+          "at": 23,
           "kind": "shake",
           "amount": 1.3,
           "frames": 5
@@ -1076,7 +1076,7 @@
       ]
     },
     "gelo": {
-      "frames": 45,
+      "frames": 56,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "ice",
@@ -1106,7 +1106,7 @@
       "projectiles": 2
     },
     "nevasca": {
-      "frames": 46,
+      "frames": 58,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "ice",
@@ -1142,7 +1142,7 @@
       "projectiles": 3
     },
     "soco": {
-      "frames": 47,
+      "frames": 59,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_large",
@@ -1170,7 +1170,7 @@
       ]
     },
     "chute": {
-      "frames": 48,
+      "frames": 60,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_large",
@@ -1198,7 +1198,7 @@
       ]
     },
     "sombra": {
-      "frames": 49,
+      "frames": 61,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_mid",
@@ -1226,7 +1226,7 @@
       ]
     },
     "lamber": {
-      "frames": 50,
+      "frames": 63,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "spark",
@@ -1253,7 +1253,7 @@
       ]
     },
     "dracosopro": {
-      "frames": 51,
+      "frames": 64,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "explosion",
@@ -1283,7 +1283,7 @@
       "projectiles": 2
     },
     "presa": {
-      "frames": 52,
+      "frames": 65,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_small",
@@ -1310,7 +1310,7 @@
       ]
     },
     "pancada": {
-      "frames": 53,
+      "frames": 66,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "star_large",
@@ -1338,7 +1338,7 @@
       ]
     },
     "descanso": {
-      "frames": 54,
+      "frames": 68,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "heart",
@@ -1365,7 +1365,7 @@
       ]
     },
     "poeira": {
-      "frames": 55,
+      "frames": 69,
       "impactAt": 0.5,
       "color": "type",
       "impactSprite": "sweat",
@@ -1392,6 +1392,1063 @@
       ],
       "projectile": "pebble",
       "projectiles": 3
+    },
+    "ferroada": {
+      "frames": 70,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "poison_bubble",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_bug"
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.15,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_status_poison"
+        }
+      ],
+      "projectile": "poison_bubble",
+      "projectiles": 2
+    },
+    "teia": {
+      "frames": 71,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "spark",
+      "impactCount": 6,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_down"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        }
+      ]
+    },
+    "zumbido": {
+      "frames": 72,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "poison_bubble",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_bug"
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.15,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_status_poison"
+        }
+      ],
+      "projectile": "poison_bubble",
+      "projectiles": 2
+    },
+    "casulo": {
+      "frames": 73,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "arrow_up_l",
+      "impactCount": 4,
+      "projectile": "speed_line",
+      "projectiles": 4,
+      "path": "linear",
+      "trail": 3,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_up"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.1,
+          "frames": 6
+        }
+      ]
+    },
+    "ferrao": {
+      "frames": 74,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "poison_bubble",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_bug"
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.15,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_status_poison"
+        }
+      ],
+      "projectile": "poison_bubble",
+      "projectiles": 2
+    },
+    "hipnose": {
+      "frames": 75,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "zzz_small",
+      "impactCount": 4,
+      "projectile": "zzz_small",
+      "projectiles": 3,
+      "path": "rain",
+      "trail": 1,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_status_sleep"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        }
+      ]
+    },
+    "onda_mental": {
+      "frames": 76,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "psychic_ring",
+      "impactCount": 7,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_psychic"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.4,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.14,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_up"
+        }
+      ],
+      "projectile": "psychic_ring",
+      "projectiles": 2
+    },
+    "telecinese": {
+      "frames": 77,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "spark",
+      "impactCount": 6,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_down"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        }
+      ]
+    },
+    "premunicao": {
+      "frames": 78,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "psychic_ring",
+      "impactCount": 7,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_psychic"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.4,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.14,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_up"
+        }
+      ],
+      "projectile": "psychic_ring",
+      "projectiles": 2
+    },
+    "barreira": {
+      "frames": 79,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "arrow_up_l",
+      "impactCount": 4,
+      "projectile": "speed_line",
+      "projectiles": 4,
+      "path": "linear",
+      "trail": 3,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_up"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.1,
+          "frames": 6
+        }
+      ]
+    },
+    "susto": {
+      "frames": 80,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 5,
+      "path": "none",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ghost"
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.3,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.2,
+          "frames": 10
+        }
+      ]
+    },
+    "mortalha": {
+      "frames": 81,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 5,
+      "path": "none",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ghost"
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.3,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.2,
+          "frames": 10
+        }
+      ]
+    },
+    "maldade": {
+      "frames": 82,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "spark",
+      "impactCount": 6,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_down"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        }
+      ]
+    },
+    "possessao": {
+      "frames": 83,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 5,
+      "path": "none",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ghost"
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.3,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.2,
+          "frames": 10
+        }
+      ]
+    },
+    "sombra_noturna": {
+      "frames": 84,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 5,
+      "path": "none",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ghost"
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.3,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.2,
+          "frames": 10
+        }
+      ]
+    },
+    "golpe_baixo": {
+      "frames": 85,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_large",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fighting"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.6,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 6
+        }
+      ]
+    },
+    "soco_duplo": {
+      "frames": 86,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_large",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fighting"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.6,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 6
+        }
+      ]
+    },
+    "treino": {
+      "frames": 87,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "arrow_up_l",
+      "impactCount": 4,
+      "projectile": "speed_line",
+      "projectiles": 4,
+      "path": "linear",
+      "trail": 3,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_up"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.1,
+          "frames": 6
+        }
+      ]
+    },
+    "contragolpe": {
+      "frames": 88,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_large",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fighting"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.6,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 6
+        }
+      ]
+    },
+    "golpe_marcial": {
+      "frames": 89,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_large",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fighting"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.6,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 6
+        }
+      ]
+    },
+    "agulha_toxica": {
+      "frames": 90,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "poison_bubble",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_bug"
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.15,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_status_poison"
+        }
+      ],
+      "projectile": "poison_bubble",
+      "projectiles": 2
+    },
+    "nevoa_toxica": {
+      "frames": 91,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "spark",
+      "impactCount": 6,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_down"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        }
+      ]
+    },
+    "acido": {
+      "frames": 92,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "poison_bubble",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_bug"
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.15,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_status_poison"
+        }
+      ],
+      "projectile": "poison_bubble",
+      "projectiles": 2
+    },
+    "toxina": {
+      "frames": 93,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "bolt_a",
+      "impactCount": 6,
+      "projectile": "bolt_a",
+      "projectiles": 3,
+      "path": "linear",
+      "trail": 1,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_status_paralysis"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.5,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.55,
+          "frames": 6
+        }
+      ]
+    },
+    "golpe_venenoso": {
+      "frames": 94,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "poison_bubble",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_bug"
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.15,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_status_poison"
+        }
+      ],
+      "projectile": "poison_bubble",
+      "projectiles": 2
+    },
+    "bico_afiado": {
+      "frames": 95,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "spark",
+      "impactCount": 7,
+      "path": "linear",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_flying"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.0,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.25,
+          "frames": 5
+        }
+      ],
+      "projectile": "speed_line",
+      "projectiles": 2
+    },
+    "ciclone": {
+      "frames": 96,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "spark",
+      "impactCount": 7,
+      "path": "linear",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_flying"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.0,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.25,
+          "frames": 5
+        }
+      ],
+      "projectile": "speed_line",
+      "projectiles": 2
+    },
+    "cabecada": {
+      "frames": 97,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 7,
+      "path": "arc",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_rock"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.2,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 6
+        }
+      ],
+      "projectile": "pebble",
+      "projectiles": 2
+    },
+    "rocha_viva": {
+      "frames": 98,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 7,
+      "path": "arc",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_rock"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.2,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 6
+        }
+      ],
+      "projectile": "pebble",
+      "projectiles": 2
+    },
+    "fissura": {
+      "frames": 99,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_large",
+      "impactCount": 8,
+      "path": "none",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ground"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.2,
+          "frames": 12
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.35,
+          "frames": 7
+        }
+      ]
+    },
+    "lama": {
+      "frames": 100,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "star_large",
+      "impactCount": 8,
+      "path": "none",
+      "trail": 0,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ground"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.2,
+          "frames": 12
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.35,
+          "frames": 7
+        }
+      ]
+    },
+    "granizo": {
+      "frames": 101,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "spark",
+      "impactCount": 6,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_down"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        }
+      ]
+    },
+    "presa_gelada": {
+      "frames": 102,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "ice",
+      "impactCount": 8,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ice"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.4,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.14,
+          "frames": 8
+        }
+      ],
+      "projectile": "ice",
+      "projectiles": 2
+    },
+    "drenar": {
+      "frames": 103,
+      "impactAt": 0.62,
+      "color": "type",
+      "impactSprite": "leaf",
+      "impactCount": 6,
+      "projectile": "leaf",
+      "projectiles": 3,
+      "path": "arc",
+      "arc": 18,
+      "trail": 1,
+      "spin": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_grass"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.35,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.14,
+          "frames": 9
+        }
+      ]
+    },
+    "fotossintese": {
+      "frames": 104,
+      "impactAt": 0.3,
+      "color": "type",
+      "impactSprite": "arrow_up_l",
+      "impactCount": 4,
+      "projectile": "speed_line",
+      "projectiles": 4,
+      "path": "linear",
+      "trail": 3,
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "sfx",
+          "sfx": "sfx_stat_up"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.2,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.1,
+          "frames": 6
+        }
+      ]
     }
   }
 }

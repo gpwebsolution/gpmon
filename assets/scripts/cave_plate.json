@@ -1,0 +1,34 @@
+{
+  "id": "cave_plate",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "cave_open",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A passagem já está aberta."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "playSfx",
+          "asset": "sfx_save.wav"
+        },
+        {
+          "cmd": "setFlag",
+          "flag": "cave_open"
+        },
+        {
+          "cmd": "text",
+          "text": [
+            "Você pisa na placa.",
+            "Uma rocha se afasta lá no fundo da caverna!"
+          ]
+        }
+      ]
+    }
+  ]
+}

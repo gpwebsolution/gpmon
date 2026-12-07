@@ -1,0 +1,12 @@
+{
+  "id": "sign_town3",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "CIDADE PORTO - Onde o rio encontra o mar.",
+        "Visite a Loja Porto e a Casa do Pescador."
+      ]
+    }
+  ]
+}

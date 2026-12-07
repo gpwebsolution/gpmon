@@ -25,6 +25,139 @@
       }
     },
     {
+      "id": "hyperpotion",
+      "name": "Hiper Poção",
+      "desc": "Restaura 200 HP de uma criatura.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 1200,
+      "effect": {
+        "kind": "heal",
+        "amount": 200
+      }
+    },
+    {
+      "id": "maxpotion",
+      "name": "Poção Máxima",
+      "desc": "Restaura todo o HP de uma criatura.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 2500,
+      "effect": {
+        "kind": "heal",
+        "amount": 9999
+      }
+    },
+    {
+      "id": "fullrestore",
+      "name": "Restaurador Total",
+      "desc": "Restaura todo o HP e cura qualquer status.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 3000,
+      "effect": {
+        "kind": "heal",
+        "amount": 9999,
+        "cureStatus": true
+      }
+    },
+    {
+      "id": "antidote",
+      "name": "Antídoto",
+      "desc": "Cura o envenenamento de uma criatura.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 100,
+      "effect": {
+        "kind": "status",
+        "cures": ["poison"]
+      }
+    },
+    {
+      "id": "parlyz_heal",
+      "name": "Cura Paralisia",
+      "desc": "Cura a paralisia de uma criatura.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 200,
+      "effect": {
+        "kind": "status",
+        "cures": ["paralysis"]
+      }
+    },
+    {
+      "id": "awakening",
+      "name": "Despertar",
+      "desc": "Acorda uma criatura adormecida.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 250,
+      "effect": {
+        "kind": "status",
+        "cures": ["sleep"]
+      }
+    },
+    {
+      "id": "burn_heal",
+      "name": "Cura Queimadura",
+      "desc": "Cura a queimadura de uma criatura.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 250,
+      "effect": {
+        "kind": "status",
+        "cures": ["burn"]
+      }
+    },
+    {
+      "id": "ice_heal",
+      "name": "Cura Gelo",
+      "desc": "Descongela uma criatura congelada.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 250,
+      "effect": {
+        "kind": "status",
+        "cures": ["freeze"]
+      }
+    },
+    {
+      "id": "full_heal",
+      "name": "Restaurador",
+      "desc": "Cura qualquer status de uma criatura.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 600,
+      "effect": {
+        "kind": "status",
+        "curesAll": true
+      }
+    },
+    {
+      "id": "revive",
+      "name": "Revive",
+      "desc": "Revive uma criatura desmaiada com metade do HP.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 1500,
+      "effect": {
+        "kind": "revive",
+        "fraction": 0.5
+      }
+    },
+    {
+      "id": "maxrevive",
+      "name": "Revive Máximo",
+      "desc": "Revive uma criatura desmaiada com todo o HP.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 4000,
+      "effect": {
+        "kind": "revive",
+        "fraction": 1.0
+      }
+    },
+    {
       "id": "ball",
       "name": "Esfera",
       "desc": "Tenta capturar uma criatura selvagem.",
@@ -33,7 +166,48 @@
       "price": 200,
       "effect": {
         "kind": "capture",
-        "rate": 255
+        "rate": 255,
+        "ballFactor": 12
+      }
+    },
+    {
+      "id": "ball_great",
+      "name": "Grande Esfera",
+      "desc": "Esfera melhorada. Captura com mais facilidade.",
+      "category": "ball",
+      "pocket": "balls",
+      "price": 600,
+      "effect": {
+        "kind": "capture",
+        "rate": 255,
+        "ballFactor": 8
+      }
+    },
+    {
+      "id": "ball_ultra",
+      "name": "Ultra Esfera",
+      "desc": "Esfera de alto desempenho para criaturas difíceis.",
+      "category": "ball",
+      "pocket": "balls",
+      "price": 1200,
+      "effect": {
+        "kind": "capture",
+        "rate": 255,
+        "ballFactor": 6
+      }
+    },
+    {
+      "id": "ball_master",
+      "name": "Esfera Mestra",
+      "desc": "Captura qualquer criatura sem falhar.",
+      "category": "ball",
+      "pocket": "balls",
+      "price": 0,
+      "effect": {
+        "kind": "capture",
+        "rate": 255,
+        "ballFactor": 1,
+        "guaranteed": true
       }
     },
     {
@@ -175,6 +349,42 @@
       "effect": {
         "kind": "teach",
         "tm": "tm08"
+      }
+    },
+    {
+      "id": "item_tm09",
+      "name": "TM09 Ferroada",
+      "desc": "Ensina o golpe Ferroada a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm09"
+      }
+    },
+    {
+      "id": "item_tm10",
+      "name": "TM10 Onda Mental",
+      "desc": "Ensina o golpe Onda Mental a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm10"
+      }
+    },
+    {
+      "id": "item_tm11",
+      "name": "TM11 Golpe Marcial",
+      "desc": "Ensina o golpe Golpe Marcial a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm11"
       }
     }
   ]

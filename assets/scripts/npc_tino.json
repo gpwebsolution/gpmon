@@ -1,0 +1,31 @@
+{
+  "id": "npc_tino",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:tino",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Boa pescaria! A Cidade Porto fica logo a oeste.",
+            "Dizem que há criaturas raras nas águas profundas..."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "O mar aqui é traiçoeiro!",
+            "Vamos ver se você aguenta!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "tino"
+        }
+      ]
+    }
+  ]
+}

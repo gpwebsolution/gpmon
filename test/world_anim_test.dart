@@ -21,6 +21,12 @@ void main() {
     expect(pcAt(tile: 13, left: 2), isFalse);
   });
 
+  test('escada usa o tile dedicado', () {
+    expect(stairsAt(tile: stairsTile), isTrue);
+    expect(stairsAt(tile: 7), isFalse);
+    expect(stairsAt(tile: 15), isFalse);
+  });
+
   test('tela do PC alterna a 2 FPS', () {
     expect(pcScreenOn(0), isFalse);
     expect(pcScreenOn(0.49), isFalse);

@@ -89,6 +89,7 @@ class TiledMapLoader {
     List<int>? ground;
     List<int>? collision;
     List<int>? above;
+    List<int>? shadow;
     List<Map<String, dynamic>> objects = const [];
 
     for (final rawLayer in layers) {
@@ -102,6 +103,8 @@ class TiledMapLoader {
           collision = _data(layer, 'Mapa "$id".collision', expected);
         case 'above':
           above = _data(layer, 'Mapa "$id".above', expected);
+        case 'shadow':
+          shadow = _data(layer, 'Mapa "$id".shadow', expected);
         case 'objects':
           final rawObjects = layer['objects'];
           if (rawObjects is List) {
@@ -120,6 +123,7 @@ class TiledMapLoader {
       throw DataException('Mapa "$id": camada collision ausente');
     }
     above ??= List<int>.filled(expected, -1);
+    shadow ??= List<int>.filled(expected, -1);
 
     for (var i = 0; i < expected; i++) {
       final tile = ground[i];
@@ -133,6 +137,10 @@ class TiledMapLoader {
       final a = above[i];
       if (a >= 0 && tileCount > 0 && a >= tileCount) {
         throw DataException('Mapa "$id": tile above $a fora do tileset');
+      }
+      final sh = shadow[i];
+      if (sh >= 0 && tileCount > 0 && sh >= tileCount) {
+        throw DataException('Mapa "$id": tile shadow $sh fora do tileset');
       }
     }
 
@@ -225,6 +233,7 @@ class TiledMapLoader {
             height: (o['height'] as num?)?.toInt() ?? 1,
             script: script,
             onceFlag: props['onceFlag']?.toString(),
+            visual: props['visual']?.toString(),
           ));
       }
     }
@@ -237,9 +246,11 @@ class TiledMapLoader {
       name: json['name']?.toString() ?? id,
       width: width,
       height: height,
+      tileCount: tileCount,
       ground: ground,
       collision: collision,
       above: above,
+      shadow: shadow,
       warps: warps,
       npcs: npcs,
       signs: signs,

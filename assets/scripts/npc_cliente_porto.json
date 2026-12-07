@@ -1,0 +1,13 @@
+{
+  "id": "npc_cliente_porto",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "Comprei uma Pedra da Água aqui.",
+        "O Lojista também vende Esferas e Poções.",
+        "Dizem que a Rota Marítima esconde tesouros."
+      ]
+    }
+  ]
+}

@@ -195,6 +195,13 @@ class Battle {
   final String trainerSprite;
   final bool rareWild;
   final String battleBg;
+
+  /// Clima no início da batalha (`none`, `rain`, `snow`).
+  final String battleWeather;
+
+  /// Fase do dia no início da batalha (`dawn`, `day`, `dusk`, `night`).
+  final String battleDayPhase;
+
   final Random rng;
 
   int playerIdx = 0;
@@ -202,6 +209,9 @@ class Battle {
   bool over = false;
   int _runAttempts = 0;
   Creature? captured;
+
+  /// Última esfera usada (para a UI escolher a arte certa).
+  String ballUsed = 'ball';
 
   final Map<Side, Map<StatKind, int>> _stages = {
     Side.player: {for (final k in StatKind.values) k: 0},
@@ -248,6 +258,8 @@ class Battle {
     this.trainerSprite = '',
     this.rareWild = false,
     this.battleBg = 'grass',
+    this.battleWeather = 'none',
+    this.battleDayPhase = 'day',
     Random? rng,
   }) : rng = rng ?? Random() {
     final i = playerTeam.indexWhere((c) => !c.fainted);
@@ -342,50 +354,122 @@ class Battle {
     return ev;
   }
 
-  List<BattleEvent> usePotion(int idx) {
-    final c = playerTeam[idx];
-    if (c.fainted || c.hp >= c.maxHp || state.itemCount('potion') <= 0) {
-      return [BattleEvent.msg('Não terá efeito.')];
+  List<BattleEvent> usePotion(int idx, [String itemId = 'potion']) =>
+      useMedicine(idx, itemId);
+
+  /// Usa um item de medicina (cura, status ou revive) em [idx].
+  List<BattleEvent> useMedicine(int idx, String itemId) {
+    final item = Data.items[itemId];
+    final name = item?.name ?? 'Item';
+    if (state.itemCount(itemId) <= 0) {
+      return [BattleEvent.msg('Você não tem $name!')];
     }
-    state.useItem('potion');
-    c.hp = min(c.maxHp, c.hp + 20);
-    final ev = <BattleEvent>[BattleEvent.msg('Você usou Poção em ${c.name}!')];
-    if (idx == playerIdx) ev.add(BattleEvent.hp(Side.player, c.hp, c.maxHp));
+    final c = playerTeam[idx];
+    final kind = item?.effect['kind'] as String? ?? 'heal';
+    final ev = <BattleEvent>[];
+    var used = false;
+
+    switch (kind) {
+      case 'heal':
+        {
+          final cure = item?.effect['cureStatus'] == true;
+          if (!c.fainted &&
+              (c.hp < c.maxHp || (cure && c.status != Status.none))) {
+            final amount = item?.effectInt('amount', 20) ?? 20;
+            c.hp = min(c.maxHp, c.hp + amount);
+            final cured = cure && c.status != Status.none;
+            if (cured) {
+              c.status = Status.none;
+              c.sleepTurns = 0;
+            }
+            ev.add(BattleEvent.msg('Você usou $name em ${c.name}!'));
+            if (idx == playerIdx) {
+              ev.add(BattleEvent.hp(Side.player, c.hp, c.maxHp));
+              if (cured) {
+                ev.add(BattleEvent.statusChange(Side.player, Status.none));
+              }
+            }
+            used = true;
+          }
+        }
+      case 'status':
+        {
+          final curesAll = item?.effect['curesAll'] == true;
+          final cures = (item?.effect['cures'] as List?)?.cast<String>() ??
+              const <String>[];
+          final s = c.status;
+          if (!c.fainted &&
+              s != Status.none &&
+              (curesAll || cures.contains(s.name))) {
+            c.status = Status.none;
+            c.sleepTurns = 0;
+            ev.add(BattleEvent.msg('Você usou $name em ${c.name}!'));
+            ev.add(BattleEvent.msg('${c.name} ficou curado!'));
+            if (idx == playerIdx) {
+              ev.add(BattleEvent.statusChange(Side.player, Status.none));
+            }
+            used = true;
+          }
+        }
+      case 'revive':
+        {
+          if (c.fainted) {
+            final frac = (item?.effect['fraction'] as num?)?.toDouble() ?? 0.5;
+            c.hp = frac >= 1 ? c.maxHp : max(1, (c.maxHp * frac).round());
+            c.status = Status.none;
+            c.sleepTurns = 0;
+            ev.add(BattleEvent.msg('Você usou $name em ${c.name}!'));
+            ev.add(BattleEvent.msg('${c.name} foi revivido!'));
+            if (idx == playerIdx) {
+              ev.add(BattleEvent.hp(Side.player, c.hp, c.maxHp));
+            }
+            used = true;
+          }
+        }
+    }
+
+    if (!used) return [BattleEvent.msg('Não terá efeito.')];
+    state.useItem(itemId);
     _round(ev, null);
     return ev;
   }
 
-  List<BattleEvent> useBall() {
-    if (state.itemCount('ball') <= 0) {
-      return [BattleEvent.msg('Você não tem Esferas!')];
+  List<BattleEvent> useBall([String ballId = 'ball']) {
+    final item = Data.items[ballId];
+    final name = item?.name ?? 'Esfera';
+    if (state.itemCount(ballId) <= 0) {
+      return [BattleEvent.msg('Você não tem $name!')];
     }
+    ballUsed = ballId;
     if (isTrainer) {
       // Red: a esfera é gasta, o treinador a desvia e o turno passa.
-      state.useItem('ball');
+      state.useItem(ballId);
       final ev = <BattleEvent>[
         BattleEvent.ballThrow(),
         BattleEvent.ballBlocked(),
-        BattleEvent.msg('O treinador bloqueou a Esfera!'),
+        BattleEvent.msg('O treinador bloqueou a $name!'),
         BattleEvent.msg('Não seja um ladrão!'),
       ];
       _round(ev, null);
       return ev;
     }
-    state.useItem('ball');
+    state.useItem(ballId);
     final ev = <BattleEvent>[
-      BattleEvent.msg('Você lançou uma Esfera!'),
+      BattleEvent.msg('Você lançou uma $name!'),
       BattleEvent.ballThrow(),
     ];
     final e = enemy;
-    // Fórmula exata da Geração 1 para a Poké Ball (divisor 12).
+    // Fórmula da Geração 1: o divisor vem do tipo de esfera (12/8/6; 1 = Mestra).
+    final factor = max(1, item?.effectInt('ballFactor', 12) ?? 12);
+    final guaranteed = item?.effect['guaranteed'] == true;
     final statusBonus = switch (e.status) {
       Status.sleep || Status.freeze => 25,
       Status.poison || Status.paralysis || Status.burn => 12,
       Status.none => 0,
     };
     final r1 = rng.nextInt(256);
-    final f = (((e.maxHp * 255) ~/ 12) ~/ max(1, e.hp ~/ 4)).clamp(1, 255);
-    var caught = r1 < statusBonus;
+    final f = (((e.maxHp * 255) ~/ factor) ~/ max(1, e.hp ~/ 4)).clamp(1, 255);
+    var caught = guaranteed || r1 < statusBonus;
     if (!caught && r1 - statusBonus <= e.captureRate) {
       caught = rng.nextInt(256) <= f;
     }

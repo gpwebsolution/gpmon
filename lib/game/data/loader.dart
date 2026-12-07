@@ -24,6 +24,7 @@ class GameDataLoader {
     final shopsJson = await _readMap('$_base/shops.json');
     final tmsJson = await _readMap('$_base/tms.json');
     final stringsJson = await _readMap('$_base/strings_pt.json');
+    final stringsEnJson = await _readMap('$_base/strings_en.json');
 
     final typeChart = _parseTypes(typesJson);
     final moves = _parseMoves(movesJson);
@@ -49,13 +50,8 @@ class GameDataLoader {
           'Golpe de esforço "$struggleId" não existe em moves.json');
     }
 
-    final strings = <String, String>{};
-    final rawStrings = stringsJson['strings'];
-    if (rawStrings is Map) {
-      rawStrings.forEach((key, value) {
-        if (value is String) strings[key.toString()] = value;
-      });
-    }
+    final strings = _parseStrings(stringsJson['strings']);
+    final stringsEn = _parseStrings(stringsEnJson['strings']);
 
     return GameData(
       typeChart: typeChart,
@@ -67,9 +63,20 @@ class GameDataLoader {
       shops: shops,
       tms: tms,
       strings: strings,
+      stringsEn: stringsEn,
       starters: starters,
       struggle: struggle,
     );
+  }
+
+  Map<String, String> _parseStrings(Object? raw) {
+    final result = <String, String>{};
+    if (raw is Map) {
+      raw.forEach((key, value) {
+        if (value is String) result[key.toString()] = value;
+      });
+    }
+    return result;
   }
 
   Future<Map<String, dynamic>> _readMap(String path) async {
@@ -468,6 +475,8 @@ class GameDataLoader {
           entries.add(ShopEntry(
             itemId,
             (e['price'] as num?)?.toInt() ?? items[itemId]!.price,
+            minBadges: (e['minBadges'] as num?)?.toInt() ?? 0,
+            flag: e['flag'] as String?,
           ));
         }
       }

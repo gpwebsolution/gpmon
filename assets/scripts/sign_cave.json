@@ -1,0 +1,12 @@
+{
+  "id": "sign_cave",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "A rocha só cede com o mecanismo da caverna.",
+        "A placa fica a oeste, no chão."
+      ]
+    }
+  ]
+}

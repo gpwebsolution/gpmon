@@ -1,0 +1,13 @@
+{
+  "id": "npc_menino",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "O Pescador da casa a leste ensina Surf.",
+        "Com Surf você chega à caverna na Rota Marítima.",
+        "Dizem que há itens escondidos por toda a cidade!"
+      ]
+    }
+  ]
+}

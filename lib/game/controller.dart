@@ -5,27 +5,35 @@ library;
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'app_state.dart';
 import 'audio.dart';
 import 'battle.dart';
 import 'data.dart';
+import 'encounter_transition.dart';
 import 'input.dart';
+import 'key_bindings.dart';
 import 'maps.dart';
 import 'models.dart';
+import 'options.dart';
 import 'platform_info.dart';
 import 'script/script_engine.dart';
 import 'script/scripts.dart';
 import 'tm_logic.dart';
+import 'tutorial.dart';
+import 'world/day_cycle.dart';
+import 'world/weather.dart';
 import 'world_game.dart';
 
 class DialogRequest {
   final List<String> pages;
   final List<String> choices;
+  final String? iconAsset;
   final void Function(int)? onChoice;
   final VoidCallback? onDone;
   DialogRequest(this.pages,
-      {this.choices = const [], this.onChoice, this.onDone});
+      {this.choices = const [], this.iconAsset, this.onChoice, this.onDone});
 }
 
 class GameController extends ChangeNotifier implements ScriptHost {
@@ -52,6 +60,9 @@ class GameController extends ChangeNotifier implements ScriptHost {
   bool pcOpen = false;
   bool endingOpen = false;
   bool encounterPending = false;
+  String? hint;
+  Timer? _hintTimer;
+  double _playTimeCarry = 0;
 
   NpcDef? _battleNpc;
   String? _battleTrainerId;
@@ -71,8 +82,21 @@ class GameController extends ChangeNotifier implements ScriptHost {
       final p = await SharedPreferences.getInstance();
       touchControls = p.getBool(_touchKey) ?? platform.isMobile;
     } catch (_) {}
+    state.options['touchControls'] = touchControls;
+    _applyInputRepeat();
+    _applyLanguage();
     await refreshSaves();
     notifyListeners();
+  }
+
+  /// Acumula o tempo de jogo em segundos inteiros (usado pelo ciclo dia/noite).
+  void tickPlayTime(double dt) {
+    if (dt <= 0) return;
+    _playTimeCarry += dt;
+    if (_playTimeCarry < 1) return;
+    final whole = _playTimeCarry.floor();
+    _playTimeCarry -= whole;
+    state.playTimeSeconds += whole;
   }
 
   Future<void> refreshSaves() async {
@@ -82,6 +106,95 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   bool get muted => AudioService.instance.muted;
 
+  String get textSpeed =>
+      normalizeTextSpeed(state.options['textSpeed'] as String?);
+  bool get battleAnimations => state.options['battleAnimations'] != false;
+  String get colorMode =>
+      normalizeColorMode(state.options['colorMode'] as String?);
+  String get dpadSensitivity =>
+      normalizeDpadSensitivity(state.options['dpadSensitivity'] as String?);
+  String get textSize =>
+      normalizeTextSize(state.options['textSize'] as String?);
+  double get textScale => textScaleFactor(textSize);
+  bool get highContrast => state.options['highContrast'] == true;
+  bool get reduceFlashes => state.options['reduceFlashes'] == true;
+  String get language =>
+      normalizeLanguage(state.options['language'] as String?);
+
+  KeyBindings get keyBindings => KeyBindings.fromOptions(state.options);
+
+  /// Enquanto true, o Shell ignora eventos de teclado (captura de remap).
+  bool capturingKey = false;
+
+  void bindKey(Btn btn, LogicalKeyboardKey key) {
+    final bindings = keyBindings..bind(btn, key);
+    state.options['keyBindings'] = bindings.toJson();
+    notifyListeners();
+  }
+
+  void resetKeyBindings() {
+    state.options.remove('keyBindings');
+    notifyListeners();
+  }
+
+  void _applyInputRepeat() {
+    final (delay, interval) = dpadRepeatTiming(dpadSensitivity);
+    input.repeatDelay = Duration(milliseconds: delay);
+    input.repeatInterval = Duration(milliseconds: interval);
+  }
+
+  void cycleDpadSensitivity(int delta) {
+    state.options['dpadSensitivity'] = nextDpadSensitivity(
+      dpadSensitivity,
+      delta,
+    );
+    _applyInputRepeat();
+    notifyListeners();
+  }
+
+  void cycleTextSize(int delta) {
+    state.options['textSize'] = nextTextSize(textSize, delta);
+    notifyListeners();
+  }
+
+  void toggleHighContrast() {
+    state.options['highContrast'] = !highContrast;
+    notifyListeners();
+  }
+
+  void toggleReduceFlashes() {
+    state.options['reduceFlashes'] = !reduceFlashes;
+    notifyListeners();
+  }
+
+  void cycleLanguage(int delta) {
+    state.options['language'] = nextLanguage(language, delta);
+    _applyLanguage();
+    notifyListeners();
+  }
+
+  void _applyLanguage() {
+    Data.language = language;
+  }
+
+  void setTextSpeed(String value) {
+    state.options['textSpeed'] = normalizeTextSpeed(value);
+    notifyListeners();
+  }
+
+  void cycleTextSpeed(int delta) =>
+      setTextSpeed(nextTextSpeed(textSpeed, delta));
+
+  void toggleBattleAnimations() {
+    state.options['battleAnimations'] = !battleAnimations;
+    notifyListeners();
+  }
+
+  void cycleColorMode([int delta = 1]) {
+    state.options['colorMode'] = nextColorMode(colorMode, delta);
+    notifyListeners();
+  }
+
   int get bgmStep => (AudioService.instance.bgmVolume * 8).round().clamp(0, 8);
   int get sfxStep => (AudioService.instance.sfxVolume * 8).round().clamp(0, 8);
   int get masterStep =>
@@ -89,7 +202,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   Future<void> toggleMute() async {
     await AudioService.instance.toggleMute();
-    if (inGame) state.options['sound'] = !AudioService.instance.muted;
+    state.options['sound'] = !AudioService.instance.muted;
     notifyListeners();
   }
 
@@ -114,9 +227,14 @@ class GameController extends ChangeNotifier implements ScriptHost {
     notifyListeners();
   }
 
-  Future<void> adjustBgm(int delta) => setBgmVolume((bgmStep + delta) / 8);
+  Future<void> adjustBgm(int delta) =>
+      setBgmVolume(volumeStepValue(nextVolumeStep(bgmStep, delta)));
 
-  Future<void> adjustSfx(int delta) => setSfxVolume((sfxStep + delta) / 8);
+  Future<void> adjustSfx(int delta) =>
+      setSfxVolume(volumeStepValue(nextVolumeStep(sfxStep, delta)));
+
+  Future<void> adjustMaster(int delta) =>
+      setMasterVolume(volumeStepValue(nextVolumeStep(masterStep, delta)));
 
   /// Aplica volumes/SOM salvos no estado ao [AudioService].
   Future<void> applyAudioOptions() async {
@@ -139,13 +257,10 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   // ------------------------------------------------------------ ciclo de jogo
   void newGame() {
-    // Preserva volume/SOM escolhidos antes de começar (título não tem save).
-    final audio = <String, dynamic>{
-      for (final k in const ['sound', 'volumeMaster', 'volumeBgm', 'volumeSfx'])
-        if (state.options.containsKey(k)) k: state.options[k],
-    };
+    // Opções escolhidas no título (som, texto, paleta, controles) continuam.
+    final options = Map<String, dynamic>.from(state.options);
     state = GameState.newGame();
-    state.options.addAll(audio);
+    state.options.addAll(options);
     _enter();
   }
 
@@ -159,6 +274,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   void _enter() {
+    _resetHint();
     input.reset();
     input.onWorldPress = (b) {
       if (modal || game == null) return;
@@ -184,12 +300,15 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _battleTrainerId = null;
     _battleCompleter = null;
     screens.resetTo(AppScreen.overworld);
+    _applyInputRepeat();
+    _applyLanguage();
     game = RpgGame(this);
     unawaited(applyAudioOptions());
     notifyListeners();
   }
 
   void exitToTitle() {
+    _resetHint();
     game = null;
     dialog = null;
     battle = null;
@@ -207,6 +326,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   void toggleTouch() {
     touchControls = !touchControls;
+    state.options['touchControls'] = touchControls;
     _persistTouch();
     notifyListeners();
   }
@@ -222,7 +342,42 @@ class GameController extends ChangeNotifier implements ScriptHost {
     if (!state.flags.contains('intro')) {
       state.flags.add('intro');
       runScript('intro_home');
+    } else {
+      onMapEntered(state.mapId);
     }
+  }
+
+  /// Exibe uma dica contextual uma única vez ao entrar em um mapa.
+  void onMapEntered(String mapId) {
+    final next = nextTutorialHint(state, mapId);
+    if (next == null) return;
+    state.flags.add('hint:${next.id}');
+    hint = Data.string(next.textKey, next.fallback);
+    _hintTimer?.cancel();
+    _hintTimer = Timer(const Duration(seconds: 7), clearHint);
+    game?.overlays.add('hint');
+    notifyListeners();
+  }
+
+  void clearHint() {
+    _hintTimer?.cancel();
+    _hintTimer = null;
+    if (hint == null) return;
+    hint = null;
+    game?.overlays.remove('hint');
+    notifyListeners();
+  }
+
+  void _resetHint() {
+    _hintTimer?.cancel();
+    _hintTimer = null;
+    hint = null;
+  }
+
+  @override
+  void dispose() {
+    _hintTimer?.cancel();
+    super.dispose();
   }
 
   Future<bool> saveGame({int? slot}) async {
@@ -244,11 +399,15 @@ class GameController extends ChangeNotifier implements ScriptHost {
   void showDialog(
     List<String> pages, {
     List<String> choices = const [],
+    String? iconAsset,
     void Function(int)? onChoice,
     VoidCallback? onDone,
   }) {
     dialog = DialogRequest(pages,
-        choices: choices, onChoice: onChoice, onDone: onDone);
+        choices: choices,
+        iconAsset: iconAsset,
+        onChoice: onChoice,
+        onDone: onDone);
     screens.push(AppScreen.dialog);
     game?.overlays.add('dialog');
     notifyListeners();
@@ -259,11 +418,13 @@ class GameController extends ChangeNotifier implements ScriptHost {
   Future<int?> showDialogAsync(
     List<String> pages, {
     List<String> choices = const [],
+    String? iconAsset,
   }) {
     final completer = Completer<int?>();
     showDialog(
       pages.isEmpty ? const [''] : pages,
       choices: choices,
+      iconAsset: iconAsset,
       onChoice: (i) {
         if (!completer.isCompleted) completer.complete(i);
       },
@@ -323,16 +484,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _scriptBattle = true;
     _battleCompleter = Completer<BattleResult>();
     _registerTrainerSeen(trainer);
-    _beginBattle(Battle(
-      playerTeam: state.team,
-      enemyTeam: _buildTrainerTeam(trainer),
-      state: state,
-      isTrainer: true,
-      trainerName: trainer.name,
-      trainerSprite: trainer.sprite,
-      battleBg: _battleBgKey(),
-      rng: _rng,
-    ));
+    await _startTrainerTransition(trainerId, trainer);
     final result = await _battleCompleter!.future;
     if (result == BattleResult.win) {
       if (trainer.afterLines.isNotEmpty) {
@@ -341,6 +493,49 @@ class GameController extends ChangeNotifier implements ScriptHost {
       return true;
     }
     return false;
+  }
+
+  /// Constrói a batalha de [trainer] com o fundo do mapa atual.
+  Battle _trainerBattle(TrainerDef trainer) => Battle(
+        playerTeam: state.team,
+        enemyTeam: _buildTrainerTeam(trainer),
+        state: state,
+        isTrainer: true,
+        trainerName: trainer.name,
+        trainerSprite: trainer.sprite,
+        battleBg: _battleBgKey(),
+        battleWeather: _battleWeatherKey(),
+        battleDayPhase: _battleDayPhaseKey(),
+        rng: _rng,
+      );
+
+  /// Toca a transição de encontro (flash + jingle + cry) antes de iniciar a
+  /// batalha de treinador. Sem jogo ativo (testes), inicia direto.
+  Future<void> _startTrainerTransition(
+    String trainerId,
+    TrainerDef trainer,
+  ) async {
+    final g = game;
+    final battle = _trainerBattle(trainer);
+    if (g == null) {
+      _beginBattle(battle);
+      return;
+    }
+    final lead = trainer.team.isEmpty
+        ? ''
+        : _resolveTrainerSpecies(trainer.team.first.species);
+    final done = Completer<void>();
+    encounterPending = true;
+    g.startEncounter(
+      lead,
+      () {
+        encounterPending = false;
+        _beginBattle(battle);
+        if (!done.isCompleted) done.complete();
+      },
+      kind: encounterKindForTrainer(trainerId, trainer.sprite),
+    );
+    await done.future;
   }
 
   List<Creature> _buildTrainerTeam(TrainerDef trainer) {
@@ -389,7 +584,10 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   @override
-  void giveMoney(int amount) => state.addMoney(amount);
+  void giveMoney(int amount) {
+    state.addMoney(amount);
+    if (amount > 0) AudioService.instance.sfx('sfx_coin');
+  }
 
   @override
   void healParty() {
@@ -576,8 +774,15 @@ class GameController extends ChangeNotifier implements ScriptHost {
       state: state,
       rareWild: rareWild,
       battleBg: m.battleBg,
+      battleWeather: weatherForMap(
+        m.id,
+        battleBg: m.battleBg,
+        properties: m.properties,
+      ).name,
+      battleDayPhase: _battleDayPhaseKey(),
       rng: _rng,
     );
+    final legendary = Data.species[species]?.rarity == Rarity.legendary;
     final g = game;
     if (g == null) {
       _beginBattle(battle);
@@ -585,10 +790,17 @@ class GameController extends ChangeNotifier implements ScriptHost {
     }
     encounterPending = true;
     AudioService.instance.sfx('sfx_encounter', priority: 95);
-    g.startEncounter(species, () {
-      encounterPending = false;
-      _beginBattle(battle);
-    });
+    g.startEncounter(
+      species,
+      () {
+        encounterPending = false;
+        _beginBattle(battle);
+      },
+      kind: encounterKindForWild(
+        m.battleBg,
+        rare: rareWild || legendary,
+      ),
+    );
   }
 
   void startTrainer(NpcDef npc) {
@@ -611,16 +823,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _scriptBattle = false;
     _registerTrainerSeen(trainer);
     showDialog(npc.lines, onDone: () {
-      _beginBattle(Battle(
-        playerTeam: state.team,
-        enemyTeam: _buildTrainerTeam(trainer),
-        state: state,
-        isTrainer: true,
-        trainerName: trainer.name,
-        trainerSprite: trainer.sprite,
-        battleBg: _battleBgKey(),
-        rng: _rng,
-      ));
+      unawaited(_startTrainerTransition(trainerId, trainer));
     });
   }
 
@@ -628,6 +831,19 @@ class GameController extends ChangeNotifier implements ScriptHost {
     if (!Maps.isLoaded) return 'grass';
     return Maps.all[state.mapId]?.battleBg ?? 'grass';
   }
+
+  String _battleWeatherKey() {
+    if (!Maps.isLoaded) return 'none';
+    final m = Maps.all[state.mapId];
+    if (m == null) return 'none';
+    return weatherForMap(
+      m.id,
+      battleBg: m.battleBg,
+      properties: m.properties,
+    ).name;
+  }
+
+  String _battleDayPhaseKey() => dayPhaseForSeconds(state.playTimeSeconds).name;
 
   void _registerTrainerSeen(TrainerDef trainer) {
     for (final mon in trainer.team) {
@@ -650,7 +866,13 @@ class GameController extends ChangeNotifier implements ScriptHost {
       (id?.startsWith('elite') ?? false);
 
   String _battleBgm(Battle b) {
-    if (!b.isTrainer) return 'bgm_battle_wild';
+    if (!b.isTrainer) {
+      final enemy = b.enemyTeam.isEmpty
+          ? null
+          : Data.species[b.enemyTeam.first.speciesId];
+      if (enemy?.rarity == Rarity.legendary) return 'bgm_legendary';
+      return 'bgm_battle_wild';
+    }
     if (_isLeaderBattle(_battleTrainerId)) return 'bgm_battle_leader';
     return 'bgm_battle_trainer';
   }
@@ -701,15 +923,31 @@ class GameController extends ChangeNotifier implements ScriptHost {
         }
         if (trainerId != null && trainer != null) {
           state.flags.add('beat:$trainerId');
-          if (trainerId == 'lider') {
+          var badgePrize = 0;
+          if (trainerId == 'lider' && !state.hasBadge(0)) {
             state.setBadge(0);
-          } else if (trainerId == 'lider2') {
+            badgePrize = 500;
+          } else if (trainerId == 'lider2' && !state.hasBadge(1)) {
             state.setBadge(1);
+            badgePrize = 500;
           }
-          if (trainerId == 'champion') finishLeague();
-          state.addMoney(trainer.strongestLevel * trainer.moneyBonus);
-          if (!scripted && npc != null && npc.afterLines.isNotEmpty) {
-            showDialog(npc.afterLines);
+          final prize =
+              trainer.strongestLevel * trainer.moneyBonus + badgePrize;
+          state.addMoney(prize);
+          AudioService.instance.sfx('sfx_coin');
+          if (trainerId == 'champion') {
+            finishLeague();
+          } else if (!scripted && npc != null && npc.afterLines.isNotEmpty) {
+            showDialog([
+              'Você recebeu ¥$prize!',
+              if (badgePrize > 0) 'Insígnia conquistada! +¥$badgePrize',
+              ...npc.afterLines,
+            ]);
+          } else if (!scripted) {
+            showDialog([
+              'Você recebeu ¥$prize!',
+              if (badgePrize > 0) 'Insígnia conquistada! +¥$badgePrize',
+            ]);
           }
         }
         AudioService.instance.playJingle(

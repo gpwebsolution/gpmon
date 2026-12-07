@@ -1,0 +1,12 @@
+{
+  "id": "sign_sea",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "ROTA MARÍTIMA",
+        "Use Surf para atravessar. A caverna fica a leste."
+      ]
+    }
+  ]
+}

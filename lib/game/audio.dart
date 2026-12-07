@@ -21,6 +21,27 @@ import 'audio/audio_backend.dart';
 import 'audio/audio_manifest.dart';
 import 'maps.dart';
 
+/// Barramentos de mixagem. O ganho compensa o loudness relativo de cada grupo
+/// para que cries, jingles, SFX, BGM e ambiência soem equilibrados.
+enum MixGroup { bgm, jingle, sfx, cry, ambient }
+
+extension MixGroupX on MixGroup {
+  double get gain => switch (this) {
+        MixGroup.bgm => 1.0,
+        MixGroup.jingle => 0.90,
+        MixGroup.sfx => 1.0,
+        MixGroup.cry => 1.08,
+        MixGroup.ambient => 0.35,
+      };
+
+  static MixGroup of(AudioKind kind) => switch (kind) {
+        AudioKind.bgm => MixGroup.bgm,
+        AudioKind.jingle => MixGroup.jingle,
+        AudioKind.cry => MixGroup.cry,
+        AudioKind.sfx => MixGroup.sfx,
+      };
+}
+
 class AudioService {
   AudioService({AudioBackend? backend, AudioManifest? manifest})
       : _backend = backend ?? AudioplayersBackend(),
@@ -32,8 +53,10 @@ class AudioService {
   static const int _loopVoice = _voiceCount - 1;
   static const int _ambientVoice = _voiceCount - 2;
   static const int _ambientPriority = 5;
-  static const double _ambientMix = 0.35;
   static const int _lowHpPriority = 65;
+
+  /// Duração do fade ao trocar de área; o fade-out usa um terço disso.
+  static const int areaFadeMs = 260;
 
   /// SFX que abaixam a BGM por um instante (crítico, desmaio e esfera).
   static const Set<String> _duckingSfx = {
@@ -46,7 +69,7 @@ class AudioService {
   static const int _duckFrames = 10;
   static const int _duckPercent = 50;
 
-  final AudioBackend _backend;
+  AudioBackend _backend;
   AudioManifest _manifest;
 
   bool _initialized = false;
@@ -85,6 +108,7 @@ class AudioService {
     bool loadPrefs = true,
     int voices = _voiceCount,
   }) async {
+    if (backend != null) _backend = backend;
     if (_initialized) return;
     _initialized = true;
 
@@ -213,19 +237,30 @@ class AudioService {
     }
   }
 
-  Future<void> playMap(String mapId) => playBgm(mapBgmAsset(mapId));
+  /// Troca a trilha da área com fade-out do trecho anterior + fade-in do novo.
+  Future<void> playMap(String mapId) =>
+      playBgm(mapBgmAsset(mapId), fadeMs: areaFadeMs, crossfade: true);
 
   // ------------------------------------------------------------ trilha
-  Future<void> playBgm(String id, {bool force = false, int fadeMs = 90}) async {
+  Future<void> playBgm(
+    String id, {
+    bool force = false,
+    int fadeMs = 90,
+    bool crossfade = false,
+  }) async {
     if (!_initialized) return;
     final entry = _entry(id, fallback: AudioKind.bgm);
     final key = entry.id;
     if (!force && _currentBgm == key && _bgmPlaying && !_jingleActive) return;
+    final changing = _bgmPlaying && _currentBgm != null && _currentBgm != key;
     _currentBgm = key;
     _bgmPlaying = true;
     if (_muted) return;
 
-    final target = _effBgm * entry.volume;
+    if (crossfade && changing && !_jingleActive) {
+      await _backend.fadeBgmTo(0, fadeMs ~/ 3);
+    }
+    final target = _effBgm * entry.volume * MixGroup.bgm.gain;
     if (!_jingleActive) {
       await _backend.setBgmVolume(0);
     }
@@ -260,10 +295,11 @@ class AudioService {
     if (_muted) return;
 
     _jingleActive = true;
-    final duckTo = _effBgm * (duckPercent / 100);
+    final duckTo = _effBgm * MixGroup.bgm.gain * (duckPercent / 100);
     unawaited(_backend.fadeBgmTo(duckTo, 60));
+    final volume = _effSfx * entry.volume * MixGroup.jingle.gain;
     try {
-      await _backend.playJingle(entry.asset, volume: _effSfx * entry.volume);
+      await _backend.playJingle(entry.asset, volume: volume);
     } catch (_) {}
     _jingleActive = false;
 
@@ -278,9 +314,10 @@ class AudioService {
         volume: 0,
         loop: true,
       ));
-      unawaited(_backend.fadeBgmTo(_effBgm * resumeEntry.volume, 120));
+      unawaited(_backend.fadeBgmTo(
+          _effBgm * resumeEntry.volume * MixGroup.bgm.gain, 120));
     } else {
-      unawaited(_backend.fadeBgmTo(_effBgm, 80));
+      unawaited(_backend.fadeBgmTo(_effBgm * MixGroup.bgm.gain, 80));
     }
   }
 
@@ -293,7 +330,9 @@ class AudioService {
     final id = _currentBgm;
     if (id == null) return;
     final gen = ++_duckGen;
-    final base = _effBgm * _entry(id, fallback: AudioKind.bgm).volume;
+    final base = _effBgm *
+        _entry(id, fallback: AudioKind.bgm).volume *
+        MixGroup.bgm.gain;
     final hold = _duckFrames * 1000 ~/ 60;
     unawaited(_backend.fadeBgmTo(base * (_duckPercent / 100), 30));
     await Future<void>.delayed(Duration(milliseconds: hold));
@@ -301,7 +340,10 @@ class AudioService {
     final current = _currentBgm;
     if (current == null) return;
     unawaited(_backend.fadeBgmTo(
-        _effBgm * _entry(current, fallback: AudioKind.bgm).volume, 90));
+        _effBgm *
+            _entry(current, fallback: AudioKind.bgm).volume *
+            MixGroup.bgm.gain,
+        90));
   }
 
   // ------------------------------------------------------------ cries
@@ -322,7 +364,8 @@ class AudioService {
     if (_duckingSfx.contains(entry.id)) unawaited(_duckBgm());
     _busy[voice] = true;
     _priority[voice] = p;
-    final volume = (_effSfx * entry.volume).clamp(0.0, 1.0);
+    final volume = (_effSfx * entry.volume * MixGroupX.of(entry.kind).gain)
+        .clamp(0.0, 1.0);
     unawaited(_backend
         .playSfx(voice, entry.asset, volume: volume, loop: entry.loop)
         .whenComplete(() {
@@ -369,7 +412,8 @@ class AudioService {
     if (_muted || _sfxVolume <= 0 || _master <= 0) return;
     _busy[_ambientVoice] = true;
     _priority[_ambientVoice] = _ambientPriority;
-    final volume = (_effSfx * entry.volume * _ambientMix).clamp(0.0, 1.0);
+    final volume =
+        (_effSfx * entry.volume * MixGroup.ambient.gain).clamp(0.0, 1.0);
     unawaited(_backend.playSfx(
       _ambientVoice,
       entry.asset,

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../game/audio.dart';
 import '../game/controller.dart';
 import '../game/input.dart';
+import 'fx/timings.dart';
 import 'gb.dart';
 
 class DialogOverlay extends StatefulWidget {
@@ -51,7 +52,10 @@ class _DialogOverlayState extends State<DialogOverlay> {
   void _startPage() {
     _shown = 0;
     _typeTimer?.cancel();
-    _typeTimer = Timer.periodic(const Duration(milliseconds: 28), (t) {
+    final delay = FxTimings.textTypeDelay(
+      widget.ctrl.state.options['textSpeed'] as String?,
+    );
+    _typeTimer = Timer.periodic(delay, (t) {
       if (!mounted) return;
       if (_shown >= _text.length) {
         t.cancel();
@@ -65,11 +69,11 @@ class _DialogOverlayState extends State<DialogOverlay> {
     if (_choosing) {
       final n = widget.req.choices.length;
       if (b == Btn.up) {
-        AudioService.instance.sfx('sfx_move');
+        AudioService.instance.sfx('sfx_cursor');
         setState(() => _cursor = (_cursor - 1 + n) % n);
       }
       if (b == Btn.down) {
-        AudioService.instance.sfx('sfx_move');
+        AudioService.instance.sfx('sfx_cursor');
         setState(() => _cursor = (_cursor + 1) % n);
       }
       if (b == Btn.a) {
@@ -79,7 +83,7 @@ class _DialogOverlayState extends State<DialogOverlay> {
       return;
     }
     if (b != Btn.a && b != Btn.b) return;
-    AudioService.instance.sfx(b == Btn.a ? 'sfx_select' : 'sfx_move');
+    AudioService.instance.sfx(b == Btn.a ? 'sfx_select' : 'sfx_cancel');
     if (_typing) {
       _typeTimer?.cancel();
       setState(() => _shown = _text.length);
@@ -108,15 +112,25 @@ class _DialogOverlayState extends State<DialogOverlay> {
             onTap: () => _onBtn(Btn.a),
             child: GbBox(
               padding: const EdgeInsets.fromLTRB(6, 5, 6, 3),
-              child: Stack(children: [
-                Text(_text.substring(0, _shown.clamp(0, _text.length)),
-                    style: Gb.text(size: 8.5)),
-                if (!_typing && !_choosing)
-                  Positioned(
-                    right: 0,
-                    bottom: 0,
-                    child: Text(_blink ? 'v' : ' ', style: Gb.text(size: 8)),
-                  ),
+              child:
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                if (widget.req.iconAsset != null) ...[
+                  PixelImage(widget.req.iconAsset!, size: 18),
+                  const SizedBox(width: 4),
+                ],
+                Expanded(
+                  child: Stack(children: [
+                    Text(_text.substring(0, _shown.clamp(0, _text.length)),
+                        style: Gb.text(size: 8.5)),
+                    if (!_typing && !_choosing)
+                      Positioned(
+                        right: 0,
+                        bottom: 0,
+                        child:
+                            Text(_blink ? 'v' : ' ', style: Gb.text(size: 8)),
+                      ),
+                  ]),
+                ),
               ]),
             ),
           ),

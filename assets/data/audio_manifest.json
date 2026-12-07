@@ -28,8 +28,8 @@
       "bits": 8,
       "intro": "bgm_world_intro.wav"
     },
-    "bgm_route": {
-      "asset": "bgm_route_loop.wav",
+    "bgm_city": {
+      "asset": "bgm_city_loop.wav",
       "kind": "bgm",
       "loop": true,
       "volume": 1.0,
@@ -39,7 +39,59 @@
       "sampleRate": 22050,
       "channels": 1,
       "bits": 8,
-      "intro": "bgm_route_intro.wav"
+      "intro": "bgm_city_intro.wav"
+    },
+    "bgm_forest": {
+      "asset": "bgm_forest_loop.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 8,
+      "intro": "bgm_forest_intro.wav"
+    },
+    "bgm_cave": {
+      "asset": "bgm_cave_loop.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 8,
+      "intro": "bgm_cave_intro.wav"
+    },
+    "bgm_league": {
+      "asset": "bgm_league_loop.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 8,
+      "intro": "bgm_league_intro.wav"
+    },
+    "bgm_legendary": {
+      "asset": "bgm_legendary_loop.wav",
+      "kind": "bgm",
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 8,
+      "intro": "bgm_legendary_intro.wav"
     },
     "bgm_center": {
       "asset": "bgm_center_loop.wav",
@@ -53,18 +105,6 @@
       "channels": 1,
       "bits": 8,
       "intro": "bgm_center_intro.wav"
-    },
-    "bgm_battle": {
-      "asset": "bgm_battle.wav",
-      "kind": "bgm",
-      "loop": true,
-      "volume": 1.0,
-      "priority": 0,
-      "channel": "bgm",
-      "format": "wav",
-      "sampleRate": 22050,
-      "channels": 1,
-      "bits": 8
     },
     "bgm_battle_wild": {
       "asset": "bgm_battle_wild_loop.wav",
@@ -273,6 +313,18 @@
       "channels": 1,
       "bits": 16
     },
+    "jingle_rare": {
+      "asset": "jingle_rare.wav",
+      "kind": "jingle",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "jingle",
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
     "sfx_select": {
       "asset": "sfx_select.wav",
       "kind": "sfx",
@@ -323,6 +375,18 @@
     },
     "sfx_menu_error": {
       "asset": "sfx_menu_error.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 30,
+      "channel": "sfx",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16
+    },
+    "sfx_save": {
+      "asset": "sfx_save.wav",
       "kind": "sfx",
       "loop": false,
       "volume": 1.0,
@@ -423,6 +487,18 @@
       "loop": false,
       "volume": 1.0,
       "priority": 30,
+      "channel": "sfx",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16
+    },
+    "sfx_coin": {
+      "asset": "sfx_coin.wav",
+      "kind": "sfx",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 45,
       "channel": "sfx",
       "format": "wav",
       "sampleRate": 16000,
@@ -991,7 +1067,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 0,
+      "form": "saw"
     },
     "cry_chamarao": {
       "asset": "cry_chamarao.wav",
@@ -1003,7 +1081,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 1,
+      "form": "saw"
     },
     "cry_gotinha": {
       "asset": "cry_gotinha.wav",
@@ -1015,7 +1095,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 0,
+      "form": "tri"
     },
     "cry_marezao": {
       "asset": "cry_marezao.wav",
@@ -1027,7 +1109,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 1,
+      "form": "tri"
     },
     "cry_folhinha": {
       "asset": "cry_folhinha.wav",
@@ -1039,7 +1123,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 0,
+      "form": "square"
     },
     "cry_florestao": {
       "asset": "cry_florestao.wav",
@@ -1051,7 +1137,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 1,
+      "form": "square"
     },
     "cry_vulcarao": {
       "asset": "cry_vulcarao.wav",
@@ -1063,7 +1151,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 2,
+      "form": "saw"
     },
     "cry_abissal": {
       "asset": "cry_abissal.wav",
@@ -1075,7 +1165,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 2,
+      "form": "tri"
     },
     "cry_selval": {
       "asset": "cry_selval.wav",
@@ -1087,7 +1179,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 2,
+      "form": "square"
     },
     "cry_faisca": {
       "asset": "cry_faisca.wav",
@@ -1099,7 +1193,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 0,
+      "form": "square"
     },
     "cry_trovoso": {
       "asset": "cry_trovoso.wav",
@@ -1111,7 +1207,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 1,
+      "form": "square"
     },
     "cry_tempestral": {
       "asset": "cry_tempestral.wav",
@@ -1123,7 +1221,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 2,
+      "form": "square"
     },
     "cry_pedrita": {
       "asset": "cry_pedrita.wav",
@@ -1135,7 +1235,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 0,
+      "form": "saw"
     },
     "cry_rochedo": {
       "asset": "cry_rochedo.wav",
@@ -1147,7 +1249,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 1,
+      "form": "saw"
     },
     "cry_colosso": {
       "asset": "cry_colosso.wav",
@@ -1159,7 +1263,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 2,
+      "form": "saw"
     },
     "cry_pipiu": {
       "asset": "cry_pipiu.wav",
@@ -1171,7 +1277,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 0,
+      "form": "tri"
     },
     "cry_gavio": {
       "asset": "cry_gavio.wav",
@@ -1183,7 +1291,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 1,
+      "form": "tri"
     },
     "cry_ventor": {
       "asset": "cry_ventor.wav",
@@ -1195,7 +1305,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 2,
+      "form": "sine"
     },
     "cry_floco": {
       "asset": "cry_floco.wav",
@@ -1207,7 +1319,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 0,
+      "form": "sine"
     },
     "cry_geada": {
       "asset": "cry_geada.wav",
@@ -1219,7 +1333,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 1,
+      "form": "sine"
     },
     "cry_avalanche": {
       "asset": "cry_avalanche.wav",
@@ -1231,7 +1347,9 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 2,
+      "form": "sine"
     },
     "cry_dracoluz": {
       "asset": "cry_dracoluz.wav",
@@ -1243,7 +1361,401 @@
       "format": "wav",
       "sampleRate": 16000,
       "channels": 1,
-      "bits": 16
+      "bits": 16,
+      "stage": 2,
+      "form": "saw"
+    },
+    "cry_larvinha": {
+      "asset": "cry_larvinha.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "square"
+    },
+    "cry_casulito": {
+      "asset": "cry_casulito.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 1,
+      "form": "square"
+    },
+    "cry_besouroso": {
+      "asset": "cry_besouroso.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 2,
+      "form": "square"
+    },
+    "cry_mentinho": {
+      "asset": "cry_mentinho.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "sine"
+    },
+    "cry_vidente": {
+      "asset": "cry_vidente.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 1,
+      "form": "sine"
+    },
+    "cry_oraculo": {
+      "asset": "cry_oraculo.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 2,
+      "form": "sine"
+    },
+    "cry_fumacinha": {
+      "asset": "cry_fumacinha.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "tri"
+    },
+    "cry_assombro": {
+      "asset": "cry_assombro.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 1,
+      "form": "tri"
+    },
+    "cry_espectro": {
+      "asset": "cry_espectro.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 2,
+      "form": "tri"
+    },
+    "cry_brigolino": {
+      "asset": "cry_brigolino.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "saw"
+    },
+    "cry_lutador": {
+      "asset": "cry_lutador.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 1,
+      "form": "saw"
+    },
+    "cry_campeao": {
+      "asset": "cry_campeao.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 2,
+      "form": "saw"
+    },
+    "cry_toxinho": {
+      "asset": "cry_toxinho.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "square"
+    },
+    "cry_peconhento": {
+      "asset": "cry_peconhento.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 1,
+      "form": "square"
+    },
+    "cry_venenarca": {
+      "asset": "cry_venenarca.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 2,
+      "form": "square"
+    },
+    "cry_brisinha": {
+      "asset": "cry_brisinha.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "sine"
+    },
+    "cry_vendaval": {
+      "asset": "cry_vendaval.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 1,
+      "form": "sine"
+    },
+    "cry_seixinho": {
+      "asset": "cry_seixinho.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "saw"
+    },
+    "cry_granito": {
+      "asset": "cry_granito.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 1,
+      "form": "saw"
+    },
+    "cry_areinha": {
+      "asset": "cry_areinha.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "saw"
+    },
+    "cry_dunazor": {
+      "asset": "cry_dunazor.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 1,
+      "form": "saw"
+    },
+    "cry_nevinha": {
+      "asset": "cry_nevinha.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "sine"
+    },
+    "cry_glacial": {
+      "asset": "cry_glacial.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 1,
+      "form": "sine"
+    },
+    "cry_chispa": {
+      "asset": "cry_chispa.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "square"
+    },
+    "cry_folhaco": {
+      "asset": "cry_folhaco.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "square"
+    },
+    "cry_braseiro": {
+      "asset": "cry_braseiro.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "saw"
+    },
+    "cry_marulho": {
+      "asset": "cry_marulho.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "tri"
+    },
+    "cry_pedregulho": {
+      "asset": "cry_pedregulho.wav",
+      "kind": "cry",
+      "loop": false,
+      "volume": 1.0,
+      "priority": 90,
+      "channel": "cry",
+      "format": "wav",
+      "sampleRate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "stage": 0,
+      "form": "saw"
     }
   }
 }

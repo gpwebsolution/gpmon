@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -40,6 +41,25 @@ void main() {
     expect(Maps.get('route2').battleBg, 'water');
     expect(Maps.get('gym').battleBg, 'gym');
     expect(Maps.get('champion_room').battleBg, 'cave');
+  });
+
+  test('todo mapa usa uma trilha existente no manifesto', () {
+    final manifest = jsonDecode(
+      File('assets/data/audio_manifest.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final entries = (manifest['entries'] as Map).cast<String, dynamic>();
+    for (final map in Maps.all.values) {
+      final id = map.bgm.replaceAll(RegExp(r'\.wav$'), '');
+      expect(entries.containsKey(id), isTrue, reason: '${map.id}: ${map.bgm}');
+      final entry = entries[id] as Map<String, dynamic>;
+      expect(entry['kind'], 'bgm', reason: map.id);
+      expect(File('assets/audio/${entry['asset']}').existsSync(), isTrue,
+          reason: '${map.id}: ${entry['asset']}');
+    }
+    expect(Maps.get('village').bgm, 'bgm_city.wav');
+    expect(Maps.get('route1').bgm, 'bgm_forest.wav');
+    expect(Maps.get('league_gate').bgm, 'bgm_league.wav');
+    expect(Maps.get('champion_room').bgm, 'bgm_cave.wav');
   });
 
   test('Liga tem portão, quatro salas e sala do campeão ligados', () {
