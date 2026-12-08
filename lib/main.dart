@@ -9,6 +9,7 @@ import 'game/data.dart';
 import 'game/input.dart';
 import 'game/maps.dart';
 import 'game/models.dart';
+import 'game/options.dart';
 import 'game/save_storage.dart';
 import 'game/script/scripts.dart';
 import 'game/world_game.dart';
@@ -197,9 +198,14 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           final screen = ctrl.inGame
               ? SizedBox.expand(child: gameScreen)
               : AspectRatio(aspectRatio: 160 / 144, child: gameScreen);
+          final fixedViewport =
+              ctrl.inGame && ctrl.screenMode != screenModeWide;
+          Widget playArea(Widget child) => fixedViewport
+              ? _IntegerScaledGame(child: child)
+              : Center(child: child);
           final content = LayoutBuilder(builder: (context, box) {
             final w = box.maxWidth, h = box.maxHeight;
-            if (!ctrl.touchControls) return Center(child: screen);
+            if (!ctrl.touchControls) return playArea(screen);
             if (w > h) {
               final side = (w - h * 10 / 9) / 2;
               final pad = side.clamp(110.0, 220.0);
@@ -208,7 +214,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                     width: pad,
                     child: Center(
                         child: DPad(input: ctrl.input, size: pad * 0.85))),
-                Expanded(child: Center(child: screen)),
+                Expanded(child: playArea(screen)),
                 SizedBox(
                     width: pad,
                     child: Center(
@@ -229,7 +235,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
             }
             final deckH = min((h * 0.40).clamp(240.0, 420.0), h * 0.55);
             return Column(children: [
-              Expanded(child: Center(child: screen)),
+              Expanded(child: playArea(screen)),
               SizedBox(
                 height: deckH,
                 child: _MobileDeckBackground(
@@ -256,6 +262,48 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         },
       ),
     );
+  }
+}
+
+class _IntegerScaledGame extends StatelessWidget {
+  final Widget child;
+
+  const _IntegerScaledGame({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    return LayoutBuilder(builder: (context, box) {
+      final maxW = box.maxWidth * dpr;
+      final maxH = box.maxHeight * dpr;
+      final scalePx = min(maxW / screenLogicalWidth, maxH / screenLogicalHeight)
+          .floor()
+          .clamp(1, 1000);
+      final w = screenLogicalWidth * scalePx / dpr;
+      final h = screenLogicalHeight * scalePx / dpr;
+      return DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF0E2038), Color(0xFF071120)],
+          ),
+        ),
+        child: Center(
+          child: Container(
+            width: w,
+            height: h,
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0xFF274A6D), width: 1),
+              boxShadow: const [
+                BoxShadow(color: Color(0x66000000), blurRadius: 6),
+              ],
+            ),
+            child: child,
+          ),
+        ),
+      );
+    });
   }
 }
 

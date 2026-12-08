@@ -12,6 +12,7 @@ import 'controller.dart';
 import 'data.dart';
 import 'encounter_transition.dart';
 import 'maps.dart';
+import 'options.dart';
 import 'world/day_cycle.dart';
 import 'world/render_cache.dart';
 import 'world/weather.dart';
@@ -142,6 +143,7 @@ class RpgGame extends FlameGame {
   bool _ready = false;
   bool _pendingArrive = false;
   int _prevX = 0, _prevY = 0;
+  Vector2 _viewSize = Vector2(160, 144);
 
   double _time = 0;
   final FrameClock _fxClock = FrameClock();
@@ -177,18 +179,37 @@ class RpgGame extends FlameGame {
   void onGameResize(Vector2 size) {
     super.onGameResize(size);
     if (size.x <= 0 || size.y <= 0) return;
-    // Mantém 160 colunas em retrato e 144 linhas em paisagem, revelando mais
-    // mundo em vez de deixar tarjas pretas. A escala dos tiles continua igual.
-    camera.viewfinder.visibleGameSize =
-        size.x / size.y < 160 / 144 ? Vector2(160, 0) : Vector2(0, 144);
+    final wide = ctrl.screenMode == screenModeWide;
+    if (!wide) {
+      // Janela lógica fixa 160x144 (10x9 tiles), centralizada pelo widget.
+      camera.viewfinder.visibleGameSize =
+          Vector2(screenLogicalWidth, screenLogicalHeight);
+      _viewSize = Vector2(screenLogicalWidth, screenLogicalHeight);
+    } else {
+      // Modo AMPLA: revela mais cenário sem tarjas.
+      final portrait = size.x / size.y < 160 / 144;
+      camera.viewfinder.visibleGameSize =
+          portrait ? Vector2(160, 0) : Vector2(0, 144);
+      _viewSize = portrait
+          ? Vector2(160, 160 * size.y / size.x)
+          : Vector2(144 * size.x / size.y, 144);
+    }
     if (_ready) _updateCamera();
   }
 
+  /// Reaplica a política de viewport após trocar a opção TELA.
+  void refreshViewport() {
+    if (!hasLayout) return;
+    onGameResize(size);
+  }
+
   Rect get _viewRect {
-    final rect = camera.visibleWorldRect;
-    if (rect.width > 0 && rect.height > 0) return rect;
     final cam = camera.viewfinder.position;
-    return Rect.fromLTWH(cam.x - 80, cam.y - 72, 160, 144);
+    return Rect.fromCenter(
+      center: Offset(cam.x, cam.y),
+      width: _viewSize.x,
+      height: _viewSize.y,
+    );
   }
 
   @override
@@ -646,7 +667,7 @@ class RpgGame extends FlameGame {
         mw <= halfW * 2 ? mw / 2 : px.clamp(halfW, mw - halfW).toDouble();
     final cy =
         mh <= halfH * 2 ? mh / 2 : py.clamp(halfH, mh - halfH).toDouble();
-    camera.viewfinder.position.setValues(cx, cy);
+    camera.viewfinder.position = Vector2(cx, cy);
   }
 
   // -------------------------------------------------- máquina de cura

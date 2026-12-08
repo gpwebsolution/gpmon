@@ -1,0 +1,293 @@
+part of '../battle_overlay.dart';
+
+enum _Phase { busy, main, moves, bag, team, forced, bagTarget, forget }
+
+class _BottomClip extends CustomClipper<Rect> {
+  const _BottomClip(this.fraction);
+
+  final double fraction;
+
+  @override
+  Rect getClip(Size size) =>
+      Rect.fromLTWH(0, 0, size.width, size.height * fraction);
+
+  @override
+  bool shouldReclip(covariant _BottomClip old) => old.fraction != fraction;
+}
+
+extension _BattleMenu on _BattleOverlayState {
+  void _onBtn(Btn btn) {
+    if (_phase != _Phase.busy) {
+      if (btn == Btn.up ||
+          btn == Btn.down ||
+          btn == Btn.left ||
+          btn == Btn.right) {
+        AudioService.instance.sfx('sfx_cursor');
+      } else if (btn == Btn.a) {
+        AudioService.instance.sfx('sfx_select');
+      }
+    }
+    if (_phase == _Phase.forget) {
+      final n = b.player.moves.length + 1;
+      if (btn == Btn.up || btn == Btn.down) {
+        AudioService.instance.sfx('sfx_cursor');
+        _setState(() {
+          final step = btn == Btn.up ? -1 : 1;
+          _cursor = (_cursor + step + n) % n;
+        });
+      } else if (btn == Btn.a || btn == Btn.b) {
+        if (btn == Btn.b) AudioService.instance.sfx('sfx_cancel');
+        final choice = btn == Btn.b
+            ? -1
+            : (_cursor >= b.player.moves.length ? -1 : _cursor);
+        _setState(() => _phase = _Phase.busy);
+        final done = _forget;
+        _forget = null;
+        done?.complete(b.resolveForget(choice));
+      }
+      return;
+    }
+    switch (_phase) {
+      case _Phase.busy:
+        if (_evolving && btn == Btn.b) {
+          _evolutionCancelled = true;
+          _clock.skip();
+          unawaited(AudioService.instance.skipDecorative());
+        } else if (btn == Btn.a || btn == Btn.b) {
+          _clock.skip();
+          unawaited(AudioService.instance.skipDecorative());
+        }
+      case _Phase.main:
+        _grid(btn, 4);
+        if (btn == Btn.a) _selectMain();
+      case _Phase.moves:
+        _grid(btn, max(1, b.player.moves.length));
+        if (btn == Btn.b) _toMain();
+        if (btn == Btn.a) _selectMove();
+      case _Phase.bag:
+        _list(btn, max(1, _bagEntries.length));
+        if (btn == Btn.b) _toMain();
+        if (btn == Btn.a) _selectBag();
+      case _Phase.team:
+      case _Phase.forced:
+      case _Phase.bagTarget:
+        _list(btn, b.playerTeam.length);
+        if (btn == Btn.b && _phase == _Phase.team) _toMain();
+        if (btn == Btn.b && _phase == _Phase.bagTarget) {
+          _setState(() {
+            _phase = _Phase.bag;
+            _cursor = 0;
+          });
+        }
+        if (btn == Btn.a) _selectTeam();
+      case _Phase.forget:
+        break;
+    }
+  }
+
+  void _tap(int i) {
+    _setState(() => _cursor = i);
+    _onBtn(Btn.a);
+  }
+
+  void _grid(Btn btn, int n) {
+    _setState(() {
+      var c = _cursor;
+      if (btn == Btn.left && c % 2 == 1) c--;
+      if (btn == Btn.right && c % 2 == 0 && c + 1 < n) c++;
+      if (btn == Btn.up && c >= 2) c -= 2;
+      if (btn == Btn.down && c + 2 < n) c += 2;
+      _cursor = c;
+    });
+  }
+
+  void _list(Btn btn, int n) {
+    if (n <= 0) return;
+    _setState(() {
+      if (btn == Btn.up) _cursor = (_cursor - 1 + n) % n;
+      if (btn == Btn.down) _cursor = (_cursor + 1) % n;
+    });
+  }
+
+  void _toMain() => _setState(() {
+        _phase = _Phase.main;
+        _cursor = 0;
+        _text = Data.format(
+          'battle_what_do',
+          {'name': b.player.name},
+          'O que ${b.player.name} vai fazer?',
+        );
+      });
+
+  void _selectMain() {
+    switch (_cursor) {
+      case 0:
+        _setState(() {
+          _phase = _Phase.moves;
+          _cursor = 0;
+        });
+      case 1:
+        _setState(() {
+          _phase = _Phase.team;
+          _cursor = b.playerIdx;
+          _text = Data.string(
+            'battle_choose_creature',
+            'Escolha uma criatura.',
+          );
+        });
+      case 2:
+        _setState(() {
+          _phase = _Phase.bag;
+          _cursor = 0;
+          _text = '';
+        });
+      case 3:
+        _play(b.run());
+    }
+  }
+
+  void _selectMove() {
+    final moves = b.player.moves;
+    if (moves.isEmpty || moves.every((m) => m.pp <= 0)) {
+      _play(b.fight(-1));
+      return;
+    }
+    if (_cursor >= moves.length) return;
+    if (moves[_cursor].pp <= 0) {
+      _setState(() => _text = Data.string(
+            'battle_no_pp',
+            'Sem PP para esse golpe!',
+          ));
+      return;
+    }
+    _play(b.fight(_cursor));
+  }
+
+  Widget _bottom() {
+    final move = (_phase == _Phase.moves && _cursor < b.player.moves.length)
+        ? b.player.moves[_cursor]
+        : null;
+    return HudBox(
+      padding: const EdgeInsets.all(4),
+      child: switch (_phase) {
+        _Phase.main => Row(children: [
+            Expanded(child: _dialogue(_text, cols: 13, arrow: _arrowOn)),
+            SizedBox(
+              width: 74,
+              child: Wrap(children: [
+                for (var i = 0; i < 4; i++)
+                  SizedBox(
+                    width: 37,
+                    child: MenuRow(
+                      label: [
+                        Data.string('battle_fight', 'LUTAR'),
+                        Data.string('battle_creature', 'CRIATURA'),
+                        Data.string('battle_bag', 'MOCHILA'),
+                        Data.string('battle_run', 'FUGIR'),
+                      ][i],
+                      selected: i == _cursor,
+                      height: 18,
+                      onTap: () => _tap(i),
+                    ),
+                  ),
+              ]),
+            ),
+          ]),
+        _Phase.moves => Row(children: [
+            SizedBox(
+              width: 52,
+              child: move == null
+                  ? const SizedBox.shrink()
+                  : FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.topLeft,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                              Data.format(
+                                'battle_pp',
+                                {'value': '${move.pp}/${move.move.pp}'},
+                                'PP ${move.pp}/${move.move.pp}',
+                              ),
+                              style: Gb.text(size: 7.5)),
+                          Text(move.move.type.label,
+                              style: Gb.text(
+                                  size: 7, color: move.move.type.color)),
+                          Text(
+                              Data.format(
+                                'battle_pwr',
+                                {'value': '${move.move.power}'},
+                                'PWR ${move.move.power}',
+                              ),
+                              style: Gb.text(size: 7)),
+                        ],
+                      ),
+                    ),
+            ),
+            Expanded(
+              child: b.player.moves.isEmpty
+                  ? MenuRow(
+                      label: Data.string('battle_effort', 'ESFORÇO'),
+                      selected: true,
+                      onTap: () => _tap(0))
+                  : Column(children: [
+                      for (var i = 0; i < b.player.moves.length; i++)
+                        MenuRow(
+                          label: b.player.moves[i].move.name,
+                          selected: i == _cursor,
+                          enabled: b.player.moves[i].pp > 0,
+                          height: 9,
+                          onTap: () => _tap(i),
+                        ),
+                    ]),
+            ),
+          ]),
+        _Phase.bag => Row(children: [
+            if (_bagSelected?.iconAsset != null) ...[
+              PixelImage(_bagSelected!.iconAsset!, size: 18),
+              const SizedBox(width: 3),
+            ],
+            Expanded(
+              child: Text(_text.isNotEmpty ? _text : _bagDesc,
+                  style: Gb.text(size: 8)),
+            ),
+            SizedBox(
+              width: 100,
+              child: Column(children: [
+                for (var k = 0; k < _bagView.length; k++)
+                  MenuRow(
+                    label: _bagView[k].label,
+                    selected: _cursor == _bagStart + k,
+                    height: 9,
+                    onTap: () => _tap(_bagStart + k),
+                  ),
+              ]),
+            ),
+          ]),
+        _Phase.forget => Row(children: [
+            Expanded(child: _dialogue(_text, cols: 10)),
+            SizedBox(
+              width: 86,
+              child: Column(children: [
+                for (var i = 0; i < b.player.moves.length; i++)
+                  MenuRow(
+                    label: b.player.moves[i].move.name,
+                    selected: i == _cursor,
+                    height: 7,
+                    onTap: () => _tap(i),
+                  ),
+                MenuRow(
+                  label: Data.string('battle_not_learn', 'NÃO APRENDER'),
+                  selected: _cursor == b.player.moves.length,
+                  height: 7,
+                  onTap: () => _tap(b.player.moves.length),
+                ),
+              ]),
+            ),
+          ]),
+        _ => _dialogue(_text, cols: 24, arrow: _arrowOn),
+      },
+    );
+  }
+}

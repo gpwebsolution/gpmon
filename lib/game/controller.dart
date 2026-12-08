@@ -111,6 +111,8 @@ class GameController extends ChangeNotifier implements ScriptHost {
   bool get battleAnimations => state.options['battleAnimations'] != false;
   String get colorMode =>
       normalizeColorMode(state.options['colorMode'] as String?);
+  String get screenMode =>
+      normalizeScreenMode(state.options['screenMode'] as String?);
   String get dpadSensitivity =>
       normalizeDpadSensitivity(state.options['dpadSensitivity'] as String?);
   String get textSize =>
@@ -192,6 +194,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   void cycleColorMode([int delta = 1]) {
     state.options['colorMode'] = nextColorMode(colorMode, delta);
+    notifyListeners();
+  }
+
+  void cycleScreenMode([int delta = 1]) {
+    state.options['screenMode'] = nextScreenMode(screenMode, delta);
+    game?.refreshViewport();
     notifyListeners();
   }
 

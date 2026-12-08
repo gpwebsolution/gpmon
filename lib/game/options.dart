@@ -106,6 +106,28 @@ String contrastLabel(bool high) => high ? 'ALTO' : 'NORMAL';
 
 String reduceFlashesLabel(bool reduced) => reduced ? 'REDUZIDOS' : 'NORMAIS';
 
+const String screenModeDefault = 'default';
+const String screenModeWide = 'wide';
+
+const List<String> screenModeValues = [screenModeDefault, screenModeWide];
+
+String normalizeScreenMode(String? raw) =>
+    screenModeValues.contains(raw) ? raw! : screenModeDefault;
+
+String nextScreenMode(String? raw, int delta) {
+  final current = screenModeValues.indexOf(normalizeScreenMode(raw));
+  final next = (current + delta) % screenModeValues.length;
+  return screenModeValues[
+      (next + screenModeValues.length) % screenModeValues.length];
+}
+
+String screenModeLabel(String? raw) =>
+    normalizeScreenMode(raw) == screenModeWide ? 'AMPLA' : 'PADRÃO';
+
+/// Tamanho lógico (em tiles de 16 px) da janela fixa do modo PADRÃO.
+const double screenLogicalWidth = 160;
+const double screenLogicalHeight = 144;
+
 const String languagePt = 'pt';
 const String languageEn = 'en';
 

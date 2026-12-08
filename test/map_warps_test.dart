@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/data.dart';
 import 'package:gpmon/game/maps.dart';
+import 'package:gpmon/game/models.dart';
 import 'package:gpmon/game/script/script_engine.dart';
 import 'package:gpmon/game/script/scripts.dart';
 
@@ -29,6 +30,29 @@ void main() {
             reason: 'sem retorno ${w.toMap} -> ${map.id}');
       }
     }
+  });
+
+  test('tiles de warp, chão e spawn não têm buracos nem sólidos', () {
+    for (final map in Maps.all.values) {
+      for (final w in map.warps) {
+        // Água com Surf é um caminho válido (ex.: Rota Marítima).
+        final sourceOk = !map.isSolid(w.x, w.y) || map.isWater(w.x, w.y);
+        expect(sourceOk, isTrue,
+            reason: 'origem sólida: ${map.id}(${w.x},${w.y})');
+      }
+      for (var y = 0; y < map.height; y++) {
+        for (var x = 0; x < map.width; x++) {
+          expect(map.tileAt(x, y), isNot(-1),
+              reason: 'tile -1 em ${map.id}($x,$y)');
+        }
+      }
+    }
+
+    final start = GameState.newGame();
+    final home = Maps.get(start.mapId);
+    expect(home.inBounds(start.x, start.y), isTrue);
+    expect(home.isSolid(start.x, start.y), isFalse,
+        reason: 'spawn inicial cai em tile sólido');
   });
 
   test('todo mapa tem battleBg válido e asset correspondente', () {

@@ -27,6 +27,16 @@ void main() {
     expect(colorModeLabel('gb'), 'GB');
   });
 
+  test('tela alterna entre PADRÃO (160x144) e AMPLA', () {
+    expect(normalizeScreenMode(null), screenModeDefault);
+    expect(normalizeScreenMode('invalido'), screenModeDefault);
+    expect(nextScreenMode('default', 1), screenModeWide);
+    expect(nextScreenMode('wide', 1), screenModeDefault);
+    expect(nextScreenMode('default', -1), screenModeWide);
+    expect(screenModeLabel('default'), 'PADRÃO');
+    expect(screenModeLabel('wide'), 'AMPLA');
+  });
+
   test('volume usa oito passos', () {
     expect(nextVolumeStep(0, -1), 0);
     expect(nextVolumeStep(8, 1), 8);

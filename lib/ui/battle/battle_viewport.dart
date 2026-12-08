@@ -73,6 +73,17 @@ class BattleViewport extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A cena lógica é 160×144 e não comporta escalas de texto muito grandes.
+    // O jogo já tem sua própria opção de fonte grande (até ~1.12); limitamos a
+    // escala do sistema para evitar overflow nos menus fixos.
+    final media = MediaQuery.of(context);
+    final clamped = media.copyWith(
+      textScaler: media.textScaler.clamp(maxScaleFactor: 1.15),
+    );
+    return MediaQuery(data: clamped, child: _buildBody(context));
+  }
+
+  Widget _buildBody(BuildContext context) {
     if (!immersive) return GbScaled(child: child);
     return Stack(
       fit: StackFit.expand,

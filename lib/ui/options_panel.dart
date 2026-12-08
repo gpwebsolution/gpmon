@@ -29,7 +29,7 @@ class OptionsPanel extends StatefulWidget {
 }
 
 class _OptionsPanelState extends State<OptionsPanel> {
-  static const int _optionRows = 13;
+  static const int _optionRows = 14;
   static const int _keyRows = 10;
   static const int _keyBack = 9;
   static const int _keyReset = 8;
@@ -68,7 +68,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
       };
 
   double get _height => switch (_page) {
-        _Page.options => 7.2,
+        _Page.options => 6.5,
         _ => 9,
       };
 
@@ -178,6 +178,8 @@ class _OptionsPanelState extends State<OptionsPanel> {
         unawaited(c.adjustBgm(delta));
       case 11:
         unawaited(c.adjustSfx(delta));
+      case 12:
+        c.cycleScreenMode(delta);
     }
     if (mounted) setState(() {});
   }
@@ -247,6 +249,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
         _t('opt_volume', 'VOLUME'),
         _t('opt_music', 'MÚSICA'),
         _t('opt_effects', 'EFEITOS'),
+        _t('opt_screen', 'TELA'),
         _t('opt_back', 'VOLTAR'),
       ];
 
@@ -272,6 +275,9 @@ class _OptionsPanelState extends State<OptionsPanel> {
             ? _t('lang_en', 'INGLÊS')
             : _t('lang_pt', 'PORTUGUÊS'),
         8 => c.muted ? _t('no', 'NÃO') : _t('yes', 'SIM'),
+        12 => normalizeScreenMode(c.screenMode) == screenModeWide
+            ? _t('opt_wide', 'AMPLA')
+            : _t('opt_default', 'PADRÃO'),
         _ => '',
       };
 
@@ -288,6 +294,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
         9 => _t('help_volume', 'Volume geral.'),
         10 => _t('help_music', 'Volume da música.'),
         11 => _t('help_effects', 'Volume dos efeitos.'),
+        12 => _t('help_screen', 'PADRÃO mantém 160x144; AMPLA revela mais.'),
         _ => _t('help_back', 'Sair das opções.'),
       };
 

@@ -44,7 +44,6 @@ o Play Console (teste interno) ou gere APKs com `bundletool`.
   `android:screenOrientation` e o activity trata mudanças de `orientation` e
   `screenSize`. Retrato e paisagem usam o mesmo layout lógico 160x144 escalado.
 - `test/android_assets_test.dart` valida esses arquivos e impede regressões.
-
 ## Verificação
 
 ```bash
