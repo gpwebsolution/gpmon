@@ -96,6 +96,30 @@ void main() {
     expect(PixelFont.textWidth('ABC'), greaterThan(PixelFont.textWidth('AB')));
   });
 
+  test('faixas de HP: verde >50%, amarelo >20%, vermelho no resto', () {
+    expect(hpBarSpriteFor(1.0), 'hud_hp_green');
+    expect(hpBarSpriteFor(0.51), 'hud_hp_green');
+    expect(hpBarSpriteFor(0.5), 'hud_hp_yellow');
+    expect(hpBarSpriteFor(0.21), 'hud_hp_yellow');
+    expect(hpBarSpriteFor(0.2), 'hud_hp_red');
+    expect(hpBarSpriteFor(0.0), 'hud_hp_red');
+  });
+
+  testWidgets('nome longo é truncado no maxWidth sem estourar', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: PixelText(
+            'NOMEMUITOLONGOQUENAO CABE',
+            maxWidth: 46,
+          ),
+        ),
+      ),
+    ));
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(PixelText)).width, 46);
+  });
+
   testWidgets('HUD desenha caixa, barra e texto sem exceção', (tester) async {
     await tester.pumpWidget(const MaterialApp(
       home: Scaffold(

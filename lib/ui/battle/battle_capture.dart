@@ -22,29 +22,32 @@ extension _BattleCapture on _BattleOverlayState {
       };
 
   Future<void> _throwBall() async {
+    final from = _layout.playerEntry;
+    final to = _layout.enemyCenter;
+    final arc = 46 * _layout.arenaScale;
     _setState(() {
       _ballVisible = true;
       _ballBase = _ballSprite(b.ballUsed);
       _ballOpen = false;
       _ballSwing = 0;
       _ballFrame = 0;
-      _ballX = 28;
-      _ballY = 82;
+      _ballX = from.dx;
+      _ballY = from.dy;
       _ballRot = 0;
       _ballScale = 1;
       _pe.visible = false;
     });
     await _animateFrames(FxTimings.throwBall, (t) {
-      _ballX = 28 + (124 - 28) * t;
-      _ballY = 82 + (34 - 82) * t - 46 * sin(pi * t);
+      _ballX = from.dx + (to.dx - from.dx) * t;
+      _ballY = from.dy + (to.dy - from.dy) * t - arc * sin(pi * t);
       _ballRot = t * 6 * pi;
       _ballFrame = (t * 16).floor();
       if (t > 0.7) _pe.visible = false;
     }, decorative: true);
     if (!mounted) return;
     _setState(() {
-      _ballX = 124;
-      _ballY = 34;
+      _ballX = to.dx;
+      _ballY = to.dy;
       _ballRot = 0;
       _ballFrame = 0;
       _ballOpen = true;
@@ -68,6 +71,7 @@ extension _BattleCapture on _BattleOverlayState {
       });
       // "Clique" da Esfera após cada balanço.
       AudioService.instance.sfx('sfx_ball_click');
+      unawaited(Haptics.light());
       await _burst(Offset(_ballX, _ballY), Colors.white, count: 5, frames: 9);
       await _wait(FxTimings.ballPause);
     }
@@ -83,8 +87,10 @@ extension _BattleCapture on _BattleOverlayState {
       _ballScale = 1;
     });
     await _animateFrames(FxTimings.ballBreak + 6, (t) {
-      _ballX = 124 + 46 * t;
-      _ballY = 34 - 34 * sin(pi * t) + 44 * t;
+      final start = _layout.enemyCenter;
+      final factor = _layout.arenaScale;
+      _ballX = start.dx + (_layout.width + 10 - start.dx) * t;
+      _ballY = start.dy - 34 * factor * sin(pi * t) + 44 * factor * t;
       _ballRot = t * 10 * pi;
       _ballScale = 1 - 0.35 * t;
     }, decorative: true);
@@ -94,7 +100,7 @@ extension _BattleCapture on _BattleOverlayState {
       _ballRot = 0;
       _ballScale = 1;
     });
-    await _burst(BattleLayout.captureBurst, const Color(0xFFE8C020),
+    await _burst(_layout.captureBurst, const Color(0xFFE8C020),
         count: 6, frames: 12);
   }
 
@@ -137,6 +143,7 @@ extension _BattleCapture on _BattleOverlayState {
       count: 8,
       frames: 20,
     );
+    unawaited(Haptics.light());
   }
 
   // ------------------------------------------------------------ reprodução

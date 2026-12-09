@@ -65,12 +65,13 @@ extension ElementTypeX on ElementType {
 }
 
 /// Condições de status que persistem no tempo (e no save).
-enum Status { none, poison, burn, paralysis, sleep, freeze }
+enum Status { none, poison, toxic, burn, paralysis, sleep, freeze }
 
 extension StatusX on Status {
   String get label => switch (this) {
         Status.none => '',
         Status.poison => 'envenenado',
+        Status.toxic => 'gravemente envenenado',
         Status.burn => 'queimado',
         Status.paralysis => 'paralisado',
         Status.sleep => 'dormindo',
@@ -81,6 +82,7 @@ extension StatusX on Status {
   String get short => switch (this) {
         Status.none => '',
         Status.poison => 'PSN',
+        Status.toxic => 'TOX',
         Status.burn => 'BRN',
         Status.paralysis => 'PAR',
         Status.sleep => 'SLP',
@@ -242,6 +244,45 @@ class Learn {
   const Learn(this.level, this.move);
 }
 
+/// Habilidade inata de uma espécie (F33-T3). O motor interpreta [kind].
+class Ability {
+  final String id;
+  final String name;
+  final String desc;
+  final String kind;
+  final Map<String, dynamic> params;
+  final List<String> species;
+  const Ability({
+    required this.id,
+    required this.name,
+    required this.desc,
+    required this.kind,
+    this.params = const {},
+    this.species = const [],
+  });
+
+  String? stringParam(String key) {
+    final v = params[key];
+    return v is String ? v : null;
+  }
+
+  int intParam(String key, [int fallback = 0]) {
+    final v = params[key];
+    return v is num ? v.toInt() : fallback;
+  }
+
+  double doubleParam(String key, [double fallback = 0]) {
+    final v = params[key];
+    return v is num ? v.toDouble() : fallback;
+  }
+
+  List<String> stringListParam(String key) {
+    final v = params[key];
+    if (v is List) return [for (final e in v) e.toString()];
+    return const [];
+  }
+}
+
 class Evolution {
   final EvoMethod method;
   final String to;
@@ -267,6 +308,9 @@ class Species {
   final List<Learn> learnset;
   final List<Evolution> evolutions;
 
+  /// Habilidade inata ('' quando a espécie ainda não tem uma).
+  final String ability;
+
   // Dados de GPDex / apresentação.
   final double height;
   final double weight;
@@ -288,6 +332,7 @@ class Species {
     this.rarity = Rarity.common,
     required this.learnset,
     this.evolutions = const [],
+    this.ability = '',
     this.height = 0,
     this.weight = 0,
     this.category = '',
@@ -319,6 +364,14 @@ class Species {
     }
     return null;
   }
+
+  /// Evolução por pedra que reage a [itemId] (ou `null`).
+  Evolution? stoneEvolutionFor(String itemId) {
+    for (final e in evolutions) {
+      if (e.method == EvoMethod.stone && e.item == itemId) return e;
+    }
+    return null;
+  }
 }
 
 class Item {
@@ -344,6 +397,15 @@ class Item {
   bool get isStone => category == 'stone';
   bool get isMedicine => category == 'medicine';
   bool get isTm => category == 'tm';
+  bool get isPpUp => effect['kind'] == 'ppUp';
+  bool get isRepel => effect['kind'] == 'repel';
+  bool get isBicycle => effect['kind'] == 'bicycle';
+  bool get isRod => effect['kind'] == 'rod';
+  bool get isEscapeRope => effect['kind'] == 'escapeRope';
+  bool get isRareCandy => effect['kind'] == 'rareCandy';
+
+  /// Passos de proteção do Repelente (0 quando não é um repelente).
+  int get repelSteps => isRepel ? effectInt('steps') : 0;
 
   /// Ícone 16x16 gerado por `tools/generate_assets.py`.
   String get iconAsset => 'assets/images/items/$id.png';
@@ -467,7 +529,15 @@ class TmDef {
   final String id;
   final String move;
   final String item;
-  const TmDef({required this.id, required this.move, required this.item});
+
+  /// HM: ensina o golpe sem ser consumida (reutilizável).
+  final bool hm;
+  const TmDef({
+    required this.id,
+    required this.move,
+    required this.item,
+    this.hm = false,
+  });
 }
 
 /// Tudo que é carregado de assets/data de uma vez.
@@ -475,6 +545,7 @@ class GameData {
   final TypeChart typeChart;
   final Map<String, Move> moves;
   final Map<String, Species> species;
+  final Map<String, Ability> abilities;
   final Map<String, Item> items;
   final Map<String, TrainerDef> trainers;
   final Map<String, EncounterTable> encounters;
@@ -490,6 +561,7 @@ class GameData {
     required this.typeChart,
     required this.moves,
     required this.species,
+    required this.abilities,
     required this.items,
     required this.trainers,
     required this.encounters,

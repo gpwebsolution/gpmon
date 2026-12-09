@@ -41,6 +41,14 @@ StatusFxProfile statusFxFor(Status status) => switch (status) {
           flashAlpha: 0.28,
           tintAmount: 0.18,
         ),
+      Status.toxic => const StatusFxProfile(
+          color: Color(0xFFB030C0),
+          sprite: 'poison_bubble',
+          count: 9,
+          motion: StatusMotion.rise,
+          flashAlpha: 0.36,
+          tintAmount: 0.26,
+        ),
       Status.burn => const StatusFxProfile(
           color: Color(0xFFE05020),
           sprite: 'flame',

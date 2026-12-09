@@ -10,12 +10,17 @@ Marque cada item em pelo menos um aparelho real antes de publicar.
 - [ ] Em TODOS os mapas: enquadramento correto, jogador visível, portas e
       escadas funcionam.
 - [ ] Fonte grande + PT/EN; contraste alto; sem overflow em menus.
+- [ ] REDUZIR FLASHES (ACESSO): batalha/captura sem inversão forte (V-09).
 
 ## Jogo
 
 - [ ] Batalha: selvagem, treinador, líder; menus legíveis; captura; evolução;
       troca; fuga.
 - [ ] D-Pad: deslizar entre direções, multitoque com A/B, sem "travar tecla".
+- [ ] Vibração (ACESSO > VIBRAÇÃO): liga/desliga; vibra em A/B/D-Pad/colisão/
+      captura e nunca sem toque.
+- [ ] Erro: forçar falha e conferir tela amigável com COPIAR LOG (log também em
+      `crash.log` no suporte do app).
 - [ ] Voltar do Android; minimizar no meio da batalha e voltar; matar o app e
       reabrir (save intacto).
 

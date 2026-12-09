@@ -281,6 +281,15 @@ class _HudBoxPainter extends CustomPainter {
   bool shouldRepaint(covariant _HudBoxPainter old) => old.color != color;
 }
 
+/// Sprite da barra de HP conforme a fração: verde >50%, amarelo >20%,
+/// vermelho no restante.
+String hpBarSpriteFor(double fraction) {
+  final f = fraction.clamp(0.0, 1.0);
+  if (f <= 0.2) return 'hud_hp_red';
+  if (f <= 0.5) return 'hud_hp_yellow';
+  return 'hud_hp_green';
+}
+
 /// Barra de HP/EXP com sprites `hud_hp_*` / `hud_exp_*`.
 class HudBar extends StatelessWidget {
   const HudBar({
@@ -325,9 +334,7 @@ class _HudBarPainter extends CustomPainter {
 
   String get _prefix {
     if (exp) return 'hud_exp';
-    if (fraction <= 0.2) return 'hud_hp_red';
-    if (fraction <= 0.5) return 'hud_hp_yellow';
-    return 'hud_hp_green';
+    return hpBarSpriteFor(fraction);
   }
 
   void _draw(Canvas canvas, String sprite, Rect dst) {
@@ -379,6 +386,7 @@ class HudStatusIcon extends StatelessWidget {
 
   static const _names = {
     Status.poison: 'hud_status_psn',
+    Status.toxic: 'hud_status_psn',
     Status.burn: 'hud_status_brn',
     Status.paralysis: 'hud_status_par',
     Status.sleep: 'hud_status_slp',

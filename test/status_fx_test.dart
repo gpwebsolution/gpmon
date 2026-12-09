@@ -23,12 +23,15 @@ void main() {
       sprites.add(profile.sprite);
       motions.add(profile.motion);
     }
-    expect(sprites.length, Status.values.length);
+    expect(sprites.length, greaterThanOrEqualTo(6));
     expect(motions.length, greaterThanOrEqualTo(4));
   });
 
   test('status usa partículas coerentes com a condição', () {
     expect(statusFxFor(Status.poison).sprite, 'poison_bubble');
+    expect(statusFxFor(Status.toxic).sprite, 'poison_bubble');
+    expect(statusFxFor(Status.toxic).count,
+        greaterThan(statusFxFor(Status.poison).count));
     expect(statusFxFor(Status.burn).sprite, 'flame');
     expect(statusFxFor(Status.paralysis).sprite, 'bolt_b');
     expect(statusFxFor(Status.sleep).sprite, 'zzz_small');

@@ -56,6 +56,10 @@
     {
       "name": "rareEncounterId",
       "value": "rare_route3"
+    },
+    {
+      "name": "surfEncounterId",
+      "value": "surf_route3"
     }
   ],
   "tilesets": [

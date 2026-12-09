@@ -30,11 +30,82 @@ List<String> _asStringList(Object? v) {
 class MoveSlot {
   final String id;
   int pp;
-  MoveSlot(this.id, this.pp);
+
+  /// Quantos PP Up já foram aplicados neste golpe (0–3).
+  int ppUps;
+  MoveSlot(this.id, this.pp, {this.ppUps = 0});
+
+  /// Teto de PP da Gen 3: base + `floor(base * ppUps / 5)`.
+  int get maxPp => move.pp + (move.pp * ppUps) ~/ 5;
+
+  static const maxPpUps = 3;
+
+  bool get canPpUp => ppUps < maxPpUps;
+
+  /// Aplica um PP Up, aumentando o máximo e o PP atual na mesma medida.
+  bool applyPpUp() {
+    if (!canPpUp) return false;
+    final before = maxPp;
+    ppUps++;
+    pp = min(maxPp, pp + (maxPp - before));
+    return true;
+  }
+
   Move get move => Data.moves[id]!;
-  Map<String, dynamic> toJson() => {'id': id, 'pp': pp};
-  factory MoveSlot.fromJson(Map<String, dynamic> j) =>
-      MoveSlot(_asString(j['id']), _asInt(j['pp'], 1));
+  Map<String, dynamic> toJson() => {'id': id, 'pp': pp, 'ppUps': ppUps};
+  factory MoveSlot.fromJson(Map<String, dynamic> j) => MoveSlot(
+        _asString(j['id']),
+        _asInt(j['pp'], 1),
+        ppUps: _asInt(j['ppUps']).clamp(0, maxPpUps),
+      );
+}
+
+/// Atributos que participam da Natureza na Geração 3.
+enum Stat5 { atk, def, spa, spd, spe }
+
+/// As 25 Naturezas da Geração 3: +10% em [up], -10% em [down].
+enum Nature {
+  hardy(null, null),
+  lonely(Stat5.atk, Stat5.def),
+  brave(Stat5.atk, Stat5.spe),
+  adamant(Stat5.atk, Stat5.spa),
+  naughty(Stat5.atk, Stat5.spd),
+  bold(Stat5.def, Stat5.atk),
+  docile(null, null),
+  relaxed(Stat5.def, Stat5.spe),
+  impish(Stat5.def, Stat5.spa),
+  lax(Stat5.def, Stat5.spd),
+  timid(Stat5.spe, Stat5.atk),
+  hasty(Stat5.spe, Stat5.def),
+  serious(null, null),
+  jolly(Stat5.spe, Stat5.spa),
+  naive(Stat5.spe, Stat5.spd),
+  modest(Stat5.spa, Stat5.atk),
+  mild(Stat5.spa, Stat5.def),
+  quiet(Stat5.spa, Stat5.spe),
+  bashful(null, null),
+  rash(Stat5.spa, Stat5.spd),
+  calm(Stat5.spd, Stat5.atk),
+  gentle(Stat5.spd, Stat5.def),
+  sassy(Stat5.spd, Stat5.spe),
+  careful(Stat5.spd, Stat5.spa),
+  quirky(null, null);
+
+  const Nature(this.up, this.down);
+
+  final Stat5? up;
+  final Stat5? down;
+
+  double modifier(Stat5 stat) {
+    if (up == stat) return 1.1;
+    if (down == stat) return 0.9;
+    return 1.0;
+  }
+
+  static Nature fromName(String? name) => values.firstWhere(
+        (n) => n.name == name,
+        orElse: () => Nature.hardy,
+      );
 }
 
 class Creature {
@@ -64,6 +135,18 @@ class Creature {
   /// da criatura derrotada.
   int evHp, evAtk, evDef, evSpd, evSpecial;
 
+  /// Geração 3: Individual Values (0..31) por atributo.
+  int ivHp, ivAtk, ivDef, ivSpAtk, ivSpDef, ivSpd;
+
+  /// Geração 3: Effort Values (0..255 por atributo, 510 no total).
+  int ev3Hp, ev3Atk, ev3Def, ev3SpAtk, ev3SpDef, ev3Spd;
+
+  /// Natureza da Geração 3 (±10% em um atributo).
+  Nature nature;
+
+  /// Item segurado ('' = nenhum). Bagas são consumidas no fim do turno.
+  String heldItem;
+
   Creature({
     required this.speciesId,
     required this.level,
@@ -84,6 +167,20 @@ class Creature {
     this.evDef = 0,
     this.evSpd = 0,
     this.evSpecial = 0,
+    this.ivHp = 15,
+    this.ivAtk = 15,
+    this.ivDef = 15,
+    this.ivSpAtk = 15,
+    this.ivSpDef = 15,
+    this.ivSpd = 15,
+    this.ev3Hp = 0,
+    this.ev3Atk = 0,
+    this.ev3Def = 0,
+    this.ev3SpAtk = 0,
+    this.ev3SpDef = 0,
+    this.ev3Spd = 0,
+    this.nature = Nature.hardy,
+    this.heldItem = '',
   });
 
   factory Creature.create(String speciesId, int level,
@@ -103,6 +200,7 @@ class Creature {
     final dvDef = dv();
     final dvSpd = dv();
     final dvSpecial = dv();
+    int iv() => r.nextInt(32);
     final c = Creature(
       speciesId: speciesId,
       level: level,
@@ -116,6 +214,13 @@ class Creature {
       dvDef: dvDef,
       dvSpd: dvSpd,
       dvSpecial: dvSpecial,
+      ivHp: iv(),
+      ivAtk: iv(),
+      ivDef: iv(),
+      ivSpAtk: iv(),
+      ivSpDef: iv(),
+      ivSpd: iv(),
+      nature: Nature.values[r.nextInt(Nature.values.length)],
       shiny: shiny,
     );
     c.hp = c.maxHp;
@@ -164,6 +269,65 @@ class Creature {
   int get defense => _stat(species.def, dvDef, evDef);
   int get speed => _stat(species.spd, dvSpd, evSpd);
   int get special => _stat(species.special, dvSpecial, evSpecial);
+
+  static int _iv3(int v) => v.clamp(0, 31);
+  static int _ev3(int v) => v.clamp(0, 255);
+
+  int _gen3Stat(int base, int iv, int ev, Stat5 stat) {
+    final core = ((base * 2 + _iv3(iv) + _ev3(ev) ~/ 4) * level) ~/ 100 + 5;
+    return min(999, (core * nature.modifier(stat)).floor());
+  }
+
+  /// HP da Geração 3: sem Natureza e com +10 no lugar de +5.
+  int get gen3MaxHp {
+    final core =
+        ((species.hp * 2 + _iv3(ivHp) + _ev3(ev3Hp) ~/ 4) * level) ~/ 100;
+    return min(999, core + level + 10);
+  }
+
+  int get gen3Attack => _gen3Stat(species.atk, ivAtk, ev3Atk, Stat5.atk);
+  int get gen3Defense => _gen3Stat(species.def, ivDef, ev3Def, Stat5.def);
+  int get gen3SpAtk => _gen3Stat(species.special, ivSpAtk, ev3SpAtk, Stat5.spa);
+  int get gen3SpDef => _gen3Stat(species.special, ivSpDef, ev3SpDef, Stat5.spd);
+  int get gen3Speed => _gen3Stat(species.spd, ivSpd, ev3Spd, Stat5.spe);
+
+  int get evTotal => ev3Hp + ev3Atk + ev3Def + ev3SpAtk + ev3SpDef + ev3Spd;
+
+  int _ev3For(Stat5 stat) => switch (stat) {
+        Stat5.atk => ev3Atk,
+        Stat5.def => ev3Def,
+        Stat5.spa => ev3SpAtk,
+        Stat5.spd => ev3SpDef,
+        Stat5.spe => ev3Spd,
+      };
+
+  void _setEv3(Stat5 stat, int value) {
+    switch (stat) {
+      case Stat5.atk:
+        ev3Atk = value;
+      case Stat5.def:
+        ev3Def = value;
+      case Stat5.spa:
+        ev3SpAtk = value;
+      case Stat5.spd:
+        ev3SpDef = value;
+      case Stat5.spe:
+        ev3Spd = value;
+    }
+  }
+
+  /// Concede EV da Geração 3 respeitando 255 por atributo e 510 no total.
+  int addEv3(Stat5 stat, int amount) {
+    if (amount <= 0) return 0;
+    final gain = min(
+      amount,
+      min(255 - _ev3For(stat), 510 - evTotal),
+    );
+    if (gain <= 0) return 0;
+    _setEv3(stat, _ev3For(stat) + gain);
+    return gain;
+  }
+
   bool get fainted => hp <= 0;
 
   /// Progresso (0..100) dentro do nível atual.
@@ -180,7 +344,7 @@ class Creature {
     status = Status.none;
     sleepTurns = 0;
     for (final m in moves) {
-      m.pp = m.move.pp;
+      m.pp = m.maxPp;
     }
   }
 
@@ -204,6 +368,20 @@ class Creature {
         'evd': evDef,
         'evs': evSpd,
         'evspe': evSpecial,
+        'ivh': ivHp,
+        'iva': ivAtk,
+        'ivd': ivDef,
+        'ivspa': ivSpAtk,
+        'ivspd': ivSpDef,
+        'ivspe': ivSpd,
+        'ev3h': ev3Hp,
+        'ev3a': ev3Atk,
+        'ev3d': ev3Def,
+        'ev3spa': ev3SpAtk,
+        'ev3spd': ev3SpDef,
+        'ev3spe': ev3Spd,
+        'nat': nature.name,
+        'held': heldItem,
       };
 
   factory Creature.fromJson(Map<String, dynamic> j) => Creature(
@@ -236,6 +414,20 @@ class Creature {
         evDef: _asInt(j['evd']).clamp(0, 65535),
         evSpd: _asInt(j['evs']).clamp(0, 65535),
         evSpecial: _asInt(j['evspe']).clamp(0, 65535),
+        ivHp: _asInt(j['ivh'], 15).clamp(0, 31),
+        ivAtk: _asInt(j['iva'], 15).clamp(0, 31),
+        ivDef: _asInt(j['ivd'], 15).clamp(0, 31),
+        ivSpAtk: _asInt(j['ivspa'], 15).clamp(0, 31),
+        ivSpDef: _asInt(j['ivspd'], 15).clamp(0, 31),
+        ivSpd: _asInt(j['ivspe'], 15).clamp(0, 31),
+        ev3Hp: _asInt(j['ev3h']).clamp(0, 255),
+        ev3Atk: _asInt(j['ev3a']).clamp(0, 255),
+        ev3Def: _asInt(j['ev3d']).clamp(0, 255),
+        ev3SpAtk: _asInt(j['ev3spa']).clamp(0, 255),
+        ev3SpDef: _asInt(j['ev3spd']).clamp(0, 255),
+        ev3Spd: _asInt(j['ev3spe']).clamp(0, 255),
+        nature: Nature.fromName(j['nat'] as String?),
+        heldItem: _asString(j['held']),
       );
 }
 
@@ -293,8 +485,12 @@ const List<String> badgeNames = [
 
 String badgeIconAsset(int index) => 'assets/images/badges/badge_$index.png';
 
+/// Sprite do herói no mundo conforme o gênero escolhido na intro.
+String playerSpriteFor(String gender) =>
+    gender == 'girl' ? 'player_f' : 'player';
+
 class GameState {
-  static const currentSaveVersion = 2;
+  static const currentSaveVersion = 4;
   static const boxCount = 12;
   static const boxSize = 20;
 
@@ -309,6 +505,7 @@ class GameState {
 
   String playerName;
   String rivalName;
+  String gender; // 'boy' | 'girl' (intro do professor)
   int trainerId;
   int money;
   int badges; // bitmask de 8 insígnias
@@ -323,6 +520,9 @@ class GameState {
   Map<String, int> items;
   Set<String> flags;
   Map<String, dynamic> options;
+
+  /// Passos restantes de Repelente (0 = inativo).
+  int repelSteps;
 
   String lastCenterMap;
   int lastCenterX;
@@ -343,6 +543,7 @@ class GameState {
     required this.flags,
     required this.playerName,
     required this.rivalName,
+    this.gender = 'boy',
     required this.trainerId,
     required this.money,
     required this.badges,
@@ -350,6 +551,7 @@ class GameState {
     required this.dexOwned,
     required this.playTimeSeconds,
     required this.options,
+    this.repelSteps = 0,
     required this.lastCenterMap,
     required this.lastCenterX,
     required this.lastCenterY,
@@ -372,6 +574,7 @@ class GameState {
       flags: {},
       playerName: 'JOGADOR',
       rivalName: 'DAVI',
+      gender: 'boy',
       trainerId: Random().nextInt(99999),
       money: 3000,
       badges: 0,
@@ -416,6 +619,7 @@ class GameState {
         'dir': dir,
         'playerName': playerName,
         'rivalName': rivalName,
+        'gender': gender,
         'trainerId': trainerId,
         'money': money,
         'badges': badges,
@@ -430,6 +634,7 @@ class GameState {
         'items': items,
         'flags': flags.toList(),
         'options': options,
+        'repelSteps': repelSteps,
         'lastCenter': {
           'map': lastCenterMap,
           'x': lastCenterX,
@@ -518,6 +723,7 @@ class GameState {
       dir: _asInt(j['dir']),
       playerName: _asString(j['playerName'], 'JOGADOR'),
       rivalName: _asString(j['rivalName'], 'DAVI'),
+      gender: _asString(j['gender'], 'boy') == 'girl' ? 'girl' : 'boy',
       trainerId: _asInt(j['trainerId']),
       money: max(0, min(maxMoney, _asInt(j['money'], 3000))),
       badges: _asInt(j['badges']),
@@ -532,6 +738,7 @@ class GameState {
       },
       flags: _asStringList(j['flags']).toSet(),
       options: mergedOptions,
+      repelSteps: max(0, _asInt(j['repelSteps'])),
       lastCenterMap: lastMap,
       lastCenterX: lastX,
       lastCenterY: lastY,
@@ -564,6 +771,41 @@ class GameState {
   bool useItem(String id) {
     if (itemCount(id) <= 0) return false;
     items[id] = itemCount(id) - 1;
+    return true;
+  }
+
+  bool get repelActive => repelSteps > 0;
+
+  /// Nível da primeira criatura não desmaiada (0 sem time válido).
+  int get leadLevel {
+    for (final c in team) {
+      if (!c.fainted) return c.level;
+    }
+    return 0;
+  }
+
+  /// Repelente bloqueia selvagens abaixo do líder (regra FireRed).
+  bool repelBlocks(int wildLevel) => repelActive && wildLevel < leadLevel;
+
+  /// Consome [id] e ativa a proteção; devolve os passos aplicados (0 se falhar).
+  int applyRepel(String id) {
+    final steps = Data.items[id]?.repelSteps ?? 0;
+    if (steps <= 0 || !useItem(id)) return 0;
+    repelSteps = max(repelSteps, steps);
+    return steps;
+  }
+
+  /// Um passo andado no mundo consome um passo de Repelente.
+  void tickRepel() {
+    if (repelSteps > 0) repelSteps--;
+  }
+
+  /// Equipa [itemId] em [c], devolvendo o item anterior para a bolsa.
+  bool equipHeldItem(Creature c, String itemId) {
+    if (itemCount(itemId) <= 0) return false;
+    useItem(itemId);
+    if (c.heldItem.isNotEmpty) addItem(c.heldItem, 1);
+    c.heldItem = itemId;
     return true;
   }
 
@@ -660,25 +902,24 @@ class SaveService {
   }
 
   static Future<SaveSlotInfo?> slotInfo(int slot) async {
-    final raw = await storage.read(_slotKey(slot));
-    if (raw == null) return null;
-    try {
-      final state = _decodeState(raw);
-      if (state == null) return null;
-      return SaveSlotInfo(
-        slot: slot,
-        playerName: state.playerName,
-        badges: state.badges,
-        playTimeSeconds: state.playTimeSeconds,
-        seen: state.dexSeen.length,
-        owned: state.dexOwned.length,
-        teamSize: state.team.length,
-        money: state.money,
-        savedAt: _savedAt(raw),
-      );
-    } catch (_) {
-      return null;
+    var raw = await storage.read(_slotKey(slot));
+    var state = _decodeSafe(raw);
+    if (state == null) {
+      raw = await storage.readBackup(_slotKey(slot));
+      state = _decodeSafe(raw);
     }
+    if (state == null || raw == null) return null;
+    return SaveSlotInfo(
+      slot: slot,
+      playerName: state.playerName,
+      badges: state.badges,
+      playTimeSeconds: state.playTimeSeconds,
+      seen: state.dexSeen.length,
+      owned: state.dexOwned.length,
+      teamSize: state.team.length,
+      money: state.money,
+      savedAt: _savedAt(raw),
+    );
   }
 
   static Future<bool> save(GameState s, {int slot = 0}) async {
@@ -699,7 +940,12 @@ class SaveService {
     if (slot < 0 || slot >= slotCount) return null;
     try {
       final raw = await storage.read(_slotKey(slot));
-      if (raw != null) return _decodeState(raw);
+      final state = _decodeSafe(raw);
+      if (state != null) return state;
+
+      // Principal ausente/corrompido: tenta o backup atômico (`.bak`).
+      final backup = _decodeSafe(await storage.readBackup(_slotKey(slot)));
+      if (backup != null) return backup;
 
       // Migração de saves v1: só para o slot 0.
       if (slot == 0) {
@@ -726,6 +972,15 @@ class SaveService {
       return true;
     } catch (_) {
       return false;
+    }
+  }
+
+  static GameState? _decodeSafe(String? raw) {
+    if (raw == null) return null;
+    try {
+      return _decodeState(raw);
+    } catch (_) {
+      return null;
     }
   }
 

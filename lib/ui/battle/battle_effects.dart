@@ -276,8 +276,8 @@ extension _BattleEffects on _BattleOverlayState {
       return;
     }
 
-    final attacker = BattleLayout.centerOf(side == Side.player);
-    final defender = BattleLayout.centerOf(side != Side.player);
+    final attacker = _layout.centerOf(side == Side.player);
+    final defender = _layout.centerOf(side != Side.player);
     final from = e.self ? attacker : (e.drain ? defender : attacker);
     final to = e.self ? attacker : (e.drain ? attacker : defender);
     final power = e.value;

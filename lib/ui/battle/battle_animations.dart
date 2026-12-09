@@ -120,7 +120,7 @@ extension _BattleAnimations on _BattleOverlayState {
   }
 
   String _statusSfx(Status s) => switch (s) {
-        Status.poison => 'sfx_status_poison',
+        Status.poison || Status.toxic => 'sfx_status_poison',
         Status.burn => 'sfx_status_burn',
         Status.paralysis => 'sfx_status_paralysis',
         Status.sleep => 'sfx_status_sleep',
@@ -128,7 +128,7 @@ extension _BattleAnimations on _BattleOverlayState {
         Status.none => 'sfx_status',
       };
 
-  Offset _centerOf(Side? side) => BattleLayout.centerOf(side == Side.player);
+  Offset _centerOf(Side? side) => _layout.centerOf(side == Side.player);
 
   Future<void> _statusFx(BattleEvent e) async {
     AudioService.instance.sfx(_statusSfx(e.status));

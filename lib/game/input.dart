@@ -26,20 +26,36 @@ class InputRouter {
   /// Chamado no mundo aberto (nenhuma tela de UI ativa) para botões A/B.
   void Function(Btn)? onWorldPress;
 
+  /// Chamado na pressão inicial (nunca na repetição) de A/B/direção.
+  void Function(Btn)? onButtonDown;
+
   /// Sensibilidade do D-Pad para navegação em menus (toque/teclado segurado).
   Duration repeatDelay = const Duration(milliseconds: 350);
   Duration repeatInterval = const Duration(milliseconds: 100);
 
-  void push(void Function(Btn) h) => _handlers.add(h);
+  void push(void Function(Btn) h) {
+    // Ao abrir uma tela nova, nada que estava segurado no mundo deve vazar
+    // para ela (nem timers de repetição antigos).
+    _clearHeld();
+    _handlers.add(h);
+  }
+
   void remove(void Function(Btn) h) {
     _handlers.remove(h);
-    if (_handlers.isEmpty) {
-      for (final t in _repeatTimers.values) {
-        t.cancel();
-      }
-      _repeatTimers.clear();
-    }
+    // O handler do topo mudou: cancela repetição e solta direções antigas.
+    _clearHeld();
   }
+
+  void _clearHeld() {
+    _heldDirs.clear();
+    for (final t in _repeatTimers.values) {
+      t.cancel();
+    }
+    _repeatTimers.clear();
+  }
+
+  /// Solta todas as direções sem mexer na pilha de handlers (ciclo de vida).
+  void clearHeld() => _clearHeld();
 
   bool get uiActive => _handlers.isNotEmpty;
 
@@ -47,6 +63,9 @@ class InputRouter {
     if (b.isDir) {
       if (!_heldDirs.contains(b)) _heldDirs.add(b);
       if (!repeat) _startRepeat(b);
+    }
+    if (!repeat && (b.isDir || b == Btn.a || b == Btn.b)) {
+      onButtonDown?.call(b);
     }
     if (_handlers.isNotEmpty) {
       _handlers.last(b);
@@ -77,12 +96,8 @@ class InputRouter {
   }
 
   void reset() {
-    _heldDirs.clear();
+    _clearHeld();
     _handlers.clear();
-    for (final t in _repeatTimers.values) {
-      t.cancel();
-    }
-    _repeatTimers.clear();
   }
 
   /// Última direção pressionada ainda mantida.

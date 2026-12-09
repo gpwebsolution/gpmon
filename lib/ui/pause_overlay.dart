@@ -5,15 +5,34 @@ import 'package:flutter/material.dart';
 import '../game/audio.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
+import '../game/evolution_logic.dart';
+import '../game/field_moves.dart';
 import '../game/input.dart';
 import '../game/maps.dart';
 import '../game/models.dart';
+import '../game/pp_up_logic.dart';
 import '../game/tm_logic.dart';
 import 'fx/creature_sprite.dart';
 import 'gb.dart';
 import 'options_panel.dart';
 
-enum _Ph { menu, team, bag, bagTarget, summary, confirm, tm, tmTarget, tmSlot }
+enum _Ph {
+  menu,
+  team,
+  bag,
+  bagTarget,
+  heldTarget,
+  summary,
+  confirm,
+  tm,
+  tmTarget,
+  tmSlot,
+  ppTarget,
+  ppSlot,
+  stoneTarget,
+  rareTarget,
+  card,
+}
 
 class PauseOverlay extends StatefulWidget {
   final GameController ctrl;
@@ -28,8 +47,13 @@ class _PauseOverlayState extends State<PauseOverlay> {
   int _cursor = 0;
   int _summaryIdx = 0;
   int _tmTarget = 0;
+  int _ppTarget = 0;
   String _tmId = '';
+  String _ppItem = '';
+  String _stoneItem = '';
+  String _heldId = '';
   String _msg = '';
+  int _pocket = 0;
   bool _optionsOpen = false;
 
   List<TmDef> get _ownedTms => [
@@ -37,27 +61,34 @@ class _PauseOverlayState extends State<PauseOverlay> {
           if (s.itemCount(tm.item) > 0) tm,
       ];
 
-  static const Map<String, int> _pocketOrder = {
-    'items': 0,
-    'balls': 1,
-    'tms': 2,
-    'key': 3,
+  static const List<String> _pocketIds = ['items', 'balls', 'tms', 'key'];
+
+  static const Map<String, String> _pocketFallback = {
+    'items': 'ITENS',
+    'balls': 'ESFERAS',
+    'tms': 'MÁQUINAS',
+    'key': 'CHAVE',
   };
+
+  String get _pocketId => _pocketIds[_pocket];
+
+  String get _pocketLabel =>
+      Data.string('bag_pocket_$_pocketId', _pocketFallback[_pocketId] ?? '');
 
   List<String> get _bagIds {
     final ids = [
-      for (final e in s.items.entries)
+      for (final e in s.pocket(_pocketId).entries)
         if (e.value > 0 && Data.items.containsKey(e.key)) e.key,
     ];
-    ids.sort((a, b) {
-      final ia = Data.items[a]!;
-      final ib = Data.items[b]!;
-      final pa = _pocketOrder[ia.pocket] ?? 9;
-      final pb = _pocketOrder[ib.pocket] ?? 9;
-      if (pa != pb) return pa.compareTo(pb);
-      return ia.name.compareTo(ib.name);
-    });
+    ids.sort((a, b) => Data.items[a]!.name.compareTo(Data.items[b]!.name));
     return ids;
+  }
+
+  int get _firstPocketWithItems {
+    for (var i = 0; i < _pocketIds.length; i++) {
+      if (s.pocket(_pocketIds[i]).isNotEmpty) return i;
+    }
+    return 0;
   }
 
   GameController get c => widget.ctrl;
@@ -82,20 +113,40 @@ class _PauseOverlayState extends State<PauseOverlay> {
         Data.string('save', 'SALVAR'),
         Data.string('options', 'OPÇÕES'),
         Data.string('title', 'TÍTULO'),
+        Data.string('card', 'FICHA'),
         Data.string('close', 'FECHAR'),
       ];
 
   int get _count => switch (_ph) {
         _Ph.menu => _menu.length,
-        _Ph.team || _Ph.bagTarget || _Ph.tmTarget => s.team.length,
+        _Ph.team ||
+        _Ph.bagTarget ||
+        _Ph.heldTarget ||
+        _Ph.tmTarget ||
+        _Ph.ppTarget ||
+        _Ph.stoneTarget ||
+        _Ph.rareTarget =>
+          s.team.length,
         _Ph.bag => _bagIds.length + 1,
         _Ph.confirm => 2,
         _Ph.summary => 1,
+        _Ph.card => 1,
         _Ph.tmSlot => s.team.isEmpty ? 0 : s.team[_tmTarget].moves.length,
+        _Ph.ppSlot => s.team.isEmpty ? 0 : s.team[_ppTarget].moves.length,
         _Ph.tm => _ownedTms.length,
       };
 
   void _onBtn(Btn b) {
+    if (_ph == _Ph.bag && (b == Btn.left || b == Btn.right)) {
+      AudioService.instance.sfx('sfx_cursor');
+      setState(() {
+        _msg = '';
+        _cursor = 0;
+        _pocket = (_pocket + (b == Btn.right ? 1 : -1) + _pocketIds.length) %
+            _pocketIds.length;
+      });
+      return;
+    }
     if (b == Btn.up || b == Btn.down) {
       final n = _count;
       if (n > 0) {
@@ -124,9 +175,11 @@ class _PauseOverlayState extends State<PauseOverlay> {
         case _Ph.team:
         case _Ph.bag:
         case _Ph.confirm:
+        case _Ph.card:
           _ph = _Ph.menu;
           _cursor = 0;
         case _Ph.bagTarget:
+        case _Ph.heldTarget:
           _ph = _Ph.bag;
           _cursor = 0;
         case _Ph.summary:
@@ -141,6 +194,16 @@ class _PauseOverlayState extends State<PauseOverlay> {
         case _Ph.tmSlot:
           _ph = _Ph.tmTarget;
           _cursor = _tmTarget;
+        case _Ph.ppTarget:
+          _ph = _Ph.bag;
+          _cursor = 0;
+        case _Ph.ppSlot:
+          _ph = _Ph.ppTarget;
+          _cursor = _ppTarget;
+        case _Ph.stoneTarget:
+        case _Ph.rareTarget:
+          _ph = _Ph.bag;
+          _cursor = 0;
       }
     });
   }
@@ -162,6 +225,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
             setState(() {
               _ph = _Ph.bag;
               _cursor = 0;
+              _pocket = _firstPocketWithItems;
             });
           case 2:
             c.closePause();
@@ -187,6 +251,12 @@ class _PauseOverlayState extends State<PauseOverlay> {
               _msg = Data.string('exit_without_save', 'Sair sem salvar?');
             });
           case 6:
+            setState(() {
+              _ph = _Ph.card;
+              _cursor = 0;
+              _msg = '';
+            });
+          case 7:
             c.closePause();
         }
       case _Ph.team:
@@ -216,6 +286,30 @@ class _PauseOverlayState extends State<PauseOverlay> {
               _msg = Data.string('pause_which_tm', 'Usar qual TM?');
             });
           }
+        } else if (item.category == 'berry') {
+          if (s.team.isEmpty) {
+            setState(() =>
+                _msg = Data.string('pause_no_creatures', 'Sem criaturas.'));
+          } else {
+            setState(() {
+              _heldId = id;
+              _ph = _Ph.heldTarget;
+              _cursor = 0;
+              _msg = Data.string('pause_berry_who', 'Dar a baga para quem?');
+            });
+          }
+        } else if (item.isPpUp) {
+          if (s.team.isEmpty) {
+            setState(() =>
+                _msg = Data.string('pause_no_creatures', 'Sem criaturas.'));
+          } else {
+            setState(() {
+              _ppItem = id;
+              _ph = _Ph.ppTarget;
+              _cursor = 0;
+              _msg = Data.string('pause_ppup_who', 'Usar PP Up em quem?');
+            });
+          }
         } else if (id == 'potion') {
           if (s.itemCount('potion') <= 0) {
             setState(() =>
@@ -230,15 +324,65 @@ class _PauseOverlayState extends State<PauseOverlay> {
               _msg = Data.string('pause_potion_who', 'Usar Poção em quem?');
             });
           }
+        } else if (item.isRepel) {
+          final steps = s.applyRepel(id);
+          setState(() => _msg = steps <= 0
+              ? Data.string('pause_repel_none', 'Você não tem Repelente!')
+              : Data.format(
+                  'pause_repel_used',
+                  {'name': item.name, 'steps': '$steps'},
+                  '${item.name} ativo por $steps passos.',
+                ));
         } else if (item.isBall) {
           setState(() => _msg = Data.string(
               'pause_use_ball', 'Use Esferas durante uma batalha selvagem.'));
+        } else if (item.isRareCandy) {
+          if (s.itemCount('rare_candy') <= 0) {
+            setState(() => _msg =
+                Data.string('pause_no_rare_candy', 'Você não tem Doce Raro!'));
+          } else if (s.team.isEmpty) {
+            setState(() =>
+                _msg = Data.string('pause_no_creatures', 'Sem criaturas.'));
+          } else {
+            setState(() {
+              _ph = _Ph.rareTarget;
+              _cursor = 0;
+              _msg = Data.string('pause_rare_who', 'Usar Doce Raro em quem?');
+            });
+          }
         } else if (item.isMedicine) {
           setState(() => _msg = Data.string(
               'pause_use_medicine', 'Use este item durante a batalha.'));
+        } else if (item.isBicycle) {
+          final changed = FieldMoves.toggleBike(s);
+          setState(() => _msg = !changed
+              ? Data.string('pause_no_bike', 'Você não tem Bicicleta!')
+              : FieldMoves.canRideBike(s)
+                  ? Data.string('pause_bike_on', 'Você montou na Bicicleta!')
+                  : Data.string(
+                      'pause_bike_off', 'Você desmontou da Bicicleta.'));
+        } else if (item.isRod) {
+          setState(() => _msg = Data.string('pause_rod_use',
+              'Fique de frente para a água e aperte A para pescar.'));
+        } else if (item.isEscapeRope) {
+          if (c.useEscapeRope()) {
+            c.closePause();
+          } else {
+            setState(() => _msg =
+                Data.string('pause_no_rope', 'Você não tem Corda de Fuga!'));
+          }
         } else if (item.isStone) {
-          setState(() => _msg = Data.string(
-              'pause_use_stone', 'Pedras evoluem criaturas na GPDEX.'));
+          if (s.team.isEmpty) {
+            setState(() =>
+                _msg = Data.string('pause_no_creatures', 'Sem criaturas.'));
+          } else {
+            setState(() {
+              _stoneItem = id;
+              _ph = _Ph.stoneTarget;
+              _cursor = 0;
+              _msg = Data.string('pause_stone_who', 'Usar a pedra em quem?');
+            });
+          }
         } else {
           setState(() => _msg = item.desc);
         }
@@ -246,6 +390,23 @@ class _PauseOverlayState extends State<PauseOverlay> {
         if (i < s.team.length) {
           final m = c.usePotionOutside(s.team[i]);
           setState(() => _msg = m);
+        }
+      case _Ph.heldTarget:
+        if (i < s.team.length) {
+          final cr = s.team[i];
+          final item = Data.items[_heldId];
+          s.equipHeldItem(cr, _heldId);
+          setState(() {
+            _ph = _Ph.bag;
+            _cursor = 0;
+            _msg = item == null
+                ? ''
+                : Data.format(
+                    'pause_equipped',
+                    {'name': cr.name, 'item': item.name},
+                    '${cr.name} agora segura ${item.name}.',
+                  );
+          });
         }
       case _Ph.tm:
         if (i < _ownedTms.length) {
@@ -282,6 +443,60 @@ class _PauseOverlayState extends State<PauseOverlay> {
             }
           });
         }
+      case _Ph.ppTarget:
+        if (i < s.team.length) {
+          final cr = s.team[i];
+          if (!PpUpLogic.anyAvailable(cr)) {
+            setState(() => _msg = Data.format(
+                  'pause_ppup_maxed',
+                  {'name': cr.name},
+                  '${cr.name} já está com todos os PPs no máximo.',
+                ));
+          } else {
+            setState(() {
+              _ppTarget = i;
+              _ph = _Ph.ppSlot;
+              _cursor = 0;
+              _msg = Data.string(
+                  'pause_ppup_move', 'Aumentar o PP de qual golpe?');
+            });
+          }
+        }
+      case _Ph.ppSlot:
+        if (i < s.team[_ppTarget].moves.length) {
+          final result = PpUpLogic.apply(s.team[_ppTarget], i);
+          setState(() {
+            _msg = result.message;
+            if (result.raised) {
+              s.useItem(_ppItem);
+              _ph = _Ph.bag;
+              _cursor = 0;
+            }
+          });
+        }
+      case _Ph.stoneTarget:
+        if (i < s.team.length) {
+          final cr = s.team[i];
+          final result = EvolutionLogic.useStone(cr, _stoneItem);
+          setState(() {
+            _msg = result.message;
+            if (result.evolved) {
+              s.useItem(_stoneItem);
+              s.registerCaught(cr.speciesId);
+              _ph = _Ph.bag;
+              _cursor = 0;
+            }
+          });
+        }
+      case _Ph.rareTarget:
+        if (i < s.team.length) {
+          final msg = c.useRareCandyOutside(s.team[i]);
+          setState(() {
+            _msg = msg;
+            _ph = _Ph.bag;
+            _cursor = 0;
+          });
+        }
       case _Ph.confirm:
         if (i == 0) {
           c.closePause();
@@ -291,6 +506,8 @@ class _PauseOverlayState extends State<PauseOverlay> {
         }
       case _Ph.summary:
         _back();
+      case _Ph.card:
+        _back();
     }
   }
 
@@ -299,12 +516,20 @@ class _PauseOverlayState extends State<PauseOverlay> {
     return GbScaled(
       child: Stack(children: [
         if (_ph == _Ph.menu || _ph == _Ph.confirm) _menuBox(),
-        if (_ph == _Ph.team || _ph == _Ph.bagTarget || _ph == _Ph.tmTarget)
+        if (_ph == _Ph.team ||
+            _ph == _Ph.bagTarget ||
+            _ph == _Ph.heldTarget ||
+            _ph == _Ph.tmTarget ||
+            _ph == _Ph.ppTarget ||
+            _ph == _Ph.stoneTarget ||
+            _ph == _Ph.rareTarget)
           _teamScreen(),
         if (_ph == _Ph.bag) _bagScreen(),
         if (_ph == _Ph.tm) _tmScreen(),
         if (_ph == _Ph.tmSlot) _tmSlotScreen(),
+        if (_ph == _Ph.ppSlot) _ppSlotScreen(),
         if (_ph == _Ph.summary) _summaryScreen(),
+        if (_ph == _Ph.card) _cardScreen(),
         if (_optionsOpen)
           Positioned.fill(
             child: OptionsPanel(
@@ -403,6 +628,11 @@ class _PauseOverlayState extends State<PauseOverlay> {
                   HpBar(fraction: cr.hp / cr.maxHp, width: 50),
                 ]),
           ),
+          if (Data.items[cr.heldItem] case final held?)
+            Padding(
+              padding: const EdgeInsets.only(left: 2),
+              child: PixelImage(held.iconAsset, size: 7),
+            ),
           Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 7)),
         ]),
       ),
@@ -421,7 +651,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         padding: const EdgeInsets.all(4),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text(Data.string('bag', 'MOCHILA'), style: Gb.text(size: 9)),
+            Text('< $_pocketLabel >', style: Gb.text(size: 8)),
             const Spacer(),
             Text('¥${s.money}', style: Gb.text(size: 8)),
           ]),
@@ -442,7 +672,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
           Text(
             selected?.desc ??
                 (ids.isEmpty
-                    ? Data.string('pause_bag_empty', 'A mochila está vazia.')
+                    ? Data.string('pause_pocket_empty', 'Bolso vazio.')
                     : Data.string('pause_bag_close', 'Fechar a mochila.')),
             style: Gb.text(size: 7.5),
           ),
@@ -543,7 +773,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
           for (var i = 0; i < cr.moves.length; i++)
             MenuRow(
               label:
-                  '${cr.moves[i].move.name}  ${cr.moves[i].pp}/${cr.moves[i].move.pp}',
+                  '${cr.moves[i].move.name}  ${cr.moves[i].pp}/${cr.moves[i].maxPp}',
               selected: i == _cursor,
               height: 17,
               onTap: () {
@@ -551,6 +781,118 @@ class _PauseOverlayState extends State<PauseOverlay> {
                 _select(i);
               },
             ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _ppSlotScreen() {
+    final cr = s.team[_ppTarget];
+    return Positioned.fill(
+      bottom: _msg.isNotEmpty ? 24 : 0,
+      child: GbBox(
+        padding: const EdgeInsets.all(4),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(
+              Data.format(
+                'ppup_which_move',
+                {'name': cr.name},
+                'Aumentar o PP de ${cr.name}.',
+              ),
+              style: Gb.text(size: 7.5)),
+          const SizedBox(height: 3),
+          for (var i = 0; i < cr.moves.length; i++)
+            MenuRow(
+              label:
+                  '${cr.moves[i].move.name}  ${cr.moves[i].pp}/${cr.moves[i].maxPp}'
+                  '${cr.moves[i].canPpUp ? '' : ' MAX'}',
+              selected: i == _cursor,
+              height: 17,
+              onTap: () {
+                setState(() => _cursor = i);
+                _select(i);
+              },
+            ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _cardScreen() {
+    final hours = s.playTimeSeconds ~/ 3600;
+    final minutes = (s.playTimeSeconds % 3600) ~/ 60;
+    final time = '${hours.toString().padLeft(2, '0')}:'
+        '${minutes.toString().padLeft(2, '0')}';
+    return Positioned.fill(
+      child: GbBox(
+        padding: const EdgeInsets.all(4),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(Data.string('card_title', 'FICHA DO TREINADOR'),
+              style: Gb.text(size: 8)),
+          const Divider(height: 6, thickness: 1, color: Gb.mid),
+          Text(s.playerName, style: Gb.text(size: 10)),
+          Text(
+              Data.format(
+                'card_id',
+                {'id': s.trainerId.toString().padLeft(5, '0')},
+                'ID No.${s.trainerId.toString().padLeft(5, '0')}',
+              ),
+              style: Gb.text(size: 7, color: Gb.mid)),
+          const SizedBox(height: 3),
+          Text('¥${s.money}', style: Gb.text(size: 8)),
+          Text(Data.format('card_time', {'time': time}, 'TEMPO: $time'),
+              style: Gb.text(size: 7.5)),
+          Text(
+              Data.format(
+                'card_dex',
+                {
+                  'seen': '${s.dexSeen.length}',
+                  'caught': '${s.dexOwned.length}',
+                },
+                'GPDEX: ${s.dexSeen.length} vistos / ${s.dexOwned.length} capt.',
+              ),
+              style: Gb.text(size: 7.5)),
+          const SizedBox(height: 3),
+          Text(
+              Data.format(
+                'card_badges',
+                {'count': '${s.badgeCount}'},
+                'INSÍGNIAS: ${s.badgeCount}/8',
+              ),
+              style: Gb.text(size: 7.5)),
+          Row(children: [
+            for (var i = 0; i < badgeNames.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(right: 2),
+                child: s.hasBadge(i)
+                    ? PixelImage(badgeIconAsset(i), size: 9)
+                    : Container(
+                        width: 9,
+                        height: 9,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Gb.mid, width: 1),
+                        ),
+                      ),
+              ),
+          ]),
+          const Spacer(),
+          Text(
+              Data.format(
+                'card_team',
+                {'count': '${s.team.length}'},
+                'EQUIPE: ${s.team.length}/6',
+              ),
+              style: Gb.text(size: 7.5)),
+          Text(
+              Data.format(
+                'card_hall',
+                {'count': '${s.hallOfFame.length}'},
+                'HALL DA FAMA: ${s.hallOfFame.length}',
+              ),
+              style: Gb.text(size: 7.5)),
+          const SizedBox(height: 2),
+          Text(Data.string('card_hint', 'B: voltar'),
+              style: Gb.text(size: 7, color: Gb.mid)),
         ]),
       ),
     );
@@ -603,9 +945,15 @@ class _PauseOverlayState extends State<PauseOverlay> {
                   style: Gb.text(size: 7.5)),
               Text('${Data.string('stat_speed', 'VEL')} ${cr.speed}',
                   style: Gb.text(size: 7.5)),
+              if (Data.abilities[cr.species.ability] case final ability?)
+                Text('${Data.string('stat_ability', 'HAB')} ${ability.name}',
+                    maxLines: 1, style: Gb.text(size: 6.5)),
+              if (Data.items[cr.heldItem] case final held?)
+                Text('${Data.string('held_item', 'SEGURA')} ${held.name}',
+                    maxLines: 1, style: Gb.text(size: 6.5)),
               const SizedBox(height: 3),
               for (final m in cr.moves)
-                Text('${m.move.name} ${m.pp}/${m.move.pp}',
+                Text('${m.move.name} ${m.pp}/${m.maxPp}',
                     maxLines: 1,
                     style: Gb.text(size: 7, color: m.move.type.color)),
             ]),

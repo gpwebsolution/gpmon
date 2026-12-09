@@ -59,7 +59,6 @@ extension _BattleTeam on _BattleOverlayState {
           Expanded(
             child: PixelText(
               creatureLine(c),
-              scale: 0.9,
               color: c.fainted ? Gb.mid : Gb.ink,
               maxWidth: 78,
             ),
@@ -70,7 +69,6 @@ extension _BattleTeam on _BattleOverlayState {
             width: 30,
             child: PixelText(
               '${c.hp}/${c.maxHp}',
-              scale: 0.8,
               maxWidth: 30,
               color: c.fainted ? Gb.mid : Gb.ink,
             ),

@@ -11,15 +11,32 @@ import 'audio.dart';
 import 'controller.dart';
 import 'data.dart';
 import 'encounter_transition.dart';
+import 'field_moves.dart';
+import 'haptics.dart';
 import 'maps.dart';
+import 'models.dart';
 import 'options.dart';
 import 'world/day_cycle.dart';
+import 'world/encounters.dart';
 import 'world/render_cache.dart';
 import 'world/weather.dart';
 import '../ui/fx/atlas.dart';
 import '../ui/fx/fade.dart';
 import '../ui/fx/frame_clock.dart';
 import '../ui/fx/timings.dart';
+
+/// Frame de uma animação ambiente; a fase depende do tile para não sincronizar.
+int worldAnimFrame({
+  required int frames,
+  required int fps,
+  required double time,
+  required int x,
+  required int y,
+}) {
+  if (frames <= 1) return 0;
+  final phase = (x * 7 + y * 13) % frames;
+  return ((time * fps).floor() + phase) % frames;
+}
 
 class _Actor {
   int x, y;
@@ -86,6 +103,31 @@ double floorItemBob(double time, int x, int y) =>
 int plateFrame({required bool pressed, required double time}) =>
     pressed ? 2 + ((time * 6).floor() % 2) : (time * 3).floor() % 2;
 
+/// Frame da porta: 0 fechada, 1 entreaberta, 2 aberta.
+///
+/// Fora de um warp fica sempre fechada (sem relógio global). A abertura
+/// acompanha o avanço do jogador para o tile da porta em [progress]
+/// (`_player.t`), então não há animação ambiente.
+int doorFrame({required bool entering, required double progress}) {
+  if (!entering) return 0;
+  if (progress >= 2 / 3) return 2;
+  if (progress >= 1 / 3) return 1;
+  return 0;
+}
+
+/// Frame de personagem: idle (0) ou passo A/B (1/2) dentro do bloco da
+/// direção (`dirIndex * 3`). Depende do progresso no tile, nunca do relógio
+/// global, para o passo ficar sincronizado com o deslocamento.
+int worldCharFrame({
+  required int dirIndex,
+  required bool moving,
+  required double progress,
+}) {
+  final base = dirIndex * 3;
+  if (!moving) return base;
+  return base + 1 + ((progress * 2).floor() % 2);
+}
+
 /// Sequência da máquina de cura: 6 esferas acendem uma a uma, depois pausa.
 class WorldHealSequence {
   WorldHealSequence._();
@@ -117,6 +159,12 @@ class RpgGame extends FlameGame {
 
   static const double stepTime = 0.2;
 
+  /// Bicicleta montada dobra a velocidade fora da água.
+  double get _playerStepTime =>
+      FieldMoves.canRideBike(ctrl.state) && !map.isWater(_player.x, _player.y)
+          ? stepTime / 2
+          : stepTime;
+
   final GameController ctrl;
   final Random _rng = Random();
   final Paint _paint = Paint()
@@ -138,11 +186,18 @@ class RpgGame extends FlameGame {
   late MapRenderCache _render;
   late _Actor _player;
   List<_Actor> _npcs = [];
-  static int _compareActorDepth(_Actor a, _Actor b) =>
-      a.drawY.compareTo(b.drawY);
+  static int _compareActorDepth(_Actor a, _Actor b) {
+    final byY = a.drawY.compareTo(b.drawY);
+    if (byY != 0) return byY;
+    final byX = a.drawX.compareTo(b.drawX);
+    if (byX != 0) return byX;
+    return a.sprite.compareTo(b.sprite);
+  }
+
   bool _ready = false;
   bool _pendingArrive = false;
   int _prevX = 0, _prevY = 0;
+  Dir? _bumpDir;
   Vector2 _viewSize = Vector2(160, 144);
 
   double _time = 0;
@@ -218,6 +273,7 @@ class RpgGame extends FlameGame {
     await FxAtlas.load();
     for (final n in [
       'player',
+      'player_f',
       'rival',
       'villager',
       'nurse',
@@ -237,7 +293,8 @@ class RpgGame extends FlameGame {
       px = 1;
       py = 1;
     }
-    _player = _Actor(px, py, Dir.values[s.dir.clamp(0, 3)], 'player');
+    _player = _Actor(
+        px, py, Dir.values[s.dir.clamp(0, 3)], playerSpriteFor(s.gender));
     _prevX = px;
     _prevY = py;
     world.add(_WorldView(this));
@@ -324,7 +381,7 @@ class RpgGame extends FlameGame {
     }
 
     if (_player.moving) {
-      _player.t += dt / stepTime;
+      _player.t += dt / _playerStepTime;
       if (_player.t >= 1) {
         _player.t = 0;
         _player.moving = false;
@@ -351,7 +408,14 @@ class RpgGame extends FlameGame {
           _player.toY = ty;
           _player.moving = true;
           _player.t = 0;
+          _bumpDir = null;
+        } else if (_bumpDir != d) {
+          // Bateu na parede/NPC: um toque por direção, sem vibrar sem parar.
+          _bumpDir = d;
+          unawaited(Haptics.light());
         }
+      } else {
+        _bumpDir = null;
       }
     }
     _updateCamera();
@@ -422,7 +486,7 @@ class RpgGame extends FlameGame {
   bool _canWalk(int x, int y) {
     if (!map.inBounds(x, y)) return false;
     if (map.isSolid(x, y) &&
-        !(map.isWater(x, y) && canWalkOnWater(ctrl.state.flags))) {
+        !(map.isWater(x, y) && FieldMoves.canSurf(ctrl.state))) {
       return false;
     }
     for (final n in _npcs) {
@@ -432,6 +496,7 @@ class RpgGame extends FlameGame {
   }
 
   void _arrived() {
+    ctrl.state.tickRepel();
     final w = map.warpAt(_player.x, _player.y);
     if (w != null) {
       if (w.requires != null && !ctrl.state.flags.contains(w.requires)) {
@@ -470,13 +535,14 @@ class RpgGame extends FlameGame {
       }
     }
 
-    if (encounterTile(
-          tallGrass: map.isTallGrass(_player.x, _player.y),
-          water: map.isWater(_player.x, _player.y),
-          cave: map.battleBg == 'cave' && map.encounterId != null,
-          flags: ctrl.state.flags,
-        ) &&
-        ctrl.state.team.any((c) => !c.fainted)) {
+    final method = encounterMethodFor(
+      tallGrass: map.isTallGrass(_player.x, _player.y),
+      water: map.isWater(_player.x, _player.y),
+      surfUnlocked: FieldMoves.canSurf(ctrl.state),
+      cave: map.battleBg == 'cave' &&
+          (map.caveEncounterId != null || map.encounterId != null),
+    );
+    if (method != null && ctrl.state.team.any((c) => !c.fainted)) {
       final phase = dayPhaseForSeconds(ctrl.state.playTimeSeconds);
       final weather = weatherForMap(
         map.id,
@@ -485,7 +551,10 @@ class RpgGame extends FlameGame {
       );
       final rareId = map.rareEncounterId;
       final rare = rareId == null ? null : Data.encounters[rareId];
-      if (rare != null &&
+      final canBeRare =
+          method == EncounterMethod.grass || method == EncounterMethod.cave;
+      if (canBeRare &&
+          rare != null &&
           rare.unlockedBy(ctrl.state.flags, badges: ctrl.state.badgeCount) &&
           rare.slots.isNotEmpty &&
           rare.rate > 0 &&
@@ -494,13 +563,14 @@ class RpgGame extends FlameGame {
         ctrl.startWild(map, tableId: rareId);
         return;
       }
-      final table = Data.encounters[map.encounterId ?? map.id];
+      final tableId = encounterTableIdFor(map, method);
+      final table = Data.encounters[tableId ?? map.encounterId ?? map.id];
       final baseRate = table?.rate ?? map.encounterRate;
       final rate = encounterRateFor(baseRate, phase: phase, weather: weather);
       final hasPool =
           (table?.slots.isNotEmpty ?? false) || map.wildPool.isNotEmpty;
       if (hasPool && rate > 0 && _rng.nextInt(256) < rate) {
-        ctrl.startWild(map);
+        ctrl.startWild(map, method: method);
       }
     }
   }
@@ -637,6 +707,11 @@ class RpgGame extends FlameGame {
       }
     }
 
+    if (map.isWater(tx, ty) && FieldMoves.canFish(ctrl.state)) {
+      ctrl.startFishing(map);
+      return;
+    }
+
     final signScript = map.signScripts['$tx,$ty'];
     if (signScript != null) {
       ctrl.runScript(signScript);
@@ -760,9 +835,10 @@ class RpgGame extends FlameGame {
         } else if (idx == 4) {
           _drawWorldAnim(canvas, 'world_tree', x, y);
         } else if (idx == 7) {
-          final onDoor = (_player.x == x && _player.y == y) ||
-              (_player.toX == x && _player.toY == y);
-          _drawWorldAnim(canvas, 'world_door', x, y, frame: onDoor ? 2 : null);
+          final entering =
+              _player.moving && _player.toX == x && _player.toY == y;
+          _drawWorldAnim(canvas, 'world_door', x, y,
+              frame: doorFrame(entering: entering, progress: _player.t));
         } else if (stairsAt(tile: idx)) {
           _drawWorldAnim(canvas, 'world_stairs', x, y);
         } else if (towerLightAt(
@@ -801,11 +877,11 @@ class RpgGame extends FlameGame {
       ..add(_player)
       ..sort(_compareActorDepth);
     for (final a in _actorBuffer) {
-      final surfing = a.sprite == 'player' &&
+      final surfing = a.sprite.startsWith('player') &&
           map.isWater(a.x, a.y) &&
           canWalkOnWater(ctrl.state.flags);
       if (surfing) {
-        final surf = FxAtlas.maybe('world_player_special');
+        final surf = FxAtlas.maybe('world_${a.sprite}_special');
         final surfImg = surf == null ? null : FxAtlas.decodedImage(surf.image);
         if (surf != null && surfImg != null) {
           canvas.drawImageRect(
@@ -820,8 +896,11 @@ class RpgGame extends FlameGame {
       final anim = FxAtlas.maybe('world_${a.sprite}');
       final animImg = anim == null ? null : FxAtlas.decodedImage(anim.image);
       if (anim != null && animImg != null) {
-        final frame =
-            a.dir.index * 3 + (a.moving ? 1 + ((_time * 8).floor() % 2) : 0);
+        final frame = worldCharFrame(
+          dirIndex: a.dir.index,
+          moving: a.moving,
+          progress: a.t,
+        );
         canvas.drawImageRect(
           animImg,
           anim.frameRect(frame),
@@ -923,7 +1002,14 @@ class RpgGame extends FlameGame {
     final s = FxAtlas.maybe(key);
     final img = s == null ? null : FxAtlas.decodedImage(s.image);
     if (s == null || img == null) return;
-    final f = s.frames <= 1 ? 0 : (frame ?? (_time * s.fps).floor()) % s.frames;
+    final f = frame ??
+        worldAnimFrame(
+          frames: s.frames,
+          fps: s.fps,
+          time: _time,
+          x: x,
+          y: y,
+        );
     canvas.drawImageRect(
       img,
       s.frameRect(f),

@@ -12,6 +12,20 @@
           "price": 700
         },
         {
+          "item": "repel",
+          "price": 350
+        },
+        {
+          "item": "super_repel",
+          "price": 500,
+          "minBadges": 1
+        },
+        {
+          "item": "max_repel",
+          "price": 700,
+          "minBadges": 3
+        },
+        {
           "item": "antidote",
           "price": 100
         },

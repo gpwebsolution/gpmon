@@ -12,17 +12,22 @@ import 'audio.dart';
 import 'battle.dart';
 import 'data.dart';
 import 'encounter_transition.dart';
+import 'field_moves.dart';
+import 'haptics.dart';
 import 'input.dart';
 import 'key_bindings.dart';
 import 'maps.dart';
 import 'models.dart';
 import 'options.dart';
 import 'platform_info.dart';
+import 'rare_candy_logic.dart';
+import 'ruleset.dart';
 import 'script/script_engine.dart';
 import 'script/scripts.dart';
 import 'tm_logic.dart';
 import 'tutorial.dart';
 import 'world/day_cycle.dart';
+import 'world/encounters.dart';
 import 'world/weather.dart';
 import 'world_game.dart';
 
@@ -38,7 +43,11 @@ class DialogRequest {
 
 class GameController extends ChangeNotifier implements ScriptHost {
   GameController({PlatformInfo? platform})
-      : platform = platform ?? const IoPlatformInfo();
+      : platform = platform ?? const IoPlatformInfo() {
+    input.onButtonDown = (b) {
+      if (b.isDir || b == Btn.a || b == Btn.b) Haptics.light();
+    };
+  }
 
   final PlatformInfo platform;
   final Random _rng = Random();
@@ -85,6 +94,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     state.options['touchControls'] = touchControls;
     _applyInputRepeat();
     _applyLanguage();
+    _applyHaptics();
     await refreshSaves();
     notifyListeners();
   }
@@ -120,6 +130,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   double get textScale => textScaleFactor(textSize);
   bool get highContrast => state.options['highContrast'] == true;
   bool get reduceFlashes => state.options['reduceFlashes'] == true;
+  bool get vibration => state.options['vibration'] != false;
   String get language =>
       normalizeLanguage(state.options['language'] as String?);
 
@@ -168,6 +179,14 @@ class GameController extends ChangeNotifier implements ScriptHost {
     state.options['reduceFlashes'] = !reduceFlashes;
     notifyListeners();
   }
+
+  void toggleVibration() {
+    state.options['vibration'] = !vibration;
+    _applyHaptics();
+    notifyListeners();
+  }
+
+  void _applyHaptics() => Haptics.enabled = vibration;
 
   void cycleLanguage(int delta) {
     state.options['language'] = nextLanguage(language, delta);
@@ -272,6 +291,46 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _enter();
   }
 
+  /// Abre a intro do professor (gênero + nomes) antes de começar o jogo.
+  ///
+  /// Mantém [state] atual para preservar as opções escolhidas no título;
+  /// [completeNewGame] é quem cria o estado definitivo. Testes e atalhos podem
+  /// continuar usando [newGame] para entrar direto com os nomes padrão.
+  void startNewGame() {
+    _resetHint();
+    input.reset();
+    input.onWorldPress = null;
+    game = null;
+    dialog = null;
+    battle = null;
+    activeShop = null;
+    dexOpen = false;
+    pcOpen = false;
+    encounterPending = false;
+    _battleNpc = null;
+    _battleTrainerId = null;
+    _battleCompleter = null;
+    screens.resetTo(AppScreen.newGameIntro);
+    notifyListeners();
+  }
+
+  /// Conclui a intro e entra no mundo com o nome/gênero escolhidos.
+  void completeNewGame({
+    required String playerName,
+    required String rivalName,
+    required String gender,
+  }) {
+    final options = Map<String, dynamic>.from(state.options);
+    final name = playerName.trim();
+    final rival = rivalName.trim();
+    state = GameState.newGame()
+      ..playerName = name.isEmpty ? 'JOGADOR' : name
+      ..rivalName = rival.isEmpty ? 'DAVI' : rival
+      ..gender = gender == 'girl' ? 'girl' : 'boy';
+    state.options.addAll(options);
+    _enter();
+  }
+
   Future<void> continueGame({int? slot}) async {
     final useSlot = slot ?? selectedSlot;
     final s = await SaveService.load(slot: useSlot);
@@ -310,6 +369,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     screens.resetTo(AppScreen.overworld);
     _applyInputRepeat();
     _applyLanguage();
+    _applyHaptics();
     game = RpgGame(this);
     unawaited(applyAudioOptions());
     notifyListeners();
@@ -389,12 +449,31 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   Future<bool> saveGame({int? slot}) async {
-    game?.syncState();
+    // O mapa pode ainda não ter carregado (ex.: autosave durante o onLoad).
+    try {
+      game?.syncState();
+    } catch (_) {}
     final ok = await SaveService.save(state, slot: slot ?? selectedSlot);
     if (ok) {
       await refreshSaves();
     }
     return ok;
+  }
+
+  /// Autosave de segurança ao ir para segundo plano.
+  ///
+  /// Só grava com o jogo em andamento e fora de batalha/cutscene, para não
+  /// capturar um estado transitório (time trocando, script no meio etc.).
+  Future<bool> autosave() async {
+    if (!inGame || game == null) return false;
+    if (battle != null || dialog != null || _scriptRunning) return false;
+    final top = screens.top;
+    if (top == AppScreen.battle ||
+        top == AppScreen.dialog ||
+        top == AppScreen.newGameIntro) {
+      return false;
+    }
+    return saveGame();
   }
 
   Future<bool> deleteSlot(int slot) async {
@@ -514,6 +593,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
         battleBg: _battleBgKey(),
         battleWeather: _battleWeatherKey(),
         battleDayPhase: _battleDayPhaseKey(),
+        ruleset: gen3Ruleset,
         rng: _rng,
       );
 
@@ -753,25 +833,45 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   // ------------------------------------------------------------ batalha
-  void startWild(MapDef m, {String? tableId}) {
+  void startWild(
+    MapDef m, {
+    String? tableId,
+    EncounterMethod method = EncounterMethod.grass,
+  }) {
     if (encounterPending) return;
     final forced = tableId == null ? null : Data.encounters[tableId];
-    final table = forced ?? Data.encounters[m.encounterId ?? m.id];
+    final methodId = encounterTableIdFor(m, method);
+    final table = forced ?? Data.encounters[methodId ?? m.encounterId ?? m.id];
     final rareWild = forced != null &&
         (forced.requiresFlag != null || forced.requiresBadges > 0);
     final shiny = rareWild ? _rng.nextInt(64) == 0 : _rng.nextInt(512) == 0;
-    String species;
-    int level;
+    String? species;
+    int? level;
     if (table != null && table.slots.isNotEmpty) {
-      final slot = table.pick(_rng)!;
-      species = slot.species;
-      level = slot.minLevel + _rng.nextInt(slot.maxLevel - slot.minLevel + 1);
+      // Repelente: tenta slots até achar um nível acima do líder.
+      final tries = state.repelActive ? 32 : 1;
+      for (var i = 0; i < tries; i++) {
+        final slot = table.pick(_rng)!;
+        final lvl =
+            slot.minLevel + _rng.nextInt(slot.maxLevel - slot.minLevel + 1);
+        if (!state.repelBlocks(lvl)) {
+          species = slot.species;
+          level = lvl;
+          break;
+        }
+      }
     } else if (m.wildPool.isNotEmpty) {
-      species = m.wildPool[_rng.nextInt(m.wildPool.length)];
-      level = m.wildMin + _rng.nextInt(m.wildMax - m.wildMin + 1);
-    } else {
-      return;
+      final tries = state.repelActive ? 32 : 1;
+      for (var i = 0; i < tries; i++) {
+        final lvl = m.wildMin + _rng.nextInt(m.wildMax - m.wildMin + 1);
+        if (!state.repelBlocks(lvl)) {
+          species = m.wildPool[_rng.nextInt(m.wildPool.length)];
+          level = lvl;
+          break;
+        }
+      }
     }
+    if (species == null || level == null) return;
     state.registerSeen(species);
     _battleNpc = null;
     _battleTrainerId = null;
@@ -788,6 +888,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
         properties: m.properties,
       ).name,
       battleDayPhase: _battleDayPhaseKey(),
+      ruleset: gen3Ruleset,
       rng: _rng,
     );
     final legendary = Data.species[species]?.rarity == Rarity.legendary;
@@ -810,6 +911,10 @@ class GameController extends ChangeNotifier implements ScriptHost {
       ),
     );
   }
+
+  /// Pesca (T3 liga a Vara a este ponto de entrada).
+  void startFishing(MapDef m, {String? tableId}) =>
+      startWild(m, tableId: tableId, method: EncounterMethod.fishing);
 
   void startTrainer(NpcDef npc) {
     if (npc.script != null && npc.script!.isNotEmpty && Scripts.isLoaded) {
@@ -990,11 +1095,34 @@ class GameController extends ChangeNotifier implements ScriptHost {
     }
     final result = TmLogic.teach(creature, tm.move, replaceSlot: replaceSlot);
     if (result.learned) {
-      state.useItem(tm.item);
+      // HMs são reutilizáveis; TMs são consumidas ao ensinar.
+      if (!tm.hm) state.useItem(tm.item);
       AudioService.instance.sfx('sfx_select');
     }
     return result;
   }
+
+  /// Corda de Fuga: volta ao último Centro de Cura e consome o item.
+  bool useEscapeRope() {
+    if (state.itemCount('escape_rope') <= 0) return false;
+    state.useItem('escape_rope');
+    game?.teleport(state.healMap, state.healX, state.healY);
+    AudioService.instance.sfx('sfx_save');
+    AudioService.instance.playMap(state.healMap);
+    return true;
+  }
+
+  /// Doce Raro: sobe um nível fora da batalha e consome só quando aplica.
+  String useRareCandyOutside(Creature creature) {
+    final result = RareCandyLogic.apply(creature);
+    if (result.raised) state.useItem('rare_candy');
+    return result.message;
+  }
+
+  /// Usa um golpe de campo disponível (Surf também aceita a flag da história).
+  bool canUseFieldMove(FieldMove move) => move == FieldMove.surf
+      ? FieldMoves.canSurf(state)
+      : FieldMoves.knows(state, move);
 
   /// Encerra a jornada após a vitória sobre o Campeão da Liga.
   ///

@@ -52,6 +52,14 @@
     {
       "name": "encounterId",
       "value": "sea_route"
+    },
+    {
+      "name": "surfEncounterId",
+      "value": "sea_route"
+    },
+    {
+      "name": "fishingEncounterId",
+      "value": "fish_sea"
     }
   ],
   "tilesets": [

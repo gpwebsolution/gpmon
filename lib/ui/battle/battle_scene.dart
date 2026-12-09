@@ -5,6 +5,9 @@ class BattleOverlay extends StatefulWidget {
   final Battle battle;
   const BattleOverlay({super.key, required this.ctrl, required this.battle});
 
+  /// Quantas vezes o overlay inteiro foi reconstruído (testes de regressão).
+  static int debugBuilds = 0;
+
   @override
   State<BattleOverlay> createState() => _BattleOverlayState();
 }
@@ -102,8 +105,8 @@ extension _BattleScene on _BattleOverlayState {
   Future<void> _sendOut(Side side) async {
     final enemy = side == Side.enemy;
     final d = _disp(side);
-    final target = enemy ? BattleLayout.enemyCenter : BattleLayout.playerCenter;
-    final start = enemy ? BattleLayout.enemyEntry : BattleLayout.playerEntry;
+    final target = enemy ? _layout.enemyCenter : _layout.playerCenter;
+    final start = enemy ? _layout.enemyEntry : _layout.playerEntry;
 
     if (!enemy) {
       _setState(() {

@@ -1,5 +1,8 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gpmon/game/app_state.dart';
+import 'package:gpmon/game/controller.dart';
 import 'package:gpmon/game/data.dart';
 import 'package:gpmon/game/maps.dart';
 import 'package:gpmon/game/models.dart';
@@ -286,6 +289,59 @@ void main() {
       expect(raw, isNotNull);
       final envelope = jsonDecode(raw!) as Map<String, dynamic>;
       expect(envelope['state'], isNotNull);
+    });
+
+    test('backup .bak recupera save corrompido e some ao apagar', () async {
+      final dir = Directory.systemTemp.createTempSync('gpmon_save_');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final previous = SaveService.storage;
+      SaveService.storage = FileSaveStorage(dir);
+      addTearDown(() => SaveService.storage = previous);
+
+      final a = GameState.newGame()..playerName = 'ANTIGO';
+      final b = GameState.newGame()..playerName = 'NOVO';
+      expect(await SaveService.save(a, slot: 0), isTrue);
+      expect(await SaveService.save(b, slot: 0), isTrue);
+
+      final main = File('${dir.path}/gpmon_save_v2_slot0.json');
+      final bak = File('${dir.path}/gpmon_save_v2_slot0.bak');
+      expect(main.existsSync(), isTrue);
+      expect(bak.existsSync(), isTrue);
+
+      // Corrompe o principal: a leitura cai no backup atômico.
+      main.writeAsStringSync('{corrompido');
+      final recovered = await SaveService.load(slot: 0);
+      expect(recovered?.playerName, 'ANTIGO');
+
+      expect(await SaveService.delete(0), isTrue);
+      expect(main.existsSync(), isFalse);
+      expect(bak.existsSync(), isFalse);
+      expect(await SaveService.load(slot: 0), isNull);
+    });
+
+    test('autosave grava fora de batalha/cutscene e permite continuar',
+        () async {
+      final c = GameController()..newGame();
+      addTearDown(c.dispose);
+      c.state.team.add(Creature.create('brasito', 5));
+
+      expect(await c.autosave(), isTrue);
+      expect(c.hasSave, isTrue);
+      expect(c.saveSlots[0], isNotNull);
+      final saved = await SaveService.load(slot: 0);
+      expect(saved?.team.first.speciesId, 'brasito');
+
+      // Diálogo/script = cutscene: não grava.
+      c.dialog = DialogRequest(['cena']);
+      c.screens.push(AppScreen.dialog);
+      expect(await c.autosave(), isFalse);
+      c.dialog = null;
+      c.screens.pop();
+
+      // Sem jogo em andamento também não grava.
+      final idle = GameController();
+      addTearDown(idle.dispose);
+      expect(await idle.autosave(), isFalse);
     });
   });
 }

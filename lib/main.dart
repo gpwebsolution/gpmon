@@ -1,11 +1,15 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'game/audio.dart';
 import 'game/audio/audio_manifest.dart';
+import 'game/app_state.dart';
 import 'game/controller.dart';
+import 'game/crash_log.dart';
 import 'game/data.dart';
+import 'game/haptics.dart';
 import 'game/input.dart';
 import 'game/maps.dart';
 import 'game/models.dart';
@@ -13,7 +17,9 @@ import 'game/options.dart';
 import 'game/save_storage.dart';
 import 'game/script/scripts.dart';
 import 'game/world_game.dart';
+import 'ui/back_handler.dart';
 import 'ui/battle_overlay.dart';
+import 'ui/crash_screen.dart';
 import 'ui/dex_overlay.dart';
 import 'ui/dialog_overlay.dart';
 import 'ui/ending_overlay.dart';
@@ -25,12 +31,33 @@ import 'ui/fx/fx_layer.dart';
 import 'ui/fx/hud.dart';
 import 'ui/fx/move_anims.dart';
 import 'ui/fx/palette.dart';
+import 'ui/new_game_intro.dart';
 import 'ui/title_screen.dart';
 import 'ui/tutorial_hint.dart';
 import 'ui/touch_controls.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  installCrashHandlers();
+  ErrorWidget.builder = (details) => CrashScreen(
+        message: 'Algo deu errado ao desenhar a tela.\n'
+            '${details.exceptionAsString()}',
+      );
+  await runZonedGuarded<Future<void>>(
+    _boot,
+    (error, stack) => unawaited(CrashLog.record(error, stack)),
+  );
+}
+
+void installCrashHandlers() {
+  final previous = FlutterError.onError;
+  FlutterError.onError = (details) {
+    unawaited(CrashLog.record(details.exception, details.stack));
+    previous?.call(details);
+  };
+}
+
+Future<void> _boot() async {
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
@@ -49,36 +76,12 @@ Future<void> main() async {
     } catch (_) {
       SaveService.storage = SharedPreferencesSaveStorage();
     }
-  } catch (e) {
-    runApp(DataErrorApp(message: e.toString()));
+  } catch (e, stack) {
+    unawaited(CrashLog.record(e, stack));
+    runApp(CrashApp(message: 'Falha ao carregar os dados do jogo:\n\n$e'));
     return;
   }
   runApp(const GpmonApp());
-}
-
-class DataErrorApp extends StatelessWidget {
-  final String message;
-  const DataErrorApp({super.key, required this.message});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: const Color(0xFF071120),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(
-              'Falha ao carregar os dados do jogo:\n\n$message',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class GpmonApp extends StatelessWidget {
@@ -120,6 +123,14 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     AudioService.instance.onLifecycleChanged(state);
+    if (state != AppLifecycleState.resumed) {
+      // Minimizar/trocar de app não pode deixar direção presa no menu/mundo.
+      ctrl.input.clearHeld();
+    }
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      unawaited(ctrl.autosave());
+    }
   }
 
   @override
@@ -154,8 +165,14 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   }
 
   Widget _screen() {
+    // Menus e telas de interface respeitam notch e barra de gestos; o mundo
+    // continua desenhando em tela cheia (immersive).
+    Widget safe(Widget child) => SafeArea(child: child);
     if (!ctrl.inGame || ctrl.game == null) {
-      return TitleScreen(key: const ValueKey('title'), ctrl: ctrl);
+      if (ctrl.screens.top == AppScreen.newGameIntro) {
+        return safe(NewGameIntro(key: const ValueKey('new_game'), ctrl: ctrl));
+      }
+      return safe(TitleScreen(key: const ValueKey('title'), ctrl: ctrl));
     }
     final game = ctrl.game!;
     return GameWidget<RpgGame>(
@@ -165,101 +182,120 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         'dialog': (context, g) {
           final d = ctrl.dialog;
           if (d == null) return const SizedBox.shrink();
-          return DialogOverlay(key: ObjectKey(d), ctrl: ctrl, req: d);
+          return safe(DialogOverlay(key: ObjectKey(d), ctrl: ctrl, req: d));
         },
         'battle': (context, g) {
           final bt = ctrl.battle;
           if (bt == null) return const SizedBox.shrink();
-          return BattleOverlay(key: ObjectKey(bt), ctrl: ctrl, battle: bt);
+          return safe(
+              BattleOverlay(key: ObjectKey(bt), ctrl: ctrl, battle: bt));
         },
-        'pause': (context, g) => PauseOverlay(ctrl: ctrl),
+        'pause': (context, g) => safe(PauseOverlay(ctrl: ctrl)),
         'shop': (context, g) {
           final shop = ctrl.activeShop;
           if (shop == null) return const SizedBox.shrink();
-          return ShopOverlay(key: ObjectKey(shop), ctrl: ctrl, shop: shop);
+          return safe(
+              ShopOverlay(key: ObjectKey(shop), ctrl: ctrl, shop: shop));
         },
-        'dex': (context, g) => DexOverlay(ctrl: ctrl),
-        'pc': (context, g) => PcOverlay(ctrl: ctrl),
-        'ending': (context, g) => EndingOverlay(ctrl: ctrl),
-        'hint': (context, g) => TutorialHintOverlay(ctrl: ctrl),
+        'dex': (context, g) => safe(DexOverlay(ctrl: ctrl)),
+        'pc': (context, g) => safe(PcOverlay(ctrl: ctrl)),
+        'ending': (context, g) => safe(EndingOverlay(ctrl: ctrl)),
+        'hint': (context, g) => safe(TutorialHintOverlay(ctrl: ctrl)),
       },
     );
   }
 
+  void _handleBack() {
+    // Voltar = B: no mundo abre a pausa; em menus volta um nível; no título o
+    // próprio TitleScreen pede confirmação para sair.
+    ctrl.input.down(Btn.b);
+    ctrl.input.up(Btn.b);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF071120),
-      body: ListenableBuilder(
-        listenable: ctrl,
-        builder: (context, _) {
-          final gameScreen = ClipRect(
-              child: ColoredBox(color: Colors.black, child: _screen()));
-          final screen = ctrl.inGame
-              ? SizedBox.expand(child: gameScreen)
-              : AspectRatio(aspectRatio: 160 / 144, child: gameScreen);
-          final fixedViewport =
-              ctrl.inGame && ctrl.screenMode != screenModeWide;
-          Widget playArea(Widget child) => fixedViewport
-              ? _IntegerScaledGame(child: child)
-              : Center(child: child);
-          final content = LayoutBuilder(builder: (context, box) {
-            final w = box.maxWidth, h = box.maxHeight;
-            if (!ctrl.touchControls) return playArea(screen);
-            if (w > h) {
-              final side = (w - h * 10 / 9) / 2;
-              final pad = side.clamp(110.0, 220.0);
-              return Row(children: [
-                SizedBox(
-                    width: pad,
-                    child: Center(
-                        child: DPad(input: ctrl.input, size: pad * 0.85))),
+    return BackHandler(
+      onBack: _handleBack,
+      child: Scaffold(
+        backgroundColor: const Color(0xFF071120),
+        body: ListenableBuilder(
+          listenable: ctrl,
+          builder: (context, _) {
+            final gameScreen = ClipRect(
+                child: ColoredBox(color: Colors.black, child: _screen()));
+            final screen = ctrl.inGame
+                ? SizedBox.expand(child: gameScreen)
+                : AspectRatio(aspectRatio: 160 / 144, child: gameScreen);
+            final fixedViewport =
+                ctrl.inGame && ctrl.screenMode != screenModeWide;
+            Widget playArea(Widget child) => fixedViewport
+                ? _IntegerScaledGame(child: child)
+                : Center(child: child);
+            final content = LayoutBuilder(builder: (context, box) {
+              final w = box.maxWidth, h = box.maxHeight;
+              if (!ctrl.touchControls) return playArea(screen);
+              if (w > h) {
+                final side = (w - h * 10 / 9) / 2;
+                final pad = side.clamp(110.0, 220.0);
+                return Row(children: [
+                  SizedBox(
+                      width: pad,
+                      child: SafeArea(
+                        right: false,
+                        child: Center(
+                            child: DPad(input: ctrl.input, size: pad * 0.85)),
+                      )),
+                  Expanded(child: playArea(screen)),
+                  SizedBox(
+                      width: pad,
+                      child: SafeArea(
+                        left: false,
+                        child: Center(
+                            child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ActionButtons(input: ctrl.input, size: pad * 0.85),
+                            const SizedBox(height: 10),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: StartSelect(
+                                  input: ctrl.input,
+                                  height: (pad * 0.13).clamp(16.0, 26.0)),
+                            ),
+                          ],
+                        )),
+                      )),
+                ]);
+              }
+              final deckH = min((h * 0.40).clamp(240.0, 420.0), h * 0.55);
+              return Column(children: [
                 Expanded(child: playArea(screen)),
                 SizedBox(
-                    width: pad,
-                    child: Center(
-                        child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ActionButtons(input: ctrl.input, size: pad * 0.85),
-                        const SizedBox(height: 10),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: StartSelect(
-                              input: ctrl.input,
-                              height: (pad * 0.13).clamp(16.0, 26.0)),
-                        ),
-                      ],
-                    ))),
-              ]);
-            }
-            final deckH = min((h * 0.40).clamp(240.0, 420.0), h * 0.55);
-            return Column(children: [
-              Expanded(child: playArea(screen)),
-              SizedBox(
-                height: deckH,
-                child: _MobileDeckBackground(
-                  child: MobileDeck(input: ctrl.input),
+                  height: deckH,
+                  child: _MobileDeckBackground(
+                    child: MobileDeck(input: ctrl.input),
+                  ),
                 ),
+              ]);
+            });
+            final mode =
+                ctrl.colorMode == 'gb' ? PaletteMode.gb : PaletteMode.gbc;
+            FxLayerController.reduceFlashes = ctrl.reduceFlashes;
+            Haptics.enabled = ctrl.vibration;
+            final baseScaler = MediaQuery.textScalerOf(context);
+            final scaled = MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(baseScaler.scale(ctrl.textScale)),
               ),
-            ]);
-          });
-          final mode =
-              ctrl.colorMode == 'gb' ? PaletteMode.gb : PaletteMode.gbc;
-          FxLayerController.reduceFlashes = ctrl.reduceFlashes;
-          final baseScaler = MediaQuery.textScalerOf(context);
-          final scaled = MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              textScaler: TextScaler.linear(baseScaler.scale(ctrl.textScale)),
-            ),
-            child: content,
-          );
-          return PaletteService.apply(
-            mode,
-            scaled,
-            highContrast: ctrl.highContrast,
-          );
-        },
+              child: content,
+            );
+            return PaletteService.apply(
+              mode,
+              scaled,
+              highContrast: ctrl.highContrast,
+            );
+          },
+        ),
       ),
     );
   }

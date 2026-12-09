@@ -407,6 +407,8 @@ def char_sheet(cap, brim, hair, shirt, pants, skin='#f8c898', shoe='#303030',
 CHARS = {
     'player': dict(cap='#d83c3c', brim='#f4f0e0', hair='#202020', shirt='#d83c3c',
                    pants='#3050a0', shoe='#202020'),
+    'player_f': dict(cap='#f0e0f0', brim='#e07090', hair='#a06030', shirt='#f07898',
+                     pants='#f8f0f0', shoe='#d83c3c'),
     'rival': dict(cap='#3060c0', brim='#f4f0e0', hair='#a06030', shirt='#3a9a4a',
                   pants='#303030', shoe='#202020'),
     'villager': dict(cap=None, brim=None, hair='#7a4a22', shirt='#3a9a4a',
@@ -762,6 +764,19 @@ def key(color='#d8b040'):
     return im
 
 
+def berry(color):
+    im = canvas(16, 16)
+    b = Brush(im)
+    b.poly([(2, 8), (5, 3), (11, 3), (14, 8), (12, 13), (8, 15),
+            (4, 13)], OUTLINE)
+    b.poly([(3, 8), (6, 4), (10, 4), (13, 8), (11, 12), (8, 14),
+            (5, 12)], color)
+    b.rect(5, 5, 6, 6, '#ffffff')
+    b.rect(8, 2, 8, 4, '#408020')
+    b.rect(9, 1, 10, 3, '#408020')
+    return im
+
+
 def item_icon(kind, color):
     if kind == 'ball':
         return ball(color)
@@ -775,6 +790,8 @@ def item_icon(kind, color):
         return revive_icon(color)
     if kind == 'stone':
         return stone(color, '#ffffff', '#00000030')
+    if kind == 'berry':
+        return berry(color)
     if kind == 'tm':
         return tm_icon(color)
     if kind == 'key':
@@ -796,6 +813,18 @@ ITEM_ICONS = {
     'full_heal': ('bottle_cross', '#60c060'),
     'revive': ('revive', '#f0d040'),
     'maxrevive': ('revive', '#f8f060'),
+    'pp_up': ('vial', '#40b0a0'),
+    'repel': ('bottle_cross', '#8040b0'),
+    'super_repel': ('bottle_cross', '#4060c0'),
+    'max_repel': ('bottle_cross', '#c04060'),
+    'item_hm01': ('tm', '#508040'),
+    'item_hm02': ('tm', '#3070e0'),
+    'item_hm03': ('tm', '#a06030'),
+    'item_hm04': ('tm', '#e0c020'),
+    'bicycle': ('key', '#c0c0c8'),
+    'rod': ('key', '#b07040'),
+    'escape_rope': ('key', '#d8b040'),
+    'rare_candy': ('vial', '#e060a0'),
     'ball': ('ball', '#e03030'),
     'ball_great': ('ball', '#3060d0'),
     'ball_ultra': ('ball', '#f0c020'),
@@ -804,6 +833,12 @@ ITEM_ICONS = {
     'water_stone': ('stone', '#3070e0'),
     'leaf_stone': ('stone', '#40a040'),
     'chave_vila': ('key', '#d8b040'),
+    'oran_berry': ('berry', '#3070e0'),
+    'sitrus_berry': ('berry', '#e0b020'),
+    'cheri_berry': ('berry', '#e03030'),
+    'chesto_berry': ('berry', '#8040b0'),
+    'pecha_berry': ('berry', '#e078a0'),
+    'rawst_berry': ('berry', '#40a040'),
 }
 TM_COLORS = ['#c05030', '#e0b020', '#60b8e0', '#a060d0', '#e07840',
              '#6858a8', '#f0e060', '#c88038', '#a060b0', '#8050b8',
@@ -848,7 +883,7 @@ for i, (main, light) in enumerate(BADGE_COLORS):
 
 
 # --------------------------------------------------------------- CENARIOS
-def battle_bg(theme='grass'):
+def battle_bg(theme='grass', height=144):
     themes = {
         'grass': {
             'top': '#fdfae8', 'bot': '#e9f0c8', 'ground': '#e4edc4',
@@ -876,40 +911,53 @@ def battle_bg(theme='grass'):
         },
     }
     p = themes.get(theme, themes['grass'])
-    im = canvas(160, 98)
+    arena = height - 46
+    f = arena / 98.0
+    im = canvas(160, height)
     b = Brush(im)
     top = rgba(p['top'])
     bot = rgba(p['bot'])
-    for y in range(60):
-        t = y / 59.0
+    horizon = max(1, round(60 * f))
+    for y in range(horizon):
+        t = y / max(1, horizon - 1)
         c = tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)) + (255,)
         b.d.line([(0, y), (159, y)], fill=c)
-    b.rect(0, 60, 159, 97, p['ground'])
-    b.ell(-20, 52, 60, 92, p['hills'][0])
-    b.ell(50, 50, 130, 94, p['hills'][1])
-    b.ell(110, 54, 190, 94, p['hills'][2])
-    # plataforma inimiga
-    b.ell(94, 57, 154, 73, p['rim'])
-    b.ell(95, 58, 153, 72, p['plat'])
-    b.ell(100, 60, 148, 69, p['plat2'])
-    # plataforma do jogador
-    b.ell(0, 86, 72, 104, p['rim'])
-    b.ell(1, 87, 71, 101, p['plat'])
-    b.ell(7, 90, 65, 98, p['plat2'])
+    b.rect(0, horizon, 159, height - 1, p['ground'])
+
+    # colinas acompanham o horizonte, sem emenda entre céu e chão
+    hill_top = horizon - round(8 * f)
+    hill_bot = horizon + round(34 * f)
+    b.ell(-20, hill_top, 60, hill_bot, p['hills'][0])
+    b.ell(50, hill_top - round(2 * f), 130, hill_bot, p['hills'][1])
+    b.ell(110, hill_top + round(2 * f), 190, hill_bot, p['hills'][2])
+
+    # plataformas sob os centros dos sprites (34/98 e 64/98 + 32)
+    ey = round(arena * 34 / 98 + 32)
+    py = round(arena * 64 / 98 + 32)
+    b.ell(94, ey - 8, 154, ey + 8, p['rim'])
+    b.ell(95, ey - 7, 153, ey + 7, p['plat'])
+    b.ell(100, ey - 5, 148, ey + 4, p['plat2'])
+    b.ell(0, py - 9, 72, py + 9, p['rim'])
+    b.ell(1, py - 8, 71, py + 6, p['plat'])
+    b.ell(7, py - 5, 65, py + 3, p['plat2'])
+
+    def sy(y):
+        return round(y * f)
+
     for (x, y) in [(12, 76), (30, 70), (58, 80), (130, 78), (150, 84), (84, 86)]:
-        b.px(x, y, p['speck'][0])
-        b.px(x + 1, y, p['speck'][1])
+        b.px(x, sy(y), p['speck'][0])
+        b.px(x + 1, sy(y), p['speck'][1])
     if theme == 'water':
         for y in (64, 72, 80, 88):
-            b.line(6, y, 40, y, p['plat'])
-            b.line(112, y + 4, 150, y + 4, p['plat'])
+            b.line(6, sy(y), 40, sy(y), p['plat'])
+            b.line(112, sy(y + 4), 150, sy(y + 4), p['plat'])
     elif theme == 'cave':
         for x, y in [(22, 66), (46, 82), (118, 70), (140, 90)]:
-            b.line(x, y, x + 3, y + 4, p['rim'])
-            b.line(x + 3, y + 4, x + 6, y + 3, p['rim'])
+            b.line(x, sy(y), x + 3, sy(y + 4), p['rim'])
+            b.line(x + 3, sy(y + 4), x + 6, sy(y + 3), p['rim'])
     elif theme == 'gym':
         for x in range(4, 156, 16):
-            b.line(x, 62, x, 96, p['hills'][1])
+            b.line(x, sy(62), x, sy(96), p['hills'][1])
     return im
 
 
@@ -1156,8 +1204,11 @@ def write_store_assets(icon, logo):
 
 
 for theme in ('grass', 'water', 'cave', 'gym'):
-    battle_bg(theme).save(os.path.join(OUT, f'battle_bg_{theme}.png'))
-battle_bg('grass').save(os.path.join(OUT, 'battle_bg.png'))
+    battle_bg(theme, height=144).save(
+        os.path.join(OUT, f'battle_bg_{theme}.png'))
+    battle_bg(theme, height=224).save(
+        os.path.join(OUT, f'battle_bg_{theme}_tall.png'))
+battle_bg('grass', height=144).save(os.path.join(OUT, 'battle_bg.png'))
 for theme in ('rival', 'leader', 'elite', 'champion', 'default'):
     vs_background(theme).save(os.path.join(OUT, f'vs_bg_{theme}.png'))
 title_bg().save(os.path.join(OUT, 'title_bg.png'))

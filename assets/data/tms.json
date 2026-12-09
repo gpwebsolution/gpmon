@@ -54,6 +54,30 @@
       "id": "tm11",
       "move": "golpe_marcial",
       "item": "item_tm11"
+    },
+    {
+      "id": "hm01",
+      "move": "corte",
+      "item": "item_hm01",
+      "hm": true
+    },
+    {
+      "id": "hm02",
+      "move": "surf",
+      "item": "item_hm02",
+      "hm": true
+    },
+    {
+      "id": "hm03",
+      "move": "forca",
+      "item": "item_hm03",
+      "hm": true
+    },
+    {
+      "id": "hm04",
+      "move": "flash",
+      "item": "item_hm04",
+      "hm": true
     }
   ]
 }

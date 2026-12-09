@@ -1,25 +1,41 @@
 # STATUS — GPMON
 
 **Versão:** 1.0.0+1
-**Testes reais:** 388 verdes (`flutter test`), `flutter analyze` limpo.
-**Fase atual:** F31 — Batalha responsiva (P0).
-**Tarefa atual:** F31-T3 — quadro lógico adaptativo e fundos tall/wide.
+**Testes reais:** 558 verdes (`flutter test --concurrency=1`),
+`flutter analyze` limpo.
+**Fase atual:** F34 — Conteúdo e progressão (P1/P2). F33 fechada (T8 opcional
+adiado por D4); F34-T1, F34-T2 e F34-T3 concluídas.
+**Tarefa atual:** F34-T4 — expansão em fatias (espécies, golpes, treinadores,
+mapas, itens escondidos, NPCs, missões, Loja da Liga, Centro de Troca).
 
-**PARADO EM:** F31-T3 — próximo passo exato: tornar o quadro lógico adaptativo
-(altura 144–224 via `BattleLayout`), gerar fundos tall/wide em
-`tools/generate_assets.py`, ancorar menu/diálogo embaixo em largura total e
-remover o corte do `cover`. Validar com a matriz de batalha e goldens.
+**PARADO EM:** F34-T3 concluída (golpes de campo e itens de mundo).
+Próximo passo exato: iniciar F34-T4 pela expansão de espécies/golpes e mapas em
+fatias, mantendo os testes de conteúdo existentes (`Data.load` valida
+aprendizados, evoluções, TMs e animações de golpes).
 
 ## Últimas 5 entregas (mais recentes primeiro)
 
-1. F31-T2: `battle_overlay.dart` 399 linhas + 9 partes <400; `BattleLayout`;
-   wrapper de `setState` e handler de input estável.
-2. F31-T1: matriz de batalha 15 casos (3 tamanhos × 2 escalas × 2 idiomas +
-   treinador/líder); limite de escala de texto e FittedBox nos golpes.
-3. F30-T5: goldens de todos os 22 mapas em 393×524 (`test/goldens/maps/`).
-4. F30-T4: auditoria de warps/spawn/chão em `test/map_warps_test.dart`.
-5. F30-T3: opção TELA PADRÃO/AMPLA; janela 160x144 com escala inteira/bezel.
-6. F30-T1/T2: câmera corrigida (setter real) + viewport determinística.
+1. F34-T3: golpes de campo Corte/Surf/Força/Flash (`FieldMoves`, flags de
+   história com fallback), Bicicleta (passo duplo), Vara (pesca com A na água),
+   Corda de Fuga e Doce Raro (nível/golpe/evolução) na mochila, HMs
+   reutilizáveis (não consumidas), 4 golpes + animações e ícones
+   (`test/field_moves_test.dart`).
+2. F34-T2: encontros FireRed-like — 11 tabelas de 12 slots com pesos
+   20/20/10/10/10/10/5/5/4/4/1/1, faixas de nível, métodos
+   grama/caverna/surf/pesca (`EncounterMethod`, `cave/surf/fishingEncounterId`)
+   e Repelente/Super/Máximo com 100/200/250 passos que bloqueiam selvagens
+   abaixo do líder e persistem no save (`test/encounters_firered_test.dart`).
+3. F34-T1: intro do professor após NOVO JOGO, gênero MENINO/MENINA, teclado em
+   grade 6×5 (ABC/abc/símbolos) com limite de 7 para jogador/rival, gênero no
+   save e sprite `player_f` no mundo/Surf (`test/name_entry_test.dart`,
+   `test/new_game_intro_test.dart`).
+4. F33 UX FireRed: mochila por bolsos (ITENS/ESFERAS/MÁQUINAS/CHAVE, troca com
+   esquerda/direita), ficha do treinador (nome/ID/tempo/GPDex/insígnias/Hall) e
+   evolução por pedra fora da batalha (Braseiro/Folhaço/Marulho via
+   `EvolutionLogic`), com cries por linhagem ajustados para ramificação
+   (`test/pause_bag_card_test.dart`, `test/stone_evolution_test.dart`).
+5. F33-T6: fuga por velocidade/tentativas e EXP (participantes dividem;
+   treinador ×1,5), com cobertura Gen 3 (`test/escape_exp_gen3_test.dart`).
 
 ## Regras rápidas
 
@@ -28,3 +44,5 @@ remover o corte do `cover`. Validar com a matriz de batalha e goldens.
   marcar `[x] V` no ROADMAP → atualizar este STATUS.
 - Se o contexto acabar: deixe a base verde e escreva a linha PARADO EM aqui.
 - Não ler arquivos > 400 linhas inteiros; usar `grep -n`/`sed -n`.
+- Decisões D1=B e D3=Gen 3 registradas; implementação só na F33.
+- Goldens de batalha gerados em `test/goldens/battle/` (3 tamanhos).

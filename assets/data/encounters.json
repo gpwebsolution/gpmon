@@ -1,401 +1,140 @@
 {
+  "comments": "Layout FireRed-like: 12 slots com pesos 20/20/10/10/10/10/5/5/4/4/1/1 (soma 100).",
   "encounters": {
     "route1": {
       "rate": 41,
       "slots": [
-        {
-          "species": "folhinha",
-          "min": 3,
-          "max": 4,
-          "weight": 51
-        },
-        {
-          "species": "folhinha",
-          "min": 4,
-          "max": 5,
-          "weight": 51
-        },
-        {
-          "species": "gotinha",
-          "min": 3,
-          "max": 4,
-          "weight": 39
-        },
-        {
-          "species": "gotinha",
-          "min": 4,
-          "max": 5,
-          "weight": 25
-        },
-        {
-          "species": "brasito",
-          "min": 3,
-          "max": 4,
-          "weight": 25
-        },
-        {
-          "species": "folhinha",
-          "min": 5,
-          "max": 5,
-          "weight": 25
-        },
-        {
-          "species": "gotinha",
-          "min": 5,
-          "max": 5,
-          "weight": 13
-        },
-        {
-          "species": "brasito",
-          "min": 4,
-          "max": 5,
-          "weight": 13
-        },
-        {
-          "species": "brasito",
-          "min": 5,
-          "max": 5,
-          "weight": 11
-        },
-        {
-          "species": "folhinha",
-          "min": 5,
-          "max": 5,
-          "weight": 3
-        },
-        {
-          "species": "larvinha",
-          "min": 3,
-          "max": 4,
-          "weight": 12
-        },
-        {
-          "species": "mentinho",
-          "min": 3,
-          "max": 5,
-          "weight": 8
-        },
-        {
-          "species": "brigolino",
-          "min": 4,
-          "max": 5,
-          "weight": 8
-        },
-        {
-          "species": "folhaco",
-          "min": 3,
-          "max": 5,
-          "weight": 8
-        }
+        { "species": "folhinha", "min": 3, "max": 4, "weight": 20 },
+        { "species": "gotinha", "min": 3, "max": 4, "weight": 20 },
+        { "species": "brasito", "min": 3, "max": 4, "weight": 10 },
+        { "species": "larvinha", "min": 3, "max": 4, "weight": 10 },
+        { "species": "mentinho", "min": 3, "max": 4, "weight": 10 },
+        { "species": "brigolino", "min": 3, "max": 4, "weight": 10 },
+        { "species": "toxinho", "min": 3, "max": 5, "weight": 5 },
+        { "species": "fumacinha", "min": 3, "max": 5, "weight": 5 },
+        { "species": "folhaco", "min": 4, "max": 5, "weight": 4 },
+        { "species": "brasito", "min": 5, "max": 5, "weight": 4 },
+        { "species": "folhinha", "min": 5, "max": 5, "weight": 1 },
+        { "species": "larvinha", "min": 5, "max": 5, "weight": 1 }
       ]
     },
     "route2": {
       "rate": 43,
       "slots": [
-        {
-          "species": "faisca",
-          "min": 5,
-          "max": 7,
-          "weight": 35
-        },
-        {
-          "species": "pipiu",
-          "min": 5,
-          "max": 7,
-          "weight": 35
-        },
-        {
-          "species": "pedrita",
-          "min": 5,
-          "max": 7,
-          "weight": 28
-        },
-        {
-          "species": "floco",
-          "min": 5,
-          "max": 8,
-          "weight": 22
-        },
-        {
-          "species": "folhinha",
-          "min": 6,
-          "max": 8,
-          "weight": 18
-        },
-        {
-          "species": "gotinha",
-          "min": 6,
-          "max": 8,
-          "weight": 18
-        },
-        {
-          "species": "brasito",
-          "min": 6,
-          "max": 8,
-          "weight": 14
-        },
-        {
-          "species": "faisca",
-          "min": 7,
-          "max": 8,
-          "weight": 10
-        },
-        {
-          "species": "toxinho",
-          "min": 5,
-          "max": 7,
-          "weight": 12
-        },
-        {
-          "species": "fumacinha",
-          "min": 5,
-          "max": 7,
-          "weight": 8
-        },
-        {
-          "species": "seixinho",
-          "min": 6,
-          "max": 8,
-          "weight": 8
-        },
-        {
-          "species": "chispa",
-          "min": 5,
-          "max": 8,
-          "weight": 8
-        },
-        {
-          "species": "braseiro",
-          "min": 6,
-          "max": 8,
-          "weight": 8
-        }
+        { "species": "faisca", "min": 5, "max": 7, "weight": 20 },
+        { "species": "pipiu", "min": 5, "max": 7, "weight": 20 },
+        { "species": "pedrita", "min": 5, "max": 7, "weight": 10 },
+        { "species": "floco", "min": 5, "max": 8, "weight": 10 },
+        { "species": "folhinha", "min": 6, "max": 8, "weight": 10 },
+        { "species": "gotinha", "min": 6, "max": 8, "weight": 10 },
+        { "species": "brasito", "min": 6, "max": 8, "weight": 5 },
+        { "species": "toxinho", "min": 5, "max": 7, "weight": 5 },
+        { "species": "fumacinha", "min": 5, "max": 7, "weight": 4 },
+        { "species": "seixinho", "min": 6, "max": 8, "weight": 4 },
+        { "species": "chispa", "min": 5, "max": 8, "weight": 1 },
+        { "species": "braseiro", "min": 6, "max": 8, "weight": 1 }
       ]
     },
     "route3": {
       "rate": 45,
       "slots": [
-        {
-          "species": "gotinha",
-          "min": 9,
-          "max": 11,
-          "weight": 30
-        },
-        {
-          "species": "faisca",
-          "min": 9,
-          "max": 11,
-          "weight": 30
-        },
-        {
-          "species": "pipiu",
-          "min": 9,
-          "max": 11,
-          "weight": 28
-        },
-        {
-          "species": "floco",
-          "min": 10,
-          "max": 12,
-          "weight": 22
-        },
-        {
-          "species": "folhinha",
-          "min": 10,
-          "max": 12,
-          "weight": 16
-        },
-        {
-          "species": "brasito",
-          "min": 10,
-          "max": 12,
-          "weight": 16
-        },
-        {
-          "species": "areinha",
-          "min": 9,
-          "max": 11,
-          "weight": 12
-        },
-        {
-          "species": "nevinha",
-          "min": 9,
-          "max": 12,
-          "weight": 8
-        },
-        {
-          "species": "brisinha",
-          "min": 9,
-          "max": 12,
-          "weight": 8
-        }
-      ]
-    },
-    "rare_route3": {
-      "rate": 11,
-      "requiresFlag": "champion",
-      "requiresBadges": 2,
-      "slots": [
-        {
-          "species": "marezao",
-          "min": 22,
-          "max": 25,
-          "weight": 24
-        },
-        {
-          "species": "geada",
-          "min": 22,
-          "max": 25,
-          "weight": 24
-        },
-        {
-          "species": "trovoso",
-          "min": 22,
-          "max": 25,
-          "weight": 20
-        },
-        {
-          "species": "gavio",
-          "min": 22,
-          "max": 25,
-          "weight": 20
-        },
-        {
-          "species": "chamarao",
-          "min": 22,
-          "max": 25,
-          "weight": 18
-        },
-        {
-          "species": "florestao",
-          "min": 22,
-          "max": 25,
-          "weight": 18
-        },
-        {
-          "species": "rochedo",
-          "min": 22,
-          "max": 25,
-          "weight": 16
-        },
-        {
-          "species": "vulcarao",
-          "min": 26,
-          "max": 30,
-          "weight": 5
-        },
-        {
-          "species": "abissal",
-          "min": 26,
-          "max": 30,
-          "weight": 5
-        },
-        {
-          "species": "selval",
-          "min": 26,
-          "max": 30,
-          "weight": 5
-        },
-        {
-          "species": "granito",
-          "min": 22,
-          "max": 25,
-          "weight": 5
-        },
-        {
-          "species": "dunazor",
-          "min": 22,
-          "max": 25,
-          "weight": 5
-        },
-        {
-          "species": "glacial",
-          "min": 22,
-          "max": 25,
-          "weight": 5
-        }
+        { "species": "gotinha", "min": 9, "max": 11, "weight": 20 },
+        { "species": "faisca", "min": 9, "max": 11, "weight": 20 },
+        { "species": "pipiu", "min": 9, "max": 11, "weight": 10 },
+        { "species": "floco", "min": 10, "max": 12, "weight": 10 },
+        { "species": "folhinha", "min": 10, "max": 12, "weight": 10 },
+        { "species": "brasito", "min": 10, "max": 12, "weight": 10 },
+        { "species": "areinha", "min": 9, "max": 11, "weight": 5 },
+        { "species": "nevinha", "min": 9, "max": 12, "weight": 5 },
+        { "species": "brisinha", "min": 9, "max": 12, "weight": 4 },
+        { "species": "seixinho", "min": 10, "max": 12, "weight": 4 },
+        { "species": "mentinho", "min": 11, "max": 12, "weight": 1 },
+        { "species": "larvinha", "min": 11, "max": 12, "weight": 1 }
       ]
     },
     "sea_route": {
       "rate": 40,
       "slots": [
-        {
-          "species": "gotinha",
-          "min": 12,
-          "max": 14,
-          "weight": 30
-        },
-        {
-          "species": "pipiu",
-          "min": 12,
-          "max": 14,
-          "weight": 28
-        },
-        {
-          "species": "floco",
-          "min": 12,
-          "max": 15,
-          "weight": 24
-        },
-        {
-          "species": "marezao",
-          "min": 14,
-          "max": 15,
-          "weight": 12
-        },
-        {
-          "species": "gotinha",
-          "min": 14,
-          "max": 15,
-          "weight": 10
-        },
-        {
-          "species": "marulho",
-          "min": 12,
-          "max": 15,
-          "weight": 12
-        }
+        { "species": "gotinha", "min": 12, "max": 14, "weight": 20 },
+        { "species": "pipiu", "min": 12, "max": 14, "weight": 20 },
+        { "species": "floco", "min": 12, "max": 15, "weight": 10 },
+        { "species": "marezao", "min": 14, "max": 15, "weight": 10 },
+        { "species": "marulho", "min": 12, "max": 15, "weight": 10 },
+        { "species": "gotinha", "min": 14, "max": 15, "weight": 10 },
+        { "species": "abissal", "min": 14, "max": 15, "weight": 5 },
+        { "species": "glacial", "min": 13, "max": 15, "weight": 5 },
+        { "species": "nevinha", "min": 13, "max": 15, "weight": 4 },
+        { "species": "pipiu", "min": 14, "max": 15, "weight": 4 },
+        { "species": "marezao", "min": 15, "max": 15, "weight": 1 },
+        { "species": "abissal", "min": 15, "max": 15, "weight": 1 }
       ]
     },
     "cave1": {
       "rate": 38,
       "slots": [
-        {
-          "species": "pedrita",
-          "min": 12,
-          "max": 15,
-          "weight": 32
-        },
-        {
-          "species": "floco",
-          "min": 12,
-          "max": 15,
-          "weight": 28
-        },
-        {
-          "species": "geada",
-          "min": 14,
-          "max": 16,
-          "weight": 16
-        },
-        {
-          "species": "pedrita",
-          "min": 15,
-          "max": 16,
-          "weight": 12
-        },
-        {
-          "species": "pedregulho",
-          "min": 12,
-          "max": 16,
-          "weight": 12
-        },
-        {
-          "species": "fumacinha",
-          "min": 12,
-          "max": 15,
-          "weight": 8
-        }
+        { "species": "pedrita", "min": 12, "max": 15, "weight": 20 },
+        { "species": "floco", "min": 12, "max": 15, "weight": 20 },
+        { "species": "geada", "min": 14, "max": 16, "weight": 10 },
+        { "species": "pedregulho", "min": 12, "max": 16, "weight": 10 },
+        { "species": "fumacinha", "min": 12, "max": 15, "weight": 10 },
+        { "species": "seixinho", "min": 13, "max": 16, "weight": 10 },
+        { "species": "toxinho", "min": 12, "max": 15, "weight": 5 },
+        { "species": "nevinha", "min": 13, "max": 16, "weight": 5 },
+        { "species": "areinha", "min": 13, "max": 16, "weight": 4 },
+        { "species": "assombro", "min": 14, "max": 16, "weight": 4 },
+        { "species": "pedrita", "min": 15, "max": 16, "weight": 1 },
+        { "species": "geada", "min": 16, "max": 16, "weight": 1 }
+      ]
+    },
+    "surf_route2": {
+      "rate": 40,
+      "slots": [
+        { "species": "gotinha", "min": 5, "max": 7, "weight": 20 },
+        { "species": "pipiu", "min": 5, "max": 7, "weight": 20 },
+        { "species": "floco", "min": 5, "max": 8, "weight": 10 },
+        { "species": "marulho", "min": 5, "max": 7, "weight": 10 },
+        { "species": "gotinha", "min": 6, "max": 8, "weight": 10 },
+        { "species": "pipiu", "min": 6, "max": 8, "weight": 10 },
+        { "species": "floco", "min": 7, "max": 8, "weight": 5 },
+        { "species": "marulho", "min": 6, "max": 8, "weight": 5 },
+        { "species": "marezao", "min": 7, "max": 8, "weight": 4 },
+        { "species": "gotinha", "min": 7, "max": 8, "weight": 4 },
+        { "species": "pipiu", "min": 8, "max": 8, "weight": 1 },
+        { "species": "floco", "min": 8, "max": 8, "weight": 1 }
+      ]
+    },
+    "surf_route3": {
+      "rate": 42,
+      "slots": [
+        { "species": "gotinha", "min": 9, "max": 11, "weight": 20 },
+        { "species": "pipiu", "min": 9, "max": 11, "weight": 20 },
+        { "species": "floco", "min": 10, "max": 12, "weight": 10 },
+        { "species": "marulho", "min": 9, "max": 11, "weight": 10 },
+        { "species": "gotinha", "min": 10, "max": 12, "weight": 10 },
+        { "species": "pipiu", "min": 10, "max": 12, "weight": 10 },
+        { "species": "marezao", "min": 11, "max": 12, "weight": 5 },
+        { "species": "marulho", "min": 10, "max": 12, "weight": 5 },
+        { "species": "floco", "min": 11, "max": 12, "weight": 4 },
+        { "species": "abissal", "min": 11, "max": 12, "weight": 4 },
+        { "species": "marezao", "min": 12, "max": 12, "weight": 1 },
+        { "species": "abissal", "min": 12, "max": 12, "weight": 1 }
+      ]
+    },
+    "fish_sea": {
+      "rate": 40,
+      "slots": [
+        { "species": "gotinha", "min": 5, "max": 10, "weight": 20 },
+        { "species": "pipiu", "min": 5, "max": 10, "weight": 20 },
+        { "species": "floco", "min": 8, "max": 12, "weight": 10 },
+        { "species": "marulho", "min": 8, "max": 12, "weight": 10 },
+        { "species": "gotinha", "min": 10, "max": 15, "weight": 10 },
+        { "species": "pipiu", "min": 10, "max": 15, "weight": 10 },
+        { "species": "marezao", "min": 12, "max": 18, "weight": 5 },
+        { "species": "abissal", "min": 12, "max": 18, "weight": 5 },
+        { "species": "glacial", "min": 14, "max": 20, "weight": 4 },
+        { "species": "marulho", "min": 14, "max": 20, "weight": 4 },
+        { "species": "marezao", "min": 18, "max": 20, "weight": 1 },
+        { "species": "abissal", "min": 18, "max": 20, "weight": 1 }
       ]
     },
     "rare_route1": {
@@ -403,84 +142,18 @@
       "requiresFlag": "champion",
       "requiresBadges": 2,
       "slots": [
-        {
-          "species": "chamarao",
-          "min": 16,
-          "max": 19,
-          "weight": 30
-        },
-        {
-          "species": "marezao",
-          "min": 16,
-          "max": 19,
-          "weight": 30
-        },
-        {
-          "species": "florestao",
-          "min": 16,
-          "max": 19,
-          "weight": 30
-        },
-        {
-          "species": "trovoso",
-          "min": 16,
-          "max": 19,
-          "weight": 20
-        },
-        {
-          "species": "rochedo",
-          "min": 16,
-          "max": 19,
-          "weight": 20
-        },
-        {
-          "species": "gavio",
-          "min": 16,
-          "max": 19,
-          "weight": 20
-        },
-        {
-          "species": "geada",
-          "min": 16,
-          "max": 19,
-          "weight": 20
-        },
-        {
-          "species": "vulcarao",
-          "min": 20,
-          "max": 23,
-          "weight": 4
-        },
-        {
-          "species": "abissal",
-          "min": 20,
-          "max": 23,
-          "weight": 4
-        },
-        {
-          "species": "selval",
-          "min": 20,
-          "max": 23,
-          "weight": 4
-        },
-        {
-          "species": "besouroso",
-          "min": 16,
-          "max": 19,
-          "weight": 6
-        },
-        {
-          "species": "oraculo",
-          "min": 16,
-          "max": 19,
-          "weight": 6
-        },
-        {
-          "species": "espectro",
-          "min": 16,
-          "max": 19,
-          "weight": 6
-        }
+        { "species": "chamarao", "min": 16, "max": 19, "weight": 20 },
+        { "species": "marezao", "min": 16, "max": 19, "weight": 20 },
+        { "species": "florestao", "min": 16, "max": 19, "weight": 10 },
+        { "species": "trovoso", "min": 16, "max": 19, "weight": 10 },
+        { "species": "rochedo", "min": 16, "max": 19, "weight": 10 },
+        { "species": "gavio", "min": 16, "max": 19, "weight": 10 },
+        { "species": "geada", "min": 16, "max": 19, "weight": 5 },
+        { "species": "vulcarao", "min": 20, "max": 23, "weight": 5 },
+        { "species": "abissal", "min": 20, "max": 23, "weight": 4 },
+        { "species": "selval", "min": 20, "max": 23, "weight": 4 },
+        { "species": "besouroso", "min": 16, "max": 19, "weight": 1 },
+        { "species": "oraculo", "min": 16, "max": 19, "weight": 1 }
       ]
     },
     "rare_route2": {
@@ -488,96 +161,37 @@
       "requiresFlag": "champion",
       "requiresBadges": 2,
       "slots": [
-        {
-          "species": "trovoso",
-          "min": 20,
-          "max": 23,
-          "weight": 25
-        },
-        {
-          "species": "rochedo",
-          "min": 20,
-          "max": 23,
-          "weight": 25
-        },
-        {
-          "species": "gavio",
-          "min": 20,
-          "max": 23,
-          "weight": 25
-        },
-        {
-          "species": "geada",
-          "min": 20,
-          "max": 23,
-          "weight": 25
-        },
-        {
-          "species": "vulcarao",
-          "min": 26,
-          "max": 30,
-          "weight": 8
-        },
-        {
-          "species": "abissal",
-          "min": 26,
-          "max": 30,
-          "weight": 8
-        },
-        {
-          "species": "selval",
-          "min": 26,
-          "max": 30,
-          "weight": 8
-        },
-        {
-          "species": "tempestral",
-          "min": 26,
-          "max": 30,
-          "weight": 8
-        },
-        {
-          "species": "colosso",
-          "min": 26,
-          "max": 30,
-          "weight": 8
-        },
-        {
-          "species": "ventor",
-          "min": 26,
-          "max": 30,
-          "weight": 8
-        },
-        {
-          "species": "avalanche",
-          "min": 26,
-          "max": 30,
-          "weight": 8
-        },
-        {
-          "species": "dracoluz",
-          "min": 30,
-          "max": 32,
-          "weight": 1
-        },
-        {
-          "species": "campeao",
-          "min": 20,
-          "max": 23,
-          "weight": 6
-        },
-        {
-          "species": "venenarca",
-          "min": 20,
-          "max": 23,
-          "weight": 6
-        },
-        {
-          "species": "vendaval",
-          "min": 20,
-          "max": 23,
-          "weight": 6
-        }
+        { "species": "trovoso", "min": 20, "max": 23, "weight": 20 },
+        { "species": "rochedo", "min": 20, "max": 23, "weight": 20 },
+        { "species": "gavio", "min": 20, "max": 23, "weight": 10 },
+        { "species": "geada", "min": 20, "max": 23, "weight": 10 },
+        { "species": "vulcarao", "min": 26, "max": 30, "weight": 10 },
+        { "species": "abissal", "min": 26, "max": 30, "weight": 10 },
+        { "species": "selval", "min": 26, "max": 30, "weight": 5 },
+        { "species": "tempestral", "min": 26, "max": 30, "weight": 5 },
+        { "species": "colosso", "min": 26, "max": 30, "weight": 4 },
+        { "species": "ventor", "min": 26, "max": 30, "weight": 4 },
+        { "species": "dracoluz", "min": 30, "max": 32, "weight": 1 },
+        { "species": "avalanche", "min": 26, "max": 30, "weight": 1 }
+      ]
+    },
+    "rare_route3": {
+      "rate": 11,
+      "requiresFlag": "champion",
+      "requiresBadges": 2,
+      "slots": [
+        { "species": "marezao", "min": 22, "max": 25, "weight": 20 },
+        { "species": "geada", "min": 22, "max": 25, "weight": 20 },
+        { "species": "trovoso", "min": 22, "max": 25, "weight": 10 },
+        { "species": "gavio", "min": 22, "max": 25, "weight": 10 },
+        { "species": "chamarao", "min": 22, "max": 25, "weight": 10 },
+        { "species": "florestao", "min": 22, "max": 25, "weight": 10 },
+        { "species": "rochedo", "min": 22, "max": 25, "weight": 5 },
+        { "species": "vulcarao", "min": 26, "max": 30, "weight": 5 },
+        { "species": "abissal", "min": 26, "max": 30, "weight": 4 },
+        { "species": "selval", "min": 26, "max": 30, "weight": 4 },
+        { "species": "granito", "min": 22, "max": 25, "weight": 1 },
+        { "species": "dunazor", "min": 22, "max": 25, "weight": 1 }
       ]
     }
   }

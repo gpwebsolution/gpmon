@@ -105,7 +105,7 @@ def add_sprite(name, image_key, x, y, w, h, frames=1, fps=12):
 class Packer:
     """Empacota imagens em linhas dentro de um sheet de largura fixa."""
 
-    def __init__(self, width, margin=0):
+    def __init__(self, width, margin=1):
         self.width = width
         self.margin = margin
         self.x = margin
@@ -1331,6 +1331,8 @@ def gen_world_anim():
 WORLD_CHARS = {
     'player': dict(cap='#d83c3c', brim='#f4f0e0', hair='#202020',
                    shirt='#d83c3c', pants='#3050a0'),
+    'player_f': dict(cap='#f0e0f0', brim='#e07090', hair='#a06030',
+                     shirt='#f07898', pants='#f8f0f0'),
     'rival': dict(cap='#3060c0', brim='#f4f0e0', hair='#a06030',
                   shirt='#3a9a4a', pants='#303030'),
     'villager': dict(cap=None, brim=None, hair='#7a4a22', shirt='#3a9a4a',
@@ -1384,17 +1386,22 @@ def world_char_frame(dr, pose, p):
     bob = 0 if pose == 0 else 1
     top = 1 + bob
 
-    # pernas: idle / passo A / passo B (espelhado depois)
+    # pernas: idle / passo A / passo B (pose própria, sem espelhar o rosto)
     if pose == 0:
         b.rect(5, 12, 6, 15, pants)
         b.rect(8, 12, 9, 15, pants)
         b.rect(5, 15, 6, 15, shoe)
         b.rect(8, 15, 9, 15, shoe)
-    else:
+    elif pose == 1:
         b.rect(4, 12, 5, 14, pants)
         b.rect(9, 12, 10, 15, pants)
         b.rect(4, 14, 5, 14, shoe)
         b.rect(9, 15, 10, 15, shoe)
+    else:
+        b.rect(5, 12, 6, 15, pants)
+        b.rect(10, 12, 11, 14, pants)
+        b.rect(5, 15, 6, 15, shoe)
+        b.rect(10, 14, 11, 14, shoe)
 
     b.rect(4, 8 + bob, 11, 12 + bob, shirt)
     b.rect(3, 9 + bob, 4, 12 + bob, shirt)
@@ -1514,7 +1521,7 @@ def gen_world_chars():
         for dr in ('down', 'up', 'left', 'right'):
             idle = world_char_frame(dr, 0, pal)
             step_a = world_char_frame(dr, 1, pal)
-            step_b = mirror(step_a)
+            step_b = world_char_frame(dr, 2, pal)
             frames.extend([idle, step_a, step_b])
         sheet = canvas(16 * 12, 16)
         for i, fr in enumerate(frames):

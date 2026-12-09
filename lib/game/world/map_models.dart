@@ -136,6 +136,9 @@ class MapDef {
   final int encounterRate;
   final String? encounterId;
   final String? rareEncounterId;
+  final String? caveEncounterId;
+  final String? surfEncounterId;
+  final String? fishingEncounterId;
   final String bgm;
 
   /// Contexto visual da batalha: grass, water, cave ou gym.
@@ -164,6 +167,9 @@ class MapDef {
     this.encounterRate = 0,
     this.encounterId,
     this.rareEncounterId,
+    this.caveEncounterId,
+    this.surfEncounterId,
+    this.fishingEncounterId,
     this.bgm = 'bgm_world',
     this.battleBg = 'grass',
     this.properties = const {},

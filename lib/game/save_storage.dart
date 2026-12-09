@@ -10,6 +10,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 abstract class SaveStorage {
   Future<String?> read(String key);
+
+  /// Conteúdo do backup (`.bak`), usado quando o principal está ausente ou
+  /// corrompido. Armazenamentos sem backup retornam `null`.
+  Future<String?> readBackup(String key) async => null;
+
   Future<void> write(String key, String data);
   Future<void> delete(String key);
   Future<List<String>> keys();
@@ -24,6 +29,9 @@ class SharedPreferencesSaveStorage implements SaveStorage {
     final p = await SharedPreferences.getInstance();
     return p.getString('$_prefix$key');
   }
+
+  @override
+  Future<String?> readBackup(String key) async => null;
 
   @override
   Future<void> write(String key, String data) async {
@@ -50,15 +58,26 @@ class SharedPreferencesSaveStorage implements SaveStorage {
 /// Armazenamento em memória para testes puros.
 class MemorySaveStorage implements SaveStorage {
   final Map<String, String> _data = {};
+  final Map<String, String> _backup = {};
 
   @override
-  Future<String?> read(String key) async => _data[key];
+  Future<String?> read(String key) async => _data[key] ?? _backup[key];
 
   @override
-  Future<void> write(String key, String data) async => _data[key] = data;
+  Future<String?> readBackup(String key) async => _backup[key];
 
   @override
-  Future<void> delete(String key) async => _data.remove(key);
+  Future<void> write(String key, String data) async {
+    final previous = _data[key];
+    if (previous != null) _backup[key] = previous;
+    _data[key] = data;
+  }
+
+  @override
+  Future<void> delete(String key) async {
+    _data.remove(key);
+    _backup.remove(key);
+  }
 
   @override
   Future<List<String>> keys() async => _data.keys.toList();
@@ -78,25 +97,42 @@ class FileSaveStorage implements SaveStorage {
 
   File _file(String key) => File('${directory.path}/$key.json');
   File _temp(String key) => File('${directory.path}/$key.tmp');
+  File _backupFile(String key) => File('${directory.path}/$key.bak');
 
   @override
   Future<String?> read(String key) async {
     final f = _file(key);
-    if (!await f.exists()) return null;
-    return f.readAsString();
+    if (await f.exists()) return f.readAsString();
+    final bak = _backupFile(key);
+    if (await bak.exists()) return bak.readAsString();
+    return null;
+  }
+
+  @override
+  Future<String?> readBackup(String key) async {
+    final bak = _backupFile(key);
+    if (!await bak.exists()) return null;
+    return bak.readAsString();
   }
 
   @override
   Future<void> write(String key, String data) async {
     final tmp = _temp(key);
     await tmp.writeAsString(data, flush: true);
-    await tmp.rename(_file(key).path);
+    final target = _file(key);
+    // Preserva a versão anterior antes de substituir o arquivo principal.
+    if (await target.exists()) {
+      await target.copy(_backupFile(key).path);
+    }
+    await tmp.rename(target.path);
   }
 
   @override
   Future<void> delete(String key) async {
     final f = _file(key);
     if (await f.exists()) await f.delete();
+    final bak = _backupFile(key);
+    if (await bak.exists()) await bak.delete();
   }
 
   @override

@@ -2659,7 +2659,13 @@
       "weight": 6.0,
       "category": "Folhagem",
       "description": "Enrola-se em folhas mornas; sua seiva tem cheiro de terra molhada.",
-      "evolutions": [],
+      "evolutions": [
+        {
+          "method": "stone",
+          "to": "selval",
+          "item": "leaf_stone"
+        }
+      ],
       "learnset": [
         {
           "level": 1,
@@ -2713,7 +2719,13 @@
       "weight": 10.0,
       "category": "Braseiro",
       "description": "Carrega uma pequena fornalha no peito; dorme sobre cinzas quentes.",
-      "evolutions": [],
+      "evolutions": [
+        {
+          "method": "stone",
+          "to": "vulcarao",
+          "item": "fire_stone"
+        }
+      ],
       "learnset": [
         {
           "level": 1,
@@ -2767,7 +2779,13 @@
       "weight": 12.0,
       "category": "Marulho",
       "description": "Imita o som das ondas para chamar companheiros nas noites de chuva.",
-      "evolutions": [],
+      "evolutions": [
+        {
+          "method": "stone",
+          "to": "abissal",
+          "item": "water_stone"
+        }
+      ],
       "learnset": [
         {
           "level": 1,

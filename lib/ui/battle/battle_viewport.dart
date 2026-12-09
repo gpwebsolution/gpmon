@@ -8,6 +8,7 @@ import '../../game/world/weather.dart';
 import '../fx/frame_clock.dart';
 import '../gb.dart';
 import 'battle_climate.dart';
+import 'battle_layout.dart';
 
 const Map<String, String> _battleBgAssets = {
   'grass': 'assets/images/battle_bg_grass.png',
@@ -16,10 +17,21 @@ const Map<String, String> _battleBgAssets = {
   'gym': 'assets/images/battle_bg_gym.png',
 };
 
+const Map<String, String> _battleBgTallAssets = {
+  'grass': 'assets/images/battle_bg_grass_tall.png',
+  'water': 'assets/images/battle_bg_water_tall.png',
+  'cave': 'assets/images/battle_bg_cave_tall.png',
+  'gym': 'assets/images/battle_bg_gym_tall.png',
+};
+
 /// Caminho do fundo de batalha para um contexto (`grass`, `water`, `cave`,
 /// `gym`), com fallback para grama.
 String battleBgAsset(String key) =>
     _battleBgAssets[key] ?? _battleBgAssets['grass']!;
+
+/// Fundo de batalha alto (160×224) usado quando a arena cresce em retrato.
+String battleBgTallAsset(String key) =>
+    _battleBgTallAssets[key] ?? _battleBgTallAssets['grass']!;
 
 const Map<String, String> _vsBackdropAssets = {
   'rival': 'assets/images/vs_bg_rival.png',
@@ -49,23 +61,20 @@ String trainerVsLabel(String sprite) {
   return 'TREINADOR';
 }
 
-/// Separa o frame lógico 160×144 do viewport real da batalha.
+/// Desenha a batalha dentro de um quadro lógico adaptativo (160×144–224).
 ///
-/// No modo [immersive] a cena 160×144 é escalada por [FittedBox] (com pixels
-/// nítidos) e o fundo do contexto cobre toda a área restante em retrato e
-/// paisagem, com uma moldura/parallax leve. Fora do modo imersivo o
-/// comportamento é idêntico ao antigo [GbScaled].
+/// O fundo, o clima e a cena são desenhados no próprio quadro lógico e depois
+/// escalados para caber na área disponível, sem cortes. A área inferior
+/// (menu + diálogo) fica ancorada embaixo, em largura total do quadro.
 class BattleViewport extends StatelessWidget {
-  final Widget child;
-  final bool immersive;
+  final Widget Function(BuildContext context, BattleLayout layout) builder;
   final String background;
   final WeatherKind weather;
   final DayPhase dayPhase;
 
   const BattleViewport({
     super.key,
-    required this.child,
-    this.immersive = true,
+    required this.builder,
     this.background = 'grass',
     this.weather = WeatherKind.none,
     this.dayPhase = DayPhase.day,
@@ -73,50 +82,76 @@ class BattleViewport extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A cena lógica é 160×144 e não comporta escalas de texto muito grandes.
-    // O jogo já tem sua própria opção de fonte grande (até ~1.12); limitamos a
-    // escala do sistema para evitar overflow nos menus fixos.
+    // A cena lógica não comporta escalas de texto muito grandes. O jogo já
+    // tem sua própria opção de fonte grande; limitamos a escala do sistema.
     final media = MediaQuery.of(context);
     final clamped = media.copyWith(
       textScaler: media.textScaler.clamp(maxScaleFactor: 1.15),
     );
-    return MediaQuery(data: clamped, child: _buildBody(context));
+    return MediaQuery(
+      data: clamped,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final layout = BattleLayout.forSize(
+            constraints.maxWidth,
+            constraints.maxHeight,
+          );
+          return _buildBody(context, layout);
+        },
+      ),
+    );
   }
 
-  Widget _buildBody(BuildContext context) {
-    if (!immersive) return GbScaled(child: child);
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: const Color(0xFF071120),
-            image: DecorationImage(
-              image: AssetImage(battleBgAsset(background)),
-              fit: BoxFit.cover,
-              filterQuality: FilterQuality.none,
+  Widget _buildBody(BuildContext context, BattleLayout layout) {
+    final scene = RepaintBoundary(
+      key: const Key('battle-frame'),
+      child: SizedBox(
+        width: layout.width,
+        height: layout.height,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            _background(layout),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: _BattleAtmosphere(theme: background),
+              ),
             ),
-          ),
-        ),
-        Positioned.fill(
-          child: IgnorePointer(
-            child: _BattleAtmosphere(theme: background),
-          ),
-        ),
-        Positioned.fill(
-          child: BattleClimateOverlay(weather: weather, dayPhase: dayPhase),
-        ),
-        Center(
-          child: FittedBox(
-            fit: BoxFit.contain,
-            child: SizedBox(
-              width: Gb.screenW,
-              height: Gb.screenH,
-              child: DefaultTextStyle(style: Gb.text(), child: child),
+            Positioned.fill(
+              child: BattleClimateOverlay(weather: weather, dayPhase: dayPhase),
             ),
-          ),
+            DefaultTextStyle(
+              style: Gb.text(),
+              child: builder(context, layout),
+            ),
+          ],
         ),
-      ],
+      ),
+    );
+
+    return ColoredBox(
+      color: const Color(0xFF071120),
+      child: Center(
+        child: FittedBox(
+          fit: BoxFit.contain,
+          child: scene,
+        ),
+      ),
+    );
+  }
+
+  Widget _background(BattleLayout layout) {
+    final tall = layout.height > BattleLayout.minHeight + 0.5;
+    final asset =
+        tall ? battleBgTallAsset(background) : battleBgAsset(background);
+    return Positioned.fill(
+      child: Image.asset(
+        asset,
+        fit: BoxFit.fill,
+        filterQuality: FilterQuality.none,
+        errorBuilder: (_, __, ___) =>
+            ColoredBox(color: tall ? Gb.bg : Gb.shade),
+      ),
     );
   }
 }

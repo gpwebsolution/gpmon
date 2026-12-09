@@ -9,6 +9,7 @@ library;
 import 'dart:math';
 import 'data.dart';
 import 'models.dart';
+import 'ruleset.dart';
 
 enum Side { player, enemy }
 
@@ -204,6 +205,10 @@ class Battle {
 
   final Random rng;
 
+  /// Regras de atributos/categoria/crítico (padrão Gen 1 para compatibilidade;
+  /// o jogo passa `gen3Ruleset` explicitamente).
+  final Ruleset ruleset;
+
   int playerIdx = 0;
   int enemyIdx = 0;
   bool over = false;
@@ -217,6 +222,12 @@ class Battle {
     Side.player: {for (final k in StatKind.values) k: 0},
     Side.enemy: {for (final k in StatKind.values) k: 0},
   };
+
+  /// Turnos restantes de confusão (volátil; zera ao trocar de criatura).
+  final Map<Side, int> _confusion = {Side.player: 0, Side.enemy: 0};
+
+  /// Contador de dano do toxic (1/16, 2/16...). Zera ao trocar.
+  final Map<Side, int> _toxic = {Side.player: 0, Side.enemy: 0};
 
   /// Criaturas do jogador que participaram (dividem o XP).
   final Set<Creature> _participants = {};
@@ -260,6 +271,7 @@ class Battle {
     this.battleBg = 'grass',
     this.battleWeather = 'none',
     this.battleDayPhase = 'day',
+    this.ruleset = gen1Ruleset,
     Random? rng,
   }) : rng = rng ?? Random() {
     final i = playerTeam.indexWhere((c) => !c.fainted);
@@ -279,6 +291,9 @@ class Battle {
   // ------------------------------------------------------------ estágios
   int stage(Side s, StatKind k) => _stages[s]![k]!;
 
+  /// Turnos restantes de confusão do lado (0 = lúcido).
+  int confusionTurns(Side side) => _confusion[side]!;
+
   /// Multiplicador clássico dos estágios: -6..+6.
   double _stageMul(int s) => s >= 0 ? (2 + s) / 2 : 2 / (2 - s);
 
@@ -286,11 +301,13 @@ class Battle {
     for (final k in StatKind.values) {
       _stages[s]![k] = 0;
     }
+    _confusion[s] = 0;
+    _toxic[s] = 0;
   }
 
   int _effectiveSpeed(Side s) {
     final c = _creature(s);
-    var spd = _applyBadge(c.speed, s, StatKind.speed) *
+    var spd = _applyBadge(ruleset.speed(c), s, StatKind.speed) *
         _stageMul(stage(s, StatKind.speed));
     if (c.status == Status.paralysis) spd *= 0.25;
     return max(1, spd.round());
@@ -314,6 +331,31 @@ class Battle {
   int _applyBadge(int value, Side side, StatKind kind) =>
       _badgeBoosts(side, kind) ? value * 9 ~/ 8 : value;
 
+  bool get _gen3 => ruleset.kind == RulesetKind.gen3;
+
+  Ability? _ability(Creature c) {
+    if (!_gen3) return null;
+    final id = c.species.ability;
+    if (id.isEmpty) return null;
+    return Data.abilities[id];
+  }
+
+  void _onSwitchIn(Side side, List<BattleEvent> ev) {
+    final c = _creature(side);
+    final ability = _ability(c);
+    if (ability?.kind != 'intimidate') return;
+    final targetSide = side == Side.player ? Side.enemy : Side.player;
+    final target = _creature(targetSide);
+    if (target.fainted) return;
+    final cur = stage(targetSide, StatKind.attack);
+    final next = (cur - 1).clamp(-6, 6);
+    if (next == cur) return;
+    _stages[targetSide]![StatKind.attack] = next;
+    ev.add(BattleEvent.statChange(targetSide, StatKind.attack, -1));
+    ev.add(BattleEvent.msg(
+        '${ability!.name} de ${_label(side)} baixou o Ataque de ${_label(targetSide)}!'));
+  }
+
   // ------------------------------------------------------------ início
   List<BattleEvent> start() {
     final ev = <BattleEvent>[];
@@ -322,9 +364,11 @@ class Battle {
       ev.add(BattleEvent.msg('$trainerName quer lutar!'));
       ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
+      _onSwitchIn(Side.enemy, ev);
     } else {
       // No Red, o selvagem aparece (com cry) antes do texto de entrada.
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
+      _onSwitchIn(Side.enemy, ev);
       if (rareWild) ev.add(BattleEvent.msg('CRIATURA RARA!'));
       if (enemy.shiny) {
         ev.add(BattleEvent.shiny());
@@ -334,6 +378,7 @@ class Battle {
     }
     ev.add(BattleEvent.msg('Vai, ${player.name}!'));
     ev.add(BattleEvent.sendOut(Side.player, player));
+    _onSwitchIn(Side.player, ev);
     return ev;
   }
 
@@ -381,6 +426,7 @@ class Battle {
             if (cured) {
               c.status = Status.none;
               c.sleepTurns = 0;
+              if (idx == playerIdx) _toxic[Side.player] = 0;
             }
             ev.add(BattleEvent.msg('Você usou $name em ${c.name}!'));
             if (idx == playerIdx) {
@@ -400,9 +446,10 @@ class Battle {
           final s = c.status;
           if (!c.fainted &&
               s != Status.none &&
-              (curesAll || cures.contains(s.name))) {
+              (curesAll || cures.any((name) => _statusMatches(name, s)))) {
             c.status = Status.none;
             c.sleepTurns = 0;
+            if (idx == playerIdx) _toxic[Side.player] = 0;
             ev.add(BattleEvent.msg('Você usou $name em ${c.name}!'));
             ev.add(BattleEvent.msg('${c.name} ficou curado!'));
             if (idx == playerIdx) {
@@ -418,6 +465,7 @@ class Battle {
             c.hp = frac >= 1 ? c.maxHp : max(1, (c.maxHp * frac).round());
             c.status = Status.none;
             c.sleepTurns = 0;
+            if (idx == playerIdx) _toxic[Side.player] = 0;
             ev.add(BattleEvent.msg('Você usou $name em ${c.name}!'));
             ev.add(BattleEvent.msg('${c.name} foi revivido!'));
             if (idx == playerIdx) {
@@ -459,21 +507,31 @@ class Battle {
       BattleEvent.ballThrow(),
     ];
     final e = enemy;
-    // Fórmula da Geração 1: o divisor vem do tipo de esfera (12/8/6; 1 = Mestra).
+    // O divisor da esfera vem dos dados (12/8/6; 1 = Mestra).
     final factor = max(1, item?.effectInt('ballFactor', 12) ?? 12);
     final guaranteed = item?.effect['guaranteed'] == true;
-    final statusBonus = switch (e.status) {
-      Status.sleep || Status.freeze => 25,
-      Status.poison || Status.paralysis || Status.burn => 12,
-      Status.none => 0,
-    };
-    final r1 = rng.nextInt(256);
-    final f = (((e.maxHp * 255) ~/ factor) ~/ max(1, e.hp ~/ 4)).clamp(1, 255);
-    var caught = guaranteed || r1 < statusBonus;
-    if (!caught && r1 - statusBonus <= e.captureRate) {
-      caught = rng.nextInt(256) <= f;
+    final bool caught;
+    final int shakes;
+    if (guaranteed) {
+      caught = true;
+      shakes = 3;
+    } else if (_gen3) {
+      final result = _captureGen3(e, factor);
+      caught = result.caught;
+      shakes = result.shakes;
+    } else {
+      final statusBonus = switch (e.status) {
+        Status.sleep || Status.freeze => 25,
+        Status.poison || Status.toxic || Status.paralysis || Status.burn => 12,
+        Status.none => 0,
+      };
+      final r1 = rng.nextInt(256);
+      final f =
+          (((e.maxHp * 255) ~/ factor) ~/ max(1, e.hp ~/ 4)).clamp(1, 255);
+      caught = r1 < statusBonus ||
+          (r1 - statusBonus <= e.captureRate && rng.nextInt(256) <= f);
+      shakes = caught ? 3 : _captureShakes(e, f);
     }
-    final shakes = caught ? 3 : _captureShakes(e, f);
     ev.add(BattleEvent.shake(shakes, caught));
     if (caught) {
       ev.add(BattleEvent.caught());
@@ -489,13 +547,38 @@ class Battle {
     return ev;
   }
 
+  /// Captura da Geração 3: bônus de esfera/status e 4 checagens de 0..65535.
+  ({bool caught, int shakes}) _captureGen3(Creature e, int factor) {
+    final maxHp = max(1, e.maxHp);
+    final hp = e.hp.clamp(0, maxHp);
+    final ballBonus = 12 / factor;
+    var a = (((3 * maxHp - 2 * hp) * e.captureRate * ballBonus) / (3 * maxHp))
+        .floor();
+    final statusBonus = switch (e.status) {
+      Status.sleep || Status.freeze => 2.0,
+      Status.poison || Status.toxic || Status.burn || Status.paralysis => 1.5,
+      Status.none => 1.0,
+    };
+    a = (a * statusBonus).floor();
+    if (a >= 255) return (caught: true, shakes: 3);
+    a = max(1, a);
+    final b = (65536 / pow(255 / a, 0.25)).floor();
+    var shakes = 0;
+    for (var i = 0; i < 4; i++) {
+      if (rng.nextInt(65536) >= b) break;
+      shakes++;
+    }
+    final caught = shakes == 4;
+    return (caught: caught, shakes: caught ? 3 : shakes);
+  }
+
   /// Número de balanços da esfera quando a captura falha (Geração 1).
   int _captureShakes(Creature e, int f) {
     final d = (e.captureRate * 100) ~/ 255;
     if (d >= 256) return 3;
     final s = switch (e.status) {
       Status.sleep || Status.freeze => 10,
-      Status.poison || Status.paralysis || Status.burn => 5,
+      Status.poison || Status.toxic || Status.paralysis || Status.burn => 5,
       Status.none => 0,
     };
     final x = (d * f) ~/ 255 + s;
@@ -515,6 +598,7 @@ class Battle {
     _participants.add(player);
     ev.add(BattleEvent.msg('Vai, ${player.name}!'));
     ev.add(BattleEvent.sendOut(Side.player, player));
+    _onSwitchIn(Side.player, ev);
     _round(ev, null);
     return ev;
   }
@@ -524,10 +608,12 @@ class Battle {
     _resetStages(Side.player);
     playerIdx = idx;
     _participants.add(player);
-    return [
+    final ev = [
       BattleEvent.msg('Vai, ${player.name}!'),
       BattleEvent.sendOut(Side.player, player),
     ];
+    _onSwitchIn(Side.player, ev);
+    return ev;
   }
 
   List<BattleEvent> run() {
@@ -679,6 +765,7 @@ class Battle {
     _resetStages(Side.enemy);
     ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
     ev.add(BattleEvent.sendOut(Side.enemy, enemy));
+    _onSwitchIn(Side.enemy, ev);
   }
 
   // ------------------------------------------------------------ ações
@@ -689,6 +776,7 @@ class Battle {
     final def = _creature(defSide);
     if (atk.fainted || def.fainted) return;
     if (!_canAct(side, ev)) return;
+    if (_confusionBlocks(side, ev)) return;
 
     // Ordem do Red: texto "usou o golpe", depois animação/som do golpe.
     ev.add(BattleEvent.msg('${_label(side)} usou ${move.name}!'));
@@ -703,16 +791,35 @@ class Battle {
 
     var totalDealt = 0;
     if (move.damaging) {
-      final eff = typeMultiplierAgainst(move.type, def.types);
+      final defAbility = _ability(def);
+      var eff = typeMultiplierAgainst(move.type, def.types);
+      if (defAbility?.kind == 'levitate' && move.type == ElementType.ground) {
+        eff = 0;
+      }
       if (eff <= 0) {
         ev.add(BattleEvent.effectiveness(defSide, 0));
         ev.add(BattleEvent.msg('Não afeta ${_label(defSide)}!'));
         return;
       }
+      if (defAbility?.kind == 'absorb' &&
+          move.type.name == defAbility!.stringParam('type')) {
+        final before = def.hp;
+        final heal =
+            max(1, def.maxHp ~/ max(1, defAbility.intParam('fraction', 4)));
+        def.hp = min(def.maxHp, def.hp + heal);
+        final gained = def.hp - before;
+        if (gained > 0) {
+          ev.add(BattleEvent.hp(defSide, def.hp, def.maxHp, amount: -gained));
+          ev.add(BattleEvent.msg(
+              '${_label(defSide)} absorveu o golpe com ${defAbility.name}!'));
+        }
+        ev.add(BattleEvent.effectiveness(defSide, 0));
+        return;
+      }
       final hits = move.multiHit
           ? move.minHits + rng.nextInt(move.maxHits - move.minHits + 1)
           : 1;
-      final crit = _isCrit(atk, move);
+      final crit = ruleset.rollCrit(rng, atk, move);
       if (hits > 1) ev.add(BattleEvent.multiHitCount(hits));
       for (var i = 0; i < hits; i++) {
         if (def.fainted) break;
@@ -740,11 +847,14 @@ class Battle {
 
       if (!def.fainted) {
         _tryInflict(defSide, move, ev);
+        _tryConfuse(defSide, move, ev);
         _applyStat(defSide, move, ev);
+        _tryContactStatus(defSide, move, ev);
       }
     } else {
       // Golpe de status / atributo.
       _tryInflict(defSide, move, ev);
+      _tryConfuse(defSide, move, ev);
       _applyStat(move.targetSelf ? side : defSide, move, ev);
     }
 
@@ -790,13 +900,19 @@ class Battle {
           ev.add(BattleEvent.msg('${_label(side)} está dormindo...'));
           return false;
         }
-        // Na Geração 1, acordar consome o turno: não ataca nesse turno.
         ev.add(BattleEvent.msg('${_label(side)} acordou!'));
         c.status = Status.none;
         ev.add(BattleEvent.statusChange(side, Status.none));
-        return false;
+        // Na Geração 1, acordar consome o turno; na Gen 3 já age.
+        return _gen3;
       case Status.freeze:
         // Na Geração 1 o congelamento não termina sozinho.
+        if (_gen3 && rng.nextInt(100) < 20) {
+          c.status = Status.none;
+          ev.add(BattleEvent.statusChange(side, Status.none));
+          ev.add(BattleEvent.msg('${_label(side)} descongelou!'));
+          return true;
+        }
         ev.add(BattleEvent.statusBlock(side, Status.freeze));
         ev.add(BattleEvent.msg('${_label(side)} está congelado!'));
         return false;
@@ -810,9 +926,40 @@ class Battle {
         return true;
       case Status.none:
       case Status.poison:
+      case Status.toxic:
       case Status.burn:
         return true;
     }
+  }
+
+  bool _confusionBlocks(Side side, List<BattleEvent> ev) {
+    if (!_gen3) return false;
+    var turns = _confusion[side]!;
+    if (turns <= 0) return false;
+    turns--;
+    _confusion[side] = turns;
+    if (turns <= 0) {
+      ev.add(BattleEvent.msg('${_label(side)} ficou lúcido!'));
+      return false;
+    }
+    ev.add(BattleEvent.msg('${_label(side)} está confuso!'));
+    if (rng.nextDouble() >= 0.5) return false;
+    final c = _creature(side);
+    final before = c.hp;
+    final dmg = _confusionDamage(side);
+    c.hp = max(0, c.hp - dmg);
+    _emitHp(ev, side, c, before, dmg);
+    ev.add(BattleEvent.msg('${_label(side)} bateu em si mesmo!'));
+    return true;
+  }
+
+  int _confusionDamage(Side side) {
+    final c = _creature(side);
+    final a = _applyBadge(ruleset.attack(c), side, StatKind.attack);
+    final d = _applyBadge(ruleset.defense(c), side, StatKind.defense);
+    var dmg = ((2 * c.level ~/ 5 + 2) * 40 * max(1, a) ~/ max(1, d)) ~/ 50 + 2;
+    dmg = dmg * ruleset.damageRoll(rng) ~/ ruleset.damageRollDivisor;
+    return min(997, max(1, dmg));
   }
 
   bool _hits(Move move, Side atkSide, Side defSide) {
@@ -833,11 +980,6 @@ class Battle {
     return highCrit ? min(255, normal * 8) : normal;
   }
 
-  bool _isCrit(Creature atk, Move move) {
-    final threshold = critThreshold(atk.species.spd, highCrit: move.highCrit);
-    return rng.nextInt(256) < threshold;
-  }
-
   /// Aplica a efetividade de tipo em sequência, truncando a cada tipo do
   /// defensor como na Geração 1 (não é o produto com um único floor no fim).
   static int applyTypeMultipliers(
@@ -850,41 +992,63 @@ class Battle {
   }
 
   int _damage(Creature atk, Creature def, Move move, {required bool crit}) {
+    final gen3 = ruleset.kind == RulesetKind.gen3;
     final atkSide = _sideOf(atk);
     final defSide = _sideOf(def);
-    final special = move.category == MoveCategory.special;
+    final category = ruleset.categoryOf(move);
+    final special = category == MoveCategory.special;
     final aKind = special ? StatKind.special : StatKind.attack;
     final dKind = special ? StatKind.special : StatKind.defense;
     final aStage = stage(atkSide, aKind);
     final dStage = stage(defSide, dKind);
 
-    var a = special ? atk.special : atk.attack;
-    var d = special ? def.special : def.defense;
+    var a = special ? ruleset.specialAttack(atk) : ruleset.attack(atk);
+    var d = special ? ruleset.specialDefense(def) : ruleset.defense(def);
+    final atkAbility = _ability(atk);
+    final defAbility = _ability(def);
+    if ((atkAbility?.kind == 'guts') && !special && atk.status != Status.none) {
+      a = (a * atkAbility!.doubleParam('multiplier', 1.5)).floor();
+    }
     a = _applyBadge(a, atkSide, aKind);
     d = _applyBadge(d, defSide, dKind);
     var level = atk.level;
-    if (crit) {
-      // Crítico dobra o nível e ignora estágios, queimadura e modificadores.
+    if (crit && !gen3) {
+      // Crítico da Gen 1 dobra o nível e ignora estágios/queimadura.
       level *= 2;
     } else {
-      a = (a * _stageMul(aStage)).floor();
-      d = (d * _stageMul(dStage)).floor();
-      if (!special && atk.status == Status.burn) a = (a / 2).floor();
+      if (!crit) {
+        a = (a * _stageMul(aStage)).floor();
+        d = (d * _stageMul(dStage)).floor();
+        if (!special && atk.status == Status.burn) a = (a / 2).floor();
+      }
     }
 
     var dmg =
         ((2 * level ~/ 5 + 2) * move.power * max(1, a) ~/ max(1, d)) ~/ 50 + 2;
+    if ((atkAbility?.kind == 'pinchBoost') &&
+        move.type.name == atkAbility!.stringParam('type') &&
+        atk.hp * 3 <= atk.maxHp) {
+      dmg = (dmg * atkAbility.doubleParam('multiplier', 1.5)).floor();
+    }
     if (atk.types.contains(move.type)) dmg = dmg * 3 ~/ 2;
     dmg = applyTypeMultipliers(dmg, move.type, def.types);
-    final roll = 217 + rng.nextInt(39);
-    dmg = dmg * roll ~/ 255;
+    if ((defAbility?.kind == 'damageReduction') &&
+        defAbility!.stringListParam('types').contains(move.type.name)) {
+      dmg = (dmg * defAbility.doubleParam('multiplier', 0.5)).floor();
+    }
+    if (crit && gen3) dmg *= 2;
+    final roll = ruleset.damageRoll(rng);
+    dmg = dmg * roll ~/ ruleset.damageRollDivisor;
     return min(997, max(1, dmg));
   }
 
   Side _sideOf(Creature c) => identical(c, player) ? Side.player : Side.enemy;
 
+  int _rollSleep() => _gen3 ? 2 + rng.nextInt(4) : 1 + rng.nextInt(7);
+
   void _tryInflict(Side targetSide, Move move, List<BattleEvent> ev) {
-    final status = move.inflicts;
+    var status = move.inflicts;
+    if (!_gen3 && status == Status.toxic) status = Status.poison;
     if (status == null || move.inflictChance <= 0) return;
     final c = _creature(targetSide);
     if (c.fainted || c.status != Status.none) return;
@@ -898,7 +1062,8 @@ class Battle {
         ev.add(
             BattleEvent.msg('${_label(targetSide)} não pode ser congelado!'));
         return;
-      case Status.poison when c.types.contains(ElementType.poison):
+      case Status.poison || Status.toxic
+          when c.types.contains(ElementType.poison):
         ev.add(
             BattleEvent.msg('${_label(targetSide)} não pode ser envenenado!'));
         return;
@@ -907,9 +1072,24 @@ class Battle {
     }
     if (rng.nextInt(100) >= move.inflictChance) return;
     c.status = status;
-    if (status == Status.sleep) c.sleepTurns = 1 + rng.nextInt(7);
+    if (status == Status.sleep) c.sleepTurns = _rollSleep();
+    if (status == Status.toxic) _toxic[targetSide] = 0;
     ev.add(BattleEvent.statusChange(targetSide, status));
     ev.add(BattleEvent.msg('${_label(targetSide)} ficou ${status.label}!'));
+  }
+
+  void _tryConfuse(Side targetSide, Move move, List<BattleEvent> ev) {
+    if (!_gen3) return;
+    final c = _creature(targetSide);
+    if (c.fainted || _confusion[targetSide]! > 0) return;
+    for (final e in move.effects) {
+      if (e.kind != 'confuse') continue;
+      final chance = e.intParam('chance', 100);
+      if (chance <= 0 || rng.nextInt(100) >= chance) return;
+      _confusion[targetSide] = 2 + rng.nextInt(4);
+      ev.add(BattleEvent.msg('${_label(targetSide)} ficou confuso!'));
+      return;
+    }
   }
 
   void _applyStat(Side targetSide, Move move, List<BattleEvent> ev) {
@@ -932,25 +1112,104 @@ class Battle {
   }
 
   // ------------------------------------------------------------ fim de turno
+  void _tryContactStatus(Side defSide, Move move, List<BattleEvent> ev) {
+    if (!_gen3 || move.anim != 'contact') return;
+    final def = _creature(defSide);
+    final ability = _ability(def);
+    if (ability?.kind != 'contactStatus') return;
+    final atkSide = defSide == Side.player ? Side.enemy : Side.player;
+    final atk = _creature(atkSide);
+    if (atk.fainted || atk.status != Status.none) return;
+    final name = ability!.stringParam('status');
+    Status? status;
+    for (final s in Status.values) {
+      if (s.name == name) status = s;
+    }
+    if (status == null) return;
+    if (status == Status.burn && atk.types.contains(ElementType.fire)) return;
+    if ((status == Status.poison || status == Status.toxic) &&
+        atk.types.contains(ElementType.poison)) {
+      return;
+    }
+    if (rng.nextInt(100) >= ability.intParam('chance', 30)) return;
+    atk.status = status;
+    if (status == Status.sleep) atk.sleepTurns = _rollSleep();
+    if (status == Status.toxic) _toxic[atkSide] = 0;
+    ev.add(BattleEvent.statusChange(atkSide, status));
+    ev.add(BattleEvent.msg(
+        '${_label(atkSide)} ficou ${status.label} por ${ability.name}!'));
+  }
+
+  // ------------------------------------------------------------ fim de turno
   void _endOfRound(List<BattleEvent> ev) {
     for (final side in const [Side.player, Side.enemy]) {
       if (over) return;
       final c = _creature(side);
       if (c.fainted) continue;
-      if (c.status != Status.poison && c.status != Status.burn) continue;
-      // Na Geração 1, veneno e queimadura causam 1/16 do HP máximo.
-      final dmg = max(1, c.maxHp ~/ 16);
-      final before = c.hp;
-      c.hp = max(0, c.hp - dmg);
-      ev.add(BattleEvent.statusTick(side, c.status, dmg));
-      ev.add(BattleEvent.msg(
-          '${_label(side)} sofre com ${c.status == Status.poison ? 'o veneno' : 'a queimadura'}!'));
-      _emitHp(ev, side, c, before, dmg);
-      if (c.fainted) {
-        _resolveFaints(ev);
-        return;
+      if (c.status != Status.toxic) _toxic[side] = 0;
+      if (c.status == Status.poison ||
+          c.status == Status.toxic ||
+          c.status == Status.burn) {
+        final int dmg;
+        if (c.status == Status.toxic && _gen3) {
+          _toxic[side] = min(15, _toxic[side]! + 1);
+          dmg = max(1, c.maxHp * _toxic[side]! ~/ 16);
+        } else {
+          dmg = max(1, c.maxHp ~/ (_gen3 ? 8 : 16));
+        }
+        final before = c.hp;
+        c.hp = max(0, c.hp - dmg);
+        ev.add(BattleEvent.statusTick(side, c.status, dmg));
+        ev.add(BattleEvent.msg(
+            '${_label(side)} sofre com ${c.status == Status.burn ? 'a queimadura' : 'o veneno'}!'));
+        _emitHp(ev, side, c, before, dmg);
+        if (c.fainted) {
+          _resolveFaints(ev);
+          return;
+        }
       }
+      _maybeUseBerry(side, ev);
     }
+  }
+
+  bool _statusMatches(String target, Status status) =>
+      status.name == target || (target == 'poison' && status == Status.toxic);
+
+  void _maybeUseBerry(Side side, List<BattleEvent> ev) {
+    if (!_gen3 || over) return;
+    final c = _creature(side);
+    if (c.fainted || c.heldItem.isEmpty) return;
+    final item = Data.items[c.heldItem];
+    if (item == null) return;
+    final kind = item.effect['kind'];
+    if (kind == 'berryHeal') {
+      final threshold = (item.effect['threshold'] as num?)?.toDouble() ?? 0.5;
+      if (c.hp >= c.maxHp || c.hp > c.maxHp * threshold) return;
+      final fraction = item.effectInt('fraction');
+      final amount =
+          fraction > 0 ? max(1, c.maxHp ~/ fraction) : item.effectInt('amount');
+      if (amount <= 0) return;
+      final before = c.hp;
+      c.hp = min(c.maxHp, c.hp + amount);
+      final gained = c.hp - before;
+      if (gained <= 0) return;
+      c.heldItem = '';
+      ev.add(BattleEvent.hp(side, c.hp, c.maxHp, amount: -gained));
+      ev.add(BattleEvent.msg(
+          '${_label(side)} comeu ${item.name} e recuperou $gained HP!'));
+      return;
+    }
+    if (kind != 'berryStatus') return;
+    final target = item.effect['status']?.toString() ?? '';
+    if (target != 'any' && !_statusMatches(target, c.status)) return;
+    if (c.status == Status.none) return;
+    c.status = Status.none;
+    c.sleepTurns = 0;
+    _toxic[side] = 0;
+    c.heldItem = '';
+    ev.add(BattleEvent.statusChange(side, Status.none));
+    ev.add(
+        BattleEvent.msg('${_label(side)} comeu ${item.name} e se recuperou!'));
   }
 
   /// Resolve desmaios de qualquer lado. Retorna true se algum desmaiou.
@@ -981,6 +1240,7 @@ class Battle {
       _resetStages(Side.enemy);
       ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
+      _onSwitchIn(Side.enemy, ev);
       return;
     }
     over = true;

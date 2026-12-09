@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../game/audio.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
@@ -22,6 +23,8 @@ class _TitleScreenState extends State<TitleScreen> {
   int _cursor = 0;
   bool _confirmNew = false;
   int _confirmCursor = 1;
+  bool _confirmExit = false;
+  int _exitCursor = 1;
   bool _slotMode = false;
   bool _optionsOpen = false;
   int _slotCursor = 0;
@@ -56,6 +59,10 @@ class _TitleScreenState extends State<TitleScreen> {
   bool _enabled(int i) => i != 1 || c.hasSave;
 
   void _onBtn(Btn b) {
+    if (_confirmExit) {
+      _onExitBtn(b);
+      return;
+    }
     if (_slotMode) {
       _onSlotBtn(b);
       return;
@@ -78,14 +85,43 @@ class _TitleScreenState extends State<TitleScreen> {
       setState(() => _confirmNew = false);
       return;
     }
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_cancel');
+      setState(() {
+        _confirmExit = true;
+        _exitCursor = 1;
+      });
+      return;
+    }
     if (b == Btn.a) {
       if (_confirmNew) {
         AudioService.instance.sfx('sfx_select');
         final start = _confirmCursor == 0;
         setState(() => _confirmNew = false);
-        if (start) c.newGame();
+        if (start) c.startNewGame();
       } else {
         _select(_cursor);
+      }
+    }
+  }
+
+  void _onExitBtn(Btn b) {
+    if (b == Btn.up || b == Btn.down) {
+      AudioService.instance.sfx('sfx_cursor');
+      setState(() => _exitCursor = 1 - _exitCursor);
+      return;
+    }
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_cancel');
+      setState(() => _confirmExit = false);
+      return;
+    }
+    if (b == Btn.a) {
+      AudioService.instance.sfx('sfx_select');
+      if (_exitCursor == 0) {
+        SystemNavigator.pop();
+      } else {
+        setState(() => _confirmExit = false);
       }
     }
   }
@@ -102,7 +138,7 @@ class _TitleScreenState extends State<TitleScreen> {
           });
           return;
         }
-        c.newGame();
+        c.startNewGame();
       case 1:
         if (!c.hasSave) return;
         setState(() {
@@ -182,7 +218,7 @@ class _TitleScreenState extends State<TitleScreen> {
                   style: Gb.text(size: 7, color: const Color(0xFF8FD4FF))),
             ),
           ),
-          if (!_confirmNew && !_slotMode && !_optionsOpen)
+          if (!_confirmNew && !_confirmExit && !_slotMode && !_optionsOpen)
             Positioned(
               left: 30,
               right: 30,
@@ -281,7 +317,7 @@ class _TitleScreenState extends State<TitleScreen> {
                         onTap: () {
                           AudioService.instance.sfx('sfx_select');
                           setState(() => _confirmNew = false);
-                          c.newGame();
+                          c.startNewGame();
                         },
                       ),
                       MenuRow(
@@ -291,6 +327,41 @@ class _TitleScreenState extends State<TitleScreen> {
                         onTap: () {
                           AudioService.instance.sfx('sfx_cancel');
                           setState(() => _confirmNew = false);
+                        },
+                      ),
+                    ]),
+              ),
+            ),
+          if (_confirmExit)
+            Positioned(
+              left: 30,
+              right: 30,
+              bottom: 2,
+              child: GbBox(
+                padding: const EdgeInsets.fromLTRB(5, 4, 5, 4),
+                child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(Data.string('quit_confirm', 'SAIR DO JOGO?'),
+                          style: Gb.text(size: 8)),
+                      const SizedBox(height: 3),
+                      MenuRow(
+                        label: Data.string('yes', 'SIM'),
+                        selected: _exitCursor == 0,
+                        height: 10,
+                        onTap: () {
+                          AudioService.instance.sfx('sfx_select');
+                          SystemNavigator.pop();
+                        },
+                      ),
+                      MenuRow(
+                        label: Data.string('no', 'NÃO'),
+                        selected: _exitCursor == 1,
+                        height: 10,
+                        onTap: () {
+                          AudioService.instance.sfx('sfx_cancel');
+                          setState(() => _confirmExit = false);
                         },
                       ),
                     ]),

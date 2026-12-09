@@ -17,6 +17,7 @@ class GameDataLoader {
   Future<GameData> load() async {
     final typesJson = await _readMap('$_base/types.json');
     final movesJson = await _readMap('$_base/moves.json');
+    final abilitiesJson = await _readMap('$_base/abilities.json');
     final speciesJson = await _readMap('$_base/species.json');
     final itemsJson = await _readMap('$_base/items.json');
     final trainersJson = await _readMap('$_base/trainers.json');
@@ -28,8 +29,9 @@ class GameDataLoader {
 
     final typeChart = _parseTypes(typesJson);
     final moves = _parseMoves(movesJson);
+    final abilities = _parseAbilities(abilitiesJson);
     final items = _parseItems(itemsJson);
-    final species = _parseSpecies(speciesJson, moves);
+    final species = _parseSpecies(speciesJson, moves, abilities);
     final trainers = _parseTrainers(trainersJson, species);
     final encounters = _parseEncounters(encountersJson, species);
     final shops = _parseShops(shopsJson, items);
@@ -57,6 +59,7 @@ class GameDataLoader {
       typeChart: typeChart,
       moves: moves,
       species: species,
+      abilities: abilities,
       items: items,
       trainers: trainers,
       encounters: encounters,
@@ -211,8 +214,7 @@ class GameDataLoader {
       final power = (m['power'] as num?)?.toInt() ?? 0;
       final declared =
           MoveCategoryX.fromId((m['category'] as String?) ?? 'physical');
-      // Gen 1 decide a categoria pelo tipo; só golpes de status fogem disso.
-      final category = power > 0 ? _gen1Category(type) : declared;
+      final category = declared;
 
       out[id] = Move(
         id: id,
@@ -261,10 +263,61 @@ class GameDataLoader {
     return out;
   }
 
+  Map<String, Ability> _parseAbilities(Map<String, dynamic> json) {
+    final out = <String, Ability>{};
+    final owners = <String, String>{};
+    for (final a in _mapList(json['abilities'], 'abilities.json.abilities')) {
+      final id = a['id'] as String?;
+      if (id == null || id.isEmpty) {
+        throw DataException('abilities.json: habilidade sem id');
+      }
+      if (out.containsKey(id)) {
+        throw DataException('abilities.json: habilidade duplicada "$id"');
+      }
+      final rawEffect = a['effect'];
+      if (rawEffect is! Map) {
+        throw DataException('abilities.json[$id].effect deve ser um objeto');
+      }
+      final params = Map<String, dynamic>.from(rawEffect);
+      final kind = params.remove('kind')?.toString() ?? '';
+      if (kind.isEmpty) {
+        throw DataException('abilities.json[$id]: efeito sem kind');
+      }
+      final species = <String>[];
+      final rawSpecies = a['species'];
+      if (rawSpecies is List) {
+        for (final s in rawSpecies) {
+          final sid = s.toString();
+          final previous = owners[sid];
+          if (previous != null) {
+            throw DataException(
+                'abilities.json: "$sid" já pertence a "$previous"');
+          }
+          owners[sid] = id;
+          species.add(sid);
+        }
+      }
+      out[id] = Ability(
+        id: id,
+        name: (a['name'] as String?) ?? id,
+        desc: (a['desc'] as String?) ?? '',
+        kind: kind,
+        params: params,
+        species: species,
+      );
+    }
+    return out;
+  }
+
   Map<String, Species> _parseSpecies(
     Map<String, dynamic> json,
     Map<String, Move> moves,
+    Map<String, Ability> abilities,
   ) {
+    final owners = <String, String>{
+      for (final a in abilities.values)
+        for (final s in a.species) s: a.id,
+    };
     final out = <String, Species>{};
     for (final s in _mapList(json['species'], 'species.json.species')) {
       final id = s['id'] as String?;
@@ -327,11 +380,22 @@ class GameDataLoader {
         rarity: RarityX.fromId((s['rarity'] as String?) ?? 'common'),
         learnset: learnset,
         evolutions: evolutions,
+        ability: owners[id] ?? '',
         height: (s['height'] as num?)?.toDouble() ?? 0,
         weight: (s['weight'] as num?)?.toDouble() ?? 0,
         category: (s['category'] as String?) ?? '',
         description: (s['description'] as String?) ?? '',
       );
+    }
+
+    // Valida referências cruzadas de habilidades.
+    for (final a in abilities.values) {
+      for (final sid in a.species) {
+        if (!out.containsKey(sid)) {
+          throw DataException(
+              'abilities.json[${a.id}]: espécie "$sid" não existe');
+        }
+      }
     }
 
     // Segunda passada: valida evoluções e itens de pedra.
@@ -506,21 +570,13 @@ class GameDataLoader {
       if (!items.containsKey(item)) {
         throw DataException('tms.json[$id]: item "$item" não existe');
       }
-      out[id] = TmDef(id: id, move: move, item: item);
+      out[id] = TmDef(
+        id: id,
+        move: move,
+        item: item,
+        hm: t['hm'] == true,
+      );
     }
     return out;
   }
 }
-
-/// Na Geração 1, o tipo define se um golpe que causa dano é físico ou especial.
-MoveCategory _gen1Category(ElementType type) => switch (type) {
-      ElementType.fire ||
-      ElementType.water ||
-      ElementType.grass ||
-      ElementType.electric ||
-      ElementType.psychic ||
-      ElementType.ice ||
-      ElementType.dragon =>
-        MoveCategory.special,
-      _ => MoveCategory.physical,
-    };

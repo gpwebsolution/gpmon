@@ -18,6 +18,33 @@ class _Blink extends FrameClockListener {
   void onClockCancel() {}
 }
 
+/// Seta que pisca sem reconstruir o overlay: só este subárvore é repintada.
+class _BlinkSprite extends StatelessWidget {
+  const _BlinkSprite({
+    required this.on,
+    required this.onName,
+    required this.offName,
+  });
+
+  final ValueListenable<bool> on;
+  final String onName;
+  final String offName;
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: ValueListenableBuilder<bool>(
+        valueListenable: on,
+        builder: (context, value, _) => FxSpriteView(
+          name: value ? onName : offName,
+          width: 6,
+          height: 6,
+        ),
+      ),
+    );
+  }
+}
+
 extension _BattleHud on _BattleOverlayState {
   Widget _infoBox(_Disp d, {required bool player}) {
     if (d.species.isEmpty) return const SizedBox.shrink();
@@ -51,23 +78,23 @@ extension _BattleHud on _BattleOverlayState {
                 height: 6),
             if (player)
               Row(children: [
-                PixelText('${d.hp.round()}/${d.maxHp}', scale: 0.8),
+                PixelText('${d.hp.round()}/${d.maxHp}'),
                 const Spacer(),
                 HudBar(
                     fraction: d.xp / 100, width: 34.0, height: 4.0, exp: true),
                 const SizedBox(width: 1),
-                _arrowOn
-                    ? const FxSpriteView(
-                        name: 'hud_arrow_down_a', width: 6, height: 6)
-                    : const FxSpriteView(
-                        name: 'hud_arrow_down_b', width: 6, height: 6),
+                _BlinkSprite(
+                  on: _arrowOn,
+                  onName: 'hud_arrow_down_a',
+                  offName: 'hud_arrow_down_b',
+                ),
               ]),
           ]),
     );
   }
 
   String? _statusSprite(Status status) => switch (status) {
-        Status.poison => 'hud_status_psn',
+        Status.poison || Status.toxic => 'hud_status_psn',
         Status.burn => 'hud_status_brn',
         Status.paralysis => 'hud_status_par',
         Status.sleep => 'hud_status_slp',

@@ -47,6 +47,10 @@
     {
       "name": "encounterId",
       "value": "cave1"
+    },
+    {
+      "name": "caveEncounterId",
+      "value": "cave1"
     }
   ],
   "tilesets": [

@@ -2449,6 +2449,127 @@
           "frames": 6
         }
       ]
+    },
+    "corte": {
+      "frames": 26,
+      "impactAt": 0.45,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 5,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_contact"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.6,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.28,
+          "frames": 6
+        }
+      ]
+    },
+    "surf": {
+      "frames": 46,
+      "impactAt": 0.5,
+      "color": "type",
+      "impactSprite": "wave",
+      "impactCount": 6,
+      "projectile": "wave",
+      "projectiles": 3,
+      "path": "arc",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_water"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.16,
+          "frames": 10
+        }
+      ]
+    },
+    "forca": {
+      "frames": 38,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "explosion",
+      "impactCount": 7,
+      "path": "linear",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fighting"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.4,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ]
+    },
+    "flash": {
+      "frames": 40,
+      "impactAt": 0.35,
+      "color": "type",
+      "impactSprite": "spark",
+      "impactCount": 5,
+      "path": "none",
+      "ring": true,
+      "status": true,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_status"
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.8,
+          "frames": 12
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.2,
+          "frames": 8
+        }
+      ]
     }
   }
 }

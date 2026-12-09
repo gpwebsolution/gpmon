@@ -15,6 +15,58 @@ class _BottomClip extends CustomClipper<Rect> {
   bool shouldReclip(covariant _BottomClip old) => old.fraction != fraction;
 }
 
+/// Linha de menu da batalha usando a fonte bitmap em escala inteira.
+class _BattleMenuRow extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final bool enabled;
+  final double height;
+  final VoidCallback? onTap;
+
+  const _BattleMenuRow({
+    required this.label,
+    required this.selected,
+    this.enabled = true,
+    this.height = 11,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(
+          height: height,
+          child: Row(children: [
+            SizedBox(
+              width: 8,
+              child: Text(selected ? '»' : '', style: Gb.text(size: 7)),
+            ),
+            Expanded(
+              child: ClipRect(
+                child: LayoutBuilder(
+                  builder: (context, constraints) => Align(
+                    alignment: Alignment.centerLeft,
+                    child: PixelText(
+                      label,
+                      color: enabled ? Gb.ink : Gb.mid,
+                      maxWidth: constraints.maxWidth,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
 extension _BattleMenu on _BattleOverlayState {
   void _onBtn(Btn btn) {
     if (_phase != _Phase.busy) {
@@ -170,7 +222,7 @@ extension _BattleMenu on _BattleOverlayState {
     return HudBox(
       padding: const EdgeInsets.all(4),
       child: switch (_phase) {
-        _Phase.main => Row(children: [
+        _Phase.main => Row(key: const Key('battle-main-menu'), children: [
             Expanded(child: _dialogue(_text, cols: 13, arrow: _arrowOn)),
             SizedBox(
               width: 74,
@@ -178,7 +230,7 @@ extension _BattleMenu on _BattleOverlayState {
                 for (var i = 0; i < 4; i++)
                   SizedBox(
                     width: 37,
-                    child: MenuRow(
+                    child: _BattleMenuRow(
                       label: [
                         Data.string('battle_fight', 'LUTAR'),
                         Data.string('battle_creature', 'CRIATURA'),
@@ -204,36 +256,40 @@ extension _BattleMenu on _BattleOverlayState {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                              Data.format(
-                                'battle_pp',
-                                {'value': '${move.pp}/${move.move.pp}'},
-                                'PP ${move.pp}/${move.move.pp}',
-                              ),
-                              style: Gb.text(size: 7.5)),
-                          Text(move.move.type.label,
-                              style: Gb.text(
-                                  size: 7, color: move.move.type.color)),
-                          Text(
-                              Data.format(
-                                'battle_pwr',
-                                {'value': '${move.move.power}'},
-                                'PWR ${move.move.power}',
-                              ),
-                              style: Gb.text(size: 7)),
+                          PixelText(
+                            Data.format(
+                              'battle_pp',
+                              {'value': '${move.pp}/${move.maxPp}'},
+                              'PP ${move.pp}/${move.maxPp}',
+                            ),
+                            maxWidth: 52,
+                          ),
+                          PixelText(
+                            move.move.type.label,
+                            color: move.move.type.color,
+                            maxWidth: 52,
+                          ),
+                          PixelText(
+                            Data.format(
+                              'battle_pwr',
+                              {'value': '${move.move.power}'},
+                              'PWR ${move.move.power}',
+                            ),
+                            maxWidth: 52,
+                          ),
                         ],
                       ),
                     ),
             ),
             Expanded(
               child: b.player.moves.isEmpty
-                  ? MenuRow(
+                  ? _BattleMenuRow(
                       label: Data.string('battle_effort', 'ESFORÇO'),
                       selected: true,
                       onTap: () => _tap(0))
                   : Column(children: [
                       for (var i = 0; i < b.player.moves.length; i++)
-                        MenuRow(
+                        _BattleMenuRow(
                           label: b.player.moves[i].move.name,
                           selected: i == _cursor,
                           enabled: b.player.moves[i].pp > 0,
@@ -256,7 +312,7 @@ extension _BattleMenu on _BattleOverlayState {
               width: 100,
               child: Column(children: [
                 for (var k = 0; k < _bagView.length; k++)
-                  MenuRow(
+                  _BattleMenuRow(
                     label: _bagView[k].label,
                     selected: _cursor == _bagStart + k,
                     height: 9,
@@ -271,13 +327,13 @@ extension _BattleMenu on _BattleOverlayState {
               width: 86,
               child: Column(children: [
                 for (var i = 0; i < b.player.moves.length; i++)
-                  MenuRow(
+                  _BattleMenuRow(
                     label: b.player.moves[i].move.name,
                     selected: i == _cursor,
                     height: 7,
                     onTap: () => _tap(i),
                   ),
-                MenuRow(
+                _BattleMenuRow(
                   label: Data.string('battle_not_learn', 'NÃO APRENDER'),
                   selected: _cursor == b.player.moves.length,
                   height: 7,

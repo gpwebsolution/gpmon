@@ -33,7 +33,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
   static const int _keyRows = 10;
   static const int _keyBack = 9;
   static const int _keyReset = 8;
-  static const int _accessRows = 4;
+  static const int _accessRows = 5;
 
   int _cursor = 0;
   _Page _page = _Page.options;
@@ -193,6 +193,8 @@ class _OptionsPanelState extends State<OptionsPanel> {
         c.cycleTextSize(delta);
       case 2:
         c.toggleReduceFlashes();
+      case 3:
+        c.toggleVibration();
     }
     if (mounted) setState(() {});
   }
@@ -335,6 +337,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
         _t('access_contrast', 'CONTRASTE'),
         _t('access_font', 'FONTE'),
         _t('access_flashes', 'FLASHES'),
+        _t('access_vibration', 'VIBRAÇÃO'),
         _t('opt_back', 'VOLTAR'),
       ];
 
@@ -347,6 +350,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
         2 => c.reduceFlashes
             ? _t('opt_reduced', 'REDUZIDOS')
             : _t('opt_normals', 'NORMAIS'),
+        3 => c.vibration ? _t('yes', 'SIM') : _t('no', 'NÃO'),
         _ => '',
       };
 
@@ -354,6 +358,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
         0 => _t('access_help_contrast', 'Preto/branco mais fortes.'),
         1 => _t('access_help_font', 'Tamanho do texto da interface.'),
         2 => _t('access_help_flashes', 'Limita flashes e inversões.'),
+        3 => _t('access_help_vibration', 'Vibração leve nos botões.'),
         _ => _t('access_help_back', 'Volta às opções.'),
       };
 

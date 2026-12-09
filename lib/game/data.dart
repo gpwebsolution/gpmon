@@ -40,6 +40,7 @@ class Data {
 
   static Map<String, Move> get moves => _g.moves;
   static Map<String, Species> get species => _g.species;
+  static Map<String, Ability> get abilities => _g.abilities;
   static Map<String, Item> get items => _g.items;
   static Map<String, TrainerDef> get trainers => _g.trainers;
   static Map<String, EncounterTable> get encounters => _g.encounters;

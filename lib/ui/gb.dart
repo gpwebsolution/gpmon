@@ -25,7 +25,7 @@ class Gb {
       TextStyle(
         fontFamily: pixel,
         fontFamilyFallback: fonts,
-        fontSize: size,
+        fontSize: size.roundToDouble(),
         height: 1.2,
         color: color,
         fontWeight: w,

@@ -121,30 +121,44 @@ void main() {
     final speciesJson = _readJson('assets/data/species.json');
     final species =
         (speciesJson['species'] as List).cast<Map<String, dynamic>>();
-    final parents = <String, String>{};
+    final parents = <String, List<String>>{};
     for (final sp in species) {
       for (final raw in (sp['evolutions'] as List? ?? const [])) {
         final to = (raw as Map<String, dynamic>)['to'] as String?;
-        if (to != null) parents[to] = sp['id'] as String;
+        if (to != null) {
+          (parents[to] ??= <String>[]).add(sp['id'] as String);
+        }
       }
-    }
-    int stageOf(String id) {
-      var depth = 0;
-      var current = id;
-      final seen = <String>{};
-      while (parents[current] != null && seen.add(current)) {
-        current = parents[current]!;
-        depth++;
-      }
-      return depth;
     }
 
-    String rootOf(String id) {
-      final seen = <String>{};
-      while (parents[id] != null && seen.add(id)) {
-        id = parents[id]!;
+    // Evolução por pedra pode ramificar (mais de um pai). O estágio é a maior
+    // profundidade entre os caminhos e a linhagem canônica é a mais longa.
+    int depthOf(String id) {
+      final ps = parents[id];
+      if (ps == null || ps.isEmpty) return 0;
+      var best = 0;
+      for (final p in ps) {
+        final d = 1 + depthOf(p);
+        if (d > best) best = d;
       }
-      return id;
+      return best;
+    }
+
+    int stageOf(String id) => depthOf(id);
+
+    String rootOf(String id) {
+      final ps = parents[id];
+      if (ps == null || ps.isEmpty) return id;
+      var best = ps.first;
+      var bestDepth = depthOf(best);
+      for (final p in ps.skip(1)) {
+        final d = depthOf(p);
+        if (d > bestDepth) {
+          best = p;
+          bestDepth = d;
+        }
+      }
+      return rootOf(best);
     }
 
     final forms = <String>{};

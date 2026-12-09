@@ -83,12 +83,12 @@ Tipos: Fogo > Planta > Água > Fogo (2x; inverso 0.5x). Iniciais evoluem no nív
 lib/game/   data.dart (tipos/golpes/espécies) · models.dart (criaturas/save)
             battle.dart (motor) · maps.dart · input.dart · controller.dart
             world_game.dart (Flame) · audio.dart + audio/
-lib/ui/     overlays Flutter (title, dialog, battle, pause, loja, PC, GPDex,
+lib/ui/     overlays Flutter (title, new_game_intro, dialog, battle, pause, PC,
             ending, touch_controls) · ui/fx/ (atlas, FrameClock, Timeline, FX)
 tools/      generate_assets.py · generate_battle_fx.py · generate_audio.py
             build_maps.py · setup_platforms.sh/.ps1
 assets/     images/ · audio/ · data/ · maps/ · scripts/ · fonts/
-test/       suíte unitária e de widgets (333 testes)
+test/       suíte unitária e de widgets (545 testes)
 ```
 
 ## Regenerar assets

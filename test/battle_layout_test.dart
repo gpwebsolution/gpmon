@@ -1,0 +1,80 @@
+import 'dart:ui';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gpmon/ui/battle/battle_layout.dart';
+
+void main() {
+  const heights = <double>[144, 160, 192, 224];
+
+  bool insideArena(BattleLayout l, Rect r) =>
+      r.left >= -0.01 &&
+      r.top >= -0.01 &&
+      r.right <= l.width + 0.01 &&
+      r.bottom <= l.arenaHeight + 0.01;
+
+  test('altura lógica fica no intervalo 144–224 e respeita a proporção', () {
+    expect(BattleLayout.forSize(540, 780).height, 224);
+    expect(BattleLayout.forSize(873, 393).height, 144);
+    final tall = BattleLayout.forSize(393, 524);
+    expect(tall.height, closeTo(213.4, 0.2));
+    expect(tall.height, inInclusiveRange(144, 224));
+    expect(tall.bottomHeight, 46);
+    expect(tall.arenaHeight, closeTo(tall.height - 46, 0.001));
+  });
+
+  test('escala de desenho cabe na área física sem estourar', () {
+    for (final size in const [
+      [540.0, 780.0],
+      [393.0, 524.0],
+      [873.0, 393.0],
+    ]) {
+      final l = BattleLayout.forSize(size[0], size[1]);
+      expect(l.width * l.scale, lessThanOrEqualTo(size[0] + 0.01));
+      expect(l.height * l.scale, lessThanOrEqualTo(size[1] + 0.01));
+    }
+  });
+
+  for (final h in heights) {
+    test('H=$h: sprites e HUD dentro da arena e fora da área inferior', () {
+      final l = BattleLayout.forSize(160, h);
+      expect(l.height, h);
+      expect(l.arenaHeight, h - 46);
+
+      expect(insideArena(l, l.enemySpriteRect), isTrue,
+          reason: 'sprite inimigo em H=$h');
+      expect(insideArena(l, l.playerSpriteRect), isTrue,
+          reason: 'sprite jogador em H=$h');
+      expect(insideArena(l, l.enemyInfoRect), isTrue,
+          reason: 'HP inimigo em H=$h');
+      expect(insideArena(l, l.playerInfoRect), isTrue,
+          reason: 'HP jogador em H=$h');
+
+      // Nada do HUD/sprites invade a faixa do menu/diálogo.
+      for (final r in [
+        l.enemySpriteRect,
+        l.playerSpriteRect,
+        l.enemyInfoRect,
+        l.playerInfoRect,
+      ]) {
+        expect(r.bottom, lessThanOrEqualTo(l.bottomTop + 0.01));
+      }
+
+      // Caixas de HP não se sobrepõem.
+      expect(l.enemyInfoRect.overlaps(l.playerInfoRect), isFalse);
+      expect(l.enemyInfoRect.overlaps(l.playerSpriteRect), isFalse);
+      expect(l.playerInfoRect.overlaps(l.playerSpriteRect), isFalse);
+    });
+  }
+
+  test('inimigo no topo-direito e jogador no baixo-esquerdo da arena', () {
+    for (final h in heights) {
+      final l = BattleLayout.forSize(160, h);
+      expect(l.enemyCenter.dx, greaterThan(l.width / 2));
+      expect(l.enemyCenter.dy, lessThan(l.arenaHeight / 2));
+      expect(l.playerCenter.dx, lessThan(l.width / 2));
+      expect(l.playerCenter.dy, greaterThan(l.arenaHeight / 2));
+      expect(l.centerOf(true), l.playerCenter);
+      expect(l.centerOf(false), l.enemyCenter);
+    }
+  });
+}

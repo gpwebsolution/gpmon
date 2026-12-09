@@ -7,6 +7,83 @@ Todas as mudanças relevantes do GPMON. O formato segue o
 A versão canônica fica em `pubspec.yaml` (`version: X.Y.Z+build`): `X.Y.Z` vira
 o `versionName` e o número após `+` vira o `versionCode` do Android.
 
+## [Não lançado]
+
+### Corrigido
+
+- F32-T0: porta animava sozinha (agora só abre no warp), personagem espelhado ao
+  andar (poses A/B próprias no atlas), cursor da batalha reconstruindo o overlay
+  (seta isolada por `ValueNotifier`/`RepaintBoundary`) e tecla presa ao trocar de
+  tela (limpeza de direções/timers + `pointer` id no toque).
+- `docs/AUDITORIA_VISUAL.md` com inventário P0/P1/P2 e regressões em
+  `test/world_visuals_test.dart`, `test/battle_cursor_test.dart`,
+  `test/input_stuck_test.dart` e `test/touch_controls_test.dart`.
+
+### Adicionado
+
+- F34-T3: golpes de campo Corte/Surf/Força/Flash com `FieldMoves` (equipe +
+  flags), Surf liberando água, Bicicleta com passo duplo, Vara pescando com A,
+  Corda de Fuga retornando ao centro de cura e Doce Raro subindo
+  nível/golpe/evolução pela mochila. HMs ensinam sem serem consumidas; novos
+  golpes têm animação própria e itens têm ícones
+  (`test/field_moves_test.dart`).
+- F34-T1: intro do professor após NOVO JOGO, com três falas, escolha de gênero
+  (MENINO/MENINA) e teclado em grade 6×5 (ABC/abc/símbolos, ESPAÇO, APAGAR,
+  PÁGINA e OK, limite de 7) para os nomes do jogador e do rival. O gênero
+  persiste no save (fallback `boy`) e escolhe o novo sprite `player_f` no mundo
+  e no Surf (`test/name_entry_test.dart`, `test/new_game_intro_test.dart`).
+- F34-T2: encontros FireRed-like com 12 slots e pesos
+  20/20/10/10/10/10/5/5/4/4/1/1 (soma 100), faixas de nível por slot e métodos
+  grama/caverna/surf/pesca (`EncounterMethod`; mapas aceitam
+  `cave/surf/fishingEncounterId`). Adiciona Repelente, Super Repelente e
+  Repelente Máximo (100/200/250 passos) que bloqueiam selvagens abaixo do
+  líder, são usados pela mochila e persistem no save
+  (`test/encounters_firered_test.dart`).
+- F33 UX: mochila por bolsos (ITENS/ESFERAS/MÁQUINAS/CHAVE com esquerda/direita),
+  ficha do treinador (nome/ID/tempo/GPDex/insígnias/Hall) e evolução por pedra
+  fora da batalha (Braseiro, Folhaço e Marulho reagem a fire/leaf/water stone),
+  com cries por linhagem preparados para ramificação
+  (`test/pause_bag_card_test.dart`, `test/stone_evolution_test.dart`).
+- F33-T7: PP Up (`pp_up`) eleva o PP máximo de um golpe até três vezes, com
+  `ppUps` persistido por golpe, PP restaurado até o novo máximo no centro e uso
+  pela mochila; evolução por nível ganhou teste de regressão
+  (`test/pp_up_test.dart`, `test/evolution_test.dart`).
+- F33-T6: cobertura Gen 3 de fuga por velocidade/tentativas e EXP de
+  treinador ×1,5 com divisão entre participantes
+  (`test/escape_exp_gen3_test.dart`).
+- F33-T5: captura Gen 3 com bônus de esfera/status, `b` em 65536 e 4
+  checagens (0–3 balanços); Gen 1 preservado (`test/capture_gen3_test.dart`).
+- F33-T4: status Gen 3 — burn/poison 1/8, toxic escalonado, sono 2–5,
+  congelamento com 20% de descongelar, confusão 2–5 com auto-dano e paralisia
+  a 25%; Gen 1 preservado (`test/status_gen3_test.dart`).
+- F33-T3: 12 habilidades declarativas em `abilities.json`, hooks Gen 3 no
+  `Battle` (pinch, contato, intimidação, levitação, redução de dano, guts e
+  absorção) e seis bagas seguradas com cura/status no fim do turno; `heldItem`
+  persiste no save v4, a mochila equipa bagas e a ficha mostra habilidade/item
+  (`test/abilities_test.dart`).
+- F33-T2: dano Gen 3 no `Battle` — `Ruleset` injetável, atributos Gen 3,
+  crítico 1/16 (alto 1/4) ×2, roll 85–100%, burn corta físico e categoria
+  declarada por golpe (D3), preservando a Gen 1 nos testes
+  (`test/battle_gen3_test.dart`).
+- F33-T1: base do ruleset Gen 3 — IV 0–31, EV 0–255 (total 510), 25 Naturezas
+  (±10%), Sp.Atk/Sp.Def separados e interface `Ruleset` ao lado da Gen 1
+  (save v4; saves antigos caem em IV 15/natureza neutra e sem item).
+- F32-T7: log de falhas em `crash.log` (append rotativo de 64 KB) ligado a
+  `FlutterError.onError`/`runZonedGuarded`, com tela amigável e COPIAR LOG.
+
+### Alterado
+
+- F32-T9: menus com fonte em tamanho inteiro, feedback de pressionado nos
+  controles de toque, animação de tile com fase por posição, gutter default no
+  empacotador de atlas e ordem estável de atores; goldens regenerados.
+
+### Técnico
+
+- F32-T8: `tools/__pycache__` fora do git, `.gitignore` cobre caches Python e
+  `analysis_options` ganhou lints extras (retorno, campos finais, coleções,
+  interpolação, `new`/`this`, `super` parâmetros).
+- `flutter analyze` limpo e 536 testes verdes.
+
 ## [1.0.0] - 2026-12-07
 
 Build Android: `1`
@@ -29,6 +106,6 @@ Primeira versão completa e assinada para Android.
 
 ### Técnico
 
-- `flutter analyze` limpo e 333 testes verdes, incluindo fluxo crítico,
+- `flutter analyze` limpo e 333 testes verdes na 1.0.0, incluindo fluxo crítico,
   encontros, input, performance e goldens de HUD/telas.
 - Assets de arte, áudio e mapas gerados por scripts em `tools/`.

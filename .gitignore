@@ -4,3 +4,7 @@ build/
 .packages
 *.iml
 .idea/
+
+# Python caches (tools/)
+__pycache__/
+*.pyc

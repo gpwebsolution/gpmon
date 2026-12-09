@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +16,12 @@ import 'package:gpmon/ui/battle_overlay.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
 import 'package:gpmon/ui/fx/hud.dart';
 import 'package:gpmon/ui/fx/move_anims.dart';
+
+String _pngSize(String path) {
+  final data = File(path).readAsBytesSync();
+  final view = ByteData.sublistView(data);
+  return '${view.getUint32(16)}x${view.getUint32(20)}';
+}
 
 Battle _battle(GameController ctrl) {
   ctrl.state.options['battleAnimations'] = false;
@@ -48,6 +56,25 @@ void main() {
     expect(battleBgAsset('cave'), 'assets/images/battle_bg_cave.png');
     expect(battleBgAsset('gym'), 'assets/images/battle_bg_gym.png');
     expect(battleBgAsset('desconhecido'), 'assets/images/battle_bg_grass.png');
+  });
+
+  test('battleBgTallAsset cobre os contextos e cai em grama', () {
+    expect(
+        battleBgTallAsset('grass'), 'assets/images/battle_bg_grass_tall.png');
+    expect(
+        battleBgTallAsset('water'), 'assets/images/battle_bg_water_tall.png');
+    expect(battleBgTallAsset('cave'), 'assets/images/battle_bg_cave_tall.png');
+    expect(battleBgTallAsset('gym'), 'assets/images/battle_bg_gym_tall.png');
+    expect(battleBgTallAsset('x'), 'assets/images/battle_bg_grass_tall.png');
+  });
+
+  test('fundos wide 160×144 e tall 160×224 existem', () {
+    for (final theme in ['grass', 'water', 'cave', 'gym']) {
+      expect(_pngSize('assets/images/battle_bg_$theme.png'), '160x144',
+          reason: theme);
+      expect(_pngSize('assets/images/battle_bg_${theme}_tall.png'), '160x224',
+          reason: '${theme}_tall');
+    }
   });
 
   setUpAll(() async {

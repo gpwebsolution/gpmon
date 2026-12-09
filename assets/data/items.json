@@ -70,7 +70,9 @@
       "price": 100,
       "effect": {
         "kind": "status",
-        "cures": ["poison"]
+        "cures": [
+          "poison"
+        ]
       }
     },
     {
@@ -82,7 +84,9 @@
       "price": 200,
       "effect": {
         "kind": "status",
-        "cures": ["paralysis"]
+        "cures": [
+          "paralysis"
+        ]
       }
     },
     {
@@ -94,7 +98,9 @@
       "price": 250,
       "effect": {
         "kind": "status",
-        "cures": ["sleep"]
+        "cures": [
+          "sleep"
+        ]
       }
     },
     {
@@ -106,7 +112,9 @@
       "price": 250,
       "effect": {
         "kind": "status",
-        "cures": ["burn"]
+        "cures": [
+          "burn"
+        ]
       }
     },
     {
@@ -118,7 +126,9 @@
       "price": 250,
       "effect": {
         "kind": "status",
-        "cures": ["freeze"]
+        "cures": [
+          "freeze"
+        ]
       }
     },
     {
@@ -155,6 +165,53 @@
       "effect": {
         "kind": "revive",
         "fraction": 1.0
+      }
+    },
+    {
+      "id": "pp_up",
+      "name": "PP Up",
+      "desc": "Aumenta o PP máximo de um golpe.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 2000,
+      "effect": {
+        "kind": "ppUp"
+      }
+    },
+    {
+      "id": "repel",
+      "name": "Repelente",
+      "desc": "Afasta criaturas selvagens por 100 passos.",
+      "category": "misc",
+      "pocket": "items",
+      "price": 350,
+      "effect": {
+        "kind": "repel",
+        "steps": 100
+      }
+    },
+    {
+      "id": "super_repel",
+      "name": "Super Repelente",
+      "desc": "Afasta criaturas selvagens por 200 passos.",
+      "category": "misc",
+      "pocket": "items",
+      "price": 500,
+      "effect": {
+        "kind": "repel",
+        "steps": 200
+      }
+    },
+    {
+      "id": "max_repel",
+      "name": "Repelente Máximo",
+      "desc": "Afasta criaturas selvagens por 250 passos.",
+      "category": "misc",
+      "pocket": "items",
+      "price": 700,
+      "effect": {
+        "kind": "repel",
+        "steps": 250
       }
     },
     {
@@ -385,6 +442,172 @@
       "effect": {
         "kind": "teach",
         "tm": "tm11"
+      }
+    },
+    {
+      "id": "item_hm01",
+      "name": "HM01 Corte",
+      "desc": "Ensina Corte: corta árvores e arbustos no campo.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 0,
+      "effect": {
+        "kind": "teach",
+        "tm": "hm01"
+      }
+    },
+    {
+      "id": "item_hm02",
+      "name": "HM02 Surf",
+      "desc": "Ensina Surf: atravessa a água e pesca no campo.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 0,
+      "effect": {
+        "kind": "teach",
+        "tm": "hm02"
+      }
+    },
+    {
+      "id": "item_hm03",
+      "name": "HM03 Força",
+      "desc": "Ensina Força: empurra rochas pesadas no campo.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 0,
+      "effect": {
+        "kind": "teach",
+        "tm": "hm03"
+      }
+    },
+    {
+      "id": "item_hm04",
+      "name": "HM04 Flash",
+      "desc": "Ensina Flash: ilumina cavernas escuras.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 0,
+      "effect": {
+        "kind": "teach",
+        "tm": "hm04"
+      }
+    },
+    {
+      "id": "bicycle",
+      "name": "Bicicleta",
+      "desc": "Dobra a velocidade no mundo. Use pela mochila para montar.",
+      "category": "key",
+      "pocket": "key",
+      "price": 0,
+      "effect": {
+        "kind": "bicycle"
+      }
+    },
+    {
+      "id": "rod",
+      "name": "Vara",
+      "desc": "Pesque de frente para a água apertando A.",
+      "category": "key",
+      "pocket": "key",
+      "price": 0,
+      "effect": {
+        "kind": "rod"
+      }
+    },
+    {
+      "id": "escape_rope",
+      "name": "Corda de Fuga",
+      "desc": "Escapa de cavernas voltando ao último Centro de Cura.",
+      "category": "misc",
+      "pocket": "items",
+      "price": 500,
+      "effect": {
+        "kind": "escapeRope"
+      }
+    },
+    {
+      "id": "rare_candy",
+      "name": "Doce Raro",
+      "desc": "Sobe um nível de uma criatura.",
+      "category": "medicine",
+      "pocket": "items",
+      "price": 4800,
+      "effect": {
+        "kind": "rareCandy"
+      }
+    },
+    {
+      "id": "oran_berry",
+      "name": "Baga Oran",
+      "desc": "Restaura 10 HP quando o HP está baixo.",
+      "category": "berry",
+      "pocket": "items",
+      "price": 100,
+      "effect": {
+        "kind": "berryHeal",
+        "amount": 10,
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "sitrus_berry",
+      "name": "Baga Sitrus",
+      "desc": "Restaura 1/4 do HP quando o HP está baixo.",
+      "category": "berry",
+      "pocket": "items",
+      "price": 200,
+      "effect": {
+        "kind": "berryHeal",
+        "fraction": 4,
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "cheri_berry",
+      "name": "Baga Cheri",
+      "desc": "Cura paralisia.",
+      "category": "berry",
+      "pocket": "items",
+      "price": 100,
+      "effect": {
+        "kind": "berryStatus",
+        "status": "paralysis"
+      }
+    },
+    {
+      "id": "chesto_berry",
+      "name": "Baga Chesto",
+      "desc": "Acorda uma criatura adormecida.",
+      "category": "berry",
+      "pocket": "items",
+      "price": 100,
+      "effect": {
+        "kind": "berryStatus",
+        "status": "sleep"
+      }
+    },
+    {
+      "id": "pecha_berry",
+      "name": "Baga Pecha",
+      "desc": "Cura envenenamento.",
+      "category": "berry",
+      "pocket": "items",
+      "price": 100,
+      "effect": {
+        "kind": "berryStatus",
+        "status": "poison"
+      }
+    },
+    {
+      "id": "rawst_berry",
+      "name": "Baga Rawst",
+      "desc": "Cura queimadura.",
+      "category": "berry",
+      "pocket": "items",
+      "price": 100,
+      "effect": {
+        "kind": "berryStatus",
+        "status": "burn"
       }
     }
   ]

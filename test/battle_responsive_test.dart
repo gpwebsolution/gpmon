@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,10 +9,35 @@ import 'package:gpmon/game/controller.dart';
 import 'package:gpmon/game/data.dart';
 import 'package:gpmon/game/input.dart';
 import 'package:gpmon/game/models.dart';
+import 'package:gpmon/ui/battle/battle_viewport.dart';
 import 'package:gpmon/ui/battle_overlay.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
 import 'package:gpmon/ui/fx/hud.dart';
 import 'package:gpmon/ui/fx/move_anims.dart';
+
+/// Comparador com pequena tolerância para elementos animados (seta piscante e
+/// idle das criaturas) no golden.
+class _BattleGoldenComparator extends LocalFileComparator {
+  _BattleGoldenComparator(super.testFile);
+
+  static const double _tolerance = 0.005;
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final result = await GoldenFileComparator.compareLists(
+      imageBytes,
+      await getGoldenBytes(golden),
+    );
+    final passed = result.passed || result.diffPercent <= _tolerance;
+    if (passed) {
+      result.dispose();
+      return true;
+    }
+    final error = await generateFailureOutput(result, golden, basedir);
+    result.dispose();
+    throw FlutterError(error);
+  }
+}
 
 const _sizes = <Size>[
   Size(540, 780),
@@ -63,10 +90,13 @@ Future<void> _pump(WidgetTester tester, Battle battle, GameController ctrl,
   );
 }
 
-Future<bool> _advanceToMain(WidgetTester tester, String label) async {
+Future<bool> _advanceToMain(WidgetTester tester) async {
   for (var i = 0; i < 1400; i++) {
     await tester.pump(const Duration(milliseconds: 16));
-    if (i % 8 == 0 && find.text(label).evaluate().isNotEmpty) return true;
+    if (i % 8 == 0 &&
+        find.byKey(const Key('battle-main-menu')).evaluate().isNotEmpty) {
+      return true;
+    }
   }
   return false;
 }
@@ -75,6 +105,64 @@ Future<void> _pumps(WidgetTester tester, int frames) async {
   for (var i = 0; i < frames; i++) {
     await tester.pump(const Duration(milliseconds: 16));
   }
+}
+
+void _expectInside(WidgetTester tester, Size size, String tag) {
+  final frame = tester.getRect(find.byKey(const Key('battle-frame')));
+  expect(frame.left, greaterThanOrEqualTo(-0.01), reason: 'frame esq ($tag)');
+  expect(frame.top, greaterThanOrEqualTo(-0.01), reason: 'frame topo ($tag)');
+  expect(frame.right, lessThanOrEqualTo(size.width + 0.01),
+      reason: 'frame dir ($tag)');
+  expect(frame.bottom, lessThanOrEqualTo(size.height + 0.01),
+      reason: 'frame baixo ($tag)');
+}
+
+Future<void> _exerciseMenus(
+    WidgetTester tester, GameController ctrl, Size size, String tag) async {
+  expect(await _advanceToMain(tester), isTrue,
+      reason: 'menu principal não apareceu ($tag)');
+  expect(tester.takeException(), isNull, reason: 'menu ($tag)');
+  _expectInside(tester, size, tag);
+
+  // LUTAR -> lista de golpes.
+  ctrl.input.down(Btn.a);
+  await _pumps(tester, 20);
+  expect(tester.takeException(), isNull, reason: 'golpes ($tag)');
+  ctrl.input.down(Btn.b);
+  await _pumps(tester, 20);
+
+  // MOCHILA.
+  ctrl.input.down(Btn.down);
+  ctrl.input.down(Btn.a);
+  await _pumps(tester, 20);
+  expect(tester.takeException(), isNull, reason: 'mochila ($tag)');
+  ctrl.input.down(Btn.b);
+  await _pumps(tester, 20);
+
+  // CRIATURA (troca).
+  ctrl.input.down(Btn.right);
+  ctrl.input.down(Btn.a);
+  await _pumps(tester, 20);
+  expect(tester.takeException(), isNull, reason: 'time ($tag)');
+  ctrl.input.down(Btn.b);
+  await _pumps(tester, 20);
+  expect(tester.takeException(), isNull, reason: 'fim dos menus ($tag)');
+}
+
+Future<void> _precacheBattle(WidgetTester tester) async {
+  final context = tester.element(find.byType(BattleOverlay));
+  final assets = <String>{
+    battleBgAsset('grass'),
+    battleBgTallAsset('grass'),
+    if (Data.species['brasito'] != null) Data.species['brasito']!.backAsset,
+    if (Data.species['folhinha'] != null) Data.species['folhinha']!.frontAsset,
+  };
+  await tester.runAsync(() async {
+    for (final asset in assets) {
+      await precacheImage(AssetImage(asset), context);
+    }
+  });
+  await tester.pump();
 }
 
 void main() {
@@ -97,60 +185,79 @@ void main() {
           addTearDown(tester.view.reset);
           final battle = _battle(ctrl);
           await _pump(tester, battle, ctrl, size, scale, lang);
-
-          final fight = Data.string('battle_fight', 'LUTAR');
-          expect(await _advanceToMain(tester, fight), isTrue,
-              reason: 'menu principal não apareceu ($tag)');
-          expect(tester.takeException(), isNull);
-
-          // Nada deve sair do frame.
-          final rect = tester.getRect(find.byType(BattleOverlay));
-          expect(rect.left, greaterThanOrEqualTo(-0.01));
-          expect(rect.top, greaterThanOrEqualTo(-0.01));
-          expect(rect.right, lessThanOrEqualTo(size.width + 0.01));
-          expect(rect.bottom, lessThanOrEqualTo(size.height + 0.01));
-
-          // LUTAR -> lista de golpes.
-          ctrl.input.down(Btn.a);
-          await _pumps(tester, 20);
-          expect(tester.takeException(), isNull, reason: 'golpes ($tag)');
-          ctrl.input.down(Btn.b);
-          await _pumps(tester, 20);
-
-          // MOCHILA.
-          ctrl.input.down(Btn.down);
-          ctrl.input.down(Btn.a);
-          await _pumps(tester, 20);
-          expect(tester.takeException(), isNull, reason: 'mochila ($tag)');
-          ctrl.input.down(Btn.b);
-          await _pumps(tester, 20);
-
-          // CRIATURA (troca).
-          ctrl.input.down(Btn.right);
-          ctrl.input.down(Btn.a);
-          await _pumps(tester, 20);
-          expect(tester.takeException(), isNull, reason: 'time ($tag)');
-          ctrl.input.down(Btn.b);
-          await _pumps(tester, 20);
-          expect(tester.takeException(), isNull);
+          await _exerciseMenus(tester, ctrl, size, 'selvagem $tag');
         });
       }
     }
   }
 
   for (final size in _sizes) {
+    for (final scale in _scales) {
+      for (final lang in _langs) {
+        final tag = '${size.width.toInt()}x${size.height.toInt()} '
+            'x$scale $lang';
+        for (final kind in const ['treinador', 'líder']) {
+          testWidgets('$kind sem overflow ($tag)', (tester) async {
+            final ctrl = GameController();
+            addTearDown(ctrl.dispose);
+            addTearDown(tester.view.reset);
+            final sprite = kind == 'líder' ? 'trainer_leader' : 'trainer_rival';
+            final battle = _battle(ctrl,
+                trainer: true, sprite: sprite, name: 'Treinador Teste');
+            await _pump(tester, battle, ctrl, size, scale, lang);
+            await _exerciseMenus(tester, ctrl, size, '$kind $tag');
+          });
+        }
+      }
+    }
+  }
+
+  testWidgets('menus de batalha usam fonte bitmap e expõem rótulos',
+      (tester) async {
+    final ctrl = GameController();
+    addTearDown(ctrl.dispose);
+    addTearDown(tester.view.reset);
+    await _pump(tester, _battle(ctrl), ctrl, const Size(393, 524), 1.0, 'pt');
+    expect(await _advanceToMain(tester), isTrue);
+    final labels = [
+      Data.string('battle_fight', 'LUTAR'),
+      Data.string('battle_creature', 'CRIATURA'),
+      Data.string('battle_bag', 'MOCHILA'),
+    ];
+    for (final label in labels) {
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.label == label,
+        ),
+        findsWidgets,
+        reason: label,
+      );
+      expect(find.text(label), findsNothing, reason: '$label é bitmap');
+    }
+  });
+
+  for (final size in _sizes) {
+    final tag = '${size.width.toInt()}x${size.height.toInt()}';
     testWidgets(
-        'treinador e líder sem overflow '
-        '(${size.width.toInt()}x${size.height.toInt()})', (tester) async {
+        'golden da batalha (${size.width.toInt()}x'
+        '${size.height.toInt()})', (tester) async {
+      final previous = goldenFileComparator;
+      goldenFileComparator = _BattleGoldenComparator(
+        Uri.parse('test/battle_responsive_test.dart'),
+      );
+      addTearDown(() => goldenFileComparator = previous);
       final ctrl = GameController();
       addTearDown(ctrl.dispose);
       addTearDown(tester.view.reset);
-      final battle = _battle(ctrl,
-          trainer: true, sprite: 'trainer_leader', name: 'Líder Maré');
+      final battle = _battle(ctrl);
       await _pump(tester, battle, ctrl, size, 1.0, 'pt');
-      await _pumps(tester, 900);
-      expect(tester.takeException(), isNull);
-      expect(find.byType(BattleOverlay), findsOneWidget);
-    });
+      await _precacheBattle(tester);
+      expect(await _advanceToMain(tester), isTrue);
+      await _pumps(tester, 4);
+      await expectLater(
+        find.byKey(const Key('battle-frame')),
+        matchesGoldenFile('goldens/battle/${tag.replaceAll('x', '_')}.png'),
+      );
+    }, skip: !Platform.isLinux);
   }
 }

@@ -500,6 +500,10 @@
       "priority": 0,
       "effects": [
         {
+          "kind": "confuse",
+          "chance": 100
+        },
+        {
           "kind": "statStage",
           "stat": "accuracy",
           "delta": -1,
@@ -1115,7 +1119,7 @@
       "effects": [
         {
           "kind": "inflictStatus",
-          "status": "poison",
+          "status": "toxic",
           "chance": 100
         }
       ],
@@ -1303,6 +1307,61 @@
           "stat": "special",
           "delta": 1,
           "target": "self"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "corte",
+      "name": "Corte",
+      "type": "normal",
+      "category": "physical",
+      "power": 50,
+      "accuracy": 95,
+      "pp": 30,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "surf",
+      "name": "Surf",
+      "type": "water",
+      "category": "special",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [],
+      "anim": "water"
+    },
+    {
+      "id": "forca",
+      "name": "Força",
+      "type": "normal",
+      "category": "physical",
+      "power": 80,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "flash",
+      "name": "Flash",
+      "type": "normal",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "accuracy",
+          "delta": -1,
+          "target": "target"
         }
       ],
       "anim": "status"

@@ -5,11 +5,13 @@ library;
 
 import 'dart:async';
 import 'dart:math';
+import 'package:flutter/foundation.dart' show ValueListenable, ValueNotifier;
 import 'package:flutter/material.dart';
 import '../game/audio.dart';
 import '../game/battle.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
+import '../game/haptics.dart';
 import '../game/input.dart';
 import 'fx/atlas.dart';
 import 'fx/creature_sprite.dart';
@@ -44,6 +46,9 @@ class _BattleOverlayState extends State<BattleOverlay> {
 
   final _Disp _pe = _Disp(); // inimigo
   final _Disp _pp = _Disp(); // jogador
+
+  /// Layout lógico da arena para o tamanho atual (F31-T3).
+  BattleLayout _layout = BattleLayout.standard();
   _Phase _phase = _Phase.busy;
   int _cursor = 0;
   String _pendingItem = 'potion';
@@ -102,7 +107,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
   double _transition = 1;
   BattleWipeStyle _wipeStyle = BattleWipeStyle.wild;
 
-  bool _arrowOn = true;
+  /// Seta piscante isolada: muda sem reconstruir o overlay inteiro.
+  final ValueNotifier<bool> _arrowOn = ValueNotifier<bool>(true);
   late final _Blink _blink;
 
   // Treinador adversário (entra antes de enviar a criatura).
@@ -136,7 +142,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
     super.initState();
     _wipeStyle = _styleFor(b);
     _blink = _Blink(() {
-      if (mounted) setState(() => _arrowOn = !_arrowOn);
+      if (mounted) _arrowOn.value = !_arrowOn.value;
     });
     _clock.addListener(_blink);
     unawaited(AudioService.instance.playAmbient('amb_battle_${b.battleBg}'));
@@ -155,6 +161,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
     widget.ctrl.input.remove(_onBtnHandler);
     _clock.removeListener(_blink);
     _clock.dispose();
+    _arrowOn.dispose();
     _fx.dispose();
     unawaited(AudioService.instance.stopAmbient());
     super.dispose();
@@ -165,6 +172,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   // ------------------------------------------------------------ interface
   @override
   Widget build(BuildContext context) {
+    BattleOverlay.debugBuilds++;
     final showTeam = _phase == _Phase.team ||
         _phase == _Phase.forced ||
         _phase == _Phase.bagTarget;
@@ -174,25 +182,12 @@ class _BattleOverlayState extends State<BattleOverlay> {
       background: b.battleBg,
       weather: weather,
       dayPhase: dayPhase,
-      child: FxLayer(
-        clock: _clock,
-        controller: _fx,
-        child: Container(
-          color: Gb.bg,
+      builder: (context, layout) {
+        _layout = layout;
+        return FxLayer(
+          clock: _clock,
+          controller: _fx,
           child: Stack(children: [
-            Positioned(
-              left: 0,
-              top: 0,
-              width: Gb.screenW,
-              height: BattleLayout.arenaHeight,
-              child: Image.asset(
-                battleBgAsset(b.battleBg),
-                width: Gb.screenW,
-                height: BattleLayout.arenaHeight,
-                fit: BoxFit.fill,
-                filterQuality: FilterQuality.none,
-              ),
-            ),
             Positioned.fill(
               child: BattleClimateOverlay(
                 weather: weather,
@@ -201,13 +196,13 @@ class _BattleOverlayState extends State<BattleOverlay> {
             ),
             // inimigo
             Positioned(
-                left: 4,
-                top: 6,
-                width: 84,
+                left: layout.enemyInfoRect.left,
+                top: layout.enemyInfoRect.top,
+                width: layout.enemyInfoRect.width,
                 child: _infoBox(_pe, player: false)),
             Positioned(
-              left: 92 + _enemyDx,
-              top: 2 + _enemyDy,
+              left: layout.enemyCenter.dx - 32 + _enemyDx,
+              top: layout.enemyCenter.dy - 32 + _enemyDy,
               width: 64,
               height: 64,
               child: _creatureSprite(_pe, enemy: true),
@@ -225,16 +220,16 @@ class _BattleOverlayState extends State<BattleOverlay> {
               ),
             // jogador
             Positioned(
-              left: 6 + _playerDx,
-              top: 33 + _playerDy,
+              left: layout.playerCenter.dx - 32 + _playerDx,
+              top: layout.playerCenter.dy - 32 + _playerDy,
               width: 64,
               height: 64,
               child: _creatureSprite(_pp, enemy: false),
             ),
             if (_evolving)
               Positioned(
-                left: 6,
-                top: 33,
+                left: layout.playerCenter.dx - 32,
+                top: layout.playerCenter.dy - 32,
                 width: 64,
                 height: 64,
                 child: Transform.scale(
@@ -245,7 +240,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
             if (_ptrainerVisible)
               Positioned(
                 left: 0,
-                top: 38,
+                top: layout.playerCenter.dy - 26,
                 width: 56,
                 height: 56,
                 child: FxSpriteView(
@@ -256,9 +251,9 @@ class _BattleOverlayState extends State<BattleOverlay> {
                 ),
               ),
             Positioned(
-                left: 72,
-                top: 64,
-                width: 86,
+                left: layout.playerInfoRect.left,
+                top: layout.playerInfoRect.top,
+                width: layout.playerInfoRect.width,
                 child: _infoBox(_pp, player: true)),
             // efeitos
             if (_fxActive)
@@ -303,7 +298,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
                   child: CustomPaint(
                     painter: RecallFxPainter(
                       t: _enemyRecall,
-                      center: BattleLayout.enemyCenter,
+                      center: layout.enemyCenter,
                     ),
                   ),
                 ),
@@ -314,7 +309,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
                   child: CustomPaint(
                     painter: RecallFxPainter(
                       t: _playerRecall,
-                      center: BattleLayout.playerCenter,
+                      center: layout.playerCenter,
                     ),
                   ),
                 ),
@@ -374,7 +369,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
             Positioned(
                 left: 0,
                 right: 0,
-                top: BattleLayout.bottomTop,
+                top: layout.bottomTop,
                 bottom: 0,
                 child: _bottom()),
             if (showTeam)
@@ -382,7 +377,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
                   left: 0,
                   right: 0,
                   top: 0,
-                  height: BattleLayout.arenaHeight,
+                  height: layout.arenaHeight,
                   child: _teamPanel()),
             if (_transition > 0)
               Positioned.fill(
@@ -392,8 +387,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
                 ),
               ),
           ]),
-        ),
-      ),
+        );
+      },
     );
   }
 }

@@ -27,6 +27,7 @@ void main() {
     for (final tm in Data.tms.values) {
       expect(Data.moves.containsKey(tm.move), isTrue, reason: tm.id);
       expect(Data.items.containsKey(tm.item), isTrue, reason: tm.id);
+      if (tm.hm) continue;
       expect(Data.shops['tm']!.entries.any((e) => e.item == tm.item), isTrue,
           reason: tm.id);
     }

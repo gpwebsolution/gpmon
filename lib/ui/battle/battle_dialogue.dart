@@ -50,23 +50,29 @@ extension _BattleDialogue on _BattleOverlayState {
     await _wait(FxTimings.messageHold);
   }
 
-  Widget _dialogue(String text, {required int cols, bool arrow = false}) {
+  Widget _dialogue(String text,
+      {required int cols, ValueListenable<bool>? arrow}) {
     final lines = _wrapLines(text, cols, 2);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (final line in lines) PixelText(line, scale: 0.9),
-        if (arrow)
-          Align(
-            alignment: Alignment.bottomRight,
-            child: _arrowOn
-                ? const FxSpriteView(
-                    name: 'hud_arrow_down_a', width: 6, height: 6)
-                : const FxSpriteView(
-                    name: 'hud_arrow_down_b', width: 6, height: 6),
-          ),
-      ],
+    return Semantics(
+      key: const Key('battle-dialogue'),
+      container: true,
+      label: text,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (final line in lines) PixelText(line),
+          if (arrow != null)
+            Align(
+              alignment: Alignment.bottomRight,
+              child: _BlinkSprite(
+                on: arrow,
+                onName: 'hud_arrow_down_a',
+                offName: 'hud_arrow_down_b',
+              ),
+            ),
+        ],
+      ),
     );
   }
 
