@@ -835,14 +835,15 @@ def hp_tile(fill, part, color, n=8):
     b.rect(0, 0, 7, 7, '#d8e0b0')
     b.rect(0, 0, 7, 0, OUTLINE)
     b.rect(0, 7, 7, 7, OUTLINE)
+    # left/mid/right desenham só o TRILHO (vazio); a cor entra apenas em
+    # 'fill'/'partial'. Antes o trilho vinha pintado com a cor cheia e a
+    # barra parecia sempre cheia (só mudava de cor).
     if part == 'left':
         b.rect(0, 0, 0, 7, OUTLINE)
-        b.rect(1, 1, 6, 6, color)
     elif part == 'right':
         b.rect(7, 0, 7, 7, OUTLINE)
-        b.rect(1, 1, 6, 6, color)
     elif part == 'mid':
-        b.rect(0, 1, 7, 6, color)
+        pass
     elif part == 'fill':
         b.rect(0, 1, 7, 6, color)
     elif part == 'partial':
@@ -859,10 +860,10 @@ def exp_tile(part, n=8):
     b.rect(0, 5, 7, 5, OUTLINE)
     if part == 'left':
         b.rect(0, 0, 0, 5, OUTLINE)
-        b.rect(1, 1, 6, 4, '#3068e0')
     elif part == 'right':
         b.rect(7, 0, 7, 5, OUTLINE)
-        b.rect(1, 1, 6, 4, '#3068e0')
+    elif part == 'mid':
+        pass
     elif part == 'fill':
         b.rect(0, 1, 7, 4, '#3068e0')
     else:
@@ -966,7 +967,7 @@ def gen_hud():
             packer.place(f'hud_hp_{color_name}_p{n}',
                          hp_tile(True, 'partial', color, n))
     packer.place('hud_exp_left', exp_tile('left'))
-    packer.place('hud_exp_mid', exp_tile('fill'))
+    packer.place('hud_exp_mid', exp_tile('mid'))
     packer.place('hud_exp_right', exp_tile('right'))
     packer.place('hud_exp_fill', exp_tile('fill'))
     for n in range(1, 8):

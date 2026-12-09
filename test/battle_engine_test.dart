@@ -748,4 +748,21 @@ void main() {
     b.forceSwitch(1);
     expect(b.stage(Side.player, StatKind.speed), 0);
   });
+
+  test('golpe de dano com statStage target=self sobe o atributo de quem usou',
+      () {
+    final p = Creature.create('brasito', 50)..moves = [MoveSlot('psico', 15)];
+    final s = GameState.newGame()..team.add(p);
+    final b = Battle(
+      playerTeam: s.team,
+      enemyTeam: [Creature.create('gotinha', 50)],
+      state: s,
+      rng: _NoCritRandom(),
+    );
+    b.start();
+    b.fight(0);
+    expect(b.enemy.fainted, isFalse);
+    expect(b.stage(Side.player, StatKind.special), 1);
+    expect(b.stage(Side.enemy, StatKind.special), 0);
+  });
 }

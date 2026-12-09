@@ -279,6 +279,14 @@ class Battle {
     _participants.add(playerTeam[playerIdx]);
   }
 
+  /// Um novo inimigo em campo zera a divisão de XP: só quem está lutando
+  /// contra ELE participa (antes, todos que já lutaram na batalha dividiam).
+  void _resetParticipants() {
+    _participants
+      ..clear()
+      ..add(player);
+  }
+
   Creature get player => playerTeam[playerIdx];
   Creature get enemy => enemyTeam[enemyIdx];
 
@@ -763,6 +771,7 @@ class Battle {
     ev.add(BattleEvent.msg('$trainerName recolheu ${enemy.name}!'));
     enemyIdx = idx;
     _resetStages(Side.enemy);
+    _resetParticipants();
     ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
     ev.add(BattleEvent.sendOut(Side.enemy, enemy));
     _onSwitchIn(Side.enemy, ev);
@@ -848,7 +857,9 @@ class Battle {
       if (!def.fainted) {
         _tryInflict(defSide, move, ev);
         _tryConfuse(defSide, move, ev);
-        _applyStat(defSide, move, ev);
+        // Golpes como Cristal/Psico sobem o atributo de QUEM USOU (target: self);
+        // antes o bônus ia para o alvo atingido.
+        _applyStat(move.targetSelf ? side : defSide, move, ev);
         _tryContactStatus(defSide, move, ev);
       }
     } else {
@@ -1238,6 +1249,7 @@ class Battle {
     if (next >= 0) {
       enemyIdx = next;
       _resetStages(Side.enemy);
+      _resetParticipants();
       ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
       _onSwitchIn(Side.enemy, ev);

@@ -365,10 +365,18 @@ class _HudBarPainter extends CustomPainter {
         Rect.fromLTWH(size.width - cap, 0, cap, size.height));
     final trackW = size.width - 2 * cap;
     _draw(canvas, '${_prefix}_mid', Rect.fromLTWH(cap, 0, trackW, size.height));
-    final fillW = trackW * fraction;
+    // O trilho (left/mid/right) é vazio; o preenchimento corre por dentro da
+    // moldura (1px de borda de cada lado) e encolhe/cresce com a fração,
+    // sempre em passos de pixel do HUD (look Game Boy). Com HP > 0 sobra ao
+    // menos 1px visível, para a barra nunca parecer "zerada" com a criatura viva.
+    final unit = scale;
+    final inner = size.width - 2 * unit;
+    var fillW = (inner * fraction / unit).round() * unit;
+    if (fraction > 0 && fillW < unit) fillW = unit;
+    if (fillW > inner) fillW = inner;
     if (fillW > 0.01) {
-      _draw(
-          canvas, '${_prefix}_fill', Rect.fromLTWH(cap, 0, fillW, size.height));
+      _draw(canvas, '${_prefix}_fill',
+          Rect.fromLTWH(unit, 0, fillW, size.height));
     }
   }
 
