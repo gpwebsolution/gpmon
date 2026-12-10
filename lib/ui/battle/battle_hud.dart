@@ -60,7 +60,7 @@ extension _BattleHud on _BattleOverlayState {
                 Expanded(
                   child: PixelText(
                     d.name.toUpperCase(),
-                    maxWidth: player ? 48 : 46,
+                    maxWidth: 68,
                   ),
                 ),
                 if (statusName != null)

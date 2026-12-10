@@ -27,10 +27,9 @@ Build Android: `2`
 
 ### Adicionado
 
-- F37: marca própria **GPMON** (logotipo + gema hexagonal com estrela)
-  substituindo a esfera antiga; logo, ícone adaptativo/monochrome, splash,
-  ícones Android e de loja e esferas de captura regenerados por
-  `tools/generate_brand.py`. O emblema do ícone adaptativo (gema + GPMON) fica
+- F37: marca **GPMON** com a logo oficial do autor (`assets/brand/gpmon.png`);
+  logo, ícone adaptativo/monochrome, splash, ícones Android e de loja
+  regenerados por `tools/generate_brand.py`. O emblema do ícone adaptativo fica
   dentro da zona segura de 66dp para não ser cortado pela máscara do launcher,
   com teste de regressão em `test/android_assets_test.dart`.
 - F37: material de loja em `assets/store/` com capturas 1080×1920

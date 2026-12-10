@@ -182,7 +182,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     // Menus e telas de interface respeitam notch e barra de gestos; o mundo
     // continua desenhando em tela cheia (immersive).
     Widget safe(Widget child) => SafeArea(child: child);
-    Widget overlay(Widget child) => RepaintBoundary(child: safe(child));
+    Widget overlay(Widget child, {bool safeArea = true}) =>
+        RepaintBoundary(child: safeArea ? safe(child) : child);
     if (!ctrl.inGame || ctrl.game == null) {
       if (ctrl.screens.top == AppScreen.newGameIntro) {
         return safe(NewGameIntro(key: const ValueKey('new_game'), ctrl: ctrl));
@@ -205,7 +206,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
             final bt = ctrl.battle;
             if (bt == null) return const SizedBox.shrink();
             return overlay(
-                BattleOverlay(key: ObjectKey(bt), ctrl: ctrl, battle: bt));
+                BattleOverlay(key: ObjectKey(bt), ctrl: ctrl, battle: bt),
+                safeArea: false);
           },
           'pause': (context, g) => overlay(PauseOverlay(ctrl: ctrl)),
           'shop': (context, g) {

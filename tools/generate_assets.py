@@ -5,13 +5,14 @@ Arte no estilo Game Boy / Pokemon Red: paleta curta, contorno preto e formas
 chunky. Todas as criaturas sao desenhos originais inspirados no genero.
 """
 import os
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from tileset import TILE_NAMES
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, '..', 'assets', 'images')
 BRAND = os.path.join(BASE, '..', 'assets', 'brand')
+FONT_BOLD = os.path.join(BASE, '..', 'assets', 'fonts', 'PixelifySans-Bold.ttf')
 os.makedirs(os.path.join(OUT, 'creatures'), exist_ok=True)
 os.makedirs(os.path.join(OUT, 'chars'), exist_ok=True)
 os.makedirs(BRAND, exist_ok=True)
@@ -1148,9 +1149,8 @@ def logo_banner(src):
 
 def icon_banner(src):
     # Banner largo para o icone adaptativo do Android (texto em destaque).
-    crop = src.crop((60, 260, 1490, 730))
-    crop = crop.crop(crop.getbbox())
-    pad = 10
+    crop = src.crop(src.getbbox())
+    pad = max(8, int(max(crop.size) * 0.03))
     banner = Image.new('RGBA', (crop.width + pad * 2, crop.height + pad * 2), T)
     banner.alpha_composite(crop, (pad, pad))
     w = 800
@@ -1180,22 +1180,28 @@ def app_icon(src):
     return icon
 
 
-def monochrome_icon(banner):
-    """Silhueta branca do logo para o ícone temático (Android 13+)."""
-    fg = Image.new('RGBA', (108, 108), T)
-    fw = max(1, round(108 * 0.60))
-    fb = banner.resize((fw, round(banner.height * fw / banner.width)), Image.LANCZOS)
-    white = Image.new('RGBA', fb.size, (255, 255, 255, 255))
-    white.putalpha(fb.split()[3])
-    fg.alpha_composite(white, ((fg.width - fw) // 2, (fg.height - fb.height) // 2))
-    return fg
+def monochrome_icon(banner, size=108):
+    """Silhueta branca 'GPMON' para o ícone temático (Android 13+)."""
+    im = Image.new('RGBA', (size, size), T)
+    d = ImageDraw.Draw(im)
+    text = 'GPMON'
+    font_size = int(size * 0.34)
+    font = ImageFont.truetype(FONT_BOLD, font_size)
+    while (font.getbbox(text)[2] - font.getbbox(text)[0] > size * 0.62
+           and font_size > 8):
+        font_size -= 2
+        font = ImageFont.truetype(FONT_BOLD, font_size)
+    box = font.getbbox(text)
+    tx = (size - (box[2] - box[0])) // 2 - box[0]
+    ty = (size - (box[3] - box[1])) // 2 - box[1]
+    d.text((tx, ty), text, font=font, fill=(255, 255, 255, 255))
+    return im
 
 
 def write_android_icons(icon, banner):
     res = os.path.join(BASE, '..', 'android', 'app', 'src', 'main', 'res')
     if not os.path.isdir(res):
         return
-    mono = monochrome_icon(banner)
     for name, scale in {'mdpi': 1.0, 'hdpi': 1.5, 'xhdpi': 2.0,
                         'xxhdpi': 3.0, 'xxxhdpi': 4.0}.items():
         d = os.path.join(res, 'mipmap-' + name)
@@ -1215,7 +1221,7 @@ def write_android_icons(icon, banner):
         fb = banner.resize((fw, round(banner.height * fw / banner.width)), Image.LANCZOS)
         fg.alpha_composite(fb, ((fg.width - fw) // 2, (fg.height - fb.height) // 2))
         fg.save(os.path.join(d, 'ic_launcher_foreground.png'))
-        mono.resize(fg.size, Image.LANCZOS).save(
+        monochrome_icon(banner, fg.width).save(
             os.path.join(d, 'ic_launcher_monochrome.png'))
 
 
@@ -1279,7 +1285,7 @@ for theme in ('rival', 'leader', 'elite', 'champion', 'default'):
 title_bg().save(os.path.join(OUT, 'title_bg.png'))
 
 # logo e icone do app: usam a arte GPMON original quando disponivel.
-brand_path = os.path.join(BRAND, 'gpmon1.png')
+brand_path = os.path.join(BRAND, 'gpmon.png')
 if os.path.exists(brand_path):
     brand = Image.open(brand_path).convert('RGBA')
     banner = logo_banner(brand)

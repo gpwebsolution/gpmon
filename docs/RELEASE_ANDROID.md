@@ -54,13 +54,14 @@ o Play Console (teste interno) ou gere APKs com `bundletool`.
 
 ## Splash, ícones e orientação
 
-- Marca **GPMON**: logotipo GPMON + gema hexagonal com estrela (sem
-  esfera/botão de marca registrada), gerada por `tools/generate_brand.py` em
-  `assets/images/logo.png`, `assets/brand/` e `assets/store/`.
+- Marca **GPMON**: logo oficial fornecida pelo autor em `assets/brand/gpmon.png`
+  (letras amarelas, contorno azul, esfera vermelha/branca e energia azul),
+  gerada por `tools/generate_brand.py` em `assets/images/logo.png`,
+  `assets/brand/` e `assets/store/`.
 - Ícone adaptativo normal, redondo e camada `monochrome` (Android 13+) em cinco
   densidades; XMLs em `mipmap-anydpi-v26/` e `mipmap-anydpi-v33/`. O emblema do
-  foreground (gema + palavra GPMON) fica dentro da zona segura de 66dp, então a
-  máscara do launcher não corta partes da arte.
+  foreground (logo GPMON) fica dentro da zona segura de 66dp, então a máscara do
+  launcher não corta partes da arte.
 - Splash dedicado em `drawable-<densidade>/splash_logo.png`, centralizado em
   retrato e paisagem, com tema Android 12+ (`values-v31`) usando
   `windowSplashScreenAnimatedIcon`.

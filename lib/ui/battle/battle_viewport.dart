@@ -92,65 +92,91 @@ class BattleViewport extends StatelessWidget {
       data: clamped,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final layout = BattleLayout.forSize(
+          // O fundo cobre toda a área de jogo (inclusive a faixa da câmera);
+          // HUD, sprites e menus ficam dentro da área segura.
+          final padding = MediaQuery.paddingOf(context);
+          final contentW =
+              math.max(1.0, constraints.maxWidth - padding.horizontal);
+          final contentH =
+              math.max(1.0, constraints.maxHeight - padding.vertical);
+          final layout = BattleLayout.forSize(contentW, contentH);
+          final backdrop = BattleLayout.forSize(
             constraints.maxWidth,
             constraints.maxHeight,
           );
-          return _buildBody(context, layout);
+          return _buildBody(context, layout, backdrop, padding);
         },
       ),
     );
   }
 
-  Widget _buildBody(BuildContext context, BattleLayout layout) {
-    final scene = RepaintBoundary(
+  Widget _buildBody(
+    BuildContext context,
+    BattleLayout layout,
+    BattleLayout backdrop,
+    EdgeInsets padding,
+  ) {
+    final scene = SizedBox(
+      width: layout.width,
+      height: layout.height,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(
+            child: IgnorePointer(
+              child: _BattleAtmosphere(theme: background),
+            ),
+          ),
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: BattleClimateOverlay(weather: weather, dayPhase: dayPhase),
+            ),
+          ),
+          DefaultTextStyle(
+            style: Gb.text(),
+            child: builder(context, layout),
+          ),
+        ],
+      ),
+    );
+
+    return RepaintBoundary(
       key: const Key('battle-frame'),
-      child: SizedBox(
-        width: layout.width,
-        height: layout.height,
+      child: ColoredBox(
+        color: const Color(0xFF071120),
         child: Stack(
           fit: StackFit.expand,
           children: [
-            _background(layout),
-            Positioned.fill(
-              child: IgnorePointer(
-                child: _BattleAtmosphere(theme: background),
+            // Fundo em tela cheia, atrás das barras/câmera do sistema.
+            _background(backdrop),
+            Positioned.fromRect(
+              rect: Rect.fromLTWH(
+                padding.left,
+                padding.top,
+                layout.width * layout.scale,
+                layout.height * layout.scale,
               ),
-            ),
-            Positioned.fill(
-              child: RepaintBoundary(
-                child:
-                    BattleClimateOverlay(weather: weather, dayPhase: dayPhase),
+              child: FittedBox(
+                fit: BoxFit.contain,
+                child: scene,
               ),
-            ),
-            DefaultTextStyle(
-              style: Gb.text(),
-              child: builder(context, layout),
             ),
           ],
         ),
       ),
     );
-
-    return ColoredBox(
-      color: const Color(0xFF071120),
-      child: Center(
-        child: FittedBox(
-          fit: BoxFit.contain,
-          child: scene,
-        ),
-      ),
-    );
   }
 
-  Widget _background(BattleLayout layout) {
-    final tall = layout.height > BattleLayout.minHeight + 0.5;
+  Widget _background(BattleLayout backdrop) {
+    final tall = backdrop.height > BattleLayout.minHeight + 0.5;
     final asset =
         tall ? battleBgTallAsset(background) : battleBgAsset(background);
     return Positioned.fill(
       child: Image.asset(
         asset,
-        fit: BoxFit.fill,
+        // `cover` evita esticar a arte em telas muito altas; `fill` mantém a
+        // arena alinhada nos casos largos (160×144).
+        fit: tall ? BoxFit.cover : BoxFit.fill,
         filterQuality: FilterQuality.none,
         errorBuilder: (_, __, ___) =>
             ColoredBox(color: tall ? Gb.bg : Gb.shade),

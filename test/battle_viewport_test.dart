@@ -107,6 +107,27 @@ void main() {
     expect(find.byType(BattleClimateOverlay), findsNWidgets(2));
   });
 
+  testWidgets('batalha preenche a largura disponível da tela', (tester) async {
+    const size = Size(393, 700);
+    await tester.binding.setSurfaceSize(size);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final ctrl = GameController();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: BattleOverlay(ctrl: ctrl, battle: _battle(ctrl))),
+      ),
+    );
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    final frame = tester.getRect(find.byKey(const Key('battle-frame')));
+    expect(frame.left, closeTo(0, 0.5));
+    expect(frame.right, closeTo(size.width, 0.5));
+    expect(frame.width, closeTo(size.width, 0.5),
+        reason: 'a moldura da batalha deve ocupar a largura disponível');
+    expect(tester.takeException(), isNull);
+  });
+
   for (final size in const [
     Size(360, 800),
     Size(800, 360),

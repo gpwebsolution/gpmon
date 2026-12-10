@@ -229,29 +229,50 @@ extension _BattleMenu on _BattleOverlayState {
     return HudBox(
       padding: const EdgeInsets.all(4),
       child: switch (_phase) {
-        _Phase.main => Row(key: const Key('battle-main-menu'), children: [
-            Expanded(child: _dialogue(text, cols: 13, arrow: _arrowOn)),
-            SizedBox(
-              width: 74,
-              child: Wrap(children: [
-                for (var i = 0; i < 4; i++)
-                  SizedBox(
-                    width: 37,
-                    child: _BattleMenuRow(
-                      label: [
-                        Data.string('battle_fight', 'LUTAR'),
-                        Data.string('battle_creature', 'CRIATURA'),
-                        Data.string('battle_bag', 'MOCHILA'),
-                        Data.string('battle_run', 'FUGIR'),
-                      ][i],
-                      selected: i == _cursor,
-                      height: 18,
-                      onTap: () => _tap(i),
-                    ),
+        _Phase.main => Column(
+            key: const Key('battle-main-menu'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _dialogue(text, cols: 28),
+              const SizedBox(height: 1),
+              Row(children: [
+                Expanded(
+                  child: _BattleMenuRow(
+                    label: Data.string('battle_fight', 'LUTAR'),
+                    selected: _cursor == 0,
+                    height: 11,
+                    onTap: () => _tap(0),
                   ),
+                ),
+                Expanded(
+                  child: _BattleMenuRow(
+                    label: Data.string('battle_creature', 'CRIATURA'),
+                    selected: _cursor == 1,
+                    height: 11,
+                    onTap: () => _tap(1),
+                  ),
+                ),
               ]),
-            ),
-          ]),
+              Row(children: [
+                Expanded(
+                  child: _BattleMenuRow(
+                    label: Data.string('battle_bag', 'MOCHILA'),
+                    selected: _cursor == 2,
+                    height: 11,
+                    onTap: () => _tap(2),
+                  ),
+                ),
+                Expanded(
+                  child: _BattleMenuRow(
+                    label: Data.string('battle_run', 'FUGIR'),
+                    selected: _cursor == 3,
+                    height: 11,
+                    onTap: () => _tap(3),
+                  ),
+                ),
+              ]),
+            ],
+          ),
         _Phase.moves => Row(children: [
             SizedBox(
               width: 52,

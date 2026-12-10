@@ -205,9 +205,9 @@ D1 (registrar em DECISOES): padrão **B** — Ruleset Gen 3 ao lado do Gen 1.
 
 - [x] V T1 Bump 1.1.0+2 (`pubspec.yaml`, `CHANGELOG.md` com Build `2`;
       `test/version_test.dart` verde).
-- [x] V T2 Marca GPMON própria (gema hexagonal + estrela), sem esfera
-      bipartida/botão; logo, ícone adaptativo/monochrome, splash, ícone de loja
-      e esferas regenerados por `tools/generate_brand.py`.
+- [x] V T2 Marca GPMON oficial (`assets/brand/gpmon.png`); logo, ícone
+      adaptativo/monochrome, splash e material de loja gerados por
+      `tools/generate_brand.py`.
 - [x] V T3 `build apk --release --split-per-abi` (9,7/10,3/10,5 MB) e
       `appbundle --release`; `apksigner`/`jarsigner` verificados (CN=GPMON,
       `GP Web Solution`); keystore permanece fora do git.

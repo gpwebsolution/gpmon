@@ -9,14 +9,14 @@
 opcionalmente, F33-T8 (modo 240×160, adiado por D4).
 
 **PARADO EM:** release 1.1.0+2 pronto. APKs por ABI em ~10 MB e AAB gerados e
-verificados (`CN=GPMON, O=GP Web Solution`); marca GPMON substituiu a
-esfera antiga; material de loja em `assets/store/`. O que falta é só a
+verificados (`CN=GPMON, O=GP Web Solution`); marca GPMON usa a logo oficial do
+autor; material de loja em `assets/store/`. O que falta é só a
 verificação física do checklist `docs/QA_DEVICE.md` (não automatizável aqui) e a
 decisão sobre a tarefa opcional D4.
 
 ## Últimas 5 entregas (mais recentes primeiro)
 
-1. F37-T1–T5: bump 1.1.0+2; marca GPMON (logo/ícone/splash/esferas) por
+1. F37-T1–T5: bump 1.1.0+2; marca GPMON oficial (logo/ícone/splash/loja) por
    `tools/generate_brand.py`; APKs por ABI (9,7/10,3/10,5 MB) e AAB assinados;
    loja com capturas 1080×1920, descrições PT/EN, privacidade e classificação;
    `docs/RELEASE_ANDROID.md` atualizado.

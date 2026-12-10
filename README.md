@@ -7,10 +7,13 @@ art original gerado por script.
 
 ## Identidade
 
-- Marca **GPMON**: gema hexagonal facetada com estrela, sem esfera
-  bipartida nem botão. Fonte da arte em `assets/brand/` (`gpmon1.png`,
-  `icon.png`), logo exibido no jogo em `assets/images/logo.png` e material de
-  loja em `assets/store/`. Gerada por `tools/generate_brand.py`.
+- Marca **GPMON**: logo oficial fornecida pelo autor em
+  `assets/brand/gpmon.png` (letras amarelas, contorno azul, esfera
+  vermelha/branca e energia azul). O logo do jogo fica em
+  `assets/images/logo.png`, o ícone em `assets/brand/icon.png` e o material de
+  loja em `assets/store/`. Os derivados são gerados por
+  `tools/generate_brand.py` com redimensionamento LANCZOS, preservando a
+  proporção e a transparência.
 - Fonte pixel: **Pixelify Sans** (`assets/fonts/`, licença SIL OFL).
 - Android: `applicationId` **com.gpwebsolution.gpmon**, ícone adaptativo e
   splash em `android/`; capturas e textos de loja em `assets/store/`.

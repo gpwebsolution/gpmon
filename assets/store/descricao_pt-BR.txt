@@ -34,7 +34,7 @@ originais e gerados pelo próprio projeto.
 
 O que há de novo (1.1.0)
 ========================
-• Novo visual da marca (Núcleo GPMON) e ícone próprio.
+• Nova logo oficial GPMON e ícone próprio.
 • Pré-carregamento no boot para abrir mais rápido.
 • Melhor desempenho em batalha e no mundo.
 • Áudio otimizado (OGG) e APK menor.

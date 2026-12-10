@@ -22,7 +22,7 @@ Gerado/atualizado pelos scripts do projeto; revise antes de publicar.
 ## Regenerar
 
 ```bash
-python3 tools/generate_brand.py   # ícone/logo/esferas
+python3 tools/generate_brand.py   # logo/ícones/splash/loja
 python3 tools/generate_store.py    # capturas a partir dos goldens
 ```
 
