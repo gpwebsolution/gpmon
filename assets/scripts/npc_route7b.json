@@ -1,0 +1,30 @@
+{
+  "id": "npc_route7b",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route7b",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu caço criaturas raras.",
+            "E talvez você também!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route7b"
+        }
+      ]
+    }
+  ]
+}

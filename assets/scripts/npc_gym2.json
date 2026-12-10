@@ -1,0 +1,29 @@
+{
+  "id": "npc_gym2",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:gym2",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você é rápido demais..."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "A velocidade da eletricidade é imbatível!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "gym2"
+        }
+      ]
+    }
+  ]
+}

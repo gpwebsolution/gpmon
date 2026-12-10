@@ -1,13 +1,65 @@
 {
   "id": "npc_lider",
   "commands": [
-    {"cmd": "ifFlag", "flag": "beat:lider",
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:lider",
       "then": [
-        {"cmd": "text", "text": ["Incrível! Você venceu o desafio da Rota 1!", "PARABÉNS! Você é um verdadeiro Mestre GPMON!"]}
+        {
+          "cmd": "text",
+          "text": [
+            "Incrível! Você venceu o desafio da Rota 1!",
+            "A Rocha cedeu à sua força."
+          ]
+        },
+        {
+          "cmd": "choice",
+          "text": [
+            "Rocha aceita uma revanche?"
+          ],
+          "options": [
+            {
+              "label": "SIM",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Minha equipe treinou nas montanhas. Pronto para a revanche?"
+                  ]
+                },
+                {
+                  "cmd": "battle",
+                  "trainer": "rev_lider"
+                }
+              ]
+            },
+            {
+              "label": "NÃO",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Volte quando quiser treinar comigo."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       ],
       "else": [
-        {"cmd": "text", "text": ["Eu sou o Líder Rocha, guardião da Rota 1!", "Mostre a força da sua equipe!"]},
-        {"cmd": "battle", "trainer": "lider"}
-      ]}
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou o Líder Rocha!",
+            "Mostre a força da sua equipe!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "lider"
+        }
+      ]
+    }
   ]
 }

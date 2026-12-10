@@ -1,0 +1,53 @@
+{
+  "id": "npc_trade_folha",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "trade_folha",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Nossa troca já foi feita."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "ifSpecies",
+          "species": "folhaco",
+          "then": [
+            {
+              "cmd": "text",
+              "text": [
+                "Um Folhaço! Que raridade!",
+                "Leve esta Sementinha!"
+              ]
+            },
+            {
+              "cmd": "takeSpecies",
+              "species": "folhaco"
+            },
+            {
+              "cmd": "giveCreature",
+              "species": "sementinha",
+              "level": 20
+            },
+            {
+              "cmd": "setFlag",
+              "flag": "trade_folha"
+            }
+          ],
+          "else": [
+            {
+              "cmd": "text",
+              "text": [
+                "Traga um Folhaço e eu troco por uma Sementinha."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

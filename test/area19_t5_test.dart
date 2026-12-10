@@ -87,7 +87,7 @@ void main() {
       expect(
           File('assets/images/creatures/${id}_back.png').existsSync(), isTrue,
           reason: '$id back');
-      expect(File('assets/audio/cry_$id.wav').existsSync(), isTrue,
+      expect(File('assets/audio/cry_$id.ogg').existsSync(), isTrue,
           reason: '$id cry');
     }
   });

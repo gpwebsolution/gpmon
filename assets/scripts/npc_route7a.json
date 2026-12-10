@@ -1,0 +1,30 @@
+{
+  "id": "npc_route7a",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route7a",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "A névoa esconde perigos!",
+            "Encontre seu caminho na batalha!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route7a"
+        }
+      ]
+    }
+  ]
+}

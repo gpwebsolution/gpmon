@@ -1,0 +1,65 @@
+{
+  "id": "npc_lider7",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:lider7",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Sua determinação apagou meu fogo.",
+            "Leve a Insígnia Brasa."
+          ]
+        },
+        {
+          "cmd": "choice",
+          "text": [
+            "Brasa aceita uma revanche?"
+          ],
+          "options": [
+            {
+              "label": "SIM",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Minha chama agora queima como um vulcão. Venha!"
+                  ]
+                },
+                {
+                  "cmd": "battle",
+                  "trainer": "rev_lider7"
+                }
+              ]
+            },
+            {
+              "label": "NÃO",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Volte quando quiser treinar comigo."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou Brasa, líder deste ginásio!",
+            "Mostre a força da sua equipe!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "lider7"
+        }
+      ]
+    }
+  ]
+}

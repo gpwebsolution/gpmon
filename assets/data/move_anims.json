@@ -2570,6 +2570,1528 @@
           "frames": 8
         }
       ]
+    },
+    "arranhao": {
+      "frames": 29,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 5,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_contact"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        }
+      ]
+    },
+    "rajada_areia": {
+      "frames": 36,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "pebble",
+      "impactCount": 6,
+      "path": "arc",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ground"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.0,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        }
+      ],
+      "projectile": "pebble",
+      "projectiles": 3
+    },
+    "chifre": {
+      "frames": 43,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 7,
+      "path": "linear",
+      "trail": 4,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_contact"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.3,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ]
+    },
+    "chute_duplo": {
+      "frames": 50,
+      "impactAt": 0.56,
+      "color": "type",
+      "impactSprite": "explosion",
+      "impactCount": 8,
+      "path": "linear",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fighting"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.6,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "speed_line",
+      "projectiles": 1
+    },
+    "mosquete": {
+      "frames": 57,
+      "impactAt": 0.4,
+      "color": "type",
+      "impactSprite": "spark",
+      "impactCount": 4,
+      "path": "linear",
+      "trail": 1,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_bug"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.4,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        }
+      ]
+    },
+    "presa_venenosa": {
+      "frames": 23,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "poison_bubble",
+      "impactCount": 5,
+      "path": "arc",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_poison"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "poison_bubble",
+      "projectiles": 1
+    },
+    "roda_fogo": {
+      "frames": 30,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "flame",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fire"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.0,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        }
+      ],
+      "projectile": "flame",
+      "projectiles": 2
+    },
+    "onda_choque": {
+      "frames": 37,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "bolt_b",
+      "impactCount": 7,
+      "path": "linear",
+      "trail": 4,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_electric"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.3,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "bolt_a",
+      "projectiles": 3
+    },
+    "po_sonifero": {
+      "frames": 44,
+      "impactAt": 0.56,
+      "color": "type",
+      "impactSprite": "leaf",
+      "impactCount": 8,
+      "path": "arc",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_grass"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.6,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "leaf",
+      "projectiles": 1
+    },
+    "esporo": {
+      "frames": 51,
+      "impactAt": 0.4,
+      "color": "type",
+      "impactSprite": "leaf",
+      "impactCount": 4,
+      "path": "arc",
+      "trail": 1,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_grass"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.4,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        }
+      ],
+      "projectile": "leaf",
+      "projectiles": 2
+    },
+    "bomba_lodo": {
+      "frames": 58,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "poison_bubble",
+      "impactCount": 5,
+      "path": "arc",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_poison"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        }
+      ],
+      "projectile": "poison_bubble",
+      "projectiles": 3
+    },
+    "bolha": {
+      "frames": 24,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "wave",
+      "impactCount": 6,
+      "path": "arc",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_water"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.0,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "drop",
+      "projectiles": 1
+    },
+    "raio_bolha": {
+      "frames": 31,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "wave",
+      "impactCount": 7,
+      "path": "arc",
+      "trail": 4,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_water"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.3,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        }
+      ],
+      "projectile": "drop",
+      "projectiles": 2
+    },
+    "raio_aurora": {
+      "frames": 38,
+      "impactAt": 0.56,
+      "color": "type",
+      "impactSprite": "ice",
+      "impactCount": 8,
+      "path": "arc",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ice"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.6,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        }
+      ],
+      "projectile": "ice",
+      "projectiles": 3
+    },
+    "raio_confuso": {
+      "frames": 45,
+      "impactAt": 0.4,
+      "color": "type",
+      "impactSprite": "confuse_star",
+      "impactCount": 4,
+      "path": "linear",
+      "trail": 1,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ghost"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.4,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "confuse_star",
+      "projectiles": 1
+    },
+    "garra_sombria": {
+      "frames": 52,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "confuse_star",
+      "impactCount": 5,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ghost"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "confuse_star",
+      "projectiles": 2
+    },
+    "bola_sombria": {
+      "frames": 59,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "confuse_star",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ghost"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.0,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        }
+      ],
+      "projectile": "confuse_star",
+      "projectiles": 3
+    },
+    "garra_metalica": {
+      "frames": 25,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 7,
+      "path": "linear",
+      "trail": 4,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_contact"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.3,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "speed_line",
+      "projectiles": 3
+    },
+    "asa_ataque": {
+      "frames": 32,
+      "impactAt": 0.56,
+      "color": "type",
+      "impactSprite": "star_small",
+      "impactCount": 8,
+      "path": "linear",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_flying"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.6,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        }
+      ]
+    },
+    "mergulho": {
+      "frames": 39,
+      "impactAt": 0.4,
+      "color": "type",
+      "impactSprite": "wave",
+      "impactCount": 4,
+      "path": "arc",
+      "trail": 1,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_water"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.4,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "drop",
+      "projectiles": 3
+    },
+    "arremesso_pedra": {
+      "frames": 46,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "star_large",
+      "impactCount": 5,
+      "path": "arc",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_rock"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "pebble",
+      "projectiles": 1
+    },
+    "deslizamento": {
+      "frames": 53,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "star_large",
+      "impactCount": 6,
+      "path": "arc",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_rock"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.0,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        }
+      ],
+      "projectile": "pebble",
+      "projectiles": 2
+    },
+    "jato_agua": {
+      "frames": 60,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "wave",
+      "impactCount": 7,
+      "path": "arc",
+      "trail": 4,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_water"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.3,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        }
+      ],
+      "projectile": "drop",
+      "projectiles": 3
+    },
+    "hidro_jato": {
+      "frames": 26,
+      "impactAt": 0.56,
+      "color": "type",
+      "impactSprite": "wave",
+      "impactCount": 8,
+      "path": "arc",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_water"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.6,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "drop",
+      "projectiles": 1
+    },
+    "jato_flamejante": {
+      "frames": 33,
+      "impactAt": 0.4,
+      "color": "type",
+      "impactSprite": "flame",
+      "impactCount": 4,
+      "path": "linear",
+      "trail": 1,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fire"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.4,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        }
+      ],
+      "projectile": "flame",
+      "projectiles": 2
+    },
+    "explosao_fogo": {
+      "frames": 40,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "flame",
+      "impactCount": 5,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fire"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        }
+      ],
+      "projectile": "flame",
+      "projectiles": 3
+    },
+    "raio_solar": {
+      "frames": 47,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "leaf",
+      "impactCount": 6,
+      "path": "arc",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_grass"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.0,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "leaf",
+      "projectiles": 1
+    },
+    "lamina_folha": {
+      "frames": 54,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "leaf",
+      "impactCount": 7,
+      "path": "arc",
+      "trail": 4,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_grass"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.3,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "leaf",
+      "projectiles": 2
+    },
+    "choque_trovao": {
+      "frames": 61,
+      "impactAt": 0.56,
+      "color": "type",
+      "impactSprite": "bolt_b",
+      "impactCount": 8,
+      "path": "linear",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_electric"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.6,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        }
+      ],
+      "projectile": "bolt_a",
+      "projectiles": 3
+    },
+    "trovoada": {
+      "frames": 27,
+      "impactAt": 0.4,
+      "color": "type",
+      "impactSprite": "bolt_b",
+      "impactCount": 4,
+      "path": "linear",
+      "trail": 1,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_electric"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.4,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "bolt_a",
+      "projectiles": 1
+    },
+    "psicoataque": {
+      "frames": 34,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "psychic_ring",
+      "impactCount": 5,
+      "path": "arc",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_psychic"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        }
+      ],
+      "projectile": "psychic_ring",
+      "projectiles": 2
+    },
+    "raio_psiquico": {
+      "frames": 41,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "psychic_ring",
+      "impactCount": 6,
+      "path": "arc",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_psychic"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.0,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "psychic_ring",
+      "projectiles": 3
+    },
+    "jato_gelado": {
+      "frames": 48,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "ice",
+      "impactCount": 7,
+      "path": "arc",
+      "trail": 4,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ice"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.3,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "ice",
+      "projectiles": 1
+    },
+    "soco_fogo": {
+      "frames": 55,
+      "impactAt": 0.56,
+      "color": "type",
+      "impactSprite": "flame",
+      "impactCount": 8,
+      "path": "linear",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fire"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.6,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        }
+      ],
+      "projectile": "flame",
+      "projectiles": 2
+    },
+    "soco_gelo": {
+      "frames": 62,
+      "impactAt": 0.4,
+      "color": "type",
+      "impactSprite": "ice",
+      "impactCount": 4,
+      "path": "arc",
+      "trail": 1,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ice"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.4,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        }
+      ],
+      "projectile": "ice",
+      "projectiles": 3
+    },
+    "soco_trovao": {
+      "frames": 28,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "bolt_b",
+      "impactCount": 5,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_electric"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "bolt_a",
+      "projectiles": 1
+    },
+    "rasteira": {
+      "frames": 35,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "explosion",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fighting"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.0,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        }
+      ]
+    },
+    "voadora": {
+      "frames": 42,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "star_small",
+      "impactCount": 7,
+      "path": "linear",
+      "trail": 4,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_flying"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.3,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        }
+      ],
+      "projectile": "speed_line",
+      "projectiles": 3
+    },
+    "corte_cruzado": {
+      "frames": 49,
+      "impactAt": 0.56,
+      "color": "type",
+      "impactSprite": "explosion",
+      "impactCount": 8,
+      "path": "linear",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fighting"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.6,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ]
+    },
+    "meteoro": {
+      "frames": 56,
+      "impactAt": 0.4,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 4,
+      "path": "linear",
+      "trail": 1,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_contact"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.4,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "speed_line",
+      "projectiles": 1
+    },
+    "garra_dragao": {
+      "frames": 22,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 5,
+      "path": "linear",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_dragon"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        }
+      ]
+    },
+    "rugido": {
+      "frames": 29,
+      "impactAt": 0.48,
+      "color": "type",
+      "impactSprite": "star_mid",
+      "impactCount": 6,
+      "path": "linear",
+      "trail": 3,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_contact"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.0,
+          "frames": 8
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "speed_line",
+      "projectiles": 3
+    },
+    "fortificar": {
+      "frames": 36,
+      "impactAt": 0.52,
+      "color": "type",
+      "impactSprite": "star_large",
+      "impactCount": 7,
+      "path": "arc",
+      "trail": 4,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_rock"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.3,
+          "frames": 9
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.34,
+          "frames": 8
+        }
+      ],
+      "projectile": "pebble",
+      "projectiles": 2
+    },
+    "meditar": {
+      "frames": 43,
+      "impactAt": 0.56,
+      "color": "type",
+      "impactSprite": "explosion",
+      "impactCount": 8,
+      "path": "linear",
+      "trail": 5,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_fighting"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 2.6,
+          "frames": 10
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.22,
+          "frames": 5
+        },
+        {
+          "atImpact": true,
+          "kind": "darken",
+          "amount": 0.18,
+          "frames": 6
+        }
+      ],
+      "projectile": "speed_line",
+      "projectiles": 1
+    },
+    "vento_negro": {
+      "frames": 50,
+      "impactAt": 0.4,
+      "color": "type",
+      "impactSprite": "confuse_star",
+      "impactCount": 4,
+      "path": "linear",
+      "trail": 1,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_ghost"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.4,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.26,
+          "frames": 6
+        },
+        {
+          "atImpact": true,
+          "kind": "tint",
+          "amount": 0.12,
+          "frames": 8
+        }
+      ],
+      "projectile": "confuse_star",
+      "projectiles": 1
+    },
+    "bote": {
+      "frames": 57,
+      "impactAt": 0.44,
+      "color": "type",
+      "impactSprite": "wave",
+      "impactCount": 5,
+      "path": "arc",
+      "trail": 2,
+      "atoms": [
+        {
+          "at": 0,
+          "kind": "sfx",
+          "sfx": "sfx_move_water"
+        },
+        {
+          "atImpact": true,
+          "kind": "shake",
+          "amount": 1.7,
+          "frames": 7
+        },
+        {
+          "atImpact": true,
+          "kind": "flash",
+          "amount": 0.3,
+          "frames": 7
+        }
+      ],
+      "projectile": "drop",
+      "projectiles": 2
     }
   }
 }

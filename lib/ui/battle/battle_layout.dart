@@ -1,8 +1,9 @@
 /// Quadro lógico adaptativo da cena de batalha.
 ///
-/// A largura lógica é sempre 160; a altura varia de 144 a 224 conforme a
-/// proporção da área disponível. A área inferior (menu + diálogo) tem altura
-/// fixa e fica ancorada embaixo; a arena ocupa o restante no topo.
+/// O quadro cresce a partir de 160×144 para preencher exatamente a área
+/// disponível: telas altas ganham altura lógica e telas largas ganham largura
+/// lógica, sem tarjas. A área inferior (menu + diálogo) tem altura fixa e fica
+/// ancorada embaixo; a arena ocupa o restante no topo.
 ///
 /// `BattleLayout.forSize` é uma função pura: recebe a área física (em pixels
 /// lógicos) e devolve posições proporcionais para sprites, HUD, entradas e
@@ -24,9 +25,8 @@ class BattleLayout {
   /// Largura lógica fixa.
   static const double baseWidth = 160;
 
-  /// Limites da altura lógica.
+  /// Altura lógica mínima (proporção 10:9); cresce em telas altas.
   static const double minHeight = 144;
-  static const double maxHeight = 224;
 
   /// Altura reservada ao menu + diálogo, ancorada embaixo.
   static const double fixedBottomHeight = 46;
@@ -44,18 +44,22 @@ class BattleLayout {
   final double scale;
 
   /// Constrói o layout a partir da área física disponível.
+  ///
+  /// A escala é a maior que ainda cabe em 160×144; o quadro lógico então
+  /// absorve a sobra em largura ou altura, preenchendo toda a área.
   factory BattleLayout.forSize(double w, double h) {
     final safeW = w.isFinite && w > 0 ? w : baseWidth;
     final safeH = h.isFinite && h > 0 ? h : minHeight;
-    final widthScale = safeW / baseWidth;
-    final height = (safeH / widthScale).clamp(minHeight, maxHeight);
-    var scale = math.min(safeW / baseWidth, safeH / height);
+    var scale = math.min(safeW / baseWidth, safeH / minHeight);
+    if (scale <= 0 || !scale.isFinite) scale = 1;
     if (scale >= 2) {
       final rounded = scale.roundToDouble();
       if ((scale - rounded).abs() < 0.02) scale = rounded;
     }
+    final width = safeW / scale;
+    final height = safeH / scale;
     return BattleLayout(
-      width: baseWidth,
+      width: width,
       height: height,
       arenaHeight: height - fixedBottomHeight,
       bottomHeight: fixedBottomHeight,
@@ -95,7 +99,8 @@ class BattleLayout {
 
   /// Caixas de HP/nome. A do jogador fica logo acima do menu.
   Rect get enemyInfoRect => const Rect.fromLTWH(4, 6, 84, 20);
-  Rect get playerInfoRect => Rect.fromLTWH(72, arenaHeight - 34, 86, 28);
+  Rect get playerInfoRect =>
+      Rect.fromLTWH(width - 88, arenaHeight - 34, 86, 28);
 
   /// Recuo vertical usado por detalhes decorativos do cenário.
   double get arenaScale => _arenaFrac;

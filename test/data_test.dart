@@ -94,7 +94,7 @@ void main() {
 
   group('mapas', () {
     test('todos os mapas carregam com dimensões uniformes', () {
-      expect(Maps.all.length, 22);
+      expect(Maps.all.length, 45);
       for (final map in Maps.all.values) {
         expect(map.ground.length, map.width * map.height);
         expect(map.collision.length, map.width * map.height);

@@ -70,7 +70,7 @@
         18,
         18,
         18,
-        18,
+        16,
         18,
         18,
         18,
@@ -902,6 +902,40 @@
             {
               "name": "toDir",
               "value": "down"
+            }
+          ]
+        },
+        {
+          "name": "warp_postgame_isle_7_1",
+          "type": "warp",
+          "x": 7,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "toMap",
+              "value": "postgame_isle"
+            },
+            {
+              "name": "toX",
+              "value": 10
+            },
+            {
+              "name": "toY",
+              "value": 15
+            },
+            {
+              "name": "toDir",
+              "value": "up"
+            },
+            {
+              "name": "requires",
+              "value": "champion"
+            },
+            {
+              "name": "blockedText",
+              "value": "A passagem só se abre para quem venceu a Liga."
             }
           ]
         },

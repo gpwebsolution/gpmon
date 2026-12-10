@@ -2873,6 +2873,3331 @@
         "vibrato": 9,
         "dur": 0.14
       }
+    },
+    {
+      "id": "drakito",
+      "name": "Drakito",
+      "rarity": "common",
+      "types": [
+        "dragon"
+      ],
+      "hp": 52,
+      "atk": 60,
+      "def": 50,
+      "spd": 56,
+      "special": 56,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 3.0,
+      "category": "Filhote",
+      "description": "Drakito é uma criatura dragon original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "drakon",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "presa"
+        },
+        {
+          "level": 13,
+          "move": "dracosopro"
+        },
+        {
+          "level": 19,
+          "move": "encolher"
+        },
+        {
+          "level": 26,
+          "move": "vento_negro"
+        },
+        {
+          "level": 33,
+          "move": "garra_dragao"
+        }
+      ],
+      "cry": {
+        "base": 260.0,
+        "duty": 0.2,
+        "sweep": 1.3,
+        "vibrato": 10,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "drakon",
+      "name": "Drakon",
+      "rarity": "uncommon",
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "hp": 70,
+      "atk": 82,
+      "def": 70,
+      "spd": 80,
+      "special": 80,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 16.5,
+      "category": "Adulto",
+      "description": "Drakon é uma criatura dragon original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "dracorei",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "presa"
+        },
+        {
+          "level": 16,
+          "move": "dracosopro"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "vento_negro"
+        },
+        {
+          "level": 36,
+          "move": "bico"
+        },
+        {
+          "level": 43,
+          "move": "asa_ataque"
+        }
+      ],
+      "cry": {
+        "base": 261.41,
+        "duty": 0.23,
+        "sweep": 1.37,
+        "vibrato": 11,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "dracorei",
+      "name": "Dracorei",
+      "rarity": "rare",
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "hp": 92,
+      "atk": 108,
+      "def": 92,
+      "spd": 104,
+      "special": 104,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 30.0,
+      "category": "Lendário",
+      "description": "Dracorei é uma criatura dragon original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "presa"
+        },
+        {
+          "level": 20,
+          "move": "dracosopro"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "vento_negro"
+        },
+        {
+          "level": 40,
+          "move": "bico"
+        },
+        {
+          "level": 47,
+          "move": "asa_ataque"
+        }
+      ],
+      "cry": {
+        "base": 262.82,
+        "duty": 0.26,
+        "sweep": 1.44,
+        "vibrato": 12,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "toupeirinha",
+      "name": "Toupeirinha",
+      "rarity": "common",
+      "types": [
+        "ground"
+      ],
+      "hp": 52,
+      "atk": 58,
+      "def": 52,
+      "spd": 50,
+      "special": 50,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 7.5,
+      "category": "Filhote",
+      "description": "Toupeirinha é uma criatura ground original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "toupeirao",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "areia"
+        },
+        {
+          "level": 13,
+          "move": "rajada_areia"
+        },
+        {
+          "level": 19,
+          "move": "encolher"
+        },
+        {
+          "level": 26,
+          "move": "terremoto"
+        },
+        {
+          "level": 33,
+          "move": "fissura"
+        },
+        {
+          "level": 40,
+          "move": "lama"
+        }
+      ],
+      "cry": {
+        "base": 204.23,
+        "duty": 0.29,
+        "sweep": 1.51,
+        "vibrato": 13,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "toupeirao",
+      "name": "Toupeirão",
+      "rarity": "uncommon",
+      "types": [
+        "ground"
+      ],
+      "hp": 70,
+      "atk": 78,
+      "def": 72,
+      "spd": 66,
+      "special": 72,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 21.0,
+      "category": "Adulto",
+      "description": "Toupeirão é uma criatura ground original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "terramole",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "areia"
+        },
+        {
+          "level": 16,
+          "move": "rajada_areia"
+        },
+        {
+          "level": 22,
+          "move": "fortificar"
+        },
+        {
+          "level": 29,
+          "move": "terremoto"
+        },
+        {
+          "level": 36,
+          "move": "fissura"
+        },
+        {
+          "level": 43,
+          "move": "lama"
+        }
+      ],
+      "cry": {
+        "base": 205.64,
+        "duty": 0.32,
+        "sweep": 1.58,
+        "vibrato": 14,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "terramole",
+      "name": "Terramole",
+      "rarity": "rare",
+      "types": [
+        "ground",
+        "rock"
+      ],
+      "hp": 98,
+      "atk": 108,
+      "def": 104,
+      "spd": 84,
+      "special": 96,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 27.0,
+      "category": "Lendário",
+      "description": "Terramole é uma criatura ground original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "areia"
+        },
+        {
+          "level": 20,
+          "move": "rajada_areia"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "terremoto"
+        },
+        {
+          "level": 40,
+          "move": "fissura"
+        },
+        {
+          "level": 47,
+          "move": "cristal"
+        }
+      ],
+      "cry": {
+        "base": 207.05,
+        "duty": 0.2,
+        "sweep": 1.65,
+        "vibrato": 15,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "morceguinho",
+      "name": "Morceguinho",
+      "rarity": "common",
+      "types": [
+        "poison",
+        "flying"
+      ],
+      "hp": 48,
+      "atk": 56,
+      "def": 48,
+      "spd": 62,
+      "special": 58,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 4.5,
+      "category": "Filhote",
+      "description": "Morceguinho é uma criatura poison original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "morcegao",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "veneno"
+        },
+        {
+          "level": 13,
+          "move": "acido"
+        },
+        {
+          "level": 19,
+          "move": "fortificar"
+        },
+        {
+          "level": 26,
+          "move": "presa_venenosa"
+        },
+        {
+          "level": 33,
+          "move": "toxina"
+        },
+        {
+          "level": 40,
+          "move": "bico"
+        }
+      ],
+      "cry": {
+        "base": 358.46,
+        "duty": 0.23,
+        "sweep": 1.72,
+        "vibrato": 16,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "morcegao",
+      "name": "Morcegão",
+      "rarity": "uncommon",
+      "types": [
+        "poison",
+        "flying"
+      ],
+      "hp": 66,
+      "atk": 76,
+      "def": 68,
+      "spd": 78,
+      "special": 80,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 18.0,
+      "category": "Adulto",
+      "description": "Morcegão é uma criatura poison original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "vampiro",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "veneno"
+        },
+        {
+          "level": 16,
+          "move": "acido"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "presa_venenosa"
+        },
+        {
+          "level": 36,
+          "move": "toxina"
+        },
+        {
+          "level": 43,
+          "move": "bico"
+        }
+      ],
+      "cry": {
+        "base": 359.87,
+        "duty": 0.26,
+        "sweep": 1.3,
+        "vibrato": 17,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "vampiro",
+      "name": "Vampiro",
+      "rarity": "rare",
+      "types": [
+        "poison",
+        "flying"
+      ],
+      "hp": 88,
+      "atk": 102,
+      "def": 90,
+      "spd": 102,
+      "special": 104,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 31.5,
+      "category": "Lendário",
+      "description": "Vampiro é uma criatura poison original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "veneno"
+        },
+        {
+          "level": 20,
+          "move": "acido"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "presa_venenosa"
+        },
+        {
+          "level": 40,
+          "move": "toxina"
+        },
+        {
+          "level": 47,
+          "move": "bico"
+        }
+      ],
+      "cry": {
+        "base": 361.28,
+        "duty": 0.29,
+        "sweep": 1.37,
+        "vibrato": 18,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "abelhinha",
+      "name": "Abelhinha",
+      "rarity": "common",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "hp": 50,
+      "atk": 58,
+      "def": 50,
+      "spd": 62,
+      "special": 54,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 9.0,
+      "category": "Filhote",
+      "description": "Abelhinha é uma criatura bug original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "abelhao",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "picada"
+        },
+        {
+          "level": 13,
+          "move": "ferroada"
+        },
+        {
+          "level": 19,
+          "move": "fortificar"
+        },
+        {
+          "level": 26,
+          "move": "zumbido"
+        },
+        {
+          "level": 33,
+          "move": "enxame"
+        },
+        {
+          "level": 40,
+          "move": "bico"
+        }
+      ],
+      "cry": {
+        "base": 532.69,
+        "duty": 0.32,
+        "sweep": 1.44,
+        "vibrato": 19,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "abelhao",
+      "name": "Abelhão",
+      "rarity": "uncommon",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "hp": 68,
+      "atk": 78,
+      "def": 70,
+      "spd": 78,
+      "special": 76,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 15.0,
+      "category": "Adulto",
+      "description": "Abelhão é uma criatura bug original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "colmeiao",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "picada"
+        },
+        {
+          "level": 16,
+          "move": "ferroada"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "zumbido"
+        },
+        {
+          "level": 36,
+          "move": "enxame"
+        },
+        {
+          "level": 43,
+          "move": "bico"
+        }
+      ],
+      "cry": {
+        "base": 534.1,
+        "duty": 0.2,
+        "sweep": 1.51,
+        "vibrato": 20,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "colmeiao",
+      "name": "Colmeião",
+      "rarity": "rare",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "hp": 90,
+      "atk": 104,
+      "def": 92,
+      "spd": 102,
+      "special": 100,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 28.5,
+      "category": "Lendário",
+      "description": "Colmeião é uma criatura bug original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "picada"
+        },
+        {
+          "level": 20,
+          "move": "ferroada"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "zumbido"
+        },
+        {
+          "level": 40,
+          "move": "enxame"
+        },
+        {
+          "level": 47,
+          "move": "bico"
+        }
+      ],
+      "cry": {
+        "base": 535.51,
+        "duty": 0.23,
+        "sweep": 1.58,
+        "vibrato": 10,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "pinguinho",
+      "name": "Pinguinho",
+      "rarity": "common",
+      "types": [
+        "water"
+      ],
+      "hp": 50,
+      "atk": 52,
+      "def": 48,
+      "spd": 52,
+      "special": 56,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 6.0,
+      "category": "Filhote",
+      "description": "Pinguinho é uma criatura water original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "pinguino",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "jato_agua"
+        },
+        {
+          "level": 13,
+          "move": "bolha"
+        },
+        {
+          "level": 19,
+          "move": "encolher"
+        },
+        {
+          "level": 26,
+          "move": "hidro_jato"
+        },
+        {
+          "level": 33,
+          "move": "mergulho"
+        },
+        {
+          "level": 40,
+          "move": "raio_bolha"
+        }
+      ],
+      "cry": {
+        "base": 256.92,
+        "duty": 0.26,
+        "sweep": 1.65,
+        "vibrato": 11,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "pinguino",
+      "name": "Pinguino",
+      "rarity": "uncommon",
+      "types": [
+        "water",
+        "ice"
+      ],
+      "hp": 70,
+      "atk": 74,
+      "def": 68,
+      "spd": 68,
+      "special": 86,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 19.5,
+      "category": "Adulto",
+      "description": "Pinguino é uma criatura water original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "glacius",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "jato_agua"
+        },
+        {
+          "level": 16,
+          "move": "bolha"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "hidro_jato"
+        },
+        {
+          "level": 36,
+          "move": "mergulho"
+        },
+        {
+          "level": 43,
+          "move": "gelo"
+        }
+      ],
+      "cry": {
+        "base": 258.33,
+        "duty": 0.29,
+        "sweep": 1.72,
+        "vibrato": 12,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "glacius",
+      "name": "Glacius",
+      "rarity": "rare",
+      "types": [
+        "water",
+        "ice"
+      ],
+      "hp": 92,
+      "atk": 100,
+      "def": 90,
+      "spd": 92,
+      "special": 110,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 33.0,
+      "category": "Lendário",
+      "description": "Glacius é uma criatura water original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "jato_agua"
+        },
+        {
+          "level": 20,
+          "move": "bolha"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "hidro_jato"
+        },
+        {
+          "level": 40,
+          "move": "mergulho"
+        },
+        {
+          "level": 47,
+          "move": "gelo"
+        }
+      ],
+      "cry": {
+        "base": 259.74,
+        "duty": 0.32,
+        "sweep": 1.3,
+        "vibrato": 13,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "mudinha",
+      "name": "Mudinha",
+      "rarity": "common",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "hp": 52,
+      "atk": 54,
+      "def": 52,
+      "spd": 54,
+      "special": 58,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 3.0,
+      "category": "Filhote",
+      "description": "Mudinha é uma criatura grass original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "cogumelo",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "vinha"
+        },
+        {
+          "level": 13,
+          "move": "folha"
+        },
+        {
+          "level": 19,
+          "move": "fortificar"
+        },
+        {
+          "level": 26,
+          "move": "lamina_folha"
+        },
+        {
+          "level": 33,
+          "move": "raio_solar"
+        },
+        {
+          "level": 40,
+          "move": "veneno"
+        }
+      ],
+      "cry": {
+        "base": 321.15,
+        "duty": 0.2,
+        "sweep": 1.37,
+        "vibrato": 14,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "cogumelo",
+      "name": "Cogumelo",
+      "rarity": "uncommon",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "hp": 70,
+      "atk": 74,
+      "def": 72,
+      "spd": 70,
+      "special": 80,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 16.5,
+      "category": "Adulto",
+      "description": "Cogumelo é uma criatura grass original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "micelio",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "vinha"
+        },
+        {
+          "level": 16,
+          "move": "folha"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "lamina_folha"
+        },
+        {
+          "level": 36,
+          "move": "raio_solar"
+        },
+        {
+          "level": 43,
+          "move": "veneno"
+        }
+      ],
+      "cry": {
+        "base": 322.56,
+        "duty": 0.23,
+        "sweep": 1.44,
+        "vibrato": 15,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "micelio",
+      "name": "Micélio",
+      "rarity": "rare",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "hp": 92,
+      "atk": 100,
+      "def": 94,
+      "spd": 94,
+      "special": 104,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 30.0,
+      "category": "Lendário",
+      "description": "Micélio é uma criatura grass original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "vinha"
+        },
+        {
+          "level": 20,
+          "move": "folha"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "lamina_folha"
+        },
+        {
+          "level": 40,
+          "move": "raio_solar"
+        },
+        {
+          "level": 47,
+          "move": "veneno"
+        }
+      ],
+      "cry": {
+        "base": 323.97,
+        "duty": 0.26,
+        "sweep": 1.51,
+        "vibrato": 16,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "carvaozinho",
+      "name": "Carvãozinho",
+      "rarity": "common",
+      "types": [
+        "fire"
+      ],
+      "hp": 48,
+      "atk": 56,
+      "def": 46,
+      "spd": 54,
+      "special": 56,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 7.5,
+      "category": "Filhote",
+      "description": "Carvãozinho é uma criatura fire original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "carvao",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "brasa"
+        },
+        {
+          "level": 13,
+          "move": "roda_fogo"
+        },
+        {
+          "level": 19,
+          "move": "encolher"
+        },
+        {
+          "level": 26,
+          "move": "lanca"
+        },
+        {
+          "level": 33,
+          "move": "explosao_fogo"
+        },
+        {
+          "level": 40,
+          "move": "jato_flamejante"
+        }
+      ],
+      "cry": {
+        "base": 215.38,
+        "duty": 0.29,
+        "sweep": 1.58,
+        "vibrato": 17,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "carvao",
+      "name": "Carvão",
+      "rarity": "uncommon",
+      "types": [
+        "fire",
+        "ground"
+      ],
+      "hp": 70,
+      "atk": 82,
+      "def": 72,
+      "spd": 68,
+      "special": 78,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 21.0,
+      "category": "Adulto",
+      "description": "Carvão é uma criatura fire original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "magmaz",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "brasa"
+        },
+        {
+          "level": 16,
+          "move": "roda_fogo"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "lanca"
+        },
+        {
+          "level": 36,
+          "move": "explosao_fogo"
+        },
+        {
+          "level": 43,
+          "move": "areia"
+        }
+      ],
+      "cry": {
+        "base": 216.79,
+        "duty": 0.32,
+        "sweep": 1.65,
+        "vibrato": 18,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "magmaz",
+      "name": "Magmaz",
+      "rarity": "rare",
+      "types": [
+        "fire",
+        "ground"
+      ],
+      "hp": 92,
+      "atk": 108,
+      "def": 94,
+      "spd": 92,
+      "special": 102,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 27.0,
+      "category": "Lendário",
+      "description": "Magmaz é uma criatura fire original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "brasa"
+        },
+        {
+          "level": 20,
+          "move": "roda_fogo"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "lanca"
+        },
+        {
+          "level": 40,
+          "move": "explosao_fogo"
+        },
+        {
+          "level": 47,
+          "move": "areia"
+        }
+      ],
+      "cry": {
+        "base": 218.2,
+        "duty": 0.2,
+        "sweep": 1.72,
+        "vibrato": 19,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "pilha",
+      "name": "Pilha",
+      "rarity": "common",
+      "types": [
+        "electric"
+      ],
+      "hp": 48,
+      "atk": 54,
+      "def": 46,
+      "spd": 60,
+      "special": 54,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 4.5,
+      "category": "Filhote",
+      "description": "Pilha é uma criatura electric original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "bateria",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "centelha"
+        },
+        {
+          "level": 13,
+          "move": "choque"
+        },
+        {
+          "level": 19,
+          "move": "encolher"
+        },
+        {
+          "level": 26,
+          "move": "choque_trovao"
+        },
+        {
+          "level": 33,
+          "move": "trovoada"
+        },
+        {
+          "level": 40,
+          "move": "onda_choque"
+        }
+      ],
+      "cry": {
+        "base": 439.61,
+        "duty": 0.23,
+        "sweep": 1.3,
+        "vibrato": 20,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "bateria",
+      "name": "Bateria",
+      "rarity": "uncommon",
+      "types": [
+        "electric",
+        "fighting"
+      ],
+      "hp": 68,
+      "atk": 84,
+      "def": 68,
+      "spd": 78,
+      "special": 76,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 18.0,
+      "category": "Adulto",
+      "description": "Bateria é uma criatura electric original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "voltaico",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "centelha"
+        },
+        {
+          "level": 16,
+          "move": "choque"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "choque_trovao"
+        },
+        {
+          "level": 36,
+          "move": "trovoada"
+        },
+        {
+          "level": 43,
+          "move": "soco"
+        }
+      ],
+      "cry": {
+        "base": 441.02,
+        "duty": 0.26,
+        "sweep": 1.37,
+        "vibrato": 10,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "voltaico",
+      "name": "Voltaico",
+      "rarity": "rare",
+      "types": [
+        "electric",
+        "fighting"
+      ],
+      "hp": 90,
+      "atk": 110,
+      "def": 90,
+      "spd": 102,
+      "special": 100,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 31.5,
+      "category": "Lendário",
+      "description": "Voltaico é uma criatura electric original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "centelha"
+        },
+        {
+          "level": 20,
+          "move": "choque"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "choque_trovao"
+        },
+        {
+          "level": 40,
+          "move": "trovoada"
+        },
+        {
+          "level": 47,
+          "move": "soco"
+        }
+      ],
+      "cry": {
+        "base": 442.43,
+        "duty": 0.29,
+        "sweep": 1.44,
+        "vibrato": 11,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "soninho",
+      "name": "Soninho",
+      "rarity": "common",
+      "types": [
+        "psychic"
+      ],
+      "hp": 48,
+      "atk": 48,
+      "def": 46,
+      "spd": 54,
+      "special": 60,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 9.0,
+      "category": "Filhote",
+      "description": "Soninho é uma criatura psychic original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "sonhador",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "psico"
+        },
+        {
+          "level": 13,
+          "move": "raio_psiquico"
+        },
+        {
+          "level": 19,
+          "move": "encolher"
+        },
+        {
+          "level": 26,
+          "move": "onda_mental"
+        },
+        {
+          "level": 33,
+          "move": "telecinese"
+        },
+        {
+          "level": 40,
+          "move": "psicoataque"
+        }
+      ],
+      "cry": {
+        "base": 483.84,
+        "duty": 0.32,
+        "sweep": 1.51,
+        "vibrato": 12,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "sonhador",
+      "name": "Sonhador",
+      "rarity": "uncommon",
+      "types": [
+        "psychic",
+        "normal"
+      ],
+      "hp": 70,
+      "atk": 72,
+      "def": 70,
+      "spd": 74,
+      "special": 86,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 15.0,
+      "category": "Adulto",
+      "description": "Sonhador é uma criatura psychic original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "onirico",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "psico"
+        },
+        {
+          "level": 1,
+          "move": "raio_psiquico"
+        },
+        {
+          "level": 10,
+          "move": "psicoataque"
+        },
+        {
+          "level": 16,
+          "move": "onda_mental"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "investida"
+        },
+        {
+          "level": 36,
+          "move": "arranhao"
+        },
+        {
+          "level": 43,
+          "move": "chifre"
+        }
+      ],
+      "cry": {
+        "base": 485.25,
+        "duty": 0.2,
+        "sweep": 1.58,
+        "vibrato": 13,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "onirico",
+      "name": "Onírico",
+      "rarity": "rare",
+      "types": [
+        "psychic",
+        "normal"
+      ],
+      "hp": 92,
+      "atk": 98,
+      "def": 92,
+      "spd": 98,
+      "special": 110,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 28.5,
+      "category": "Lendário",
+      "description": "Onírico é uma criatura psychic original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "psico"
+        },
+        {
+          "level": 1,
+          "move": "raio_psiquico"
+        },
+        {
+          "level": 14,
+          "move": "psicoataque"
+        },
+        {
+          "level": 20,
+          "move": "onda_mental"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "investida"
+        },
+        {
+          "level": 40,
+          "move": "arranhao"
+        },
+        {
+          "level": 47,
+          "move": "chifre"
+        }
+      ],
+      "cry": {
+        "base": 486.66,
+        "duty": 0.23,
+        "sweep": 1.65,
+        "vibrato": 14,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "pedrola",
+      "name": "Pedrola",
+      "rarity": "common",
+      "types": [
+        "rock",
+        "fighting"
+      ],
+      "hp": 56,
+      "atk": 66,
+      "def": 58,
+      "spd": 48,
+      "special": 50,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 6.0,
+      "category": "Filhote",
+      "description": "Pedrola é uma criatura rock original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "brutamontes",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "cristal"
+        },
+        {
+          "level": 13,
+          "move": "arremesso_pedra"
+        },
+        {
+          "level": 19,
+          "move": "fortificar"
+        },
+        {
+          "level": 26,
+          "move": "rocha_viva"
+        },
+        {
+          "level": 33,
+          "move": "cabecada"
+        },
+        {
+          "level": 40,
+          "move": "soco"
+        }
+      ],
+      "cry": {
+        "base": 188.07,
+        "duty": 0.26,
+        "sweep": 1.72,
+        "vibrato": 15,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "brutamontes",
+      "name": "Brutamontes",
+      "rarity": "uncommon",
+      "types": [
+        "rock",
+        "fighting"
+      ],
+      "hp": 74,
+      "atk": 86,
+      "def": 78,
+      "spd": 64,
+      "special": 72,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 19.5,
+      "category": "Adulto",
+      "description": "Brutamontes é uma criatura rock original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "titanzinho",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "cristal"
+        },
+        {
+          "level": 16,
+          "move": "arremesso_pedra"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "rocha_viva"
+        },
+        {
+          "level": 36,
+          "move": "cabecada"
+        },
+        {
+          "level": 43,
+          "move": "soco"
+        }
+      ],
+      "cry": {
+        "base": 189.48,
+        "duty": 0.29,
+        "sweep": 1.3,
+        "vibrato": 16,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "titanzinho",
+      "name": "Titanzinho",
+      "rarity": "rare",
+      "types": [
+        "rock",
+        "fighting"
+      ],
+      "hp": 96,
+      "atk": 112,
+      "def": 100,
+      "spd": 88,
+      "special": 96,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 33.0,
+      "category": "Lendário",
+      "description": "Titanzinho é uma criatura rock original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "cristal"
+        },
+        {
+          "level": 20,
+          "move": "arremesso_pedra"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "rocha_viva"
+        },
+        {
+          "level": 40,
+          "move": "cabecada"
+        },
+        {
+          "level": 47,
+          "move": "soco"
+        }
+      ],
+      "cry": {
+        "base": 190.89,
+        "duty": 0.32,
+        "sweep": 1.37,
+        "vibrato": 17,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "lamparina",
+      "name": "Lamparina",
+      "rarity": "common",
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "hp": 48,
+      "atk": 56,
+      "def": 48,
+      "spd": 58,
+      "special": 64,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 3.0,
+      "category": "Filhote",
+      "description": "Lamparina é uma criatura ghost original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "fogofatuo",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "lamber"
+        },
+        {
+          "level": 13,
+          "move": "susto"
+        },
+        {
+          "level": 19,
+          "move": "fortificar"
+        },
+        {
+          "level": 26,
+          "move": "garra_sombria"
+        },
+        {
+          "level": 33,
+          "move": "bola_sombria"
+        },
+        {
+          "level": 40,
+          "move": "veneno"
+        }
+      ],
+      "cry": {
+        "base": 322.3,
+        "duty": 0.2,
+        "sweep": 1.44,
+        "vibrato": 18,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "fogofatuo",
+      "name": "Fogo-Fátuo",
+      "rarity": "uncommon",
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "hp": 66,
+      "atk": 76,
+      "def": 68,
+      "spd": 74,
+      "special": 86,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 16.5,
+      "category": "Adulto",
+      "description": "Fogo-Fátuo é uma criatura ghost original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "abismo",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "lamber"
+        },
+        {
+          "level": 16,
+          "move": "susto"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "garra_sombria"
+        },
+        {
+          "level": 36,
+          "move": "bola_sombria"
+        },
+        {
+          "level": 43,
+          "move": "veneno"
+        }
+      ],
+      "cry": {
+        "base": 323.71,
+        "duty": 0.23,
+        "sweep": 1.51,
+        "vibrato": 19,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "abismo",
+      "name": "Abismo",
+      "rarity": "rare",
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "hp": 88,
+      "atk": 102,
+      "def": 90,
+      "spd": 98,
+      "special": 110,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 30.0,
+      "category": "Lendário",
+      "description": "Abismo é uma criatura ghost original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "lamber"
+        },
+        {
+          "level": 20,
+          "move": "susto"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "garra_sombria"
+        },
+        {
+          "level": 40,
+          "move": "bola_sombria"
+        },
+        {
+          "level": 47,
+          "move": "veneno"
+        }
+      ],
+      "cry": {
+        "base": 325.12,
+        "duty": 0.26,
+        "sweep": 1.58,
+        "vibrato": 20,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "floquinho",
+      "name": "Floquinho",
+      "rarity": "common",
+      "types": [
+        "ice",
+        "flying"
+      ],
+      "hp": 50,
+      "atk": 56,
+      "def": 46,
+      "spd": 60,
+      "special": 60,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 7.5,
+      "category": "Filhote",
+      "description": "Floquinho é uma criatura ice original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "neval",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "gelo"
+        },
+        {
+          "level": 13,
+          "move": "raio_aurora"
+        },
+        {
+          "level": 19,
+          "move": "fortificar"
+        },
+        {
+          "level": 26,
+          "move": "nevasca"
+        },
+        {
+          "level": 33,
+          "move": "granizo"
+        },
+        {
+          "level": 40,
+          "move": "bico"
+        }
+      ],
+      "cry": {
+        "base": 536.53,
+        "duty": 0.29,
+        "sweep": 1.65,
+        "vibrato": 10,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "neval",
+      "name": "Neval",
+      "rarity": "uncommon",
+      "types": [
+        "ice",
+        "flying"
+      ],
+      "hp": 68,
+      "atk": 76,
+      "def": 66,
+      "spd": 76,
+      "special": 82,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 21.0,
+      "category": "Adulto",
+      "description": "Neval é uma criatura ice original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "nevascao",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "gelo"
+        },
+        {
+          "level": 16,
+          "move": "raio_aurora"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "nevasca"
+        },
+        {
+          "level": 36,
+          "move": "granizo"
+        },
+        {
+          "level": 43,
+          "move": "bico"
+        }
+      ],
+      "cry": {
+        "base": 537.94,
+        "duty": 0.32,
+        "sweep": 1.72,
+        "vibrato": 11,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "nevascao",
+      "name": "Nevascão",
+      "rarity": "rare",
+      "types": [
+        "ice",
+        "flying"
+      ],
+      "hp": 90,
+      "atk": 102,
+      "def": 88,
+      "spd": 100,
+      "special": 106,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 27.0,
+      "category": "Lendário",
+      "description": "Nevascão é uma criatura ice original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "gelo"
+        },
+        {
+          "level": 20,
+          "move": "raio_aurora"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "nevasca"
+        },
+        {
+          "level": 40,
+          "move": "granizo"
+        },
+        {
+          "level": 47,
+          "move": "bico"
+        }
+      ],
+      "cry": {
+        "base": 539.35,
+        "duty": 0.2,
+        "sweep": 1.3,
+        "vibrato": 12,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "sementinha",
+      "name": "Sementinha",
+      "rarity": "common",
+      "types": [
+        "grass",
+        "electric"
+      ],
+      "hp": 52,
+      "atk": 54,
+      "def": 50,
+      "spd": 60,
+      "special": 56,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 4.5,
+      "category": "Filhote",
+      "description": "Sementinha é uma criatura grass original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "brotoeira",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "vinha"
+        },
+        {
+          "level": 13,
+          "move": "folha"
+        },
+        {
+          "level": 19,
+          "move": "fortificar"
+        },
+        {
+          "level": 26,
+          "move": "lamina_folha"
+        },
+        {
+          "level": 33,
+          "move": "raio_solar"
+        },
+        {
+          "level": 40,
+          "move": "centelha"
+        }
+      ],
+      "cry": {
+        "base": 350.76,
+        "duty": 0.23,
+        "sweep": 1.37,
+        "vibrato": 13,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "brotoeira",
+      "name": "Brotoeira",
+      "rarity": "uncommon",
+      "types": [
+        "grass",
+        "electric"
+      ],
+      "hp": 70,
+      "atk": 74,
+      "def": 70,
+      "spd": 76,
+      "special": 78,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 18.0,
+      "category": "Adulto",
+      "description": "Brotoeira é uma criatura grass original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "trovore",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "vinha"
+        },
+        {
+          "level": 16,
+          "move": "folha"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "lamina_folha"
+        },
+        {
+          "level": 36,
+          "move": "raio_solar"
+        },
+        {
+          "level": 43,
+          "move": "centelha"
+        }
+      ],
+      "cry": {
+        "base": 315.17,
+        "duty": 0.26,
+        "sweep": 1.44,
+        "vibrato": 14,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "trovore",
+      "name": "Trovore",
+      "rarity": "rare",
+      "types": [
+        "grass",
+        "electric"
+      ],
+      "hp": 92,
+      "atk": 100,
+      "def": 92,
+      "spd": 100,
+      "special": 102,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 31.5,
+      "category": "Lendário",
+      "description": "Trovore é uma criatura grass original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "vinha"
+        },
+        {
+          "level": 20,
+          "move": "folha"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "lamina_folha"
+        },
+        {
+          "level": 40,
+          "move": "raio_solar"
+        },
+        {
+          "level": 47,
+          "move": "centelha"
+        }
+      ],
+      "cry": {
+        "base": 316.58,
+        "duty": 0.29,
+        "sweep": 1.51,
+        "vibrato": 15,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "peixinho",
+      "name": "Peixinho",
+      "rarity": "common",
+      "types": [
+        "water"
+      ],
+      "hp": 50,
+      "atk": 52,
+      "def": 48,
+      "spd": 52,
+      "special": 56,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 9.0,
+      "category": "Filhote",
+      "description": "Peixinho é uma criatura water original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "serpente",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "jato_agua"
+        },
+        {
+          "level": 13,
+          "move": "bolha"
+        },
+        {
+          "level": 19,
+          "move": "encolher"
+        },
+        {
+          "level": 26,
+          "move": "hidro_jato"
+        },
+        {
+          "level": 33,
+          "move": "mergulho"
+        },
+        {
+          "level": 40,
+          "move": "raio_bolha"
+        }
+      ],
+      "cry": {
+        "base": 257.99,
+        "duty": 0.32,
+        "sweep": 1.58,
+        "vibrato": 16,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "serpente",
+      "name": "Serpente",
+      "rarity": "uncommon",
+      "types": [
+        "water",
+        "dragon"
+      ],
+      "hp": 72,
+      "atk": 80,
+      "def": 72,
+      "spd": 72,
+      "special": 84,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 15.0,
+      "category": "Adulto",
+      "description": "Serpente é uma criatura water original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "leviata",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "jato_agua"
+        },
+        {
+          "level": 16,
+          "move": "bolha"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "hidro_jato"
+        },
+        {
+          "level": 36,
+          "move": "mergulho"
+        },
+        {
+          "level": 43,
+          "move": "presa"
+        }
+      ],
+      "cry": {
+        "base": 259.4,
+        "duty": 0.2,
+        "sweep": 1.65,
+        "vibrato": 17,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "leviata",
+      "name": "Leviata",
+      "rarity": "rare",
+      "types": [
+        "water",
+        "dragon"
+      ],
+      "hp": 94,
+      "atk": 106,
+      "def": 94,
+      "spd": 96,
+      "special": 108,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 28.5,
+      "category": "Lendário",
+      "description": "Leviata é uma criatura water original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "jato_agua"
+        },
+        {
+          "level": 20,
+          "move": "bolha"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "hidro_jato"
+        },
+        {
+          "level": 40,
+          "move": "mergulho"
+        },
+        {
+          "level": 47,
+          "move": "presa"
+        }
+      ],
+      "cry": {
+        "base": 260.81,
+        "duty": 0.23,
+        "sweep": 1.72,
+        "vibrato": 18,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "fortinho",
+      "name": "Fortinho",
+      "rarity": "common",
+      "types": [
+        "normal"
+      ],
+      "hp": 52,
+      "atk": 56,
+      "def": 50,
+      "spd": 56,
+      "special": 54,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 6.0,
+      "category": "Filhote",
+      "description": "Fortinho é uma criatura normal original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "fortao",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 7,
+          "move": "chifre"
+        },
+        {
+          "level": 13,
+          "move": "pancada"
+        },
+        {
+          "level": 19,
+          "move": "encolher"
+        },
+        {
+          "level": 26,
+          "move": "forca"
+        },
+        {
+          "level": 33,
+          "move": "meteoro"
+        }
+      ],
+      "cry": {
+        "base": 352.22,
+        "duty": 0.26,
+        "sweep": 1.3,
+        "vibrato": 19,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "fortao",
+      "name": "Fortão",
+      "rarity": "uncommon",
+      "types": [
+        "normal",
+        "fighting"
+      ],
+      "hp": 72,
+      "atk": 86,
+      "def": 72,
+      "spd": 74,
+      "special": 76,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 19.5,
+      "category": "Adulto",
+      "description": "Fortão é uma criatura normal original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "gigante",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 10,
+          "move": "chifre"
+        },
+        {
+          "level": 16,
+          "move": "pancada"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "forca"
+        },
+        {
+          "level": 36,
+          "move": "soco"
+        },
+        {
+          "level": 43,
+          "move": "golpe_baixo"
+        }
+      ],
+      "cry": {
+        "base": 353.63,
+        "duty": 0.29,
+        "sweep": 1.37,
+        "vibrato": 20,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "gigante",
+      "name": "Gigante",
+      "rarity": "rare",
+      "types": [
+        "normal",
+        "fighting"
+      ],
+      "hp": 94,
+      "atk": 112,
+      "def": 94,
+      "spd": 98,
+      "special": 100,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 33.0,
+      "category": "Lendário",
+      "description": "Gigante é uma criatura normal original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 14,
+          "move": "chifre"
+        },
+        {
+          "level": 20,
+          "move": "pancada"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "forca"
+        },
+        {
+          "level": 40,
+          "move": "soco"
+        },
+        {
+          "level": 47,
+          "move": "golpe_baixo"
+        }
+      ],
+      "cry": {
+        "base": 355.04,
+        "duty": 0.32,
+        "sweep": 1.44,
+        "vibrato": 10,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "aranhinha",
+      "name": "Aranhinha",
+      "rarity": "common",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "hp": 50,
+      "atk": 58,
+      "def": 52,
+      "spd": 56,
+      "special": 58,
+      "xpYield": 68,
+      "captureRate": 190,
+      "growth": "medium",
+      "height": 0.4,
+      "weight": 3.0,
+      "category": "Filhote",
+      "description": "Aranhinha é uma criatura bug original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "aranhao",
+          "level": 16
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 7,
+          "move": "picada"
+        },
+        {
+          "level": 13,
+          "move": "ferroada"
+        },
+        {
+          "level": 19,
+          "move": "fortificar"
+        },
+        {
+          "level": 26,
+          "move": "zumbido"
+        },
+        {
+          "level": 33,
+          "move": "enxame"
+        },
+        {
+          "level": 40,
+          "move": "veneno"
+        }
+      ],
+      "cry": {
+        "base": 546.45,
+        "duty": 0.2,
+        "sweep": 1.51,
+        "vibrato": 11,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "aranhao",
+      "name": "Aranhão",
+      "rarity": "uncommon",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "hp": 68,
+      "atk": 78,
+      "def": 72,
+      "spd": 72,
+      "special": 80,
+      "xpYield": 150,
+      "captureRate": 95,
+      "growth": "medium",
+      "height": 1.0,
+      "weight": 16.5,
+      "category": "Adulto",
+      "description": "Aranhão é uma criatura bug original do arquipélago GPMON.",
+      "evolutions": [
+        {
+          "method": "level",
+          "to": "viuva",
+          "level": 32
+        }
+      ],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 10,
+          "move": "picada"
+        },
+        {
+          "level": 16,
+          "move": "ferroada"
+        },
+        {
+          "level": 22,
+          "move": "meditar"
+        },
+        {
+          "level": 29,
+          "move": "zumbido"
+        },
+        {
+          "level": 36,
+          "move": "enxame"
+        },
+        {
+          "level": 43,
+          "move": "veneno"
+        }
+      ],
+      "cry": {
+        "base": 547.86,
+        "duty": 0.23,
+        "sweep": 1.58,
+        "vibrato": 12,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "viuva",
+      "name": "Viúva",
+      "rarity": "rare",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "hp": 90,
+      "atk": 104,
+      "def": 94,
+      "spd": 96,
+      "special": 104,
+      "xpYield": 240,
+      "captureRate": 45,
+      "growth": "slow",
+      "height": 1.6,
+      "weight": 30.0,
+      "category": "Lendário",
+      "description": "Viúva é uma criatura bug original do arquipélago GPMON.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "picada"
+        },
+        {
+          "level": 20,
+          "move": "ferroada"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "zumbido"
+        },
+        {
+          "level": 40,
+          "move": "enxame"
+        },
+        {
+          "level": 47,
+          "move": "veneno"
+        }
+      ],
+      "cry": {
+        "base": 549.27,
+        "duty": 0.26,
+        "sweep": 1.65,
+        "vibrato": 13,
+        "dur": 0.55
+      }
+    },
+    {
+      "id": "celestio",
+      "name": "Celestio",
+      "rarity": "legendary",
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "hp": 110,
+      "atk": 120,
+      "def": 105,
+      "spd": 115,
+      "special": 125,
+      "xpYield": 320,
+      "captureRate": 3,
+      "growth": "slow",
+      "height": 2.2,
+      "weight": 90,
+      "category": "Lendário",
+      "description": "Uma criatura serena que risca os céus ao amanhecer.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "presa"
+        },
+        {
+          "level": 20,
+          "move": "dracosopro"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "vento_negro"
+        },
+        {
+          "level": 40,
+          "move": "bico"
+        },
+        {
+          "level": 47,
+          "move": "asa_ataque"
+        }
+      ],
+      "cry": {
+        "base": 290.68,
+        "duty": 0.29,
+        "sweep": 1.72,
+        "vibrato": 14,
+        "dur": 0.7
+      }
+    },
+    {
+      "id": "abismal",
+      "name": "Abismal",
+      "rarity": "legendary",
+      "types": [
+        "water",
+        "ghost"
+      ],
+      "hp": 110,
+      "atk": 120,
+      "def": 105,
+      "spd": 115,
+      "special": 125,
+      "xpYield": 320,
+      "captureRate": 3,
+      "growth": "slow",
+      "height": 2.5,
+      "weight": 120,
+      "category": "Lendário",
+      "description": "Dizem que dorme nas fossas mais profundas e sonha com a superfície.",
+      "evolutions": [],
+      "learnset": [
+        {
+          "level": 1,
+          "move": "arranhao"
+        },
+        {
+          "level": 1,
+          "move": "investida"
+        },
+        {
+          "level": 14,
+          "move": "jato_agua"
+        },
+        {
+          "level": 20,
+          "move": "bolha"
+        },
+        {
+          "level": 26,
+          "move": "rugido"
+        },
+        {
+          "level": 33,
+          "move": "hidro_jato"
+        },
+        {
+          "level": 40,
+          "move": "mergulho"
+        },
+        {
+          "level": 47,
+          "move": "lamber"
+        }
+      ],
+      "cry": {
+        "base": 272.09,
+        "duty": 0.32,
+        "sweep": 1.3,
+        "vibrato": 15,
+        "dur": 0.7
+      }
     }
   ]
 }

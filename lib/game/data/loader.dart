@@ -441,6 +441,7 @@ class GameDataLoader {
         sprite: (t['sprite'] as String?) ?? '',
         sight: (t['sight'] as num?)?.toInt() ?? 0,
         moneyBonus: (t['moneyBonus'] as num?)?.toInt() ?? 20,
+        badge: (t['badge'] as num?)?.toInt(),
         lines: _stringList(t['lines'] ?? const [], 'trainers.json[$id].lines'),
         afterLines: _stringList(
             t['afterLines'] ?? const [], 'trainers.json[$id].afterLines'),

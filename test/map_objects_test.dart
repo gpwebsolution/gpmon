@@ -33,9 +33,16 @@ void main() {
         expect(def, isNotNull, reason: '${map.id}/${item.itemId}');
         expect(File(def!.iconAsset).existsSync(), isTrue,
             reason: def.iconAsset);
-        expect(floorItemVisible(item, const {}), isTrue);
-        if (item.flag != null) {
-          expect(floorItemVisible(item, {item.flag!}), isFalse);
+        if (item.hidden) {
+          expect(floorItemVisible(item, const {}), isFalse);
+          if (item.flag != null) {
+            expect(floorItemVisible(item, {item.flag!}), isFalse);
+          }
+        } else {
+          expect(floorItemVisible(item, const {}), isTrue);
+          if (item.flag != null) {
+            expect(floorItemVisible(item, {item.flag!}), isFalse);
+          }
         }
       }
     }

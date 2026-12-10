@@ -1,0 +1,30 @@
+{
+  "id": "npc_rev_lider",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:rev_lider",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você continua mais forte. Impressionante."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Voltou para me desafiar?",
+            "Minha equipe evoluiu desde a última luta!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "rev_lider"
+        }
+      ]
+    }
+  ]
+}

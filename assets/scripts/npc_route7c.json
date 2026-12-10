@@ -1,0 +1,30 @@
+{
+  "id": "npc_route7c",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route7c",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Conheço cada atalho desta rota.",
+            "Mostre-me sua força!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route7c"
+        }
+      ]
+    }
+  ]
+}

@@ -479,6 +479,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   Future<bool> deleteSlot(int slot) async {
     final ok = await SaveService.delete(slot);
     await refreshSaves();
+    if (ok) notifyListeners();
     return ok;
   }
 
@@ -660,10 +661,32 @@ class GameController extends ChangeNotifier implements ScriptHost {
   int get badgeCount => state.badgeCount;
 
   @override
+  int itemCount(String itemId) => state.itemCount(itemId);
+
+  @override
+  bool hasSpecies(String speciesId) => state.hasSpecies(speciesId);
+
+  @override
   void giveItem(String itemId, int count) {
-    if (itemId.isEmpty) return;
+    if (itemId.isEmpty || count <= 0) return;
     state.addItem(itemId, count);
+    if (Data.items[itemId]?.isKey ?? false) {
+      AudioService.instance.playJingle('jingle_key');
+    }
   }
+
+  @override
+  bool takeItem(String itemId, int count) {
+    if (itemId.isEmpty || count <= 0) return false;
+    if (state.itemCount(itemId) < count) return false;
+    for (var i = 0; i < count; i++) {
+      state.useItem(itemId);
+    }
+    return true;
+  }
+
+  @override
+  bool takeSpecies(String speciesId) => state.removeSpecies(speciesId);
 
   @override
   void giveCreature(String species, int level) {
@@ -1034,15 +1057,18 @@ class GameController extends ChangeNotifier implements ScriptHost {
         for (final c in state.team) {
           state.registerCaught(c.speciesId);
         }
+        var earnedBadge = false;
         if (trainerId != null && trainer != null) {
           state.flags.add('beat:$trainerId');
           var badgePrize = 0;
-          if (trainerId == 'lider' && !state.hasBadge(0)) {
-            state.setBadge(0);
+          final badgeIndex = trainer.badge;
+          if (badgeIndex != null &&
+              badgeIndex >= 0 &&
+              badgeIndex < 8 &&
+              !state.hasBadge(badgeIndex)) {
+            state.setBadge(badgeIndex);
             badgePrize = 500;
-          } else if (trainerId == 'lider2' && !state.hasBadge(1)) {
-            state.setBadge(1);
-            badgePrize = 500;
+            earnedBadge = true;
           }
           final prize =
               trainer.strongestLevel * trainer.moneyBonus + badgePrize;
@@ -1064,7 +1090,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
           }
         }
         AudioService.instance.playJingle(
-          _victoryJingle(b),
+          earnedBadge ? 'jingle_badge' : _victoryJingle(b),
           thenBgm: AudioService.instance.mapBgmAsset(state.mapId),
         );
       case BattleResult.lose:

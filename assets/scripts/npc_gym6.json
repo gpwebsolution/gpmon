@@ -1,0 +1,29 @@
+{
+  "id": "npc_gym6",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:gym6",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você é resistente como rocha..."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "O magma derrete qualquer defesa!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "gym6"
+        }
+      ]
+    }
+  ]
+}

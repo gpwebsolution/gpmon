@@ -10,7 +10,7 @@ extension _BattleTeam on _BattleOverlayState {
       return;
     }
     if (c.fainted) {
-      _setState(() => _text = Data.format(
+      _setState(() => _text.value = Data.format(
             'battle_no_energy',
             {'name': c.name},
             '${c.name} está sem energia!',
@@ -18,7 +18,7 @@ extension _BattleTeam on _BattleOverlayState {
       return;
     }
     if (i == b.playerIdx) {
-      _setState(() => _text = Data.format(
+      _setState(() => _text.value = Data.format(
             'battle_already_in',
             {'name': c.name},
             '${c.name} já está em batalha!',

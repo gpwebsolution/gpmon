@@ -1,0 +1,65 @@
+{
+  "id": "npc_lider3",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:lider3",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A corrente virou... Você venceu!",
+            "A Insígnia Faísca é sua."
+          ]
+        },
+        {
+          "cmd": "choice",
+          "text": [
+            "Faísca aceita uma revanche?"
+          ],
+          "options": [
+            {
+              "label": "SIM",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Recarreguei minha equipe ao máximo. Sinta o trovão!"
+                  ]
+                },
+                {
+                  "cmd": "battle",
+                  "trainer": "rev_lider3"
+                }
+              ]
+            },
+            {
+              "label": "NÃO",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Volte quando quiser treinar comigo."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou Faísca, líder deste ginásio!",
+            "Mostre a força da sua equipe!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "lider3"
+        }
+      ]
+    }
+  ]
+}

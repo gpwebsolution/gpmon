@@ -220,6 +220,7 @@ class TiledMapLoader {
             count: (props['count'] as num?)?.toInt() ?? 1,
             flag: props['flag']?.toString(),
             script: props['script']?.toString(),
+            hidden: props['hidden'] == true,
           ));
         case 'trigger':
           final script = props['script']?.toString() ?? '';

@@ -1,8 +1,9 @@
 /// Sistema de scripts de eventos (assets/scripts/*.json).
 ///
 /// Comandos suportados: text, choice, setFlag, clearFlag, ifFlag, ifBadge,
-/// giveItem, giveCreature, giveMoney, battle, warp, heal, playBgm, playSfx,
-/// emote, wait, shop, pc, dex, fadeOut, fadeIn, end.
+/// ifItem, ifSpecies, giveItem, takeItem, takeSpecies, giveCreature,
+/// giveMoney, battle, warp, heal, playBgm, playSfx, emote, wait, shop, pc,
+/// dex, fadeOut, fadeIn, end.
 library;
 
 import 'dart:async';
@@ -45,7 +46,11 @@ abstract class ScriptHost {
   void clearFlag(String flag);
   bool hasFlag(String flag);
   int get badgeCount;
+  int itemCount(String itemId);
+  bool hasSpecies(String speciesId);
   void giveItem(String itemId, int count);
+  bool takeItem(String itemId, int count);
+  bool takeSpecies(String speciesId);
   void giveCreature(String species, int level);
   void giveMoney(int amount);
   void healParty();
@@ -105,6 +110,29 @@ class ScriptEngine {
         final branch =
             host.badgeCount >= count ? c.thenCommands : c.elseCommands;
         return _run(branch, host);
+      case 'ifItem':
+        final item = c.args['item']?.toString() ?? '';
+        if (item.isEmpty) throw DataException('ifItem sem item');
+        final need = _int(c.args['count'], 1);
+        final branch =
+            host.itemCount(item) >= need ? c.thenCommands : c.elseCommands;
+        return _run(branch, host);
+      case 'ifSpecies':
+        final species = c.args['species']?.toString() ?? '';
+        if (species.isEmpty) throw DataException('ifSpecies sem species');
+        final branch =
+            host.hasSpecies(species) ? c.thenCommands : c.elseCommands;
+        return _run(branch, host);
+      case 'takeItem':
+        final item = c.args['item']?.toString() ?? '';
+        if (item.isEmpty) throw DataException('takeItem sem item');
+        host.takeItem(item, _int(c.args['count'], 1));
+        return true;
+      case 'takeSpecies':
+        final species = c.args['species']?.toString() ?? '';
+        if (species.isEmpty) throw DataException('takeSpecies sem species');
+        host.takeSpecies(species);
+        return true;
       case 'setFlag':
         host.setFlag(c.args['flag']?.toString() ?? '');
         return true;
@@ -202,7 +230,11 @@ class ScriptLoader {
     'clearFlag',
     'ifFlag',
     'ifBadge',
+    'ifItem',
+    'ifSpecies',
     'giveItem',
+    'takeItem',
+    'takeSpecies',
     'giveCreature',
     'giveMoney',
     'battle',

@@ -64,6 +64,12 @@ class AudioplayersBackend implements AudioBackend {
 
   @override
   Future<void> init({required int sfxVoices}) async {
+    // Pede foco de áudio (Android/iOS) para pausar/abaixar outros apps.
+    try {
+      await AudioPlayer.global.setAudioContext(
+        AudioContextConfig(focus: AudioContextConfigFocus.gain).build(),
+      );
+    } catch (_) {}
     _bgmIntro = AudioPlayer();
     _bgmLoop = AudioPlayer();
     _jingle = AudioPlayer();

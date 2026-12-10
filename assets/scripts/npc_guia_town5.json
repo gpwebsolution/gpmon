@@ -1,0 +1,11 @@
+{
+  "id": "npc_guia_town5",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "O Ginásio Raiz fica ao norte. Plantas crescem em qualquer lugar."
+      ]
+    }
+  ]
+}

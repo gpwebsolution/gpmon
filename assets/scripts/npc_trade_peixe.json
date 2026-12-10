@@ -1,0 +1,53 @@
+{
+  "id": "npc_trade_peixe",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "trade_peixe",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Já fizemos nossa troca."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "ifSpecies",
+          "species": "peixinho",
+          "then": [
+            {
+              "cmd": "text",
+              "text": [
+                "Um Peixinho! Perfeito.",
+                "Aqui está uma Gotinha bem treinada!"
+              ]
+            },
+            {
+              "cmd": "takeSpecies",
+              "species": "peixinho"
+            },
+            {
+              "cmd": "giveCreature",
+              "species": "gotinha",
+              "level": 20
+            },
+            {
+              "cmd": "setFlag",
+              "flag": "trade_peixe"
+            }
+          ],
+          "else": [
+            {
+              "cmd": "text",
+              "text": [
+                "Traga um Peixinho e eu troco por uma Gotinha."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

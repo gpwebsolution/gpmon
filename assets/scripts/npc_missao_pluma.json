@@ -1,0 +1,59 @@
+{
+  "id": "npc_missao_pluma",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "missao_pluma",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A pluma já aqueceu meu coração."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "ifItem",
+          "item": "pluma_fenix",
+          "count": 1,
+          "then": [
+            {
+              "cmd": "text",
+              "text": [
+                "Uma Pluma de Fênix! Que sorte!",
+                "Receba duas Bagas Lum e ¥3000."
+              ]
+            },
+            {
+              "cmd": "takeItem",
+              "item": "pluma_fenix",
+              "count": 1
+            },
+            {
+              "cmd": "giveItem",
+              "item": "lum_berry",
+              "count": 2
+            },
+            {
+              "cmd": "giveMoney",
+              "amount": 3000
+            },
+            {
+              "cmd": "setFlag",
+              "flag": "missao_pluma"
+            }
+          ],
+          "else": [
+            {
+              "cmd": "text",
+              "text": [
+                "Dizem que uma Pluma de Fênix caiu na Rota 8."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

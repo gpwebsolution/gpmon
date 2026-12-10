@@ -1,0 +1,481 @@
+{
+  "type": "map",
+  "version": 1,
+  "tiledversion": "1.10.2",
+  "id": "trade_center",
+  "name": "Centro de Troca",
+  "width": 10,
+  "height": 6,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "infinite": false,
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "properties": [
+    {
+      "name": "displayName",
+      "value": "Centro de Troca"
+    },
+    {
+      "name": "bgm",
+      "value": "bgm_world.wav"
+    },
+    {
+      "name": "battleBg",
+      "value": "grass"
+    }
+  ],
+  "tilesets": [
+    {
+      "firstgid": 0,
+      "name": "tiles",
+      "image": "tiles.png",
+      "imagewidth": 624,
+      "imageheight": 16,
+      "tilewidth": 16,
+      "tileheight": 16,
+      "tilecount": 39,
+      "columns": 39
+    }
+  ],
+  "layers": [
+    {
+      "type": "tilelayer",
+      "name": "ground",
+      "width": 10,
+      "height": 6,
+      "visible": true,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "data": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        14,
+        14,
+        20,
+        20,
+        20,
+        20,
+        14,
+        14,
+        5,
+        5,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        5,
+        5,
+        20,
+        20,
+        13,
+        13,
+        13,
+        13,
+        20,
+        20,
+        5,
+        5,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "type": "tilelayer",
+      "name": "collision",
+      "width": 10,
+      "height": 6,
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "data": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tilelayer",
+      "name": "above",
+      "width": 10,
+      "height": 6,
+      "visible": true,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "data": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "type": "tilelayer",
+      "name": "shadow",
+      "width": 10,
+      "height": 6,
+      "visible": true,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "data": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "name": "objects",
+      "visible": true,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "name": "warp_postgame_isle_4_5",
+          "type": "warp",
+          "x": 4,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "toMap",
+              "value": "postgame_isle"
+            },
+            {
+              "name": "toX",
+              "value": 14
+            },
+            {
+              "name": "toY",
+              "value": 6
+            },
+            {
+              "name": "toDir",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "name": "trade_peixe",
+          "type": "npc",
+          "x": 2,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "id",
+              "value": "trade_peixe"
+            },
+            {
+              "name": "sprite",
+              "value": "villager"
+            },
+            {
+              "name": "role",
+              "value": "talk"
+            },
+            {
+              "name": "dir",
+              "value": "down"
+            },
+            {
+              "name": "script",
+              "value": "npc_trade_peixe"
+            },
+            {
+              "name": "displayName",
+              "value": "Trocador de Peixes"
+            },
+            {
+              "name": "sight",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "name": "trade_folha",
+          "type": "npc",
+          "x": 5,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "id",
+              "value": "trade_folha"
+            },
+            {
+              "name": "sprite",
+              "value": "villager"
+            },
+            {
+              "name": "role",
+              "value": "talk"
+            },
+            {
+              "name": "dir",
+              "value": "down"
+            },
+            {
+              "name": "script",
+              "value": "npc_trade_folha"
+            },
+            {
+              "name": "displayName",
+              "value": "Trocadora de Folhas"
+            },
+            {
+              "name": "sight",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "name": "trade_energia",
+          "type": "npc",
+          "x": 7,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "properties": [
+            {
+              "name": "id",
+              "value": "trade_energia"
+            },
+            {
+              "name": "sprite",
+              "value": "villager"
+            },
+            {
+              "name": "role",
+              "value": "talk"
+            },
+            {
+              "name": "dir",
+              "value": "down"
+            },
+            {
+              "name": "script",
+              "value": "npc_trade_energia"
+            },
+            {
+              "name": "displayName",
+              "value": "Trocador de Energia"
+            },
+            {
+              "name": "sight",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

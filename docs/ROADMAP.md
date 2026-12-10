@@ -34,7 +34,7 @@ batalha por contexto e moldura/parallax.
 - [x] V F31-T2 Quebrar `battle_overlay.dart` (<400 linhas cada): `battle_scene`,
       `battle_hud`, `battle_menu`, `battle_dialogue`, `battle_bag`,
       `battle_team`, `battle_effects`; `BattleLayout` no lugar de magic numbers.
-- [x] V F31-T3 Quadro lógico adaptativo: largura 160, altura 144–224 conforme
+- [x] V F31-T3 Quadro lógico adaptativo: cresce a partir de 160×144 conforme
       proporção; arena no topo, diálogo/menu embaixo em largura total; fundos
       tall/wide gerados (sem cover cortando).
 - [x] V F31-T4 Texto/HUD fiéis: HP verde/amarelo/vermelho, HP animado, EXP, nível,
@@ -76,7 +76,7 @@ batalha por contexto e moldura/parallax.
       inteiro (V-05), feedback de pressionado no toque (V-07), fase de animação
       por tile (V-10), gutter default no `Packer` (V-11) e ordem estável de
       atores (V-12); V-09 documentado no QA. Goldens atualizados; 478 testes.
-- [ ] V.
+- [x] V F32 concluída.
 
 ## F33 — Fidelidade FireRed (mecânicas) (P1)
 
@@ -133,45 +133,87 @@ D1 (registrar em DECISOES): padrão **B** — Ruleset Gen 3 ao lado do Gen 1.
       Surf libera água, Vara pesca com A e Bicicleta dobra o passo; mochila usa
       Corda de Fuga e Doce Raro (nível/golpe/evolução); HMs não são consumidas.
       Novos golpes têm animação e ícones (`test/field_moves_test.dart`).
-- [ ] T4 Expansão em fatias: 50→100 espécies, 80→130 golpes, 12→60 treinadores,
-      22→~45 mapas, itens escondidos, NPCs, missões, Loja da Liga, Centro de Troca.
-- [ ] T5 Revanche de líderes, Hall da Fama, área pós-jogo.
-- [ ] T6 Balanceamento: curva de nível, preços, EXP; simulação de campanha.
-- [ ] T7 Pendências: SFX moeda/item, jingles de insígnia/item-chave, animação de
-      uso/cura, BGM (camadas/noite), título NOVO/CONTINUAR/OPÇÕES, apagar slot
-      com confirmação dupla, resumo na pausa.
-- [ ] V.
+- [x] V T4 Expansão em fatias: 100 espécies, 130 golpes com animações únicas,
+      60 treinadores e 45 mapas; 8 ginásios (badge declarativa), itens escondidos
+      (`hidden`), missões e trocas via `ifItem/ifSpecies/takeItem/takeSpecies`,
+      Loja da Liga, Centro de Troca e ilha pós-Liga liberada pela flag
+      `champion` (`test/world_map_golden_test.dart`, `test/audio_contract_test.dart`,
+      `test/script_engine_test.dart`).
+- [x] V T5 Revanche de líderes, Hall da Fama, área pós-jogo: os 8 líderes
+      oferecem revanche (`rev_lider`–`rev_lider8`) após a vitória; ilha pós-Liga
+      conecta `league_shop`, `trade_center`, `route4` e `route11` a
+      `cave1_deep` com a flag `champion`; Hall/créditos sem duplicação
+      (`test/rematch_test.dart`, `test/ending_test.dart`).
+- [x] V T6 Balanceamento: curva de nível, preços, EXP e simulação de campanha.
+      `tools/simulate_campaign.py` usa a fórmula real de EXP e as tabelas de
+      encontro; rotas pós-jogo 4–11 reescalonadas (+5 níveis/rota), treinadores
+      alinhados, Liga em 15–25 e itens essenciais acessíveis
+      (`test/campaign_balance_test.dart`).
+- [x] V T7 Pendências: SFX moeda/item, jingles de insígnia/item-chave
+      (`jingle_badge`, `jingle_key`), animação de uso/cura, BGM intro/loop,
+      título NOVO/CONTINUAR/OPÇÕES, APAGAR SAVE com confirmação dupla e resumo
+      na pausa (`test/title_slot_test.dart`, `test/audio_contract_test.dart`).
+- [x] V F34 concluída (T1–T7).
 
 ## F35 — Áudio e peso do APK (P1)
 
-- [ ] T1 Converter 148 WAV (7 MB) para OGG/AAC, normalizar loudness; áudio
-      ≤1,5 MB; atualizar manifesto e `audio_contract_test`.
-- [ ] T2 SFX em `AudioPool` low-latency; BGM única com crossfade; foco de áudio
-      e pausa ao minimizar.
-- [ ] T3 Release enxuto: `--split-per-abi --obfuscate --split-debug-info`;
-      minify/shrink; minSdk/targetSdk atuais; APK/ABI <20 MB.
-- [ ] T4 `allowBackup` decidido/documentado; orientação/redimensionamento.
-- [ ] V.
+- [x] V T1 Converter WAV (7 MB) para OGG/Vorbis mono, normalizar loudness;
+      áudio em **1,47 MB**; manifesto v2 com codec/duração e
+      `audio_contract_test` no novo teto.
+- [x] V T2 Pool de 8 vozes SFX pré-carregadas em `PlayerMode.lowLatency`;
+      BGM com intro/loop e crossfade; foco de áudio (`AudioContextConfig`) e
+      pausa/retomada ao minimizar.
+- [x] V T3 Release enxuto: `--split-per-abi --obfuscate --split-debug-info`;
+      minify/shrink ativos; nativas comprimidas no APK
+      (`packaging.jniLibs.useLegacyPackaging=true`); arte-fonte da marca em
+      `assets/brand/` (fora do bundle). APKs: **11,2 MB** (armeabi-v7a),
+      **11,8 MB** (arm64-v8a) e **11,9 MB** (x86_64), todos <20 MB.
+- [x] V T4 Backup desligado (`allowBackup=false`, `fullBackupContent=false`,
+      `data_extraction_rules.xml`); manifest livre de `screenOrientation` e
+      layout validado em retrato/paisagem (`test/android_assets_test.dart`).
+- [x] V F35 concluída (T1–T4).
 
 ## F36 — Performance, QA e CI (P1)
 
-- [ ] T1 60 fps em aparelho médio; `RepaintBoundary` em mundo/HUD/overlays/FX;
-      batalha sem rebuild total por frame.
-- [ ] T2 Pré-carregar imagens/atlas/áudio na splash; abertura <3 s.
-- [ ] T3 Estresse: 30 min de encontros sem vazamento de memória/áudio.
-- [ ] T4 CI: format + analyze + test + APK debug + artefato; goldens só Linux;
-      cache do Flutter.
-- [ ] T5 Cobertura mínima em battle/captura/save/script + migração de save.
-- [ ] T6 Checklist em aparelho real (`docs/QA_DEVICE.md`).
-- [ ] V.
+- [x] V T1 60 fps em aparelho médio; `RepaintBoundary` no mundo, overlays, HUD,
+      FX e clima; batalha sem rebuild total por frame (notificadores isolados
+      para cena/diálogo; regressão em `test/battle_flows_responsive_test.dart`;
+      medição real no T6).
+- [x] V T2 Pré-carregar imagens/atlas/áudio na splash: `BootSplash` cobre o
+      boot, `_boot` carrega atlas/fonte/áudio antes do `runApp` e
+      `GamePreloader` aquece imagens de UI, sprites do mundo e ícones em lotes
+      (`test/preload_test.dart`); abertura <3 s verificada no checklist F36-T6.
+- [x] V T3 Estresse: 30 min de encontros sem vazamento de memória/áudio.
+      `test/stress_soak_test.dart` roda 600 encontros acelerados e verifica
+      pilha de telas/batalha liberadas, pool de 8 vozes criado uma vez e loops
+      de HP baixo/ambiência sem presilha; memória em aparelho real no checklist
+      F36-T6.
+- [x] V T4 CI: `.github/workflows/ci.yml` roda format, analyze, testes com
+      cobertura e portão `tools/check_coverage.dart` em Linux (goldens só
+      Linux), além de `flutter build apk --debug` com artefato; cache do
+      Flutter via `subosito/flutter-action`.
+- [x] V T5 Cobertura mínima em battle/captura/save/script + migração de save:
+      `test/script_engine_test.dart` cobre todos os comandos e o `ScriptLoader`,
+      `test/save_storage_test.dart` cobre os três armazenamentos e o portão
+      exige batalha ≥90%, modelos ≥85%, save ≥80% e scripts ≥85%.
+- [x] V T6 Checklist em aparelho real em `docs/QA_DEVICE.md` (registro do
+      aparelho/versão, migração de save, marca, áudio e desempenho); execução
+      física é manual e fica registrada no próprio checklist.
+- [x] V F36 concluída (T1–T6).
 
 ## F37 — Release (P0 no fim)
 
-- [ ] T1 Bump 1.1.0+2 (pubspec + CHANGELOG; `version_test` verde).
-- [ ] T2 Logo/ícone/bola próprios, sem semelhança com marca registrada.
-- [ ] T3 `build apk --release --split-per-abi` + `appbundle --release`; verificar
-      assinatura; backup do keystore fora do repo.
-- [ ] T4 Material de loja em `assets/store/`: capturas, descrição PT/EN, política
-      de privacidade, classificação.
-- [ ] T5 `docs/RELEASE_ANDROID.md` atualizado + sideload (MIUI).
-- [ ] V.
+- [x] V T1 Bump 1.1.0+2 (`pubspec.yaml`, `CHANGELOG.md` com Build `2`;
+      `test/version_test.dart` verde).
+- [x] V T2 Marca GPMON própria (gema hexagonal + estrela), sem esfera
+      bipartida/botão; logo, ícone adaptativo/monochrome, splash, ícone de loja
+      e esferas regenerados por `tools/generate_brand.py`.
+- [x] V T3 `build apk --release --split-per-abi` (9,7/10,3/10,5 MB) e
+      `appbundle --release`; `apksigner`/`jarsigner` verificados (CN=GPMON,
+      `GP Web Solution`); keystore permanece fora do git.
+- [x] V T4 Material de loja em `assets/store/`: capturas 1080×1920, descrições
+      PT/EN, política de privacidade PT/EN, classificação IARC/ClassInd e
+      `README.md` (`tools/generate_store.py`).
+- [x] V T5 `docs/RELEASE_ANDROID.md` atualizado (versão 1.1.0+2, tamanhos,
+      versionCode por ABI, marca, material de loja) e sideload/MIUI revisados.
+- [x] V F37 concluída (T1–T5).

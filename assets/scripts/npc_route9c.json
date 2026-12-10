@@ -1,0 +1,30 @@
+{
+  "id": "npc_route9c",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route9c",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Quero ser o próximo Campeão!",
+            "Você é meu degrau!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route9c"
+        }
+      ]
+    }
+  ]
+}

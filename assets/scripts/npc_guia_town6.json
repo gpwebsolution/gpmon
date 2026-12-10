@@ -1,0 +1,11 @@
+{
+  "id": "npc_guia_town6",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "O Ginásio Peçonha fica ao norte. Leve antidotos!"
+      ]
+    }
+  ]
+}

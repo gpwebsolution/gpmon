@@ -870,6 +870,30 @@ class GameState {
     throw StateError('Todas as caixas estão cheias.');
   }
 
+  /// Possui alguma criatura da espécie na equipe ou nas caixas.
+  bool hasSpecies(String speciesId) {
+    if (speciesId.isEmpty) return false;
+    if (team.any((c) => c.speciesId == speciesId)) return true;
+    return boxes.any((b) => b.any((c) => c.speciesId == speciesId));
+  }
+
+  /// Remove uma criatura da espécie (caixas primeiro).
+  bool removeSpecies(String speciesId) {
+    for (final box in boxes) {
+      final i = box.indexWhere((c) => c.speciesId == speciesId);
+      if (i >= 0) {
+        box.removeAt(i);
+        return true;
+      }
+    }
+    final i = team.indexWhere((c) => c.speciesId == speciesId);
+    if (i >= 0) {
+      team.removeAt(i);
+      return true;
+    }
+    return false;
+  }
+
   bool get hasPlayableCreature => team.any((c) => !c.fainted);
 }
 

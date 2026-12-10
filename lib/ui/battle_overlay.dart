@@ -52,7 +52,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   _Phase _phase = _Phase.busy;
   int _cursor = 0;
   String _pendingItem = 'potion';
-  String _text = '';
+  final ValueNotifier<String> _text = ValueNotifier<String>('');
   bool _needSwitch = false;
   BattleResult? _pendingEnd;
   Completer<String>? _forget;
@@ -60,6 +60,14 @@ class _BattleOverlayState extends State<BattleOverlay> {
   // Núcleo de animação por frames (60 FPS) e camada de efeitos.
   final FrameClock _clock = FrameClock();
   final FxLayerController _fx = FxLayerController();
+
+  /// Notifica apenas a cena animada, evitando reconstruir o overlay inteiro
+  /// a cada frame (menu, diálogo e painéis ficam estáveis).
+  final ValueNotifier<int> _animFrame = ValueNotifier<int>(0);
+
+  void _markFrame() {
+    if (mounted) _animFrame.value++;
+  }
 
   // Transformações dos sprites.
   double _enemyDx = 0, _enemyDy = 0;
@@ -162,6 +170,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
     _clock.removeListener(_blink);
     _clock.dispose();
     _arrowOn.dispose();
+    _animFrame.dispose();
+    _text.dispose();
     _fx.dispose();
     unawaited(AudioService.instance.stopAmbient());
     super.dispose();
@@ -184,209 +194,234 @@ class _BattleOverlayState extends State<BattleOverlay> {
       dayPhase: dayPhase,
       builder: (context, layout) {
         _layout = layout;
+        final bottom = Positioned(
+            left: 0,
+            right: 0,
+            top: layout.bottomTop,
+            bottom: 0,
+            child: RepaintBoundary(child: _bottom()));
+        final team = showTeam
+            ? Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: layout.arenaHeight,
+                child: RepaintBoundary(child: _teamPanel()))
+            : null;
         return FxLayer(
           clock: _clock,
           controller: _fx,
-          child: Stack(children: [
-            Positioned.fill(
-              child: BattleClimateOverlay(
-                weather: weather,
-                dayPhase: dayPhase,
-              ),
-            ),
-            // inimigo
-            Positioned(
-                left: layout.enemyInfoRect.left,
-                top: layout.enemyInfoRect.top,
-                width: layout.enemyInfoRect.width,
-                child: _infoBox(_pe, player: false)),
-            Positioned(
-              left: layout.enemyCenter.dx - 32 + _enemyDx,
-              top: layout.enemyCenter.dy - 32 + _enemyDy,
-              width: 64,
-              height: 64,
-              child: _creatureSprite(_pe, enemy: true),
-            ),
-            if (_trainerVisible)
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
               Positioned.fill(
-                child: TrainerVsBar(
-                  name: b.trainerName,
-                  sprite: _trainerSprite,
-                  reveal: _trainerReveal,
-                  dx: _trainerDx,
-                  dy: _trainerDy,
-                  spriteOpacity: _trainerOpacity,
+                child: RepaintBoundary(
+                  child: BattleClimateOverlay(
+                    weather: weather,
+                    dayPhase: dayPhase,
+                  ),
                 ),
               ),
-            // jogador
-            Positioned(
-              left: layout.playerCenter.dx - 32 + _playerDx,
-              top: layout.playerCenter.dy - 32 + _playerDy,
-              width: 64,
-              height: 64,
-              child: _creatureSprite(_pp, enemy: false),
-            ),
-            if (_evolving)
-              Positioned(
-                left: layout.playerCenter.dx - 32,
-                top: layout.playerCenter.dy - 32,
-                width: 64,
-                height: 64,
-                child: Transform.scale(
-                  scale: _playerScale,
-                  child: _evolveSprite(),
-                ),
-              ),
-            if (_ptrainerVisible)
-              Positioned(
-                left: 0,
-                top: layout.playerCenter.dy - 26,
-                width: 56,
-                height: 56,
-                child: FxSpriteView(
-                  name: 'trainer_player_back',
-                  frame: _ptrainerFrame,
-                  width: 56,
-                  height: 56,
-                ),
-              ),
-            Positioned(
-                left: layout.playerInfoRect.left,
-                top: layout.playerInfoRect.top,
-                width: layout.playerInfoRect.width,
-                child: _infoBox(_pp, player: true)),
-            // efeitos
-            if (_fxActive)
-              Positioned(
-                left: _fxCenter.dx - 32,
-                top: _fxCenter.dy - 32,
-                width: 64,
-                height: 64,
-                child: IgnorePointer(
-                  child: CustomPaint(
-                      painter: _BurstPainter(_fxT, _fxColor, _fxCount)),
-                ),
-              ),
-            if (_statActive)
               Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: StatFxPainter(
-                      up: _statUp,
-                      t: _statT,
-                      center: _statCenter,
-                      color: _statColor,
+                child: RepaintBoundary(
+                  child: ListenableBuilder(
+                    listenable: _animFrame,
+                    builder: (context, _) => Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // inimigo
+                        Positioned(
+                            left: layout.enemyInfoRect.left,
+                            top: layout.enemyInfoRect.top,
+                            width: layout.enemyInfoRect.width,
+                            child: _infoBox(_pe, player: false)),
+                        Positioned(
+                          left: layout.enemyCenter.dx - 32 + _enemyDx,
+                          top: layout.enemyCenter.dy - 32 + _enemyDy,
+                          width: 64,
+                          height: 64,
+                          child: _creatureSprite(_pe, enemy: true),
+                        ),
+                        if (_trainerVisible)
+                          Positioned.fill(
+                            child: TrainerVsBar(
+                              name: b.trainerName,
+                              sprite: _trainerSprite,
+                              reveal: _trainerReveal,
+                              dx: _trainerDx,
+                              dy: _trainerDy,
+                              spriteOpacity: _trainerOpacity,
+                            ),
+                          ),
+                        // jogador
+                        Positioned(
+                          left: layout.playerCenter.dx - 32 + _playerDx,
+                          top: layout.playerCenter.dy - 32 + _playerDy,
+                          width: 64,
+                          height: 64,
+                          child: _creatureSprite(_pp, enemy: false),
+                        ),
+                        if (_evolving)
+                          Positioned(
+                            left: layout.playerCenter.dx - 32,
+                            top: layout.playerCenter.dy - 32,
+                            width: 64,
+                            height: 64,
+                            child: Transform.scale(
+                              scale: _playerScale,
+                              child: _evolveSprite(),
+                            ),
+                          ),
+                        if (_ptrainerVisible)
+                          Positioned(
+                            left: 0,
+                            top: layout.playerCenter.dy - 26,
+                            width: 56,
+                            height: 56,
+                            child: FxSpriteView(
+                              name: 'trainer_player_back',
+                              frame: _ptrainerFrame,
+                              width: 56,
+                              height: 56,
+                            ),
+                          ),
+                        Positioned(
+                            left: layout.playerInfoRect.left,
+                            top: layout.playerInfoRect.top,
+                            width: layout.playerInfoRect.width,
+                            child: _infoBox(_pp, player: true)),
+                        // efeitos
+                        if (_fxActive)
+                          Positioned(
+                            left: _fxCenter.dx - 32,
+                            top: _fxCenter.dy - 32,
+                            width: 64,
+                            height: 64,
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                  painter:
+                                      _BurstPainter(_fxT, _fxColor, _fxCount)),
+                            ),
+                          ),
+                        if (_statActive)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: StatFxPainter(
+                                  up: _statUp,
+                                  t: _statT,
+                                  center: _statCenter,
+                                  color: _statColor,
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (_statusFxActive)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: StatusFxPainter(
+                                  profile: _statusFxProfile,
+                                  t: _statusFxT,
+                                  center: _statusFxCenter,
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (_enemyRecall > 0.01)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: RecallFxPainter(
+                                  t: _enemyRecall,
+                                  center: layout.enemyCenter,
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (_playerRecall > 0.01)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: RecallFxPainter(
+                                  t: _playerRecall,
+                                  center: layout.playerCenter,
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (_spawnT > 0)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: SpawnFxPainter(
+                                  t: _spawnT,
+                                  center: _spawnCenter,
+                                ),
+                              ),
+                            ),
+                          ),
+                        // animação do golpe (partículas por tipo)
+                        if (_moveSpec != null)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: MoveFxPainter(
+                                  spec: _moveSpec!,
+                                  t: _moveT,
+                                  from: _moveFrom,
+                                  to: _moveTo,
+                                ),
+                              ),
+                            ),
+                          ),
+                        // esfera
+                        if (_ballVisible)
+                          Positioned(
+                            left: _ballX - 12,
+                            top: _ballY - 12,
+                            width: 24,
+                            height: 24,
+                            child: Transform.rotate(
+                              angle: _ballRot,
+                              child: Transform.scale(
+                                scale: _ballScale,
+                                child: FxSpriteView(
+                                  name: _ballOpen
+                                      ? '${_ballBase}_open'
+                                      : (_ballSwing > 0
+                                          ? '${_ballBase}_swing_r'
+                                          : (_ballSwing < 0
+                                              ? '${_ballBase}_swing_l'
+                                              : '${_ballBase}_closed')),
+                                  frame: _ballFrame,
+                                  width: 24,
+                                  height: 24,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),
               ),
-            if (_statusFxActive)
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: StatusFxPainter(
-                      profile: _statusFxProfile,
-                      t: _statusFxT,
-                      center: _statusFxCenter,
+              bottom,
+              if (team != null) team,
+              if (_transition > 0)
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: IgnorePointer(
+                      child: ListenableBuilder(
+                        listenable: _animFrame,
+                        builder: (context, _) => CustomPaint(
+                            painter: _WipePainter(_transition, _wipeStyle)),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            if (_enemyRecall > 0.01)
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: RecallFxPainter(
-                      t: _enemyRecall,
-                      center: layout.enemyCenter,
-                    ),
-                  ),
-                ),
-              ),
-            if (_playerRecall > 0.01)
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: RecallFxPainter(
-                      t: _playerRecall,
-                      center: layout.playerCenter,
-                    ),
-                  ),
-                ),
-              ),
-            if (_spawnT > 0)
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: SpawnFxPainter(
-                      t: _spawnT,
-                      center: _spawnCenter,
-                    ),
-                  ),
-                ),
-              ),
-            // animação do golpe (partículas por tipo)
-            if (_moveSpec != null)
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: MoveFxPainter(
-                      spec: _moveSpec!,
-                      t: _moveT,
-                      from: _moveFrom,
-                      to: _moveTo,
-                    ),
-                  ),
-                ),
-              ),
-            // esfera
-            if (_ballVisible)
-              Positioned(
-                left: _ballX - 12,
-                top: _ballY - 12,
-                width: 24,
-                height: 24,
-                child: Transform.rotate(
-                  angle: _ballRot,
-                  child: Transform.scale(
-                    scale: _ballScale,
-                    child: FxSpriteView(
-                      name: _ballOpen
-                          ? '${_ballBase}_open'
-                          : (_ballSwing > 0
-                              ? '${_ballBase}_swing_r'
-                              : (_ballSwing < 0
-                                  ? '${_ballBase}_swing_l'
-                                  : '${_ballBase}_closed')),
-                      frame: _ballFrame,
-                      width: 24,
-                      height: 24,
-                    ),
-                  ),
-                ),
-              ),
-            // caixa inferior
-            Positioned(
-                left: 0,
-                right: 0,
-                top: layout.bottomTop,
-                bottom: 0,
-                child: _bottom()),
-            if (showTeam)
-              Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: layout.arenaHeight,
-                  child: _teamPanel()),
-            if (_transition > 0)
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                      painter: _WipePainter(_transition, _wipeStyle)),
-                ),
-              ),
-          ]),
+            ],
+          ),
         );
       },
     );

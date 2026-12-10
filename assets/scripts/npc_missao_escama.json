@@ -1,0 +1,59 @@
+{
+  "id": "npc_missao_escama",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "missao_escama",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A escama já foi devolvida ao mar."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "ifItem",
+          "item": "escama_azul",
+          "count": 1,
+          "then": [
+            {
+              "cmd": "text",
+              "text": [
+                "A Escama Azul é linda!",
+                "Leve esta Pedra do Trovão e ¥2500."
+              ]
+            },
+            {
+              "cmd": "takeItem",
+              "item": "escama_azul",
+              "count": 1
+            },
+            {
+              "cmd": "giveItem",
+              "item": "thunder_stone",
+              "count": 1
+            },
+            {
+              "cmd": "giveMoney",
+              "amount": 2500
+            },
+            {
+              "cmd": "setFlag",
+              "flag": "missao_escama"
+            }
+          ],
+          "else": [
+            {
+              "cmd": "text",
+              "text": [
+                "Procure uma Escama Azul perto da lagoa da Rota 5."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

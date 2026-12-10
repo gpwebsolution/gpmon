@@ -84,6 +84,7 @@ class MapItemDef {
   final int count;
   final String? flag;
   final String? script;
+  final bool hidden;
   const MapItemDef({
     required this.x,
     required this.y,
@@ -91,6 +92,7 @@ class MapItemDef {
     this.count = 1,
     this.flag,
     this.script,
+    this.hidden = false,
   });
 }
 

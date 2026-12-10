@@ -1,0 +1,59 @@
+{
+  "id": "npc_missao_concha",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "missao_concha",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A concha já cumpriu seu destino."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "ifItem",
+          "item": "concha_prata",
+          "count": 1,
+          "then": [
+            {
+              "cmd": "text",
+              "text": [
+                "Você encontrou a Concha Prata!",
+                "Aceite esta Pedra do Sol e ¥2000."
+              ]
+            },
+            {
+              "cmd": "takeItem",
+              "item": "concha_prata",
+              "count": 1
+            },
+            {
+              "cmd": "giveItem",
+              "item": "sun_stone",
+              "count": 1
+            },
+            {
+              "cmd": "giveMoney",
+              "amount": 2000
+            },
+            {
+              "cmd": "setFlag",
+              "flag": "missao_concha"
+            }
+          ],
+          "else": [
+            {
+              "cmd": "text",
+              "text": [
+                "Encontre uma Concha Prata escondida nas areias da Ilha Pós-Liga."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

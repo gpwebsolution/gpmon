@@ -9,6 +9,12 @@ o `versionName` e o número após `+` vira o `versionCode` do Android.
 
 ## [Não lançado]
 
+Sem mudanças desde 1.1.0.
+
+## [1.1.0] - 2026-12-10
+
+Build Android: `2`
+
 ### Corrigido
 
 - F32-T0: porta animava sozinha (agora só abre no warp), personagem espelhado ao
@@ -21,6 +27,29 @@ o `versionName` e o número após `+` vira o `versionCode` do Android.
 
 ### Adicionado
 
+- F37: marca própria **GPMON** (logotipo + gema hexagonal com estrela)
+  substituindo a esfera antiga; logo, ícone adaptativo/monochrome, splash,
+  ícones Android e de loja e esferas de captura regenerados por
+  `tools/generate_brand.py`. O emblema do ícone adaptativo (gema + GPMON) fica
+  dentro da zona segura de 66dp para não ser cortado pela máscara do launcher,
+  com teste de regressão em `test/android_assets_test.dart`.
+- F37: material de loja em `assets/store/` com capturas 1080×1920
+  (`tools/generate_store.py`), descrições PT/EN, política de privacidade PT/EN e
+  questionário de classificação.
+- F36-T4: CI no GitHub Actions com formatação, análise, testes com cobertura,
+  portão de cobertura e APK debug como artefato (goldens apenas em Linux).
+- F36-T5: portão de cobertura em `tools/check_coverage.dart` (batalha/captura,
+  estado/save, armazenamento e scripts) e testes de todos os comandos do
+  `ScriptEngine`; save v1→v4 e backup `.bak` cobertos.
+- F36-T3: estresse acelerado de 600 encontros (`test/stress_soak_test.dart`)
+  sem vazamento de telas, batalhas, vozes de áudio ou loops.
+- F36-T2: splash de boot com pré-carga de imagens, sprites do mundo, ícones e
+  áudio antes de liberar o jogo (`lib/game/preload.dart`,
+  `lib/ui/boot_splash.dart`).
+- F36-T1: `RepaintBoundary` no mundo, overlays, HUD, FX e clima; batalha sem
+  rebuild total por frame.
+- F35: áudio WAV→OGG/Vorbis mono (1,47 MB), pool low-latency, BGM intro/loop,
+  foco/pausa de áudio, release enxuto por ABI (<20 MB) e backup desligado.
 - F34-T3: golpes de campo Corte/Surf/Força/Flash com `FieldMoves` (equipe +
   flags), Surf liberando água, Bicicleta com passo duplo, Vara pescando com A,
   Corda de Fuga retornando ao centro de cura e Doce Raro subindo

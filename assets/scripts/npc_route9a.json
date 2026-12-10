@@ -1,0 +1,30 @@
+{
+  "id": "npc_route9a",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route9a",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu treinei muito para chegar aqui!",
+            "Não subestime uma criança!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route9a"
+        }
+      ]
+    }
+  ]
+}

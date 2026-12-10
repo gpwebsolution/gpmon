@@ -1,0 +1,30 @@
+{
+  "id": "npc_route11a",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route11a",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "O fim do arquipélago é só para elites!",
+            "Não passe!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route11a"
+        }
+      ]
+    }
+  ]
+}

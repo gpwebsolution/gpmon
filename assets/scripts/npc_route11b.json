@@ -1,0 +1,30 @@
+{
+  "id": "npc_route11b",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route11b",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Sua jornada termina aqui!",
+            "Lute com tudo!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route11b"
+        }
+      ]
+    }
+  ]
+}

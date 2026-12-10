@@ -2,6 +2,12 @@
 
 Marque cada item em pelo menos um aparelho real antes de publicar.
 
+## Registro
+
+- Aparelho/modelo: ______________________  Android: __________
+- Versão do app (`versionName+versionCode`): ______________________
+- Origem do build (APK por ABI / AAB faixa interna): ______________________
+
 ## Telas e layout
 
 - [ ] Retrato e paisagem em ≥2 telas (pequena ~5" e grande ~6,7") e 1 tablet/
@@ -11,6 +17,7 @@ Marque cada item em pelo menos um aparelho real antes de publicar.
       escadas funcionam.
 - [ ] Fonte grande + PT/EN; contraste alto; sem overflow em menus.
 - [ ] REDUZIR FLASHES (ACESSO): batalha/captura sem inversão forte (V-09).
+- [ ] Logo GPMON, ícone e splash sem arte de terceiros.
 
 ## Jogo
 
@@ -23,6 +30,8 @@ Marque cada item em pelo menos um aparelho real antes de publicar.
       `crash.log` no suporte do app).
 - [ ] Voltar do Android; minimizar no meio da batalha e voltar; matar o app e
       reabrir (save intacto).
+- [ ] Migração: instalar por cima de um save antigo e continuar; save corrompido
+      cai no backup `.bak`.
 
 ## Áudio
 
@@ -32,5 +41,7 @@ Marque cada item em pelo menos um aparelho real antes de publicar.
 ## Desempenho e instalação
 
 - [ ] Bateria/temperatura estáveis em 30 min de jogo; sem quedas visíveis de FPS.
+- [ ] 30 min de encontros seguidos: memória estável e áudio sem vozes presas
+      (o teste acelerado `test/stress_soak_test.dart` cobre o contrato).
 - [ ] APK instala por cima da versão anterior (versionCode maior).
 - [ ] Tamanho do APK aceitável; abre em <3 s.

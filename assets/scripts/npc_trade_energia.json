@@ -1,0 +1,53 @@
+{
+  "id": "npc_trade_energia",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "trade_energia",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A energia já mudou de mãos."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "ifSpecies",
+          "species": "pilha",
+          "then": [
+            {
+              "cmd": "text",
+              "text": [
+                "Uma Pilha carregada!",
+                "Receba esta Chispa!"
+              ]
+            },
+            {
+              "cmd": "takeSpecies",
+              "species": "pilha"
+            },
+            {
+              "cmd": "giveCreature",
+              "species": "chispa",
+              "level": 20
+            },
+            {
+              "cmd": "setFlag",
+              "flag": "trade_energia"
+            }
+          ],
+          "else": [
+            {
+              "cmd": "text",
+              "text": [
+                "Traga uma Pilha e eu troco por uma Chispa."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

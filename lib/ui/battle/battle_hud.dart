@@ -49,47 +49,52 @@ extension _BattleHud on _BattleOverlayState {
   Widget _infoBox(_Disp d, {required bool player}) {
     if (d.species.isEmpty) return const SizedBox.shrink();
     final statusName = _statusSprite(d.status);
-    return HudBox(
-      padding: const EdgeInsets.fromLTRB(3, 2, 3, 2),
-      child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(children: [
-              Expanded(
-                child: PixelText(
-                  d.name.toUpperCase(),
-                  maxWidth: player ? 48 : 46,
-                ),
-              ),
-              if (statusName != null)
-                Padding(
-                  padding: const EdgeInsets.only(right: 2),
-                  child: FxSpriteView(name: statusName, width: 8, height: 8),
-                ),
-              PixelText(
-                '${Data.string('stat_level', 'Nv')}${d.level}',
-              ),
-            ]),
-            const SizedBox(height: 1),
-            HudBar(
-                fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp,
-                width: player ? 64.0 : 60.0,
-                height: 6),
-            if (player)
+    return RepaintBoundary(
+      child: HudBox(
+        padding: const EdgeInsets.fromLTRB(3, 2, 3, 2),
+        child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
               Row(children: [
-                PixelText('${d.hp.round()}/${d.maxHp}'),
-                const Spacer(),
-                HudBar(
-                    fraction: d.xp / 100, width: 34.0, height: 4.0, exp: true),
-                const SizedBox(width: 1),
-                _BlinkSprite(
-                  on: _arrowOn,
-                  onName: 'hud_arrow_down_a',
-                  offName: 'hud_arrow_down_b',
+                Expanded(
+                  child: PixelText(
+                    d.name.toUpperCase(),
+                    maxWidth: player ? 48 : 46,
+                  ),
+                ),
+                if (statusName != null)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 2),
+                    child: FxSpriteView(name: statusName, width: 8, height: 8),
+                  ),
+                PixelText(
+                  '${Data.string('stat_level', 'Nv')}${d.level}',
                 ),
               ]),
-          ]),
+              const SizedBox(height: 1),
+              HudBar(
+                  fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp,
+                  width: player ? 64.0 : 60.0,
+                  height: 6),
+              if (player)
+                Row(children: [
+                  PixelText('${d.hp.round()}/${d.maxHp}'),
+                  const Spacer(),
+                  HudBar(
+                      fraction: d.xp / 100,
+                      width: 34.0,
+                      height: 4.0,
+                      exp: true),
+                  const SizedBox(width: 1),
+                  _BlinkSprite(
+                    on: _arrowOn,
+                    onName: 'hud_arrow_down_a',
+                    offName: 'hud_arrow_down_b',
+                  ),
+                ]),
+            ]),
+      ),
     );
   }
 

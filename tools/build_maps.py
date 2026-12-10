@@ -643,6 +643,443 @@ MAPS = {
 }
 
 
+def _set_tile(rows, x, y, ch):
+    row = list(rows[y])
+    row[x] = ch
+    rows[y] = ''.join(row)
+
+
+def _trainer_npc(trainer_id, x, y, direction, sight, display):
+    return (trainer_id, x, y, direction, 'trainer', 'trainer',
+            f'npc_{trainer_id}', trainer_id, sight, display, None)
+
+
+def _talk_npc(npc_id, x, y, direction, script, display):
+    return (npc_id, x, y, direction, 'villager', 'talk', script,
+            None, 0, display, None)
+
+
+def _town_spec(name, key, south, north, gym, shop_id, npcs, signs, items=(),
+               bgm='bgm_city.wav', weather=None):
+    features = {
+        (9, 0): '_', (10, 0): '_', (9, 17): '_', (10, 17): '_',
+        **{(x, y): '_' for x in (9, 10) for y in range(1, 17)},
+        **{(x, y): '_' for x in range(1, 19) for y in (9, 10)},
+        **{(x, y): 'R' for x in range(3, 8) for y in (3, 4)},
+        **{(x, y): 'W' for x in range(3, 8) for y in (5,)},
+        (5, 5): 'D', (5, 6): '_', (5, 7): '_', (5, 8): '_',
+        **{(x, y): 'R' for x in range(12, 17) for y in (3, 4)},
+        **{(x, y): 'W' for x in range(12, 17) for y in (5,)},
+        (3, 14): '*', (16, 14): '*',
+    }
+    actors = list(npcs) + [
+        (f'nurse_{key}', 15, 8, 'down', 'nurse', 'nurse', 'npc_nurse',
+         None, 0, 'Enfermeira'),
+        (f'shop_{key}', 13, 8, 'down', 'villager', 'shop', None, None, 0,
+         'Lojista', shop_id),
+        (f'guia_{key}', 7, 8, 'down', 'villager', 'talk', f'npc_guia_{key}',
+         None, 0, 'Guia'),
+    ]
+    spec = {
+        'name': name,
+        'bgm': bgm,
+        'rows': grid(20, 18, features=features),
+        'warps': [
+            (9, 17, south, 9, 1, 'down', None, None),
+            (10, 17, south, 10, 1, 'down', None, None),
+            (9, 0, north, 9, 14, 'up', None, None),
+            (10, 0, north, 10, 14, 'up', None, None),
+            (5, 5, gym, 4, 10, 'up', None, None),
+        ],
+        'signs': list(signs),
+        'npcs': actors,
+        'items': list(items),
+    }
+    if weather:
+        spec['weather'] = weather
+    return spec
+
+
+def _route_spec(name, south, north, encounter, npcs, signs, items=(),
+                bgm='bgm_forest.wav', battle_bg='grass', weather=None,
+                features_extra=None, surf_enc=None, fishing_enc=None,
+                cave_enc=None):
+    features = {
+        (9, 0): '_', (10, 0): '_', (9, 15): '_', (10, 15): '_',
+        **{(x, y): '_' for x in (9, 10) for y in range(1, 15)},
+        **{(x, y): ',' for x in range(2, 8) for y in range(3, 8)},
+        **{(x, y): ',' for x in range(12, 18) for y in range(3, 8)},
+        **{(x, y): ',' for x in range(2, 8) for y in range(10, 14)},
+        **{(x, y): ',' for x in range(12, 18) for y in range(10, 14)},
+        (3, 2): '*', (16, 13): '*',
+    }
+    if features_extra:
+        features.update(features_extra)
+    spec = {
+        'name': name,
+        'bgm': bgm,
+        'battleBg': battle_bg,
+        'encounterRate': 42,
+        'encounterId': encounter,
+        'rows': grid(20, 16, features=features),
+        'warps': [
+            (9, 15, south, 9, 1, 'down', None, None),
+            (10, 15, south, 10, 1, 'down', None, None),
+            (9, 0, north, 9, 16, 'up', None, None),
+            (10, 0, north, 10, 16, 'up', None, None),
+        ],
+        'signs': list(signs),
+        'npcs': list(npcs),
+        'items': list(items),
+    }
+    if weather:
+        spec['weather'] = weather
+    if surf_enc:
+        spec['surfEncounterId'] = surf_enc
+    if fishing_enc:
+        spec['fishingEncounterId'] = fishing_enc
+    if cave_enc:
+        spec['caveEncounterId'] = cave_enc
+    return spec
+
+
+def _gym_spec(name, key, town, leader, leader_name, grunt, grunt_name, sign):
+    return {
+        'name': name,
+        'bgm': 'bgm_battle_leader.wav',
+        'battleBg': 'gym',
+        'rows': grid(9, 12, fill='.', border='W', features={
+            (4, 11): 'D',
+            (2, 4): 'R', (6, 4): 'R', (2, 8): 'R', (6, 8): 'R',
+        }),
+        'warps': [
+            (4, 11, town, 5, 6, 'down', None, None),
+        ],
+        'signs': [(1, 10, sign, None)],
+        'npcs': [
+            _trainer_npc(leader, 4, 2, 'down', 4, leader_name),
+            _trainer_npc(grunt, 4, 7, 'down', 3, grunt_name),
+        ],
+    }
+
+
+def _interior_spec(name, door_map, door_x, door_y, npcs, bgm='bgm_world.wav'):
+    return {
+        'name': name,
+        'bgm': bgm,
+        'rows': [
+            'WWWWWWWWWW',
+            'WBBwwwwBBW',
+            'WwwwwwwwwW',
+            'WwwrrrrwwW',
+            'WwwwwwwwwW',
+            'WWWWDWWWWW',
+        ],
+        'warps': [(4, 5, door_map, door_x, door_y, 'down', None, None)],
+        'signs': [],
+        'npcs': list(npcs),
+    }
+
+
+MAPS.update({
+    'town4': _town_spec(
+        'Vila Trovão', 'town4', 'route4', 'route5', 'gym2', 'town4',
+        [
+            _talk_npc('missao_concha', 11, 12, 'down',
+                      'npc_missao_concha', 'Pescador Anselmo'),
+        ],
+        [
+            (3, 11, 'VILA TROVÃO - O Ginásio Elétrico fica ao norte.', None),
+            (6, 12, 'Dizem que uma Concha Prata brilha nas areias da ilha.', None),
+        ],
+        [(17, 14, 'superpotion', 1, 'item_town4_superpotion', None)],
+        weather='rain',
+    ),
+    'town5': _town_spec(
+        'Bosque Raiz', 'town5', 'route5', 'route6', 'gym3', 'town5',
+        [
+            _talk_npc('missao_escama', 11, 12, 'down',
+                      'npc_missao_escama', 'Herbalista Rosa'),
+        ],
+        [
+            (3, 11, 'BOSQUE RAIZ - O Ginásio de Planta fica ao norte.', None),
+            (6, 12, 'Uma Escama Azul foi vista perto do lago da Rota 5.', None),
+        ],
+        [(17, 14, 'ball', 2, 'item_town5_balls', None)],
+    ),
+    'town6': _town_spec(
+        'Vila Peçonha', 'town6', 'route6', 'route7', 'gym4', 'town6',
+        [
+            _talk_npc('missao_pluma', 11, 12, 'down',
+                      'npc_missao_pluma', 'Curandeira Íris'),
+        ],
+        [
+            (3, 11, 'VILA PEÇONHA - O Ginásio de Veneno fica ao norte.', None),
+            (6, 12, 'Uma Pluma de Fênix caiu entre as árvores da Rota 8.', None),
+        ],
+        [(17, 14, 'antidote', 2, 'item_town6_antidote', None)],
+    ),
+    'town7': _town_spec(
+        'Cidade Sonho', 'town7', 'route7', 'route8', 'gym5', 'town7',
+        [
+            _talk_npc('missao_cristal', 11, 12, 'down',
+                      'npc_missao_cristal', 'Vidente Lia'),
+        ],
+        [
+            (3, 11, 'CIDADE SONHO - O Ginásio Psíquico fica ao norte.', None),
+            (6, 12, 'Um Cristal do Mar repousa na beira da Rota 9.', None),
+        ],
+        [(17, 14, 'superpotion', 2, 'item_town7_superpotion', None)],
+        weather='snow',
+    ),
+    'town8': _town_spec(
+        'Vila Brasa', 'town8', 'route8', 'route9', 'gym6', 'town8',
+        [],
+        [
+            (3, 11, 'VILA BRASA - O Ginásio de Fogo fica ao norte.', None),
+            (6, 12, 'O ar aqui é quente até debaixo da neve.', None),
+        ],
+        [(17, 14, 'burn_heal', 2, 'item_town8_burn_heal', None)],
+        weather='snow',
+    ),
+    'town9': _town_spec(
+        'Cidade Terra', 'town9', 'route9', 'route10', 'gym7', 'town9',
+        [],
+        [
+            (3, 11, 'CIDADE TERRA - O Ginásio de Terra fica ao norte.', None),
+            (6, 12, 'A Rota 10 leva ao fim do arquipélago.', None),
+        ],
+        [(17, 14, 'hyperpotion', 1, 'item_town9_hyperpotion', None)],
+    ),
+    'route4': _route_spec(
+        'Rota 4', 'postgame_isle', 'town4', 'route4',
+        [
+            _trainer_npc('route4a', 5, 8, 'right', 3, 'Jovem Téo'),
+            _trainer_npc('route4b', 14, 6, 'left', 3, 'Menina Luna'),
+            _trainer_npc('route4c', 7, 12, 'up', 3, 'Pedrista Gael'),
+        ],
+        [(5, 13, 'ROTA 4 - Criaturas raras vivem além da ilha.', None)],
+        [(16, 4, 'ball', 2, 'item_route4_balls', None)],
+        battle_bg='water',
+    ),
+    'route5': _route_spec(
+        'Rota 5', 'town4', 'town5', 'route5',
+        [
+            _trainer_npc('route5a', 6, 7, 'down', 3, 'Nadador Ivo'),
+            _trainer_npc('route5b', 14, 11, 'left', 3, 'Pescadora Ana'),
+            _trainer_npc('route5c', 16, 4, 'down', 3, 'Marujo Bento'),
+        ],
+        [(4, 9, 'ROTA 5 - Lagoa cristalina. Surf e pesca liberados.', None)],
+        [(15, 12, 'superpotion', 1, 'item_route5_superpotion', None),
+         (3, 13, 'escama_azul', 1, 'item_escama_azul', None, True)],
+        battle_bg='water',
+        features_extra={
+            **{(x, y): '~' for x in range(2, 7) for y in range(11, 14)},
+            **{(x, y): 'v' for x in range(2, 7) for y in (10,)},
+            (3, 13): '*',
+        },
+        surf_enc='surf_route5',
+        fishing_enc='fish_route5',
+    ),
+    'route6': _route_spec(
+        'Rota 6', 'town5', 'town6', 'route6',
+        [
+            _trainer_npc('route6a', 5, 6, 'right', 3, 'Cientista Rita'),
+            _trainer_npc('route6b', 14, 8, 'left', 3, 'Místico Omar'),
+            _trainer_npc('route6c', 8, 12, 'up', 3, 'Mente Nora'),
+        ],
+        [(5, 13, 'ROTA 6 - Cuidado com o veneno nas trilhas.', None)],
+        [(16, 3, 'antidote', 1, 'item_route6_antidote', None)],
+        weather='rain',
+    ),
+    'route7': _route_spec(
+        'Rota 7', 'town6', 'town7', 'route7',
+        [
+            _trainer_npc('route7a', 6, 5, 'down', 3, 'Aventureiro Gil'),
+            _trainer_npc('route7b', 15, 9, 'left', 3, 'Caçadora Bia'),
+            _trainer_npc('route7c', 9, 12, 'up', 3, 'Guia Caio'),
+        ],
+        [(6, 13, 'ROTA 7 - A névoa esconde criaturas psíquicas.', None)],
+        [(15, 4, 'superpotion', 1, 'item_route7_superpotion', None)],
+        weather='snow',
+    ),
+    'route8': _route_spec(
+        'Rota 8', 'town7', 'town8', 'route8',
+        [
+            _trainer_npc('route8a', 5, 7, 'right', 3, 'Domador Rui'),
+            _trainer_npc('route8b', 14, 6, 'left', 3, 'Ruiva Sara'),
+            _trainer_npc('route8c', 7, 12, 'up', 3, 'Rochedo Pedro'),
+        ],
+        [(5, 13, 'ROTA 8 - Plumas raras caem do céu gelado.', None)],
+        [(16, 12, 'burn_heal', 1, 'item_route8_burn_heal', None),
+         (16, 3, 'pluma_fenix', 1, 'item_pluma_fenix', None, True)],
+        weather='snow',
+        battle_bg='grass',
+    ),
+    'route9': _route_spec(
+        'Rota 9', 'town8', 'town9', 'route9',
+        [
+            _trainer_npc('route9a', 6, 6, 'down', 3, 'Criança Nino'),
+            _trainer_npc('route9b', 14, 10, 'left', 3, 'Lass Cacau'),
+            _trainer_npc('route9c', 8, 12, 'up', 3, 'Jovem Vitor'),
+        ],
+        [(5, 13, 'ROTA 9 - O mar do norte guarda cristais luminosos.', None)],
+        [(16, 4, 'hyperpotion', 1, 'item_route9_hyperpotion', None),
+         (3, 13, 'cristal_mar', 1, 'item_cristal_mar', None, True)],
+        battle_bg='water',
+        features_extra={
+            **{(x, y): '~' for x in range(2, 7) for y in range(11, 14)},
+            **{(x, y): 'v' for x in range(2, 7) for y in (10,)},
+            (3, 13): '*',
+        },
+        surf_enc='surf_route9',
+        fishing_enc='fish_route9',
+    ),
+    'route10': _route_spec(
+        'Rota 10', 'town9', 'route11', 'route10',
+        [
+            _trainer_npc('route10a', 5, 8, 'right', 3, 'Veterano Hugo'),
+            _trainer_npc('route10b', 14, 5, 'left', 3, 'Veterana Lia'),
+            _trainer_npc('route10c', 8, 12, 'up', 3, 'Mestre Raul'),
+        ],
+        [(5, 13, 'ROTA 10 - Só os mais fortes chegam ao fim.', None)],
+        [(16, 3, 'fullrestore', 1, 'item_route10_full_restore', None)],
+        battle_bg='cave',
+    ),
+    'route11': _route_spec(
+        'Rota 11', 'route10', 'postgame_isle', 'route11',
+        [
+            _trainer_npc('route11a', 6, 6, 'down', 4, 'Elite Bruna'),
+            _trainer_npc('route11b', 14, 8, 'left', 4, 'Elite Dante'),
+            _trainer_npc('route11c', 9, 12, 'up', 4, 'Elite Célia'),
+        ],
+        [(5, 13, 'ROTA 11 - A ilha pós-Liga fecha o ciclo.', None)],
+        [(3, 3, 'item_tm20', 1, 'item_route11_tm20', None)],
+        battle_bg='cave',
+    ),
+    'gym2': _gym_spec(
+        'Ginásio Trovão', 'gym2', 'town4', 'lider3', 'Líder Faísca',
+        'gym2', 'Treinador Volt',
+        'GINÁSIO TROVÃO - Líder Faísca. Vença para a Insígnia Faísca.'),
+    'gym3': _gym_spec(
+        'Ginásio Raiz', 'gym3', 'town5', 'lider4', 'Líder Raiz',
+        'gym3', 'Treinadora Flora',
+        'GINÁSIO RAIZ - Líder Raiz. Vença para a Insígnia Folha.'),
+    'gym4': _gym_spec(
+        'Ginásio Peçonha', 'gym4', 'town6', 'lider5', 'Líder Vinho',
+        'gym4', 'Treinador Tóxico',
+        'GINÁSIO PEÇONHA - Líder Vinho. Vença para a Insígnia Veneno.'),
+    'gym5': _gym_spec(
+        'Ginásio Sonho', 'gym5', 'town7', 'lider6', 'Líder Mente',
+        'gym5', 'Treinador Mente',
+        'GINÁSIO SONHO - Líder Mente. Vença para a Insígnia Mente.'),
+    'gym6': _gym_spec(
+        'Ginásio Brasa', 'gym6', 'town8', 'lider7', 'Líder Brasa',
+        'gym6', 'Treinador Magma',
+        'GINÁSIO BRASA - Líder Brasa. Vença para a Insígnia Brasa.'),
+    'gym7': _gym_spec(
+        'Ginásio Terra', 'gym7', 'town9', 'lider8', 'Líder Terra',
+        'gym7', 'Treinadora Terra',
+        'GINÁSIO TERRA - Líder Terra. Vença para a Insígnia Terra.'),
+    'postgame_isle': {
+        'name': 'Ilha Pós-Liga',
+        'bgm': 'bgm_city.wav',
+        'battleBg': 'water',
+        'weather': 'rain',
+        'rows': grid(20, 18, features={
+            (9, 17): '_', (10, 17): '_',
+            (19, 9): '_', (19, 10): '_', (0, 9): '_', (0, 10): '_',
+            **{(x, y): '_' for x in range(1, 19) for y in (9, 10)},
+            **{(x, y): 's' for x in range(1, 19) for y in range(12, 17)},
+            **{(x, y): 'v' for x in range(1, 19) for y in (11,)},
+            **{(x, y): 's' for x in range(2, 5) for y in range(6, 9)},
+            **{(x, y): '~' for x in range(2, 5) for y in range(7, 9)},
+            (5, 5): 'D', (5, 6): '_', (5, 7): '_', (5, 8): '_',
+            (14, 5): 'D', (14, 6): '_', (14, 7): '_', (14, 8): '_',
+            **{(x, y): 'R' for x in range(3, 8) for y in (3, 4)},
+            **{(x, y): 'W' for x in range(3, 8) for y in (5,)},
+            **{(x, y): 'R' for x in range(12, 17) for y in (3, 4)},
+            **{(x, y): 'W' for x in range(12, 17) for y in (5,)},
+            (3, 14): '*', (16, 14): '*',
+        }),
+        'warps': [
+            (9, 17, 'cave1_deep', 7, 2, 'down', None, None),
+            (10, 17, 'cave1_deep', 7, 2, 'down', None, None),
+            (19, 9, 'route4', 1, 9, 'right', None, None),
+            (19, 10, 'route4', 1, 10, 'right', None, None),
+            (0, 9, 'route11', 18, 9, 'left', None, None),
+            (0, 10, 'route11', 18, 10, 'left', None, None),
+            (5, 5, 'league_shop', 4, 4, 'up', None, None),
+            (14, 5, 'trade_center', 4, 4, 'up', None, None),
+        ],
+        'signs': [
+            (2, 10, 'ILHA PÓS-LIGA - Loja da Liga a noroeste, Centro de Troca a nordeste.', 'sign_postgame'),
+            (9, 16, 'A caverna ao sul leva de volta ao continente.', None),
+        ],
+        'npcs': [
+            ('nurse_isle', 15, 8, 'down', 'nurse', 'nurse', 'npc_nurse',
+             None, 0, 'Enfermeira'),
+            ('shop_isle', 13, 8, 'down', 'villager', 'shop', None, None, 0,
+             'Lojista da Liga', 'league'),
+            ('guia_isle', 7, 8, 'down', 'villager', 'talk', 'npc_guia_isle',
+             None, 0, 'Guia da Ilha'),
+            _talk_npc('missao_ilha', 11, 12, 'down',
+                      'npc_missao_ilha', 'Anciã Celeste'),
+            (('guardiao_ilha'), 8, 3, 'down', 'trainer', 'trainer',
+             'npc_guardiao_ilha', 'guardiao_ilha', 4, 'Guardião da Ilha', None),
+            ('rev_lider', 12, 12, 'down', 'trainer', 'trainer',
+             'npc_rev_lider', 'rev_lider', 3, 'Revanche Rocha'),
+            ('mestre_liga', 11, 3, 'down', 'trainer', 'trainer',
+             'npc_mestre_liga', 'mestre_liga', 4, 'Mestre da Liga'),
+        ],
+        'items': [
+            (17, 15, 'concha_prata', 1, 'item_concha_prata', None, True),
+        ],
+    },
+    'league_shop': _interior_spec(
+        'Loja da Liga', 'postgame_isle', 5, 6,
+        [
+            ('lojista_liga', 4, 2, 'down', 'villager', 'shop', None,
+             None, 0, 'Lojista da Liga', 'league'),
+            ('cliente_liga', 7, 3, 'left', 'villager', 'talk',
+             'npc_cliente_liga', None, 0, 'Cliente'),
+        ],
+    ),
+    'trade_center': _interior_spec(
+        'Centro de Troca', 'postgame_isle', 14, 6,
+        [
+            _talk_npc('trade_peixe', 2, 2, 'down',
+                      'npc_trade_peixe', 'Trocador de Peixes'),
+            _talk_npc('trade_folha', 5, 2, 'down',
+                      'npc_trade_folha', 'Trocadora de Folhas'),
+            _talk_npc('trade_energia', 7, 3, 'down',
+                      'npc_trade_energia', 'Trocador de Energia'),
+        ],
+    ),
+})
+
+_set_tile(MAPS['cave1_deep']['rows'], 7, 1, 'X')
+MAPS['cave1_deep']['warps'].append(
+    (7, 1, 'postgame_isle', 10, 15, 'up', 'champion',
+     'A passagem só se abre para quem venceu a Liga.'))
+
+# Rota 10 desemboca na Rota 11 (também 20x16): entra pela borda sul.
+MAPS['route10']['warps'][2] = (9, 0, 'route11', 9, 14, 'up', None, None)
+MAPS['route10']['warps'][3] = (10, 0, 'route11', 10, 14, 'up', None, None)
+
+# Portas da Ilha Pós-Liga ficam sobre o telhado (W): restaura os batentes.
+_set_tile(MAPS['postgame_isle']['rows'], 5, 5, 'D')
+_set_tile(MAPS['postgame_isle']['rows'], 14, 5, 'D')
+
+# Tabelas por ambiente que já existiam nos JSONs e precisam ser reproduzidas.
+MAPS['route2']['surfEncounterId'] = 'surf_route2'
+MAPS['route3']['surfEncounterId'] = 'surf_route3'
+MAPS['sea_route']['surfEncounterId'] = 'sea_route'
+MAPS['sea_route']['fishingEncounterId'] = 'fish_sea'
+MAPS['cave1']['caveEncounterId'] = 'cave1'
+
+
+
 def prop(name, value):
     return {'name': name, 'value': value}
 
@@ -719,12 +1156,16 @@ def build_map(map_id, spec):
                         'x': tx, 'y': ty, 'width': tw, 'height': th,
                         'properties': props})
 
-    for ix, iy, item_id, count, flag, script in spec.get('items', []):
+    for item in spec.get('items', []):
+        ix, iy, item_id, count, flag, script = item[:6]
+        hidden = bool(item[6]) if len(item) > 6 else False
         props = [prop('itemId', item_id), prop('count', count)]
         if flag:
             props.append(prop('flag', flag))
         if script:
             props.append(prop('script', script))
+        if hidden:
+            props.append(prop('hidden', True))
         objects.append({'name': f'item_{ix}_{iy}', 'type': 'item',
                         'x': ix, 'y': iy, 'width': 1, 'height': 1,
                         'properties': props})
@@ -741,6 +1182,9 @@ def build_map(map_id, spec):
         map_props.append(prop('encounterId', spec['encounterId']))
         if spec.get('rareEncounterId'):
             map_props.append(prop('rareEncounterId', spec['rareEncounterId']))
+    for key in ('caveEncounterId', 'surfEncounterId', 'fishingEncounterId'):
+        if spec.get(key):
+            map_props.append(prop(key, spec[key]))
 
     return {
         'type': 'map',

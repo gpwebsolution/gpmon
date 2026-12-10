@@ -1,0 +1,31 @@
+{
+  "id": "npc_mestre_liga",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:mestre_liga",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você superou até a lenda.",
+            "Sua jornada é imortal."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Sou o Mestre da Liga, além do Campeão.",
+            "Mostre-me o auge da sua jornada!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "mestre_liga"
+        }
+      ]
+    }
+  ]
+}

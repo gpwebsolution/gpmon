@@ -1,41 +1,36 @@
 # STATUS — GPMON
 
-**Versão:** 1.0.0+1
-**Testes reais:** 558 verdes (`flutter test --concurrency=1`),
-`flutter analyze` limpo.
-**Fase atual:** F34 — Conteúdo e progressão (P1/P2). F33 fechada (T8 opcional
-adiado por D4); F34-T1, F34-T2 e F34-T3 concluídas.
-**Tarefa atual:** F34-T4 — expansão em fatias (espécies, golpes, treinadores,
-mapas, itens escondidos, NPCs, missões, Loja da Liga, Centro de Troca).
+**Versão:** 1.1.0+2
+**Testes reais:** 612 verdes (`flutter test --concurrency=1`),
+`flutter analyze` limpo e cobertura dentro do mínimo
+(`dart run tools/check_coverage.dart`).
+**Fase atual:** F37 concluída (T1–T5). F36 concluída (T1–T6).
+**Tarefa atual:** validação manual em aparelho real (`docs/QA_DEVICE.md`) e,
+opcionalmente, F33-T8 (modo 240×160, adiado por D4).
 
-**PARADO EM:** F34-T3 concluída (golpes de campo e itens de mundo).
-Próximo passo exato: iniciar F34-T4 pela expansão de espécies/golpes e mapas em
-fatias, mantendo os testes de conteúdo existentes (`Data.load` valida
-aprendizados, evoluções, TMs e animações de golpes).
+**PARADO EM:** release 1.1.0+2 pronto. APKs por ABI em ~10 MB e AAB gerados e
+verificados (`CN=GPMON, O=GP Web Solution`); marca GPMON substituiu a
+esfera antiga; material de loja em `assets/store/`. O que falta é só a
+verificação física do checklist `docs/QA_DEVICE.md` (não automatizável aqui) e a
+decisão sobre a tarefa opcional D4.
 
 ## Últimas 5 entregas (mais recentes primeiro)
 
-1. F34-T3: golpes de campo Corte/Surf/Força/Flash (`FieldMoves`, flags de
-   história com fallback), Bicicleta (passo duplo), Vara (pesca com A na água),
-   Corda de Fuga e Doce Raro (nível/golpe/evolução) na mochila, HMs
-   reutilizáveis (não consumidas), 4 golpes + animações e ícones
-   (`test/field_moves_test.dart`).
-2. F34-T2: encontros FireRed-like — 11 tabelas de 12 slots com pesos
-   20/20/10/10/10/10/5/5/4/4/1/1, faixas de nível, métodos
-   grama/caverna/surf/pesca (`EncounterMethod`, `cave/surf/fishingEncounterId`)
-   e Repelente/Super/Máximo com 100/200/250 passos que bloqueiam selvagens
-   abaixo do líder e persistem no save (`test/encounters_firered_test.dart`).
-3. F34-T1: intro do professor após NOVO JOGO, gênero MENINO/MENINA, teclado em
-   grade 6×5 (ABC/abc/símbolos) com limite de 7 para jogador/rival, gênero no
-   save e sprite `player_f` no mundo/Surf (`test/name_entry_test.dart`,
-   `test/new_game_intro_test.dart`).
-4. F33 UX FireRed: mochila por bolsos (ITENS/ESFERAS/MÁQUINAS/CHAVE, troca com
-   esquerda/direita), ficha do treinador (nome/ID/tempo/GPDex/insígnias/Hall) e
-   evolução por pedra fora da batalha (Braseiro/Folhaço/Marulho via
-   `EvolutionLogic`), com cries por linhagem ajustados para ramificação
-   (`test/pause_bag_card_test.dart`, `test/stone_evolution_test.dart`).
-5. F33-T6: fuga por velocidade/tentativas e EXP (participantes dividem;
-   treinador ×1,5), com cobertura Gen 3 (`test/escape_exp_gen3_test.dart`).
+1. F37-T1–T5: bump 1.1.0+2; marca GPMON (logo/ícone/splash/esferas) por
+   `tools/generate_brand.py`; APKs por ABI (9,7/10,3/10,5 MB) e AAB assinados;
+   loja com capturas 1080×1920, descrições PT/EN, privacidade e classificação;
+   `docs/RELEASE_ANDROID.md` atualizado.
+2. F36-T5: portão de cobertura `tools/check_coverage.dart` (batalha ≥90%,
+   modelos ≥85%, save ≥80%, scripts ≥85%) com testes de todos os comandos do
+   `ScriptEngine` e dos três armazenamentos de save.
+3. F36-T4: CI com format/analyze/testes+cobertura e portão em Linux, cache do
+   Flutter, APK debug como artefato e `coverage/lcov.info` publicado.
+4. F36-T3: estresse acelerado de 600 encontros em `test/stress_soak_test.dart`
+   sem vazamento de telas, batalhas, vozes de áudio ou loops; checklist de
+   aparelho atualizado.
+5. F36-T2: splash de boot com `BootSplash` e pré-carga em lotes de imagens de
+   UI, sprites do mundo e ícones, com áudio aquecido no `init` do controlador
+   (`test/preload_test.dart`).
 
 ## Regras rápidas
 
@@ -44,5 +39,7 @@ aprendizados, evoluções, TMs e animações de golpes).
   marcar `[x] V` no ROADMAP → atualizar este STATUS.
 - Se o contexto acabar: deixe a base verde e escreva a linha PARADO EM aqui.
 - Não ler arquivos > 400 linhas inteiros; usar `grep -n`/`sed -n`.
-- Decisões D1=B e D3=Gen 3 registradas; implementação só na F33.
-- Goldens de batalha gerados em `test/goldens/battle/` (3 tamanhos).
+- Decisões D1=B e D3=Gen 3 registradas; D4 (240×160) segue pendente/opcional.
+- Goldens de batalha/mapas em `test/goldens/`; só regenere em Linux.
+- Regenerar marca/loja: `python3 tools/generate_brand.py` e
+  `python3 tools/generate_store.py`.

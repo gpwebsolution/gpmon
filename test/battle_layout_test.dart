@@ -12,25 +12,28 @@ void main() {
       r.right <= l.width + 0.01 &&
       r.bottom <= l.arenaHeight + 0.01;
 
-  test('altura lógica fica no intervalo 144–224 e respeita a proporção', () {
-    expect(BattleLayout.forSize(540, 780).height, 224);
+  test('quadro lógico começa em 160×144 e cresce com a área', () {
+    expect(BattleLayout.forSize(540, 780).height, closeTo(231.11, 0.2));
     expect(BattleLayout.forSize(873, 393).height, 144);
+    expect(BattleLayout.forSize(873, 393).width, closeTo(319.78, 0.2));
     final tall = BattleLayout.forSize(393, 524);
     expect(tall.height, closeTo(213.4, 0.2));
-    expect(tall.height, inInclusiveRange(144, 224));
+    expect(tall.height, greaterThanOrEqualTo(144));
     expect(tall.bottomHeight, 46);
     expect(tall.arenaHeight, closeTo(tall.height - 46, 0.001));
   });
 
-  test('escala de desenho cabe na área física sem estourar', () {
+  test('quadro preenche a área física sem tarjas', () {
     for (final size in const [
       [540.0, 780.0],
       [393.0, 524.0],
       [873.0, 393.0],
+      [360.0, 800.0],
+      [1280.0, 720.0],
     ]) {
       final l = BattleLayout.forSize(size[0], size[1]);
-      expect(l.width * l.scale, lessThanOrEqualTo(size[0] + 0.01));
-      expect(l.height * l.scale, lessThanOrEqualTo(size[1] + 0.01));
+      expect(l.width * l.scale, closeTo(size[0], 0.01));
+      expect(l.height * l.scale, closeTo(size[1], 0.01));
     }
   });
 

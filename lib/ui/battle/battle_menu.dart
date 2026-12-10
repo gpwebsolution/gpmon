@@ -164,7 +164,7 @@ extension _BattleMenu on _BattleOverlayState {
   void _toMain() => _setState(() {
         _phase = _Phase.main;
         _cursor = 0;
-        _text = Data.format(
+        _text.value = Data.format(
           'battle_what_do',
           {'name': b.player.name},
           'O que ${b.player.name} vai fazer?',
@@ -182,7 +182,7 @@ extension _BattleMenu on _BattleOverlayState {
         _setState(() {
           _phase = _Phase.team;
           _cursor = b.playerIdx;
-          _text = Data.string(
+          _text.value = Data.string(
             'battle_choose_creature',
             'Escolha uma criatura.',
           );
@@ -191,7 +191,7 @@ extension _BattleMenu on _BattleOverlayState {
         _setState(() {
           _phase = _Phase.bag;
           _cursor = 0;
-          _text = '';
+          _text.value = '';
         });
       case 3:
         _play(b.run());
@@ -206,7 +206,7 @@ extension _BattleMenu on _BattleOverlayState {
     }
     if (_cursor >= moves.length) return;
     if (moves[_cursor].pp <= 0) {
-      _setState(() => _text = Data.string(
+      _setState(() => _text.value = Data.string(
             'battle_no_pp',
             'Sem PP para esse golpe!',
           ));
@@ -216,6 +216,13 @@ extension _BattleMenu on _BattleOverlayState {
   }
 
   Widget _bottom() {
+    return ValueListenableBuilder<String>(
+      valueListenable: _text,
+      builder: (context, text, _) => _bottomFor(text),
+    );
+  }
+
+  Widget _bottomFor(String text) {
     final move = (_phase == _Phase.moves && _cursor < b.player.moves.length)
         ? b.player.moves[_cursor]
         : null;
@@ -223,7 +230,7 @@ extension _BattleMenu on _BattleOverlayState {
       padding: const EdgeInsets.all(4),
       child: switch (_phase) {
         _Phase.main => Row(key: const Key('battle-main-menu'), children: [
-            Expanded(child: _dialogue(_text, cols: 13, arrow: _arrowOn)),
+            Expanded(child: _dialogue(text, cols: 13, arrow: _arrowOn)),
             SizedBox(
               width: 74,
               child: Wrap(children: [
@@ -305,7 +312,7 @@ extension _BattleMenu on _BattleOverlayState {
               const SizedBox(width: 3),
             ],
             Expanded(
-              child: Text(_text.isNotEmpty ? _text : _bagDesc,
+              child: Text(text.isNotEmpty ? text : _bagDesc,
                   style: Gb.text(size: 8)),
             ),
             SizedBox(
@@ -322,7 +329,7 @@ extension _BattleMenu on _BattleOverlayState {
             ),
           ]),
         _Phase.forget => Row(children: [
-            Expanded(child: _dialogue(_text, cols: 10)),
+            Expanded(child: _dialogue(text, cols: 10)),
             SizedBox(
               width: 86,
               child: Column(children: [
@@ -342,7 +349,7 @@ extension _BattleMenu on _BattleOverlayState {
               ]),
             ),
           ]),
-        _ => _dialogue(_text, cols: 24, arrow: _arrowOn),
+        _ => _dialogue(text, cols: 24, arrow: _arrowOn),
       },
     );
   }

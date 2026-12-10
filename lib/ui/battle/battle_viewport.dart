@@ -61,11 +61,11 @@ String trainerVsLabel(String sprite) {
   return 'TREINADOR';
 }
 
-/// Desenha a batalha dentro de um quadro lógico adaptativo (160×144–224).
+/// Desenha a batalha num quadro lógico que preenche toda a área disponível.
 ///
-/// O fundo, o clima e a cena são desenhados no próprio quadro lógico e depois
-/// escalados para caber na área disponível, sem cortes. A área inferior
-/// (menu + diálogo) fica ancorada embaixo, em largura total do quadro.
+/// O quadro parte de 160×144 e cresce em altura (telas altas) ou largura
+/// (telas largas); fundo, clima e cena acompanham essa área, sem tarjas. A
+/// área inferior (menu + diálogo) fica ancorada embaixo, em largura total.
 class BattleViewport extends StatelessWidget {
   final Widget Function(BuildContext context, BattleLayout layout) builder;
   final String background;
@@ -118,7 +118,10 @@ class BattleViewport extends StatelessWidget {
               ),
             ),
             Positioned.fill(
-              child: BattleClimateOverlay(weather: weather, dayPhase: dayPhase),
+              child: RepaintBoundary(
+                child:
+                    BattleClimateOverlay(weather: weather, dayPhase: dayPhase),
+              ),
             ),
             DefaultTextStyle(
               style: Gb.text(),

@@ -1,0 +1,13 @@
+{
+  "id": "npc_guia_isle",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "Bem-vindo à Ilha Pós-Liga!",
+        "A oeste fica a Rota 11. A leste, a Rota 4.",
+        "A Loja da Liga vende itens raros e o Centro de Troca faz permutas."
+      ]
+    }
+  ]
+}

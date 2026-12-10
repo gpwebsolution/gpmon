@@ -1,0 +1,65 @@
+{
+  "id": "npc_lider8",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:lider8",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você abalou até a terra.",
+            "Receba a Insígnia Terra."
+          ]
+        },
+        {
+          "cmd": "choice",
+          "text": [
+            "Terra aceita uma revanche?"
+          ],
+          "options": [
+            {
+              "label": "SIM",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "A terra tremeu com você. Agora ela ruge comigo!"
+                  ]
+                },
+                {
+                  "cmd": "battle",
+                  "trainer": "rev_lider8"
+                }
+              ]
+            },
+            {
+              "label": "NÃO",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Volte quando quiser treinar comigo."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou Terra, líder deste ginásio!",
+            "Mostre a força da sua equipe!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "lider8"
+        }
+      ]
+    }
+  ]
+}

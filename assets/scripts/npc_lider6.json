@@ -1,0 +1,65 @@
+{
+  "id": "npc_lider6",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:lider6",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você leu meus movimentos.",
+            "A Insígnia Mente é sua."
+          ]
+        },
+        {
+          "cmd": "choice",
+          "text": [
+            "Mente aceita uma revanche?"
+          ],
+          "options": [
+            {
+              "label": "SIM",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Sua mente evoluiu. A minha também. Desafio aceito?"
+                  ]
+                },
+                {
+                  "cmd": "battle",
+                  "trainer": "rev_lider6"
+                }
+              ]
+            },
+            {
+              "label": "NÃO",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Volte quando quiser treinar comigo."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou Mente, líder deste ginásio!",
+            "Mostre a força da sua equipe!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "lider6"
+        }
+      ]
+    }
+  ]
+}

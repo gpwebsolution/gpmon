@@ -1,0 +1,30 @@
+{
+  "id": "npc_route6b",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route6b",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu prevejo sua derrota...",
+            "Vamos confirmar?"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route6b"
+        }
+      ]
+    }
+  ]
+}

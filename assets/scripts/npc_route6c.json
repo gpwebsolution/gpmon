@@ -1,0 +1,30 @@
+{
+  "id": "npc_route6c",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route6c",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Sua mente será um livro aberto!",
+            "Concentre-se!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route6c"
+        }
+      ]
+    }
+  ]
+}

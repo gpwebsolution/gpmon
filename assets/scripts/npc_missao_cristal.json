@@ -1,0 +1,59 @@
+{
+  "id": "npc_missao_cristal",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "missao_cristal",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "O cristal já iluminou meu destino."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "ifItem",
+          "item": "cristal_mar",
+          "count": 1,
+          "then": [
+            {
+              "cmd": "text",
+              "text": [
+                "O Cristal do Mar brilha como a lua!",
+                "Leve esta Pedra da Lua e ¥2500."
+              ]
+            },
+            {
+              "cmd": "takeItem",
+              "item": "cristal_mar",
+              "count": 1
+            },
+            {
+              "cmd": "giveItem",
+              "item": "moon_stone",
+              "count": 1
+            },
+            {
+              "cmd": "giveMoney",
+              "amount": 2500
+            },
+            {
+              "cmd": "setFlag",
+              "flag": "missao_cristal"
+            }
+          ],
+          "else": [
+            {
+              "cmd": "text",
+              "text": [
+                "O Cristal do Mar repousa na beira da Rota 9."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

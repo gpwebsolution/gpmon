@@ -116,8 +116,8 @@ void main() {
     await Future<void>.delayed(Duration.zero);
 
     expect(started, isFalse, reason: 'a batalha só começa após a transição');
-    expect(audio.log, contains('jingle:jingle_encounter.wav'));
-    expect(audio.log, contains('sfx:cry_brasito.wav'));
+    expect(audio.log, contains('jingle:jingle_encounter.ogg'));
+    expect(audio.log, contains('sfx:cry_brasito.ogg'));
     c.dispose();
   });
 
@@ -132,8 +132,8 @@ void main() {
     );
     await Future<void>.delayed(Duration.zero);
 
-    expect(audio.log, contains('sfx:sfx_alert.wav'));
-    expect(audio.log, contains('jingle:jingle_encounter.wav'));
+    expect(audio.log, contains('sfx:sfx_alert.ogg'));
+    expect(audio.log, contains('jingle:jingle_encounter.ogg'));
     c.dispose();
   });
 
@@ -172,7 +172,7 @@ void main() {
 
     expect(c.battle, isNotNull);
     expect(c.battle!.enemyTeam.first.species.rarity, Rarity.legendary);
-    expect(audio.log, contains('bgm:bgm_legendary_loop.wav'));
+    expect(audio.log, contains('bgm:bgm_legendary_loop.ogg'));
     c.dispose();
   });
 

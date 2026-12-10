@@ -1,0 +1,29 @@
+{
+  "id": "npc_gym4",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:gym4",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Meu veneno falhou..."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "O veneno encontra sempre um caminho!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "gym4"
+        }
+      ]
+    }
+  ]
+}

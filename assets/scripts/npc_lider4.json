@@ -1,0 +1,65 @@
+{
+  "id": "npc_lider4",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:lider4",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Suas raízes foram mais fundas.",
+            "Leve a Insígnia Folha."
+          ]
+        },
+        {
+          "cmd": "choice",
+          "text": [
+            "Raiz aceita uma revanche?"
+          ],
+          "options": [
+            {
+              "label": "SIM",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Minhas plantas cresceram além da copa. Teste sua força!"
+                  ]
+                },
+                {
+                  "cmd": "battle",
+                  "trainer": "rev_lider4"
+                }
+              ]
+            },
+            {
+              "label": "NÃO",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Volte quando quiser treinar comigo."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou Raiz, líder deste ginásio!",
+            "Mostre a força da sua equipe!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "lider4"
+        }
+      ]
+    }
+  ]
+}

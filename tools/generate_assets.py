@@ -11,8 +11,10 @@ from tileset import TILE_NAMES
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, '..', 'assets', 'images')
+BRAND = os.path.join(BASE, '..', 'assets', 'brand')
 os.makedirs(os.path.join(OUT, 'creatures'), exist_ok=True)
 os.makedirs(os.path.join(OUT, 'chars'), exist_ok=True)
+os.makedirs(BRAND, exist_ok=True)
 
 T = (0, 0, 0, 0)
 OUTLINE = '#1b241a'
@@ -653,6 +655,56 @@ CREATURES = [
     ('braseiro',   'fire',     '#e87830', '#f8c880', '#c03010', '#803010', 1),
     ('marulho',    'water',    '#58a0e0', '#b8d8f8', '#3070c0', '#204870', 1),
     ('pedregulho', 'rock',     '#988878', '#d0c0a8', '#706048', '#504838', 1),
+    ('drakito', 'electric', '#f8d030', '#fff0a0', '#e0a000', '#a07000', 1),
+    ('drakon', 'electric', '#e0b020', '#fff0c0', '#f0e040', '#8a6000', 2),
+    ('dracorei', 'electric', '#e8c030', '#fff8d0', '#70d0f0', '#806000', 2),
+    ('toupeirinha', 'rock',   '#b0a088', '#e0d0b8', '#887050', '#685840', 1),
+    ('toupeirao', 'rock',   '#a89070', '#d0b898', '#807058', '#605040', 2),
+    ('terramole', 'rock',   '#908070', '#c8b8a0', '#706050', '#504030', 2),
+    ('morceguinho', 'flying', '#b8d0e8', '#e8f0f8', '#78a0d0', '#607890', 1),
+    ('morcegao', 'flying', '#90b0d8', '#d8e8f8', '#5078b8', '#485870', 2),
+    ('vampiro', 'flying', '#b8a8d8', '#e8e0f8', '#8060b0', '#605080', 2),
+    ('abelhinha', 'flying', '#a898c8', '#e0d8f0', '#6858a0', '#504868', 1),
+    ('abelhao', 'flying', '#b8d0e8', '#e8f0f8', '#78a0d0', '#607890', 2),
+    ('colmeiao', 'flying', '#90b0d8', '#d8e8f8', '#5078b8', '#485870', 2),
+    ('pinguinho', 'water',  '#4890f0', '#a8d8f8', '#2050c0', '#183070', 1),
+    ('pinguino', 'water',  '#3060d0', '#90c0f0', '#40d0e0', '#142452', 2),
+    ('glacius', 'water',  '#2048a8', '#70a8e8', '#30c8d8', '#0c1c48', 2),
+    ('mudinha', 'grass',  '#78b850', '#d8f0a0', '#408020', '#305818', 1),
+    ('cogumelo', 'grass',  '#58b848', '#d0f0a0', '#30a030', '#205820', 2),
+    ('micelio', 'grass',  '#389038', '#b8e080', '#e05080', '#104818', 2),
+    ('carvaozinho', 'fire',   '#c83810', '#f8a040', '#ffd040', '#701800', 1),
+    ('carvao', 'fire',   '#e87830', '#f8c880', '#c03010', '#803010', 2),
+    ('magmaz', 'fire',   '#f08030', '#f8d078', '#e03020', '#a04010', 2),
+    ('pilha', 'electric', '#e0b020', '#fff0c0', '#f0e040', '#8a6000', 1),
+    ('bateria', 'electric', '#e8c030', '#fff8d0', '#70d0f0', '#806000', 2),
+    ('voltaico', 'electric', '#f8e060', '#fff8b0', '#d0a000', '#a08010', 2),
+    ('soninho', 'normal', '#c8a878', '#f0e0c0', '#a07850', '#806040', 1),
+    ('sonhador', 'normal', '#a08060', '#d8c0a0', '#704820', '#604030', 2),
+    ('onirico', 'normal', '#d8c090', '#f0e0b8', '#b09050', '#887040', 2),
+    ('pedrola', 'rock',   '#b0a088', '#e0d0b8', '#887050', '#685840', 1),
+    ('brutamontes', 'rock',   '#a89070', '#d0b898', '#807058', '#605040', 2),
+    ('titanzinho', 'rock',   '#908070', '#c8b8a0', '#706050', '#504030', 2),
+    ('lamparina', 'flying', '#b8d0e8', '#e8f0f8', '#78a0d0', '#607890', 1),
+    ('fogofatuo', 'flying', '#90b0d8', '#d8e8f8', '#5078b8', '#485870', 2),
+    ('abismo', 'flying', '#b8a8d8', '#e8e0f8', '#8060b0', '#605080', 2),
+    ('floquinho', 'ice',    '#70b8d8', '#c8f0ff', '#4090b8', '#285878', 1),
+    ('neval', 'ice',    '#5090b0', '#a8d8e8', '#306880', '#204858', 2),
+    ('nevascao', 'ice',    '#c8e8f0', '#f0faff', '#88c0d8', '#6090a0', 2),
+    ('sementinha', 'grass',  '#58b848', '#d0f0a0', '#30a030', '#205820', 1),
+    ('brotoeira', 'grass',  '#389038', '#b8e080', '#e05080', '#104818', 2),
+    ('trovore', 'grass',  '#287828', '#a8d870', '#f078a0', '#083810', 2),
+    ('peixinho', 'water',  '#58a0e0', '#b8d8f8', '#3070c0', '#204870', 1),
+    ('serpente', 'water',  '#4890f0', '#a8d8f8', '#2050c0', '#183070', 2),
+    ('leviata', 'water',  '#3060d0', '#90c0f0', '#40d0e0', '#142452', 2),
+    ('fortinho', 'normal', '#c8a878', '#f0e0c0', '#a07850', '#806040', 1),
+    ('fortao', 'normal', '#a08060', '#d8c0a0', '#704820', '#604030', 2),
+    ('gigante', 'normal', '#d8c090', '#f0e0b8', '#b09050', '#887040', 2),
+    ('aranhinha', 'grass',  '#389038', '#b8e080', '#e05080', '#104818', 1),
+    ('aranhao', 'grass',  '#287828', '#a8d870', '#f078a0', '#083810', 2),
+    ('viuva', 'grass',  '#78b850', '#d8f0a0', '#408020', '#305818', 2),
+    ('celestio', 'flying', '#b8a8d8', '#e8e0f8', '#8060b0', '#605080', 2),
+    ('abismal', 'water',  '#3060d0', '#90c0f0', '#40d0e0', '#142452', 2),
 ]
 for cid, kind, body, belly, acc, dark, stage in CREATURES:
     for back in (False, True):
@@ -668,15 +720,17 @@ os.makedirs(BADGES_DIR, exist_ok=True)
 
 
 def ball(main='#e03030', accent='#f0f0f0'):
+    # Gema/cápsula diagonal própria do GPMON (sem esfera bipartida/botão).
     im = canvas(16, 16)
     b = Brush(im)
-    b.ell(1, 1, 14, 14, OUTLINE)
-    b.ell(2, 2, 13, 13, accent)
-    b.d.pieslice([2, 2, 13, 13], 180, 360, fill=rgba(main))
-    b.rect(2, 7, 13, 8, OUTLINE)
-    b.ell(6, 6, 9, 9, OUTLINE)
-    b.ell(7, 7, 8, 8, accent)
-    b.px(5, 4, '#ffffff')
+    b.d.polygon([(8, 0), (15, 6), (11, 15), (5, 15), (1, 6)],
+                fill=rgba(OUTLINE))
+    b.d.polygon([(8, 2), (13, 6), (10, 13), (6, 13), (3, 6)],
+                fill=rgba(main))
+    b.d.polygon([(8, 2), (13, 6), (8, 8), (3, 6)], fill=rgba(accent, 220))
+    b.line(5, 12, 11, 6, rgba(accent, 180))
+    b.d.polygon([(8, 4), (9, 7), (12, 8), (9, 9), (8, 12), (7, 9),
+                 (4, 8), (7, 7)], fill=(255, 255, 255, 235))
     return im
 
 
@@ -839,10 +893,21 @@ ITEM_ICONS = {
     'chesto_berry': ('berry', '#8040b0'),
     'pecha_berry': ('berry', '#e078a0'),
     'rawst_berry': ('berry', '#40a040'),
+    'moon_stone': ('stone', '#c0b040'),
+    'thunder_stone': ('stone', '#f0d020'),
+    'sun_stone': ('stone', '#e08020'),
+    'lum_berry': ('berry', '#80e040'),
+    'concha_prata': ('key', '#c0d0e0'),
+    'escama_azul': ('key', '#3070e0'),
+    'pluma_fenix': ('key', '#e05020'),
+    'cristal_mar': ('key', '#40c0d0'),
+    'carta_marinha': ('key', '#d0c8a0'),
+    'amuleto_liga': ('key', '#e0c040'),
 }
 TM_COLORS = ['#c05030', '#e0b020', '#60b8e0', '#a060d0', '#e07840',
              '#6858a8', '#f0e060', '#c88038', '#a060b0', '#8050b8',
-             '#e0a050']
+             '#e0a050', '#50a070', '#d06080', '#7090e0', '#c0a030',
+             '#4080c0', '#a04070', '#60c0a0', '#d0a060', '#8070d0']
 for i, color in enumerate(TM_COLORS, start=1):
     ITEM_ICONS[f'item_tm{i:02d}'] = ('tm', color)
 
@@ -1214,13 +1279,13 @@ for theme in ('rival', 'leader', 'elite', 'champion', 'default'):
 title_bg().save(os.path.join(OUT, 'title_bg.png'))
 
 # logo e icone do app: usam a arte GPMON original quando disponivel.
-brand_path = os.path.join(OUT, 'gpmon1.png')
+brand_path = os.path.join(BRAND, 'gpmon1.png')
 if os.path.exists(brand_path):
     brand = Image.open(brand_path).convert('RGBA')
     banner = logo_banner(brand)
     banner.save(os.path.join(OUT, 'logo.png'))
     icon = app_icon(brand)
-    icon.save(os.path.join(OUT, 'icon.png'))
+    icon.save(os.path.join(BRAND, 'icon.png'))
     write_android_icons(icon, icon_banner(brand))
     write_android_splash(banner)
     write_store_assets(icon, banner)
@@ -1230,6 +1295,6 @@ else:
     d.rounded_rectangle([1, 1, 62, 62], radius=12, outline=rgba('#f8e868'), width=3)
     b48 = ball().resize((48, 48), Image.NEAREST)
     ic.alpha_composite(b48, (8, 8))
-    ic.save(os.path.join(OUT, 'icon.png'))
+    ic.save(os.path.join(BRAND, 'icon.png'))
 
 print('Sprites gerados em', os.path.abspath(OUT))

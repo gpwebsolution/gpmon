@@ -1,0 +1,30 @@
+{
+  "id": "npc_route10b",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route10b",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "A experiência vence a pressa.",
+            "Vamos ver!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route10b"
+        }
+      ]
+    }
+  ]
+}

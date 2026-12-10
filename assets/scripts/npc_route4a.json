@@ -1,0 +1,30 @@
+{
+  "id": "npc_route4a",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route4a",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "O novo continente é selvagem!",
+            "Vamos ver do que você é capaz!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route4a"
+        }
+      ]
+    }
+  ]
+}

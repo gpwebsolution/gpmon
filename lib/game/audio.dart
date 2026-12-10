@@ -124,7 +124,7 @@ class AudioService {
 
     await _backend.init(sfxVoices: voices);
     await _applyVolumes();
-    unawaited(_preload());
+    await _preload();
   }
 
   Future<void> _preload() async {
@@ -219,7 +219,9 @@ class AudioService {
     if (found != null) return found;
     // Compatibilidade com chamadas legadas (`sfx_move.wav`, etc.).
     final raw = id.trim();
-    final asset = raw.toLowerCase().endsWith('.wav') ? raw : '$normalized.wav';
+    final hasExt =
+        RegExp(r'\.(wav|ogg|mp3|m4a|aac)$', caseSensitive: false).hasMatch(raw);
+    final asset = hasExt ? raw : '$normalized.ogg';
     return AudioEntry(
       id: normalized,
       asset: asset,
@@ -233,7 +235,7 @@ class AudioService {
     try {
       return Maps.get(mapId).bgm;
     } catch (_) {
-      return 'bgm_world.wav';
+      return 'bgm_world.ogg';
     }
   }
 

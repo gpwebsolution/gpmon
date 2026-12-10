@@ -7,11 +7,13 @@ art original gerado por script.
 
 ## Identidade
 
-- Marca, logo e ícone em `assets/images/logo.png` e `assets/images/icon.png`
-  (a marca ainda tem elementos a substituir antes de publicar — ver F37).
+- Marca **GPMON**: gema hexagonal facetada com estrela, sem esfera
+  bipartida nem botão. Fonte da arte em `assets/brand/` (`gpmon1.png`,
+  `icon.png`), logo exibido no jogo em `assets/images/logo.png` e material de
+  loja em `assets/store/`. Gerada por `tools/generate_brand.py`.
 - Fonte pixel: **Pixelify Sans** (`assets/fonts/`, licença SIL OFL).
 - Android: `applicationId` **com.gpwebsolution.gpmon**, ícone adaptativo e
-  splash em `android/`; arte de loja em `assets/store/`.
+  splash em `android/`; capturas e textos de loja em `assets/store/`.
 
 ## Pré-requisitos
 
@@ -26,18 +28,24 @@ art original gerado por script.
 flutter pub get
 dart format .
 flutter analyze
-flutter test
-flutter run -d <id-do-celular>     # flutter devices para listar
+flutter test --concurrency=1
+flutter test --coverage --concurrency=1
+dart run tools/check_coverage.dart   # portão de cobertura (CI)
+flutter run -d <id-do-celular>       # flutter devices para listar
 ```
 
 ## Compilar
 
 ```bash
 JAVA_HOME=/snap/android-studio/current/jbr flutter build apk --debug
-JAVA_HOME=/snap/android-studio/current/jbr flutter build apk --release --split-per-abi
+JAVA_HOME=/snap/android-studio/current/jbr flutter build apk --release \
+  --split-per-abi --obfuscate --split-debug-info=build/symbols
 flutter build linux --release
 flutter build windows --release
 ```
+
+Os APKs por ABI ficam em ~10 MB (nativas comprimidas no pacote); detalhes em
+[`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md).
 
 Assinatura, sideload (incluindo MIUI/Xiaomi) e Play Store ficam em
 [`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md). A versão canônica está em
@@ -85,10 +93,11 @@ lib/game/   data.dart (tipos/golpes/espécies) · models.dart (criaturas/save)
             world_game.dart (Flame) · audio.dart + audio/
 lib/ui/     overlays Flutter (title, new_game_intro, dialog, battle, pause, PC,
             ending, touch_controls) · ui/fx/ (atlas, FrameClock, Timeline, FX)
-tools/      generate_assets.py · generate_battle_fx.py · generate_audio.py
-            build_maps.py · setup_platforms.sh/.ps1
-assets/     images/ · audio/ · data/ · maps/ · scripts/ · fonts/
-test/       suíte unitária e de widgets (545 testes)
+tools/      generate_assets.py · generate_brand.py · generate_store.py
+            generate_battle_fx.py · generate_audio.py · build_maps.py ·
+            check_coverage.dart · setup_platforms.sh/.ps1
+assets/     images/ · audio/ · data/ · maps/ · scripts/ · fonts/ · store/
+test/       suíte unitária e de widgets (612 testes)
 ```
 
 ## Regenerar assets
@@ -96,11 +105,13 @@ test/       suíte unitária e de widgets (545 testes)
 ```bash
 python3 tools/build_maps.py
 python3 tools/generate_assets.py     # requer Pillow
+python3 tools/generate_brand.py      # logo, ícone, splash e esferas
+python3 tools/generate_store.py      # capturas de loja a partir dos goldens
 python3 tools/generate_battle_fx.py
 python3 tools/generate_audio.py
 ```
 
-Nunca edite PNG/WAV/JSON gerados à mão: ajuste o script e regenere.
+Nunca edite PNG/OGG/JSON gerados à mão: ajuste o script e regenere.
 
 ## Documentação do projeto
 

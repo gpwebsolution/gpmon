@@ -1,0 +1,29 @@
+{
+  "id": "npc_gym7",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:gym7",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você cavou mais fundo que eu..."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "A terra firme nunca cede!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "gym7"
+        }
+      ]
+    }
+  ]
+}

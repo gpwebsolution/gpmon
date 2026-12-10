@@ -725,9 +725,11 @@ class _FxLayerState extends State<FxLayer> with SingleTickerProviderStateMixin {
           fit: StackFit.expand,
           children: [
             scene,
-            IgnorePointer(
-              child: CustomPaint(
-                painter: _FxPainter(widget.controller),
+            RepaintBoundary(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  painter: _FxPainter(widget.controller),
+                ),
               ),
             ),
           ],

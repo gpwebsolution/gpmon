@@ -14,11 +14,13 @@ import 'game/input.dart';
 import 'game/maps.dart';
 import 'game/models.dart';
 import 'game/options.dart';
+import 'game/preload.dart';
 import 'game/save_storage.dart';
 import 'game/script/scripts.dart';
 import 'game/world_game.dart';
 import 'ui/back_handler.dart';
 import 'ui/battle_overlay.dart';
+import 'ui/boot_splash.dart';
 import 'ui/crash_screen.dart';
 import 'ui/dex_overlay.dart';
 import 'ui/dialog_overlay.dart';
@@ -111,13 +113,25 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> with WidgetsBindingObserver {
   final GameController ctrl = GameController();
+  bool _ready = false;
 
   @override
   void initState() {
     super.initState();
-    ctrl.init();
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_startup()));
     WidgetsBinding.instance.addObserver(this);
     HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  Future<void> _startup() async {
+    try {
+      await ctrl.init();
+      if (!mounted) return;
+      await GamePreloader.preload(context);
+    } catch (e, stack) {
+      unawaited(CrashLog.record(e, stack));
+    }
+    if (mounted) setState(() => _ready = true);
   }
 
   @override
@@ -168,6 +182,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     // Menus e telas de interface respeitam notch e barra de gestos; o mundo
     // continua desenhando em tela cheia (immersive).
     Widget safe(Widget child) => SafeArea(child: child);
+    Widget overlay(Widget child) => RepaintBoundary(child: safe(child));
     if (!ctrl.inGame || ctrl.game == null) {
       if (ctrl.screens.top == AppScreen.newGameIntro) {
         return safe(NewGameIntro(key: const ValueKey('new_game'), ctrl: ctrl));
@@ -175,33 +190,36 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       return safe(TitleScreen(key: const ValueKey('title'), ctrl: ctrl));
     }
     final game = ctrl.game!;
-    return GameWidget<RpgGame>(
-      key: ObjectKey(game),
-      game: game,
-      overlayBuilderMap: {
-        'dialog': (context, g) {
-          final d = ctrl.dialog;
-          if (d == null) return const SizedBox.shrink();
-          return safe(DialogOverlay(key: ObjectKey(d), ctrl: ctrl, req: d));
+    return RepaintBoundary(
+      child: GameWidget<RpgGame>(
+        key: ObjectKey(game),
+        game: game,
+        overlayBuilderMap: {
+          'dialog': (context, g) {
+            final d = ctrl.dialog;
+            if (d == null) return const SizedBox.shrink();
+            return overlay(
+                DialogOverlay(key: ObjectKey(d), ctrl: ctrl, req: d));
+          },
+          'battle': (context, g) {
+            final bt = ctrl.battle;
+            if (bt == null) return const SizedBox.shrink();
+            return overlay(
+                BattleOverlay(key: ObjectKey(bt), ctrl: ctrl, battle: bt));
+          },
+          'pause': (context, g) => overlay(PauseOverlay(ctrl: ctrl)),
+          'shop': (context, g) {
+            final shop = ctrl.activeShop;
+            if (shop == null) return const SizedBox.shrink();
+            return overlay(
+                ShopOverlay(key: ObjectKey(shop), ctrl: ctrl, shop: shop));
+          },
+          'dex': (context, g) => overlay(DexOverlay(ctrl: ctrl)),
+          'pc': (context, g) => overlay(PcOverlay(ctrl: ctrl)),
+          'ending': (context, g) => overlay(EndingOverlay(ctrl: ctrl)),
+          'hint': (context, g) => overlay(TutorialHintOverlay(ctrl: ctrl)),
         },
-        'battle': (context, g) {
-          final bt = ctrl.battle;
-          if (bt == null) return const SizedBox.shrink();
-          return safe(
-              BattleOverlay(key: ObjectKey(bt), ctrl: ctrl, battle: bt));
-        },
-        'pause': (context, g) => safe(PauseOverlay(ctrl: ctrl)),
-        'shop': (context, g) {
-          final shop = ctrl.activeShop;
-          if (shop == null) return const SizedBox.shrink();
-          return safe(
-              ShopOverlay(key: ObjectKey(shop), ctrl: ctrl, shop: shop));
-        },
-        'dex': (context, g) => safe(DexOverlay(ctrl: ctrl)),
-        'pc': (context, g) => safe(PcOverlay(ctrl: ctrl)),
-        'ending': (context, g) => safe(EndingOverlay(ctrl: ctrl)),
-        'hint': (context, g) => safe(TutorialHintOverlay(ctrl: ctrl)),
-      },
+      ),
     );
   }
 
@@ -214,6 +232,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    if (!_ready) return const BootSplash();
     return BackHandler(
       onBack: _handleBack,
       child: Scaffold(

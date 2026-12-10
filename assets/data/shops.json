@@ -106,6 +106,51 @@
           "item": "full_heal",
           "price": 600,
           "minBadges": 1
+        },
+        {
+          "item": "item_tm12",
+          "price": 3000,
+          "minBadges": 2
+        },
+        {
+          "item": "item_tm13",
+          "price": 3000,
+          "minBadges": 2
+        },
+        {
+          "item": "item_tm14",
+          "price": 3000,
+          "minBadges": 2
+        },
+        {
+          "item": "item_tm15",
+          "price": 3000,
+          "minBadges": 2
+        },
+        {
+          "item": "item_tm16",
+          "price": 3000,
+          "minBadges": 2
+        },
+        {
+          "item": "item_tm17",
+          "price": 3000,
+          "minBadges": 2
+        },
+        {
+          "item": "item_tm18",
+          "price": 3000,
+          "minBadges": 2
+        },
+        {
+          "item": "item_tm19",
+          "price": 3000,
+          "minBadges": 2
+        },
+        {
+          "item": "item_tm20",
+          "price": 3000,
+          "minBadges": 2
         }
       ]
     },
@@ -164,6 +209,397 @@
         },
         {
           "item": "water_stone",
+          "price": 2100,
+          "minBadges": 2
+        }
+      ]
+    },
+    "league": {
+      "name": "Loja da Liga",
+      "items": [
+        {
+          "item": "maxpotion",
+          "price": 2500
+        },
+        {
+          "item": "fullrestore",
+          "price": 3000
+        },
+        {
+          "item": "maxrevive",
+          "price": 4000
+        },
+        {
+          "item": "ball_ultra",
+          "price": 1200
+        },
+        {
+          "item": "rare_candy",
+          "price": 4800
+        },
+        {
+          "item": "pp_up",
+          "price": 9800
+        },
+        {
+          "item": "moon_stone",
+          "price": 2100
+        },
+        {
+          "item": "thunder_stone",
+          "price": 2100
+        },
+        {
+          "item": "sun_stone",
+          "price": 2100
+        },
+        {
+          "item": "lum_berry",
+          "price": 300
+        },
+        {
+          "item": "max_repel",
+          "price": 700
+        },
+        {
+          "item": "item_tm12",
+          "price": 3000
+        },
+        {
+          "item": "item_tm13",
+          "price": 3000
+        },
+        {
+          "item": "item_tm14",
+          "price": 3000
+        },
+        {
+          "item": "item_tm15",
+          "price": 3000
+        },
+        {
+          "item": "item_tm16",
+          "price": 3000
+        },
+        {
+          "item": "item_tm17",
+          "price": 3000
+        },
+        {
+          "item": "item_tm18",
+          "price": 3000
+        },
+        {
+          "item": "item_tm19",
+          "price": 3000
+        },
+        {
+          "item": "item_tm20",
+          "price": 3000
+        }
+      ]
+    },
+    "town4": {
+      "name": "Loja Town4",
+      "items": [
+        {
+          "item": "potion",
+          "price": 300
+        },
+        {
+          "item": "superpotion",
+          "price": 700
+        },
+        {
+          "item": "hyperpotion",
+          "price": 1200,
+          "minBadges": 1
+        },
+        {
+          "item": "maxpotion",
+          "price": 2500,
+          "minBadges": 2
+        },
+        {
+          "item": "full_heal",
+          "price": 600
+        },
+        {
+          "item": "revive",
+          "price": 1500
+        },
+        {
+          "item": "ball_great",
+          "price": 600,
+          "minBadges": 1
+        },
+        {
+          "item": "ball_ultra",
+          "price": 1200,
+          "minBadges": 2
+        },
+        {
+          "item": "lum_berry",
+          "price": 300,
+          "minBadges": 1
+        },
+        {
+          "item": "moon_stone",
+          "price": 2100,
+          "minBadges": 2
+        }
+      ]
+    },
+    "town5": {
+      "name": "Loja Town5",
+      "items": [
+        {
+          "item": "potion",
+          "price": 300
+        },
+        {
+          "item": "superpotion",
+          "price": 700
+        },
+        {
+          "item": "hyperpotion",
+          "price": 1200,
+          "minBadges": 1
+        },
+        {
+          "item": "maxpotion",
+          "price": 2500,
+          "minBadges": 2
+        },
+        {
+          "item": "full_heal",
+          "price": 600
+        },
+        {
+          "item": "revive",
+          "price": 1500
+        },
+        {
+          "item": "ball_great",
+          "price": 600,
+          "minBadges": 1
+        },
+        {
+          "item": "ball_ultra",
+          "price": 1200,
+          "minBadges": 2
+        },
+        {
+          "item": "lum_berry",
+          "price": 300,
+          "minBadges": 1
+        },
+        {
+          "item": "thunder_stone",
+          "price": 2100,
+          "minBadges": 2
+        }
+      ]
+    },
+    "town6": {
+      "name": "Loja Town6",
+      "items": [
+        {
+          "item": "potion",
+          "price": 300
+        },
+        {
+          "item": "superpotion",
+          "price": 700
+        },
+        {
+          "item": "hyperpotion",
+          "price": 1200,
+          "minBadges": 1
+        },
+        {
+          "item": "maxpotion",
+          "price": 2500,
+          "minBadges": 2
+        },
+        {
+          "item": "full_heal",
+          "price": 600
+        },
+        {
+          "item": "revive",
+          "price": 1500
+        },
+        {
+          "item": "ball_great",
+          "price": 600,
+          "minBadges": 1
+        },
+        {
+          "item": "ball_ultra",
+          "price": 1200,
+          "minBadges": 2
+        },
+        {
+          "item": "lum_berry",
+          "price": 300,
+          "minBadges": 1
+        },
+        {
+          "item": "sun_stone",
+          "price": 2100,
+          "minBadges": 2
+        }
+      ]
+    },
+    "town7": {
+      "name": "Loja Town7",
+      "items": [
+        {
+          "item": "potion",
+          "price": 300
+        },
+        {
+          "item": "superpotion",
+          "price": 700
+        },
+        {
+          "item": "hyperpotion",
+          "price": 1200,
+          "minBadges": 1
+        },
+        {
+          "item": "maxpotion",
+          "price": 2500,
+          "minBadges": 2
+        },
+        {
+          "item": "full_heal",
+          "price": 600
+        },
+        {
+          "item": "revive",
+          "price": 1500
+        },
+        {
+          "item": "ball_great",
+          "price": 600,
+          "minBadges": 1
+        },
+        {
+          "item": "ball_ultra",
+          "price": 1200,
+          "minBadges": 2
+        },
+        {
+          "item": "lum_berry",
+          "price": 300,
+          "minBadges": 1
+        },
+        {
+          "item": "moon_stone",
+          "price": 2100,
+          "minBadges": 2
+        }
+      ]
+    },
+    "town8": {
+      "name": "Loja Town8",
+      "items": [
+        {
+          "item": "potion",
+          "price": 300
+        },
+        {
+          "item": "superpotion",
+          "price": 700
+        },
+        {
+          "item": "hyperpotion",
+          "price": 1200,
+          "minBadges": 1
+        },
+        {
+          "item": "maxpotion",
+          "price": 2500,
+          "minBadges": 2
+        },
+        {
+          "item": "full_heal",
+          "price": 600
+        },
+        {
+          "item": "revive",
+          "price": 1500
+        },
+        {
+          "item": "ball_great",
+          "price": 600,
+          "minBadges": 1
+        },
+        {
+          "item": "ball_ultra",
+          "price": 1200,
+          "minBadges": 2
+        },
+        {
+          "item": "lum_berry",
+          "price": 300,
+          "minBadges": 1
+        },
+        {
+          "item": "thunder_stone",
+          "price": 2100,
+          "minBadges": 2
+        }
+      ]
+    },
+    "town9": {
+      "name": "Loja Town9",
+      "items": [
+        {
+          "item": "potion",
+          "price": 300
+        },
+        {
+          "item": "superpotion",
+          "price": 700
+        },
+        {
+          "item": "hyperpotion",
+          "price": 1200,
+          "minBadges": 1
+        },
+        {
+          "item": "maxpotion",
+          "price": 2500,
+          "minBadges": 2
+        },
+        {
+          "item": "full_heal",
+          "price": 600
+        },
+        {
+          "item": "revive",
+          "price": 1500
+        },
+        {
+          "item": "ball_great",
+          "price": 600,
+          "minBadges": 1
+        },
+        {
+          "item": "ball_ultra",
+          "price": 1200,
+          "minBadges": 2
+        },
+        {
+          "item": "lum_berry",
+          "price": 300,
+          "minBadges": 1
+        },
+        {
+          "item": "sun_stone",
           "price": 2100,
           "minBadges": 2
         }

@@ -1,7 +1,7 @@
 # Teste manual em dispositivo — GPMON
 
-Áudio: SFX/cries 16 kHz 16-bit; BGM WAV 22050 mono 8-bit (6,95 MB no total,
-137 entradas / 148 WAVs).
+Áudio: OGG/Vorbis mono (BGM/ambiência em 16 kHz; jingles em 22050 Hz),
+1,47 MB no total, 189 entradas / 200 OGGs.
 OGG não aplicável: audioplayers/Windows (Media Foundation) não garante OGG.
 
 ## 0. Controles, slots e pós-jogo

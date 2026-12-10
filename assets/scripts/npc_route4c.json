@@ -1,0 +1,30 @@
+{
+  "id": "npc_route4c",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route4c",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Minhas criaturas são duras como pedra!",
+            "Prepare-se!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route4c"
+        }
+      ]
+    }
+  ]
+}

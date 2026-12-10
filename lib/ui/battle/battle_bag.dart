@@ -84,7 +84,7 @@ extension _BattleBag on _BattleOverlayState {
       final id = entry.medicineId!;
       final name = Data.items[id]?.name ?? 'Item';
       if (b.state.itemCount(id) <= 0) {
-        _setState(() => _text = Data.format(
+        _setState(() => _text.value = Data.format(
               'battle_no_item',
               {'name': name},
               'Você não tem $name!',
@@ -95,7 +95,7 @@ extension _BattleBag on _BattleOverlayState {
       _setState(() {
         _phase = _Phase.bagTarget;
         _cursor = b.playerIdx;
-        _text = Data.format(
+        _text.value = Data.format(
           'battle_use_on_who',
           {'name': name},
           'Usar $name em quem?',

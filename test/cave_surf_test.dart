@@ -32,7 +32,19 @@ class _Host implements ScriptHost {
   int get badgeCount => 0;
 
   @override
+  int itemCount(String itemId) => 0;
+
+  @override
+  bool hasSpecies(String speciesId) => false;
+
+  @override
   void giveItem(String itemId, int count) => items.add('$itemId:$count');
+
+  @override
+  bool takeItem(String itemId, int count) => false;
+
+  @override
+  bool takeSpecies(String speciesId) => false;
 
   @override
   void giveCreature(String species, int level) {}

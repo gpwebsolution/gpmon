@@ -1,0 +1,41 @@
+Nome do app
+===========
+GPMON — Aventura de Criaturas
+
+Descrição curta (até 80 caracteres)
+====================================
+RPG de captura e batalha de criaturas em pixel art, 100% offline.
+
+Descrição completa
+==================
+GPMON é um RPG de captura e batalha de criaturas feito em pixel art com tela
+lógica de 160×144, no espírito dos clássicos portáteis. Explore um mundo
+original, encontre criaturas, monte seu time e conquiste as oito insígnias.
+
+DESTAQUES
+• 100 criaturas originais para encontrar, capturar e evoluir.
+• Mais de 45 mapas: rotas, cidades, cavernas, ginásios e a Liga.
+• Combates por turnos com tipos, status, clima, habilidades e itens segurados.
+• Oito ginásios, Elite dos Quatro, Campeão e conteúdo de pós-jogo.
+• Batalhas de treinadores, líderes e revanches mais fortes.
+• Save em três slots com autosave de segurança.
+• Controles de toque, teclado e suporte a retrato e paisagem.
+• Áudio original com trilha, efeitos e gritos de criaturas.
+• Português e inglês, opções de acessibilidade (fonte, contraste, flashes).
+• Funciona totalmente offline, sem anúncios e sem compras no app.
+
+COMO JOGAR
+Escolha NOVO JOGO e siga o tutorial em casa. No Laboratório você escolhe sua
+primeira criatura; converse com os moradores, enfrente treinadores, capture
+criaturas e avance até a Liga.
+
+GPMON é um projeto independente. Todos os sprites, mapas, músicas e textos são
+originais e gerados pelo próprio projeto.
+
+O que há de novo (1.1.0)
+========================
+• Novo visual da marca (Núcleo GPMON) e ícone próprio.
+• Pré-carregamento no boot para abrir mais rápido.
+• Melhor desempenho em batalha e no mundo.
+• Áudio otimizado (OGG) e APK menor.
+• Testes de estresse, cobertura e CI.

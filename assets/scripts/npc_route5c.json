@@ -1,0 +1,30 @@
+{
+  "id": "npc_route5c",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route5c",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "O mar não perdoa os fracos.",
+            "Prove seu valor!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route5c"
+        }
+      ]
+    }
+  ]
+}

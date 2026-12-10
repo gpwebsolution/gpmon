@@ -1,0 +1,29 @@
+{
+  "id": "npc_gym3",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:gym3",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Minhas flores murcharam..."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "As plantas crescem com paciência!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "gym3"
+        }
+      ]
+    }
+  ]
+}

@@ -175,7 +175,9 @@ extension _BattleEffects on _BattleOverlayState {
           from: 0,
           to: 1,
           onUpdate: (t) {
-            if (mounted) _setState(() => apply(t));
+            if (!mounted) return;
+            apply(t);
+            _markFrame();
           },
         ))
         .play();
@@ -294,21 +296,20 @@ extension _BattleEffects on _BattleOverlayState {
       _clock,
       onUpdate: (t) {
         if (!mounted) return;
-        _setState(() {
-          _moveT = t;
-          if (power > 0 && !e.self) {
-            final lunge = t < 0.5 ? sin(pi * t) : sin(pi * (1 - t));
-            final dx = 20 * lunge;
-            final dy = -10 * lunge;
-            if (side == Side.player) {
-              _playerDx = dx;
-              _playerDy = dy;
-            } else {
-              _enemyDx = -dx;
-              _enemyDy = -dy;
-            }
+        _moveT = t;
+        if (power > 0 && !e.self) {
+          final lunge = t < 0.5 ? sin(pi * t) : sin(pi * (1 - t));
+          final dx = 20 * lunge;
+          final dy = -10 * lunge;
+          if (side == Side.player) {
+            _playerDx = dx;
+            _playerDy = dy;
+          } else {
+            _enemyDx = -dx;
+            _enemyDy = -dy;
           }
-        });
+        }
+        _markFrame();
         if (!impactCameraDone && t >= anim.impactAt) {
           impactCameraDone = true;
           _cameraImpact(power: power, self: e.self, from: from, to: to);

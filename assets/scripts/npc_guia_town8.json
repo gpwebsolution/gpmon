@@ -1,0 +1,11 @@
+{
+  "id": "npc_guia_town8",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "O Ginásio Brasa fica ao norte. O calor é intenso."
+      ]
+    }
+  ]
+}

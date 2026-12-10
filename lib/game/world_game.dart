@@ -93,7 +93,7 @@ bool pcScreenOn(double time) => (time * 2).floor().isOdd;
 
 /// Item no chão continua visível enquanto a flag de coleta não existe.
 bool floorItemVisible(MapItemDef item, Set<String> flags) =>
-    item.flag == null || !flags.contains(item.flag);
+    !item.hidden && (item.flag == null || !flags.contains(item.flag));
 
 /// Pequena flutuação do item no chão (-1..1 px).
 double floorItemBob(double time, int x, int y) =>

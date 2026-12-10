@@ -1,0 +1,29 @@
+{
+  "id": "npc_gym5",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:gym5",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Que foco impressionante..."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Sua mente será confundida!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "gym5"
+        }
+      ]
+    }
+  ]
+}

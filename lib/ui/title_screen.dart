@@ -28,6 +28,8 @@ class _TitleScreenState extends State<TitleScreen> {
   bool _slotMode = false;
   bool _optionsOpen = false;
   int _slotCursor = 0;
+  bool _deleteSlotMode = false;
+  int _deleteStage = 0;
 
   GameController get c => widget.ctrl;
 
@@ -54,9 +56,10 @@ class _TitleScreenState extends State<TitleScreen> {
         Data.string('new_game', 'NOVO JOGO'),
         Data.string('continue', 'CONTINUAR'),
         Data.string('options', 'OPÇÕES'),
+        Data.string('delete_save', 'APAGAR SAVE'),
       ];
 
-  bool _enabled(int i) => i != 1 || c.hasSave;
+  bool _enabled(int i) => (i != 1 && i != 3) || c.hasSave;
 
   void _onBtn(Btn b) {
     if (_confirmExit) {
@@ -147,10 +150,21 @@ class _TitleScreenState extends State<TitleScreen> {
         });
       case 2:
         setState(() => _optionsOpen = true);
+      case 3:
+        if (!c.hasSave) return;
+        setState(() {
+          _slotMode = true;
+          _deleteSlotMode = true;
+          _slotCursor = c.selectedSlot;
+        });
     }
   }
 
   void _onSlotBtn(Btn b) {
+    if (_deleteStage > 0) {
+      _onDeleteConfirm(b);
+      return;
+    }
     if (b == Btn.up || b == Btn.down) {
       AudioService.instance.sfx('sfx_cursor');
       setState(() {
@@ -161,7 +175,10 @@ class _TitleScreenState extends State<TitleScreen> {
     }
     if (b == Btn.b) {
       AudioService.instance.sfx('sfx_cancel');
-      setState(() => _slotMode = false);
+      setState(() {
+        _slotMode = false;
+        _deleteSlotMode = false;
+      });
       return;
     }
     if (b == Btn.a) {
@@ -172,9 +189,57 @@ class _TitleScreenState extends State<TitleScreen> {
         return;
       }
       AudioService.instance.sfx('sfx_select');
+      if (_deleteSlotMode) {
+        setState(() {
+          _deleteStage = 1;
+          _confirmCursor = 1;
+        });
+        return;
+      }
       c.setSelectedSlot(_slotCursor);
       setState(() => _slotMode = false);
       c.continueGame(slot: _slotCursor);
+    }
+  }
+
+  void _onDeleteConfirm(Btn b) {
+    if (b == Btn.up || b == Btn.down) {
+      AudioService.instance.sfx('sfx_cursor');
+      setState(() => _confirmCursor = 1 - _confirmCursor);
+      return;
+    }
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_cancel');
+      setState(() {
+        _deleteStage = 0;
+        _deleteSlotMode = false;
+        _slotMode = false;
+      });
+      return;
+    }
+    if (b == Btn.a) {
+      AudioService.instance.sfx('sfx_select');
+      if (_confirmCursor != 0) {
+        setState(() {
+          _deleteStage = 0;
+          _deleteSlotMode = false;
+        });
+        return;
+      }
+      if (_deleteStage == 1) {
+        setState(() => _deleteStage = 2);
+        return;
+      }
+      final slot = _slotCursor;
+      setState(() => _deleteStage = 0);
+      c.deleteSlot(slot).then((_) {
+        if (!mounted) return;
+        setState(() {
+          _deleteSlotMode = false;
+          _slotMode = false;
+          if (!c.hasSave) _cursor = 0;
+        });
+      });
     }
   }
 
@@ -251,7 +316,10 @@ class _TitleScreenState extends State<TitleScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(Data.string('continue', 'CONTINUAR'),
+                      Text(
+                          _deleteSlotMode
+                              ? Data.string('delete_save', 'APAGAR SAVE')
+                              : Data.string('continue', 'CONTINUAR'),
                           style: Gb.text(size: 8)),
                       const SizedBox(height: 2),
                       for (var i = 0; i < 3; i++) ...[
@@ -280,8 +348,54 @@ class _TitleScreenState extends State<TitleScreen> {
                           ),
                       ],
                       const SizedBox(height: 2),
-                      Text(Data.string('load_hint', 'A CARREGA   B VOLTA'),
+                      Text(
+                          _deleteSlotMode
+                              ? Data.string('delete_hint', 'A APAGA   B VOLTA')
+                              : Data.string('load_hint', 'A CARREGA   B VOLTA'),
                           style: Gb.text(size: 6, color: Gb.mid)),
+                    ]),
+              ),
+            ),
+          if (_deleteStage > 0)
+            Positioned(
+              left: 20,
+              right: 20,
+              bottom: 2,
+              child: GbBox(
+                padding: const EdgeInsets.fromLTRB(5, 4, 5, 4),
+                child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                          _deleteStage == 1
+                              ? Data.string('delete_confirm_1',
+                                  'APAGAR O SAVE DESTE SLOT?')
+                              : Data.string('delete_confirm_2',
+                                  'TEM CERTEZA? NÃO PODE DESFAZER.'),
+                          style: Gb.text(size: 8)),
+                      if (_deleteStage == 2)
+                        Text(_slotLabel(_slotCursor),
+                            style: Gb.text(size: 7, color: Gb.mid)),
+                      const SizedBox(height: 3),
+                      MenuRow(
+                        label: Data.string('yes', 'SIM'),
+                        selected: _confirmCursor == 0,
+                        height: 10,
+                        onTap: () {
+                          setState(() => _confirmCursor = 0);
+                          _onDeleteConfirm(Btn.a);
+                        },
+                      ),
+                      MenuRow(
+                        label: Data.string('no', 'NÃO'),
+                        selected: _confirmCursor == 1,
+                        height: 10,
+                        onTap: () {
+                          setState(() => _confirmCursor = 1);
+                          _onDeleteConfirm(Btn.a);
+                        },
+                      ),
                     ]),
               ),
             ),

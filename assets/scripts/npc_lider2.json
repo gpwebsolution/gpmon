@@ -9,7 +9,41 @@
           "cmd": "text",
           "text": [
             "A correnteza virou... Você venceu!",
-            "Receba a Insígnia Onda. O mar é seu aliado agora."
+            "A Insígnia Onda é sua."
+          ]
+        },
+        {
+          "cmd": "choice",
+          "text": [
+            "Maré aceita uma revanche?"
+          ],
+          "options": [
+            {
+              "label": "SIM",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "O mar ficou mais forte desde a última maré. Vamos?"
+                  ]
+                },
+                {
+                  "cmd": "battle",
+                  "trainer": "rev_lider2"
+                }
+              ]
+            },
+            {
+              "label": "NÃO",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Volte quando quiser treinar comigo."
+                  ]
+                }
+              ]
+            }
           ]
         }
       ],
@@ -17,8 +51,8 @@
         {
           "cmd": "text",
           "text": [
-            "Eu sou a Líder Maré, guardiã do Ginásio Brisa!",
-            "A maré não perdoa quem hesita!"
+            "Eu sou o Líder Maré!",
+            "Mostre a força da sua equipe!"
           ]
         },
         {

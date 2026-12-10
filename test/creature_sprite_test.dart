@@ -23,7 +23,7 @@ void main() {
   });
 
   test('todos os sprites têm 32x32 e contorno padronizado', () async {
-    expect(Data.species.length, 50);
+    expect(Data.species.length, 100);
     for (final sp in Data.species.values) {
       for (final asset in [sp.frontAsset, sp.backAsset]) {
         final bytes = await rootBundle.load(asset);

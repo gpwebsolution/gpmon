@@ -1,0 +1,54 @@
+{
+  "id": "npc_missao_ilha",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "missao_ilha",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "A ilha está em paz graças a você."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "ifFlag",
+          "flag": "beat:guardiao_ilha",
+          "then": [
+            {
+              "cmd": "text",
+              "text": [
+                "Você venceu o Guardião da Ilha!",
+                "Receba a TM20 e ¥5000."
+              ]
+            },
+            {
+              "cmd": "giveItem",
+              "item": "item_tm20",
+              "count": 1
+            },
+            {
+              "cmd": "giveMoney",
+              "amount": 5000
+            },
+            {
+              "cmd": "setFlag",
+              "flag": "missao_ilha"
+            }
+          ],
+          "else": [
+            {
+              "cmd": "text",
+              "text": [
+                "O Guardião da Ilha bloqueia o caminho ao norte.",
+                "Vença-o e volte para receber sua recompensa."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

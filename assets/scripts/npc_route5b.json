@@ -1,0 +1,30 @@
+{
+  "id": "npc_route5b",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route5b",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Pesquei uma equipe inteira aqui.",
+            "Quer testá-la?"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route5b"
+        }
+      ]
+    }
+  ]
+}

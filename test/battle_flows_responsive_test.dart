@@ -179,4 +179,36 @@ void main() {
       _inside(tester, size, 'vitória $tag');
     });
   }
+
+  testWidgets('animações não reconstroem o overlay inteiro a cada frame',
+      (tester) async {
+    final ctrl = GameController();
+    addTearDown(ctrl.dispose);
+    addTearDown(tester.view.reset);
+    final player = Creature.create('brasito', 10);
+    final enemy = Creature.create('folhinha', 4);
+    final evolved = Creature.create('folhinha', 10);
+    ctrl.state.team
+      ..clear()
+      ..add(player);
+    final battle = _ScriptedBattle(
+      playerTeam: ctrl.state.team,
+      enemyTeam: [enemy],
+      state: ctrl.state,
+      script: [
+        BattleEvent.sendOut(Side.enemy, enemy),
+        BattleEvent.sendOut(Side.player, player),
+        BattleEvent.evolve(evolved),
+        BattleEvent.end(BattleResult.win),
+      ],
+    );
+    await _pump(tester, battle, ctrl, const Size(540, 780), animations: true);
+    await _frames(tester, 5);
+    final before = BattleOverlay.debugBuilds;
+    await _frames(tester, 600);
+    final rebuilds = BattleOverlay.debugBuilds - before;
+    expect(rebuilds, lessThan(100),
+        reason: 'frames não podem reconstruir o overlay inteiro ($rebuilds)');
+    expect(tester.takeException(), isNull);
+  });
 }

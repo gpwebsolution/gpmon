@@ -71,7 +71,8 @@
           "species": "rochedo",
           "level": 9
         }
-      ]
+      ],
+      "badge": 0
     },
     {
       "id": "bento",
@@ -184,7 +185,8 @@
           "species": "abissal",
           "level": 14
         }
-      ]
+      ],
+      "badge": 1
     },
     {
       "id": "elite1",
@@ -204,15 +206,15 @@
       "team": [
         {
           "species": "geada",
-          "level": 16
+          "level": 15
         },
         {
           "species": "marezao",
-          "level": 17
+          "level": 16
         },
         {
           "species": "avalanche",
-          "level": 18
+          "level": 17
         }
       ]
     },
@@ -234,15 +236,15 @@
       "team": [
         {
           "species": "chamarao",
-          "level": 18
+          "level": 16
         },
         {
           "species": "trovoso",
-          "level": 19
+          "level": 17
         },
         {
           "species": "vulcarao",
-          "level": 20
+          "level": 18
         }
       ]
     },
@@ -264,15 +266,15 @@
       "team": [
         {
           "species": "gavio",
-          "level": 20
+          "level": 18
         },
         {
           "species": "tempestral",
-          "level": 21
+          "level": 19
         },
         {
           "species": "ventor",
-          "level": 22
+          "level": 20
         }
       ]
     },
@@ -294,15 +296,15 @@
       "team": [
         {
           "species": "rochedo",
-          "level": 22
+          "level": 20
         },
         {
           "species": "geada",
-          "level": 23
+          "level": 21
         },
         {
           "species": "colosso",
-          "level": 24
+          "level": 22
         }
       ]
     },
@@ -324,23 +326,1277 @@
       "team": [
         {
           "species": "vulcarao",
-          "level": 26
+          "level": 22
         },
         {
           "species": "abissal",
-          "level": 26
+          "level": 23
         },
         {
           "species": "selval",
-          "level": 26
+          "level": 23
         },
         {
           "species": "tempestral",
-          "level": 27
+          "level": 24
         },
         {
           "species": "colosso",
+          "level": 25
+        }
+      ]
+    },
+    {
+      "id": "lider3",
+      "name": "Líder Faísca",
+      "class": "Líder",
+      "sprite": "trainer_leader_electric",
+      "sight": 4,
+      "moneyBonus": 60,
+      "lines": [
+        "Eu sou o Líder Faísca! Mostre sua força!"
+      ],
+      "afterLines": [
+        "Você venceu! A insígnia é sua."
+      ],
+      "team": [
+        {
+          "species": "pilha",
+          "level": 26
+        },
+        {
+          "species": "bateria",
+          "level": 26
+        },
+        {
+          "species": "voltaico",
           "level": 28
+        }
+      ],
+      "badge": 2
+    },
+    {
+      "id": "lider4",
+      "name": "Líder Raiz",
+      "class": "Líder",
+      "sprite": "trainer_leader_grass",
+      "sight": 4,
+      "moneyBonus": 60,
+      "lines": [
+        "Eu sou o Líder Raiz! Mostre sua força!"
+      ],
+      "afterLines": [
+        "Você venceu! A insígnia é sua."
+      ],
+      "team": [
+        {
+          "species": "mudinha",
+          "level": 32
+        },
+        {
+          "species": "cogumelo",
+          "level": 32
+        },
+        {
+          "species": "micelio",
+          "level": 34
+        }
+      ],
+      "badge": 3
+    },
+    {
+      "id": "lider5",
+      "name": "Líder Vinho",
+      "class": "Líder",
+      "sprite": "trainer_leader_poison",
+      "sight": 4,
+      "moneyBonus": 60,
+      "lines": [
+        "Eu sou o Líder Vinho! Mostre sua força!"
+      ],
+      "afterLines": [
+        "Você venceu! A insígnia é sua."
+      ],
+      "team": [
+        {
+          "species": "aranhinha",
+          "level": 38
+        },
+        {
+          "species": "aranhao",
+          "level": 38
+        },
+        {
+          "species": "viuva",
+          "level": 40
+        }
+      ],
+      "badge": 4
+    },
+    {
+      "id": "lider6",
+      "name": "Líder Mente",
+      "class": "Líder",
+      "sprite": "trainer_leader_psychic",
+      "sight": 4,
+      "moneyBonus": 60,
+      "lines": [
+        "Eu sou o Líder Mente! Mostre sua força!"
+      ],
+      "afterLines": [
+        "Você venceu! A insígnia é sua."
+      ],
+      "team": [
+        {
+          "species": "soninho",
+          "level": 44
+        },
+        {
+          "species": "sonhador",
+          "level": 44
+        },
+        {
+          "species": "onirico",
+          "level": 46
+        }
+      ],
+      "badge": 5
+    },
+    {
+      "id": "lider7",
+      "name": "Líder Brasa",
+      "class": "Líder",
+      "sprite": "trainer_leader_fire",
+      "sight": 4,
+      "moneyBonus": 60,
+      "lines": [
+        "Eu sou o Líder Brasa! Mostre sua força!"
+      ],
+      "afterLines": [
+        "Você venceu! A insígnia é sua."
+      ],
+      "team": [
+        {
+          "species": "carvaozinho",
+          "level": 50
+        },
+        {
+          "species": "carvao",
+          "level": 50
+        },
+        {
+          "species": "magmaz",
+          "level": 52
+        }
+      ],
+      "badge": 6
+    },
+    {
+      "id": "lider8",
+      "name": "Líder Terra",
+      "class": "Líder",
+      "sprite": "trainer_leader_ground",
+      "sight": 4,
+      "moneyBonus": 60,
+      "lines": [
+        "Eu sou o Líder Terra! Mostre sua força!"
+      ],
+      "afterLines": [
+        "Você venceu! A insígnia é sua."
+      ],
+      "team": [
+        {
+          "species": "toupeirinha",
+          "level": 56
+        },
+        {
+          "species": "toupeirao",
+          "level": 56
+        },
+        {
+          "species": "terramole",
+          "level": 58
+        }
+      ],
+      "badge": 7
+    },
+    {
+      "id": "gym2",
+      "name": "Treinador Volt",
+      "class": "Treinador",
+      "sprite": "trainer_class_youngster",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "pilha",
+          "level": 24
+        },
+        {
+          "species": "bateria",
+          "level": 25
+        }
+      ]
+    },
+    {
+      "id": "gym3",
+      "name": "Treinadora Flora",
+      "class": "Treinador",
+      "sprite": "trainer_class_lass",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "mudinha",
+          "level": 30
+        },
+        {
+          "species": "cogumelo",
+          "level": 31
+        }
+      ]
+    },
+    {
+      "id": "gym4",
+      "name": "Treinador Tóxico",
+      "class": "Treinador",
+      "sprite": "trainer_class_bug",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "aranhinha",
+          "level": 36
+        },
+        {
+          "species": "aranhao",
+          "level": 37
+        }
+      ]
+    },
+    {
+      "id": "gym5",
+      "name": "Treinador Mente",
+      "class": "Treinador",
+      "sprite": "trainer_class_psychic",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "soninho",
+          "level": 42
+        },
+        {
+          "species": "sonhador",
+          "level": 43
+        }
+      ]
+    },
+    {
+      "id": "gym6",
+      "name": "Treinador Magma",
+      "class": "Treinador",
+      "sprite": "trainer_class_hiker",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "carvaozinho",
+          "level": 48
+        },
+        {
+          "species": "carvao",
+          "level": 49
+        }
+      ]
+    },
+    {
+      "id": "gym7",
+      "name": "Treinadora Terra",
+      "class": "Treinador",
+      "sprite": "trainer_class_swimmer",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "toupeirinha",
+          "level": 54
+        },
+        {
+          "species": "toupeirao",
+          "level": 55
+        }
+      ]
+    },
+    {
+      "id": "route4a",
+      "name": "Jovem Téo",
+      "class": "Treinador",
+      "sprite": "trainer_class_bug",
+      "sight": 3,
+      "moneyBonus": 24,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "drakito",
+          "level": 27
+        },
+        {
+          "species": "toupeirinha",
+          "level": 28
+        }
+      ]
+    },
+    {
+      "id": "route4b",
+      "name": "Menina Luna",
+      "class": "Treinador",
+      "sprite": "trainer_class_lass",
+      "sight": 3,
+      "moneyBonus": 24,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "toupeirinha",
+          "level": 28
+        },
+        {
+          "species": "morceguinho",
+          "level": 29
+        }
+      ]
+    },
+    {
+      "id": "route4c",
+      "name": "Pedrista Gael",
+      "class": "Treinador",
+      "sprite": "trainer_class_youngster",
+      "sight": 3,
+      "moneyBonus": 24,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "morceguinho",
+          "level": 29
+        },
+        {
+          "species": "abelhinha",
+          "level": 30
+        }
+      ]
+    },
+    {
+      "id": "route5a",
+      "name": "Nadador Ivo",
+      "class": "Treinador",
+      "sprite": "trainer_class_lass",
+      "sight": 3,
+      "moneyBonus": 26,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "pinguinho",
+          "level": 32
+        },
+        {
+          "species": "mudinha",
+          "level": 33
+        }
+      ]
+    },
+    {
+      "id": "route5b",
+      "name": "Pescadora Ana",
+      "class": "Treinador",
+      "sprite": "trainer_class_youngster",
+      "sight": 3,
+      "moneyBonus": 26,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "mudinha",
+          "level": 33
+        },
+        {
+          "species": "carvaozinho",
+          "level": 34
+        }
+      ]
+    },
+    {
+      "id": "route5c",
+      "name": "Marujo Bento",
+      "class": "Treinador",
+      "sprite": "trainer_class_hiker",
+      "sight": 3,
+      "moneyBonus": 26,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "carvaozinho",
+          "level": 34
+        },
+        {
+          "species": "pilha",
+          "level": 35
+        }
+      ]
+    },
+    {
+      "id": "route6a",
+      "name": "Cientista Rita",
+      "class": "Treinador",
+      "sprite": "trainer_class_youngster",
+      "sight": 3,
+      "moneyBonus": 28,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "soninho",
+          "level": 37
+        },
+        {
+          "species": "pedrola",
+          "level": 38
+        }
+      ]
+    },
+    {
+      "id": "route6b",
+      "name": "Místico Omar",
+      "class": "Treinador",
+      "sprite": "trainer_class_hiker",
+      "sight": 3,
+      "moneyBonus": 28,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "pedrola",
+          "level": 38
+        },
+        {
+          "species": "lamparina",
+          "level": 39
+        }
+      ]
+    },
+    {
+      "id": "route6c",
+      "name": "Mente Nora",
+      "class": "Treinador",
+      "sprite": "trainer_class_swimmer",
+      "sight": 3,
+      "moneyBonus": 28,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "lamparina",
+          "level": 39
+        },
+        {
+          "species": "floquinho",
+          "level": 40
+        }
+      ]
+    },
+    {
+      "id": "route7a",
+      "name": "Aventureiro Gil",
+      "class": "Treinador",
+      "sprite": "trainer_class_hiker",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "sementinha",
+          "level": 42
+        },
+        {
+          "species": "peixinho",
+          "level": 43
+        }
+      ]
+    },
+    {
+      "id": "route7b",
+      "name": "Caçadora Bia",
+      "class": "Treinador",
+      "sprite": "trainer_class_swimmer",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "peixinho",
+          "level": 43
+        },
+        {
+          "species": "fortinho",
+          "level": 44
+        }
+      ]
+    },
+    {
+      "id": "route7c",
+      "name": "Guia Caio",
+      "class": "Treinador",
+      "sprite": "trainer_class_psychic",
+      "sight": 3,
+      "moneyBonus": 30,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "fortinho",
+          "level": 44
+        },
+        {
+          "species": "aranhinha",
+          "level": 45
+        }
+      ]
+    },
+    {
+      "id": "route8a",
+      "name": "Domador Rui",
+      "class": "Treinador",
+      "sprite": "trainer_class_swimmer",
+      "sight": 3,
+      "moneyBonus": 32,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "drakon",
+          "level": 47
+        },
+        {
+          "species": "toupeirao",
+          "level": 48
+        }
+      ]
+    },
+    {
+      "id": "route8b",
+      "name": "Ruiva Sara",
+      "class": "Treinador",
+      "sprite": "trainer_class_psychic",
+      "sight": 3,
+      "moneyBonus": 32,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "toupeirao",
+          "level": 48
+        },
+        {
+          "species": "morcegao",
+          "level": 49
+        }
+      ]
+    },
+    {
+      "id": "route8c",
+      "name": "Rochedo Pedro",
+      "class": "Treinador",
+      "sprite": "trainer_class_sailor",
+      "sight": 3,
+      "moneyBonus": 32,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "morcegao",
+          "level": 49
+        },
+        {
+          "species": "abelhao",
+          "level": 50
+        }
+      ]
+    },
+    {
+      "id": "route9a",
+      "name": "Criança Nino",
+      "class": "Treinador",
+      "sprite": "trainer_class_psychic",
+      "sight": 3,
+      "moneyBonus": 34,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "pinguino",
+          "level": 52
+        },
+        {
+          "species": "cogumelo",
+          "level": 53
+        }
+      ]
+    },
+    {
+      "id": "route9b",
+      "name": "Lass Cacau",
+      "class": "Treinador",
+      "sprite": "trainer_class_sailor",
+      "sight": 3,
+      "moneyBonus": 34,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "cogumelo",
+          "level": 53
+        },
+        {
+          "species": "carvao",
+          "level": 54
+        }
+      ]
+    },
+    {
+      "id": "route9c",
+      "name": "Jovem Vitor",
+      "class": "Treinador",
+      "sprite": "trainer_class_rocket",
+      "sight": 3,
+      "moneyBonus": 34,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "carvao",
+          "level": 54
+        },
+        {
+          "species": "bateria",
+          "level": 55
+        }
+      ]
+    },
+    {
+      "id": "route10a",
+      "name": "Veterano Hugo",
+      "class": "Treinador",
+      "sprite": "trainer_class_sailor",
+      "sight": 3,
+      "moneyBonus": 36,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "sonhador",
+          "level": 57
+        },
+        {
+          "species": "brutamontes",
+          "level": 58
+        }
+      ]
+    },
+    {
+      "id": "route10b",
+      "name": "Veterana Lia",
+      "class": "Treinador",
+      "sprite": "trainer_class_rocket",
+      "sight": 3,
+      "moneyBonus": 36,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "brutamontes",
+          "level": 58
+        },
+        {
+          "species": "fogofatuo",
+          "level": 59
+        }
+      ]
+    },
+    {
+      "id": "route10c",
+      "name": "Mestre Raul",
+      "class": "Treinador",
+      "sprite": "trainer_class_bug",
+      "sight": 3,
+      "moneyBonus": 36,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "fogofatuo",
+          "level": 59
+        },
+        {
+          "species": "neval",
+          "level": 60
+        }
+      ]
+    },
+    {
+      "id": "route11a",
+      "name": "Elite Bruna",
+      "class": "Treinador",
+      "sprite": "trainer_class_rocket",
+      "sight": 3,
+      "moneyBonus": 38,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "brotoeira",
+          "level": 62
+        },
+        {
+          "species": "serpente",
+          "level": 63
+        }
+      ]
+    },
+    {
+      "id": "route11b",
+      "name": "Elite Dante",
+      "class": "Treinador",
+      "sprite": "trainer_class_bug",
+      "sight": 3,
+      "moneyBonus": 38,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "serpente",
+          "level": 63
+        },
+        {
+          "species": "fortao",
+          "level": 64
+        }
+      ]
+    },
+    {
+      "id": "route11c",
+      "name": "Elite Célia",
+      "class": "Treinador",
+      "sprite": "trainer_class_lass",
+      "sight": 3,
+      "moneyBonus": 38,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "fortao",
+          "level": 64
+        },
+        {
+          "species": "aranhao",
+          "level": 65
+        }
+      ]
+    },
+    {
+      "id": "rev_lider",
+      "name": "Revanche Rocha",
+      "class": "Revanche",
+      "sprite": "trainer_leader_rock",
+      "sight": 4,
+      "moneyBonus": 80,
+      "lines": [
+        "Voltamos mais fortes!"
+      ],
+      "afterLines": [
+        "Você é mesmo incrível!"
+      ],
+      "team": [
+        {
+          "species": "rochedo",
+          "level": 60
+        },
+        {
+          "species": "colosso",
+          "level": 62
+        }
+      ]
+    },
+    {
+      "id": "rev_lider2",
+      "name": "Revanche Maré",
+      "class": "Revanche",
+      "sprite": "trainer_leader_water",
+      "sight": 4,
+      "moneyBonus": 80,
+      "lines": [
+        "Voltamos mais fortes!"
+      ],
+      "afterLines": [
+        "Você é mesmo incrível!"
+      ],
+      "team": [
+        {
+          "species": "marezao",
+          "level": 62
+        },
+        {
+          "species": "abissal",
+          "level": 64
+        }
+      ]
+    },
+    {
+      "id": "rev_lider3",
+      "name": "Revanche Faísca",
+      "class": "Revanche",
+      "sprite": "trainer_leader_electric",
+      "sight": 4,
+      "moneyBonus": 80,
+      "lines": [
+        "Voltamos mais fortes!"
+      ],
+      "afterLines": [
+        "Você é mesmo incrível!"
+      ],
+      "team": [
+        {
+          "species": "bateria",
+          "level": 64
+        },
+        {
+          "species": "voltaico",
+          "level": 66
+        }
+      ]
+    },
+    {
+      "id": "rev_lider4",
+      "name": "Revanche Raiz",
+      "class": "Revanche",
+      "sprite": "trainer_leader_grass",
+      "sight": 4,
+      "moneyBonus": 80,
+      "lines": [
+        "Voltamos mais fortes!"
+      ],
+      "afterLines": [
+        "Você é mesmo incrível!"
+      ],
+      "team": [
+        {
+          "species": "cogumelo",
+          "level": 66
+        },
+        {
+          "species": "micelio",
+          "level": 68
+        }
+      ]
+    },
+    {
+      "id": "rev_lider5",
+      "name": "Revanche Vinho",
+      "class": "Revanche",
+      "sprite": "trainer_leader_poison",
+      "sight": 4,
+      "moneyBonus": 80,
+      "lines": [
+        "Voltamos mais fortes!"
+      ],
+      "afterLines": [
+        "Você é mesmo incrível!"
+      ],
+      "team": [
+        {
+          "species": "aranhao",
+          "level": 68
+        },
+        {
+          "species": "viuva",
+          "level": 70
+        }
+      ]
+    },
+    {
+      "id": "rev_lider6",
+      "name": "Revanche Mente",
+      "class": "Revanche",
+      "sprite": "trainer_leader_psychic",
+      "sight": 4,
+      "moneyBonus": 80,
+      "lines": [
+        "Voltamos mais fortes!"
+      ],
+      "afterLines": [
+        "Você é mesmo incrível!"
+      ],
+      "team": [
+        {
+          "species": "sonhador",
+          "level": 70
+        },
+        {
+          "species": "onirico",
+          "level": 72
+        }
+      ]
+    },
+    {
+      "id": "guardiao_ilha",
+      "name": "Guardião da Ilha",
+      "class": "Veterano",
+      "sprite": "trainer_class_rocket",
+      "sight": 4,
+      "moneyBonus": 90,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "dracorei",
+          "level": 65
+        },
+        {
+          "species": "leviata",
+          "level": 66
+        },
+        {
+          "species": "terramole",
+          "level": 67
+        }
+      ]
+    },
+    {
+      "id": "mestre_liga",
+      "name": "Mestre da Liga",
+      "class": "Veterano",
+      "sprite": "trainer_class_psychic",
+      "sight": 4,
+      "moneyBonus": 100,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "celestio",
+          "level": 68
+        },
+        {
+          "species": "abismal",
+          "level": 69
+        },
+        {
+          "species": "onirico",
+          "level": 70
+        }
+      ]
+    },
+    {
+      "id": "elite_veterano1",
+      "name": "Veterano Ícaro",
+      "class": "Veterano",
+      "sprite": "trainer_elite",
+      "sight": 3,
+      "moneyBonus": 70,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "drakon",
+          "level": 55
+        },
+        {
+          "species": "toupeirao",
+          "level": 56
+        },
+        {
+          "species": "morcegao",
+          "level": 57
+        }
+      ]
+    },
+    {
+      "id": "elite_veterano2",
+      "name": "Veterana Nara",
+      "class": "Veterano",
+      "sprite": "trainer_elite",
+      "sight": 3,
+      "moneyBonus": 70,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "pinguino",
+          "level": 57
+        },
+        {
+          "species": "cogumelo",
+          "level": 58
+        },
+        {
+          "species": "carvao",
+          "level": 59
+        }
+      ]
+    },
+    {
+      "id": "elite_veterano3",
+      "name": "Veterano Fausto",
+      "class": "Veterano",
+      "sprite": "trainer_elite",
+      "sight": 3,
+      "moneyBonus": 70,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "sonhador",
+          "level": 59
+        },
+        {
+          "species": "fogofatuo",
+          "level": 60
+        },
+        {
+          "species": "brutamontes",
+          "level": 61
+        }
+      ]
+    },
+    {
+      "id": "elite_veterano4",
+      "name": "Veterana Yara",
+      "class": "Veterano",
+      "sprite": "trainer_elite",
+      "sight": 3,
+      "moneyBonus": 70,
+      "lines": [
+        "Prepare-se para a batalha!"
+      ],
+      "afterLines": [
+        "Boa batalha!"
+      ],
+      "team": [
+        {
+          "species": "neval",
+          "level": 61
+        },
+        {
+          "species": "serpente",
+          "level": 62
+        },
+        {
+          "species": "brotoeira",
+          "level": 63
+        }
+      ]
+    },
+    {
+      "id": "rev_lider7",
+      "name": "Revanche Brasa",
+      "class": "Revanche",
+      "sprite": "trainer_leader_fire",
+      "sight": 4,
+      "moneyBonus": 65,
+      "lines": [
+        "Voltamos mais fortes!"
+      ],
+      "afterLines": [
+        "Você é mesmo incrível!"
+      ],
+      "team": [
+        {
+          "species": "magmaz",
+          "level": 74
+        },
+        {
+          "species": "vulcarao",
+          "level": 76
+        }
+      ]
+    },
+    {
+      "id": "rev_lider8",
+      "name": "Revanche Terra",
+      "class": "Revanche",
+      "sprite": "trainer_leader_ground",
+      "sight": 4,
+      "moneyBonus": 70,
+      "lines": [
+        "Voltamos mais fortes!"
+      ],
+      "afterLines": [
+        "Você é mesmo incrível!"
+      ],
+      "team": [
+        {
+          "species": "terramole",
+          "level": 78
+        },
+        {
+          "species": "colosso",
+          "level": 80
         }
       ]
     }

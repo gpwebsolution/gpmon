@@ -4,56 +4,135 @@
       "id": "blaze",
       "name": "Chama",
       "desc": "Aumenta golpes de Fogo quando o HP está baixo.",
-      "effect": {"kind": "pinchBoost", "type": "fire", "multiplier": 1.5},
-      "species": ["brasito", "chamarao"]
+      "effect": {
+        "kind": "pinchBoost",
+        "type": "fire",
+        "multiplier": 1.5
+      },
+      "species": [
+        "brasito",
+        "chamarao"
+      ]
     },
     {
       "id": "torrent",
       "name": "Torrente",
       "desc": "Aumenta golpes de Água quando o HP está baixo.",
-      "effect": {"kind": "pinchBoost", "type": "water", "multiplier": 1.5},
-      "species": ["gotinha", "marezao", "marulho"]
+      "effect": {
+        "kind": "pinchBoost",
+        "type": "water",
+        "multiplier": 1.5
+      },
+      "species": [
+        "gotinha",
+        "marezao",
+        "marulho",
+        "peixinho",
+        "serpente",
+        "leviata"
+      ]
     },
     {
       "id": "overgrow",
       "name": "Proliferação",
       "desc": "Aumenta golpes de Planta quando o HP está baixo.",
-      "effect": {"kind": "pinchBoost", "type": "grass", "multiplier": 1.5},
-      "species": ["folhinha", "florestao", "selval", "folhaco"]
+      "effect": {
+        "kind": "pinchBoost",
+        "type": "grass",
+        "multiplier": 1.5
+      },
+      "species": [
+        "folhinha",
+        "florestao",
+        "selval",
+        "folhaco",
+        "mudinha",
+        "cogumelo",
+        "micelio",
+        "sementinha",
+        "brotoeira",
+        "trovore"
+      ]
     },
     {
       "id": "swarm",
       "name": "Enxame",
       "desc": "Aumenta golpes de Inseto quando o HP está baixo.",
-      "effect": {"kind": "pinchBoost", "type": "bug", "multiplier": 1.5},
-      "species": ["larvinha", "casulito", "besouroso"]
+      "effect": {
+        "kind": "pinchBoost",
+        "type": "bug",
+        "multiplier": 1.5
+      },
+      "species": [
+        "larvinha",
+        "casulito",
+        "besouroso",
+        "abelhinha",
+        "abelhao",
+        "colmeiao",
+        "aranhinha",
+        "aranhao",
+        "viuva"
+      ]
     },
     {
       "id": "static",
       "name": "Estática",
       "desc": "Pode paralisar quem encostar no corpo.",
-      "effect": {"kind": "contactStatus", "status": "paralysis", "chance": 30},
-      "species": ["faisca", "trovoso", "tempestral", "chispa"]
+      "effect": {
+        "kind": "contactStatus",
+        "status": "paralysis",
+        "chance": 30
+      },
+      "species": [
+        "faisca",
+        "trovoso",
+        "tempestral",
+        "chispa",
+        "pilha",
+        "bateria",
+        "voltaico"
+      ]
     },
     {
       "id": "poison_point",
       "name": "Ponto Venenoso",
       "desc": "Pode envenenar quem encostar no corpo.",
-      "effect": {"kind": "contactStatus", "status": "poison", "chance": 30},
-      "species": ["toxinho", "peconhento", "venenarca"]
+      "effect": {
+        "kind": "contactStatus",
+        "status": "poison",
+        "chance": 30
+      },
+      "species": [
+        "toxinho",
+        "peconhento",
+        "venenarca"
+      ]
     },
     {
       "id": "flame_body",
       "name": "Corpo Flamejante",
       "desc": "Pode queimar quem encostar no corpo.",
-      "effect": {"kind": "contactStatus", "status": "burn", "chance": 30},
-      "species": ["vulcarao", "braseiro"]
+      "effect": {
+        "kind": "contactStatus",
+        "status": "burn",
+        "chance": 30
+      },
+      "species": [
+        "vulcarao",
+        "braseiro",
+        "carvaozinho",
+        "carvao",
+        "magmaz"
+      ]
     },
     {
       "id": "intimidate",
       "name": "Intimidação",
       "desc": "Reduz o Ataque do oponente ao entrar em batalha.",
-      "effect": {"kind": "intimidate"},
+      "effect": {
+        "kind": "intimidate"
+      },
       "species": [
         "pedrita",
         "rochedo",
@@ -62,14 +141,19 @@
         "granito",
         "areinha",
         "dunazor",
-        "pedregulho"
+        "pedregulho",
+        "toupeirinha",
+        "toupeirao",
+        "terramole"
       ]
     },
     {
       "id": "levitate",
       "name": "Levitação",
       "desc": "Imunidade a golpes de Terra.",
-      "effect": {"kind": "levitate"},
+      "effect": {
+        "kind": "levitate"
+      },
       "species": [
         "mentinho",
         "vidente",
@@ -80,7 +164,20 @@
         "brisinha",
         "ventor",
         "vendaval",
-        "dracoluz"
+        "dracoluz",
+        "drakito",
+        "drakon",
+        "dracorei",
+        "morceguinho",
+        "morcegao",
+        "vampiro",
+        "soninho",
+        "sonhador",
+        "onirico",
+        "lamparina",
+        "fogofatuo",
+        "abismo",
+        "celestio"
       ]
     },
     {
@@ -89,24 +186,61 @@
       "desc": "Reduz o dano de golpes de Fogo e Gelo.",
       "effect": {
         "kind": "damageReduction",
-        "types": ["fire", "ice"],
+        "types": [
+          "fire",
+          "ice"
+        ],
         "multiplier": 0.5
       },
-      "species": ["floco", "geada", "avalanche", "nevinha"]
+      "species": [
+        "floco",
+        "geada",
+        "avalanche",
+        "nevinha",
+        "floquinho",
+        "neval",
+        "nevascao"
+      ]
     },
     {
       "id": "guts",
       "name": "Tenacidade",
       "desc": "Aumenta o Ataque quando está com status.",
-      "effect": {"kind": "guts", "multiplier": 1.5},
-      "species": ["pipiu", "gavio", "brigolino", "lutador", "campeao"]
+      "effect": {
+        "kind": "guts",
+        "multiplier": 1.5
+      },
+      "species": [
+        "pipiu",
+        "gavio",
+        "brigolino",
+        "lutador",
+        "campeao",
+        "pedrola",
+        "brutamontes",
+        "titanzinho",
+        "fortinho",
+        "fortao",
+        "gigante"
+      ]
     },
     {
       "id": "water_absorb",
       "name": "Absorção de Água",
       "desc": "Golpes de Água curam em vez de causar dano.",
-      "effect": {"kind": "absorb", "type": "water", "fraction": 4},
-      "species": ["abissal", "glacial"]
+      "effect": {
+        "kind": "absorb",
+        "type": "water",
+        "fraction": 4
+      },
+      "species": [
+        "abissal",
+        "glacial",
+        "pinguinho",
+        "pinguino",
+        "glacius",
+        "abismal"
+      ]
     }
   ]
 }

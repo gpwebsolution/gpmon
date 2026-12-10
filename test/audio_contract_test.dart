@@ -1,29 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> _readJson(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
-
-double _wavDuration(String path) {
-  final bytes = File(path).readAsBytesSync();
-  final header = ByteData.sublistView(bytes);
-  final channels = header.getUint16(22, Endian.little);
-  final rate = header.getUint32(24, Endian.little);
-  final bits = header.getUint16(34, Endian.little);
-  var offset = 12;
-  while (offset + 8 <= bytes.length) {
-    final id = String.fromCharCodes(bytes.sublist(offset, offset + 4));
-    final size = header.getUint32(offset + 4, Endian.little);
-    if (id == 'data') {
-      return size / (rate * channels * (bits ~/ 8));
-    }
-    offset += 8 + size + (size.isOdd ? 1 : 0);
-  }
-  throw StateError('sem chunk data: $path');
-}
 
 void main() {
   final manifest = _readJson('assets/data/audio_manifest.json');
@@ -33,7 +14,7 @@ void main() {
       .listSync()
       .whereType<File>()
       .map((f) => f.uri.pathSegments.last)
-      .where((n) => n.endsWith('.wav'))
+      .where((n) => n.endsWith('.ogg'))
       .toSet();
 
   test('todo asset do manifesto existe em assets/audio', () {
@@ -59,8 +40,8 @@ void main() {
         .where((e) => e['intro'] != null);
     expect(withIntro, isNotEmpty);
     for (final e in withIntro) {
-      expect(e['asset'], endsWith('_loop.wav'));
-      expect(e['intro'], endsWith('_intro.wav'));
+      expect(e['asset'], endsWith('_loop.ogg'));
+      expect(e['intro'], endsWith('_intro.ogg'));
       expect(e['loop'], isTrue);
     }
   });
@@ -86,35 +67,30 @@ void main() {
     }
   });
 
-  test('SFX/cries a 16 kHz; BGM 22050 mono e leve', () {
-    for (final name in files) {
-      final bytes = File('assets/audio/$name').readAsBytesSync();
-      final header = ByteData.sublistView(bytes);
-      final channels = header.getUint16(22, Endian.little);
-      final rate = header.getUint32(24, Endian.little);
-      final bits = header.getUint16(34, Endian.little);
-      expect(channels, 1, reason: '$name deve ser mono');
-      if (name.startsWith('bgm_')) {
-        expect(rate, 22050, reason: '$name deve ser 22050 Hz');
-        expect(bits, 8, reason: '$name usa PCM 8-bit para caber na meta');
-      } else if (name.startsWith('amb_')) {
-        expect(rate, 22050, reason: '$name deve ser 22050 Hz');
-        expect(bits, 8, reason: '$name usa PCM 8-bit para caber na meta');
+  test('OGG/Vorbis mono; áudio em 16 kHz (jingles 22050)', () {
+    for (final e in entries.values.cast<Map<String, dynamic>>()) {
+      final name = e['asset'] as String;
+      expect(name, endsWith('.ogg'), reason: '$name deve ser OGG');
+      expect(e['format'], 'ogg', reason: name);
+      expect(e['codec'], 'vorbis', reason: name);
+      expect(e['channels'], 1, reason: '$name deve ser mono');
+      expect((e['duration'] as num).toDouble(), greaterThan(0),
+          reason: '$name sem duração');
+      if (name.startsWith('bgm_') || name.startsWith('amb_')) {
+        expect(e['sampleRate'], 16000, reason: '$name deve ser 16 kHz');
       } else if (name.startsWith('sfx_') || name.startsWith('cry_')) {
-        expect(rate, 16000, reason: '$name deve ser 16 kHz');
-        expect(bits, 16, reason: '$name deve ser PCM 16-bit');
+        expect(e['sampleRate'], 16000, reason: '$name deve ser 16 kHz');
       } else {
-        expect(rate, 22050, reason: '$name deve ser 22050 Hz');
-        expect(bits, 16, reason: '$name deve ser PCM 16-bit');
+        expect(e['sampleRate'], 22050, reason: '$name deve ser 22050 Hz');
       }
     }
   });
 
-  test('áudio total cabe em 7 MB', () {
+  test('áudio total cabe em 1,5 MB', () {
     final total = files
         .map((n) => File('assets/audio/$n').lengthSync())
         .fold<int>(0, (a, b) => a + b);
-    expect(total, lessThanOrEqualTo(7 * 1000 * 1000));
+    expect(total, lessThanOrEqualTo(1500 * 1000));
   });
 
   test('cries têm estágio/forma e duração cresce por linha evolutiva', () {
@@ -177,7 +153,7 @@ void main() {
       forms.add(form!);
       final path = 'assets/audio/${entry['asset']}';
       signatures.add(Object.hashAll(File(path).readAsBytesSync()));
-      durations[key] = _wavDuration(path);
+      durations[key] = (entry['duration'] as num).toDouble();
     }
     expect(forms.length, greaterThanOrEqualTo(4),
         reason: 'timbre pouco variado entre tipos');
@@ -235,8 +211,13 @@ void main() {
     expect(src.contains("'sfx_coin'"), isTrue);
   });
 
-  test('jingles de encontro e de criatura rara existem', () {
-    for (final id in ['jingle_encounter', 'jingle_rare']) {
+  test('jingles de encontro, raro, insígnia e item-chave existem', () {
+    for (final id in [
+      'jingle_encounter',
+      'jingle_rare',
+      'jingle_badge',
+      'jingle_key',
+    ]) {
       expect(entries.containsKey(id), isTrue, reason: 'jingle ausente: $id');
       expect(entries[id]['kind'], 'jingle');
     }

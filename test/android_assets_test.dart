@@ -1,5 +1,7 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -30,6 +32,39 @@ void main() {
       expect(w, e.value, reason: path);
       expect(h, greaterThan(0), reason: path);
     }
+  });
+
+  testWidgets('emblema cabe na zona segura de 66dp do ícone adaptativo',
+      (tester) async {
+    const path =
+        'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png';
+    final result = await tester.runAsync(() async {
+      final codec =
+          await ui.instantiateImageCodec(File(path).readAsBytesSync());
+      final image = (await codec.getNextFrame()).image;
+      final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+      final bytes = data!.buffer.asUint8List();
+      final s = image.width;
+      final center = s / 2;
+      final safeRadius = s * 33 / 108;
+      var solid = 0;
+      final outside = <(int, int)>[];
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          if (bytes[(y * s + x) * 4 + 3] <= 200) continue;
+          solid++;
+          final dx = x + 0.5 - center;
+          final dy = y + 0.5 - center;
+          if (math.sqrt(dx * dx + dy * dy) > safeRadius) outside.add((x, y));
+        }
+      }
+      return (solid: solid, outside: outside, minSolid: s * s ~/ 20);
+    });
+    expect(result, isNotNull);
+    expect(result!.outside, isEmpty,
+        reason: 'conteúdo do ícone fora da zona segura: ${result.outside}');
+    expect(result.solid, greaterThan(result.minSolid),
+        reason: 'emblema vazio ou minúsculo');
   });
 
   test('ícone adaptativo tem camada monochrome e versão redonda', () {
@@ -91,5 +126,19 @@ void main() {
     expect(manifest, contains('orientation'));
     expect(manifest, contains('screenSize'));
     expect(manifest, contains('android:launchMode="singleTop"'));
+  });
+
+  test('backup automático desligado e transferência sem saves', () {
+    final manifest =
+        File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+    expect(manifest, contains('android:allowBackup="false"'));
+    expect(manifest, contains('android:fullBackupContent="false"'));
+    expect(manifest,
+        contains('android:dataExtractionRules="@xml/data_extraction_rules"'));
+    final rules = File('android/app/src/main/res/xml/data_extraction_rules.xml')
+        .readAsStringSync();
+    expect(rules, contains('<cloud-backup>'));
+    expect(rules, contains('<device-transfer>'));
+    expect(rules, contains('domain="sharedpref"'));
   });
 }

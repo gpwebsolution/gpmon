@@ -1,0 +1,30 @@
+{
+  "id": "npc_route10c",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route10c",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu treinei os melhores da região.",
+            "Mostre o que aprendeu!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route10c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "npc_route8c",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route8c",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Rochas rolam mais rápido que você pensa!",
+            "Cuidado!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route8c"
+        }
+      ]
+    }
+  ]
+}

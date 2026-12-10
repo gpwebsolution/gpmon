@@ -1,0 +1,11 @@
+{
+  "id": "npc_guia_town7",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "O Ginásio Sonho fica ao norte. Prepare a mente."
+      ]
+    }
+  ]
+}

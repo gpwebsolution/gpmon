@@ -1,0 +1,11 @@
+{
+  "id": "npc_guia_town9",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "O Ginásio Terra fica ao norte. A Rota 10 espera depois."
+      ]
+    }
+  ]
+}

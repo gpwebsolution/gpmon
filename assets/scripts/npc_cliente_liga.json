@@ -1,0 +1,11 @@
+{
+  "id": "npc_cliente_liga",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "A Loja da Liga tem TMs e pedras que não se encontram no continente."
+      ]
+    }
+  ]
+}

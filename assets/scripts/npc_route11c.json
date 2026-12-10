@@ -1,0 +1,30 @@
+{
+  "id": "npc_route11c",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route11c",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu guardo a entrada da ilha.",
+            "Prove que merece entrar!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route11c"
+        }
+      ]
+    }
+  ]
+}

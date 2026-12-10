@@ -10,7 +10,7 @@ extension _BattleDialogue on _BattleOverlayState {
       _setState(() {
         _phase = _Phase.forget;
         _cursor = 0;
-        _text = Data.format(
+        _text.value = Data.format(
           'battle_learn',
           {'name': e.name, 'move': move.name},
           '${e.name} quer aprender ${move.name}!',
@@ -41,12 +41,12 @@ extension _BattleDialogue on _BattleOverlayState {
           onUpdate: (n) {
             if (!mounted) return;
             final end = n.clamp(0, t.length);
-            _setState(() => _text = t.substring(0, end));
+            _text.value = t.substring(0, end);
           },
         ))
         .play();
     if (!mounted) return;
-    _setState(() => _text = t);
+    _text.value = t;
     await _wait(FxTimings.messageHold);
   }
 

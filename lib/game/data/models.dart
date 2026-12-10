@@ -438,6 +438,7 @@ class TrainerDef {
   final String sprite;
   final int sight;
   final int moneyBonus;
+  final int? badge;
   final List<String> lines;
   final List<String> afterLines;
   final List<TrainerMon> team;
@@ -448,6 +449,7 @@ class TrainerDef {
     this.sprite = '',
     this.sight = 0,
     this.moneyBonus = 20,
+    this.badge,
     this.lines = const [],
     this.afterLines = const [],
     this.team = const [],

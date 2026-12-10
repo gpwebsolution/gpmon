@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Gera a trilha e os efeitos sonoros originais do GPMON (WAV, stdlib apenas).
+"""Gera a trilha e os efeitos sonoros originais do GPMON (OGG/Vorbis).
 
 Chiptune monofônico por trilhas mixadas: melodia (square), harmonia/baixo
 (triangle) e percussão (ruído). Tudo original, sem samples de terceiros.
+A síntese é feita em PCM WAV temporário e convertida para OGG/Vorbis com
+ffmpeg (BGM/ambiência em 16 kHz), reduzindo o pacote de ~7 MB para ~1,5 MB.
 
 Uso: python3 tools/generate_audio.py
-Saída: assets/audio/*.wav
+Saída: assets/audio/*.ogg
 """
 import json
 import math
@@ -13,6 +15,7 @@ import os
 import random
 import shutil
 import struct
+import subprocess
 import wave
 
 SR = 22050
@@ -20,6 +23,10 @@ SFX_SR = 16000
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, '..', 'assets', 'audio')
 os.makedirs(OUT, exist_ok=True)
+
+# Duração (s) de cada asset sintetizado, usada no manifesto.
+DURATIONS = {}
+AUDIO_EXT = '.ogg'
 
 def at_rate(rate, fn):
     """Executa a geração com outra taxa de amostragem (SFX/cries)."""
@@ -210,6 +217,7 @@ def save(name, buf, fade=0.006, bits=16):
         buf[i] *= g
         buf[n - 1 - i] *= g
     path = os.path.join(OUT, name)
+    DURATIONS[name[:-4]] = n / SR
     with wave.open(path, 'w') as w:
         w.setnchannels(1)
         w.setsampwidth(2 if bits == 16 else 1)
@@ -232,7 +240,7 @@ def save_bgm_split(base, buf, intro_seconds=0.8):
     leva de volta ao início), com fade-in curto para evitar clique. O loop é a
     faixa inteira, então a emenda loop→início continua idêntica à original.
     """
-    full = list(buf)
+    full = list(buf)[:int(MAX_BGM_SECONDS * SR)]
     n = int(intro_seconds * SR)
     intro = list(full[-n:]) if len(full) > n else list(full)
     fade = max(1, int(0.03 * SR))
@@ -243,6 +251,25 @@ def save_bgm_split(base, buf, intro_seconds=0.8):
     legacy = os.path.join(OUT, base + '.wav')
     if os.path.exists(legacy):
         os.remove(legacy)
+
+
+def encode_ogg():
+    """Converte os WAV sintetizados em OGG/Vorbis e remove os temporários."""
+    if not shutil.which('ffmpeg'):
+        raise SystemExit('ffmpeg é obrigatório para gerar OGG/Vorbis')
+    wavs = sorted(f for f in os.listdir(OUT) if f.endswith('.wav'))
+    for name in wavs:
+        src = os.path.join(OUT, name)
+        dst = os.path.join(OUT, name[:-4] + AUDIO_EXT)
+        args = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', src]
+        if name.startswith(('bgm_', 'amb_')):
+            args += ['-ar', '16000']
+        args += ['-c:a', 'libvorbis', '-q:a', '0', dst]
+        subprocess.run(args, check=True)
+        os.remove(src)
+    total = sum(os.path.getsize(os.path.join(OUT, f))
+                for f in os.listdir(OUT) if f.endswith(AUDIO_EXT))
+    print(f'OGG/Vorbis: {len(wavs)} arquivos, {total / 1000:.0f} kB')
 
 
 # ------------------------------------------------------------------ músicas
@@ -737,6 +764,25 @@ def jingle_rare():
     return buf
 
 
+def jingle_badge():
+    """Fanfarra de insígnia: arpejo solene com acorde final."""
+    buf = []
+    for i, n in enumerate(['C5', 'G5', 'C6', 'E6', 'G6']):
+        add(buf, tone(freq_from(n), 0.10, 'square', 0.30, 0.24), i * 0.09)
+    add(buf, tone(freq_from('C6'), 0.45, 'tri', 0.5, 0.22), 0.45)
+    add(buf, tone(freq_from('E6'), 0.45, 'square', 0.5, 0.12), 0.45)
+    return buf
+
+
+def jingle_key():
+    """Brilho curto de item-chave."""
+    buf = []
+    for i, n in enumerate(['E6', 'G6', 'B6', 'E7']):
+        add(buf, tone(freq_from(n), 0.07, 'sine', 0.4, 0.20), i * 0.055)
+    add(buf, tone(freq_from('B6'), 0.30, 'tri', 0.5, 0.16), 0.22)
+    return buf
+
+
 # ------------------------------------------------------------- ambiências
 def ambient_noise(dur, vol, seed, rate=0.5):
     """Ruído suave e modulado para vento/água/murmúrio (loop curto)."""
@@ -1102,6 +1148,8 @@ TYPE_FORMS = {
 # Cada estágio evolutivo inclina o pitch e a duração na direção do porte.
 STAGE_PITCH = {0: 1.06, 1: 1.00, 2: 0.94}
 STAGE_LENGTH = {0: 0.92, 1: 1.00, 2: 1.10}
+# Limite de loop das trilhas (mantém o peso total do APK sob controle).
+MAX_BGM_SECONDS = 19.0
 
 
 def cry_form_for(sp):
@@ -1110,24 +1158,28 @@ def cry_form_for(sp):
 
 
 def evolution_stages(species):
-    """Profundidade de cada espécie na própria linha evolutiva (0, 1, 2)."""
+    """Profundidade de cada espécie na própria linha evolutiva (0, 1, 2).
+
+    Evoluções por pedra podem ramificar: um mesmo destino pode ter mais de um
+    pai. O estágio é a maior profundidade entre todos os caminhos (mesma regra
+    do teste de contrato de áudio).
+    """
     parents = {}
     for sp in species:
         for evo in sp.get('evolutions') or []:
             to = evo.get('to')
             if to:
-                parents[to] = sp['id']
-    stages = {}
-    for sp in species:
-        depth = 0
-        cur = sp['id']
-        seen = set()
-        while cur in parents and cur not in seen:
-            seen.add(cur)
-            cur = parents[cur]
-            depth += 1
-        stages[sp['id']] = depth
-    return stages
+                parents.setdefault(to, []).append(sp['id'])
+
+    def depth_of(sid, seen):
+        if sid in seen:
+            return 0
+        ps = parents.get(sid)
+        if not ps:
+            return 0
+        return 1 + max(depth_of(p, seen | {sid}) for p in ps)
+
+    return {sp['id']: depth_of(sp['id'], set()) for sp in species}
 
 
 def cry_for(sp, stage=1):
@@ -1215,6 +1267,7 @@ INTRO_BGM_IDS = {
 JINGLE_IDS = [
     'jingle_levelup', 'jingle_evolution', 'jingle_capture',
     'jingle_defeat', 'jingle_heal', 'jingle_encounter', 'jingle_rare',
+    'jingle_badge', 'jingle_key',
 ]
 
 PRIORITY = {
@@ -1239,51 +1292,59 @@ PRIORITY = {
 
 def write_manifest(cry_ids, cry_meta=None):
     cry_meta = cry_meta or {}
+
+    def meta(asset, kind, rate):
+        return {
+            'asset': asset, 'kind': kind, 'format': 'ogg', 'codec': 'vorbis',
+            'sampleRate': rate, 'channels': 1,
+            'duration': round(DURATIONS.get(asset[:-4], 0.0), 3),
+        }
+
     entries = {}
     for id in BGM_IDS:
         entry = {
-            'asset': id + '.wav', 'kind': 'bgm', 'loop': True,
-            'volume': 1.0, 'priority': 0, 'channel': 'bgm',
-            'format': 'wav', 'sampleRate': SR, 'channels': 1, 'bits': 8,
+            'loop': True, 'volume': 1.0, 'priority': 0, 'channel': 'bgm',
         }
         if id in INTRO_BGM_IDS:
-            entry['asset'] = id + '_loop.wav'
-            entry['intro'] = id + '_intro.wav'
+            entry.update(meta(id + '_loop' + AUDIO_EXT, 'bgm', 16000))
+            entry['intro'] = id + '_intro' + AUDIO_EXT
+            entry['introDuration'] = round(
+                DURATIONS.get(id + '_intro', 0.0), 3)
+        else:
+            entry.update(meta(id + AUDIO_EXT, 'bgm', SFX_SR if id.startswith('amb_') else 16000))
         entries[id] = entry
     for id in JINGLE_IDS:
         entries[id] = {
-            'asset': id + '.wav', 'kind': 'jingle', 'loop': False,
-            'volume': 1.0, 'priority': 70, 'channel': 'jingle',
-            'format': 'wav', 'sampleRate': SR, 'channels': 1, 'bits': 16,
+            **meta(id + AUDIO_EXT, 'jingle', SR),
+            'loop': False, 'volume': 1.0, 'priority': 70,
+            'channel': 'jingle',
         }
     for id in SFX_IDS:
         entries[id] = {
-            'asset': id + '.wav', 'kind': 'sfx', 'loop': False,
-            'volume': 1.0, 'priority': PRIORITY.get(id, 30),
-            'channel': 'sfx',
-            'format': 'wav', 'sampleRate': SFX_SR, 'channels': 1, 'bits': 16,
+            **meta(id + AUDIO_EXT, 'sfx', SFX_SR),
+            'loop': False, 'volume': 1.0,
+            'priority': PRIORITY.get(id, 30), 'channel': 'sfx',
         }
     for id in cry_ids:
         entry = {
-            'asset': id + '.wav', 'kind': 'cry', 'loop': False,
-            'volume': 1.0, 'priority': 90, 'channel': 'cry',
-            'format': 'wav', 'sampleRate': SFX_SR, 'channels': 1, 'bits': 16,
+            **meta(id + AUDIO_EXT, 'cry', SFX_SR),
+            'loop': False, 'volume': 1.0, 'priority': 90,
+            'channel': 'cry',
         }
         entry.update(cry_meta.get(id, {}))
         entries[id] = entry
     path = os.path.join(BASE, '..', 'assets', 'data', 'audio_manifest.json')
     with open(path, 'w', encoding='utf-8') as f:
-        json.dump({'version': 1, 'generatedBy': 'tools/generate_audio.py',
+        json.dump({'version': 2, 'generatedBy': 'tools/generate_audio.py',
                    'entries': entries}, f, ensure_ascii=False, indent=2)
     print('manifesto:', len(entries), 'entradas')
 
 
 def main():
-    for stale in ('bgm_route.wav', 'bgm_route_intro.wav', 'bgm_route_loop.wav',
-                  'bgm_battle.wav'):
-        path = os.path.join(OUT, stale)
-        if os.path.exists(path):
-            os.remove(path)
+    # Todo o diretório é gerado: limpa restos de execuções antigas.
+    for stale in os.listdir(OUT):
+        if stale.endswith(('.wav', '.ogg')):
+            os.remove(os.path.join(OUT, stale))
     for name, fn in [
         ('bgm_title.wav', title),
         ('bgm_world.wav', world),
@@ -1320,6 +1381,8 @@ def main():
         ('jingle_heal.wav', jingle_heal),
         ('jingle_encounter.wav', jingle_encounter),
         ('jingle_rare.wav', jingle_rare),
+        ('jingle_badge.wav', jingle_badge),
+        ('jingle_key.wav', jingle_key),
     ]:
         buf = fn()
         normalize(buf, 0.85)
@@ -1331,12 +1394,8 @@ def main():
     with open(species_path, encoding='utf-8') as f:
         species = json.load(f).get('species', [])
     cry_ids = ['cry_%s' % sp['id'] for sp in species]
+    encode_ogg()
     write_manifest(cry_ids, cry_meta)
-    if shutil.which('ffmpeg'):
-        print('OGG: ffmpeg presente, mas audioplayers/Windows não garante '
-              'OGG (Media Foundation); mantendo WAV (não aplicável).')
-    else:
-        print('OGG: ffmpeg ausente; mantendo WAV (não aplicável).')
     print('Áudio gerado em', os.path.abspath(OUT))
 
 

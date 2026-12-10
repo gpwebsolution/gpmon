@@ -1,0 +1,30 @@
+{
+  "id": "npc_route6a",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route6a",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Meus experimentos são perigosos!",
+            "Não se aproxime impunemente!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route6a"
+        }
+      ]
+    }
+  ]
+}

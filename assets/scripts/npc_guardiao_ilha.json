@@ -1,0 +1,31 @@
+{
+  "id": "npc_guardiao_ilha",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:guardiao_ilha",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você é digno da ilha.",
+            "O caminho ao norte está livre."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Sou o Guardião da Ilha.",
+            "Somente os verdadeiros mestres passam por mim!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "guardiao_ilha"
+        }
+      ]
+    }
+  ]
+}

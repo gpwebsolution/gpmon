@@ -1,7 +1,7 @@
 /// Manifesto de áudio: liga ids estáveis (`bgm_battle_wild`, `sfx_hit_super`)
-/// aos arquivos WAV, tipo, loop, volume e prioridade de canal.
+/// aos arquivos OGG/Vorbis, tipo, loop, volume e prioridade de canal.
 ///
-/// O manifesto é gerado por `tools/generate_audio.py` junto com os WAVs, de
+/// O manifesto é gerado por `tools/generate_audio.py` junto com os OGGs, de
 /// modo que nomes/coordenadas de áudio nunca ficam espalhados pelo Dart.
 library;
 
@@ -46,7 +46,7 @@ class AudioEntry {
   final String channel;
 
   factory AudioEntry.fromJson(String id, Map<String, dynamic> json) {
-    final asset = (json['asset'] as String?) ?? '$id.wav';
+    final asset = (json['asset'] as String?) ?? '$id.ogg';
     return AudioEntry(
       id: id,
       asset: asset,
@@ -89,14 +89,12 @@ class AudioManifest {
 
   AudioEntry? byId(String id) => entries[normalizeId(id)];
 
-  /// Aceita `sfx_hit.wav`, `audio/sfx_hit` ou `sfx_hit`.
+  /// Aceita `sfx_hit.ogg`, `sfx_hit.wav`, `audio/sfx_hit` ou `sfx_hit`.
   static String normalizeId(String raw) {
     var s = raw.trim();
     final slash = s.lastIndexOf(RegExp(r'[/\\]'));
     if (slash >= 0) s = s.substring(slash + 1);
-    if (s.toLowerCase().endsWith('.wav')) {
-      s = s.substring(0, s.length - 4);
-    }
-    return s;
+    return s.replaceFirst(
+        RegExp(r'\.(wav|ogg|mp3|m4a|aac)$', caseSensitive: false), '');
   }
 }

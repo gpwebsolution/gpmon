@@ -1,14 +1,16 @@
 # GPMON — build, sideload e Play Store
 
 Guia curto para gerar e distribuir o Android. A versão canônica fica em
-`pubspec.yaml` (`version: X.Y.Z+build`) e o histórico em `CHANGELOG.md`.
+`pubspec.yaml` (`version: X.Y.Z+build`, hoje **1.1.0+2**) e o histórico em
+`CHANGELOG.md`.
 
 ## Pré-requisitos
 
 - Flutter estável e Android SDK (`platform-tools`, `build-tools`).
-- JDK completo. Com Android Studio:
+- JDK 17 completo. Com Android Studio:
   `export JAVA_HOME=/snap/android-studio/current/jbr`
-  (ou ajuste para o `jbr` da sua instalação).
+  (ou ajuste para o `jbr` da sua instalação). Sem Android Studio, instale o
+  Temurin 17 em `~/.jdks/` e exporte `JAVA_HOME=~/.jdks/jdk-17.*`.
 - Keystore de release + `android/key.properties` (ambos ignorados pelo git).
   Veja a seção **Assinatura do APK de release** no `README.md`.
 
@@ -19,15 +21,32 @@ export JAVA_HOME=/snap/android-studio/current/jbr
 
 flutter build apk --debug
 flutter build apk --release
+flutter build apk --release --split-per-abi \
+  --obfuscate --split-debug-info=build/symbols
 flutter build appbundle --release
 ```
+
+O release por ABI usa `packaging.jniLibs.useLegacyPackaging = true` em
+`android/app/build.gradle.kts`: as bibliotecas nativas vão comprimidas dentro
+do APK e são extraídas na instalação, reduzindo muito o arquivo. Medido em
+2026-12 (Flutter 3.47, `--split-per-abi`, versão 1.1.0+2):
+
+| APK | Tamanho |
+|---|---|
+| `app-armeabi-v7a-release.apk` | 9,7 MB |
+| `app-arm64-v8a-release.apk` | 10,3 MB |
+| `app-x86_64-release.apk` | 10,5 MB |
+
+O `--split-per-abi` soma `1000 × ABI` ao `versionCode`: armeabi-v7a=1002,
+arm64-v8a=2002 e x86_64=3002. O AAB usa o `versionCode` puro (`2`).
 
 Saídas:
 
 | Artefato | Caminho |
 |---|---|
 | APK debug | `build/app/outputs/flutter-apk/app-debug.apk` |
-| APK release (sideload) | `build/app/outputs/flutter-apk/app-release.apk` |
+| APK release (universal) | `build/app/outputs/flutter-apk/app-release.apk` |
+| APK release por ABI | `build/app/outputs/flutter-apk/app-<abi>-release.apk` |
 | AAB (Play Store) | `build/app/outputs/bundle/release/app-release.aab` |
 
 O AAB **não** é instalável direto no aparelho; para testar o pacote da loja use
@@ -35,14 +54,24 @@ o Play Console (teste interno) ou gere APKs com `bundletool`.
 
 ## Splash, ícones e orientação
 
+- Marca **GPMON**: logotipo GPMON + gema hexagonal com estrela (sem
+  esfera/botão de marca registrada), gerada por `tools/generate_brand.py` em
+  `assets/images/logo.png`, `assets/brand/` e `assets/store/`.
 - Ícone adaptativo normal, redondo e camada `monochrome` (Android 13+) em cinco
-  densidades; XMLs em `mipmap-anydpi-v26/` e `mipmap-anydpi-v33/`.
+  densidades; XMLs em `mipmap-anydpi-v26/` e `mipmap-anydpi-v33/`. O emblema do
+  foreground (gema + palavra GPMON) fica dentro da zona segura de 66dp, então a
+  máscara do launcher não corta partes da arte.
 - Splash dedicado em `drawable-<densidade>/splash_logo.png`, centralizado em
   retrato e paisagem, com tema Android 12+ (`values-v31`) usando
   `windowSplashScreenAnimatedIcon`.
 - O app **não trava a orientação**: o manifest não define
   `android:screenOrientation` e o activity trata mudanças de `orientation` e
   `screenSize`. Retrato e paisagem usam o mesmo layout lógico 160x144 escalado.
+- **Backup desligado por decisão (F35-T4):** `android:allowBackup="false"`,
+  `android:fullBackupContent="false"` e
+  `res/xml/data_extraction_rules.xml` excluem saves/prefs de backup em nuvem e
+  de transferência entre aparelhos. Saves ficam locais; restauração manual não
+  é suportada nesta versão.
 - `test/android_assets_test.dart` valida esses arquivos e impede regressões.
 ## Verificação
 
@@ -59,8 +88,23 @@ $ANDROID_HOME/build-tools/<versão>/apksigner verify --print-certs \
 jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab
 ```
 
-Resultado esperado para o release: `versionCode` igual ao `+build` do
-`pubspec.yaml` e certificado `CN=GPMON, O=GP Web Solution`.
+Resultado esperado para o release: `versionName=1.1.0`, `versionCode=2` (ou
+`1002/2002/3002` nos APKs por ABI) e certificado
+`CN=GPMON, O=GP Web Solution`. O `jarsigner` termina com `jar verified.`
+(avisos de cadeia PKIX são esperados por ser um keystore autoassinado).
+
+## Material de loja
+
+Tudo em `assets/store/` (ver `assets/store/README.md`):
+
+- `icon_512.png` e `feature_1024x500.png`.
+- `screenshots/01_titulo.png` … `04_ginasio.png` (1080×1920).
+- `descricao_pt-BR.txt` / `descricao_en-US.txt`.
+- `privacidade_pt-BR.md` / `privacidade_en-US.md` (troque o e-mail de suporte).
+- `classificacao.md` (respostas IARC/ClassInd).
+
+Regenere ícone/logo com `python3 tools/generate_brand.py` e as capturas com
+`python3 tools/generate_store.py` (usa os goldens reais de `test/goldens/`).
 
 ## Sideload (APK)
 
@@ -111,10 +155,13 @@ adb shell pm install -r /data/local/tmp/gpmon.apk
 
 ## Checklist rápido de release
 
-- [ ] `flutter analyze` limpo e `flutter test` verde.
+- [ ] `flutter analyze` limpo, `flutter test` verde e
+      `dart run tools/check_coverage.dart` dentro do mínimo.
 - [ ] `CHANGELOG.md` atualizado e `+build` incrementado.
 - [ ] APK release assinado com o keystore de release.
 - [ ] AAB assinado e testado via faixa interna.
-- [ ] Splash e ícones conferidos em Android 12+ e anteriores.
+- [ ] Splash e ícones conferidos em Android 12+ e anteriores (marca GPMON).
 - [ ] Rotação retrato/paisagem testada sem overflow nem reinício do app.
 - [ ] Sideload validado em aparelho real (MIUI se aplicável).
+- [ ] Material de `assets/store/` revisado (textos, privacidade, classificação,
+      capturas) e e-mail de suporte preenchido.

@@ -609,6 +609,216 @@
         "kind": "berryStatus",
         "status": "burn"
       }
+    },
+    {
+      "id": "moon_stone",
+      "name": "Pedra da Lua",
+      "desc": "Evolui certas criaturas (pedra da lua).",
+      "category": "stone",
+      "pocket": "items",
+      "price": 2100,
+      "effect": {
+        "kind": "evolve",
+        "method": "stone"
+      }
+    },
+    {
+      "id": "thunder_stone",
+      "name": "Pedra do Trovão",
+      "desc": "Evolui certas criaturas (pedra do trovão).",
+      "category": "stone",
+      "pocket": "items",
+      "price": 2100,
+      "effect": {
+        "kind": "evolve",
+        "method": "stone"
+      }
+    },
+    {
+      "id": "sun_stone",
+      "name": "Pedra do Sol",
+      "desc": "Evolui certas criaturas (pedra do sol).",
+      "category": "stone",
+      "pocket": "items",
+      "price": 2100,
+      "effect": {
+        "kind": "evolve",
+        "method": "stone"
+      }
+    },
+    {
+      "id": "lum_berry",
+      "name": "Baga Lum",
+      "desc": "Cura qualquer condição de status.",
+      "category": "berry",
+      "pocket": "items",
+      "price": 300,
+      "effect": {
+        "kind": "berryStatus",
+        "status": "any"
+      }
+    },
+    {
+      "id": "carta_marinha",
+      "name": "Carta Marinha",
+      "desc": "Carta antiga que revela uma rota secreta.",
+      "category": "key",
+      "pocket": "key",
+      "price": 0,
+      "effect": {}
+    },
+    {
+      "id": "concha_prata",
+      "name": "Concha Prata",
+      "desc": "Concha rara encontrada na praia.",
+      "category": "key",
+      "pocket": "key",
+      "price": 0,
+      "effect": {}
+    },
+    {
+      "id": "amuleto_liga",
+      "name": "Amuleto da Liga",
+      "desc": "Prova de que você venceu os guardiões.",
+      "category": "key",
+      "pocket": "key",
+      "price": 0,
+      "effect": {}
+    },
+    {
+      "id": "item_tm12",
+      "name": "TM12 Jato Flamejante",
+      "desc": "Ensina o golpe jato_flamejante a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm12"
+      }
+    },
+    {
+      "id": "item_tm13",
+      "name": "TM13 Hidro Jato",
+      "desc": "Ensina o golpe hidro_jato a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm13"
+      }
+    },
+    {
+      "id": "item_tm14",
+      "name": "TM14 Raio Solar",
+      "desc": "Ensina o golpe raio_solar a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm14"
+      }
+    },
+    {
+      "id": "item_tm15",
+      "name": "TM15 Choque Trovao",
+      "desc": "Ensina o golpe choque_trovao a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm15"
+      }
+    },
+    {
+      "id": "item_tm16",
+      "name": "TM16 Psicoataque",
+      "desc": "Ensina o golpe psicoataque a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm16"
+      }
+    },
+    {
+      "id": "item_tm17",
+      "name": "TM17 Jato Gelado",
+      "desc": "Ensina o golpe jato_gelado a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm17"
+      }
+    },
+    {
+      "id": "item_tm18",
+      "name": "TM18 Bola Sombria",
+      "desc": "Ensina o golpe bola_sombria a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm18"
+      }
+    },
+    {
+      "id": "item_tm19",
+      "name": "TM19 Deslizamento",
+      "desc": "Ensina o golpe deslizamento a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm19"
+      }
+    },
+    {
+      "id": "item_tm20",
+      "name": "TM20 Asa Ataque",
+      "desc": "Ensina o golpe asa_ataque a uma criatura.",
+      "category": "tm",
+      "pocket": "tms",
+      "price": 3000,
+      "effect": {
+        "kind": "teach",
+        "tm": "tm20"
+      }
+    },
+    {
+      "id": "escama_azul",
+      "name": "Escama Azul",
+      "desc": "Escama reluzente de uma criatura aquática rara.",
+      "category": "key",
+      "pocket": "key",
+      "price": 0,
+      "effect": {}
+    },
+    {
+      "id": "pluma_fenix",
+      "name": "Pluma de Fênix",
+      "desc": "Pluma quente que nunca esfria.",
+      "category": "key",
+      "pocket": "key",
+      "price": 0,
+      "effect": {}
+    },
+    {
+      "id": "cristal_mar",
+      "name": "Cristal do Mar",
+      "desc": "Cristal luminoso formado no fundo do mar.",
+      "category": "key",
+      "pocket": "key",
+      "price": 0,
+      "effect": {}
     }
   ]
 }

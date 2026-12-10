@@ -1,0 +1,30 @@
+{
+  "id": "npc_route8b",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:route8b",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você venceu! A ilha é sua agora."
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "O gelo não me assusta!",
+            "Sinta o frio da derrota!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "route8b"
+        }
+      ]
+    }
+  ]
+}

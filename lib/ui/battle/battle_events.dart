@@ -24,7 +24,7 @@ extension _BattleEvents on _BattleOverlayState {
       _setState(() {
         _phase = _Phase.forced;
         _cursor = max(0, first);
-        _text = Data.string(
+        _text.value = Data.string(
           'battle_choose_next',
           'Escolha a próxima criatura.',
         );
@@ -34,7 +34,7 @@ extension _BattleEvents on _BattleOverlayState {
     _setState(() {
       _phase = _Phase.main;
       _cursor = 0;
-      _text = Data.format(
+      _text.value = Data.format(
         'battle_what_do',
         {'name': b.player.name},
         'O que ${b.player.name} vai fazer?',

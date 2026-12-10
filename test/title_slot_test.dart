@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/controller.dart';
 import 'package:gpmon/game/input.dart';
 import 'package:gpmon/game/models.dart';
+import 'package:gpmon/game/save_storage.dart';
 import 'package:gpmon/ui/title_screen.dart';
 
 void main() {
@@ -41,6 +42,45 @@ void main() {
     await tester.pump();
 
     expect(find.text('A CARREGA   B VOLTA'), findsNothing);
+    ctrl.input.reset();
+  });
+
+  testWidgets('APAGAR SAVE exige confirmação dupla e remove o slot',
+      (tester) async {
+    final previous = SaveService.storage;
+    SaveService.storage = MemorySaveStorage();
+    addTearDown(() => SaveService.storage = previous);
+    final ctrl = GameController();
+    addTearDown(ctrl.dispose);
+    await ctrl.saveGame();
+    await ctrl.refreshSaves();
+    expect(ctrl.hasSave, isTrue);
+
+    await tester.pumpWidget(MaterialApp(home: TitleScreen(ctrl: ctrl)));
+
+    for (var i = 0; i < 3; i++) {
+      ctrl.input.down(Btn.down);
+    }
+    ctrl.input.down(Btn.a);
+    await tester.pump();
+    expect(find.text('A APAGA   B VOLTA'), findsOneWidget);
+
+    ctrl.input.down(Btn.a);
+    await tester.pump();
+    expect(find.text('APAGAR O SAVE DESTE SLOT?'), findsOneWidget);
+
+    ctrl.input.down(Btn.down);
+    ctrl.input.down(Btn.a);
+    await tester.pump();
+    expect(find.text('TEM CERTEZA? NÃO PODE DESFAZER.'), findsOneWidget);
+
+    await tester.runAsync(() async {
+      ctrl.input.down(Btn.a);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    await tester.pump();
+    expect(ctrl.hasSave, isFalse);
+    expect(find.text('A APAGA   B VOLTA'), findsNothing);
     ctrl.input.reset();
   });
 }

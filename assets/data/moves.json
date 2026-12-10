@@ -1365,6 +1365,738 @@
         }
       ],
       "anim": "status"
+    },
+    {
+      "id": "arranhao",
+      "name": "Arranhão",
+      "type": "normal",
+      "category": "physical",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "rajada_areia",
+      "name": "Rajada de Areia",
+      "type": "ground",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "accuracy",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "chifre",
+      "name": "Chifre",
+      "type": "normal",
+      "category": "physical",
+      "power": 65,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "chute_duplo",
+      "name": "Chute Duplo",
+      "type": "fighting",
+      "category": "physical",
+      "power": 30,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "mosquete",
+      "name": "Mosquete",
+      "type": "bug",
+      "category": "physical",
+      "power": 25,
+      "accuracy": 95,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "anim": "bug"
+    },
+    {
+      "id": "presa_venenosa",
+      "name": "Presa Venenosa",
+      "type": "poison",
+      "category": "physical",
+      "power": 50,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 30
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "roda_fogo",
+      "name": "Roda de Fogo",
+      "type": "fire",
+      "category": "physical",
+      "power": 60,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "burn",
+          "chance": 10
+        }
+      ],
+      "anim": "fire"
+    },
+    {
+      "id": "onda_choque",
+      "name": "Onda de Choque",
+      "type": "electric",
+      "category": "status",
+      "power": 0,
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 100
+        }
+      ],
+      "anim": "electric"
+    },
+    {
+      "id": "po_sonifero",
+      "name": "Pó Sonífero",
+      "type": "grass",
+      "category": "status",
+      "power": 0,
+      "accuracy": 75,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "sleep",
+          "chance": 100
+        }
+      ],
+      "anim": "grass"
+    },
+    {
+      "id": "esporo",
+      "name": "Esporo",
+      "type": "grass",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "sleep",
+          "chance": 100
+        }
+      ],
+      "anim": "grass"
+    },
+    {
+      "id": "bomba_lodo",
+      "name": "Bomba de Lodo",
+      "type": "poison",
+      "category": "special",
+      "power": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 30
+        }
+      ],
+      "anim": "poison"
+    },
+    {
+      "id": "bolha",
+      "name": "Bolha",
+      "type": "water",
+      "category": "special",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "speed",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "water"
+    },
+    {
+      "id": "raio_bolha",
+      "name": "Raio de Bolha",
+      "type": "water",
+      "category": "special",
+      "power": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [],
+      "anim": "water"
+    },
+    {
+      "id": "raio_aurora",
+      "name": "Raio Aurora",
+      "type": "ice",
+      "category": "special",
+      "power": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [],
+      "anim": "ice"
+    },
+    {
+      "id": "raio_confuso",
+      "name": "Raio Confuso",
+      "type": "ghost",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "confuse",
+          "chance": 100
+        }
+      ],
+      "anim": "ghost"
+    },
+    {
+      "id": "garra_sombria",
+      "name": "Garra Sombria",
+      "type": "ghost",
+      "category": "physical",
+      "power": 70,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "bola_sombria",
+      "name": "Bola Sombria",
+      "type": "ghost",
+      "category": "special",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "special",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "ghost"
+    },
+    {
+      "id": "garra_metalica",
+      "name": "Garra Metálica",
+      "type": "normal",
+      "category": "physical",
+      "power": 50,
+      "accuracy": 95,
+      "pp": 35,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": 1,
+          "target": "self"
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "asa_ataque",
+      "name": "Asa de Ataque",
+      "type": "flying",
+      "category": "physical",
+      "power": 60,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "mergulho",
+      "name": "Mergulho",
+      "type": "water",
+      "category": "physical",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "arremesso_pedra",
+      "name": "Arremesso de Pedra",
+      "type": "rock",
+      "category": "physical",
+      "power": 50,
+      "accuracy": 90,
+      "pp": 15,
+      "priority": 0,
+      "effects": [],
+      "anim": "rock"
+    },
+    {
+      "id": "deslizamento",
+      "name": "Deslizamento",
+      "type": "rock",
+      "category": "physical",
+      "power": 75,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "effects": [],
+      "anim": "rock"
+    },
+    {
+      "id": "jato_agua",
+      "name": "Jato de Água",
+      "type": "water",
+      "category": "special",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "effects": [],
+      "anim": "water"
+    },
+    {
+      "id": "hidro_jato",
+      "name": "Hidrojato",
+      "type": "water",
+      "category": "special",
+      "power": 110,
+      "accuracy": 80,
+      "pp": 5,
+      "priority": 0,
+      "effects": [],
+      "anim": "water"
+    },
+    {
+      "id": "jato_flamejante",
+      "name": "Jato Flamejante",
+      "type": "fire",
+      "category": "special",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "burn",
+          "chance": 10
+        }
+      ],
+      "anim": "fire"
+    },
+    {
+      "id": "explosao_fogo",
+      "name": "Explosão de Fogo",
+      "type": "fire",
+      "category": "special",
+      "power": 110,
+      "accuracy": 85,
+      "pp": 5,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "burn",
+          "chance": 10
+        }
+      ],
+      "anim": "fire"
+    },
+    {
+      "id": "raio_solar",
+      "name": "Raio Solar",
+      "type": "grass",
+      "category": "special",
+      "power": 120,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "effects": [],
+      "anim": "grass"
+    },
+    {
+      "id": "lamina_folha",
+      "name": "Lâmina de Folha",
+      "type": "grass",
+      "category": "physical",
+      "power": 70,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "highCrit"
+        }
+      ],
+      "anim": "grass"
+    },
+    {
+      "id": "choque_trovao",
+      "name": "Choque do Trovão",
+      "type": "electric",
+      "category": "special",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 10
+        }
+      ],
+      "anim": "electric"
+    },
+    {
+      "id": "trovoada",
+      "name": "Trovoada",
+      "type": "electric",
+      "category": "special",
+      "power": 110,
+      "accuracy": 70,
+      "pp": 10,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 30
+        }
+      ],
+      "anim": "electric"
+    },
+    {
+      "id": "psicoataque",
+      "name": "Psicoataque",
+      "type": "psychic",
+      "category": "special",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "special",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "psychic"
+    },
+    {
+      "id": "raio_psiquico",
+      "name": "Raio Psíquico",
+      "type": "psychic",
+      "category": "special",
+      "power": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "confuse",
+          "chance": 10
+        }
+      ],
+      "anim": "psychic"
+    },
+    {
+      "id": "jato_gelado",
+      "name": "Jato Gelado",
+      "type": "ice",
+      "category": "special",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "freeze",
+          "chance": 10
+        }
+      ],
+      "anim": "ice"
+    },
+    {
+      "id": "soco_fogo",
+      "name": "Soco de Fogo",
+      "type": "fire",
+      "category": "physical",
+      "power": 75,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "burn",
+          "chance": 10
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "soco_gelo",
+      "name": "Soco de Gelo",
+      "type": "ice",
+      "category": "physical",
+      "power": 75,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "freeze",
+          "chance": 10
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "soco_trovao",
+      "name": "Soco do Trovão",
+      "type": "electric",
+      "category": "physical",
+      "power": 75,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 10
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "rasteira",
+      "name": "Rasteira",
+      "type": "fighting",
+      "category": "physical",
+      "power": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "voadora",
+      "name": "Voadora",
+      "type": "flying",
+      "category": "physical",
+      "power": 100,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "corte_cruzado",
+      "name": "Corte Cruzado",
+      "type": "fighting",
+      "category": "physical",
+      "power": 100,
+      "accuracy": 80,
+      "pp": 5,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "highCrit"
+        }
+      ],
+      "anim": "contact"
+    },
+    {
+      "id": "meteoro",
+      "name": "Meteoro",
+      "type": "normal",
+      "category": "special",
+      "power": 60,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [],
+      "anim": "normal"
+    },
+    {
+      "id": "garra_dragao",
+      "name": "Garra do Dragão",
+      "type": "dragon",
+      "category": "physical",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "effects": [],
+      "anim": "contact"
+    },
+    {
+      "id": "rugido",
+      "name": "Rugido",
+      "type": "normal",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": -1,
+          "target": "target"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "fortificar",
+      "name": "Fortificar",
+      "type": "rock",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": 1,
+          "target": "self"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "meditar",
+      "name": "Meditar",
+      "type": "fighting",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": 1,
+          "target": "self"
+        }
+      ],
+      "anim": "status"
+    },
+    {
+      "id": "vento_negro",
+      "name": "Vento Negro",
+      "type": "ghost",
+      "category": "special",
+      "power": 60,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "highCrit"
+        }
+      ],
+      "anim": "ghost"
+    },
+    {
+      "id": "bote",
+      "name": "Bote",
+      "type": "water",
+      "category": "physical",
+      "power": 60,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 30
+        }
+      ],
+      "anim": "contact"
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "id": "sign_postgame",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "ILHA PÓS-LIGA",
+        "A oeste, a Rota 11. A leste, a Rota 4.",
+        "A caverna ao sul leva de volta ao continente."
+      ]
+    }
+  ]
+}

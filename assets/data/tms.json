@@ -78,6 +78,51 @@
       "move": "flash",
       "item": "item_hm04",
       "hm": true
+    },
+    {
+      "id": "tm12",
+      "move": "jato_flamejante",
+      "item": "item_tm12"
+    },
+    {
+      "id": "tm13",
+      "move": "hidro_jato",
+      "item": "item_tm13"
+    },
+    {
+      "id": "tm14",
+      "move": "raio_solar",
+      "item": "item_tm14"
+    },
+    {
+      "id": "tm15",
+      "move": "choque_trovao",
+      "item": "item_tm15"
+    },
+    {
+      "id": "tm16",
+      "move": "psicoataque",
+      "item": "item_tm16"
+    },
+    {
+      "id": "tm17",
+      "move": "jato_gelado",
+      "item": "item_tm17"
+    },
+    {
+      "id": "tm18",
+      "move": "bola_sombria",
+      "item": "item_tm18"
+    },
+    {
+      "id": "tm19",
+      "move": "deslizamento",
+      "item": "item_tm19"
+    },
+    {
+      "id": "tm20",
+      "move": "asa_ataque",
+      "item": "item_tm20"
     }
   ]
 }

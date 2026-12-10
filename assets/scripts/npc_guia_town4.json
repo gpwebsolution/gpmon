@@ -1,0 +1,11 @@
+{
+  "id": "npc_guia_town4",
+  "commands": [
+    {
+      "cmd": "text",
+      "text": [
+        "O Ginásio Trovão fica ao norte. O líder usa criaturas elétricas."
+      ]
+    }
+  ]
+}

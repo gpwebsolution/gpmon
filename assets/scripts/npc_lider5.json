@@ -1,0 +1,65 @@
+{
+  "id": "npc_lider5",
+  "commands": [
+    {
+      "cmd": "ifFlag",
+      "flag": "beat:lider5",
+      "then": [
+        {
+          "cmd": "text",
+          "text": [
+            "Você resistiu ao veneno.",
+            "Receba a Insígnia Veneno."
+          ]
+        },
+        {
+          "cmd": "choice",
+          "text": [
+            "Vinho aceita uma revanche?"
+          ],
+          "options": [
+            {
+              "label": "SIM",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Preparei uma toxina ainda mais rara. Vamos ver?"
+                  ]
+                },
+                {
+                  "cmd": "battle",
+                  "trainer": "rev_lider5"
+                }
+              ]
+            },
+            {
+              "label": "NÃO",
+              "commands": [
+                {
+                  "cmd": "text",
+                  "text": [
+                    "Volte quando quiser treinar comigo."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "cmd": "text",
+          "text": [
+            "Eu sou Vinho, líder deste ginásio!",
+            "Mostre a força da sua equipe!"
+          ]
+        },
+        {
+          "cmd": "battle",
+          "trainer": "lider5"
+        }
+      ]
+    }
+  ]
+}
