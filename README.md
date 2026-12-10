@@ -10,13 +10,12 @@ art original gerado por script.
 - Marca **GPMON**: logo oficial fornecida pelo autor em
   `assets/brand/gpmon.png` (letras amarelas, contorno azul, esfera
   vermelha/branca e energia azul). O logo do jogo fica em
-  `assets/images/logo.png`, o ícone em `assets/brand/icon.png` e o material de
-  loja em `assets/store/`. Os derivados são gerados por
-  `tools/generate_brand.py` com redimensionamento LANCZOS, preservando a
-  proporção e a transparência.
+  `assets/images/logo.png` e o ícone em `assets/brand/icon.png`. Os derivados
+  são gerados por `tools/generate_brand.py` com redimensionamento LANCZOS,
+  preservando a proporção e a transparência.
 - Fonte pixel: **Pixelify Sans** (`assets/fonts/`, licença SIL OFL).
 - Android: `applicationId` **com.gpwebsolution.gpmon**, ícone adaptativo e
-  splash em `android/`; capturas e textos de loja em `assets/store/`.
+  splash em `android/`.
 
 ## Pré-requisitos
 
@@ -47,10 +46,10 @@ flutter build linux --release
 flutter build windows --release
 ```
 
-Os APKs por ABI ficam em ~10 MB (nativas comprimidas no pacote); detalhes em
+Os APKs por ABI ficam em ~12 MB (nativas comprimidas no pacote); detalhes em
 [`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md).
 
-Assinatura, sideload (incluindo MIUI/Xiaomi) e Play Store ficam em
+Assinatura e sideload (incluindo MIUI/Xiaomi) ficam em
 [`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md). A versão canônica está em
 `pubspec.yaml` (`version: X.Y.Z+build`); `test/version_test.dart` mantém
 `pubspec.yaml`, `CHANGELOG.md` e o Gradle sincronizados.
@@ -96,11 +95,11 @@ lib/game/   data.dart (tipos/golpes/espécies) · models.dart (criaturas/save)
             world_game.dart (Flame) · audio.dart + audio/
 lib/ui/     overlays Flutter (title, new_game_intro, dialog, battle, pause, PC,
             ending, touch_controls) · ui/fx/ (atlas, FrameClock, Timeline, FX)
-tools/      generate_assets.py · generate_brand.py · generate_store.py
+tools/      generate_assets.py · generate_brand.py
             generate_battle_fx.py · generate_audio.py · build_maps.py ·
             check_coverage.dart · setup_platforms.sh/.ps1
-assets/     images/ · audio/ · data/ · maps/ · scripts/ · fonts/ · store/
-test/       suíte unitária e de widgets (612 testes)
+assets/     images/ · audio/ · data/ · maps/ · scripts/ · fonts/
+test/       suíte unitária e de widgets (619 testes)
 ```
 
 ## Regenerar assets
@@ -109,7 +108,6 @@ test/       suíte unitária e de widgets (612 testes)
 python3 tools/build_maps.py
 python3 tools/generate_assets.py     # requer Pillow
 python3 tools/generate_brand.py      # logo, ícone, splash e esferas
-python3 tools/generate_store.py      # capturas de loja a partir dos goldens
 python3 tools/generate_battle_fx.py
 python3 tools/generate_audio.py
 ```

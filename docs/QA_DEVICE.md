@@ -6,7 +6,7 @@ Marque cada item em pelo menos um aparelho real antes de publicar.
 
 - Aparelho/modelo: ______________________  Android: __________
 - Versão do app (`versionName+versionCode`): ______________________
-- Origem do build (APK por ABI / AAB faixa interna): ______________________
+- Origem do build (APK por ABI): ______________________
 
 ## Telas e layout
 

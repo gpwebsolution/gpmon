@@ -23,6 +23,9 @@ o `versionName` e o número após `+` vira o `versionCode` do Android.
 - F38-T2: batalha desenha a plataforma ancorada nos pés de cada criatura, fora
   do fundo; o fundo usa `BoxFit.cover` (não deforma a paisagem em telas
   largas) e as caixas de HP/nível foram reorganizadas.
+- Distribuição: o jogo é **sideload por APK** (uma variante por ABI). Play
+  Store, AAB e material de loja saíram da documentação; `docs/RELEASE_ANDROID.md`
+  cobre apenas build, assinatura e sideload.
 
 ### Técnico
 

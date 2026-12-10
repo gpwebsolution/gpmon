@@ -206,16 +206,14 @@ D1 (registrar em DECISOES): padrão **B** — Ruleset Gen 3 ao lado do Gen 1.
 - [x] V T1 Bump 1.1.0+2 (`pubspec.yaml`, `CHANGELOG.md` com Build `2`;
       `test/version_test.dart` verde).
 - [x] V T2 Marca GPMON oficial (`assets/brand/gpmon.png`); logo, ícone
-      adaptativo/monochrome, splash e material de loja gerados por
-      `tools/generate_brand.py`.
-- [x] V T3 `build apk --release --split-per-abi` (9,7/10,3/10,5 MB) e
-      `appbundle --release`; `apksigner`/`jarsigner` verificados (CN=GPMON,
-      `GP Web Solution`); keystore permanece fora do git.
-- [x] V T4 Material de loja em `assets/store/`: capturas 1080×1920, descrições
-      PT/EN, política de privacidade PT/EN, classificação IARC/ClassInd e
-      `README.md` (`tools/generate_store.py`).
+      adaptativo/monochrome e splash gerados por `tools/generate_brand.py`.
+- [x] V T3 `build apk --release --split-per-abi` (11,7/12,2/12,4 MB);
+      `apksigner` verificado (CN=GPMON, `GP Web Solution`); keystore permanece
+      fora do git.
+- [x] V T4 Distribuição por sideload: AAB/Play Store e material de loja
+      descartados (o jogo não vai à loja).
 - [x] V T5 `docs/RELEASE_ANDROID.md` atualizado (versão 1.1.0+2, tamanhos,
-      versionCode por ABI, marca, material de loja) e sideload/MIUI revisados.
+      versionCode por ABI, marca) e sideload/MIUI revisados.
 - [x] V F37 concluída (T1–T5).
 
 ## F38 — Polimento visual (P1)

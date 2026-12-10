@@ -1,8 +1,9 @@
-# GPMON — build, sideload e Play Store
+# GPMON — build e sideload (Android)
 
-Guia curto para gerar e distribuir o Android. A versão canônica fica em
-`pubspec.yaml` (`version: X.Y.Z+build`, hoje **1.1.0+2**) e o histórico em
-`CHANGELOG.md`.
+Guia curto para gerar e distribuir o Android. A distribuição é feita por
+**APK (sideload)**; o jogo **não vai para a Play Store**, então não geramos AAB.
+A versão canônica fica em `pubspec.yaml` (`version: X.Y.Z+build`, hoje
+**1.1.0+2**) e o histórico em `CHANGELOG.md`.
 
 ## Pré-requisitos
 
@@ -20,44 +21,39 @@ Guia curto para gerar e distribuir o Android. A versão canônica fica em
 export JAVA_HOME=/snap/android-studio/current/jbr
 
 flutter build apk --debug
-flutter build apk --release
 flutter build apk --release --split-per-abi \
   --obfuscate --split-debug-info=build/symbols
-flutter build appbundle --release
 ```
 
 O release por ABI usa `packaging.jniLibs.useLegacyPackaging = true` em
 `android/app/build.gradle.kts`: as bibliotecas nativas vão comprimidas dentro
 do APK e são extraídas na instalação, reduzindo muito o arquivo. Medido em
-2026-12 (Flutter 3.47, `--split-per-abi`, versão 1.1.0+2):
+2026-12 (Flutter 3.47.7, `--split-per-abi`, versão 1.1.0+2):
 
-| APK | Tamanho |
-|---|---|
-| `app-armeabi-v7a-release.apk` | 9,7 MB |
-| `app-arm64-v8a-release.apk` | 10,3 MB |
-| `app-x86_64-release.apk` | 10,5 MB |
+| APK | Tamanho | Uso |
+|---|---|---|
+| `app-armeabi-v7a-release.apk` | 11,7 MB | celulares antigos de 32 bits |
+| `app-arm64-v8a-release.apk` | 12,2 MB | celulares modernos de 64 bits (recomendado) |
+| `app-x86_64-release.apk` | 12,4 MB | emulador Android no PC |
 
-O `--split-per-abi` soma `1000 × ABI` ao `versionCode`: armeabi-v7a=1002,
-arm64-v8a=2002 e x86_64=3002. O AAB usa o `versionCode` puro (`2`).
+O `--split-per-abi` soma um código por ABI ao `versionCode`: armeabi-v7a=1002,
+arm64-v8a=2002 e x86_64=4002. O arquivo `info.txt` em
+`build/app/outputs/flutter-apk/` resume esse mapeamento. Não geramos APK
+universal nem AAB.
 
 Saídas:
 
 | Artefato | Caminho |
 |---|---|
 | APK debug | `build/app/outputs/flutter-apk/app-debug.apk` |
-| APK release (universal) | `build/app/outputs/flutter-apk/app-release.apk` |
 | APK release por ABI | `build/app/outputs/flutter-apk/app-<abi>-release.apk` |
-| AAB (Play Store) | `build/app/outputs/bundle/release/app-release.aab` |
-
-O AAB **não** é instalável direto no aparelho; para testar o pacote da loja use
-o Play Console (teste interno) ou gere APKs com `bundletool`.
 
 ## Splash, ícones e orientação
 
 - Marca **GPMON**: logo oficial fornecida pelo autor em `assets/brand/gpmon.png`
   (letras amarelas, contorno azul, esfera vermelha/branca e energia azul),
-  gerada por `tools/generate_brand.py` em `assets/images/logo.png`,
-  `assets/brand/` e `assets/store/`.
+  gerada por `tools/generate_brand.py` em `assets/images/logo.png` e
+  `assets/brand/`.
 - Ícone adaptativo normal, redondo e camada `monochrome` (Android 13+) em cinco
   densidades; XMLs em `mipmap-anydpi-v26/` e `mipmap-anydpi-v33/`. O emblema do
   foreground (logo GPMON) fica dentro da zona segura de 66dp, então a máscara do
@@ -74,50 +70,35 @@ o Play Console (teste interno) ou gere APKs com `bundletool`.
   de transferência entre aparelhos. Saves ficam locais; restauração manual não
   é suportada nesta versão.
 - `test/android_assets_test.dart` valida esses arquivos e impede regressões.
+
 ## Verificação
 
 ```bash
 # versão e applicationId do APK
 $ANDROID_HOME/build-tools/<versão>/aapt2 dump badging \
-  build/app/outputs/flutter-apk/app-release.apk | head -1
+  build/app/outputs/flutter-apk/app-arm64-v8a-release.apk | head -1
 
 # assinatura do APK
 $ANDROID_HOME/build-tools/<versão>/apksigner verify --print-certs \
-  build/app/outputs/flutter-apk/app-release.apk
-
-# assinatura do AAB
-jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab
+  build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
 
-Resultado esperado para o release: `versionName=1.1.0`, `versionCode=2` (ou
-`1002/2002/3002` nos APKs por ABI) e certificado
-`CN=GPMON, O=GP Web Solution`. O `jarsigner` termina com `jar verified.`
-(avisos de cadeia PKIX são esperados por ser um keystore autoassinado).
-
-## Material de loja
-
-Tudo em `assets/store/` (ver `assets/store/README.md`):
-
-- `icon_512.png` e `feature_1024x500.png`.
-- `screenshots/01_titulo.png` … `04_ginasio.png` (1080×1920).
-- `descricao_pt-BR.txt` / `descricao_en-US.txt`.
-- `privacidade_pt-BR.md` / `privacidade_en-US.md` (troque o e-mail de suporte).
-- `classificacao.md` (respostas IARC/ClassInd).
-
-Regenere ícone/logo com `python3 tools/generate_brand.py` e as capturas com
-`python3 tools/generate_store.py` (usa os goldens reais de `test/goldens/`).
+Resultado esperado para o release: `versionName=1.1.0`, `versionCode`
+`1002/2002/4002` conforme a ABI e certificado
+`CN=GPMON, O=GP Web Solution` (keystore autoassinado).
 
 ## Sideload (APK)
 
 1. No aparelho, permita instalar apps de fontes desconhecidas para o gerenciador
    de arquivos/navegador usado.
-2. Copie o `app-release.apk` e abra-o, **ou** instale por USB:
+2. Escolha o APK da ABI do aparelho (em dúvida, `arm64-v8a`) e copie-o, abra-o
+   **ou** instale por USB:
 
 ```bash
 adb devices
-adb install -r build/app/outputs/flutter-apk/app-release.apk
+adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 # vários aparelhos conectados:
-adb -s <serial> install -r build/app/outputs/flutter-apk/app-release.apk
+adb -s <serial> install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
 
 3. Se aparecer `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, há outro app com o mesmo
@@ -126,7 +107,7 @@ adb -s <serial> install -r build/app/outputs/flutter-apk/app-release.apk
 
 ```bash
 adb uninstall com.gpwebsolution.gpmon
-adb install build/app/outputs/flutter-apk/app-release.apk
+adb install build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
 
 ### MIUI/Xiaomi
@@ -135,34 +116,19 @@ adb install build/app/outputs/flutter-apk/app-release.apk
 - Se o `adb install` falhar com `INSTALL_FAILED_USER_RESTRICTED`, tente:
 
 ```bash
-adb push build/app/outputs/flutter-apk/app-release.apk /data/local/tmp/gpmon.apk
+adb push build/app/outputs/flutter-apk/app-arm64-v8a-release.apk /data/local/tmp/gpmon.apk
 adb shell pm install -r /data/local/tmp/gpmon.apk
 ```
 
 - Em último caso, desative temporariamente a otimização MIUI e repita.
-
-## Play Store (AAB)
-
-1. Crie o app no Play Console com o `applicationId`
-   `com.gpwebsolution.gpmon`.
-2. Ative o **Play App Signing** e guarde o keystore de upload
-   (`android/gpmon-release.jks`) e as senhas em local seguro.
-3. Envie `app-release.aab` em **Teste interno** primeiro e valide instalação,
-   áudio, toque e saves em um aparelho real.
-4. Promova para produção. Cada novo envio precisa de `+build` maior que o
-   anterior no `pubspec.yaml`.
-5. A ficha da loja usa os ícones/splash/arte já gerados; confira também
-   classificação, política de privacidade e screenshots.
 
 ## Checklist rápido de release
 
 - [ ] `flutter analyze` limpo, `flutter test` verde e
       `dart run tools/check_coverage.dart` dentro do mínimo.
 - [ ] `CHANGELOG.md` atualizado e `+build` incrementado.
-- [ ] APK release assinado com o keystore de release.
-- [ ] AAB assinado e testado via faixa interna.
+- [ ] APKs por ABI assinados com o keystore de release
+      (`armeabi-v7a`, `arm64-v8a`, `x86_64`).
 - [ ] Splash e ícones conferidos em Android 12+ e anteriores (marca GPMON).
 - [ ] Rotação retrato/paisagem testada sem overflow nem reinício do app.
 - [ ] Sideload validado em aparelho real (MIUI se aplicável).
-- [ ] Material de `assets/store/` revisado (textos, privacidade, classificação,
-      capturas) e e-mail de suporte preenchido.

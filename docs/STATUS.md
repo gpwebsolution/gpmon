@@ -11,11 +11,11 @@ opcionalmente, F33-T8 (modo 240×160, adiado por D4).
 
 **PARADO EM:** polimento visual F38 concluído (arte individual das espécies,
 plataformas de batalha, `AutoFitText`/`PixelCursor` e goldens de mapas
-regenerados). Release 1.1.0+2 pronto: APKs por ABI em ~10 MB e AAB gerados e
-verificados (`CN=GPMON, O=GP Web Solution`); marca GPMON usa a logo oficial do
-autor; material de loja em `assets/store/`. O que falta é só a
-verificação física do checklist `docs/QA_DEVICE.md` (não automatizável aqui) e a
-decisão sobre a tarefa opcional D4.
+regenerados). Release 1.1.0+2 pronto para **sideload**: APKs por ABI assinados
+(~11,7/12,2/12,4 MB, `CN=GPMON, O=GP Web Solution`); marca GPMON usa a logo
+oficial do autor. O jogo **não vai para a Play Store** (sem AAB). O que falta é
+só a verificação física do checklist `docs/QA_DEVICE.md` (não automatizável
+aqui) e a decisão sobre a tarefa opcional D4.
 
 ## Últimas 5 entregas (mais recentes primeiro)
 
@@ -23,10 +23,9 @@ decisão sobre a tarefa opcional D4.
    e plataformas de batalha por contexto; batalha com fundo `BoxFit.cover` e
    HUD reorganizado; `AutoFitText`/`PixelCursor` em todos os menus; novas
    regressões de bounds e de corte de nomes; goldens de mapas regenerados.
-2. F37-T1–T5: bump 1.1.0+2; marca GPMON oficial (logo/ícone/splash/loja) por
-   `tools/generate_brand.py`; APKs por ABI (9,7/10,3/10,5 MB) e AAB assinados;
-   loja com capturas 1080×1920, descrições PT/EN, privacidade e classificação;
-   `docs/RELEASE_ANDROID.md` atualizado.
+2. F37-T1–T5: bump 1.1.0+2; marca GPMON oficial (logo/ícone/splash) por
+   `tools/generate_brand.py`; APKs por ABI assinados para sideload (sem Play
+   Store/AAB); `docs/RELEASE_ANDROID.md` atualizado.
 3. F36-T5: portão de cobertura `tools/check_coverage.dart` (batalha ≥90%,
    modelos ≥85%, save ≥80%, scripts ≥85%) com testes de todos os comandos do
    `ScriptEngine` e dos três armazenamentos de save.
@@ -45,5 +44,4 @@ decisão sobre a tarefa opcional D4.
 - Não ler arquivos > 400 linhas inteiros; usar `grep -n`/`sed -n`.
 - Decisões D1=B e D3=Gen 3 registradas; D4 (240×160) segue pendente/opcional.
 - Goldens de batalha/mapas em `test/goldens/`; só regenere em Linux.
-- Regenerar marca/loja: `python3 tools/generate_brand.py` e
-  `python3 tools/generate_store.py`.
+- Regenerar marca: `python3 tools/generate_brand.py`.
