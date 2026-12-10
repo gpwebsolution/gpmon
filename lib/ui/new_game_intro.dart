@@ -248,7 +248,7 @@ class _NewGameIntroState extends State<NewGameIntro> {
             _CharPortrait(asset, size: 28),
             const SizedBox(height: 2),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text(selected ? '»' : ' ', style: Gb.text(size: 7)),
+              selected ? const PixelCursor(size: 7) : const SizedBox(width: 7),
               Text(label, style: Gb.text(size: 7)),
             ]),
           ]),
@@ -309,10 +309,8 @@ class _NewGameIntroState extends State<NewGameIntro> {
             ),
             const SizedBox(width: 4),
             Expanded(
-              child: Text(
+              child: AutoFitText(
                 text,
-                maxLines: 1,
-                overflow: TextOverflow.clip,
                 style: Gb.text(size: 10),
               ),
             ),

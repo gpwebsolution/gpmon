@@ -217,3 +217,20 @@ D1 (registrar em DECISOES): padrão **B** — Ruleset Gen 3 ao lado do Gen 1.
 - [x] V T5 `docs/RELEASE_ANDROID.md` atualizado (versão 1.1.0+2, tamanhos,
       versionCode por ABI, marca, material de loja) e sideload/MIUI revisados.
 - [x] V F37 concluída (T1–T5).
+
+## F38 — Polimento visual (P1)
+
+- [x] V T1 Arte individual para todas as espécies (frente/costas), ícones de
+      itens/insígnias e plataformas de batalha por contexto em
+      `tools/generate_assets.py` (`assets/images/battle_platform_*`).
+- [x] V T2 Batalha com plataforma ancorada nos pés da criatura, separada do
+      fundo; fundo em `BoxFit.cover` e caixas de HP/nível reorganizadas
+      (`lib/ui/battle/battle_layout.dart`, `battle_hud.dart`,
+      `battle_viewport.dart`, `battle_scene.dart`).
+- [x] V T3 `AutoFitText` e `PixelCursor` em HUD/menus (batalha, mochila, PC,
+      GPDex, loja, opções, pausa e intro) para nunca cortar nomes nem depender
+      do glifo `»`.
+- [x] V T4 Regressões `test/battle_scene_bounds_test.dart` e
+      `test/name_clipping_test.dart`; goldens de mapas regenerados para a nova
+      arte de itens; 619 testes verdes e `flutter analyze` limpo.
+- [x] V F38 concluída (T1–T4).

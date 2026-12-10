@@ -612,8 +612,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         height: 21,
         color: sel ? Gb.shade : null,
         child: Row(children: [
-          SizedBox(
-              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
           PixelImage(cr.species.frontAsset, size: 19, shiny: cr.shiny),
           const SizedBox(width: 3),
           Expanded(
@@ -621,10 +620,11 @@ class _PauseOverlayState extends State<PauseOverlay> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(creatureLine(cr),
-                      maxLines: 1,
-                      style: Gb.text(
-                          size: 7.5, color: cr.fainted ? Gb.mid : Gb.ink)),
+                  AutoFitText(
+                    creatureLine(cr),
+                    style: Gb.text(size: 7.5),
+                    color: cr.fainted ? Gb.mid : Gb.ink,
+                  ),
                   HpBar(fraction: cr.hp / cr.maxHp, width: 50),
                 ]),
           ),
@@ -695,14 +695,12 @@ class _PauseOverlayState extends State<PauseOverlay> {
         height: 14,
         color: sel ? Gb.shade : null,
         child: Row(children: [
-          SizedBox(
-              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
           PixelImage(item.iconAsset, size: 12),
           const SizedBox(width: 3),
           Expanded(
-            child: Text(
+            child: AutoFitText(
               '${item.name.toUpperCase()}  x${s.itemCount(id)}',
-              maxLines: 1,
               style: Gb.text(size: 7.5),
             ),
           ),
@@ -734,12 +732,10 @@ class _PauseOverlayState extends State<PauseOverlay> {
                 child: Row(children: [
                   SizedBox(
                       width: 7,
-                      child: Text(i == _cursor ? '»' : '',
-                          style: Gb.text(size: 7))),
+                      child: i == _cursor ? const PixelCursor(size: 7) : null),
                   Expanded(
-                    child: Text(
+                    child: AutoFitText(
                       Data.moves[tms[i].move]!.name.toUpperCase(),
-                      maxLines: 1,
                       style: Gb.text(size: 7.5),
                     ),
                   ),
@@ -935,7 +931,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
           Expanded(
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(creatureLine(cr), style: Gb.text(size: 9)),
+              AutoFitText(creatureLine(cr), style: Gb.text(size: 9)),
               HpBar(fraction: cr.hp / cr.maxHp, width: 50),
               Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 7)),
               const SizedBox(height: 2),
@@ -946,16 +942,17 @@ class _PauseOverlayState extends State<PauseOverlay> {
               Text('${Data.string('stat_speed', 'VEL')} ${cr.speed}',
                   style: Gb.text(size: 7.5)),
               if (Data.abilities[cr.species.ability] case final ability?)
-                Text('${Data.string('stat_ability', 'HAB')} ${ability.name}',
-                    maxLines: 1, style: Gb.text(size: 6.5)),
+                AutoFitText(
+                    '${Data.string('stat_ability', 'HAB')} ${ability.name}',
+                    style: Gb.text(size: 6.5)),
               if (Data.items[cr.heldItem] case final held?)
-                Text('${Data.string('held_item', 'SEGURA')} ${held.name}',
-                    maxLines: 1, style: Gb.text(size: 6.5)),
+                AutoFitText(
+                    '${Data.string('held_item', 'SEGURA')} ${held.name}',
+                    style: Gb.text(size: 6.5)),
               const SizedBox(height: 3),
               for (final m in cr.moves)
-                Text('${m.move.name} ${m.pp}/${m.maxPp}',
-                    maxLines: 1,
-                    style: Gb.text(size: 7, color: m.move.type.color)),
+                AutoFitText('${m.move.name} ${m.pp}/${m.maxPp}',
+                    style: Gb.text(size: 7), color: m.move.type.color),
             ]),
           ),
         ]),

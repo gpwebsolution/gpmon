@@ -229,8 +229,11 @@ class _BattleOverlayState extends State<BattleOverlay> {
                     builder: (context, _) => Stack(
                       fit: StackFit.expand,
                       children: [
+                        _platform(layout, enemy: true),
+                        _platform(layout, enemy: false),
                         // inimigo
                         Positioned(
+                            key: const Key('battle-enemy-info'),
                             left: layout.enemyInfoRect.left,
                             top: layout.enemyInfoRect.top,
                             width: layout.enemyInfoRect.width,
@@ -286,6 +289,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
                             ),
                           ),
                         Positioned(
+                            key: const Key('battle-player-info'),
                             left: layout.playerInfoRect.left,
                             top: layout.playerInfoRect.top,
                             width: layout.playerInfoRect.width,

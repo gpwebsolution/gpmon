@@ -44,18 +44,22 @@ class _BattleMenuRow extends StatelessWidget {
           child: Row(children: [
             SizedBox(
               width: 8,
-              child: Text(selected ? '»' : '', style: Gb.text(size: 7)),
+              child: selected
+                  ? const HudCursor(
+                      key: Key('battle-menu-cursor'),
+                      size: 8,
+                    )
+                  : null,
             ),
             Expanded(
-              child: ClipRect(
-                child: LayoutBuilder(
-                  builder: (context, constraints) => Align(
-                    alignment: Alignment.centerLeft,
-                    child: PixelText(
-                      label,
-                      color: enabled ? Gb.ink : Gb.mid,
-                      maxWidth: constraints.maxWidth,
-                    ),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: PixelText(
+                    label,
+                    color: enabled ? Gb.ink : Gb.mid,
                   ),
                 ),
               ),
@@ -227,7 +231,7 @@ extension _BattleMenu on _BattleOverlayState {
         ? b.player.moves[_cursor]
         : null;
     return HudBox(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
       child: switch (_phase) {
         _Phase.main => Column(
             key: const Key('battle-main-menu'),
@@ -350,9 +354,14 @@ extension _BattleMenu on _BattleOverlayState {
             ),
           ]),
         _Phase.forget => Row(children: [
-            Expanded(child: _dialogue(text, cols: 10)),
+            Expanded(
+              child: _dialogue(
+                Data.string('forget_move', 'Esquecer qual golpe?'),
+                cols: 12,
+              ),
+            ),
             SizedBox(
-              width: 86,
+              width: 92,
               child: Column(children: [
                 for (var i = 0; i < b.player.moves.length; i++)
                   _BattleMenuRow(

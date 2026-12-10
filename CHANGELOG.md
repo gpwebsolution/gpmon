@@ -9,7 +9,28 @@ o `versionName` e o número após `+` vira o `versionCode` do Android.
 
 ## [Não lançado]
 
-Sem mudanças desde 1.1.0.
+### Adicionado
+
+- F38-T1: arte individual para todas as espécies (frente/costas), ícones de
+  itens/insígnias e plataformas de batalha por contexto
+  (`assets/images/battle_platform_*`), gerados por `tools/generate_assets.py`.
+- F38-T3: `AutoFitText` (o texto encolhe só o necessário, sem cortar letras) e
+  `PixelCursor` (seta de menu em pixel art, sem depender do glifo `»`) no HUD de
+  batalha, mochila, PC, GPDex, loja, opções, pausa e intro.
+
+### Alterado
+
+- F38-T2: batalha desenha a plataforma ancorada nos pés de cada criatura, fora
+  do fundo; o fundo usa `BoxFit.cover` (não deforma a paisagem em telas
+  largas) e as caixas de HP/nível foram reorganizadas.
+
+### Técnico
+
+- F38-T4: regressões em `test/battle_scene_bounds_test.dart` (moldura, HUD,
+  plataformas e menu dentro da tela em 5 resoluções) e
+  `test/name_clipping_test.dart` (nomes longos sem corte); goldens de mapas
+  regenerados para a nova arte de itens; 619 testes verdes e `flutter analyze`
+  limpo.
 
 ## [1.1.0] - 2026-12-10
 

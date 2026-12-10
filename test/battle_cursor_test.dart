@@ -57,13 +57,13 @@ void main() {
 
     final buildsBefore = BattleOverlay.debugBuilds;
     String selectedLabel() {
-      final cursor = find.text('»');
+      final cursor = find.byKey(const Key('battle-menu-cursor'));
       expect(cursor, findsOneWidget);
       for (final element in find
           .ancestor(of: cursor, matching: find.byType(Semantics))
           .evaluate()) {
         final label = (element.widget as Semantics).properties.label;
-        if (label != null && label.isNotEmpty && label != '»') return label;
+        if (label != null && label.isNotEmpty) return label;
       }
       throw StateError('linha selecionada sem Semantics');
     }

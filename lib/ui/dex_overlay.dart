@@ -150,14 +150,12 @@ class _DexOverlayState extends State<DexOverlay> {
         height: 15,
         color: sel ? Gb.shade : null,
         child: Row(children: [
-          SizedBox(
-              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
           SizedBox(width: 26, child: Text(e.label, style: Gb.text(size: 7.5))),
           Text(mark, style: Gb.text(size: 9, color: color)),
           const SizedBox(width: 4),
           Expanded(
-            child: Text(name,
-                maxLines: 1, style: Gb.text(size: 7.5, color: color)),
+            child: AutoFitText(name, style: Gb.text(size: 7.5), color: color),
           ),
         ]),
       ),
@@ -193,10 +191,12 @@ class _DexOverlayState extends State<DexOverlay> {
                       alignment: Alignment.center,
                       child: Text('?', style: Gb.text(size: 28)),
                     ),
-              Text(sp.name.toUpperCase(),
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  style: Gb.text(size: 8)),
+              AutoFitText(
+                sp.name.toUpperCase(),
+                align: TextAlign.center,
+                alignment: Alignment.center,
+                style: Gb.text(size: 8),
+              ),
             ]),
           ),
           Expanded(
@@ -206,13 +206,12 @@ class _DexOverlayState extends State<DexOverlay> {
                 for (final t in sp.types)
                   Text(t.label, style: Gb.text(size: 7.5, color: t.color)),
                 const SizedBox(height: 2),
-                Text(
+                AutoFitText(
                     Data.format(
                       'dex_category',
                       {'value': sp.category},
                       'Categoria: ${sp.category}',
                     ),
-                    maxLines: 1,
                     style: Gb.text(size: 7)),
                 Text(
                     Data.format(

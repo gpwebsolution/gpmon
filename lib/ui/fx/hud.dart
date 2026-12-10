@@ -260,7 +260,7 @@ class _HudBoxPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final fill = Paint()..color = color ?? Gb.bg;
     canvas.drawRect(Offset.zero & size, fill);
-    if (size.width < 24 || size.height < 24) {
+    if (size.width < 16 || size.height < 16) {
       _draw(canvas, 'hud_box_c', Offset.zero & size);
       return;
     }
@@ -422,11 +422,7 @@ class HudCursor extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = open ? 'hud_cursor_right_open' : 'hud_cursor_right';
     if (FxAtlas.maybe(name) == null) {
-      return SizedBox(
-        width: size,
-        height: size,
-        child: Text('»', style: Gb.text(size: size)),
-      );
+      return PixelCursor(size: size);
     }
     return FxSpriteView(name: name, width: size, height: size);
   }

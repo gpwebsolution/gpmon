@@ -186,6 +186,81 @@ class PixelImage extends StatelessWidget {
   }
 }
 
+/// Texto de uma linha que encolhe só o necessário para nunca ser cortado.
+///
+/// Diferente de `maxLines: 1` + `clip`, o texto inteiro permanece visível:
+/// nomes longos no mesmo espaço são reduzidos em vez de perder letras.
+class AutoFitText extends StatelessWidget {
+  final String text;
+  final TextStyle? style;
+  final TextAlign? align;
+  final Alignment alignment;
+  final Color? color;
+
+  const AutoFitText(
+    this.text, {
+    super.key,
+    this.style,
+    this.align,
+    this.alignment = Alignment.centerLeft,
+    this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: alignment,
+      child: Text(
+        text,
+        maxLines: 1,
+        softWrap: false,
+        textAlign: align,
+        style: (style ?? Gb.text()).copyWith(color: color),
+      ),
+    );
+  }
+}
+
+/// Cursor de menu desenhado em pixel art (seta para a direita).
+///
+/// Evita depender de glifos como `»`, que podem faltar na fonte e virar
+/// quadrados pretos. Também serve de fallback quando o atlas não carregou.
+class PixelCursor extends StatelessWidget {
+  final double size;
+  final Color color;
+  const PixelCursor({super.key, this.size = 8, this.color = Gb.ink});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(painter: _PixelCursorPainter(color)),
+    );
+  }
+}
+
+class _PixelCursorPainter extends CustomPainter {
+  const _PixelCursorPainter(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.shortestSide;
+    final paint = Paint()
+      ..color = color
+      ..isAntiAlias = false;
+    final step = s / 8;
+    canvas.drawRect(Rect.fromLTWH(2 * step, 1 * step, step, 6 * step), paint);
+    canvas.drawRect(Rect.fromLTWH(3 * step, 2 * step, step, 4 * step), paint);
+    canvas.drawRect(Rect.fromLTWH(4 * step, 3 * step, step, 2 * step), paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PixelCursorPainter old) => old.color != color;
+}
+
 /// Linha de lista com cursor ».
 class MenuRow extends StatelessWidget {
   final String label;
@@ -211,14 +286,22 @@ class MenuRow extends StatelessWidget {
         height: height,
         child: Row(children: [
           SizedBox(
-              width: 8,
-              child: Text(selected ? '»' : '', style: Gb.text(size: 7))),
+            width: 8,
+            child: selected ? const PixelCursor(size: 7) : null,
+          ),
           Expanded(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.clip,
-              style: Gb.text(color: enabled ? Gb.ink : Gb.mid),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: Gb.text(color: enabled ? Gb.ink : Gb.mid),
+                ),
+              ),
             ),
           ),
         ]),
@@ -254,14 +337,19 @@ class VolumeRow extends StatelessWidget {
         height: height,
         child: Row(children: [
           SizedBox(
-              width: 8,
-              child: Text(selected ? '»' : '', style: Gb.text(size: 7))),
+            width: 8,
+            child: selected ? const PixelCursor(size: 7) : null,
+          ),
           Expanded(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.clip,
-              style: Gb.text(size: 6.8),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                label,
+                maxLines: 1,
+                softWrap: false,
+                style: Gb.text(size: 6.8),
+              ),
             ),
           ),
           Row(mainAxisSize: MainAxisSize.min, children: [

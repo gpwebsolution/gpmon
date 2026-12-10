@@ -435,15 +435,14 @@ class _PcOverlayState extends State<PcOverlay> {
         height: 16,
         color: sel ? Gb.shade : null,
         child: Row(children: [
-          SizedBox(
-              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
           PixelImage(cr.species.frontAsset, size: 14, shiny: cr.shiny),
           const SizedBox(width: 3),
           Expanded(
-            child: Text(
+            child: AutoFitText(
               '${cr.name.toUpperCase()} Nv${cr.level}',
-              maxLines: 1,
-              style: Gb.text(size: 7.5, color: cr.fainted ? Gb.mid : Gb.ink),
+              style: Gb.text(size: 7.5),
+              color: cr.fainted ? Gb.mid : Gb.ink,
             ),
           ),
           Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 6.5)),

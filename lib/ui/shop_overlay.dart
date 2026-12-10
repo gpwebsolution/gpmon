@@ -302,8 +302,8 @@ class _ShopOverlayState extends State<ShopOverlay> {
   Widget _header() {
     return Row(children: [
       Expanded(
-        child: Text(widget.shop.name.toUpperCase(),
-            maxLines: 1, style: Gb.text(size: 8)),
+        child: AutoFitText(widget.shop.name.toUpperCase(),
+            style: Gb.text(size: 8)),
       ),
       TweenAnimationBuilder<double>(
         key: ValueKey(_flash),
@@ -407,14 +407,12 @@ class _ShopOverlayState extends State<ShopOverlay> {
         height: 15,
         color: sel ? Gb.shade : null,
         child: Row(children: [
-          SizedBox(
-              width: 8, child: Text(sel ? '»' : '', style: Gb.text(size: 7))),
+          SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
           PixelImage(icon, size: 13),
           const SizedBox(width: 3),
           Expanded(
-            child: Text(
+            child: AutoFitText(
               '${item?.name ?? id}  x$count',
-              maxLines: 1,
               style: Gb.text(size: 7.5),
             ),
           ),
@@ -438,8 +436,8 @@ class _ShopOverlayState extends State<ShopOverlay> {
               size: 15),
           const SizedBox(width: 4),
           Expanded(
-            child: Text(item?.name.toUpperCase() ?? id.toUpperCase(),
-                maxLines: 1, style: Gb.text(size: 9)),
+            child: AutoFitText(item?.name.toUpperCase() ?? id.toUpperCase(),
+                style: Gb.text(size: 9)),
           ),
         ]),
         Text(

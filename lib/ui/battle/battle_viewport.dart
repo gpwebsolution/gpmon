@@ -24,6 +24,17 @@ const Map<String, String> _battleBgTallAssets = {
   'gym': 'assets/images/battle_bg_gym_tall.png',
 };
 
+const Map<String, String> _battlePlatformAssets = {
+  'grass': 'assets/images/battle_platform_grass.png',
+  'water': 'assets/images/battle_platform_water.png',
+  'cave': 'assets/images/battle_platform_cave.png',
+  'gym': 'assets/images/battle_platform_gym.png',
+};
+
+/// Plataforma isolada desenhada sob cada criatura, com fallback para grama.
+String battlePlatformAsset(String key) =>
+    _battlePlatformAssets[key] ?? _battlePlatformAssets['grass']!;
+
 /// Caminho do fundo de batalha para um contexto (`grass`, `water`, `cave`,
 /// `gym`), com fallback para grama.
 String battleBgAsset(String key) =>
@@ -117,6 +128,7 @@ class BattleViewport extends StatelessWidget {
     EdgeInsets padding,
   ) {
     final scene = SizedBox(
+      key: const Key('battle-scene'),
       width: layout.width,
       height: layout.height,
       child: Stack(
@@ -174,9 +186,10 @@ class BattleViewport extends StatelessWidget {
     return Positioned.fill(
       child: Image.asset(
         asset,
-        // `cover` evita esticar a arte em telas muito altas; `fill` mantém a
-        // arena alinhada nos casos largos (160×144).
-        fit: tall ? BoxFit.cover : BoxFit.fill,
+        // `cover` preserva a proporção da arte em qualquer tela. Esticar
+        // (`fill`) deformava a paisagem em telas largas/tablet.
+        fit: BoxFit.cover,
+        alignment: Alignment.center,
         filterQuality: FilterQuality.none,
         errorBuilder: (_, __, ___) =>
             ColoredBox(color: tall ? Gb.bg : Gb.shade),

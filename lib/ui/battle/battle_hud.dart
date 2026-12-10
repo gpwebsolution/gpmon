@@ -51,47 +51,57 @@ extension _BattleHud on _BattleOverlayState {
     final statusName = _statusSprite(d.status);
     return RepaintBoundary(
       child: HudBox(
-        padding: const EdgeInsets.fromLTRB(3, 2, 3, 2),
+        padding: const EdgeInsets.fromLTRB(3, 2, 3, 1),
         child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+              // O nome ocupa a linha inteira para nunca ser cortado; o nível
+              // desce para a linha da barra de HP.
               Row(children: [
                 Expanded(
-                  child: PixelText(
-                    d.name.toUpperCase(),
-                    maxWidth: 68,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: PixelText(d.name.toUpperCase()),
                   ),
                 ),
                 if (statusName != null)
                   Padding(
-                    padding: const EdgeInsets.only(right: 2),
+                    padding: const EdgeInsets.only(right: 1),
                     child: FxSpriteView(name: statusName, width: 8, height: 8),
                   ),
-                PixelText(
-                  '${Data.string('stat_level', 'Nv')}${d.level}',
-                ),
               ]),
-              const SizedBox(height: 1),
-              HudBar(
-                  fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp,
-                  width: player ? 64.0 : 60.0,
-                  height: 6),
+              Row(children: [
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: PixelText(
+                        '${Data.string('stat_level', 'Nv')}${d.level}'),
+                  ),
+                ),
+                const SizedBox(width: 2),
+                HudBar(
+                    fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp,
+                    width: 52.0,
+                    height: 6),
+              ]),
               if (player)
                 Row(children: [
-                  PixelText('${d.hp.round()}/${d.maxHp}'),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: PixelText('${d.hp.round()}/${d.maxHp}'),
+                    ),
+                  ),
                   const Spacer(),
                   HudBar(
                       fraction: d.xp / 100,
                       width: 34.0,
                       height: 4.0,
                       exp: true),
-                  const SizedBox(width: 1),
-                  _BlinkSprite(
-                    on: _arrowOn,
-                    onName: 'hud_arrow_down_a',
-                    offName: 'hud_arrow_down_b',
-                  ),
                 ]),
             ]),
       ),

@@ -309,4 +309,25 @@ extension _BattleScene on _BattleOverlayState {
       child: PixelImage(sp.backAsset, size: 64),
     );
   }
+
+  /// Plataforma isolada ancorada nos pés do sprite (não faz parte do fundo).
+  Widget _platform(BattleLayout layout, {required bool enemy}) {
+    final r = layout.platformRect(!enemy);
+    return Positioned(
+      key: Key(enemy ? 'battle-platform-enemy' : 'battle-platform-player'),
+      left: r.left,
+      top: r.top,
+      width: r.width,
+      height: r.height,
+      child: IgnorePointer(
+        child: Image.asset(
+          battlePlatformAsset(b.battleBg),
+          fit: BoxFit.fill,
+          filterQuality: FilterQuality.none,
+          isAntiAlias: false,
+          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+        ),
+      ),
+    );
+  }
 }

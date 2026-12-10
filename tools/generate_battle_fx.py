@@ -200,12 +200,12 @@ def sphere_icon(kind):
     dark, light, mid = SPHERE_TYPES[kind]
     im = canvas(16, 16)
     b = Brush(im)
-    b.ell(0, 1, 15, 15, OUTLINE)
-    b.ell(1, 2, 14, 14, dark)
-    b.rect(1, 2, 14, 3, light)
+    b.ell(0, 0, 15, 15, OUTLINE)
+    b.ell(1, 1, 14, 14, dark)
+    b.rect(1, 1, 14, 2, light)
     b.rect(1, 11, 14, 14, mid)
-    b.ell(3, 3, 7, 6, WHITE)
-    b.px(4, 4, light)
+    b.ell(3, 2, 7, 5, WHITE)
+    b.px(4, 3, light)
     b.rect(0, 7, 15, 7, OUTLINE)
     b.px(8, 7, WHITE)
     return im

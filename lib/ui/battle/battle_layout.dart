@@ -74,8 +74,13 @@ class BattleLayout {
 
   double get _arenaFrac => arenaHeight / 98.0;
 
-  // Centros proporcionais à arena (34/98 e 64/98 no quadro original).
-  Offset get enemyCenter => Offset(width * 124 / 160, arenaHeight * 34 / 98);
+  /// Meia largura/altura da plataforma desenhada sob cada criatura.
+  static const double platformHalfWidth = 28;
+  static const double platformHeight = 12;
+
+  // Centros proporcionais à arena. O inimigo sobe um pouco (32/98) para que a
+  // plataforma não encoste na caixa de HP do jogador em telas baixas/largas.
+  Offset get enemyCenter => Offset(width * 124 / 160, arenaHeight * 32 / 98);
   Offset get playerCenter => Offset(width * 38 / 160, arenaHeight * 64 / 98);
   Offset get enemyEntry => Offset(width * 146 / 160, arenaHeight * 14 / 98);
   Offset get playerEntry => Offset(width * 22 / 160, arenaHeight * 84 / 98);
@@ -97,10 +102,22 @@ class BattleLayout {
         height: 64,
       );
 
+  /// Plataforma ancorada nos pés do sprite (parte inferior do quadro 64×64).
+  Rect platformRect(bool player) {
+    final c = centerOf(player);
+    final feet = c.dy + 32;
+    return Rect.fromLTWH(
+      c.dx - platformHalfWidth,
+      feet - (platformHeight - 4),
+      platformHalfWidth * 2,
+      platformHeight,
+    );
+  }
+
   /// Caixas de HP/nome. A do jogador fica logo acima do menu.
-  Rect get enemyInfoRect => const Rect.fromLTWH(4, 6, 84, 20);
+  Rect get enemyInfoRect => const Rect.fromLTWH(4, 6, 84, 19);
   Rect get playerInfoRect =>
-      Rect.fromLTWH(width - 88, arenaHeight - 34, 86, 28);
+      Rect.fromLTWH(width - 88, arenaHeight - 29, 86, 27);
 
   /// Recuo vertical usado por detalhes decorativos do cenário.
   double get arenaScale => _arenaFrac;

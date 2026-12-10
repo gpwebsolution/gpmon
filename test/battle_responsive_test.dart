@@ -253,7 +253,8 @@ void main() {
       await _pump(tester, battle, ctrl, size, 1.0, 'pt');
       await _precacheBattle(tester);
       expect(await _advanceToMain(tester), isTrue);
-      await _pumps(tester, 4);
+      // Espera o zoom de materialização terminar para capturar a cena estável.
+      await _pumps(tester, 120);
       await expectLater(
         find.byKey(const Key('battle-frame')),
         matchesGoldenFile('goldens/battle/${tag.replaceAll('x', '_')}.png'),

@@ -497,9 +497,16 @@ class _OptionsPanelState extends State<OptionsPanel> {
         color: selected ? Gb.shade : null,
         child: Row(children: [
           SizedBox(
-              width: 8,
-              child: Text(selected ? '»' : '', style: Gb.text(size: 6.5))),
-          Expanded(child: Text(label, style: Gb.text(size: 6.8))),
+            width: 8,
+            child: selected ? const PixelCursor(size: 7) : null,
+          ),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(label, style: Gb.text(size: 6.8)),
+            ),
+          ),
           if (value.isNotEmpty)
             Text(value, style: Gb.text(size: 6.8, color: Gb.mid)),
         ]),

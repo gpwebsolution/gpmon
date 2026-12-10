@@ -57,10 +57,16 @@ extension _BattleTeam on _BattleOverlayState {
           PixelImage(c.species.frontAsset, size: 13),
           const SizedBox(width: 3),
           Expanded(
-            child: PixelText(
-              creatureLine(c),
-              color: c.fainted ? Gb.mid : Gb.ink,
-              maxWidth: 78,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: PixelText(
+                  creatureLine(c),
+                  color: c.fainted ? Gb.mid : Gb.ink,
+                ),
+              ),
             ),
           ),
           HudBar(fraction: c.hp / c.maxHp, width: 28, height: 6),
