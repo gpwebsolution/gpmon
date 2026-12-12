@@ -16,7 +16,7 @@ Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
 |---|---|---|
 | Unitário de regra (Dart puro) | `test/core/` | stats, dano, crítico, estágios, status, captura, exp, efeitos, IA |
 | Paridade com pokered | `test/parity_test.dart` | tabelas geradas por `tools/verify_parity.py` |
-| Dados | `test/data/` | schema, IDs únicos, referências cruzadas, ≤18 colunas |
+| Dados | `test/gen1_data_test.dart` | schema, IDs únicos, referências cruzadas, paridade com `lib/core/` |
 | Mapas | `test/world/` | warps bidirecionais, conexões, tiles, alcançabilidade (BFS) |
 | Widgets/goldens | `test/ui/` | cada tela em 3 proporções (10:9, 9:16, 21:9) |
 | Fluxo headless | `test/flow/` | "speedrun" até o Hall da Fama |

@@ -27,3 +27,7 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
   mais pendência; implementado em `lib/core/type_chart.dart` e testado.
 - **D-03** — Antigos saves (≤ v4) não serão migrados; o jogo deve avisar e
   iniciar um save novo sem crash.
+- **D-10** — O gerador usa a variante do **Pokémon Red** quando o asm tem
+  `IF DEF(_RED)`/`IF DEF(_BLUE)` (Route 2/22 etc.). Blue pode virar opção depois.
+- **D-11** — O texto da Pokédex ainda não é extraído/traduzido; só categoria,
+  altura e peso entram em `species.json`. Tradução fica para P3.

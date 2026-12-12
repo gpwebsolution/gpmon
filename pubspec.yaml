@@ -31,6 +31,7 @@ flutter:
     - assets/images/badges/
     - assets/audio/
     - assets/data/
+    - assets/data/gen1/
     - assets/maps/
     - assets/scripts/
   fonts:

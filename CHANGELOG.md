@@ -33,6 +33,11 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 - `lib/core/`: RNG determinístico, tabela de tipos (82 entradas do pokered),
   estágios, stats/DVs/Stat Exp, dano, captura e as 6 curvas de experiência.
 - 39 testes novos em `test/core/`.
+- `tools/build_data_from_pokered.py`: gera `assets/data/gen1/` (151 espécies,
+  165 golpes, tipos/matchups, 83 itens + 55 máquinas, 47 treinadores, 58 áreas
+  selvagens) direto do pokered, de forma determinística.
+- `tools/verify_parity.py`: regenera, compara e valida referências cruzadas.
+- `test/gen1_data_test.dart` (11 testes): schema + paridade com `lib/core/`.
 
 ### Fase 1 — Documentação
 

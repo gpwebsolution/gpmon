@@ -1,0 +1,5141 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "count": 47
+  },
+  "classes": [
+    {
+      "id": 1,
+      "key": "YOUNGSTER",
+      "name": "YOUNGSTER",
+      "baseMoney": 1500,
+      "parties": [
+        [
+          {
+            "level": 11,
+            "species": 19
+          },
+          {
+            "level": 11,
+            "species": 23
+          }
+        ],
+        [
+          {
+            "level": 14,
+            "species": 21
+          }
+        ],
+        [
+          {
+            "level": 10,
+            "species": 19
+          },
+          {
+            "level": 10,
+            "species": 19
+          },
+          {
+            "level": 10,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 14,
+            "species": 19
+          },
+          {
+            "level": 14,
+            "species": 23
+          },
+          {
+            "level": 14,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 15,
+            "species": 19
+          },
+          {
+            "level": 15,
+            "species": 21
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 79
+          }
+        ],
+        [
+          {
+            "level": 14,
+            "species": 23
+          },
+          {
+            "level": 14,
+            "species": 27
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 32
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 23
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 27
+          },
+          {
+            "level": 19,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 19
+          },
+          {
+            "level": 17,
+            "species": 19
+          },
+          {
+            "level": 17,
+            "species": 20
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 32
+          },
+          {
+            "level": 18,
+            "species": 33
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 21
+          },
+          {
+            "level": 17,
+            "species": 19
+          },
+          {
+            "level": 17,
+            "species": 19
+          },
+          {
+            "level": 17,
+            "species": 21
+          }
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "key": "BUG_CATCHER",
+      "name": "BUG CATCHER",
+      "baseMoney": 1000,
+      "parties": [
+        [
+          {
+            "level": 6,
+            "species": 13
+          },
+          {
+            "level": 6,
+            "species": 10
+          }
+        ],
+        [
+          {
+            "level": 7,
+            "species": 13
+          },
+          {
+            "level": 7,
+            "species": 14
+          },
+          {
+            "level": 7,
+            "species": 13
+          }
+        ],
+        [
+          {
+            "level": 9,
+            "species": 13
+          }
+        ],
+        [
+          {
+            "level": 10,
+            "species": 10
+          },
+          {
+            "level": 10,
+            "species": 13
+          },
+          {
+            "level": 10,
+            "species": 10
+          }
+        ],
+        [
+          {
+            "level": 9,
+            "species": 13
+          },
+          {
+            "level": 9,
+            "species": 14
+          },
+          {
+            "level": 9,
+            "species": 10
+          },
+          {
+            "level": 9,
+            "species": 11
+          }
+        ],
+        [
+          {
+            "level": 11,
+            "species": 10
+          },
+          {
+            "level": 11,
+            "species": 11
+          }
+        ],
+        [
+          {
+            "level": 11,
+            "species": 13
+          },
+          {
+            "level": 11,
+            "species": 14
+          }
+        ],
+        [
+          {
+            "level": 10,
+            "species": 10
+          },
+          {
+            "level": 10,
+            "species": 11
+          },
+          {
+            "level": 10,
+            "species": 10
+          }
+        ],
+        [
+          {
+            "level": 14,
+            "species": 10
+          },
+          {
+            "level": 14,
+            "species": 13
+          }
+        ],
+        [
+          {
+            "level": 16,
+            "species": 13
+          },
+          {
+            "level": 16,
+            "species": 10
+          },
+          {
+            "level": 16,
+            "species": 13
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 12
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 11
+          },
+          {
+            "level": 18,
+            "species": 10
+          },
+          {
+            "level": 18,
+            "species": 48
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 15
+          },
+          {
+            "level": 19,
+            "species": 15
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 10
+          },
+          {
+            "level": 20,
+            "species": 13
+          },
+          {
+            "level": 20,
+            "species": 48
+          }
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "key": "LASS",
+      "name": "LASS",
+      "baseMoney": 1500,
+      "parties": [
+        [
+          {
+            "level": 9,
+            "species": 16
+          },
+          {
+            "level": 9,
+            "species": 16
+          }
+        ],
+        [
+          {
+            "level": 10,
+            "species": 19
+          },
+          {
+            "level": 10,
+            "species": 32
+          }
+        ],
+        [
+          {
+            "level": 14,
+            "species": 39
+          }
+        ],
+        [
+          {
+            "level": 31,
+            "species": 46
+          },
+          {
+            "level": 31,
+            "species": 46
+          },
+          {
+            "level": 31,
+            "species": 47
+          }
+        ],
+        [
+          {
+            "level": 11,
+            "species": 43
+          },
+          {
+            "level": 11,
+            "species": 69
+          }
+        ],
+        [
+          {
+            "level": 14,
+            "species": 35
+          }
+        ],
+        [
+          {
+            "level": 16,
+            "species": 16
+          },
+          {
+            "level": 16,
+            "species": 29
+          }
+        ],
+        [
+          {
+            "level": 14,
+            "species": 16
+          },
+          {
+            "level": 14,
+            "species": 29
+          }
+        ],
+        [
+          {
+            "level": 15,
+            "species": 32
+          },
+          {
+            "level": 15,
+            "species": 29
+          }
+        ],
+        [
+          {
+            "level": 13,
+            "species": 43
+          },
+          {
+            "level": 13,
+            "species": 16
+          },
+          {
+            "level": 13,
+            "species": 43
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 16
+          },
+          {
+            "level": 18,
+            "species": 29
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 19
+          },
+          {
+            "level": 18,
+            "species": 25
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 29
+          },
+          {
+            "level": 23,
+            "species": 30
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 52
+          },
+          {
+            "level": 24,
+            "species": 52
+          },
+          {
+            "level": 24,
+            "species": 52
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 16
+          },
+          {
+            "level": 19,
+            "species": 19
+          },
+          {
+            "level": 19,
+            "species": 32
+          },
+          {
+            "level": 19,
+            "species": 52
+          },
+          {
+            "level": 19,
+            "species": 25
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 35
+          },
+          {
+            "level": 22,
+            "species": 35
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 69
+          },
+          {
+            "level": 23,
+            "species": 70
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 43
+          },
+          {
+            "level": 23,
+            "species": 44
+          }
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "key": "SAILOR",
+      "name": "SAILOR",
+      "baseMoney": 3000,
+      "parties": [
+        [
+          {
+            "level": 18,
+            "species": 66
+          },
+          {
+            "level": 18,
+            "species": 90
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 66
+          },
+          {
+            "level": 17,
+            "species": 72
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 90
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 116
+          },
+          {
+            "level": 17,
+            "species": 90
+          },
+          {
+            "level": 17,
+            "species": 72
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 72
+          },
+          {
+            "level": 18,
+            "species": 120
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 116
+          },
+          {
+            "level": 17,
+            "species": 116
+          },
+          {
+            "level": 17,
+            "species": 116
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 66
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 25
+          },
+          {
+            "level": 21,
+            "species": 25
+          }
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "key": "JR_TRAINER_M",
+      "name": "JR.TRAINER♂",
+      "baseMoney": 2000,
+      "parties": [
+        [
+          {
+            "level": 11,
+            "species": 50
+          },
+          {
+            "level": 11,
+            "species": 27
+          }
+        ],
+        [
+          {
+            "level": 14,
+            "species": 19
+          },
+          {
+            "level": 14,
+            "species": 23
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 56
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 7
+          }
+        ],
+        [
+          {
+            "level": 16,
+            "species": 21
+          },
+          {
+            "level": 16,
+            "species": 20
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 50
+          },
+          {
+            "level": 18,
+            "species": 50
+          },
+          {
+            "level": 18,
+            "species": 27
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 58
+          },
+          {
+            "level": 21,
+            "species": 4
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 19
+          },
+          {
+            "level": 19,
+            "species": 50
+          },
+          {
+            "level": 19,
+            "species": 23
+          },
+          {
+            "level": 19,
+            "species": 27
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 32
+          },
+          {
+            "level": 29,
+            "species": 33
+          }
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "key": "JR_TRAINER_F",
+      "name": "JR.TRAINER♀",
+      "baseMoney": 2000,
+      "parties": [
+        [
+          {
+            "level": 19,
+            "species": 118
+          }
+        ],
+        [
+          {
+            "level": 16,
+            "species": 19
+          },
+          {
+            "level": 16,
+            "species": 25
+          }
+        ],
+        [
+          {
+            "level": 16,
+            "species": 16
+          },
+          {
+            "level": 16,
+            "species": 16
+          },
+          {
+            "level": 16,
+            "species": 16
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 1
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 43
+          },
+          {
+            "level": 18,
+            "species": 69
+          },
+          {
+            "level": 18,
+            "species": 43
+          },
+          {
+            "level": 18,
+            "species": 69
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 52
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 25
+          },
+          {
+            "level": 20,
+            "species": 35
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 16
+          },
+          {
+            "level": 21,
+            "species": 17
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 39
+          },
+          {
+            "level": 21,
+            "species": 16
+          },
+          {
+            "level": 21,
+            "species": 52
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 43
+          },
+          {
+            "level": 22,
+            "species": 1
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 1
+          },
+          {
+            "level": 24,
+            "species": 2
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 16
+          },
+          {
+            "level": 24,
+            "species": 52
+          },
+          {
+            "level": 24,
+            "species": 19
+          },
+          {
+            "level": 24,
+            "species": 25
+          },
+          {
+            "level": 24,
+            "species": 52
+          }
+        ],
+        [
+          {
+            "level": 30,
+            "species": 60
+          },
+          {
+            "level": 30,
+            "species": 60
+          }
+        ],
+        [
+          {
+            "level": 27,
+            "species": 16
+          },
+          {
+            "level": 27,
+            "species": 52
+          },
+          {
+            "level": 27,
+            "species": 16
+          },
+          {
+            "level": 27,
+            "species": 17
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 118
+          },
+          {
+            "level": 28,
+            "species": 60
+          },
+          {
+            "level": 28,
+            "species": 116
+          }
+        ],
+        [
+          {
+            "level": 31,
+            "species": 118
+          },
+          {
+            "level": 31,
+            "species": 119
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 69
+          },
+          {
+            "level": 22,
+            "species": 35
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 52
+          },
+          {
+            "level": 20,
+            "species": 43
+          },
+          {
+            "level": 20,
+            "species": 16
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 16
+          },
+          {
+            "level": 19,
+            "species": 19
+          },
+          {
+            "level": 19,
+            "species": 19
+          },
+          {
+            "level": 19,
+            "species": 69
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 44
+          },
+          {
+            "level": 28,
+            "species": 43
+          },
+          {
+            "level": 28,
+            "species": 43
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 25
+          },
+          {
+            "level": 29,
+            "species": 26
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 35
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 69
+          },
+          {
+            "level": 29,
+            "species": 43
+          },
+          {
+            "level": 29,
+            "species": 114
+          }
+        ],
+        [
+          {
+            "level": 30,
+            "species": 72
+          },
+          {
+            "level": 30,
+            "species": 116
+          },
+          {
+            "level": 30,
+            "species": 86
+          }
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "key": "POKEMANIAC",
+      "name": "POKéMANIAC",
+      "baseMoney": 5000,
+      "parties": [
+        [
+          {
+            "level": 30,
+            "species": 111
+          },
+          {
+            "level": 30,
+            "species": 108
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 104
+          },
+          {
+            "level": 20,
+            "species": 79
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 79
+          },
+          {
+            "level": 20,
+            "species": 79
+          },
+          {
+            "level": 20,
+            "species": 79
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 4
+          },
+          {
+            "level": 22,
+            "species": 104
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 79
+          }
+        ],
+        [
+          {
+            "level": 40,
+            "species": 5
+          },
+          {
+            "level": 40,
+            "species": 131
+          },
+          {
+            "level": 40,
+            "species": 108
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 104
+          },
+          {
+            "level": 23,
+            "species": 79
+          }
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "key": "SUPER_NERD",
+      "name": "SUPER NERD",
+      "baseMoney": 2500,
+      "parties": [
+        [
+          {
+            "level": 11,
+            "species": 81
+          },
+          {
+            "level": 11,
+            "species": 100
+          }
+        ],
+        [
+          {
+            "level": 12,
+            "species": 88
+          },
+          {
+            "level": 12,
+            "species": 100
+          },
+          {
+            "level": 12,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 100
+          },
+          {
+            "level": 20,
+            "species": 109
+          },
+          {
+            "level": 20,
+            "species": 100
+          },
+          {
+            "level": 20,
+            "species": 81
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 88
+          },
+          {
+            "level": 22,
+            "species": 89
+          },
+          {
+            "level": 22,
+            "species": 88
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 109
+          },
+          {
+            "level": 22,
+            "species": 81
+          },
+          {
+            "level": 22,
+            "species": 110
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 81
+          },
+          {
+            "level": 20,
+            "species": 81
+          },
+          {
+            "level": 20,
+            "species": 109
+          },
+          {
+            "level": 20,
+            "species": 81
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 81
+          },
+          {
+            "level": 24,
+            "species": 100
+          }
+        ],
+        [
+          {
+            "level": 36,
+            "species": 37
+          },
+          {
+            "level": 36,
+            "species": 37
+          },
+          {
+            "level": 36,
+            "species": 38
+          }
+        ],
+        [
+          {
+            "level": 34,
+            "species": 77
+          },
+          {
+            "level": 34,
+            "species": 4
+          },
+          {
+            "level": 34,
+            "species": 37
+          },
+          {
+            "level": 34,
+            "species": 58
+          }
+        ],
+        [
+          {
+            "level": 41,
+            "species": 78
+          }
+        ],
+        [
+          {
+            "level": 37,
+            "species": 58
+          },
+          {
+            "level": 37,
+            "species": 37
+          }
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "key": "HIKER",
+      "name": "HIKER",
+      "baseMoney": 3500,
+      "parties": [
+        [
+          {
+            "level": 10,
+            "species": 74
+          },
+          {
+            "level": 10,
+            "species": 74
+          },
+          {
+            "level": 10,
+            "species": 95
+          }
+        ],
+        [
+          {
+            "level": 15,
+            "species": 66
+          },
+          {
+            "level": 15,
+            "species": 74
+          }
+        ],
+        [
+          {
+            "level": 13,
+            "species": 74
+          },
+          {
+            "level": 13,
+            "species": 74
+          },
+          {
+            "level": 13,
+            "species": 66
+          },
+          {
+            "level": 13,
+            "species": 74
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 95
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 74
+          },
+          {
+            "level": 21,
+            "species": 95
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 74
+          },
+          {
+            "level": 20,
+            "species": 66
+          },
+          {
+            "level": 20,
+            "species": 74
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 74
+          },
+          {
+            "level": 21,
+            "species": 95
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 95
+          },
+          {
+            "level": 19,
+            "species": 75
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 74
+          },
+          {
+            "level": 21,
+            "species": 74
+          },
+          {
+            "level": 21,
+            "species": 75
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 74
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 66
+          },
+          {
+            "level": 20,
+            "species": 95
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 74
+          },
+          {
+            "level": 19,
+            "species": 66
+          },
+          {
+            "level": 19,
+            "species": 74
+          },
+          {
+            "level": 19,
+            "species": 74
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 95
+          },
+          {
+            "level": 20,
+            "species": 95
+          },
+          {
+            "level": 20,
+            "species": 74
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 74
+          },
+          {
+            "level": 21,
+            "species": 75
+          }
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "key": "BIKER",
+      "name": "BIKER",
+      "baseMoney": 2000,
+      "parties": [
+        [
+          {
+            "level": 28,
+            "species": 109
+          },
+          {
+            "level": 28,
+            "species": 109
+          },
+          {
+            "level": 28,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 109
+          },
+          {
+            "level": 29,
+            "species": 88
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 109
+          },
+          {
+            "level": 25,
+            "species": 109
+          },
+          {
+            "level": 25,
+            "species": 110
+          },
+          {
+            "level": 25,
+            "species": 109
+          },
+          {
+            "level": 25,
+            "species": 88
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 109
+          },
+          {
+            "level": 28,
+            "species": 88
+          },
+          {
+            "level": 28,
+            "species": 110
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 88
+          },
+          {
+            "level": 29,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 110
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 88
+          },
+          {
+            "level": 26,
+            "species": 88
+          },
+          {
+            "level": 26,
+            "species": 88
+          },
+          {
+            "level": 26,
+            "species": 88
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 110
+          },
+          {
+            "level": 28,
+            "species": 109
+          },
+          {
+            "level": 28,
+            "species": 110
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 89
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 100
+          },
+          {
+            "level": 29,
+            "species": 100
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 110
+          },
+          {
+            "level": 29,
+            "species": 89
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 109
+          },
+          {
+            "level": 25,
+            "species": 110
+          },
+          {
+            "level": 25,
+            "species": 109
+          },
+          {
+            "level": 25,
+            "species": 109
+          },
+          {
+            "level": 25,
+            "species": 110
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 109
+          },
+          {
+            "level": 26,
+            "species": 109
+          },
+          {
+            "level": 26,
+            "species": 88
+          },
+          {
+            "level": 26,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 88
+          },
+          {
+            "level": 28,
+            "species": 88
+          },
+          {
+            "level": 28,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 109
+          },
+          {
+            "level": 29,
+            "species": 89
+          }
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "key": "BURGLAR",
+      "name": "BURGLAR",
+      "baseMoney": 9000,
+      "parties": [
+        [
+          {
+            "level": 29,
+            "species": 58
+          },
+          {
+            "level": 29,
+            "species": 37
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 58
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 37
+          },
+          {
+            "level": 28,
+            "species": 4
+          },
+          {
+            "level": 28,
+            "species": 77
+          }
+        ],
+        [
+          {
+            "level": 36,
+            "species": 58
+          },
+          {
+            "level": 36,
+            "species": 37
+          },
+          {
+            "level": 36,
+            "species": 38
+          }
+        ],
+        [
+          {
+            "level": 41,
+            "species": 77
+          }
+        ],
+        [
+          {
+            "level": 37,
+            "species": 37
+          },
+          {
+            "level": 37,
+            "species": 58
+          }
+        ],
+        [
+          {
+            "level": 34,
+            "species": 4
+          },
+          {
+            "level": 34,
+            "species": 5
+          }
+        ],
+        [
+          {
+            "level": 38,
+            "species": 38
+          }
+        ],
+        [
+          {
+            "level": 34,
+            "species": 58
+          },
+          {
+            "level": 34,
+            "species": 77
+          }
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "key": "ENGINEER",
+      "name": "ENGINEER",
+      "baseMoney": 5000,
+      "parties": [
+        [
+          {
+            "level": 21,
+            "species": 100
+          },
+          {
+            "level": 21,
+            "species": 81
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 81
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 81
+          },
+          {
+            "level": 18,
+            "species": 81
+          },
+          {
+            "level": 18,
+            "species": 82
+          }
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "key": "UNUSED_JUGGLER",
+      "name": "JUGGLER",
+      "baseMoney": 3500,
+      "parties": []
+    },
+    {
+      "id": 14,
+      "key": "FISHER",
+      "name": "FISHERMAN",
+      "baseMoney": 3500,
+      "parties": [
+        [
+          {
+            "level": 17,
+            "species": 118
+          },
+          {
+            "level": 17,
+            "species": 72
+          },
+          {
+            "level": 17,
+            "species": 118
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 72
+          },
+          {
+            "level": 17,
+            "species": 120
+          },
+          {
+            "level": 17,
+            "species": 90
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 118
+          },
+          {
+            "level": 22,
+            "species": 60
+          },
+          {
+            "level": 22,
+            "species": 118
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 72
+          },
+          {
+            "level": 24,
+            "species": 118
+          }
+        ],
+        [
+          {
+            "level": 27,
+            "species": 118
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 60
+          },
+          {
+            "level": 21,
+            "species": 90
+          },
+          {
+            "level": 21,
+            "species": 118
+          },
+          {
+            "level": 21,
+            "species": 116
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 119
+          },
+          {
+            "level": 28,
+            "species": 118
+          },
+          {
+            "level": 28,
+            "species": 119
+          },
+          {
+            "level": 28,
+            "species": 119
+          }
+        ],
+        [
+          {
+            "level": 31,
+            "species": 90
+          },
+          {
+            "level": 31,
+            "species": 91
+          }
+        ],
+        [
+          {
+            "level": 27,
+            "species": 129
+          },
+          {
+            "level": 27,
+            "species": 129
+          },
+          {
+            "level": 27,
+            "species": 129
+          },
+          {
+            "level": 27,
+            "species": 129
+          },
+          {
+            "level": 27,
+            "species": 129
+          },
+          {
+            "level": 27,
+            "species": 129
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 119
+          },
+          {
+            "level": 33,
+            "species": 118
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 129
+          },
+          {
+            "level": 24,
+            "species": 129
+          }
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "key": "SWIMMER",
+      "name": "SWIMMER",
+      "baseMoney": 500,
+      "parties": [
+        [
+          {
+            "level": 16,
+            "species": 116
+          },
+          {
+            "level": 16,
+            "species": 90
+          }
+        ],
+        [
+          {
+            "level": 30,
+            "species": 72
+          },
+          {
+            "level": 30,
+            "species": 90
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 118
+          },
+          {
+            "level": 29,
+            "species": 116
+          },
+          {
+            "level": 29,
+            "species": 120
+          }
+        ],
+        [
+          {
+            "level": 30,
+            "species": 60
+          },
+          {
+            "level": 30,
+            "species": 61
+          }
+        ],
+        [
+          {
+            "level": 27,
+            "species": 116
+          },
+          {
+            "level": 27,
+            "species": 72
+          },
+          {
+            "level": 27,
+            "species": 72
+          },
+          {
+            "level": 27,
+            "species": 118
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 118
+          },
+          {
+            "level": 29,
+            "species": 90
+          },
+          {
+            "level": 29,
+            "species": 119
+          }
+        ],
+        [
+          {
+            "level": 30,
+            "species": 116
+          },
+          {
+            "level": 30,
+            "species": 116
+          }
+        ],
+        [
+          {
+            "level": 27,
+            "species": 72
+          },
+          {
+            "level": 27,
+            "species": 72
+          },
+          {
+            "level": 27,
+            "species": 120
+          },
+          {
+            "level": 27,
+            "species": 116
+          },
+          {
+            "level": 27,
+            "species": 73
+          }
+        ],
+        [
+          {
+            "level": 31,
+            "species": 90
+          },
+          {
+            "level": 31,
+            "species": 91
+          }
+        ],
+        [
+          {
+            "level": 35,
+            "species": 120
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 116
+          },
+          {
+            "level": 28,
+            "species": 116
+          },
+          {
+            "level": 28,
+            "species": 117
+          },
+          {
+            "level": 28,
+            "species": 116
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 117
+          },
+          {
+            "level": 33,
+            "species": 73
+          }
+        ],
+        [
+          {
+            "level": 37,
+            "species": 121
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 120
+          },
+          {
+            "level": 33,
+            "species": 8
+          }
+        ],
+        [
+          {
+            "level": 32,
+            "species": 61
+          },
+          {
+            "level": 32,
+            "species": 72
+          },
+          {
+            "level": 32,
+            "species": 117
+          }
+        ]
+      ]
+    },
+    {
+      "id": 16,
+      "key": "CUE_BALL",
+      "name": "CUE BALL",
+      "baseMoney": 2500,
+      "parties": [
+        [
+          {
+            "level": 28,
+            "species": 66
+          },
+          {
+            "level": 28,
+            "species": 56
+          },
+          {
+            "level": 28,
+            "species": 66
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 56
+          },
+          {
+            "level": 29,
+            "species": 66
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 66
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 56
+          },
+          {
+            "level": 29,
+            "species": 57
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 66
+          },
+          {
+            "level": 29,
+            "species": 67
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 67
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 56
+          },
+          {
+            "level": 26,
+            "species": 56
+          },
+          {
+            "level": 26,
+            "species": 67
+          },
+          {
+            "level": 26,
+            "species": 66
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 57
+          },
+          {
+            "level": 29,
+            "species": 67
+          }
+        ],
+        [
+          {
+            "level": 31,
+            "species": 72
+          },
+          {
+            "level": 31,
+            "species": 72
+          },
+          {
+            "level": 31,
+            "species": 73
+          }
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "key": "GAMBLER",
+      "name": "GAMBLER",
+      "baseMoney": 7000,
+      "parties": [
+        [
+          {
+            "level": 18,
+            "species": 60
+          },
+          {
+            "level": 18,
+            "species": 116
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 69
+          },
+          {
+            "level": 18,
+            "species": 43
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 100
+          },
+          {
+            "level": 18,
+            "species": 81
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 58
+          },
+          {
+            "level": 18,
+            "species": 37
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 60
+          },
+          {
+            "level": 22,
+            "species": 60
+          },
+          {
+            "level": 22,
+            "species": 61
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 95
+          },
+          {
+            "level": 22,
+            "species": 74
+          },
+          {
+            "level": 22,
+            "species": 75
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 58
+          },
+          {
+            "level": 24,
+            "species": 37
+          }
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "key": "BEAUTY",
+      "name": "BEAUTY",
+      "baseMoney": 7000,
+      "parties": [
+        [
+          {
+            "level": 21,
+            "species": 43
+          },
+          {
+            "level": 21,
+            "species": 69
+          },
+          {
+            "level": 21,
+            "species": 43
+          },
+          {
+            "level": 21,
+            "species": 69
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 69
+          },
+          {
+            "level": 24,
+            "species": 69
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 102
+          }
+        ],
+        [
+          {
+            "level": 27,
+            "species": 19
+          },
+          {
+            "level": 27,
+            "species": 25
+          },
+          {
+            "level": 27,
+            "species": 19
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 35
+          },
+          {
+            "level": 29,
+            "species": 52
+          }
+        ],
+        [
+          {
+            "level": 35,
+            "species": 119
+          }
+        ],
+        [
+          {
+            "level": 30,
+            "species": 90
+          },
+          {
+            "level": 30,
+            "species": 90
+          },
+          {
+            "level": 30,
+            "species": 91
+          }
+        ],
+        [
+          {
+            "level": 31,
+            "species": 60
+          },
+          {
+            "level": 31,
+            "species": 119
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 17
+          },
+          {
+            "level": 29,
+            "species": 40
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 1
+          },
+          {
+            "level": 29,
+            "species": 2
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 70
+          },
+          {
+            "level": 33,
+            "species": 69
+          },
+          {
+            "level": 33,
+            "species": 70
+          }
+        ],
+        [
+          {
+            "level": 27,
+            "species": 60
+          },
+          {
+            "level": 27,
+            "species": 118
+          },
+          {
+            "level": 27,
+            "species": 119
+          },
+          {
+            "level": 27,
+            "species": 118
+          },
+          {
+            "level": 27,
+            "species": 60
+          }
+        ],
+        [
+          {
+            "level": 30,
+            "species": 118
+          },
+          {
+            "level": 30,
+            "species": 119
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 120
+          },
+          {
+            "level": 29,
+            "species": 120
+          },
+          {
+            "level": 29,
+            "species": 120
+          }
+        ],
+        [
+          {
+            "level": 30,
+            "species": 117
+          },
+          {
+            "level": 30,
+            "species": 116
+          },
+          {
+            "level": 30,
+            "species": 117
+          }
+        ]
+      ]
+    },
+    {
+      "id": 19,
+      "key": "PSYCHIC_TR",
+      "name": "PSYCHIC",
+      "baseMoney": 1000,
+      "parties": [
+        [
+          {
+            "level": 31,
+            "species": 64
+          },
+          {
+            "level": 31,
+            "species": 79
+          },
+          {
+            "level": 31,
+            "species": 122
+          },
+          {
+            "level": 31,
+            "species": 64
+          }
+        ],
+        [
+          {
+            "level": 34,
+            "species": 122
+          },
+          {
+            "level": 34,
+            "species": 64
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 79
+          },
+          {
+            "level": 33,
+            "species": 79
+          },
+          {
+            "level": 33,
+            "species": 80
+          }
+        ],
+        [
+          {
+            "level": 38,
+            "species": 80
+          }
+        ]
+      ]
+    },
+    {
+      "id": 20,
+      "key": "ROCKER",
+      "name": "ROCKER",
+      "baseMoney": 2500,
+      "parties": [
+        [
+          {
+            "level": 20,
+            "species": 100
+          },
+          {
+            "level": 20,
+            "species": 81
+          },
+          {
+            "level": 20,
+            "species": 100
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 100
+          },
+          {
+            "level": 29,
+            "species": 101
+          }
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "key": "JUGGLER",
+      "name": "JUGGLER",
+      "baseMoney": 3500,
+      "parties": [
+        [
+          {
+            "level": 29,
+            "species": 64
+          },
+          {
+            "level": 29,
+            "species": 122
+          }
+        ],
+        [
+          {
+            "level": 41,
+            "species": 96
+          },
+          {
+            "level": 41,
+            "species": 97
+          },
+          {
+            "level": 41,
+            "species": 64
+          },
+          {
+            "level": 41,
+            "species": 64
+          }
+        ],
+        [
+          {
+            "level": 31,
+            "species": 96
+          },
+          {
+            "level": 31,
+            "species": 96
+          },
+          {
+            "level": 31,
+            "species": 64
+          },
+          {
+            "level": 31,
+            "species": 96
+          }
+        ],
+        [
+          {
+            "level": 34,
+            "species": 96
+          },
+          {
+            "level": 34,
+            "species": 97
+          }
+        ],
+        [
+          {
+            "level": 48,
+            "species": 122
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 97
+          }
+        ],
+        [
+          {
+            "level": 38,
+            "species": 97
+          }
+        ],
+        [
+          {
+            "level": 34,
+            "species": 96
+          },
+          {
+            "level": 34,
+            "species": 64
+          }
+        ]
+      ]
+    },
+    {
+      "id": 22,
+      "key": "TAMER",
+      "name": "TAMER",
+      "baseMoney": 4000,
+      "parties": [
+        [
+          {
+            "level": 34,
+            "species": 28
+          },
+          {
+            "level": 34,
+            "species": 24
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 24
+          },
+          {
+            "level": 33,
+            "species": 28
+          },
+          {
+            "level": 33,
+            "species": 24
+          }
+        ],
+        [
+          {
+            "level": 43,
+            "species": 111
+          }
+        ],
+        [
+          {
+            "level": 39,
+            "species": 24
+          },
+          {
+            "level": 39,
+            "species": 128
+          }
+        ],
+        [
+          {
+            "level": 44,
+            "species": 53
+          },
+          {
+            "level": 44,
+            "species": 55
+          }
+        ],
+        [
+          {
+            "level": 42,
+            "species": 111
+          },
+          {
+            "level": 42,
+            "species": 57
+          },
+          {
+            "level": 42,
+            "species": 24
+          },
+          {
+            "level": 42,
+            "species": 128
+          }
+        ]
+      ]
+    },
+    {
+      "id": 23,
+      "key": "BIRD_KEEPER",
+      "name": "BIRD KEEPER",
+      "baseMoney": 2500,
+      "parties": [
+        [
+          {
+            "level": 29,
+            "species": 16
+          },
+          {
+            "level": 29,
+            "species": 17
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 21
+          },
+          {
+            "level": 25,
+            "species": 16
+          },
+          {
+            "level": 25,
+            "species": 16
+          },
+          {
+            "level": 25,
+            "species": 21
+          },
+          {
+            "level": 25,
+            "species": 21
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 16
+          },
+          {
+            "level": 26,
+            "species": 17
+          },
+          {
+            "level": 26,
+            "species": 21
+          },
+          {
+            "level": 26,
+            "species": 22
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 83
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 21
+          },
+          {
+            "level": 29,
+            "species": 22
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 17
+          },
+          {
+            "level": 26,
+            "species": 83
+          },
+          {
+            "level": 26,
+            "species": 84
+          },
+          {
+            "level": 26,
+            "species": 16
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 85
+          },
+          {
+            "level": 28,
+            "species": 84
+          },
+          {
+            "level": 28,
+            "species": 84
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 21
+          },
+          {
+            "level": 29,
+            "species": 22
+          }
+        ],
+        [
+          {
+            "level": 34,
+            "species": 85
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 21
+          },
+          {
+            "level": 26,
+            "species": 21
+          },
+          {
+            "level": 26,
+            "species": 22
+          },
+          {
+            "level": 26,
+            "species": 21
+          }
+        ],
+        [
+          {
+            "level": 30,
+            "species": 22
+          },
+          {
+            "level": 30,
+            "species": 22
+          },
+          {
+            "level": 30,
+            "species": 17
+          }
+        ],
+        [
+          {
+            "level": 39,
+            "species": 17
+          },
+          {
+            "level": 39,
+            "species": 17
+          },
+          {
+            "level": 39,
+            "species": 16
+          },
+          {
+            "level": 39,
+            "species": 17
+          }
+        ],
+        [
+          {
+            "level": 42,
+            "species": 83
+          },
+          {
+            "level": 42,
+            "species": 22
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 16
+          },
+          {
+            "level": 28,
+            "species": 84
+          },
+          {
+            "level": 28,
+            "species": 17
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 16
+          },
+          {
+            "level": 26,
+            "species": 21
+          },
+          {
+            "level": 26,
+            "species": 16
+          },
+          {
+            "level": 26,
+            "species": 22
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 17
+          },
+          {
+            "level": 29,
+            "species": 22
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 21
+          },
+          {
+            "level": 28,
+            "species": 84
+          },
+          {
+            "level": 28,
+            "species": 22
+          }
+        ]
+      ]
+    },
+    {
+      "id": 24,
+      "key": "BLACKBELT",
+      "name": "BLACKBELT",
+      "baseMoney": 2500,
+      "parties": [
+        [
+          {
+            "level": 37,
+            "species": 106
+          },
+          {
+            "level": 37,
+            "species": 107
+          }
+        ],
+        [
+          {
+            "level": 31,
+            "species": 56
+          },
+          {
+            "level": 31,
+            "species": 56
+          },
+          {
+            "level": 31,
+            "species": 57
+          }
+        ],
+        [
+          {
+            "level": 32,
+            "species": 66
+          },
+          {
+            "level": 32,
+            "species": 67
+          }
+        ],
+        [
+          {
+            "level": 36,
+            "species": 57
+          }
+        ],
+        [
+          {
+            "level": 31,
+            "species": 66
+          },
+          {
+            "level": 31,
+            "species": 56
+          },
+          {
+            "level": 31,
+            "species": 57
+          }
+        ],
+        [
+          {
+            "level": 40,
+            "species": 66
+          },
+          {
+            "level": 40,
+            "species": 67
+          }
+        ],
+        [
+          {
+            "level": 43,
+            "species": 67
+          }
+        ],
+        [
+          {
+            "level": 38,
+            "species": 67
+          },
+          {
+            "level": 38,
+            "species": 66
+          },
+          {
+            "level": 38,
+            "species": 67
+          }
+        ],
+        [
+          {
+            "level": 43,
+            "species": 67
+          },
+          {
+            "level": 43,
+            "species": 66
+          },
+          {
+            "level": 43,
+            "species": 67
+          }
+        ]
+      ]
+    },
+    {
+      "id": 25,
+      "key": "RIVAL1",
+      "name": "RIVAL1",
+      "baseMoney": 3500,
+      "parties": [
+        [
+          {
+            "level": 5,
+            "species": 7
+          }
+        ],
+        [
+          {
+            "level": 5,
+            "species": 1
+          }
+        ],
+        [
+          {
+            "level": 5,
+            "species": 4
+          }
+        ],
+        [
+          {
+            "level": 9,
+            "species": 16
+          },
+          {
+            "level": 8,
+            "species": 7
+          }
+        ],
+        [
+          {
+            "level": 9,
+            "species": 16
+          },
+          {
+            "level": 8,
+            "species": 1
+          }
+        ],
+        [
+          {
+            "level": 9,
+            "species": 16
+          },
+          {
+            "level": 8,
+            "species": 4
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 17
+          },
+          {
+            "level": 15,
+            "species": 63
+          },
+          {
+            "level": 15,
+            "species": 19
+          },
+          {
+            "level": 17,
+            "species": 7
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 17
+          },
+          {
+            "level": 15,
+            "species": 63
+          },
+          {
+            "level": 15,
+            "species": 19
+          },
+          {
+            "level": 17,
+            "species": 1
+          }
+        ],
+        [
+          {
+            "level": 18,
+            "species": 17
+          },
+          {
+            "level": 15,
+            "species": 63
+          },
+          {
+            "level": 15,
+            "species": 19
+          },
+          {
+            "level": 17,
+            "species": 4
+          }
+        ]
+      ]
+    },
+    {
+      "id": 26,
+      "key": "PROF_OAK",
+      "name": "PROF.OAK",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 66,
+            "species": 128
+          },
+          {
+            "level": 67,
+            "species": 103
+          },
+          {
+            "level": 68,
+            "species": 59
+          },
+          {
+            "level": 69,
+            "species": 9
+          },
+          {
+            "level": 70,
+            "species": 130
+          }
+        ],
+        [
+          {
+            "level": 66,
+            "species": 128
+          },
+          {
+            "level": 67,
+            "species": 103
+          },
+          {
+            "level": 68,
+            "species": 59
+          },
+          {
+            "level": 69,
+            "species": 3
+          },
+          {
+            "level": 70,
+            "species": 130
+          }
+        ],
+        [
+          {
+            "level": 66,
+            "species": 128
+          },
+          {
+            "level": 67,
+            "species": 103
+          },
+          {
+            "level": 68,
+            "species": 59
+          },
+          {
+            "level": 69,
+            "species": 6
+          },
+          {
+            "level": 70,
+            "species": 130
+          }
+        ]
+      ]
+    },
+    {
+      "id": 27,
+      "key": "CHIEF",
+      "name": "CHIEF",
+      "baseMoney": 3000,
+      "parties": []
+    },
+    {
+      "id": 28,
+      "key": "SCIENTIST",
+      "name": "SCIENTIST",
+      "baseMoney": 5000,
+      "parties": [
+        [
+          {
+            "level": 34,
+            "species": 109
+          },
+          {
+            "level": 34,
+            "species": 100
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 88
+          },
+          {
+            "level": 26,
+            "species": 110
+          },
+          {
+            "level": 26,
+            "species": 109
+          },
+          {
+            "level": 26,
+            "species": 110
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 81
+          },
+          {
+            "level": 28,
+            "species": 100
+          },
+          {
+            "level": 28,
+            "species": 82
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 101
+          },
+          {
+            "level": 29,
+            "species": 110
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 101
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 82
+          },
+          {
+            "level": 26,
+            "species": 109
+          },
+          {
+            "level": 26,
+            "species": 110
+          },
+          {
+            "level": 26,
+            "species": 81
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 100
+          },
+          {
+            "level": 25,
+            "species": 109
+          },
+          {
+            "level": 25,
+            "species": 82
+          },
+          {
+            "level": 25,
+            "species": 81
+          },
+          {
+            "level": 25,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 101
+          },
+          {
+            "level": 29,
+            "species": 89
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 88
+          },
+          {
+            "level": 29,
+            "species": 101
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 100
+          },
+          {
+            "level": 28,
+            "species": 109
+          },
+          {
+            "level": 28,
+            "species": 82
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 81
+          },
+          {
+            "level": 29,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 81
+          },
+          {
+            "level": 33,
+            "species": 82
+          },
+          {
+            "level": 33,
+            "species": 100
+          }
+        ],
+        [
+          {
+            "level": 34,
+            "species": 81
+          },
+          {
+            "level": 34,
+            "species": 101
+          }
+        ]
+      ]
+    },
+    {
+      "id": 29,
+      "key": "GIOVANNI",
+      "name": "GIOVANNI",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 25,
+            "species": 95
+          },
+          {
+            "level": 24,
+            "species": 111
+          },
+          {
+            "level": 29,
+            "species": 115
+          }
+        ],
+        [
+          {
+            "level": 37,
+            "species": 33
+          },
+          {
+            "level": 35,
+            "species": 115
+          },
+          {
+            "level": 37,
+            "species": 111
+          },
+          {
+            "level": 41,
+            "species": 31
+          }
+        ],
+        [
+          {
+            "level": 45,
+            "species": 111
+          },
+          {
+            "level": 42,
+            "species": 51
+          },
+          {
+            "level": 44,
+            "species": 31
+          },
+          {
+            "level": 45,
+            "species": 34
+          },
+          {
+            "level": 50,
+            "species": 112
+          }
+        ]
+      ]
+    },
+    {
+      "id": 30,
+      "key": "ROCKET",
+      "name": "ROCKET",
+      "baseMoney": 3000,
+      "parties": [
+        [
+          {
+            "level": 13,
+            "species": 19
+          },
+          {
+            "level": 13,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 11,
+            "species": 27
+          },
+          {
+            "level": 11,
+            "species": 19
+          },
+          {
+            "level": 11,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 12,
+            "species": 41
+          },
+          {
+            "level": 12,
+            "species": 23
+          }
+        ],
+        [
+          {
+            "level": 16,
+            "species": 20
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 66
+          },
+          {
+            "level": 17,
+            "species": 96
+          }
+        ],
+        [
+          {
+            "level": 15,
+            "species": 23
+          },
+          {
+            "level": 15,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 20
+          },
+          {
+            "level": 20,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 96
+          },
+          {
+            "level": 21,
+            "species": 66
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 20
+          },
+          {
+            "level": 21,
+            "species": 20
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 88
+          },
+          {
+            "level": 20,
+            "species": 109
+          },
+          {
+            "level": 20,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 19
+          },
+          {
+            "level": 19,
+            "species": 20
+          },
+          {
+            "level": 19,
+            "species": 20
+          },
+          {
+            "level": 19,
+            "species": 19
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 88
+          },
+          {
+            "level": 22,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 41
+          },
+          {
+            "level": 17,
+            "species": 109
+          },
+          {
+            "level": 17,
+            "species": 88
+          },
+          {
+            "level": 17,
+            "species": 41
+          },
+          {
+            "level": 17,
+            "species": 20
+          }
+        ],
+        [
+          {
+            "level": 20,
+            "species": 19
+          },
+          {
+            "level": 20,
+            "species": 20
+          },
+          {
+            "level": 20,
+            "species": 96
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 66
+          },
+          {
+            "level": 21,
+            "species": 66
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 27
+          },
+          {
+            "level": 23,
+            "species": 23
+          },
+          {
+            "level": 23,
+            "species": 28
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 23
+          },
+          {
+            "level": 23,
+            "species": 27
+          },
+          {
+            "level": 23,
+            "species": 24
+          }
+        ],
+        [
+          {
+            "level": 21,
+            "species": 109
+          },
+          {
+            "level": 21,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 41
+          },
+          {
+            "level": 25,
+            "species": 41
+          },
+          {
+            "level": 25,
+            "species": 42
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 109
+          },
+          {
+            "level": 26,
+            "species": 96
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 41
+          },
+          {
+            "level": 23,
+            "species": 19
+          },
+          {
+            "level": 23,
+            "species": 20
+          },
+          {
+            "level": 23,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 96
+          },
+          {
+            "level": 26,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 104
+          },
+          {
+            "level": 29,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 42
+          },
+          {
+            "level": 25,
+            "species": 41
+          },
+          {
+            "level": 25,
+            "species": 41
+          },
+          {
+            "level": 25,
+            "species": 20
+          },
+          {
+            "level": 25,
+            "species": 41
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 20
+          },
+          {
+            "level": 28,
+            "species": 97
+          },
+          {
+            "level": 28,
+            "species": 20
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 66
+          },
+          {
+            "level": 29,
+            "species": 96
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 23
+          },
+          {
+            "level": 28,
+            "species": 41
+          },
+          {
+            "level": 28,
+            "species": 104
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 24
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 97
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 66
+          },
+          {
+            "level": 29,
+            "species": 67
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 41
+          },
+          {
+            "level": 28,
+            "species": 41
+          },
+          {
+            "level": 28,
+            "species": 42
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 20
+          },
+          {
+            "level": 26,
+            "species": 24
+          },
+          {
+            "level": 26,
+            "species": 109
+          },
+          {
+            "level": 26,
+            "species": 42
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 104
+          },
+          {
+            "level": 29,
+            "species": 104
+          }
+        ],
+        [
+          {
+            "level": 29,
+            "species": 27
+          },
+          {
+            "level": 29,
+            "species": 28
+          }
+        ],
+        [
+          {
+            "level": 26,
+            "species": 20
+          },
+          {
+            "level": 26,
+            "species": 41
+          },
+          {
+            "level": 26,
+            "species": 42
+          },
+          {
+            "level": 26,
+            "species": 19
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 110
+          },
+          {
+            "level": 28,
+            "species": 42
+          },
+          {
+            "level": 28,
+            "species": 109
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 96
+          },
+          {
+            "level": 28,
+            "species": 88
+          },
+          {
+            "level": 28,
+            "species": 66
+          }
+        ],
+        [
+          {
+            "level": 28,
+            "species": 42
+          },
+          {
+            "level": 28,
+            "species": 96
+          },
+          {
+            "level": 28,
+            "species": 97
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 67
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 19
+          },
+          {
+            "level": 25,
+            "species": 19
+          },
+          {
+            "level": 25,
+            "species": 41
+          },
+          {
+            "level": 25,
+            "species": 19
+          },
+          {
+            "level": 25,
+            "species": 23
+          }
+        ],
+        [
+          {
+            "level": 32,
+            "species": 104
+          },
+          {
+            "level": 32,
+            "species": 96
+          },
+          {
+            "level": 32,
+            "species": 105
+          }
+        ]
+      ]
+    },
+    {
+      "id": 31,
+      "key": "COOLTRAINER_M",
+      "name": "COOLTRAINER♂",
+      "baseMoney": 3500,
+      "parties": [
+        [
+          {
+            "level": 39,
+            "species": 33
+          },
+          {
+            "level": 39,
+            "species": 34
+          }
+        ],
+        [
+          {
+            "level": 43,
+            "species": 103
+          },
+          {
+            "level": 43,
+            "species": 91
+          },
+          {
+            "level": 43,
+            "species": 59
+          }
+        ],
+        [
+          {
+            "level": 43,
+            "species": 99
+          },
+          {
+            "level": 43,
+            "species": 73
+          },
+          {
+            "level": 43,
+            "species": 9
+          }
+        ],
+        [
+          {
+            "level": 45,
+            "species": 99
+          },
+          {
+            "level": 45,
+            "species": 121
+          }
+        ],
+        [
+          {
+            "level": 42,
+            "species": 2
+          },
+          {
+            "level": 42,
+            "species": 8
+          },
+          {
+            "level": 42,
+            "species": 5
+          },
+          {
+            "level": 42,
+            "species": 6
+          }
+        ],
+        [
+          {
+            "level": 44,
+            "species": 2
+          },
+          {
+            "level": 44,
+            "species": 8
+          },
+          {
+            "level": 44,
+            "species": 5
+          }
+        ],
+        [
+          {
+            "level": 49,
+            "species": 34
+          }
+        ],
+        [
+          {
+            "level": 44,
+            "species": 99
+          },
+          {
+            "level": 44,
+            "species": 91
+          }
+        ],
+        [
+          {
+            "level": 39,
+            "species": 28
+          },
+          {
+            "level": 39,
+            "species": 51
+          }
+        ],
+        [
+          {
+            "level": 43,
+            "species": 111
+          }
+        ]
+      ]
+    },
+    {
+      "id": 32,
+      "key": "COOLTRAINER_F",
+      "name": "COOLTRAINER♀",
+      "baseMoney": 3500,
+      "parties": [
+        [
+          {
+            "level": 24,
+            "species": 70
+          },
+          {
+            "level": 24,
+            "species": 44
+          },
+          {
+            "level": 24,
+            "species": 2
+          }
+        ],
+        [
+          {
+            "level": 43,
+            "species": 69
+          },
+          {
+            "level": 43,
+            "species": 70
+          },
+          {
+            "level": 43,
+            "species": 71
+          }
+        ],
+        [
+          {
+            "level": 43,
+            "species": 47
+          },
+          {
+            "level": 43,
+            "species": 87
+          },
+          {
+            "level": 43,
+            "species": 113
+          }
+        ],
+        [
+          {
+            "level": 46,
+            "species": 45
+          },
+          {
+            "level": 46,
+            "species": 12
+          }
+        ],
+        [
+          {
+            "level": 44,
+            "species": 53
+          },
+          {
+            "level": 44,
+            "species": 38
+          }
+        ],
+        [
+          {
+            "level": 45,
+            "species": 2
+          },
+          {
+            "level": 45,
+            "species": 3
+          }
+        ],
+        [
+          {
+            "level": 45,
+            "species": 30
+          },
+          {
+            "level": 45,
+            "species": 31
+          }
+        ],
+        [
+          {
+            "level": 43,
+            "species": 53
+          },
+          {
+            "level": 43,
+            "species": 38
+          },
+          {
+            "level": 43,
+            "species": 26
+          }
+        ]
+      ]
+    },
+    {
+      "id": 33,
+      "key": "BRUNO",
+      "name": "BRUNO",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 53,
+            "species": 95
+          },
+          {
+            "level": 55,
+            "species": 107
+          },
+          {
+            "level": 55,
+            "species": 106
+          },
+          {
+            "level": 56,
+            "species": 95
+          },
+          {
+            "level": 58,
+            "species": 68
+          }
+        ]
+      ]
+    },
+    {
+      "id": 34,
+      "key": "BROCK",
+      "name": "BROCK",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 12,
+            "species": 74
+          },
+          {
+            "level": 14,
+            "species": 95
+          }
+        ]
+      ]
+    },
+    {
+      "id": 35,
+      "key": "MISTY",
+      "name": "MISTY",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 18,
+            "species": 120
+          },
+          {
+            "level": 21,
+            "species": 121
+          }
+        ]
+      ]
+    },
+    {
+      "id": 36,
+      "key": "LT_SURGE",
+      "name": "LT.SURGE",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 21,
+            "species": 100
+          },
+          {
+            "level": 18,
+            "species": 25
+          },
+          {
+            "level": 24,
+            "species": 26
+          }
+        ]
+      ]
+    },
+    {
+      "id": 37,
+      "key": "ERIKA",
+      "name": "ERIKA",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 29,
+            "species": 71
+          },
+          {
+            "level": 24,
+            "species": 114
+          },
+          {
+            "level": 29,
+            "species": 45
+          }
+        ]
+      ]
+    },
+    {
+      "id": 38,
+      "key": "KOGA",
+      "name": "KOGA",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 37,
+            "species": 109
+          },
+          {
+            "level": 39,
+            "species": 89
+          },
+          {
+            "level": 37,
+            "species": 109
+          },
+          {
+            "level": 43,
+            "species": 110
+          }
+        ]
+      ]
+    },
+    {
+      "id": 39,
+      "key": "BLAINE",
+      "name": "BLAINE",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 42,
+            "species": 58
+          },
+          {
+            "level": 40,
+            "species": 77
+          },
+          {
+            "level": 42,
+            "species": 78
+          },
+          {
+            "level": 47,
+            "species": 59
+          }
+        ]
+      ]
+    },
+    {
+      "id": 40,
+      "key": "SABRINA",
+      "name": "SABRINA",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 38,
+            "species": 64
+          },
+          {
+            "level": 37,
+            "species": 122
+          },
+          {
+            "level": 38,
+            "species": 49
+          },
+          {
+            "level": 43,
+            "species": 65
+          }
+        ]
+      ]
+    },
+    {
+      "id": 41,
+      "key": "GENTLEMAN",
+      "name": "GENTLEMAN",
+      "baseMoney": 7000,
+      "parties": [
+        [
+          {
+            "level": 18,
+            "species": 58
+          },
+          {
+            "level": 18,
+            "species": 58
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 32
+          },
+          {
+            "level": 19,
+            "species": 29
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 25
+          }
+        ],
+        [
+          {
+            "level": 48,
+            "species": 57
+          }
+        ],
+        [
+          {
+            "level": 17,
+            "species": 58
+          },
+          {
+            "level": 17,
+            "species": 77
+          }
+        ]
+      ]
+    },
+    {
+      "id": 42,
+      "key": "RIVAL2",
+      "name": "RIVAL2",
+      "baseMoney": 6500,
+      "parties": [
+        [
+          {
+            "level": 19,
+            "species": 17
+          },
+          {
+            "level": 16,
+            "species": 20
+          },
+          {
+            "level": 18,
+            "species": 64
+          },
+          {
+            "level": 20,
+            "species": 8
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 17
+          },
+          {
+            "level": 16,
+            "species": 20
+          },
+          {
+            "level": 18,
+            "species": 64
+          },
+          {
+            "level": 20,
+            "species": 2
+          }
+        ],
+        [
+          {
+            "level": 19,
+            "species": 17
+          },
+          {
+            "level": 16,
+            "species": 20
+          },
+          {
+            "level": 18,
+            "species": 64
+          },
+          {
+            "level": 20,
+            "species": 5
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 17
+          },
+          {
+            "level": 23,
+            "species": 58
+          },
+          {
+            "level": 22,
+            "species": 102
+          },
+          {
+            "level": 20,
+            "species": 64
+          },
+          {
+            "level": 25,
+            "species": 8
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 17
+          },
+          {
+            "level": 23,
+            "species": 130
+          },
+          {
+            "level": 22,
+            "species": 58
+          },
+          {
+            "level": 20,
+            "species": 64
+          },
+          {
+            "level": 25,
+            "species": 2
+          }
+        ],
+        [
+          {
+            "level": 25,
+            "species": 17
+          },
+          {
+            "level": 23,
+            "species": 102
+          },
+          {
+            "level": 22,
+            "species": 130
+          },
+          {
+            "level": 20,
+            "species": 64
+          },
+          {
+            "level": 25,
+            "species": 5
+          }
+        ],
+        [
+          {
+            "level": 37,
+            "species": 18
+          },
+          {
+            "level": 38,
+            "species": 58
+          },
+          {
+            "level": 35,
+            "species": 102
+          },
+          {
+            "level": 35,
+            "species": 65
+          },
+          {
+            "level": 40,
+            "species": 9
+          }
+        ],
+        [
+          {
+            "level": 37,
+            "species": 18
+          },
+          {
+            "level": 38,
+            "species": 130
+          },
+          {
+            "level": 35,
+            "species": 58
+          },
+          {
+            "level": 35,
+            "species": 65
+          },
+          {
+            "level": 40,
+            "species": 3
+          }
+        ],
+        [
+          {
+            "level": 37,
+            "species": 18
+          },
+          {
+            "level": 38,
+            "species": 102
+          },
+          {
+            "level": 35,
+            "species": 130
+          },
+          {
+            "level": 35,
+            "species": 65
+          },
+          {
+            "level": 40,
+            "species": 6
+          }
+        ],
+        [
+          {
+            "level": 47,
+            "species": 18
+          },
+          {
+            "level": 45,
+            "species": 111
+          },
+          {
+            "level": 45,
+            "species": 58
+          },
+          {
+            "level": 47,
+            "species": 102
+          },
+          {
+            "level": 50,
+            "species": 65
+          },
+          {
+            "level": 53,
+            "species": 9
+          }
+        ],
+        [
+          {
+            "level": 47,
+            "species": 18
+          },
+          {
+            "level": 45,
+            "species": 111
+          },
+          {
+            "level": 45,
+            "species": 130
+          },
+          {
+            "level": 47,
+            "species": 58
+          },
+          {
+            "level": 50,
+            "species": 65
+          },
+          {
+            "level": 53,
+            "species": 3
+          }
+        ],
+        [
+          {
+            "level": 47,
+            "species": 18
+          },
+          {
+            "level": 45,
+            "species": 111
+          },
+          {
+            "level": 45,
+            "species": 102
+          },
+          {
+            "level": 47,
+            "species": 130
+          },
+          {
+            "level": 50,
+            "species": 65
+          },
+          {
+            "level": 53,
+            "species": 6
+          }
+        ]
+      ]
+    },
+    {
+      "id": 43,
+      "key": "RIVAL3",
+      "name": "RIVAL3",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 61,
+            "species": 18
+          },
+          {
+            "level": 59,
+            "species": 65
+          },
+          {
+            "level": 61,
+            "species": 112
+          },
+          {
+            "level": 61,
+            "species": 59
+          },
+          {
+            "level": 63,
+            "species": 103
+          },
+          {
+            "level": 65,
+            "species": 9
+          }
+        ],
+        [
+          {
+            "level": 61,
+            "species": 18
+          },
+          {
+            "level": 59,
+            "species": 65
+          },
+          {
+            "level": 61,
+            "species": 112
+          },
+          {
+            "level": 61,
+            "species": 130
+          },
+          {
+            "level": 63,
+            "species": 59
+          },
+          {
+            "level": 65,
+            "species": 3
+          }
+        ],
+        [
+          {
+            "level": 61,
+            "species": 18
+          },
+          {
+            "level": 59,
+            "species": 65
+          },
+          {
+            "level": 61,
+            "species": 112
+          },
+          {
+            "level": 61,
+            "species": 103
+          },
+          {
+            "level": 63,
+            "species": 130
+          },
+          {
+            "level": 65,
+            "species": 6
+          }
+        ]
+      ]
+    },
+    {
+      "id": 44,
+      "key": "LORELEI",
+      "name": "LORELEI",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 54,
+            "species": 87
+          },
+          {
+            "level": 53,
+            "species": 91
+          },
+          {
+            "level": 54,
+            "species": 80
+          },
+          {
+            "level": 56,
+            "species": 124
+          },
+          {
+            "level": 56,
+            "species": 131
+          }
+        ]
+      ]
+    },
+    {
+      "id": 45,
+      "key": "CHANNELER",
+      "name": "CHANNELER",
+      "baseMoney": 3000,
+      "parties": [
+        [
+          {
+            "level": 22,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 92
+          },
+          {
+            "level": 23,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 93
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 92
+          },
+          {
+            "level": 23,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 23,
+            "species": 93
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 93
+          }
+        ],
+        [
+          {
+            "level": 22,
+            "species": 92
+          },
+          {
+            "level": 22,
+            "species": 92
+          },
+          {
+            "level": 22,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 24,
+            "species": 92
+          }
+        ],
+        [
+          {
+            "level": 34,
+            "species": 92
+          },
+          {
+            "level": 34,
+            "species": 93
+          }
+        ],
+        [
+          {
+            "level": 38,
+            "species": 93
+          }
+        ],
+        [
+          {
+            "level": 33,
+            "species": 92
+          },
+          {
+            "level": 33,
+            "species": 92
+          },
+          {
+            "level": 33,
+            "species": 93
+          }
+        ]
+      ]
+    },
+    {
+      "id": 46,
+      "key": "AGATHA",
+      "name": "AGATHA",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 56,
+            "species": 94
+          },
+          {
+            "level": 56,
+            "species": 42
+          },
+          {
+            "level": 55,
+            "species": 93
+          },
+          {
+            "level": 58,
+            "species": 24
+          },
+          {
+            "level": 60,
+            "species": 94
+          }
+        ]
+      ]
+    },
+    {
+      "id": 47,
+      "key": "LANCE",
+      "name": "LANCE",
+      "baseMoney": 9900,
+      "parties": [
+        [
+          {
+            "level": 58,
+            "species": 130
+          },
+          {
+            "level": 56,
+            "species": 148
+          },
+          {
+            "level": 56,
+            "species": 148
+          },
+          {
+            "level": 60,
+            "species": 142
+          },
+          {
+            "level": 62,
+            "species": 149
+          }
+        ]
+      ]
+    }
+  ]
+}

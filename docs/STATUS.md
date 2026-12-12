@@ -4,8 +4,8 @@ Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
 
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Versão:** 2.0.0+1 · **Fase atual:** Fase 2 — núcleo Gen 1 (em andamento)
-**PARADO EM:** P2-T1 e a primeira parte de P2-T3 concluídas (núcleo puro +
-testes). Próxima: P2-T2 (`build_data_from_pokered.py` e JSON reais).
+**PARADO EM:** P2-T1, P2-T2 e a primeira parte de P2-T3 concluídas (núcleo
+puro + dados reais do pokered). Próxima: P2-T4 (efeitos dos 165 golpes).
 
 ## Última verificação
 
@@ -13,7 +13,7 @@ testes). Próxima: P2-T2 (`build_data_from_pokered.py` e JSON reais).
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **663 verdes** |
+| `flutter test --concurrency=1` | **674 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
 
 ## Fase 2 — o que já existe (`lib/core/`, Dart puro)
@@ -33,10 +33,20 @@ testes). Próxima: P2-T2 (`build_data_from_pokered.py` e JSON reais).
 
 Testes correspondentes em `test/core/` (39 testes).
 
+### Dados reais (P2-T2)
+
+- `tools/build_data_from_pokered.py` gera 6 JSON determinísticos em
+  `assets/data/gen1/`: 151 espécies, 165 golpes, 15 tipos/82 matchups,
+  83 itens + 55 máquinas, 47 treinadores e 58 áreas selvagens.
+- `tools/verify_parity.py` regenera, compara e valida referências cruzadas.
+- `test/gen1_data_test.dart` (11 testes) valida schema e paridade com
+  `TypeChart`/`ExpGen1`.
+- Dados antigos seguem intactos até P2-T7.
+
 ## Fase 2 — o que falta
 
-- **P2-T2** `tools/build_data_from_pokered.py` + JSON (151/165/treinadores/
-  encontros/mapas) e remoção dos dados antigos.
+- **P2-T2b** completar dados: lojas, falas de treinador, IA e texto de Pokédex
+  em pt-BR.
 - **P2-T4** efeitos dos 165 golpes (módulos pequenos + teste por efeito).
 - **P2-T5** IA de treinador por classe.
 - **P2-T6** `tools/verify_parity.py` + `test/parity_test.dart`.
