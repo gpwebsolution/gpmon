@@ -28,6 +28,12 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 - `coverage/`, `test/failures/` e `tools/__pycache__` removidos do
   versionamento.
 
+### Fase 2 — Núcleo Gen 1 (em andamento)
+
+- `lib/core/`: RNG determinístico, tabela de tipos (82 entradas do pokered),
+  estágios, stats/DVs/Stat Exp, dano, captura e as 6 curvas de experiência.
+- 39 testes novos em `test/core/`.
+
 ### Fase 1 — Documentação
 
 - Documentação antiga apagada e reescrita do zero, orientada ao Pokémon Red.

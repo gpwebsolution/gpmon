@@ -17,5 +17,5 @@ houver divergência, ela é registrada aqui antes de implementar.
 | D8 | Nomes | Pokémon em inglês; UI/diálogos em **pt-BR**. Jogador/rival com sugestões traduzidas. | Nomes personalizados. |
 | D9 | Distribuição | **Sideload (APK)**, sem Play Store/AAB; repo recomendado **privado**. | Play Store (rejeitado por direitos). |
 | D10 | Determinismo | Todo RNG atrás de `GameRng` com seed; batalhas reproduzíveis. | `Random()` global. |
-| D11 | Ghost→Psychic (Gen 1) | Seguir **o código/data do pokered**; a crença popular de 0× precisa ser confirmada na rotina de dano antes de codificar. Ver `PENDENCIAS.md`. | Aplicar 0× por memória (não fazer). |
+| D11 | Ghost→Psychic (Gen 1) | **0×**, conforme `data/types/type_matchups.asm` (`GHOST, PSYCHIC_TYPE, NO_EFFECT`). | Usar 1× (não fiel). |
 | D12 | Baseline | Tag `gpmon-v1.1.0-baseline` preservada; histórico não reescrito. | — |

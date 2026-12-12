@@ -33,8 +33,8 @@ Depois, nesta ordem:
    que casa (`TypeEffects`), na ordem da tabela. Fatores
    (`constants/battle_constants.asm`): super = 20, more = 15, neutro = 10,
    pouco = 5, nulo = 0.
-   - Se o dano virar 0 por efetividade (ex.: 0.25×), o golpe **erra**
-     (`wMoveMissed`).
+   - Se o dano virar 0 por efetividade (ex.: 0.25× ou imunidade), o golpe
+     **erra** (`wMoveMissed`).
 3. **Aleatório**: `dano * rnd(217..255) / 255` (`data/battle/`).
 4. Limites **antes** da efetividade: mínimo 2, máximo 999
    (`MIN_NEUTRAL_DAMAGE`, `MAX_NEUTRAL_DAMAGE`).
@@ -65,7 +65,8 @@ Sorteia `rnd(0..255) < limiar`. No crítico o **nível é dobrado** no dano e
 | +5 | 35/10 |
 | +6 | 4 |
 
-Precisão/evasão usam tabela própria (confirmar em `stat_modifiers.asm`).
+Precisão/evasão usam a **mesma** tabela no Red, com a evasão refletida
+(`14 - mod`); implementado em `lib/core/stat_stages.dart`.
 
 ## Ordem de turno
 
@@ -103,8 +104,10 @@ Precisão/evasão usam tabela própria (confirmar em `stat_modifiers.asm`).
 
 - `exp = floor(baseExp * nivelDoDerrotado / 7)`; ×1,5 em treinador; dividido
   entre os participantes; nível máximo 100.
-- Curvas (`data/pokemon/growth_rates.asm`, confirmar valores):
+- Curvas (`data/growth_rates.asm`): a Gen 1 tem **6** grupos, não 4:
   - **Medium Fast:** `n³`
+  - **Slightly Fast:** `(3/4)n³ + 10n² − 30`
+  - **Slightly Slow:** `(3/4)n³ + 20n² − 70`
   - **Medium Slow:** `(6/5)n³ − 15n² + 100n − 140`
   - **Fast:** `4n³/5`
   - **Slow:** `5n³/4`

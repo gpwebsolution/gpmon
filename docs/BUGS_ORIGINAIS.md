@@ -11,7 +11,7 @@ para teste e deve ser implementado **de propósito**, com referência ao pokered
 | B-02 | Focus Energy | Em vez de aumentar o crítico, **reduz** (bug de inversão). | `engine/battle/core.asm` |
 | B-03 | Hyper Beam | Não recarrega se derrubar o alvo. | `engine/battle/core.asm` |
 | B-04 | Wrap/Bind/Fire Spin/Clamp | Alvo preso não age até o efeito terminar; pode ser reativado. | `engine/battle/core.asm` |
-| B-05 | Psíquico × Fantasma | Comportamento real a confirmar na rotina de dano (ver `PENDENCIAS.md` D-02). | `data/types/type_matchups.asm` + `core.asm` |
+| B-05 | Fantasma → Psíquico | Efetividade **0×** (o golpe erra), conforme a tabela. | `data/types/type_matchups.asm` (`GHOST, PSYCHIC_TYPE, NO_EFFECT`) |
 | B-06 | Especial único | Ataque Especial = Defesa Especial (um só atributo). | `data/pokemon/base_stats` |
 | B-07 | Estágios extremos | Multiplicadores fixos truncados (ex.: -6 = 25/100). | `data/battle/stat_modifiers.asm` |
 | B-08 | Toxic + Leech Seed | Contador de veneno crescente acumula com Leech Seed. | `engine/battle/core.asm` |

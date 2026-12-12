@@ -22,7 +22,8 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
 
 - **D-01** — `assets/images/items/` e `assets/images/fx/` têm 14 PNGs com alpha
   parcial. Serão refeitos na Fase 3; `tools/check_assets.py` emite aviso.
-- **D-02** — Fantasma→Psíquico: a tabela `type_matchups.asm` do pokered **não**
-  contém a entrada; verificar a rotina de dano antes de assumir 0×.
+- **D-02** — Fantasma→Psíquico: **confirmado 0×** em
+  `data/types/type_matchups.asm` (`GHOST, PSYCHIC_TYPE, NO_EFFECT`). Não é
+  mais pendência; implementado em `lib/core/type_chart.dart` e testado.
 - **D-03** — Antigos saves (≤ v4) não serão migrados; o jogo deve avisar e
   iniciar um save novo sem crash.
