@@ -42,6 +42,11 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
   paralisia e confusão conforme `core.asm`/`effects.asm`.
 - `lib/core/turn_order_gen1.dart`: Quick Attack/Counter e desempate 128/256.
 - 20 testes novos de status/ordem de turno.
+- `lib/core/move_effect_gen1.dart`: matemática dos efeitos dos 165 golpes —
+  status/stat/flinch/confusão com os limites exatos do pokered, multi-hit,
+  dano fixo, OHKO, recuo/dreno/cura, Pay Day e flags. Efeitos dependentes de
+  estado de batalha ficam em `deferredEffects` (Fase 3).
+- 27 testes novos de efeitos; suíte em **721 verdes**.
 
 ### Fase 1 — Documentação
 

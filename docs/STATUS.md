@@ -4,8 +4,8 @@ Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
 
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Versão:** 2.0.0+1 · **Fase atual:** Fase 2 — núcleo Gen 1 (em andamento)
-**PARADO EM:** P2-T1, P2-T2 e o núcleo de batalha de P2-T3 (dano, captura, exp,
-status e ordem de turno). Próxima: P2-T4 (efeitos dos 165 golpes).
+**PARADO EM:** P2-T1 a P2-T4 (dano, captura, exp, status, ordem de turno e a
+matemática dos efeitos dos 165 golpes). Próxima: P2-T5 (IA de treinador).
 
 ## Última verificação
 
@@ -13,7 +13,7 @@ status e ordem de turno). Próxima: P2-T4 (efeitos dos 165 golpes).
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **694 verdes** |
+| `flutter test --concurrency=1` | **721 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
 
 ## Fase 2 — o que já existe (`lib/core/`, Dart puro)
@@ -34,8 +34,12 @@ status e ordem de turno). Próxima: P2-T4 (efeitos dos 165 golpes).
   paralisia e confusão, com imunidades por tipo do golpe.
 - `turn_order_gen1.dart` — Quick Attack primeiro, Counter por último, Velocidade
   com paralisia e desempate 128/256.
+- `move_effect_gen1.dart` — status/stat/flinch/confusão, multi-hit, dano fixo
+  (Super Fang, Psywave etc.), OHKO, recuo, dreno, cura, Pay Day e flags
+  (Explosion, Hyper Beam, Swift, Splash). Os 20 efeitos que dependem de estado
+  de batalha estão em `deferredEffects` (Fase 3).
 
-Testes correspondentes em `test/core/` (39 testes).
+Testes correspondentes em `test/core/` (66 testes).
 
 ### Dados reais (P2-T2)
 
@@ -51,7 +55,8 @@ Testes correspondentes em `test/core/` (39 testes).
 
 - **P2-T2b** completar dados: lojas, falas de treinador, IA e texto de Pokédex
   em pt-BR.
-- **P2-T4** efeitos dos 165 golpes (módulos pequenos + teste por efeito).
+- **P2-T4b** integrar os 20 efeitos adiados (Reflect, Leech Seed, Transform…)
+  ao motor de batalha da Fase 3.
 - **P2-T5** IA de treinador por classe.
 - **P2-T6** `tools/verify_parity.py` + `test/parity_test.dart`.
 - **P2-T7** remover Gen 3/habilidades/shiny/item segurado e migrar o save.

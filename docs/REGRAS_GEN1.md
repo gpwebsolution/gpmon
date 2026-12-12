@@ -96,6 +96,44 @@ Precisão/evasão usam a **mesma** tabela no Red, com a evasão refletida
 - Fontes: `engine/battle/core.asm` e `engine/battle/effects.asm`;
   implementado em `lib/core/status_gen1.dart`.
 
+## Efeitos de golpe (`engine/battle/effects.asm`, `core.asm`)
+
+As chances usam `P percent = P*255/100` (divisão inteira); efeitos
+secundários usam `+ 1` no limite, exceto confusão.
+
+| Efeito | Limite (`BattleRandom <`) | P |
+|---|---:|---:|
+| Veneno secundário 1 / 2 | 52 / 103 | 20% / 40% |
+| Queimadura, congelamento ou paralisia secundária 1 | 26 | 10% |
+| Queimadura, congelamento ou paralisia secundária 2 | 77 | 30% |
+| Flinch secundário 1 / 2 | 26 / 77 | 10% / 30% |
+| Confusão secundária | 25 | 10% (sem +1) |
+| Queda de stat como efeito de dano | 85 | 33% +1 |
+| Golpe comum de queda de stat "errar" (bug) | 64 | 25% +1 |
+
+- **Status garantido** (Sing, PoisonPowder, Thunder Wave…): aplica se o golpe
+  acertar, respeitando a imunidade por tipo do golpe (`status_gen1.dart`).
+- **Multi-hit:** Double Kick/Twineedle = 2 golpes; 2–5 golpes usa
+  `rnd(0..3)`, e só re-sorteia se cair em 2/3 → 3/8, 3/8, 1/8, 1/8.
+- **Dano fixo:** Sonic Boom 20, Dragon Rage 40, Seismic Toss/Night Shade =
+  nível do usuário, Super Fang = `max(1, HP/2)`, Psywave = `rnd` em
+  `[1, nível*1.5)`.
+- **OHKO:** exige Velocidade do usuário `>=` a do alvo (a precisão de 30% é
+  testada antes); sem isso, falha.
+- **Recuo:** 1/4 do dano (Struggle 1/2), mínimo 1. **Dreno:** cura 1/2 do
+  dano, mínimo 1. **Cura:** Recover/Softboiled metade do HP máximo; Rest cura
+  tudo e dorme 2 turnos.
+- **Jump Kick que erra:** 1 de dano (bug do `wDamage` zerado).
+- **Pay Day:** espalha moedas = `nível * 2`.
+- **Explosion/Selfdestruct:** usuário desmaia; **Hyper Beam** recarrega;
+  **Swift** nunca erra; **Splash** não faz nada.
+- Efeitos que dependem de estado (Bide, Charge, Conversion, Disable, Fly,
+  Focus Energy, Haze, Leech Seed, Light Screen, Metronome, Mimic, Mirror Move,
+  Mist, Rage, Reflect, Substitute, Whirlwind/Roar/Teleport, Thrash/Petal
+  Dance, Transform, trapping) estão classificados em `deferredEffects` e serão
+  ligados ao motor de batalha na Fase 3.
+- Implementado em `lib/core/move_effect_gen1.dart`.
+
 ## Captura (`engine/items/item_effects.asm`, `ItemUseBall`)
 
 1. Em batalha de treinador a bola é bloqueada e gasta.

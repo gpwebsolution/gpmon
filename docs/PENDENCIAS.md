@@ -31,3 +31,9 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
   `IF DEF(_RED)`/`IF DEF(_BLUE)` (Route 2/22 etc.). Blue pode virar opção depois.
 - **D-11** — O texto da Pokédex ainda não é extraído/traduzido; só categoria,
   altura e peso entram em `species.json`. Tradução fica para P3.
+- **D-12** — 20 efeitos de golpe dependem de estado de batalha (Bide, Charge,
+  Conversion, Disable, Fly, Focus Energy, Haze, Leech Seed, Light Screen,
+  Metronome, Mimic, Mirror Move, Mist, Rage, Reflect, Substitute,
+  Whirlwind/Roar/Teleport, Thrash/Petal Dance, Transform, trapping). A
+  matemática dos demais 48 já está em `lib/core/move_effect_gen1.dart`; estes
+  20 serão ligados ao motor de batalha na Fase 3.
