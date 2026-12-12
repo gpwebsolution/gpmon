@@ -4,8 +4,8 @@ Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
 
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Versão:** 2.0.0+1 · **Fase atual:** Fase 2 — núcleo Gen 1 (em andamento)
-**PARADO EM:** P2-T1, P2-T2 e a primeira parte de P2-T3 concluídas (núcleo
-puro + dados reais do pokered). Próxima: P2-T4 (efeitos dos 165 golpes).
+**PARADO EM:** P2-T1, P2-T2 e o núcleo de batalha de P2-T3 (dano, captura, exp,
+status e ordem de turno). Próxima: P2-T4 (efeitos dos 165 golpes).
 
 ## Última verificação
 
@@ -13,7 +13,7 @@ puro + dados reais do pokered). Próxima: P2-T4 (efeitos dos 165 golpes).
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **674 verdes** |
+| `flutter test --concurrency=1` | **694 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
 
 ## Fase 2 — o que já existe (`lib/core/`, Dart puro)
@@ -30,6 +30,10 @@ puro + dados reais do pokered). Próxima: P2-T4 (efeitos dos 165 golpes).
   fatores por bola, status, balanços 10/30/70).
 - `exp_gen1.dart` — **6** curvas de `data/growth_rates.asm`, nível por exp e
   ganho de exp com bônus/divisão.
+- `status_gen1.dart` — sono, veneno/tóxico, queimadura, congelamento,
+  paralisia e confusão, com imunidades por tipo do golpe.
+- `turn_order_gen1.dart` — Quick Attack primeiro, Counter por último, Velocidade
+  com paralisia e desempate 128/256.
 
 Testes correspondentes em `test/core/` (39 testes).
 

@@ -38,6 +38,10 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
   selvagens) direto do pokered, de forma determinística.
 - `tools/verify_parity.py`: regenera, compara e valida referências cruzadas.
 - `test/gen1_data_test.dart` (11 testes): schema + paridade com `lib/core/`.
+- `lib/core/status_gen1.dart`: sono, veneno/tóxico, queimadura, congelamento,
+  paralisia e confusão conforme `core.asm`/`effects.asm`.
+- `lib/core/turn_order_gen1.dart`: Quick Attack/Counter e desempate 128/256.
+- 20 testes novos de status/ordem de turno.
 
 ### Fase 1 — Documentação
 

@@ -70,17 +70,31 @@ Precisão/evasão usam a **mesma** tabela no Red, com a evasão refletida
 
 ## Ordem de turno
 
-- Prioridade: Quick Attack +1, Counter -1, demais 0.
-- Empate: maior Velocidade; empate total = 50% (confirmar RNG do pokered).
+- A Gen 1 **não tem tabela de prioridade**. Só dois golpes são especiais:
+  **Quick Attack** sempre age antes e **Counter** sempre age depois. Se ambos
+  usam o mesmo especial, decide a Velocidade.
+- Demais golpes: maior Velocidade efetiva (após estágios) age primeiro.
+- Paralisia: Velocidade `>>2` (mínimo 1) — ver `lib/core/turn_order_gen1.dart`.
+- Empate total: `BattleRandom < 50 percent + 1` (= 128/256) favorece o jogador.
 
 ## Status
 
-- **Paralisia:** Velocidade ÷4; 25% de "totalmente paralisado".
+- Um Pokémon só pode ter **um** status principal por vez.
+- **Paralisia:** Velocidade ÷4; 25% de "totalmente paralisado" (`< 63/256`).
 - **Queimadura:** Ataque ÷2 no dano físico + 1/16 do HP por turno.
-- **Veneno:** 1/16 do HP; **Toxic** cresce N/16 e acumula com Leech Seed.
-- **Sono:** 1–7 turnos; não age; acordar consome o turno.
-- **Congelamento:** só descongela ao receber golpe de Fogo (ou Haze).
-- **Confusão:** 1–4 turnos; 50% de se ferir (golpe físico sem tipo, poder 40).
+- **Veneno:** 1/16 do HP; **Toxic** multiplica pelo contador crescente
+  (1×, 2×, 3×…). O glitch de acumular com Leech Seed será modelado junto com
+  Leech Seed.
+- **Sono:** contador 1–7; não age; ao acordar **perde o turno**.
+- **Congelamento:** só descongela ao receber golpe de Fogo com chance de
+  queimar (Fire Spin não descongela).
+- **Confusão:** contador 2–5 (`rng & 3 + 2`); ~50% de se ferir com golpe físico
+  sem tipo, poder 40, sem STAB/crítico/rolagem.
+- **Imunidade por tipo do golpe:** golpe do mesmo tipo do alvo não aplica
+  queimadura/congelamento/paralisia (Body Slam não paralisa Normal). Exceção:
+  **Thunder Wave** paralisa Elétrico, mas não Ground.
+- Fontes: `engine/battle/core.asm` e `engine/battle/effects.asm`;
+  implementado em `lib/core/status_gen1.dart`.
 
 ## Captura (`engine/items/item_effects.asm`, `ItemUseBall`)
 
