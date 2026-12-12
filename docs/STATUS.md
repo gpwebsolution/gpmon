@@ -1,47 +1,55 @@
 # STATUS — GPMON
 
-**Versão:** 1.1.0+2
-**Testes reais:** 619 verdes (`flutter test --concurrency=1`),
-`flutter analyze` limpo e cobertura dentro do mínimo
-(`dart run tools/check_coverage.dart`).
-**Fase atual:** F38 concluída (T1–T4). F37 concluída (T1–T5). F36 concluída
-(T1–T6).
-**Tarefa atual:** validação manual em aparelho real (`docs/QA_DEVICE.md`) e,
-opcionalmente, F33-T8 (modo 240×160, adiado por D4).
+**Branch de trabalho:** `red-replica`
+**Baseline congelada:** tag `gpmon-v1.1.0-baseline` (commit `f07de88`)
+**Data:** 2026-12-11
+**Fase atual:** Fase 0 — Baseline, congelamento e higiene
+**PARADO EM:** Fase 0 concluída (P0-T1 … P0-T6); próxima é a Fase 1 (documentação).
 
-**PARADO EM:** polimento visual F38 concluído (arte individual das espécies,
-plataformas de batalha, `AutoFitText`/`PixelCursor` e goldens de mapas
-regenerados). Release 1.1.0+2 pronto para **sideload**: APKs por ABI assinados
-(~11,7/12,2/12,4 MB, `CN=GPMON, O=GP Web Solution`); marca GPMON usa a logo
-oficial do autor. O jogo **não vai para a Play Store** (sem AAB). O que falta é
-só a verificação física do checklist `docs/QA_DEVICE.md` (não automatizável
-aqui) e a decisão sobre a tarefa opcional D4.
+## Baseline (P0-T1)
 
-## Últimas 5 entregas (mais recentes primeiro)
+Ambiente: Flutter 3.47.7 stable / Dart 3.13.5 / Linux.
 
-1. F38-T1–T4: arte individual de todas as espécies, ícones de itens/insígnias
-   e plataformas de batalha por contexto; batalha com fundo `BoxFit.cover` e
-   HUD reorganizado; `AutoFitText`/`PixelCursor` em todos os menus; novas
-   regressões de bounds e de corte de nomes; goldens de mapas regenerados.
-2. F37-T1–T5: bump 1.1.0+2; marca GPMON oficial (logo/ícone/splash) por
-   `tools/generate_brand.py`; APKs por ABI assinados para sideload (sem Play
-   Store/AAB); `docs/RELEASE_ANDROID.md` atualizado.
-3. F36-T5: portão de cobertura `tools/check_coverage.dart` (batalha ≥90%,
-   modelos ≥85%, save ≥80%, scripts ≥85%) com testes de todos os comandos do
-   `ScriptEngine` e dos três armazenamentos de save.
-4. F36-T4: CI com format/analyze/testes+cobertura e portão em Linux, cache do
-   Flutter, APK debug como artefato e `coverage/lcov.info` publicado.
-5. F36-T3: estresse acelerado de 600 encontros em `test/stress_soak_test.dart`
-   sem vazamento de telas, batalhas, vozes de áudio ou loops; checklist de
-   aparelho atualizado.
+| Comando | Resultado |
+|---|---|
+| `flutter pub get` | OK |
+| `flutter analyze` | 0 issues |
+| `flutter test --concurrency=1` | **620 verdes** (após Fase 0) |
+
+Baseline bruta: 618 verdes / 1 vermelho (`golden: tela de título`), 619 total.
+O diff era de 8864 px (38,47%) com diferença de 1–2 por canal RGB em um
+gradiente de fundo animado — drift de renderização do toolchain, não bug de
+regra. Golden regenerado em Linux (`--update-goldens`); só esse PNG mudou.
+Com o novo teste de allowlist de pré-carga, o total foi a **620 verdes**.
+
+## Entregas da Fase 0
+
+1. **P0-T2:** tag anotada `gpmon-v1.1.0-baseline` + branch `red-replica`.
+2. **P0-T3:** `coverage/lcov.info`, `test/failures/**` (52) e
+   `tools/__pycache__` removidos do versionamento; `.gitignore` ampliado
+   (coverage, failures, keystores, `key.properties`, `local.properties`,
+   `assets_src/`, artefatos de build).
+3. **P0-T4:** `assets/images/pokemon/` (780 arq., 42 MB) movida para
+   `assets_src/pokemon_raw/` (fora do bundle, gitignored). Removidos 213
+   arquivos de lixo (201 `.html`, `.svg`, `.gif`, `.txt`, logos e downloads).
+   Restam **567 PNG**: 453 sprites RG de Pokémon (151 espécies × 3 tamanhos,
+   **frente apenas**), 67 itens, 25 mapas, 22 retratos. Inventário completo em
+   `docs/ARTE.md`.
+4. **P0-T5:** `lib/game/preload.dart` não varre mais o `AssetManifest`.
+   Aquece uma **allowlist explícita** de UI (`uiImages` + insígnias). Novo
+   teste garante que nada de `pokemon/`, `creatures/` ou `trainers/` entra no
+   boot.
+5. **P0-T6:** `tools/check_assets.py` valida referências quebradas, assets de
+   UI não referenciados, alpha parcial em pixel art e (para `pokemon/`) 4 tons.
+   Hoje: 0 erros, 14 avisos de arte legada (`items/`, `fx/`) a refazer na Fase 3.
+
+## Pendências conhecidas
+
+Ver `docs/PENDENCIAS.md`: costas dos 151 Pokémon, sprites RB nativos 56×56,
+músicas em OGG, etc.
 
 ## Regras rápidas
 
 - Uma fase/tarefa por vez; bug = teste que falha primeiro.
-- Fechar tarefa: `dart format .` → `flutter analyze` → `flutter test` →
-  marcar `[x] V` no ROADMAP → atualizar este STATUS.
-- Se o contexto acabar: deixe a base verde e escreva a linha PARADO EM aqui.
-- Não ler arquivos > 400 linhas inteiros; usar `grep -n`/`sed -n`.
-- Decisões D1=B e D3=Gen 3 registradas; D4 (240×160) segue pendente/opcional.
-- Goldens de batalha/mapas em `test/goldens/`; só regenere em Linux.
-- Regenerar marca: `python3 tools/generate_brand.py`.
+- Fim de fase: `dart format .` → `flutter analyze` → `flutter test
+  --concurrency=1` → este arquivo → commit.

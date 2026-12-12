@@ -17,6 +17,33 @@ void main() {
     expect(assets, contains('assets/images/logo.png'));
   });
 
+  test('pré-carga de boot usa allowlist e não varre o bundle', () async {
+    const forbiddenPrefixes = [
+      'assets/images/pokemon/',
+      'assets/images/creatures/',
+      'assets/images/trainers/',
+    ];
+    for (final asset in GamePreloader.uiImages) {
+      final path = 'assets/images/$asset';
+      for (final prefix in forbiddenPrefixes) {
+        expect(path.startsWith(prefix), isFalse, reason: path);
+      }
+      expect(GamePreloader.isPreloadAllowlisted(path), isTrue, reason: path);
+    }
+    for (final prefix in forbiddenPrefixes) {
+      expect(
+        GamePreloader.isPreloadAllowlisted('${prefix}001.png'),
+        isFalse,
+        reason: prefix,
+      );
+    }
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final bundled = manifest.listAssets().toSet();
+    for (final asset in GamePreloader.uiImages) {
+      expect(bundled, contains('assets/images/$asset'), reason: asset);
+    }
+  });
+
   testWidgets('splash mostra a logo e o aviso de carregamento', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: BootSplash()));
     expect(find.text('CARREGANDO...'), findsOneWidget);

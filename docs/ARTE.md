@@ -1,0 +1,312 @@
+# ARTE — Inventário da pasta `assets/images/pokemon/` (P0-T4)
+
+Gerado em 2026-12-11 a partir da triagem de `assets_src/pokemon_raw/` (movida para fora do bundle).
+
+## Regras
+
+- Nada desta pasta é empacotado no APK. Ela é fonte bruta para o pipeline `tools/import_assets.py` (Fase 3).
+
+- Os arquivos são miniaturas *RG* (Red/Green japonês), em escala não inteira e com antialiasing; **não servem como asset final**. O pipeline deve recuperar o sprite nativo (56×56 frente) ou o autor deve fornecer os sprites RB nativos.
+
+- Costas (back) **não existem** nesta pasta e estão registradas em `docs/PENDENCIAS.md`.
+
+## Resumo
+
+| Categoria | Arquivos |
+|---|---:|
+| pokemon | 453 |
+| item | 67 |
+| mapa | 25 |
+| treinador | 22 |
+| indefinido | 0 |
+| **Total** | **567** |
+
+Lixo removido (download de wiki): 201 `.html`, 1 `.svg` (346 KB), 1 `.gif`, 1 `.txt` vazio (204 arquivos).
+
+## Pokémon (frente apenas)
+
+| Dex | Nome (arquivo) | Tamanhos px | Frente | Costas | Status |
+|---:|---|---|---|---|---|
+| 001 | Bulbasaur | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 002 | Ivysaur | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 003 | Venusaur | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 004 | Charmander | 105, 158, 210 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 005 | Charmeleon | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 006 | Charizard | 104, 157, 209 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 007 | Squirtle | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 008 | Wartortle | 102, 153, 205 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 009 | Blastoise | 112, 168, 224 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 010 | Caterpie | 120, 180, 239 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 011 | Metapod | 95, 143, 190 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 012 | Butterfree | 112, 168, 224 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 013 | Weedle | 114, 171, 228 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 014 | Kakuna | 57, 86, 115 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 015 | Beedrill | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 016 | Pidgey | 115, 172, 229 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 017 | Pidgeotto | 116, 174, 232 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 018 | Pidgeot | 87, 131, 175 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 019 | Rattata | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 020 | Raticate | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 021 | Spearow | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 022 | Fearow | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 023 | Ekans | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 024 | Arbok | 108, 162, 216 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 025 | Pikachu | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 026 | Raichu | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 027 | Sandshrew | 111, 167, 223 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 028 | Sandslash | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 029 | Nidoran | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 030 | Nidorina | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 031 | Nidoqueen | 111, 167, 223 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 032 | Nidoran | 113, 170, 227 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 033 | Nidorino | 96, 145, 193 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 034 | Nidoking | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 035 | Clefairy | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 036 | Clefable | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 037 | Vulpix | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 038 | Ninetales | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 039 | Jigglypuff | 111, 167, 223 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 040 | Wigglytuff | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 041 | Zubat | 119, 178, 238 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 042 | Golbat | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 043 | Oddish | 115, 172, 230 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 044 | Gloom | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 045 | Vileplume | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 046 | Paras | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 047 | Parasect | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 048 | Venonat | 107, 161, 214 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 049 | Venomoth | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 050 | Diglett | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 051 | Dugtrio | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 052 | Meowth | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 053 | Persian | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 054 | Psyduck | 106, 159, 213 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 055 | Golduck | 111, 166, 222 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 056 | Mankey | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 057 | Primeape | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 058 | Growlithe | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 059 | Arcanine | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 060 | Poliwag | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 061 | Poliwhirl | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 062 | Poliwrath | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 063 | Abra | 115, 172, 230 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 064 | Kadabra | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 065 | Alakazam | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 066 | Machop | 83, 124, 166 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 067 | Machoke | 119, 178, 238 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 068 | Machamp | 112, 168, 223 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 069 | Bellsprout | 82, 124, 165 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 070 | Weepinbell | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 071 | Victreebel | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 072 | Tentacool | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 073 | Tentacruel | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 074 | Geodude | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 075 | Graveler | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 076 | Golem | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 077 | Ponyta | 100, 151, 201 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 078 | Rapidash | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 079 | Slowpoke | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 080 | Slowbro | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 081 | Magnemite | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 082 | Magneton | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 083 | Farfetch'd | 91, 137, 183 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 084 | Doduo | 84, 127, 169 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 085 | Dodrio | 105, 158, 210 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 086 | Seel | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 087 | Dewgong | 86, 129, 171 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 088 | Grimer | 110, 164, 219 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 089 | Muk | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 090 | Shellder | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 091 | Cloyster | 117, 175, 234 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 092 | Gastly | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 093 | Haunter | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 094 | Gengar | 103, 154, 206 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 095 | Onix | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 096 | Drowzee | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 097 | Hypno | 96, 144, 192 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 098 | Krabby | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 099 | Kingler | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 100 | Voltorb | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 101 | Electrode | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 102 | Exeggcute | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 103 | Exeggutor | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 104 | Cubone | 115, 172, 229 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 105 | Marowak | 102, 152, 203 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 106 | Hitmonlee | 115, 172, 229 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 107 | Hitmonchan | 86, 130, 173 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 108 | Lickitung | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 109 | Koffing | 113, 169, 225 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 110 | Weezing | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 111 | Rhyhorn | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 112 | Rhydon | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 113 | Chansey | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 114 | Tangela | 105, 158, 211 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 115 | Kangaskhan | 117, 175, 233 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 116 | Horsea | 96, 145, 193 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 117 | Seadra | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 118 | Goldeen | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 119 | Seaking | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 120 | Staryu | 110, 165, 220 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 121 | Starmie | 113, 169, 225 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 122 | Mr._Mime | 90, 136, 181 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 123 | Scyther | 111, 167, 223 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 124 | Jynx | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 125 | Electabuzz | 110, 165, 220 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 126 | Magmar | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 127 | Pinsir | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 128 | Tauros | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 129 | Magikarp | 116, 174, 232 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 130 | Gyarados | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 131 | Lapras | 115, 172, 230 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 132 | Ditto | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 133 | Eevee | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 134 | Vaporeon | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 135 | Jolteon | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 136 | Flareon | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 137 | Porygon | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 138 | Omanyte | 109, 163, 217 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 139 | Omastar | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 140 | Kabuto | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 141 | Kabutops | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 142 | Aerodactyl | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 143 | Snorlax | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 144 | Articuno | 82, 124, 165 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 145 | Zapdos | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 146 | Moltres | 99, 149, 199 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 147 | Dratini | 109, 164, 219 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 148 | Dragonair | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 149 | Dragonite | 109, 164, 219 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 150 | Mewtwo | 88, 132, 177 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+| 151 | Mew | 120, 180, 240 | ✅ RG | ❌ | Converter p/ 56×56 4 tons |
+
+## Itens / ícones (referência RG)
+
+| Arquivo original | Destino planejado | Status |
+|---|---|---|
+| `102px-RG_Fresh_Water.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-Antidote_RBY.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-Poke_Ball_RG.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Bicycle.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Bike_Voucher.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Card_Key.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Dome_Fossil.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Exp_All.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Gold_Teeth.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Good_Rod.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_HM.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Helix_Fossil.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Itemfinder.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Moon_Stone.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Old_Amber.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Old_Rod.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Poké_Doll.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Poké_Flute.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_Pokédex.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-RG_master_ball.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `120px-Rare_Candy_RG.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `148px-RG_Coin_Case.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-Antidote_RBY.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-Poke_Ball_RG.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Bicycle.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Bike_Voucher.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Card_Key.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Dome_Fossil.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Exp_All.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Gold_Teeth.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Good_Rod.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_HM.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Helix_Fossil.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Itemfinder.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Moon_Stone.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Old_Amber.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Old_Rod.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Poké_Doll.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Poké_Flute.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_Pokédex.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-RG_master_ball.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `180px-Rare_Candy_RG.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `198px-RG_Coin_Case.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-Antidote_RBY.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_Bicycle.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_Bike_Voucher.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_Card_Key.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_Dome_Fossil.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_Exp_All.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_HM.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_Helix_Fossil.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_Old_Amber.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_Poké_Flute.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_Pokédex.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-RG_master_ball.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `240px-Rare_Candy_RG.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `98px-RG_Lemonade.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `99px-RG_Coin_Case.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `Poke_Ball_RG.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `RG_Fresh_Water.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `RG_Gold_Teeth.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `RG_Good_Rod.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `RG_Itemfinder.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `RG_Lemonade.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `RG_Moon_Stone.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `RG_Old_Rod.png` | `assets/images/items/` (redesenho 16×16) | referência |
+| `RG_Poké_Doll.png` | `assets/images/items/` (redesenho 16×16) | referência |
+
+## Mapas / retratos de mapa
+
+| Arquivo original | Destino planejado | Status |
+|---|---|---|
+| `118px-RG_Pallet_Town_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `118px-RG_Route_16_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `120px-RG_Kanto.png` | `assets/images/ui/kanto_map.png` | referência |
+| `180px-RG_Celadon_City_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `180px-RG_Fuchsia_City.png` | `assets/images/ui/kanto_map.png` | referência |
+| `180px-RG_Kanto.png` | `assets/images/ui/kanto_map.png` | referência |
+| `180px-RG_Lavender_Town_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `180px-RG_Route_10_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `180px-RG_Route_13_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `180px-RG_Route_14_15_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `180px-RG_Route_19_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `198px-RG_Cerulean_City_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `229px-RG_Pewter_City_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `240px-RG_Celadon_City_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `240px-RG_Fuchsia_City.png` | `assets/images/ui/kanto_map.png` | referência |
+| `240px-RG_Kanto.png` | `assets/images/ui/kanto_map.png` | referência |
+| `240px-RG_Lavender_Town_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `240px-RG_Route_10_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `240px-RG_Route_13_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `40px-RG_Route_12_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `43px-RG_Route_21_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `59px-RG_Route_16_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `60px-RG_Route_23_Map_2.png` | `assets/images/ui/kanto_map.png` | referência |
+| `61px-RG_Route_12_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+| `63px-RG_Power_Plant_Map.png` | `assets/images/ui/kanto_map.png` | referência |
+
+## Treinadores (retratos)
+
+| Arquivo original | Destino planejado | Status |
+|---|---|---|
+| `101px-Red_Green_Prof_Oak.png` | `assets/images/trainers/` (56×56) | referência |
+| `119px-RG_Lass_Bug_Catcher.png` | `assets/images/trainers/` (56×56) | referência |
+| `120px-RG_Oak_Parcel.png` | `assets/images/trainers/` (56×56) | referência |
+| `120px-RG_Rocket_Key.png` | `assets/images/trainers/` (56×56) | referência |
+| `123px-Red_Blue_Bill.png` | `assets/images/trainers/` (56×56) | referência |
+| `125px-Red_Green_Red.png` | `assets/images/trainers/` (56×56) | referência |
+| `158px-RG_Lass_Bug_Catcher.png` | `assets/images/trainers/` (56×56) | referência |
+| `165px-Red_Blue_Bill.png` | `assets/images/trainers/` (56×56) | referência |
+| `180px-RG_Oak_Parcel.png` | `assets/images/trainers/` (56×56) | referência |
+| `180px-RG_Rocket_Key.png` | `assets/images/trainers/` (56×56) | referência |
+| `240px-RG_Oak_Parcel.png` | `assets/images/trainers/` (56×56) | referência |
+| `34px-RG_Blue.png` | `assets/images/trainers/` (56×56) | referência |
+| `50px-Red_Green_Prof_Oak.png` | `assets/images/trainers/` (56×56) | referência |
+| `52px-RG_Blue.png` | `assets/images/trainers/` (56×56) | referência |
+| `62px-Red_Green_Red.png` | `assets/images/trainers/` (56×56) | referência |
+| `69px-RG_Blue.png` | `assets/images/trainers/` (56×56) | referência |
+| `76px-Red_Green_Prof_Oak.png` | `assets/images/trainers/` (56×56) | referência |
+| `79px-RG_Lass_Bug_Catcher.png` | `assets/images/trainers/` (56×56) | referência |
+| `82px-Red_Blue_Bill.png` | `assets/images/trainers/` (56×56) | referência |
+| `94px-Red_Green_Red.png` | `assets/images/trainers/` (56×56) | referência |
+| `RG_Giovanni.png` | `assets/images/trainers/` (56×56) | referência |
+| `RG_Rocket_Key.png` | `assets/images/trainers/` (56×56) | referência |
+
+## Não classificados (decidir caso a caso)
+

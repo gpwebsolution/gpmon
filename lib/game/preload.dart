@@ -1,14 +1,14 @@
 /// Pré-carregamento de imagens feito durante a splash.
 ///
-/// As imagens do atlas FX já são decodificadas por [FxAtlas.load] no boot, por
-/// isso ficam de fora do cache de imagens do Flutter. O restante é aquecido em
-/// lotes para não concorrer demais pela decodificação.
+/// Regra de ouro (P0-T5): a splash aquece **apenas** uma lista explícita de
+/// imagens de UI. Nada de varrer o `AssetManifest` e decodificar o bundle
+/// inteiro — sprites de Pokémon/treinadores são carregados sob demanda com
+/// cache LRU na batalha. O atlas FX é decodificado por [FxAtlas.load].
 library;
 
 import 'dart:async';
 
 import 'package:flame/flame.dart';
-import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:flutter/widgets.dart';
 
 import 'data.dart';
@@ -25,7 +25,44 @@ class GamePreloader {
     'chars/trainer.png',
   ];
 
+  /// Lista explícita de imagens de UI aquecidas no boot.
+  ///
+  /// Sprites de criaturas, treinadores, mapas de Kanto e afins NÃO entram aqui.
+  static const uiImages = <String>[
+    'battle_bg.png',
+    'battle_bg_cave.png',
+    'battle_bg_cave_tall.png',
+    'battle_bg_grass.png',
+    'battle_bg_grass_tall.png',
+    'battle_bg_gym.png',
+    'battle_bg_gym_tall.png',
+    'battle_bg_water.png',
+    'battle_bg_water_tall.png',
+    'battle_platform_cave.png',
+    'battle_platform_grass.png',
+    'battle_platform_gym.png',
+    'battle_platform_water.png',
+    'logo.png',
+    'potion.png',
+    'tiles.png',
+    'title_bg.png',
+    'vs_bg_champion.png',
+    'vs_bg_default.png',
+    'vs_bg_elite.png',
+    'vs_bg_leader.png',
+    'vs_bg_rival.png',
+  ];
+
+  static final Set<String> _uiImagePaths = {
+    for (final name in uiImages) 'assets/images/$name',
+    for (var i = 0; i < 8; i++) 'assets/images/badges/badge_$i.png',
+  };
+
   static const _batchSize = 16;
+
+  /// `true` somente para os assets de UI explicitamente aquecidos no boot.
+  static bool isPreloadAllowlisted(String asset) =>
+      _uiImagePaths.contains(asset);
 
   static Future<void> preload(BuildContext context) async {
     await Future.wait([
@@ -34,23 +71,13 @@ class GamePreloader {
     ]);
   }
 
-  static bool _isUiImage(String asset) {
-    if (!asset.startsWith('assets/images/')) return false;
-    if (asset.startsWith('assets/images/fx/')) return false;
-    return asset.endsWith('.png') ||
-        asset.endsWith('.webp') ||
-        asset.endsWith('.jpg') ||
-        asset.endsWith('.jpeg');
-  }
-
   static Future<void> _precacheFlutterImages(BuildContext context) {
     final config = createLocalImageConfiguration(context);
     return _precacheWithConfig(config);
   }
 
   static Future<void> _precacheWithConfig(ImageConfiguration config) async {
-    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    final assets = manifest.listAssets().where(_isUiImage).toList();
+    final assets = _uiImagePaths.toList();
     for (var i = 0; i < assets.length; i += _batchSize) {
       final end = (i + _batchSize).clamp(0, assets.length);
       await Future.wait([
