@@ -1,22 +1,21 @@
-# DECISÕES — GPMON
+# DECISÕES de design
 
-Registro curto de decisões de arquitetura/design. Data no formato AAAA-MM-DD.
+Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
 
-- **D1 — Ruleset de batalha (2026-12-07): B.** Adotar ruleset Gen 3
-  "FRLG-like" via interface `Ruleset`, mantendo os testes Gen 1 e criando os de
-  Gen 3, com resolução 160×144 até F33-T8. Implementação iniciada em F33-T1
-  (stats/IV/EV/Natureza e save v4); dano em F33-T2 e habilidades/bagas em F33-T3.
-- **D2 — Política de viewport do mundo (2026-12-07):** janela lógica fixa
-  (10×9 tiles em 160×144; 15×10 se virar GBA) escalada por fator inteiro quando
-  possível, centralizada na área acima do deck; mapas menores que a janela são
-  centralizados sobre preto. A opção "mais cenário" vira **OPÇÕES > TELA:
-  PADRÃO / AMPLA**. A câmera passa a ser calculada pelo jogo, sem depender do
-  cache do Flame. **Implementado em F30-T2/T3 (2026-12-07).**
-- **D3 — Classe física/especial dos golpes (2026-12-07):** regra Gen 3 (pelo
-  tipo), com override explícito por golpe quando necessário. Só implementar em
-  F33.
-- **D4 — Resolução em modo GBA (240×160) (2026-12-07): PENDENTE.** Só avaliar
-  depois de F33-T8, condicionada a D1=B.
-- **D5 — Armazenamento de save (existente):** 3 slots, JSON versionado com
-  migração v1→v2 e escrita atômica (`.tmp` → rename). Preservar em todas as
-  mudanças; autosave de recuperação (`.bak`) entra em F32-T4.
+Formato: cada decisão tem uma alternativa **fiel ao Red** como padrão. Quando
+houver divergência, ela é registrada aqui antes de implementar.
+
+| # | Decisão | Padrão (fiel ao Red) | Alternativa |
+|---|---|---|---|
+| D1 | Conjunto de regras | **Gen 1 estrito**, um único ruleset. Remover Gen 3/habilidades/naturezas/shiny/item segurado. | Manter Gen 3 (rejeitado). |
+| D2 | Viewport | **160×144 fixo**, escala inteira + letterbox; nada de esticar o quadro lógico. | Preencher com escala fracionária (opção). |
+| D3 | Arte | **Sprites reais** do Red, 4 tons, alpha binário, `FilterQuality.none`. | Arte gerada por script (rejeitado). |
+| D4 | Paleta | **VERDE (DMG)** por padrão; CINZA e COR selecionáveis. | COR por padrão. |
+| D5 | Save | **Save v5** versionado, 3 slots, atômico (.tmp→rename), `.bak`, checksum. Saves v≤4 (GPMON antigo) são descartados com aviso. | Migrar saves antigos (inviável). |
+| D6 | Bugs da Gen 1 | **Manter** (`keepOriginalBugs = true`), listados em `BUGS_ORIGINAIS.md`. | Corrigir (não fiel). |
+| D7 | Mew | **Não obtível** no fluxo normal. | Evento opcional (aguardando autor). |
+| D8 | Nomes | Pokémon em inglês; UI/diálogos em **pt-BR**. Jogador/rival com sugestões traduzidas. | Nomes personalizados. |
+| D9 | Distribuição | **Sideload (APK)**, sem Play Store/AAB; repo recomendado **privado**. | Play Store (rejeitado por direitos). |
+| D10 | Determinismo | Todo RNG atrás de `GameRng` com seed; batalhas reproduzíveis. | `Random()` global. |
+| D11 | Ghost→Psychic (Gen 1) | Seguir **o código/data do pokered**; a crença popular de 0× precisa ser confirmada na rotina de dano antes de codificar. Ver `PENDENCIAS.md`. | Aplicar 0× por memória (não fazer). |
+| D12 | Baseline | Tag `gpmon-v1.1.0-baseline` preservada; histórico não reescrito. | — |

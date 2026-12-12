@@ -1,0 +1,119 @@
+# REGRAS Gen 1 — referência de implementação
+
+Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
+
+Fonte: [`pret/pokered`](https://github.com/pret/pokered). Toda fórmula aqui foi
+conferida nos arquivos citados; o que ainda depende de leitura do motor está
+marcado **(confirmar)**.
+
+## Atributos e DVs
+
+- **DVs** 0–15 em Ataque, Defesa, Velocidade e Especial.
+- **HP DV** = bits menos significativos: `(Atk&1)<<3 | (Def&1)<<2 | (Spd&1)<<1 | (Spc&1)`.
+- **Stat Exp** 0–65535 por atributo (ganho ao derrotar = base stats do alvo).
+- Fórmula (`data/pokemon/base_stats/*.asm` + rotina de status):
+  ```
+  termo = (Base + DV) * 2 + floor(ceil(sqrt(StatExp)) / 4)
+  HP    = floor(termo * Nivel / 100) + Nivel + 10
+  outro = floor(termo * Nivel / 100) + 5
+  ```
+- **Especial é único** (Ataque Especial = Defesa Especial).
+- Teto de atributo: **999** (`MAX_STAT_VALUE`).
+- DVs de treinador: `ATKDEFDV_TRAINER = $98` (Atk 9, Def 8) e
+  `SPDSPCDV_TRAINER = $88` (Spd 8, Spc 8) — `constants/battle_constants.asm`.
+
+## Dano (`engine/battle/core.asm`)
+
+```
+dano = floor(floor(floor((2*Nivel/5 + 2) * Poder * A / D) / 50) + 2)
+```
+Depois, nesta ordem:
+1. **STAB** ×1,5 (se o tipo do golpe é de um dos tipos do atacante).
+2. **Efetividade de tipo**: multiplica por `fator/10` e trunca **a cada par**
+   que casa (`TypeEffects`), na ordem da tabela. Fatores
+   (`constants/battle_constants.asm`): super = 20, more = 15, neutro = 10,
+   pouco = 5, nulo = 0.
+   - Se o dano virar 0 por efetividade (ex.: 0.25×), o golpe **erra**
+     (`wMoveMissed`).
+3. **Aleatório**: `dano * rnd(217..255) / 255` (`data/battle/`).
+4. Limites **antes** da efetividade: mínimo 2, máximo 999
+   (`MIN_NEUTRAL_DAMAGE`, `MAX_NEUTRAL_DAMAGE`).
+
+**Físico × especial é por TIPO:** Normal, Lutador, Voador, Veneno, Terra,
+Pedra, Inseto e Fantasma usam Ataque/Defesa; Fogo, Água, Planta, Elétrico,
+Psíquico, Gelo e Dragão usam Especial.
+
+**Crítico:** limiar = `floor(VelBase / 2)`; golpes de alto crítico ×8; teto 255.
+Sorteia `rnd(0..255) < limiar`. No crítico o **nível é dobrado** no dano e
+**ignoram-se estágios e queimadura**.
+
+## Estágios (`data/battle/stat_modifiers.asm`)
+
+| Estágio | Multiplicador |
+|---:|---:|
+| -6 | 25/100 |
+| -5 | 28/100 |
+| -4 | 33/100 |
+| -3 | 40/100 |
+| -2 | 50/100 |
+| -1 | 66/100 |
+| 0 | 1 |
+| +1 | 15/10 |
+| +2 | 2 |
+| +3 | 25/10 |
+| +4 | 3 |
+| +5 | 35/10 |
+| +6 | 4 |
+
+Precisão/evasão usam tabela própria (confirmar em `stat_modifiers.asm`).
+
+## Ordem de turno
+
+- Prioridade: Quick Attack +1, Counter -1, demais 0.
+- Empate: maior Velocidade; empate total = 50% (confirmar RNG do pokered).
+
+## Status
+
+- **Paralisia:** Velocidade ÷4; 25% de "totalmente paralisado".
+- **Queimadura:** Ataque ÷2 no dano físico + 1/16 do HP por turno.
+- **Veneno:** 1/16 do HP; **Toxic** cresce N/16 e acumula com Leech Seed.
+- **Sono:** 1–7 turnos; não age; acordar consome o turno.
+- **Congelamento:** só descongela ao receber golpe de Fogo (ou Haze).
+- **Confusão:** 1–4 turnos; 50% de se ferir (golpe físico sem tipo, poder 40).
+
+## Captura (`engine/items/item_effects.asm`, `ItemUseBall`)
+
+1. Em batalha de treinador a bola é bloqueada e gasta.
+2. **Master Ball** sempre captura.
+3. `Rand1 = rnd(0..255)`; aceita se `Rand1 <= 255` (Poké), `<= 200` (Great),
+   `<= 150` (Ultra/Safari). Reamostra até aceitar.
+4. **Status** subtrai de `Rand1`: sono/congelado 25; queimado/paralisado/
+   envenenado 12. Se `Rand1 < status`, captura garantida.
+5. `X = min( floor((MaxHP*255)/BallFactor) / max(floor(HP/4),1), 255 )`,
+   `BallFactor` = 8 (Great) ou 12 (Poké/Ultra/Safari).
+6. Se `(Rand1 - status) > CatchRate` → falha.
+7. `Rand2 = rnd(0..255)`; se `Rand2 > X` → falha.
+8. Falhou? `Y = floor(CatchRate*100 / BallFactor2)` (255/200/150 por bola);
+   `Z = floor(X*Y/255) + Status2` (0; 5; 10) decide balanços:
+   `<10` = 0, `<30` = 1, `<70` = 2, senão 3.
+9. Mensagens do Red para cada nível de balanço; capturar mostra a Pokédex se
+   for novo, pergunta apelido e envia ao PC se o time estiver cheio.
+
+## Experiência e evolução
+
+- `exp = floor(baseExp * nivelDoDerrotado / 7)`; ×1,5 em treinador; dividido
+  entre os participantes; nível máximo 100.
+- Curvas (`data/pokemon/growth_rates.asm`, confirmar valores):
+  - **Medium Fast:** `n³`
+  - **Medium Slow:** `(6/5)n³ − 15n² + 100n − 140`
+  - **Fast:** `4n³/5`
+  - **Slow:** `5n³/4`
+- Evolução por nível (B cancela), por pedra (Fire/Water/Thunder/Leaf/Moon) e
+  por **troca** (Kadabra, Machoke, Graveler, Haunter). Fonte:
+  `data/pokemon/evos_moves.asm`.
+
+## IA de treinador
+
+Portar `engine/battle/trainer_ai.asm` + `data/trainers/ai_pointers.asm`:
+preferências por classe, uso de itens (Poção/X Item/Guard Spec./Dire Hit) e
+**sem troca espontânea** de Pokémon no Red. Testes com seed fixa por líder.

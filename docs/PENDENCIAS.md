@@ -1,28 +1,28 @@
 # PENDÊNCIAS — o que só o autor pode fornecer / decisões em aberto
 
-Atualizado em 2026-12-11 (Fase 0).
+Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
 
-## Bloqueiam fidelidade visual (Fase 3)
+## Recursos que só o autor pode fornecer (Fase 3+)
 
-| # | Item | Caminho esperado | Observação |
+| # | Item | Caminho esperado | Fallback enquanto não chega |
 |---|---|---|---|
-| P-01 | Sprites **frente** nativos Red/Blue (56×56, 4 tons) | `assets_src/pokemon_front/001.png … 151.png` | A pasta recebida é RG (Red/Green JP), em escala suavizada e não inteira; o pipeline `recover_native_sprite.py` pode servir de fallback, mas o ideal é o conjunto RB nativo. |
-| P-02 | Sprites **costas** (32×32, 4 tons) | `assets_src/pokemon_back/001.png … 151.png` | **Não existem** na pasta enviada. Sem eles, a Fase 3 gera placeholders (espelho da frente, escurecido) marcados `placeholder=true`. |
-| P-03 | Músicas do Red em OGG/MP3 (se o autor tiver) | `assets_src/audio/<nome>.ogg` | Sem eles, o fallback é o sintetizador de 4 canais a partir do pokered (tarefa grande). |
-| P-04 | Retratos de treinador em tamanho nativo (56×56) | `assets_src/trainers/` | A pasta atual tem retratos RG de referência, em escala suavizada. |
+| P-01 | Sprites **frente** Red/Blue nativos (56×56, 4 tons) | `assets_src/pokemon_front/001.png … 151.png` | Recuperar dos RG em `assets_src/pokemon_raw/` (`recover_native_sprite.py`) e marcar `placeholder=true`. |
+| P-02 | Sprites **costas** (32×32, 4 tons) | `assets_src/pokemon_back/001.png … 151.png` | Espelhar/escurecer a frente para 32×32, marcado placeholder. |
+| P-03 | Músicas do Red em OGG/MP3 | `assets_src/audio/<nome>.ogg` | Sintetizador de 4 canais do GB a partir de `audio/` do pokered. |
+| P-04 | Retratos de treinador nativos (56×56) | `assets_src/trainers/` | Usar os retratos RG como referência e redesenhar. |
 
-## Decisões que dependem do autor
+Regra: o pipeline **precisa** que os arquivos existam no caminho acima, com o
+nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
 
-| # | Tema | Padrão adotado (fiel ao Red) |
-|---|---|---|
-| D-01 | Mew obtível? | Não (fiel ao Red; só por evento externo). |
-| D-02 | Nomes do jogador/rival | Sugestões do Red traduzidas; confirmar em `docs/DECISOES.md`. |
-| D-03 | Manter bugs originais da Gen 1? | `keepOriginalBugs = true` por padrão. |
+## Decisões em aberto
 
-## Dívida técnica registrada na Fase 0
+Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
 
-- `assets/images/items/` e `assets/images/fx/` têm PNGs com alpha parcial
-  (14 arquivos). Serão refeitos no pipeline da Fase 3; `check_assets.py` trata
-  como aviso até lá.
-- Golden da tela de título diverge só no canal alpha (drift de renderização);
-  será regenerado após a nova UI.
+## Dívida técnica rastreada
+
+- **D-01** — `assets/images/items/` e `assets/images/fx/` têm 14 PNGs com alpha
+  parcial. Serão refeitos na Fase 3; `tools/check_assets.py` emite aviso.
+- **D-02** — Fantasma→Psíquico: a tabela `type_matchups.asm` do pokered **não**
+  contém a entrada; verificar a rotina de dano antes de assumir 0×.
+- **D-03** — Antigos saves (≤ v4) não serão migrados; o jogo deve avisar e
+  iniciar um save novo sem crash.

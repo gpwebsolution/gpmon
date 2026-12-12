@@ -1,0 +1,47 @@
+# FONTES e direitos autorais
+
+Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
+
+## Fonte de verdade (dados e regras)
+
+Repositório **pret/pokered** (disassembly de Pokémon Red/Blue):
+<https://github.com/pret/pokered>
+
+| Conteúdo | Arquivo no pokered |
+|---|---|
+| Base stats / DVs / tipo / catch rate / exp / growth | `data/pokemon/base_stats/*.asm` |
+| Evoluções e learnsets | `data/pokemon/evos_moves.asm` |
+| Golpes (tipo, poder, precisão, PP, efeito) | `data/moves/moves.asm` |
+| Tabela de tipos | `data/types/type_matchups.asm` |
+| Modificadores de estágio | `data/battle/stat_modifiers.asm` |
+| Encontros selvagens | `data/wild/maps/*.asm` |
+| Times de treinadores e IA | `data/trainers/parties.asm`, `data/trainers/ai_pointers.asm` |
+| Músicas por mapa | `data/maps/songs.asm` (áudio em `audio/`) |
+| Sprites | `gfx/` (frente/costas/personagens/tilesets) |
+| Mapas e blocos | `maps/`, `data/maps/`, `gfx/blocksets/` |
+| Textos | `text/` |
+
+Tabela de tipos confirmada em `data/types/type_matchups.asm` (lida em
+2026-12-11). Modificadores de estágio confirmados em
+`data/battle/stat_modifiers.asm`.
+
+## Outras referências
+
+- **Bulbapedia** — conferência pontual de mecânicas e nomes.
+- **Bulbagarden Archives** — origem dos PNGs em `assets_src/pokemon_raw/`
+  (miniaturas RG). O pipeline da Fase 3 registra cada arquivo.
+
+## Direitos autorais
+
+Pokémon, nomes, sprites, músicas e mapas são propriedade de **Nintendo /
+Game Freak / The Pokémon Company**. Este projeto é de fã, sem fins comerciais,
+distribuído por sideload. O app não usa a marca "Pokémon" no nome, ícone ou
+loja (marca **GPMON**). Recomenda-se repositório **privado**. A origem de cada
+asset importado deve ser registrada nesta página e em `docs/ARTE.md`.
+
+## Licenças de software
+
+- Flutter/Flame/audioplayers/shared_preferences/path_provider: licenças dos
+  respectivos pacotes (pub.dev).
+- A antiga fonte Pixelify Sans (SIL OFL) será substituída pela fonte bitmap do
+  Game Boy desenhada no projeto.

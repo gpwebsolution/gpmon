@@ -1,4 +1,62 @@
-# ARTE — Inventário da pasta `assets/images/pokemon/` (P0-T4)
+# ARTE — pipeline e inventário
+
+Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
+
+## Regra de ouro
+
+Nada de arte gerada por script como asset final. Os sprites vêm do Red, em
+4 tons, com alpha binário (0/255), renderizados com `FilterQuality.none` e
+escala inteira. A antiga pasta `assets/images/creatures/` (100 criaturas
+inventadas) será **removida**.
+
+## Pipeline (`tools/import_assets.py`, Fase 3)
+
+1. Lê `assets_src/pokemon_front/` (RB nativo 56×56) e `assets_src/pokemon_back/`
+   (32×32). Se ausentes, cai no fallback `recover_native_sprite.py` sobre
+   `assets_src/pokemon_raw/` (miniaturas RG).
+2. Corta margem transparente, estima o fator de escala, reduz com
+   **vizinho-mais-próximo** para 56×56 (frente) e 32×32 (costas).
+3. Quantiza a **exatamente 4 tons** (paleta DMG) e zera semitransparência.
+4. Valida com `tools/check_assets.py` (≤4 cores opacas, alpha 0/255, dimensões
+   múltiplas de 8).
+5. Grava `assets/images/pokemon/front/001.png … 151.png` e
+   `back/001.png … 151.png` (ID = número da Pokédex).
+6. Gera `docs/galeria/` com os 151 frente/costas para conferência humana.
+
+Assets marcados `placeholder=true` (costas derivadas da frente) ficam listados
+em `PENDENCIAS.md` até o autor fornecer os originais.
+
+## Cores e paletas
+
+- Modos em OPÇÃO → PALETA: **VERDE (DMG)**, **CINZA (Pocket)**, **COR
+  (SGB/GBC)**. O remapeamento é por índice de 4 tons, **sem tocar nos PNGs**.
+- Paletas por espécie/tipo no modo COR seguem a tabela do pokered
+  (`data/sgb/`, `gfx/`).
+
+## Outros conjuntos
+
+- **Personagens:** jogador (Red), NPCs, bicicleta, surf, pesca — 16×16,
+  4 direções × 3 poses.
+- **Treinadores:** retratos de batalha 56×56.
+- **Itens:** ícones 16×16 de lista e sprites de mundo; pokébolas **só** Poké,
+  Great, Ultra e Master (as esferas inventadas são removidas).
+- **Tilesets/blocksets** reais (Overworld, Cave, Forest, Gym, Interior,
+  House, Mart, Pokécenter, Ship, Lab, Facility, Plateau, Lobby, Mansion,
+  Cemetery, Underground), com água/flor animadas.
+- **UI:** molduras de caixa/menu, barra de HP, ícones de status (PAR/BRN/PSN/
+  SLP/FRZ), cursor ▶, seta ▼.
+- **Fonte:** atlas de glifos 8×8 (18 colunas × 2 linhas), com á à â ã é ê í ó
+  ô õ ú ç desenhados no mesmo estilo.
+
+## Logo GPMON
+
+`assets/brand/gpmon.png` (1536×1024) é intocável. Derivados (ícone/splash) só
+via `tools/generate_brand.py` (LANCZOS, alpha preservado), sempre do original.
+
+---
+
+## Inventário da Fase 0 (`assets_src/pokemon_raw/`)
+
 
 Gerado em 2026-12-11 a partir da triagem de `assets_src/pokemon_raw/` (movida para fora do bundle).
 

@@ -1,55 +1,31 @@
-# STATUS — GPMON
+# STATUS — GPMON 2.0 (réplica do Red)
 
-**Branch de trabalho:** `red-replica`
-**Baseline congelada:** tag `gpmon-v1.1.0-baseline` (commit `f07de88`)
-**Data:** 2026-12-11
-**Fase atual:** Fase 0 — Baseline, congelamento e higiene
-**PARADO EM:** Fase 0 concluída (P0-T1 … P0-T6); próxima é a Fase 1 (documentação).
+Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
 
-## Baseline (P0-T1)
+**Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
+**Versão:** 2.0.0+1 · **Fase atual:** Fase 1 — Documentação (concluída)
+**PARADO EM:** Fase 1 concluída; próxima é a Fase 2 (núcleo Gen 1 + dados).
 
-Ambiente: Flutter 3.47.7 stable / Dart 3.13.5 / Linux.
+## Última verificação
 
 | Comando | Resultado |
 |---|---|
-| `flutter pub get` | OK |
+| `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **620 verdes** (após Fase 0) |
+| `flutter test --concurrency=1` | 624 verdes |
+| `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
 
-Baseline bruta: 618 verdes / 1 vermelho (`golden: tela de título`), 619 total.
-O diff era de 8864 px (38,47%) com diferença de 1–2 por canal RGB em um
-gradiente de fundo animado — drift de renderização do toolchain, não bug de
-regra. Golden regenerado em Linux (`--update-goldens`); só esse PNG mudou.
-Com o novo teste de allowlist de pré-carga, o total foi a **620 verdes**.
+## Próximos marcos
 
-## Entregas da Fase 0
+- Fase 2: `lib/core/` Gen 1 (stats, dano, captura, exp, status) + dados reais
+  do pokered + paridade (`tools/verify_parity.py`).
+- Fase 3: pipeline de arte (sprites 56×56/32×32), fonte bitmap e paletas.
+- Fase 4: batalha fiel (UI + animações + áudio).
+- Fase 5: Kanto completo.
+- Fase 6: menus/título/save.
+- Fase 7: responsividade, desempenho e Android.
+- Fase 8: QA e entrega.
 
-1. **P0-T2:** tag anotada `gpmon-v1.1.0-baseline` + branch `red-replica`.
-2. **P0-T3:** `coverage/lcov.info`, `test/failures/**` (52) e
-   `tools/__pycache__` removidos do versionamento; `.gitignore` ampliado
-   (coverage, failures, keystores, `key.properties`, `local.properties`,
-   `assets_src/`, artefatos de build).
-3. **P0-T4:** `assets/images/pokemon/` (780 arq., 42 MB) movida para
-   `assets_src/pokemon_raw/` (fora do bundle, gitignored). Removidos 213
-   arquivos de lixo (201 `.html`, `.svg`, `.gif`, `.txt`, logos e downloads).
-   Restam **567 PNG**: 453 sprites RG de Pokémon (151 espécies × 3 tamanhos,
-   **frente apenas**), 67 itens, 25 mapas, 22 retratos. Inventário completo em
-   `docs/ARTE.md`.
-4. **P0-T5:** `lib/game/preload.dart` não varre mais o `AssetManifest`.
-   Aquece uma **allowlist explícita** de UI (`uiImages` + insígnias). Novo
-   teste garante que nada de `pokemon/`, `creatures/` ou `trainers/` entra no
-   boot.
-5. **P0-T6:** `tools/check_assets.py` valida referências quebradas, assets de
-   UI não referenciados, alpha parcial em pixel art e (para `pokemon/`) 4 tons.
-   Hoje: 0 erros, 14 avisos de arte legada (`items/`, `fx/`) a refazer na Fase 3.
+## Pendências
 
-## Pendências conhecidas
-
-Ver `docs/PENDENCIAS.md`: costas dos 151 Pokémon, sprites RB nativos 56×56,
-músicas em OGG, etc.
-
-## Regras rápidas
-
-- Uma fase/tarefa por vez; bug = teste que falha primeiro.
-- Fim de fase: `dart format .` → `flutter analyze` → `flutter test
-  --concurrency=1` → este arquivo → commit.
+Ver [`PENDENCIAS.md`](PENDENCIAS.md).
