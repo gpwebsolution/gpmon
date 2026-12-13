@@ -52,7 +52,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   final PlatformInfo platform;
   final Random _rng = Random();
 
-  GameState state = GameState.newGame();
+  GameState state = Data.isGen1 ? GameState.newGen1Game() : GameState.newGame();
   final InputRouter input = InputRouter();
   final ScreenStack screens = ScreenStack();
 
@@ -286,10 +286,13 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   // ------------------------------------------------------------ ciclo de jogo
+  GameState _freshState() =>
+      Data.isGen1 ? GameState.newGen1Game() : GameState.newGame();
+
   void newGame() {
     // Opções escolhidas no título (som, texto, paleta, controles) continuam.
     final options = Map<String, dynamic>.from(state.options);
-    state = GameState.newGame();
+    state = _freshState();
     state.options.addAll(options);
     _enter();
   }
@@ -327,7 +330,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     final options = Map<String, dynamic>.from(state.options);
     final name = playerName.trim();
     final rival = rivalName.trim();
-    state = GameState.newGame()
+    state = _freshState()
       ..playerName = name.isEmpty ? 'JOGADOR' : name
       ..rivalName = rival.isEmpty ? 'DAVI' : rival
       ..gender = gender == 'girl' ? 'girl' : 'boy';
@@ -415,7 +418,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
   void onGameReady() {
     if (!state.flags.contains('intro')) {
       state.flags.add('intro');
-      runScript('intro_home');
+      // A fonte Gen 1 ainda não tem script de introdução; entra direto no mapa.
+      if (Scripts.isLoaded && Scripts.engine.get('intro_home') != null) {
+        runScript('intro_home');
+      } else {
+        onMapEntered(state.mapId);
+      }
     } else {
       onMapEntered(state.mapId);
     }
@@ -805,7 +813,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
       startStatic(npc);
       return;
     }
-    switch (npc.role) {
+    // No Red o Oak entrega o inicial no laboratório; o NPC carrega o sprite
+    // original, mas o gerador genérico de mapas o marcou como `talk`.
+    final isOak = Data.isGen1 &&
+        npc.properties['originalSprite'] == 'SPRITE_OAK' &&
+        state.mapId == 'oaks_lab';
+    switch (isOak ? NpcRole.prof : npc.role) {
       case NpcRole.nurse:
         showDialog(
           ['Bem-vindo ao Centro de Cura!', 'Deseja curar suas criaturas?'],

@@ -313,7 +313,7 @@ String playerSpriteFor(String gender) =>
     gender == 'girl' ? 'player_f' : 'player';
 
 class GameState {
-  static const currentSaveVersion = 5;
+  static const currentSaveVersion = 6;
   static const boxCount = 12;
   static const boxSize = 20;
 
@@ -381,19 +381,26 @@ class GameState {
     required this.hallOfFame,
   });
 
-  factory GameState.newGame() {
+  factory GameState.newGame() => GameState._fresh(gen1: false);
+
+  /// Estado inicial do Pokémon Red: quarto do protagonista em Pallet Town.
+  factory GameState.newGen1Game() => GameState._fresh(gen1: true);
+
+  factory GameState._fresh({required bool gen1}) {
     final boxes = [
       for (var i = 0; i < boxCount; i++) <Creature>[],
     ];
     return GameState(
-      mapId: 'home_up',
+      mapId: gen1 ? 'reds_house_2f' : 'home_up',
       x: 3,
-      y: 4,
+      y: gen1 ? 2 : 4,
       dir: 0,
       team: [],
       boxes: boxes,
       currentBox: 0,
-      items: {'potion': 3, 'superpotion': 1, 'ball': 5},
+      items: gen1
+          ? {'potion': 3, 'super_potion': 1, 'poke_ball': 5}
+          : {'potion': 3, 'superpotion': 1, 'ball': 5},
       flags: {},
       playerName: 'JOGADOR',
       rivalName: 'DAVI',
@@ -416,9 +423,9 @@ class GameState {
         'volumeBgm': 0.55,
         'volumeSfx': 0.80,
       },
-      lastCenterMap: 'village',
-      lastCenterX: 4,
-      lastCenterY: 12,
+      lastCenterMap: gen1 ? 'reds_house_2f' : 'village',
+      lastCenterX: gen1 ? 3 : 4,
+      lastCenterY: gen1 ? 2 : 12,
       hallOfFame: [],
     );
   }

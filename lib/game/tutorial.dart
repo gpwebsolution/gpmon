@@ -22,7 +22,42 @@ TutorialHint? nextTutorialHint(GameState state, String mapId) {
   final hasStarter = state.flags.contains('starter');
   final badges = state.badgeCount;
 
+  if (mapId.endsWith('_pokecenter')) {
+    const heal = TutorialHint(
+      'pokecenter_heal',
+      'hint_center_heal',
+      'Fale com a enfermeira para curar todo o time.',
+    );
+    if (state.team.any((c) => c.fainted) && unseen(heal)) return heal;
+  }
+
   switch (mapId) {
+    case 'pallet_town':
+      const lab = TutorialHint(
+        'pallet_lab',
+        'hint_pallet_lab',
+        'O laboratório do Prof. Carvalho fica ao norte da cidade.',
+      );
+      if (!hasStarter && unseen(lab)) return lab;
+    case 'oaks_lab':
+      const starter = TutorialHint(
+        'oaks_lab_starter',
+        'hint_oaks_lab_starter',
+        'Fale com o Prof. Carvalho para escolher sua primeira criatura.',
+      );
+      if (!hasStarter && unseen(starter)) return starter;
+    case 'route_1':
+      const grass = TutorialHint(
+        'route1_grass',
+        'hint_route1_grass',
+        'Grama alta esconde criaturas. Enfraqueça e jogue uma Poké Bola!',
+      );
+      if (hasStarter &&
+          badges == 0 &&
+          state.dexOwned.isEmpty &&
+          unseen(grass)) {
+        return grass;
+      }
     case 'village':
       const lab = TutorialHint(
         'village_lab',

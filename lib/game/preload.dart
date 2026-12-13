@@ -12,6 +12,7 @@ import 'package:flame/flame.dart';
 import 'package:flutter/widgets.dart';
 
 import 'data.dart';
+import 'item_icons.dart';
 
 class GamePreloader {
   static const worldSprites = [
@@ -111,8 +112,11 @@ class GamePreloader {
 
   static Future<void> _precacheWorldImages() async {
     await Flame.images.loadAll(worldSprites);
-    await Future.wait([
-      for (final id in Data.items.keys) Flame.images.load('items/$id.png'),
-    ]);
+    // Ids da Gen 1 sem arte própria caem no ícone genérico, sem abortar o boot.
+    final available = await ItemIcons.available();
+    await Flame.images.load(ItemIcons.fallback);
+    for (final item in Data.items.values) {
+      await Flame.images.load(ItemIcons.resolve(available, item.iconFile));
+    }
   }
 }

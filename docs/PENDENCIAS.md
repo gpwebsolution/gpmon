@@ -38,8 +38,9 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
   os 12 encontros estáticos (`staticSpecies`) já iniciam batalha. Os scripts de
   efeito ganharam fonte real (25 rotinas em `assets/scripts/gen1/` com
   `script_bindings.json`), incluindo escolhas SIM/NÃO e placas; faltam trocas,
-  coins e chamadas customizadas, além do fluxo de início e de virar o runtime
-  padrão.
+  coins e chamadas customizadas. **P2-T2c:** o app já sobe na Gen 1
+  (`main.dart`), começa em `reds_house_2f` e o Oak entrega o inicial; falta
+  aposentar a v1 (testes e dados legados) e regenerar a arte de itens.
 - **D-15** — Scripts com trocas de itens/Pokémon, coins, `CheckEitherEventSet`,
   `GivePokemon` dinâmico, leitura de coordenadas ou chamadas customizadas são
   descartados de propósito (o tradutor é conservador) até serem modelados no

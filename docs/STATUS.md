@@ -12,9 +12,14 @@ de sprites da Fase 3. A tradução pt-BR foi gerada (`text_pt.json`,
 `items_pt.json`) e o `Gen1DataLoader` monta um `GameData` completo de
 `assets/data/gen1/`. Os 222 mapas do Red também já são gerados em
 `assets/maps/gen1/` com atlas próprio (`gen1.png`, 866 tiles) e o
-`Maps.loadGen1()` os carrega; falta virar o padrão, o que depende de migrar os
-scripts e o fluxo de início (Fase 3). Os 20 efeitos adiados já estão ligados ao
+`Maps.loadGen1()` os carrega. Os 20 efeitos adiados já estão ligados ao
 motor de batalha (`deferredEffects` → `Battle`).
+**Novo:** o app (`main.dart`) passou a **subir na fonte Gen 1** (dados, mapas e
+scripts), começa no quarto do Red (`reds_house_2f`) e o Oak do laboratório
+entrega o inicial; itens sem ícone caem num fallback em vez de derrubar o boot.
+O save v6 descarta os v5 antigos (conteúdo v1) para não carregar mapas que não
+existem mais. Os testes legados de conteúdo v1 continuam verdes via
+`Data.load()` (padrão v1) até a aposentadoria da v1.
 
 ## Última verificação
 
@@ -22,7 +27,7 @@ motor de batalha (`deferredEffects` → `Battle`).
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **802 verdes** |
+| `flutter test --concurrency=1` | **807 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
@@ -179,10 +184,11 @@ Testes correspondentes em `test/core/` (113 testes).
   o parser de `abilities.json`, os efeitos no motor e a ficha do menu.
 - Naturezas, IV/EV Gen 3 e `Gen3Ruleset` removidos: o modelo guarda apenas DVs
   e Stat Exp, `RulesetKind` só tem `gen1` e o save fica enxuto.
-- Save v5: `GameState.currentSaveVersion = 5`; saves v≤4 (incluindo o formato
-  v1 e chaves legadas) são descartados na leitura, apagados dos slots e
-  avisados na tela inicial (`lastDiscardedSaveVersion`). O envelope v5 leva
-  `checksum` FNV-1a e saves adulterados são rejeitados.
+- Save v6: `GameState.currentSaveVersion = 6`; saves v≤5 (incluindo o formato
+  v1, as chaves legadas e os v5 de conteúdo v1) são descartados na leitura,
+  apagados dos slots e avisados na tela inicial
+  (`lastDiscardedSaveVersion`). O envelope leva `checksum` FNV-1a e saves
+  adulterados são rejeitados.
 - `assets/data/abilities.json` ficou órfão; será apagado junto com a limpeza
   final dos dados antigos.
 
@@ -197,13 +203,31 @@ Testes correspondentes em `test/core/` (113 testes).
   `docs/galeria/front.png` e `back.png` são folhas de conferência.
 - `test/pokemon_assets_test.dart` valida os 151 pares, dimensões e placeholders.
 
+### P2-T2c — boot Gen 1 no app (concluído)
+
+- `main.dart` carrega `Data.loadGen1()`, `Maps.loadGen1()` e
+  `Scripts.loadGen1()`: o jogo enviado já é o Red.
+- `GameState.newGen1Game()` inicia em `reds_house_2f` (x 3, y 2) com os itens do
+  Red (`potion`, `super_potion`, `poke_ball`) e ponto de retorno no quarto.
+- `Controller` escolhe o início por `Data.isGen1`; `onGameReady` pula
+  `intro_home` quando o script não existe na fonte ativa.
+- O Oak de `oaks_lab` (`SPRITE_OAK`) é tratado como `prof` e entrega o inicial
+  pelo menu de `Data.starters`.
+- Ícones: `Item.iconFile` reusa a arte v1 para bolas/poções/TMs/HMs; o mundo e a
+  pré-carga caem em `items/potion.png` quando o id do Red não tem arte, em vez
+  de abortar o boot.
+- Dicas contextuais cobrem `pallet_town`, `oaks_lab`, `route_1` e qualquer mapa
+  `*_pokecenter`.
+- Save v6: saves v≤5 (conteúdo v1) são descartados na leitura para não tentar
+  abrir mapas v1 que não existem na fonte Gen 1.
+
 ## Fase 2 — o que falta
 
 - **P2-T2b** tradução pt-BR, loader Gen 1 e mapas (`assets/maps/gen1/`) prontos;
-  scripts de efeito já gerados (25) com vínculos `textId` → script; falta
-  **virar o padrão** e aposentar a v1, o que depende de completar os scripts
-  (trocas/coins/chamadas customizadas), migrar o fluxo de início (Pallet/Oak) e os papéis de
-  NPC para os ids do Red.
+  scripts de efeito já gerados (25) com vínculos `textId` → script; o app já
+  sobe na Gen 1 (P2-T2c). Falta **aposentar a v1**: migrar os 57 arquivos de
+  teste legados e `assets/maps/`/`assets/scripts/` para os ids do Red, completar
+  os scripts (trocas/coins/chamadas customizadas) e gerar a arte de itens.
 - **P2-T4b concluída:** os 20 efeitos adiados já estão no motor (Reflect, Light
   Screen, Mist, Focus Energy, Leech Seed, Haze, Disable, Substitute, Rage,
   Charge, Fly, Thrash/Petal Dance, Bide, Metronome, Mimic, Mirror Move,

@@ -13,6 +13,7 @@ import 'data.dart';
 import 'encounter_transition.dart';
 import 'field_moves.dart';
 import 'haptics.dart';
+import 'item_icons.dart';
 import 'maps.dart';
 import 'models.dart';
 import 'options.dart';
@@ -290,8 +291,11 @@ class RpgGame extends FlameGame {
     ]) {
       _sprites[n] = await images.load('chars/$n.png');
     }
-    for (final id in Data.items.keys) {
-      _itemIcons[id] = await images.load('items/$id.png');
+    final availableIcons = await ItemIcons.available();
+    for (final item in Data.items.values) {
+      // Ids do Red sem arte própria caem no ícone genérico.
+      _itemIcons[item.id] =
+          await images.load(ItemIcons.resolve(availableIcons, item.iconFile));
     }
     camera.viewfinder.anchor = Anchor.center;
     final s = ctrl.state;

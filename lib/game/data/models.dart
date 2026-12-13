@@ -398,8 +398,36 @@ class Item {
     };
   }
 
+  /// Id do item no formato de arquivo de ícone (Gen 1 → arte legada).
+  ///
+  /// Os ids do Red (`poke_ball`, `super_potion`, `tm01`…) não batem com os
+  /// nomes da v1; este mapa reaproveita a arte existente até a Fase 3.
+  static const _iconAliases = {
+    'poke_ball': 'ball',
+    'great_ball': 'ball_great',
+    'ultra_ball': 'ball_ultra',
+    'master_ball': 'ball_master',
+    'safari_ball': 'ball',
+    'super_potion': 'superpotion',
+    'hyper_potion': 'hyperpotion',
+    'max_potion': 'maxpotion',
+    'full_restore': 'fullrestore',
+    'max_revive': 'maxrevive',
+  };
+
+  String get _iconName {
+    final alias = _iconAliases[id];
+    if (alias != null) return alias;
+    if (RegExp(r'^tm(0[1-9]|1[0-9]|20)$').hasMatch(id)) return 'item_$id';
+    if (RegExp(r'^hm0[1-4]$').hasMatch(id)) return 'item_$id';
+    return id;
+  }
+
+  /// Caminho relativo a `assets/images/` usado pelo loader de imagens.
+  String get iconFile => 'items/$_iconName.png';
+
   /// Ícone 16x16 gerado por `tools/generate_assets.py`.
-  String get iconAsset => 'assets/images/items/$id.png';
+  String get iconAsset => 'assets/images/$iconFile';
 
   int effectInt(String key, [int fallback = 0]) {
     final v = effect[key];

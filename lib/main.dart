@@ -66,9 +66,9 @@ Future<void> _boot() async {
     systemNavigationBarColor: Colors.transparent,
   ));
   try {
-    await Data.load();
-    await Maps.load();
-    await Scripts.load();
+    await Data.loadGen1();
+    await Maps.loadGen1();
+    await Scripts.loadGen1();
     await FxAtlas.load();
     await PixelFont.load();
     final audioManifest = await AudioManifest.load();

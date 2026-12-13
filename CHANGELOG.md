@@ -95,6 +95,23 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
   Velocidade/precisão às tabelas exatas do Red; o teste de teto foi corrigido
   para validar a ordem do pokered.
 
+### P2-T2c — boot Gen 1 no app (concluído)
+
+- `main.dart` passa a carregar `Data.loadGen1()`, `Maps.loadGen1()` e
+  `Scripts.loadGen1()`: o build enviado já roda o conteúdo do Red.
+- Novo início Gen 1: `GameState.newGen1Game()` abre em `reds_house_2f` com
+  `potion`, `super_potion` e `poke_ball`, e retorno no quarto. `Controller`
+  escolhe o início por `Data.isGen1`.
+- O Oak de `oaks_lab` (`SPRITE_OAK`) entrega o inicial; `intro_home` só roda se
+  existir na fonte ativa.
+- Ícones de item reutilizam a arte v1 (`Item.iconFile`) para bolas/poções/TMs e
+  o mundo/pré-carga caem em `items/potion.png` quando o id do Red não tem arte.
+- Dicas novas para `pallet_town`, `oaks_lab`, `route_1` e mapas
+  `*_pokecenter`.
+- Save v6: `currentSaveVersion` vai a 6 e descarta os v5 de conteúdo v1.
+- `test/gen1_boot_test.dart` (5 testes) cobre início, controller, Oak e ícones.
+- Suíte em **807 verdes**.
+
 ### P2-T2b — dados de itens (em andamento)
 
 - `items.json` gerado ganhou `use` (rotina de `ItemUsePtrTable`), `category`,

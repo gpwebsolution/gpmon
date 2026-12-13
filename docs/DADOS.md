@@ -77,9 +77,10 @@ parties, a IA dos treinadores e a ligação classe/party/evento de cada instânc
 + `starters.json` para montar um `GameData` completo, com os 334 `TrainerDef`
 chaveados pelo id do objeto de mapa (`event_beat_*` nos regulares e
 `trainer_<mapa>_<x>_<y>` nos especiais). `Data.load(gen1: true)` /
-`Data.loadGen1()` selecionam essa fonte; o padrão continua na v1 porque
-`assets/maps/` e `assets/scripts/` ainda referenciam espécies e treinadores da
-v1. Virar o padrão (P2-T2b) exige migrar esses mapas/scripts para os ids do Red.
+`Data.loadGen1()` selecionam essa fonte. O app (`main.dart`) já sobe na Gen 1
+(P2-T2c); o padrão de `Data.load()` continua na v1 apenas para os testes legados
+até a aposentadoria de `assets/data/*.json`, `assets/maps/` e
+`assets/scripts/`, que ainda referenciam espécies/treinadores da v1.
 
 Os scripts de efeito já têm uma fonte real: `tools/build_scripts_from_pokered.py`
 gera 25 rotinas (itens, TMs/HMs, flags, escolhas SIM/NÃO) em

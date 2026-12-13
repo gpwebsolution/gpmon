@@ -17,8 +17,12 @@ class Data {
   Data._();
 
   static GameData? _data;
+  static bool _isGen1 = false;
 
   static bool get isLoaded => _data != null;
+
+  /// `true` quando a fonte ativa é `assets/data/gen1/` (Pokémon Red).
+  static bool get isGen1 => _isGen1;
 
   /// Idioma ativo da interface: `pt` (padrão) ou `en`.
   static String language = 'pt';
@@ -37,6 +41,7 @@ class Data {
     _data = gen1
         ? await Gen1DataLoader(bundle: bundle).load()
         : await GameDataLoader(bundle: bundle).load();
+    _isGen1 = gen1;
   }
 
   /// Carrega o runtime a partir de `assets/data/gen1/` (dados reais do Red).
