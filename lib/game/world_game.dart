@@ -929,7 +929,38 @@ class RpgGame extends FlameGame {
         continue;
       }
       final img = _sprites[a.sprite];
-      if (img == null) continue;
+      if (img == null) {
+        // Encontros estáticos (Voltorb/Electrode e as aves/Mewtwo) usam o
+        // sprite genérico `static`; desenha a Poké Bola ou um aldeão até a
+        // arte própria da Fase 3 para não ficarem invisíveis no mapa.
+        if (a.sprite == 'static') {
+          if (a.def?.properties['originalSprite'] == 'SPRITE_POKE_BALL') {
+            final ball = _itemIcons['poke_ball'] ?? _itemIcons['ball'];
+            if (ball != null) {
+              canvas.drawImageRect(
+                ball,
+                Rect.fromLTWH(
+                    0, 0, ball.width.toDouble(), ball.height.toDouble()),
+                Rect.fromLTWH(a.drawX, a.drawY, 16, 16),
+                _paint,
+              );
+              continue;
+            }
+          }
+          final fallback = _sprites['villager'];
+          if (fallback != null) {
+            final frame = a.dir.index * 2 + (a.moving && a.t < 0.5 ? 1 : 0);
+            canvas.drawImageRect(
+              fallback,
+              Rect.fromLTWH(frame * 16.0, 0, 16, 16),
+              Rect.fromLTWH(a.drawX, a.drawY, 16, 16),
+              _paint,
+            );
+            continue;
+          }
+        }
+        continue;
+      }
       final frame = a.dir.index * 2 + (a.moving && a.t < 0.5 ? 1 : 0);
       canvas.drawImageRect(
         img,

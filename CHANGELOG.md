@@ -108,9 +108,12 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
   o mundo/pré-carga caem em `items/potion.png` quando o id do Red não tem arte.
 - Dicas novas para `pallet_town`, `oaks_lab`, `route_1` e mapas
   `*_pokecenter`.
+- Encontros estáticos (`sprite: static`) voltam a aparecer: Poké Bola para
+  `SPRITE_POKE_BALL` (Voltorb/Electrode) e aldeão para as aves/Mewtwo até a arte
+  própria da Fase 3; o teste cobre `power_plant` e `cerulean_cave_b1f`.
 - Save v6: `currentSaveVersion` vai a 6 e descarta os v5 de conteúdo v1.
-- `test/gen1_boot_test.dart` (5 testes) cobre início, controller, Oak e ícones.
-- Suíte em **807 verdes**.
+- `test/gen1_boot_test.dart` (7 testes) cobre início, controller, Oak e ícones.
+- Suíte em **809 verdes**.
 
 ### P2-T2b — dados de itens (em andamento)
 

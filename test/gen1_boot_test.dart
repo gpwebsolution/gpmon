@@ -72,6 +72,28 @@ class _WorldSmokePainter extends CustomPainter {
   bool shouldRepaint(covariant _WorldSmokePainter oldDelegate) => false;
 }
 
+Future<void> _bootAndPaint(WidgetTester tester, GameController ctrl) async {
+  final game = RpgGame(ctrl);
+  ctrl.game = game;
+  game.overlays.addEntry('hint', (_, __) => const SizedBox.shrink());
+  game.onGameResize(Vector2(160, 144));
+  await tester.runAsync(game.onLoad);
+  await tester.pump();
+
+  await tester.pumpWidget(
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: Center(
+        child: CustomPaint(
+          size: const Size(160, 144),
+          painter: _WorldSmokePainter(game),
+        ),
+      ),
+    ),
+  );
+  expect(tester.takeException(), isNull);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -139,25 +161,45 @@ void main() {
       (tester) async {
     final ctrl = GameController()..newGame();
     addTearDown(ctrl.dispose);
-    final game = RpgGame(ctrl);
-    ctrl.game = game;
-    game.overlays.addEntry('hint', (_, __) => const SizedBox.shrink());
-    game.onGameResize(Vector2(160, 144));
-    await tester.runAsync(game.onLoad);
-    await tester.pump();
+    await _bootAndPaint(tester, ctrl);
+  });
 
-    await tester.pumpWidget(
-      Directionality(
-        textDirection: TextDirection.ltr,
-        child: Center(
-          child: CustomPaint(
-            size: const Size(160, 144),
-            painter: _WorldSmokePainter(game),
-          ),
-        ),
-      ),
-    );
-    expect(tester.takeException(), isNull);
+  testWidgets('mapas com encontros estáticos desenham sem quebrar',
+      (tester) async {
+    for (final id in ['power_plant', 'cerulean_cave_b1f']) {
+      final ctrl = GameController();
+      addTearDown(ctrl.dispose);
+      final map = Maps.get(id);
+      ctrl.state
+        ..mapId = id
+        ..x = map.width ~/ 2
+        ..y = map.height ~/ 2
+        ..flags.add('intro');
+      await _bootAndPaint(tester, ctrl);
+    }
+  });
+
+  test('todo NPC Gen 1 usa sprite conhecido (estático tem original)', () {
+    const known = {
+      'villager',
+      'trainer',
+      'prof',
+      'nurse',
+      'rival',
+      'player',
+      'player_f',
+      'static',
+    };
+    for (final map in Maps.all.values) {
+      for (final npc in map.npcs) {
+        expect(known.contains(npc.sprite), isTrue,
+            reason: '${map.id}/${npc.id}: ${npc.sprite}');
+        if (npc.sprite == 'static') {
+          expect(npc.properties['originalSprite'], isA<String>(),
+              reason: npc.id);
+        }
+      }
+    }
   });
 
   test('todo ícone Gen 1 resolvido existe (o resto cai no fallback)', () async {

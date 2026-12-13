@@ -27,7 +27,7 @@ existem mais. Os testes legados de conteúdo v1 continuam verdes via
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **807 verdes** |
+| `flutter test --concurrency=1` | **809 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
@@ -218,6 +218,9 @@ Testes correspondentes em `test/core/` (113 testes).
   de abortar o boot.
 - Dicas contextuais cobrem `pallet_town`, `oaks_lab`, `route_1` e qualquer mapa
   `*_pokecenter`.
+- Encontros estáticos (`sprite: static`) voltam a ser desenhados: Poké Bola para
+  `SPRITE_POKE_BALL` (Voltorb/Electrode) e aldeão para aves/Mewtwo como
+  placeholder até a Fase 3; o teste cobre `power_plant` e `cerulean_cave_b1f`.
 - Save v6: saves v≤5 (conteúdo v1) são descartados na leitura para não tentar
   abrir mapas v1 que não existem na fonte Gen 1.
 
