@@ -6,6 +6,8 @@
 library;
 
 import 'package:flutter/services.dart' show AssetBundle;
+import '../core/exp_gen1.dart' as exp;
+import 'data/gen1_loader.dart';
 import 'data/loader.dart';
 import 'data/models.dart';
 
@@ -31,16 +33,24 @@ class Data {
     return d;
   }
 
-  static Future<void> load({AssetBundle? bundle}) async {
-    _data = await GameDataLoader(bundle: bundle).load();
+  static Future<void> load({AssetBundle? bundle, bool gen1 = false}) async {
+    _data = gen1
+        ? await Gen1DataLoader(bundle: bundle).load()
+        : await GameDataLoader(bundle: bundle).load();
   }
+
+  /// Carrega o runtime a partir de `assets/data/gen1/` (dados reais do Red).
+  ///
+  /// Ainda depende da migração dos mapas/scripts, que hoje referenciam os ids
+  /// da v1; por isso o padrão de [load] continua no carregador antigo.
+  static Future<void> loadGen1({AssetBundle? bundle}) =>
+      load(bundle: bundle, gen1: true);
 
   /// Usado por testes que montam um GameData em memória.
   static void setForTests(GameData data) => _data = data;
 
   static Map<String, Move> get moves => _g.moves;
   static Map<String, Species> get species => _g.species;
-  static Map<String, Ability> get abilities => _g.abilities;
   static Map<String, Item> get items => _g.items;
   static Map<String, TrainerDef> get trainers => _g.trainers;
   static Map<String, EncounterTable> get encounters => _g.encounters;
@@ -74,13 +84,18 @@ class Data {
   }
 
   /// Curva de experiência: experiência total necessária para o nível.
+  ///
+  /// Delega para [exp.ExpGen1], que tem as 6 curvas do Red.
   static int xpForLevel(int level, [Growth growth = Growth.medium]) {
-    final n = level * level * level;
-    return switch (growth) {
-      Growth.fast => (n * 4) ~/ 5,
-      Growth.medium => n,
-      Growth.slow => (n * 5) ~/ 4,
+    final rate = switch (growth) {
+      Growth.fast => exp.GrowthRate.fast,
+      Growth.medium => exp.GrowthRate.mediumFast,
+      Growth.slow => exp.GrowthRate.slow,
+      Growth.mediumSlow => exp.GrowthRate.mediumSlow,
+      Growth.slightlyFast => exp.GrowthRate.slightlyFast,
+      Growth.slightlySlow => exp.GrowthRate.slightlySlow,
     };
+    return exp.ExpGen1.expForLevel(rate, level);
   }
 
   /// Espécie que o rival escolhe: a que perde para o inicial do jogador.

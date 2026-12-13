@@ -1,0 +1,504 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "digletts_cave_route_11",
+ "name": "Digletts Cave Route 11",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "DIGLETTS_CAVE_ROUTE_11"
+  },
+  {
+   "name": "displayName",
+   "value": "Digletts Cave Route 11"
+  },
+  {
+   "name": "tileset",
+   "value": "CAVERN"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_cave"
+  },
+  {
+   "name": "battleBg",
+   "value": "cave"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    288,
+    289,
+    289,
+    289,
+    289,
+    289,
+    288,
+    288,
+    288,
+    289,
+    289,
+    289,
+    289,
+    289,
+    288,
+    288,
+    288,
+    289,
+    289,
+    289,
+    290,
+    289,
+    288,
+    288,
+    288,
+    289,
+    289,
+    289,
+    289,
+    289,
+    288,
+    288,
+    288,
+    289,
+    289,
+    289,
+    289,
+    289,
+    288,
+    288,
+    288,
+    288,
+    291,
+    291,
+    288,
+    288,
+    288,
+    288
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_digletts_cave_route_11_2_7",
+     "type": "warp",
+     "x": 2,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_11"
+      },
+      {
+       "name": "toX",
+       "value": 4
+      },
+      {
+       "name": "toY",
+       "value": 5
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_digletts_cave_route_11_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_11"
+      },
+      {
+       "name": "toX",
+       "value": 4
+      },
+      {
+       "name": "toY",
+       "value": 5
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_digletts_cave_route_11_4_4",
+     "type": "warp",
+     "x": 4,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "digletts_cave"
+      },
+      {
+       "name": "toX",
+       "value": 37
+      },
+      {
+       "name": "toY",
+       "value": 31
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_digletts_cave_route_11_2_3",
+     "type": "npc",
+     "x": 2,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "digletts_cave_route_11_text_diglettscaveroute11_gambler"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GAMBLER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_DIGLETTSCAVEROUTE11_GAMBLER"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Que surpresa!\nDIGLETTs cavaram\nesse longo túnel!",
+        "Ele vai direto pra\nCIDADE VIRIDIANA!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

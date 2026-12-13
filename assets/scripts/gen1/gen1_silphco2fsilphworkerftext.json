@@ -1,0 +1,42 @@
+{
+ "id": "gen1_silphco2fsilphworkerftext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_tm36",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "MT36 contém\nAUTODESTRUIÇÃO!",
+      "É poderosa, mas o\nPokémon que usar\nessa técnica irá\ndesmaiar!\nSeja cauteloso."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Aaahhh!\nNão! Pare! Ajuda!",
+      "Ah, você não é\nda EQUIPE ROCKET.\nEu pensei...\nMe perdoe. Aqui,\nfique com isso!"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "tm36",
+     "count": 1
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm36"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> ganhou\na \n!"
+     ]
+    }
+   ]
+  }
+ ]
+}

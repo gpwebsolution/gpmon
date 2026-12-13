@@ -7,13 +7,11 @@ import 'package:gpmon/game/ruleset.dart';
 
 Creature _creature({
   int level = 50,
-  int ivAtk = 31,
-  int ivDef = 31,
-  int ivSpAtk = 31,
-  int ivSpDef = 31,
-  int ivSpd = 31,
-  int ivHp = 31,
-  Nature nature = Nature.hardy,
+  int dvAtk = 8,
+  int dvDef = 8,
+  int dvSpd = 8,
+  int dvSpecial = 8,
+  int evHp = 0,
 }) =>
     Creature(
       speciesId: 'brasito',
@@ -21,13 +19,11 @@ Creature _creature({
       xp: 0,
       hp: 1,
       moves: const [],
-      ivHp: ivHp,
-      ivAtk: ivAtk,
-      ivDef: ivDef,
-      ivSpAtk: ivSpAtk,
-      ivSpDef: ivSpDef,
-      ivSpd: ivSpd,
-      nature: nature,
+      dvAtk: dvAtk,
+      dvDef: dvDef,
+      dvSpd: dvSpd,
+      dvSpecial: dvSpecial,
+      evHp: evHp,
     );
 
 void main() {
@@ -36,110 +32,64 @@ void main() {
     await Data.load();
   });
 
-  test('Gen 3: fórmula de HP e atributos com IV 31', () {
-    final c = _creature();
-    // HP: ((2*39+31)*50)/100 + 50 + 10 = 54 + 60 = 114.
-    expect(c.gen3MaxHp, 114);
-    // Ataque: ((2*52+31)*50)/100 + 5 = 67 + 5 = 72.
-    expect(c.gen3Attack, 72);
-    // Defesa: ((2*43+31)*50)/100 + 5 = 58 + 5 = 63.
-    expect(c.gen3Defense, 63);
-    // Especial (base 50): ((2*50+31)*50)/100 + 5 = 65 + 5 = 70.
-    expect(c.gen3SpAtk, 70);
-    expect(c.gen3SpDef, 70);
-    // Velocidade: ((2*65+31)*50)/100 + 5 = 80 + 5 = 85.
-    expect(c.gen3Speed, 85);
-  });
-
-  test('Gen 3: Natureza aplica ±10% com piso', () {
-    final adamant = _creature(nature: Nature.adamant);
-    expect(adamant.gen3Attack, 79); // 72 * 1.1 = 79.2
-    expect(adamant.gen3SpAtk, 63); // 70 * 0.9 = 63.0
-    expect(adamant.gen3Defense, 63);
-
-    final timid = _creature(nature: Nature.timid);
-    expect(timid.gen3Speed, 93); // 85 * 1.1 = 93.5
-    expect(timid.gen3Attack, 64);
-  });
-
-  test('Gen 3: IV 0 e EV 8 alteram o atributo', () {
-    final zero = _creature(ivAtk: 0);
-    expect(zero.gen3Attack, 57); // ((104)*50)/100 + 5
-
-    final ev = _creature(ivAtk: 0);
-    expect(ev.addEv3(Stat5.atk, 8), 8);
-    expect(ev.gen3Attack, 58); // +1 pelo EV 8
-  });
-
-  test('EV Gen 3 respeita 255 por atributo e 510 no total', () {
-    final c = _creature();
-    expect(c.addEv3(Stat5.atk, 300), 255);
-    expect(c.ev3Atk, 255);
-    expect(c.addEv3(Stat5.atk, 10), 0);
-
-    expect(c.addEv3(Stat5.def, 255), 255);
-    expect(c.evTotal, 510);
-    expect(c.addEv3(Stat5.spe, 8), 0);
-
-    final partial = _creature();
-    partial.addEv3(Stat5.atk, 255);
-    partial.addEv3(Stat5.def, 255);
-    partial.ev3Def = 250;
-    expect(partial.addEv3(Stat5.spe, 10), 5);
-    expect(partial.evTotal, 510);
-  });
-
-  test('Gen 1 e Gen 3 convivem na interface Ruleset', () {
-    final c = _creature();
-    expect(gen3Ruleset.kind, RulesetKind.gen3);
+  test('Gen 1 é o único ruleset ativo', () {
+    expect(RulesetKind.values, [RulesetKind.gen1]);
     expect(gen1Ruleset.kind, RulesetKind.gen1);
-    expect(gen3Ruleset.maxHp(c), c.gen3MaxHp);
+    expect(defaultRuleset.kind, RulesetKind.gen1);
+  });
+
+  test('Ruleset Gen 1 usa HP/especial únicos da geração', () {
+    final c = _creature();
     expect(gen1Ruleset.maxHp(c), c.maxHp);
+    expect(gen1Ruleset.attack(c), c.attack);
+    expect(gen1Ruleset.defense(c), c.defense);
     expect(gen1Ruleset.specialAttack(c), c.special);
     expect(gen1Ruleset.specialDefense(c), c.special);
-    expect(gen3Ruleset.specialAttack(c), c.gen3SpAtk);
-    expect(defaultRuleset.kind, RulesetKind.gen3);
+    expect(gen1Ruleset.speed(c), c.speed);
   });
 
-  test('save preserva IV, EV Gen 3 e Natureza', () {
-    final c = _creature(nature: Nature.jolly);
-    c.addEv3(Stat5.spe, 252);
+  test('rolagem de dano e crítico seguem a Gen 1', () {
+    final move = Data.moves['investida']!;
+    expect(gen1Ruleset.damageRollDivisor, 255);
+    expect(gen1Ruleset.damageRoll(Random(1)), inInclusiveRange(217, 255));
+    expect(gen1Ruleset.categoryOf(move), MoveCategory.physical);
+  });
+
+  test('save preserva DVs e Stat Exp da Gen 1', () {
+    final c =
+        _creature(dvAtk: 15, dvDef: 3, dvSpd: 12, dvSpecial: 9, evHp: 5000);
     final copy = Creature.fromJson(c.toJson());
-    expect(copy.ivAtk, 31);
-    expect(copy.ev3Spd, 252);
-    expect(copy.nature, Nature.jolly);
-    expect(copy.gen3Speed, c.gen3Speed);
+    expect(copy.dvAtk, 15);
+    expect(copy.dvDef, 3);
+    expect(copy.dvSpd, 12);
+    expect(copy.dvSpecial, 9);
+    expect(copy.dvHp, Creature.hpDvFrom(15, 3, 12, 9));
+    expect(copy.evHp, 5000);
   });
 
-  test('save antigo sem Gen 3 cai em IV 15 e natureza neutra', () {
+  test('save antigo sem DVs cai no padrão 8 e derivado', () {
     final old = {
       'species': 'brasito',
       'level': 50,
       'xp': 0,
       'hp': 100,
       'moves': const [],
-      'dva': 8,
       'evh': 100,
     };
     final c = Creature.fromJson(Map<String, dynamic>.from(old));
-    expect(c.ivAtk, 15);
-    expect(c.nature, Nature.hardy);
-    expect(c.ev3Atk, 0);
+    expect(c.dvAtk, 8);
+    expect(c.dvDef, 8);
+    expect(c.dvSpd, 8);
+    expect(c.dvSpecial, 8);
+    expect(c.dvHp, Creature.hpDvFrom(8, 8, 8, 8));
     expect(c.evHp, 100, reason: 'stat exp da Gen 1 continua intacta');
   });
 
-  test('Creature.create gera IV 0..31 e natureza válida', () {
+  test('Creature.create gera DVs 0..15 e deriva o DV de HP', () {
     final c = Creature.create('brasito', 5, rng: Random(7));
-    for (final iv in [
-      c.ivHp,
-      c.ivAtk,
-      c.ivDef,
-      c.ivSpAtk,
-      c.ivSpDef,
-      c.ivSpd,
-    ]) {
-      expect(iv, inInclusiveRange(0, 31));
+    for (final dv in [c.dvAtk, c.dvDef, c.dvSpd, c.dvSpecial]) {
+      expect(dv, inInclusiveRange(0, 15));
     }
-    expect(Nature.values, contains(c.nature));
+    expect(c.dvHp, Creature.hpDvFrom(c.dvAtk, c.dvDef, c.dvSpd, c.dvSpecial));
   });
 }

@@ -1,0 +1,583 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "celadon_chief_house",
+ "name": "Celadon Chief House",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "CELADON_CHIEF_HOUSE"
+  },
+  {
+   "name": "displayName",
+   "value": "Celadon Chief House"
+  },
+  {
+   "name": "tileset",
+   "value": "MANSION"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_city"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    626,
+    626,
+    680,
+    635,
+    635,
+    680,
+    626,
+    626,
+    633,
+    633,
+    634,
+    636,
+    636,
+    634,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    638,
+    661,
+    661,
+    639,
+    633,
+    633,
+    633,
+    633,
+    640,
+    681,
+    681,
+    641,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    633,
+    654,
+    654,
+    633,
+    633,
+    633,
+    633,
+    654,
+    654,
+    655,
+    655,
+    646,
+    646,
+    633,
+    633,
+    655,
+    655
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_celadon_chief_house_2_7",
+     "type": "warp",
+     "x": 2,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_city"
+      },
+      {
+       "name": "toX",
+       "value": 35
+      },
+      {
+       "name": "toY",
+       "value": 27
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_celadon_chief_house_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_city"
+      },
+      {
+       "name": "toX",
+       "value": 35
+      },
+      {
+       "name": "toY",
+       "value": 27
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_chief_house_4_2",
+     "type": "npc",
+     "x": 4,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_chief_house_text_celadonchiefhouse_chief"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GRAMPS"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONCHIEFHOUSE_CHIEF"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Hehe! As máquinas\nde caça-níqueis\napenas enrolam o\npovão, pra valer!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_chief_house_1_4",
+     "type": "npc",
+     "x": 1,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_chief_house_text_celadonchiefhouse_rocket"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "ANY_DIR"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_ROCKET"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONCHIEFHOUSE_ROCKET"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "CHEFE!",
+        "Acabamos de enviar\n2000 Pokémon\ncomo prêmios\npara o casino!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_chief_house_5_6",
+     "type": "npc",
+     "x": 5,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_chief_house_text_celadonchiefhouse_sailor"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SAILOR"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONCHIEFHOUSE_SAILOR"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Ei, não toque no\ncartaz que tem no\nCASINO ROCKET!",
+        "Não tem nenhum\nbotão secreto lá!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

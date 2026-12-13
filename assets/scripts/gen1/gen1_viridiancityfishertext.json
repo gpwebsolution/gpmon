@@ -1,0 +1,42 @@
+{
+ "id": "gen1_viridiancityfishertext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_tm42",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "MT42 contém COME-\nDOR DE SONHOS...\n...Ronc..."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Uahh!\nAcho que eu\ncochilei no sol.",
+      "Eu sonhei que um\nDROWZEE estava\ncomendo os meus\nsonhos...\nO que é isso?\nDe onde essa MT\nsurgiu?",
+      "Que medo!\nAqui, pode ficar\ncom essa MT."
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "tm42",
+     "count": 1
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na MT42!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm42"
+    }
+   ]
+  }
+ ]
+}

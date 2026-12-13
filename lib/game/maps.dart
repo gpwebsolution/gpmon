@@ -16,8 +16,17 @@ class Maps {
 
   static Map<String, MapDef> get all => Map.unmodifiable(_all);
 
-  static Future<void> load({AssetBundle? bundle}) async {
-    final loader = TiledMapLoader(bundle: bundle);
+  static Future<void> load({AssetBundle? bundle}) =>
+      _load(TiledMapLoader(bundle: bundle));
+
+  /// Carrega os 222 mapas reais do Red de `assets/maps/gen1/`.
+  ///
+  /// Ainda é opt-in: o fluxo de jogo (início, scripts e lojas) continua no
+  /// conjunto v1 até a migração de conteúdo terminar.
+  static Future<void> loadGen1({AssetBundle? bundle}) =>
+      _load(TiledMapLoader(bundle: bundle, base: 'assets/maps/gen1'));
+
+  static Future<void> _load(TiledMapLoader loader) async {
     final ids = await loader.loadIndex();
     final loaded = <String, MapDef>{};
     for (final id in ids) {

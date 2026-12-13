@@ -41,6 +41,42 @@ class _NoCritRandom implements Random {
   }
 }
 
+/// RNG com fila fixa para as chamadas de 0..255 (captura/precisão).
+class _QueuedRandom implements Random {
+  _QueuedRandom(this._values);
+
+  final List<int> _values;
+  int _cursor = 0;
+
+  @override
+  bool nextBool() => false;
+
+  @override
+  double nextDouble() => 0.5;
+
+  @override
+  int nextInt(int max) {
+    if (max == 256) return _values[_cursor++];
+    return max ~/ 2;
+  }
+}
+
+/// RNG que sempre acerta e sempre tira crítico, com dano fixo.
+class _AlwaysCritRandom implements Random {
+  @override
+  bool nextBool() => false;
+
+  @override
+  double nextDouble() => 0.5;
+
+  @override
+  int nextInt(int max) {
+    if (max == 256) return 0; // crítico e precisão
+    if (max == 39) return 10; // rolamento fixo de dano
+    return max ~/ 2;
+  }
+}
+
 /// RNG que alterna o desempate de velocidade e mantém os demais rolagens
 /// previsíveis (acerta, não critica, dano fixo).
 class _TieRandom implements Random {
@@ -305,6 +341,21 @@ void main() {
     expect(b.over, isTrue);
   });
 
+  test('balanços da Grande Esfera usam BallFactor2 200 do Red', () {
+    final s = GameState.newGame()..team.add(Creature.create('brasito', 20));
+    final b = Battle(
+      playerTeam: s.team,
+      enemyTeam: [Creature.create('folhinha', 30)],
+      state: s,
+      // Rand1=100 para a captura; os demais valores cobrem o turno do inimigo.
+      rng: _QueuedRandom([100, ...List.filled(64, 0)]),
+    );
+    b.state.items['ball_great'] = 1;
+    final ev = b.useBall('ball_great');
+    // Rand1=100 > catchRate=45 falha; X=127, Y=22, Z=10 → 1 balanço.
+    expect(ev.any((e) => e.kind == EvKind.shake && e.value == 1), isTrue);
+  });
+
   test('esfera especial aplica seu fator e define a arte', () {
     final b = _battle([Creature.create('brasito', 20)]);
     b.state.items['ball_great'] = 1;
@@ -382,6 +433,73 @@ void main() {
     }
 
     expect(damage(1), greaterThan(damage(0)));
+  });
+
+  test('crítico ignora bônus de insígnia (usa stats base)', () {
+    int damage(int badges) {
+      final s = GameState.newGame()..badges = badges;
+      final p = Creature.create('brasito', 50, rng: Random(1))
+        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)]
+        ..dvAtk = 8
+        ..dvDef = 8
+        ..dvSpd = 8
+        ..dvSpecial = 8;
+      final foe = Creature.create('gotinha', 50, rng: Random(2))
+        ..dvAtk = 8
+        ..dvDef = 8
+        ..dvSpd = 8
+        ..dvSpecial = 8;
+      s.team.add(p);
+      final b = Battle(
+        playerTeam: s.team,
+        enemyTeam: [foe],
+        state: s,
+        rng: _AlwaysCritRandom(),
+      );
+      final ev = b.fight(0);
+      return ev
+          .firstWhere((e) => e.kind == EvKind.hp && e.side == Side.enemy)
+          .value;
+    }
+
+    expect(damage(1), damage(0));
+  });
+
+  test('tóxico aumenta 1/16 por turno (contador do Red)', () {
+    final p = Creature.create('brasito', 100)
+      ..status = Status.toxic
+      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    final b = _battle([p], enemyLevel: 1, enemyId: 'folhinha', seed: 3);
+    b.start();
+    final ticks = <int>[];
+    for (var i = 0; i < 3; i++) {
+      final ev = b.fight(0);
+      ticks.add(ev
+          .firstWhere(
+              (e) => e.kind == EvKind.statusTick && e.side == Side.player)
+          .value);
+    }
+    final base = max(1, p.maxHp ~/ 16);
+    expect(ticks, [base, base * 2, base * 3]);
+  });
+
+  test('paralisia total usa o limiar 63/256 do Red', () {
+    final p = Creature.create('brasito', 20)
+      ..status = Status.paralysis
+      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    final s = GameState.newGame()..team.add(p);
+    final b = Battle(
+      playerTeam: s.team,
+      enemyTeam: [Creature.create('folhinha', 1)],
+      state: s,
+      rng: _AlwaysCritRandom(),
+    );
+    b.start();
+    final ev = b.fight(0);
+    expect(ev.any((e) => e.kind == EvKind.useMove && e.side == Side.player),
+        isFalse);
+    expect(ev.any((e) => e.kind == EvKind.statusBlock && e.side == Side.player),
+        isTrue);
   });
 
   test('acordar consome o turno na Gen 1', () {
@@ -631,27 +749,27 @@ void main() {
     expect(prompt, greaterThan(up));
   });
 
-  test('efetividade de tipo trunca a cada tipo do defensor (Gen 1)', () {
+  test('precisão usa a tabela exata do Red, truncando por passo', () {
     expect(
-        Battle.applyTypeMultipliers(7, ElementType.fire, [ElementType.water]),
-        3);
+        Battle.accuracyThreshold(100, accuracyStage: 0, evasionStage: 0), 255);
     expect(
-        Battle.applyTypeMultipliers(
-            7, ElementType.fire, [ElementType.water, ElementType.grass]),
-        6);
-    final combined = (7 *
-            typeMultiplier(ElementType.fire, ElementType.water) *
-            typeMultiplier(ElementType.fire, ElementType.grass))
-        .floor();
-    expect(combined, 7);
+        Battle.accuracyThreshold(95, accuracyStage: 0, evasionStage: 0), 242);
+    // 242 × 66/100 = 159; a fórmula 2+s/2 daria 161.
+    expect(
+        Battle.accuracyThreshold(95, accuracyStage: -1, evasionStage: 0), 159);
+    expect(
+        Battle.accuracyThreshold(95, accuracyStage: 0, evasionStage: 1), 159);
+    // 255 × 25/100 = 63; 63 × 25/100 = 15.
+    expect(
+        Battle.accuracyThreshold(100, accuracyStage: -6, evasionStage: 6), 15);
   });
 
-  test('dano tem teto de 997', () {
+  test('dano base tem teto de 999 antes de STAB/tipo', () {
     const capMove = Move(
       id: 'teste_cap',
       name: 'Teste',
-      type: ElementType.normal,
-      category: MoveCategory.physical,
+      type: ElementType.dragon,
+      category: MoveCategory.special,
       power: 9999,
       accuracy: 100,
       pp: 10,
@@ -671,7 +789,9 @@ void main() {
     final ev = b.fight(0);
     final hit =
         ev.firstWhere((e) => e.kind == EvKind.hp && e.side == Side.enemy);
-    expect(hit.value, 997);
+    // 999 é o teto antes de STAB/tipo; sem STAB nem fraqueza, o sorteio
+    // 217..255 vem depois (227/255 no RNG de teste).
+    expect(hit.value, 999 * 227 ~/ 255);
   });
 
   test('dano tem piso de 1', () {

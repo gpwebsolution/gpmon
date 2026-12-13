@@ -1,0 +1,620 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "route_15_gate_1f",
+ "name": "Route 15 Gate 1F",
+ "width": 8,
+ "height": 10,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "ROUTE_15_GATE_1F"
+  },
+  {
+   "name": "displayName",
+   "value": "Route 15 Gate 1F"
+  },
+  {
+   "name": "tileset",
+   "value": "GATE"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_world"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 10,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    397,
+    397,
+    397,
+    397,
+    397,
+    397,
+    397,
+    397,
+    397,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    397,
+    397,
+    402,
+    325,
+    325,
+    325,
+    325,
+    326,
+    397,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    404,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    404,
+    405,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    405,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    397,
+    402,
+    325,
+    325,
+    326,
+    293,
+    397,
+    397,
+    397,
+    293,
+    293,
+    293,
+    312,
+    293,
+    327,
+    397,
+    397,
+    397,
+    397,
+    397,
+    397,
+    397,
+    397,
+    397
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 10,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 10,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 10,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_route_15_gate_1f_0_4",
+     "type": "warp",
+     "x": 0,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_15"
+      },
+      {
+       "name": "toX",
+       "value": 7
+      },
+      {
+       "name": "toY",
+       "value": 8
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_route_15_gate_1f_0_5",
+     "type": "warp",
+     "x": 0,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_15"
+      },
+      {
+       "name": "toX",
+       "value": 7
+      },
+      {
+       "name": "toY",
+       "value": 9
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_route_15_gate_1f_7_4",
+     "type": "warp",
+     "x": 7,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_15"
+      },
+      {
+       "name": "toX",
+       "value": 14
+      },
+      {
+       "name": "toY",
+       "value": 8
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_route_15_gate_1f_7_5",
+     "type": "warp",
+     "x": 7,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_15"
+      },
+      {
+       "name": "toX",
+       "value": 14
+      },
+      {
+       "name": "toY",
+       "value": 9
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_route_15_gate_1f_6_8",
+     "type": "warp",
+     "x": 6,
+     "y": 8,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_15_gate_2f"
+      },
+      {
+       "name": "toX",
+       "value": 7
+      },
+      {
+       "name": "toY",
+       "value": 7
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_route_15_gate_1f_4_1",
+     "type": "npc",
+     "x": 4,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "route_15_gate_1f_text_route15gate1f_guard"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GUARD"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_ROUTE15GATE1F_GUARD"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "É você quem está\ntrabalhando com\numa Pokédex?",
+        "Um ajudante do\nPROF. CARVALHO\nesteve por aqui."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

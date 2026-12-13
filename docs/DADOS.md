@@ -1,6 +1,6 @@
 # DADOS — origem e regeneração
 
-Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-12 · Responsável: DeepSeek (opencode)
 
 ## Fonte
 
@@ -9,29 +9,93 @@ Todos os JSON de `assets/data/gen1/` são **gerados** a partir do disassembly
 mão: ajuste o gerador e regenere.
 
 Durante a Fase 2, os dados novos ficam em **`assets/data/gen1/`** (namespace
-paralelo) para não quebrar o motor antigo. A remoção de `assets/data/*.json`
-(v1/Gen 3) acontece em **P2-T7**, junto com a migração do save.
+paralelo) para não quebrar o motor antigo. O schema já está completo (lojas,
+falas, Pokédex e iniciais) e o `Gen1DataLoader` monta o runtime a partir dele.
+O padrão ainda é a v1 porque `assets/maps/`/`assets/scripts/` usam ids antigos;
+virar a chave e remover a v1 faz parte de **P2-T2b**.
 
 ## Arquivos gerados (Fase 2, P2-T2)
 
 | Arquivo | Conteúdo | Origem no pokered |
 |---|---|---|
-| `species.json` | 151 espécies: nº da Pokédex, índice interno, tipos, base stats, catch rate, base exp, curva, learnset, TM/HM, evoluções, altura/peso/categoria | `data/pokemon/base_stats/*.asm`, `evos_moves.asm`, `dex_entries.asm`, `names.asm`, `dex_order.asm` |
-| `moves.json` | 165 golpes: tipo, poder, precisão, PP, efeito | `data/moves/moves.asm`, `data/moves/names.asm` |
+| `species.json` | 151 espécies: nº da Pokédex, índice interno, tipos, base stats, catch rate, base exp, curva, learnset, TM/HM, evoluções, altura/peso/categoria e `dex.textPages` (texto original da Pokédex) | `data/pokemon/base_stats/*.asm`, `evos_moves.asm`, `dex_entries.asm`, `dex_text.asm`, `names.asm`, `dex_order.asm` |
+| `moves.json` | 165 golpes: tipo, poder, precisão, PP, efeito (nome + `effectId`), categoria, prioridade, `highCrit` e `effects` declarativos | `data/moves/moves.asm`, `data/moves/names.asm`, `constants/move_effect_constants.asm`, `data/battle/critical_hit_moves.asm` |
 | `types.json` | 15 tipos + 82 matchups e categoria físico/especial | `constants/type_constants.asm`, `data/types/type_matchups.asm` |
-| `items.json` | 83 itens (id, nome, preço) + 55 máquinas (HM01–HM05, TM01–TM50) | `constants/item_constants.asm`, `data/items/names.asm`, `prices.asm`, `tm_prices.asm` |
-| `trainers.json` | 47 classes: nome, dinheiro base e todas as parties | `data/trainers/parties.asm`, `names.asm`, `pic_pointers_money.asm` |
+| `items.json` | 83 itens (id, nome, preço, rotina `use`, categoria, bolso e efeito — esferas trazem `effect.ball`: poke/great/ultra/master/safari) + 55 máquinas (HM01–HM05, TM01–TM50, com `teach`) | `constants/item_constants.asm`, `data/items/names.asm`, `prices.asm`, `tm_prices.asm`, `engine/items/item_effects.asm` |
+| `marts.json` | 16 lojas com estoque resolvido para item/máquina | `data/items/marts.asm` |
+| `trainers.json` | 47 classes: nome, dinheiro base, parties, `moveChoiceMods` e `ai` (rotina + usos) | `data/trainers/parties.asm`, `names.asm`, `pic_pointers_money.asm`, `move_choices.asm`, `ai_pointers.asm` |
+| `trainer_dialogue.json` | 322 falas antes/fim/depois por evento de treinador | `scripts/*.asm`, `text/*.asm`, `data/pokemon/dex_text.asm` |
+| `trainer_instances.json` | 334 treinadores de mapa: posição, sprite, classe, `wTrainerNo`, evento e falas | `data/maps/objects/*.asm`, `scripts/*.asm`, `data/trainers/parties.asm` |
 | `wild.json` | 58 áreas: grama/água, taxa e 10 slots | `data/wild/grass_water.asm`, `data/wild/maps/*.asm` |
+| `starters.json` | os 3 iniciais na ordem das Poké Bolas do laboratório | `constants/pokemon_constants.asm` (`STARTER1..3`), `scripts/OaksLab.asm` |
+| `text_pt.json` / `items_pt.json` | tradução pt-BR das falas, Pokédex, golpes, classes e itens | `pokeazul-ptbr` (`--ptbr`) |
+| `map_tileset.json` | manifesto dos mapas gerados (dimensões, tileset e conexões) usado pelo `--check` | `tools/build_maps_from_pokered.py` |
+
+## Mapas gerados (P2-T2b)
+
+`tools/build_maps_from_pokered.py --pokered /tmp/pokered` recria **222 mapas**
+em `assets/maps/gen1/` (+ `index.json`) e o atlas
+`assets/images/tilesets/gen1.png` (866 tiles, 64 colunas, 16 px), além de
+`map_tileset.json`. O schema é o mesmo do loader Tiled (`ground`, `collision`,
+`above`, `shadow`, `objects`) e cada mapa carrega `tilesetImage`,
+`tilesetColumns` e `tilesetTileSize`. Warps/conexões, placas, NPCs, itens,
+treinadores e áreas selvagens vêm do Red; itens `TM_*`/`HM_*` são resolvidos
+para `tmNN`/`hmNN`. Os 12 encontros estáticos (Voltorb/Electrode/Zapdos,
+Mewtwo, Articuno, Moltres) saem como NPC com `staticSpecies`/`staticLevel`.
+Clerks de loja viram `role: shop` + `shopId` (14 NPCs) e `SPRITE_NURSE` vira
+`role: nurse` (13). Com `--ptbr`, NPCs/placas usam os textos traduzidos de
+`pokeazul-ptbr` (acentos decodificados); `--check` compara os 223 arquivos e o
+atlas byte a byte.
+
+## Adaptador de runtime
+
+`lib/game/data/gen1_adapter.dart` lê os JSON crus (sem alterá-los) e monta os
+tipos do runtime:
+
+- ids em `snake_case` (`pikachu`, `ember`, `thunder_stone`, `tm01`);
+- tabela de tipos com fatores 2/1/0.5/0 (o asm usa 20/10/5/0);
+- espécies com stats planos, tipos minúsculos, as 6 curvas de `Growth` e
+  evoluções `level`/`stone`/`trade` apontando para slugs;
+- altura em metros e peso em kg a partir de `dex.heightFeet/Inches` e
+  `weightTenthsLb`;
+- itens e máquinas com `effect` no formato do runtime;
+- encontros por área (grama e `_water`) com os pesos 51/39/25/13/11/3 de
+  `data/wild/probabilities.asm` e níveis fixos por slot;
+- lojas de `marts.json` com preços de `items.json` (TMs do asm resolvidas pelo
+  id numérico) e as 55 máquinas como `TmDef`;
+- classes de `trainers.json` (`Gen1TrainerClass`: parties em slug ordenadas pelo
+  `wTrainerNo`, `moveChoiceMods` e IA) e os 322 eventos de
+  `trainer_dialogue.json` (`Gen1TrainerEvent`, páginas unidas por `\n`);
+- os 334 treinadores de `trainer_instances.json` (`Gen1TrainerInstance`:
+  mapa/posição/sprite, classe e party 1-based, evento e falas quando usam
+  `TrainerHeader`; os 24 especiais — líderes e rivais — ficam com evento nulo).
+
+O adaptador valida learnsets, alvos de evolução, itens de pedra, espécies das
+parties, a IA dos treinadores e a ligação classe/party/evento de cada instância.
+
+`lib/game/data/gen1_loader.dart` usa o adaptador + `text_pt.json`/`items_pt.json`
++ `starters.json` para montar um `GameData` completo, com os 334 `TrainerDef`
+chaveados pelo id do objeto de mapa (`event_beat_*` nos regulares e
+`trainer_<mapa>_<x>_<y>` nos especiais). `Data.load(gen1: true)` /
+`Data.loadGen1()` selecionam essa fonte; o padrão continua na v1 porque
+`assets/maps/` e `assets/scripts/` ainda referenciam espécies e treinadores da
+v1. Virar o padrão (P2-T2b) exige migrar esses mapas/scripts para os ids do Red.
+
+Os scripts de efeito já têm uma fonte real: `tools/build_scripts_from_pokered.py`
+gera 25 rotinas (itens, TMs/HMs, flags, escolhas SIM/NÃO) em
+`assets/scripts/gen1/` e o mapa `textId` → script em
+`assets/data/gen1/script_bindings.json`; o runtime os carrega com
+`Scripts.loadGen1()` e os usa quando o `textId` do NPC ou da placa tem efeito.
 
 ## Ainda não gerado (fases seguintes)
 
 | Arquivo | Conteúdo | Fase |
 |---|---|---|
-| `marts.json` | estoque das lojas | P2/P4 |
-| `trainers_dialogue.json` | falas antes/depois da batalha | P2/P4 |
-| `trainer_ai.json` | ponteiros de IA por classe | P2-T5 |
-| `pokedex_text.json` | texto da Pokédex traduzido para pt-BR | P3 |
+| scripts Gen 1 (completo) | `build_scripts_from_pokered.py` já gera 25 rotinas de efeito em `assets/scripts/gen1/` e `script_bindings.json`; faltam trocas, coins, `CheckEitherEventSet`, `GivePokemon` e chamadas customizadas | P3 |
 | sprites | caminho/recorte dos sprites por espécie | P3 |
+
+A tradução pt-BR já está em `text_pt.json` (322 falas, 151 textos de Pokédex,
+nomes de golpes e classes) e `items_pt.json` (nomes/descrições dos 83 itens).
 
 ## Schema e validação
 
@@ -48,8 +112,9 @@ paralelo) para não quebrar o motor antigo. A remoção de `assets/data/*.json`
 
 ```bash
 python3 tools/build_data_from_pokered.py --pokered /tmp/pokered
+python3 tools/build_maps_from_pokered.py --pokered /tmp/pokered --ptbr /tmp/pokeazul-ptbr
 python3 tools/verify_parity.py --pokered /tmp/pokered
-flutter test test/gen1_data_test.dart
+flutter test test/gen1_data_test.dart test/gen1_maps_test.dart test/parity_test.dart
 ```
 
 O checkout do pokered fica **fora** do repositório (ou em `assets_src/`, que é

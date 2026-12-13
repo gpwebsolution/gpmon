@@ -14,10 +14,11 @@ extension _BattleCapture on _BattleOverlayState {
     };
   }
 
-  String _ballSprite(String ballId) => switch (ballId) {
-        'ball_great' => 'sphere_great',
-        'ball_ultra' => 'sphere_ultra',
-        'ball_master' => 'sphere_master',
+  String _ballSprite(String ballId) =>
+      switch (Data.items[ballId]?.ballKind ?? 'poke') {
+        'great' => 'sphere_great',
+        'ultra' => 'sphere_ultra',
+        'master' => 'sphere_master',
         _ => _typedSphere(Side.enemy),
       };
 

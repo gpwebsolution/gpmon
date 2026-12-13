@@ -1,0 +1,1151 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "museum_1f",
+ "name": "Museum 1F",
+ "width": 20,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "MUSEUM_1F"
+  },
+  {
+   "name": "displayName",
+   "value": "Museum 1F"
+  },
+  {
+   "name": "tileset",
+   "value": "MUSEUM"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_world"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 20,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    292,
+    292,
+    292,
+    292,
+    292,
+    292,
+    292,
+    310,
+    292,
+    310,
+    292,
+    311,
+    313,
+    313,
+    313,
+    313,
+    313,
+    313,
+    313,
+    313,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    312,
+    314,
+    314,
+    314,
+    314,
+    314,
+    314,
+    314,
+    314,
+    293,
+    315,
+    317,
+    318,
+    321,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    312,
+    323,
+    293,
+    293,
+    293,
+    324,
+    293,
+    293,
+    293,
+    293,
+    316,
+    319,
+    320,
+    322,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    312,
+    323,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    312,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    315,
+    317,
+    318,
+    321,
+    293,
+    293,
+    293,
+    297,
+    293,
+    293,
+    298,
+    325,
+    326,
+    297,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    316,
+    319,
+    320,
+    322,
+    293,
+    293,
+    293,
+    312,
+    293,
+    293,
+    293,
+    293,
+    295,
+    312,
+    293,
+    293,
+    293,
+    293,
+    295,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    327,
+    312,
+    293,
+    299,
+    299,
+    293,
+    296,
+    312,
+    293,
+    299,
+    299,
+    293,
+    296
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 20,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 20,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 20,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_museum_1f_10_7",
+     "type": "warp",
+     "x": 10,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "pewter_city"
+      },
+      {
+       "name": "toX",
+       "value": 14
+      },
+      {
+       "name": "toY",
+       "value": 7
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_museum_1f_11_7",
+     "type": "warp",
+     "x": 11,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "pewter_city"
+      },
+      {
+       "name": "toX",
+       "value": 14
+      },
+      {
+       "name": "toY",
+       "value": 7
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_museum_1f_16_7",
+     "type": "warp",
+     "x": 16,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "pewter_city"
+      },
+      {
+       "name": "toX",
+       "value": 19
+      },
+      {
+       "name": "toY",
+       "value": 5
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_museum_1f_17_7",
+     "type": "warp",
+     "x": 17,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "pewter_city"
+      },
+      {
+       "name": "toX",
+       "value": 19
+      },
+      {
+       "name": "toY",
+       "value": 5
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_museum_1f_7_7",
+     "type": "warp",
+     "x": 7,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "museum_2f"
+      },
+      {
+       "name": "toX",
+       "value": 7
+      },
+      {
+       "name": "toY",
+       "value": 7
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_museum_1f_12_4",
+     "type": "npc",
+     "x": 12,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "museum_1f_text_museum1f_scientist1"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SCIENTIST"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_MUSEUM1F_SCIENTIST1"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Volte sempre!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_museum_1f_1_4",
+     "type": "npc",
+     "x": 1,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "museum_1f_text_museum1f_gambler"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GAMBLER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_MUSEUM1F_GAMBLER"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Esse é um fóssil\nmagnífico!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_museum_1f_15_2",
+     "type": "npc",
+     "x": 15,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "museum_1f_text_museum1f_scientist2"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SCIENTIST"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_MUSEUM1F_SCIENTIST2"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Chiu! Eu acho que\nesse pedaço de\nÂMBAR contém\nDNA Pokémon!",
+        "Seria incrível se\num Pokémon fosse\nrevivido através\ndisso!",
+        "Mas, meus colegas\nme ignoraram!",
+        "Então vou te pedir\num favor!",
+        "Leve isso para\num LABORATÓRIO\nexaminar melhor!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_museum_1f_17_4",
+     "type": "npc",
+     "x": 17,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "museum_1f_text_museum1f_scientist3"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SCIENTIST"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_MUSEUM1F_SCIENTIST3"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Estamos muito\norgulhosos dos 2\nfósseis raros,\nsão de Pokémon\npré-históricos!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_museum_1f_16_2",
+     "type": "npc",
+     "x": 16,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "museum_1f_text_museum1f_old_amber"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_OLD_AMBER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_MUSEUM1F_OLD_AMBER"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "O ÂMBAR é claro\ne dourado!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

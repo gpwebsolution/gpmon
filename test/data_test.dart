@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gpmon/core/exp_gen1.dart';
 import 'package:gpmon/game/app_state.dart';
 import 'package:gpmon/game/controller.dart';
 import 'package:gpmon/game/data.dart';
@@ -9,7 +10,6 @@ import 'package:gpmon/game/models.dart';
 import 'package:gpmon/game/save_storage.dart';
 import 'package:gpmon/game/script/scripts.dart';
 import 'package:gpmon/game/world_game.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   setUpAll(() async {
@@ -89,6 +89,74 @@ void main() {
       expect(agilidade.stat, StatKind.speed);
       expect(agilidade.statDelta, 2);
       expect(agilidade.targetSelf, isTrue);
+    });
+
+    test('Item.ballKind cobre ids v1 e o campo effect.ball da Gen 1', () {
+      Item make(String id, [Map<String, dynamic> effect = const {}]) => Item(
+            id: id,
+            name: id,
+            desc: '',
+            category: 'ball',
+            effect: effect,
+          );
+      expect(make('ball').ballKind, 'poke');
+      expect(make('ball_great').ballKind, 'great');
+      expect(make('ball_ultra').ballKind, 'ultra');
+      expect(make('ball_master').ballKind, 'master');
+      expect(make('great_ball').ballKind, 'great');
+      expect(make('ultra_ball').ballKind, 'ultra');
+      expect(make('master_ball').ballKind, 'master');
+      expect(make('qualquer', {'ball': 'ultra'}).ballKind, 'ultra');
+      expect(Data.items['ball']!.ballKind, 'poke');
+    });
+
+    test('medicina fora de batalha usa o efeito do item', () {
+      final ctrl = GameController();
+      addTearDown(ctrl.dispose);
+      final mon = Creature.create('brasito', 5)..hp = 5;
+      ctrl.state.team.add(mon);
+
+      final before = ctrl.state.itemCount('potion');
+      final healed = ctrl.useMedicineOutside(mon, 'potion');
+      expect(mon.hp, greaterThan(5));
+      expect(ctrl.state.itemCount('potion'), before - 1);
+      expect(healed, contains('recuperou'));
+
+      mon.status = Status.poison;
+      ctrl.state.addItem('antidote', 1);
+      final cured = ctrl.useMedicineOutside(mon, 'antidote');
+      expect(mon.status, Status.none);
+      expect(cured, contains('curado'));
+      expect(ctrl.state.itemCount('antidote'), 0);
+
+      mon.hp = 0;
+      ctrl.state.addItem('maxrevive', 1);
+      final revived = ctrl.useMedicineOutside(mon, 'maxrevive');
+      expect(mon.hp, mon.maxHp);
+      expect(revived, contains('revivido'));
+      expect(ctrl.state.itemCount('maxrevive'), 0);
+
+      expect(
+          ctrl.useMedicineOutside(mon, 'potion'), contains('Não terá efeito'));
+    });
+
+    test('xpForLevel cobre as 6 curvas da Gen 1', () {
+      const cases = {
+        Growth.fast: GrowthRate.fast,
+        Growth.medium: GrowthRate.mediumFast,
+        Growth.slow: GrowthRate.slow,
+        Growth.mediumSlow: GrowthRate.mediumSlow,
+        Growth.slightlyFast: GrowthRate.slightlyFast,
+        Growth.slightlySlow: GrowthRate.slightlySlow,
+      };
+      for (final entry in cases.entries) {
+        expect(Data.xpForLevel(50, entry.key),
+            ExpGen1.expForLevel(entry.value, 50),
+            reason: '${entry.key}');
+        expect(Data.xpForLevel(100, entry.key),
+            ExpGen1.expForLevel(entry.value, 100));
+        expect(GrowthX.fromId(entry.key.id), entry.key);
+      }
     });
   });
 
@@ -260,35 +328,28 @@ void main() {
       expect(await SaveService.load(slot: 2), isNull);
     });
 
-    test('migra save v1 e grava no formato v2', () async {
-      SharedPreferences.setMockInitialValues({
-        'gpmon_save_v1': jsonEncode({
+    test('save v1 antigo é descartado (D5)', () async {
+      await SaveService.storage.write(
+        'gpmon_save_v1',
+        jsonEncode({
           'mapId': 'route1',
-          'x': 9,
-          'y': 10,
-          'dir': 1,
           'team': [Creature.create('brasito', 8).toJson()],
-          'box': [Creature.create('gotinha', 3).toJson()],
-          'items': {'potion': 2, 'ball': 1},
-          'flags': ['starter', 'starter:brasito'],
-          'healMap': 'village',
-          'healX': 4,
-          'healY': 12,
+          'items': {'potion': 2},
         }),
-      });
-      final loaded = await SaveService.load(slot: 0);
-      expect(loaded, isNotNull);
-      expect(loaded!.saveVersion, GameState.currentSaveVersion);
-      expect(loaded.mapId, 'route1');
-      expect(loaded.team.first.speciesId, 'brasito');
-      expect(loaded.boxes[0].first.speciesId, 'gotinha');
-      expect(loaded.dexOwned, contains('gotinha'));
-      expect(loaded.lastCenterMap, 'village');
-      expect(loaded.playerName, 'JOGADOR');
-      final raw = await SaveService.storage.read('gpmon_save_v2_slot0');
-      expect(raw, isNotNull);
-      final envelope = jsonDecode(raw!) as Map<String, dynamic>;
-      expect(envelope['state'], isNotNull);
+      );
+      expect(await SaveService.hasSave(), isFalse);
+      expect(await SaveService.load(slot: 0), isNull);
+    });
+
+    test('save v4 é descartado e registra a versão', () async {
+      final old = GameState.newGame().toJson()..['saveVersion'] = 4;
+      await SaveService.storage.write(
+        'gpmon_save_v2_slot0',
+        jsonEncode({'savedAt': 0, 'state': old}),
+      );
+      SaveService.lastDiscardedSaveVersion = null;
+      expect(await SaveService.load(slot: 0), isNull);
+      expect(SaveService.lastDiscardedSaveVersion, 4);
     });
 
     test('backup .bak recupera save corrompido e some ao apagar', () async {
@@ -316,6 +377,24 @@ void main() {
       expect(await SaveService.delete(0), isTrue);
       expect(main.existsSync(), isFalse);
       expect(bak.existsSync(), isFalse);
+      expect(await SaveService.load(slot: 0), isNull);
+    });
+
+    test('checksum rejeita save adulterado', () async {
+      final dir = Directory.systemTemp.createTempSync('gpmon_checksum_');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final previous = SaveService.storage;
+      SaveService.storage = FileSaveStorage(dir);
+      addTearDown(() => SaveService.storage = previous);
+
+      final state = GameState.newGame()..playerName = 'ORIGINAL';
+      expect(await SaveService.save(state, slot: 0), isTrue);
+      final file = File('${dir.path}/gpmon_save_v2_slot0.json');
+      final envelope =
+          jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      (envelope['state'] as Map<String, dynamic>)['playerName'] = 'HACKEADO';
+      file.writeAsStringSync(jsonEncode(envelope));
+
       expect(await SaveService.load(slot: 0), isNull);
     });
 

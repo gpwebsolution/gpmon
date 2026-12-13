@@ -18,7 +18,6 @@ class _Disp {
   double hp = 0;
   int maxHp = 1;
   String species = '';
-  bool shiny = false;
   bool visible = false;
   int xp = 0;
   Status status = Status.none;
@@ -253,7 +252,6 @@ extension _BattleScene on _BattleOverlayState {
     Widget img = CreatureSprite(
       asset: enemy ? sp.frontAsset : sp.backAsset,
       size: 64,
-      shiny: d.shiny,
     );
     final flash = enemy ? _enemyFlash : _playerFlash;
     if (flash > 0.01) {

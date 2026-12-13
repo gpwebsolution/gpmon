@@ -1,0 +1,505 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "cerulean_badge_house",
+ "name": "Cerulean Badge House",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "CERULEAN_BADGE_HOUSE"
+  },
+  {
+   "name": "displayName",
+   "value": "Cerulean Badge House"
+  },
+  {
+   "name": "tileset",
+   "value": "SHIP"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_city"
+  },
+  {
+   "name": "battleBg",
+   "value": "water"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    512,
+    512,
+    525,
+    512,
+    512,
+    512,
+    512,
+    512,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    558,
+    532,
+    533,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    539,
+    540,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    566,
+    566,
+    531,
+    531,
+    531,
+    534
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_cerulean_badge_house_2_0",
+     "type": "warp",
+     "x": 2,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "cerulean_city"
+      },
+      {
+       "name": "toX",
+       "value": 9
+      },
+      {
+       "name": "toY",
+       "value": 9
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_cerulean_badge_house_2_7",
+     "type": "warp",
+     "x": 2,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "cerulean_city"
+      },
+      {
+       "name": "toX",
+       "value": 9
+      },
+      {
+       "name": "toY",
+       "value": 11
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_cerulean_badge_house_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "cerulean_city"
+      },
+      {
+       "name": "toX",
+       "value": 9
+      },
+      {
+       "name": "toY",
+       "value": 11
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_cerulean_badge_house_5_3",
+     "type": "npc",
+     "x": 5,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "cerulean_badge_house_text_ceruleanbadgehouse_middle_aged_man"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_MIDDLE_AGED_MAN"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CERULEANBADGEHOUSE_MIDDLE_AGED_MAN"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "INSÍGNIAS Pokémon\nsão conquistadas\napenas pelos mais\nhabilidosos dos\ntreinadores.",
+        "Vejo que você tem\npelo menos uma.",
+        "Essas INSÍGNIAS\ntambém guardam\nalguns segredos\nincríveis!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

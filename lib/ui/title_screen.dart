@@ -30,6 +30,8 @@ class _TitleScreenState extends State<TitleScreen> {
   int _slotCursor = 0;
   bool _deleteSlotMode = false;
   int _deleteStage = 0;
+  int? _discardedVersion;
+  bool _noticeOpen = false;
 
   GameController get c => widget.ctrl;
 
@@ -37,6 +39,9 @@ class _TitleScreenState extends State<TitleScreen> {
   void initState() {
     super.initState();
     AudioService.instance.playBgm('bgm_title');
+    _discardedVersion = SaveService.lastDiscardedSaveVersion;
+    SaveService.lastDiscardedSaveVersion = null;
+    _noticeOpen = _discardedVersion != null;
     c.input.push(_onBtn);
     c.addListener(_onCtrl);
   }
@@ -62,6 +67,13 @@ class _TitleScreenState extends State<TitleScreen> {
   bool _enabled(int i) => (i != 1 && i != 3) || c.hasSave;
 
   void _onBtn(Btn b) {
+    if (_noticeOpen) {
+      if (b == Btn.a || b == Btn.b) {
+        AudioService.instance.sfx('sfx_select');
+        setState(() => _noticeOpen = false);
+      }
+      return;
+    }
     if (_confirmExit) {
       _onExitBtn(b);
       return;
@@ -443,6 +455,30 @@ class _TitleScreenState extends State<TitleScreen> {
                           setState(() => _confirmNew = false);
                         },
                       ),
+                    ]),
+              ),
+            ),
+          if (_noticeOpen)
+            Positioned(
+              left: 24,
+              right: 24,
+              bottom: 2,
+              child: GbBox(
+                padding: const EdgeInsets.fromLTRB(5, 4, 5, 4),
+                child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                          Data.string('old_save_removed',
+                              'SAVE ANTIGO INCOMPATÍVEL.\nELE FOI REMOVIDO.'),
+                          style: Gb.text(size: 7)),
+                      if (_discardedVersion != null)
+                        Text('v$_discardedVersion',
+                            style: Gb.text(size: 6, color: Gb.mid)),
+                      const SizedBox(height: 3),
+                      Text(Data.string('old_save_hint', 'A CONTINUA'),
+                          style: Gb.text(size: 6, color: Gb.mid)),
                     ]),
               ),
             ),

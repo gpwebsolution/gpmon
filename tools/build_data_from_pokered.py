@@ -20,6 +20,56 @@ from pathlib import Path
 
 META = {"source": "pret/pokered", "formatVersion": 1}
 
+# A tradução pt-BR (pokeazul-ptbr) marca acentos com caracteres após a vogal,
+# porque o charmap do GB não tem todos os glifos. `a~` = ã, `A~~` = Ã, etc.
+_ACCENT_MARKS: dict[str, dict[str, str]] = {
+    "´": {"a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú"},
+    "~": {"a": "ã", "o": "õ"},
+    "^": {"a": "â", "e": "ê", "o": "ô"},
+    "`": {"a": "à"},
+}
+
+_PTBR_TOKENS = (
+    ("#MON", "Pokémon"),
+    ("#mon", "Pokémon"),
+    ("#MOM", "Pokémon"),
+    ("#AGENDA", "Pokédex"),
+    ("#DEX", "Pokédex"),
+    ("#MANÍACOS", "Pokémaníacos"),
+    ("#MANÍACO", "Pokémaníaco"),
+    ("# BOLA", "Poké Bola"),
+    ("#BOLA", "Poké Bola"),
+    ("# BONECA", "Poké Boneca"),
+    ("#BONECA", "Poké Boneca"),
+    ("# FLAUTA", "Poké Flauta"),
+    ("#FLAUTA", "Poké Flauta"),
+    ("#", "Poké"),
+)
+
+
+def decode_ptbr_text(text: str) -> str:
+    """Converte a notação de acentos do pokeazul-ptbr para UTF-8."""
+    out: list[str] = []
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch in _ACCENT_MARKS:
+            double = i + 1 < len(text) and text[i + 1] == ch
+            if out:
+                base = out[-1]
+                accent = _ACCENT_MARKS[ch].get(base.lower())
+                if accent:
+                    out[-1] = accent.upper() if double or base.isupper() else accent
+            i += 2 if double else 1
+            continue
+        out.append(ch)
+        i += 1
+    decoded = "".join(out)
+    for raw, clean in _PTBR_TOKENS:
+        decoded = decoded.replace(raw, clean)
+    return decoded
+
+
 
 def normalize_type(token: str) -> str:
     return "PSYCHIC" if token == "PSYCHIC_TYPE" else token
@@ -292,7 +342,104 @@ def parse_dex_entry(body: str) -> dict | None:
     }
 
 
-def build_species(pokered: Path, maps: dict) -> dict:
+def parse_text_file(
+    path: Path, texts: dict[str, list[list[str]]], far: dict[str, str]
+) -> None:
+    """Extrai blocos `text`/`next`/`page`... e indireções `text_far`."""
+    label: str | None = None
+    pages: list[list[str]] | None = None
+    page: list[str] = []
+    target: str | None = None
+
+    def flush() -> None:
+        nonlocal label, pages, page, target
+        if label:
+            if pages is not None:
+                if page:
+                    pages.append(page)
+                texts[label] = pages
+            if target:
+                far[label] = target
+        label = None
+        pages = None
+        page = []
+        target = None
+
+    for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        m = re.match(r"^([A-Za-z_]\w*)::?", raw)
+        if m:
+            # Rótulos consecutivos sem corpo são aliases (`_A::` logo antes de
+            # `_B::`). A tradução pt-BR usa isso; aponta A para B.
+            if label and pages is not None and not pages and not target:
+                far[label] = m.group(1)
+            flush()
+            label = m.group(1)
+            pages = []
+            page = []
+            continue
+        if label is None:
+            continue
+        code = raw.strip()
+        if not code or code.startswith(";"):
+            continue
+        macro = re.match(r"^(text|next|line|para|page|cont)\b(.*)$", code)
+        if macro:
+            kind, rest = macro.group(1), macro.group(2)
+            if kind in ("para", "page"):
+                if page:
+                    pages.append(page)  # type: ignore[union-attr]
+                    page = []
+            strings = re.findall(r'"([^"]*)"', rest)
+            if strings:
+                page.append("".join(strings).rstrip("@"))
+            continue
+        m = re.match(r"^text_far\s+(\w+)", code)
+        if m:
+            target = m.group(1)
+            continue
+        if code.startswith(("done", "dex", "text_end")):
+            flush()
+    flush()
+
+
+def build_text_index(pokered: Path) -> tuple[
+    dict[str, list[list[str]]], dict[str, str]
+]:
+    texts: dict[str, list[list[str]]] = {}
+    far: dict[str, str] = {}
+    for path in sorted((pokered / "text").glob("*.asm")):
+        parse_text_file(path, texts, far)
+    for path in sorted((pokered / "scripts").glob("*.asm")):
+        parse_text_file(path, texts, far)
+    parse_text_file(pokered / "data/pokemon/dex_text.asm", texts, far)
+    return texts, far
+
+
+def resolve_text(
+    texts: dict[str, list[list[str]]],
+    far: dict[str, str],
+    label: str,
+    depth: int = 0,
+) -> list[list[str]] | None:
+    if depth > 8:
+        return None
+    if texts.get(label):
+        return texts[label]
+    if label in far:
+        return resolve_text(texts, far, far[label], depth + 1)
+    prefixed = "_" + label
+    if texts.get(prefixed):
+        return texts[prefixed]
+    if prefixed in far:
+        return resolve_text(texts, far, far[prefixed], depth + 1)
+    return None
+
+
+def build_species(
+    pokered: Path,
+    maps: dict,
+    text_index: tuple[dict[str, list[list[str]]], dict[str, str]],
+) -> dict:
     base_asm = read(pokered / "data/pokemon/base_stats.asm")
     files = re.findall(r'INCLUDE "data/pokemon/base_stats/(\w+)\.asm"', base_asm)
     files.append("mew")
@@ -317,8 +464,26 @@ def build_species(pokered: Path, maps: dict) -> dict:
         evolutions, learnset = parse_evolutions_and_learnset(
             evos_blocks[evos_pointers[internal - 1]]
         )
-        dex_entry = parse_dex_entry(dex_blocks[dex_pointers[internal - 1]])
+        dex_body = dex_blocks[dex_pointers[internal - 1]]
+        dex_entry = parse_dex_entry(dex_body)
+        if dex_entry is not None:
+            far_label = re.search(r"text_far\s+(\w+)", dex_body)
+            if far_label is None:
+                raise ValueError(f"Entrada de Pokédex sem texto: {symbol}")
+            pages = resolve_text(text_index[0], text_index[1], far_label.group(1))
+            if not pages:
+                raise ValueError(f"Texto de Pokédex ausente: {symbol}")
+            dex_entry["textPages"] = pages
 
+        # O asm repete o tipo em monstros de tipo único (`FIRE, FIRE`); o motor
+        # aplica a tabela em sequência, então duplicar dobraria a efetividade.
+        types: list[str] = []
+        for raw_type in parsed["types"]:
+            normalized = normalize_type(raw_type)
+            if normalized not in types:
+                types.append(normalized)
+        if not 1 <= len(types) <= 2:
+            raise ValueError(f"Tipos inválidos em {symbol}: {types}")
         species.append(
             {
                 "dexNumber": dex,
@@ -326,7 +491,7 @@ def build_species(pokered: Path, maps: dict) -> dict:
                 "key": symbol,
                 "slug": filename,
                 "name": maps["internal_name"][internal],
-                "types": [normalize_type(t) for t in parsed["types"]],
+                "types": types,
                 "baseStats": parsed["baseStats"],
                 "catchRate": parsed["catchRate"],
                 "baseExp": parsed["baseExp"],
@@ -348,8 +513,142 @@ def build_species(pokered: Path, maps: dict) -> dict:
 # --------------------------------------------------------------------------
 # Golpes
 # --------------------------------------------------------------------------
+_SPECIAL_TYPES = {
+    "FIRE",
+    "WATER",
+    "GRASS",
+    "ELECTRIC",
+    "PSYCHIC",
+    "ICE",
+    "DRAGON",
+}
+
+
+def parse_high_critical_moves(pokered: Path) -> set[str]:
+    out: set[str] = set()
+    for raw in read(pokered / "data/battle/critical_hit_moves.asm").splitlines():
+        code = strip_comment(raw).strip()
+        m = re.match(r"db\s+(\w+)$", code)
+        if not m or m.group(1) == "-1":
+            continue
+        out.add(m.group(1))
+    return out
+
+
+_STATUS_SIDE_EFFECTS = {
+    "POISON_SIDE_EFFECT1": ("poison", 20),
+    "POISON_SIDE_EFFECT2": ("poison", 40),
+    "BURN_SIDE_EFFECT1": ("burn", 10),
+    "BURN_SIDE_EFFECT2": ("burn", 30),
+    "FREEZE_SIDE_EFFECT1": ("freeze", 10),
+    "FREEZE_SIDE_EFFECT2": ("freeze", 30),
+    "PARALYZE_SIDE_EFFECT1": ("paralysis", 10),
+    "PARALYZE_SIDE_EFFECT2": ("paralysis", 30),
+}
+_STATUS_EFFECTS = {
+    "SLEEP_EFFECT": "sleep",
+    "POISON_EFFECT": "poison",
+    "PARALYZE_EFFECT": "paralysis",
+}
+_STAT_EFFECTS = {
+    "ATTACK_UP1_EFFECT": ("attack", 1, "self", 100),
+    "DEFENSE_UP1_EFFECT": ("defense", 1, "self", 100),
+    "SPEED_UP1_EFFECT": ("speed", 1, "self", 100),
+    "SPECIAL_UP1_EFFECT": ("special", 1, "self", 100),
+    "ACCURACY_UP1_EFFECT": ("accuracy", 1, "self", 100),
+    "EVASION_UP1_EFFECT": ("evasion", 1, "self", 100),
+    "ATTACK_UP2_EFFECT": ("attack", 2, "self", 100),
+    "DEFENSE_UP2_EFFECT": ("defense", 2, "self", 100),
+    "SPEED_UP2_EFFECT": ("speed", 2, "self", 100),
+    "SPECIAL_UP2_EFFECT": ("special", 2, "self", 100),
+    "ACCURACY_UP2_EFFECT": ("accuracy", 2, "self", 100),
+    "EVASION_UP2_EFFECT": ("evasion", 2, "self", 100),
+    "ATTACK_DOWN1_EFFECT": ("attack", -1, "target", 100),
+    "DEFENSE_DOWN1_EFFECT": ("defense", -1, "target", 100),
+    "SPEED_DOWN1_EFFECT": ("speed", -1, "target", 100),
+    "SPECIAL_DOWN1_EFFECT": ("special", -1, "target", 100),
+    "ACCURACY_DOWN1_EFFECT": ("accuracy", -1, "target", 100),
+    "EVASION_DOWN1_EFFECT": ("evasion", -1, "target", 100),
+    "ATTACK_DOWN2_EFFECT": ("attack", -2, "target", 100),
+    "DEFENSE_DOWN2_EFFECT": ("defense", -2, "target", 100),
+    "SPEED_DOWN2_EFFECT": ("speed", -2, "target", 100),
+    "SPECIAL_DOWN2_EFFECT": ("special", -2, "target", 100),
+    "ACCURACY_DOWN2_EFFECT": ("accuracy", -2, "target", 100),
+    "EVASION_DOWN2_EFFECT": ("evasion", -2, "target", 100),
+    "ATTACK_DOWN_SIDE_EFFECT": ("attack", -1, "target", 33),
+    "DEFENSE_DOWN_SIDE_EFFECT": ("defense", -1, "target", 33),
+    "SPEED_DOWN_SIDE_EFFECT": ("speed", -1, "target", 33),
+    "SPECIAL_DOWN_SIDE_EFFECT": ("special", -1, "target", 33),
+}
+
+
+def move_declarative_effects(effect: str) -> list[dict]:
+    """Traduz o efeito do pokered para a lista declarativa do runtime.
+
+    Efeitos adiados (estado de batalha) viram `deferred`; o motor Gen 1 os
+    interpreta pela tabela `effect`/`effectId` original.
+    """
+    if effect in _STATUS_SIDE_EFFECTS:
+        status, chance = _STATUS_SIDE_EFFECTS[effect]
+        return [{"kind": "inflictStatus", "status": status, "chance": chance}]
+    if effect in _STATUS_EFFECTS:
+        return [{"kind": "inflictStatus", "status": _STATUS_EFFECTS[effect], "chance": 100}]
+    if effect == "CONFUSION_EFFECT":
+        return [{"kind": "confuse", "chance": 100}]
+    if effect == "CONFUSION_SIDE_EFFECT":
+        return [{"kind": "confuse", "chance": 10}]
+    if effect == "FLINCH_SIDE_EFFECT1":
+        return [{"kind": "flinch", "chance": 10}]
+    if effect == "FLINCH_SIDE_EFFECT2":
+        return [{"kind": "flinch", "chance": 30}]
+    if effect in _STAT_EFFECTS:
+        stat, delta, target, chance = _STAT_EFFECTS[effect]
+        return [
+            {
+                "kind": "statStage",
+                "stat": stat,
+                "delta": delta,
+                "target": target,
+                "chance": chance,
+            }
+        ]
+    if effect == "TWO_TO_FIVE_ATTACKS_EFFECT":
+        return [{"kind": "multiHit", "min": 2, "max": 5}]
+    if effect in {"ATTACK_TWICE_EFFECT", "TWINEEDLE_EFFECT"}:
+        return [{"kind": "multiHit", "min": 2, "max": 2}]
+    if effect == "RECOIL_EFFECT":
+        return [{"kind": "recoil", "percent": 25}]
+    if effect in {"DRAIN_HP_EFFECT", "DREAM_EATER_EFFECT"}:
+        return [{"kind": "drain", "percent": 50}]
+    if effect == "HEAL_EFFECT":
+        return [{"kind": "heal"}]
+    if effect == "OHKO_EFFECT":
+        return [{"kind": "ohko"}]
+    if effect == "SUPER_FANG_EFFECT":
+        return [{"kind": "fixedDamage", "mode": "halfHp"}]
+    if effect == "SPECIAL_DAMAGE_EFFECT":
+        return [{"kind": "fixedDamage", "mode": "special"}]
+    if effect == "PAY_DAY_EFFECT":
+        return [{"kind": "payDay"}]
+    if effect == "EXPLODE_EFFECT":
+        return [{"kind": "selfDestruct"}]
+    if effect == "HYPER_BEAM_EFFECT":
+        return [{"kind": "recharge"}]
+    if effect == "SWIFT_EFFECT":
+        return [{"kind": "neverMiss"}]
+    if effect == "SPLASH_EFFECT":
+        return [{"kind": "noEffect"}]
+    if effect == "JUMP_KICK_EFFECT":
+        return [{"kind": "jumpKick"}]
+    if effect == "NO_ADDITIONAL_EFFECT":
+        return []
+    return [{"kind": "deferred", "effect": effect}]
+
+
 def build_moves(pokered: Path) -> dict:
     names = parse_quoted_list(pokered / "data/moves/names.asm", r'li\s+"([^"]+)"')
+    effect_ids, _ = parse_const_table(pokered / "constants/move_effect_constants.asm")
+    high_crit = parse_high_critical_moves(pokered)
     moves = []
     for raw in read(pokered / "data/moves/moves.asm").splitlines():
         code = strip_comment(raw).strip()
@@ -357,20 +656,40 @@ def build_moves(pokered: Path) -> dict:
             continue
         args = split_args(code[5:])
         key, effect, power, mtype, accuracy, pp = args
+        power_value = asm_int(power)
+        move_type = normalize_type(mtype)
+        if power_value == 0:
+            category = "status"
+        elif move_type in _SPECIAL_TYPES:
+            category = "special"
+        else:
+            category = "physical"
+        priority = 0
+        if key == "QUICK_ATTACK":
+            priority = 1
+        elif key == "COUNTER":
+            priority = -1
         moves.append(
             {
                 "id": len(moves) + 1,
                 "key": key,
                 "name": names[len(moves)],
                 "effect": effect,
-                "power": asm_int(power),
-                "type": normalize_type(mtype),
+                "effectId": effect_ids[effect],
+                "power": power_value,
+                "type": move_type,
+                "category": category,
                 "accuracy": asm_int(accuracy),
                 "pp": asm_int(pp),
+                "priority": priority,
+                "highCrit": key in high_crit,
+                "effects": move_declarative_effects(effect),
             }
         )
     if len(moves) != 165:
         raise ValueError(f"Esperava 165 golpes, achei {len(moves)}")
+    if {m["key"] for m in moves if m["highCrit"]} != high_crit:
+        raise ValueError("HighCriticalMoves fora do moves.asm")
     return {"meta": {**META, "count": len(moves)}, "moves": moves}
 
 
@@ -428,7 +747,9 @@ def build_types(pokered: Path) -> dict:
 # --------------------------------------------------------------------------
 # Itens e máquinas
 # --------------------------------------------------------------------------
-def build_items(pokered: Path) -> dict:
+def parse_item_constants(
+    pokered: Path,
+) -> tuple[list[tuple[str, int]], list[tuple[str, int]], list[tuple[str, int]], int]:
     line = read(pokered / "constants/item_constants.asm")
     value = 0
     regular: list[tuple[str, int]] = []
@@ -478,6 +799,221 @@ def build_items(pokered: Path) -> dict:
         m = re.match(r"DEF\s+NUM_ITEMS\s+EQU\s+const_value\s*-\s*1", code)
         if m:
             num_items = value - 1
+    return regular, hms, tms, num_items
+
+
+def parse_item_use_routines(pokered: Path) -> dict[int, str]:
+    """Lê `ItemUsePtrTable`: o id N (1..NUM_ITEMS) usa a rotina do ponteiro N."""
+    lines = read(pokered / "engine/items/item_effects.asm").splitlines()
+    start = None
+    for i, raw in enumerate(lines):
+        if strip_comment(raw).strip() == "ItemUsePtrTable:":
+            start = i + 1
+            break
+    if start is None:
+        raise ValueError("ItemUsePtrTable não encontrada em item_effects.asm")
+    routines: list[str] = []
+    for raw in lines[start:]:
+        code = strip_comment(raw).strip()
+        if not code:
+            continue
+        m = re.match(r"dw\s+(\w+)", code)
+        if not m:
+            break
+        routines.append(m.group(1))
+    return {i + 1: routine for i, routine in enumerate(routines)}
+
+
+# Efeitos dos itens derivados de `engine/items/item_effects.asm`.
+_HEAL_AMOUNTS = {
+    "POTION": 20,
+    "SUPER_POTION": 50,
+    "HYPER_POTION": 200,
+    "MAX_POTION": 9999,
+    "FRESH_WATER": 50,
+    "SODA_POP": 60,
+    "LEMONADE": 80,
+    "FULL_RESTORE": 9999,
+}
+_STATUS_CURES = {
+    "ANTIDOTE": ["poison", "toxic"],
+    "BURN_HEAL": ["burn"],
+    "ICE_HEAL": ["freeze"],
+    "AWAKENING": ["sleep"],
+    "PARLYZ_HEAL": ["paralysis"],
+}
+_REPEL_STEPS = {"REPEL": 100, "SUPER_REPEL": 200, "MAX_REPEL": 250}
+_VITAMINS = {
+    "HP_UP": "hp",
+    "PROTEIN": "attack",
+    "IRON": "defense",
+    "CARBOS": "speed",
+    "CALCIUM": "special",
+}
+_PP_RESTORE = {
+    "ETHER": (10, False),
+    "MAX_ETHER": (9999, False),
+    "ELIXER": (10, True),
+    "MAX_ELIXER": (9999, True),
+}
+_MEDICINE_ROUTINES = {
+    "ItemUseMedicine",
+    "ItemUseVitamin",
+    "ItemUsePPUp",
+    "ItemUsePPRestore",
+    "ItemUseRepel",
+    "ItemUseSuperRepel",
+    "ItemUseMaxRepel",
+}
+_KEY_ROUTINES = {
+    "ItemUseTownMap",
+    "ItemUseBicycle",
+    "ItemUseSurfboard",
+    "ItemUsePokedex",
+    "ItemUseCardKey",
+    "ItemUsePokeFlute",
+    "ItemUseItemfinder",
+    "ItemUseCoinCase",
+    "ItemUseOldRod",
+    "ItemUseGoodRod",
+    "ItemUseSuperRod",
+    "ItemUseOaksParcel",
+}
+_KEY_ITEMS = {
+    "BOULDERBADGE",
+    "CASCADEBADGE",
+    "THUNDERBADGE",
+    "RAINBOWBADGE",
+    "SOULBADGE",
+    "MARSHBADGE",
+    "VOLCANOBADGE",
+    "EARTHBADGE",
+    "OLD_AMBER",
+    "DOME_FOSSIL",
+    "HELIX_FOSSIL",
+    "SECRET_KEY",
+    "BIKE_VOUCHER",
+    "S_S_TICKET",
+    "GOLD_TEETH",
+    "LIFT_KEY",
+    "SILPH_SCOPE",
+    "EXP_ALL",
+}
+_BATTLE_ROUTINES = {
+    "ItemUseXAccuracy",
+    "ItemUseXStat",
+    "ItemUseGuardSpec",
+    "ItemUseDireHit",
+    "ItemUseBait",
+    "ItemUseRock",
+}
+_KEY_EFFECTS = {
+    "ItemUseTownMap": "townMap",
+    "ItemUseBicycle": "bicycle",
+    "ItemUseSurfboard": "surfboard",
+    "ItemUsePokedex": "pokedex",
+    "ItemUseCardKey": "cardKey",
+    "ItemUsePokeFlute": "pokeFlute",
+    "ItemUseItemfinder": "itemfinder",
+    "ItemUseCoinCase": "coinCase",
+    "ItemUseOldRod": "rod",
+    "ItemUseGoodRod": "rod",
+    "ItemUseSuperRod": "rod",
+}
+_BATTLE_EFFECTS = {
+    "ItemUseXAccuracy": {"kind": "battleStat", "stat": "accuracy"},
+    "ItemUseXStat": {"kind": "battleStat"},
+    "ItemUseGuardSpec": {"kind": "mist"},
+    "ItemUseDireHit": {"kind": "focusEnergy"},
+    "ItemUseBait": {"kind": "safariBait"},
+    "ItemUseRock": {"kind": "safariRock"},
+}
+
+
+_BALL_KINDS = {
+    "POKE_BALL": "poke",
+    "GREAT_BALL": "great",
+    "ULTRA_BALL": "ultra",
+    "MASTER_BALL": "master",
+    "SAFARI_BALL": "safari",
+}
+
+
+def item_effect(key: str, routine: str) -> dict:
+    if routine == "ItemUseBall":
+        effect = {"kind": "capture"}
+        ball = _BALL_KINDS.get(key)
+        if ball is not None:
+            effect["ball"] = ball
+        return effect
+    if routine == "ItemUseEvoStone":
+        return {"kind": "evolve"}
+    if key in _HEAL_AMOUNTS:
+        effect = {"kind": "heal", "amount": _HEAL_AMOUNTS[key]}
+        if key == "FULL_RESTORE":
+            effect["curesAll"] = True
+        return effect
+    if key in _STATUS_CURES:
+        return {"kind": "status", "cures": _STATUS_CURES[key]}
+    if key == "FULL_HEAL":
+        return {"kind": "status", "curesAll": True}
+    if key == "REVIVE":
+        return {"kind": "revive", "fraction": 0.5}
+    if key == "MAX_REVIVE":
+        return {"kind": "revive", "fraction": 1.0}
+    if key in _REPEL_STEPS:
+        return {"kind": "repel", "steps": _REPEL_STEPS[key]}
+    if key in _VITAMINS:
+        return {"kind": "vitamin", "stat": _VITAMINS[key]}
+    if key == "RARE_CANDY":
+        return {"kind": "rareCandy"}
+    if key == "PP_UP":
+        return {"kind": "ppUp"}
+    if key in _PP_RESTORE:
+        amount, all_moves = _PP_RESTORE[key]
+        return {"kind": "ppRestore", "amount": amount, "allMoves": all_moves}
+    if key == "ESCAPE_ROPE":
+        return {"kind": "escapeRope"}
+    if key == "POKE_DOLL":
+        return {"kind": "escapeBattle"}
+    if routine in _KEY_EFFECTS:
+        return {"kind": _KEY_EFFECTS[routine]}
+    if routine in _BATTLE_EFFECTS:
+        effect = dict(_BATTLE_EFFECTS[routine])
+        if key == "X_ATTACK":
+            effect["stat"] = "attack"
+        elif key == "X_DEFEND":
+            effect["stat"] = "defense"
+        elif key == "X_SPEED":
+            effect["stat"] = "speed"
+        elif key == "X_SPECIAL":
+            effect["stat"] = "special"
+        return effect
+    return {"kind": "none"}
+
+
+def item_classification(key: str, routine: str) -> tuple[str, str]:
+    """(categoria, bolso) para o runtime. O bolso é uma decisão do GPMON."""
+    if routine == "ItemUseBall":
+        return "ball", "balls"
+    if routine == "ItemUseEvoStone":
+        return "stone", "items"
+    if routine in _MEDICINE_ROUTINES:
+        return "medicine", "items"
+    if routine in _KEY_ROUTINES or key in _KEY_ITEMS:
+        return "key", "key"
+    if routine in _BATTLE_ROUTINES:
+        return "battle", "items"
+    return "misc", "items"
+
+
+def build_items(pokered: Path) -> dict:
+    regular, hms, tms, num_items = parse_item_constants(pokered)
+    use_routines = parse_item_use_routines(pokered)
+    if len(use_routines) != num_items:
+        raise ValueError(
+            f"ItemUsePtrTable com {len(use_routines)} rotinas; esperava {num_items}"
+        )
 
     names = parse_quoted_list(pokered / "data/items/names.asm", r'li\s+"([^"]+)"')
     prices = []
@@ -495,7 +1031,20 @@ def build_items(pokered: Path) -> dict:
     for key, item_id in regular:
         if item_id < 1 or item_id > num_items:
             continue
-        items.append({"id": item_id, "key": key, "name": names[item_id - 1], "price": prices[item_id - 1]})
+        routine = use_routines[item_id]
+        category, pocket = item_classification(key, routine)
+        items.append(
+            {
+                "id": item_id,
+                "key": key,
+                "name": names[item_id - 1],
+                "price": prices[item_id - 1],
+                "use": routine,
+                "category": category,
+                "pocket": pocket,
+                "effect": item_effect(key, routine),
+            }
+        )
 
     tm_prices = []
     for raw in read(pokered / "data/items/tm_prices.asm").splitlines():
@@ -509,7 +1058,17 @@ def build_items(pokered: Path) -> dict:
     machines = []
     for n, (move, item_id) in enumerate(hms, start=1):
         machines.append(
-            {"id": item_id, "key": f"HM{n:02d}", "kind": "HM", "number": n, "move": move, "price": 0}
+            {
+                "id": item_id,
+                "key": f"HM{n:02d}",
+                "kind": "HM",
+                "number": n,
+                "move": move,
+                "price": 0,
+                "category": "tm",
+                "pocket": "tms",
+                "effect": {"kind": "teach", "move": move, "hm": True},
+            }
         )
     for n, (move, item_id) in enumerate(tms, start=1):
         machines.append(
@@ -520,14 +1079,97 @@ def build_items(pokered: Path) -> dict:
                 "number": n,
                 "move": move,
                 "price": tm_prices[n - 1] * 1000,
+                "category": "tm",
+                "pocket": "tms",
+                "effect": {"kind": "teach", "move": move, "hm": False},
             }
         )
     return {"meta": {**META, "count": len(items), "machineCount": len(machines)}, "items": items, "machines": machines}
 
 
 # --------------------------------------------------------------------------
+# Lojas (marts)
+# --------------------------------------------------------------------------
+def camel_to_snake(name: str) -> str:
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).upper()
+
+
+def build_marts(pokered: Path) -> dict:
+    regular, hms, tms, num_items = parse_item_constants(pokered)
+    symbols = {
+        key: item_id for key, item_id in regular if 1 <= item_id <= num_items
+    }
+    for move, item_id in hms:
+        symbols[f"HM_{move}"] = item_id
+    for move, item_id in tms:
+        symbols[f"TM_{move}"] = item_id
+
+    marts = []
+    label: str | None = None
+    unreferenced = False
+    for raw in read(pokered / "data/items/marts.asm").splitlines():
+        code = strip_comment(raw).strip()
+        m = re.match(r"(\w+)::", code)
+        if m:
+            label = m.group(1)
+            unreferenced = "unreferenced" in raw.lower()
+            continue
+        if not code.startswith("script_mart"):
+            continue
+        if label is None:
+            raise ValueError("script_mart sem label em marts.asm")
+        args = split_args(code[len("script_mart") :])
+        if not args:
+            raise ValueError(f"mart vazia: {label}")
+        items = []
+        for symbol in args:
+            if symbol not in symbols:
+                raise ValueError(f"item desconhecido em {label}: {symbol}")
+            items.append({"key": symbol, "id": symbols[symbol]})
+        key = camel_to_snake(label.removesuffix("Text"))
+        marts.append(
+            {
+                "key": key,
+                "label": label,
+                "name": " ".join(part.capitalize() for part in key.split("_")),
+                "unreferenced": unreferenced,
+                "items": items,
+            }
+        )
+        label = None
+        unreferenced = False
+
+    if len(marts) != 16:
+        raise ValueError(f"Esperava 16 lojas, achei {len(marts)}")
+    return {"meta": {**META, "count": len(marts)}, "marts": marts}
+
+
+# --------------------------------------------------------------------------
 # Treinadores
 # --------------------------------------------------------------------------
+def parse_move_choices(path: Path) -> list[list[int]]:
+    """Lê `TrainerClassMoveChoiceModifications` (mods 1..4 por classe)."""
+    out: list[list[int]] = []
+    for raw in read(path).splitlines():
+        code = strip_comment(raw).strip()
+        if not code.startswith("move_choices"):
+            continue
+        rest = code[len("move_choices") :].strip()
+        out.append([int(v) for v in split_args(rest)] if rest else [])
+    return out
+
+
+def parse_ai_pointers(path: Path) -> list[dict]:
+    """Lê `TrainerAIPointers`: usos por Pokémon e rotina de classe."""
+    out: list[dict] = []
+    for raw in read(path).splitlines():
+        code = strip_comment(raw).strip()
+        m = re.match(r"dbw\s+(\d+)\s*,\s*(\w+)", code)
+        if m:
+            out.append({"uses": int(m.group(1)), "routine": m.group(2)})
+    return out
+
+
 def build_trainers(pokered: Path, maps: dict) -> dict:
     consts, order = parse_const_table(pokered / "constants/trainer_constants.asm")
     classes = [c for c in order if c != "NOBODY"]
@@ -540,11 +1182,21 @@ def build_trainers(pokered: Path, maps: dict) -> dict:
     ]
     pointers = parse_pointer_list(pokered / "data/trainers/parties.asm", "TrainerDataPointers")
     blocks = parse_labelled_blocks(pokered / "data/trainers/parties.asm", "Data")
+    move_mods = parse_move_choices(pokered / "data/trainers/move_choices.asm")
+    ai_profiles = parse_ai_pointers(pokered / "data/trainers/ai_pointers.asm")
 
-    if not (len(classes) == len(names) == len(money) == len(pointers)):
+    if not (
+        len(classes)
+        == len(names)
+        == len(money)
+        == len(pointers)
+        == len(move_mods)
+        == len(ai_profiles)
+    ):
         raise ValueError(
             f"Treinadores divergentes: classes={len(classes)} nomes={len(names)} "
-            f"dinheiro={len(money)} ponteiros={len(pointers)}"
+            f"dinheiro={len(money)} ponteiros={len(pointers)} "
+            f"mods={len(move_mods)} ia={len(ai_profiles)}"
         )
 
     def resolve(symbol: str) -> int:
@@ -586,9 +1238,215 @@ def build_trainers(pokered: Path, maps: dict) -> dict:
                 "name": names[index - 1],
                 "baseMoney": money[index - 1],
                 "parties": parties,
+                "moveChoiceMods": move_mods[index - 1],
+                "ai": ai_profiles[index - 1],
             }
         )
     return {"meta": {**META, "count": len(out)}, "classes": out}
+
+
+# --------------------------------------------------------------------------
+# Falas de treinador
+# --------------------------------------------------------------------------
+def build_trainer_dialogue(
+    pokered: Path,
+    text_index: tuple[dict[str, list[list[str]]], dict[str, str]],
+) -> dict:
+    texts, far = text_index
+    rows = []
+    for path in sorted((pokered / "scripts").glob("*.asm")):
+        header: str | None = None
+        for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            h = re.match(r"^(\w+):", raw)
+            if h:
+                header = h.group(1)
+            m = re.match(
+                r"^\s*trainer\s+(EVENT_\w+)\s*,\s*(\d+)\s*,"
+                r"\s*(\w+)\s*,\s*(\w+)\s*,\s*(\w+)",
+                raw,
+            )
+            if not m:
+                continue
+            event, sight, before_label, end_label, after_label = m.groups()
+            before = resolve_text(texts, far, before_label)
+            end = resolve_text(texts, far, end_label)
+            after = resolve_text(texts, far, after_label)
+            if before is None or end is None or after is None:
+                raise ValueError(f"Fala ausente em {path.stem}/{event}")
+            rows.append(
+                {
+                    "event": event,
+                    "map": path.stem,
+                    "header": header,
+                    "sight": int(sight),
+                    "before": before,
+                    "end": end,
+                    "after": after,
+                }
+            )
+    if len(rows) != 322:
+        raise ValueError(f"Esperava 322 falas de treinador, achei {len(rows)}")
+    if len({row["event"] for row in rows}) != len(rows):
+        raise ValueError("Evento de treinador duplicado")
+    return {"meta": {**META, "count": len(rows)}, "trainers": rows}
+
+
+# --------------------------------------------------------------------------
+# Instâncias de treinador (objetos de mapa)
+# --------------------------------------------------------------------------
+def parse_object_trainers(pokered: Path) -> list[dict]:
+    """Lê `object_event` com `OPP_*` (classe) e o número da party."""
+    rows = []
+    for path in sorted((pokered / "data/maps/objects").glob("*.asm")):
+        map_name = path.stem
+        for raw in read(path).splitlines():
+            code = strip_comment(raw).strip()
+            m = re.match(r"object_event\s+(.*)$", code)
+            if not m:
+                continue
+            args = split_args(m.group(1))
+            if len(args) < 6:
+                raise ValueError(f"object_event curto em {map_name}: {code}")
+            class_index = next(
+                (i for i, a in enumerate(args) if a.startswith("OPP_")), None
+            )
+            if class_index is None:
+                continue
+            if class_index + 1 >= len(args):
+                raise ValueError(f"treinador sem party em {map_name}: {code}")
+            rows.append(
+                {
+                    "map": map_name,
+                    "x": asm_int(args[0]),
+                    "y": asm_int(args[1]),
+                    "sprite": args[2],
+                    "text": args[5],
+                    "class": args[class_index][len("OPP_") :],
+                    "party": asm_int(args[class_index + 1]),
+                }
+            )
+    return rows
+
+
+def parse_text_label_map(pokered: Path) -> dict[str, str]:
+    """`TEXT_*` -> rótulo do bloco em `scripts/` (via `dw_const`)."""
+    out: dict[str, str] = {}
+    for path in sorted((pokered / "scripts").glob("*.asm")):
+        for raw in read(path).splitlines():
+            m = re.match(
+                r"dw_const\s+(\w+)\s*,\s*(TEXT_\w+)", strip_comment(raw).strip()
+            )
+            if m:
+                out[m.group(2)] = m.group(1)
+    if not out:
+        raise ValueError("Nenhum TEXT_* mapeado nos scripts")
+    return out
+
+
+def parse_label_trainer_headers(
+    pokered: Path, dialogue_headers: set[str]
+) -> dict[str, str]:
+    """Rótulo de bloco -> `*TrainerHeaderN` que ele referencia."""
+    out: dict[str, str] = {}
+    for path in sorted((pokered / "scripts").glob("*.asm")):
+        current: str | None = None
+        for raw in read(path).splitlines():
+            h = re.match(r"^([A-Za-z_]\w*):", raw)
+            if h:
+                current = h.group(1)
+            m = re.search(r"ld hl,\s*(\w+)", strip_comment(raw).strip())
+            if not m or current is None:
+                continue
+            header = m.group(1)
+            if header not in dialogue_headers:
+                continue
+            previous = out.get(current)
+            if previous is not None and previous != header:
+                raise ValueError(f"Bloco {current} usa dois headers de treinador")
+            out[current] = header
+    return out
+
+
+def map_header_to_const(pokered: Path) -> dict[str, str]:
+    """Nome do header (ex.: `Route24`) -> constante do mapa (`ROUTE_24`)."""
+    out: dict[str, str] = {}
+    for path in sorted((pokered / "data/maps/headers").glob("*.asm")):
+        match = re.search(
+            r"map_header\s+(\w+)\s*,\s*(\w+)", read(path)
+        )
+        if match:
+            out[match.group(1)] = match.group(2)
+    return out
+
+
+def build_trainer_instances(
+    pokered: Path, trainers_doc: dict, dialogue_doc: dict
+) -> dict:
+    """Liga cada objeto de mapa à classe/party e ao evento de treinador."""
+    classes = {c["key"]: c for c in trainers_doc["classes"]}
+    header_consts = map_header_to_const(pokered)
+    dialogue_by_header = {row["header"]: row for row in dialogue_doc["trainers"]}
+    text_labels = parse_text_label_map(pokered)
+    label_headers = parse_label_trainer_headers(
+        pokered, set(dialogue_by_header)
+    )
+
+    rows = []
+    for obj in parse_object_trainers(pokered):
+        label = text_labels.get(obj["text"])
+        if label is None:
+            raise ValueError(f"Texto de treinador sem bloco: {obj['text']}")
+        header = label_headers.get(label)
+        dialogue = dialogue_by_header.get(header) if header else None
+        const = header_consts.get(obj["map"])
+        if const is None:
+            raise ValueError(f"Mapa sem header: {obj['map']}")
+        row = dict(obj)
+        row["mapId"] = re.sub(r"[^a-z0-9]+", "_", const.lower()).strip("_")
+        if dialogue is None:
+            row.update(
+                {
+                    "event": None,
+                    "sight": None,
+                    "before": None,
+                    "end": None,
+                    "after": None,
+                }
+            )
+        else:
+            row.update(
+                {
+                    "event": dialogue["event"],
+                    "sight": dialogue["sight"],
+                    "before": dialogue["before"],
+                    "end": dialogue["end"],
+                    "after": dialogue["after"],
+                }
+            )
+
+        trainer = classes.get(row["class"])
+        if trainer is None:
+            raise ValueError(f"Classe de treinador desconhecida: {row['class']}")
+        if not (1 <= row["party"] <= len(trainer["parties"])):
+            raise ValueError(
+                f"Party fora da faixa em {row['map']}/{row['class']}: "
+                f"{row['party']}"
+            )
+        rows.append(row)
+
+    if len(rows) != 334:
+        raise ValueError(f"Esperava 334 treinadores de mapa, achei {len(rows)}")
+    with_event = [row for row in rows if row["event"]]
+    if len(with_event) != 310 or len({r["event"] for r in with_event}) != 310:
+        raise ValueError(
+            f"Esperava 310 eventos de treinador resolvidos, achei {len(with_event)}"
+        )
+    if len(rows) - len(with_event) != 24:
+        raise ValueError(
+            f"Esperava 24 treinadores especiais sem header, achei "
+            f"{len(rows) - len(with_event)}"
+        )
+    return {"meta": {**META, "count": len(rows)}, "trainers": rows}
 
 
 # --------------------------------------------------------------------------
@@ -687,18 +1545,128 @@ def build_wild(pokered: Path, maps: dict) -> dict:
 
 
 # --------------------------------------------------------------------------
+# Iniciais
+# --------------------------------------------------------------------------
+def build_starters(pokered: Path) -> dict:
+    """Os três iniciais, na ordem das Poké Bolas do laboratório do Carvalho.
+
+    `STARTER1..3` vêm de `constants/pokemon_constants.asm`; o `OaksLab.asm`
+    oferece Bulbasaur (STARTER3), Charmander (STARTER1) e Squirtle (STARTER2).
+    """
+    text = read(pokered / "constants/pokemon_constants.asm")
+    starters: dict[int, str] = {}
+    for number in (1, 2, 3):
+        match = re.search(rf"^DEF STARTER{number}\s+EQU\s+(\w+)", text, re.M)
+        if match is None:
+            raise ValueError(f"STARTER{number} ausente em pokemon_constants.asm")
+        starters[number] = match.group(1).lower()
+    return {
+        "meta": {**META, "count": 3},
+        "starters": [starters[3], starters[1], starters[2]],
+    }
+
+
+# --------------------------------------------------------------------------
+# Tradução pt-BR (pokeazul-ptbr)
+# --------------------------------------------------------------------------
+def _decode_pages(pages: list[list[str]]) -> list[list[str]]:
+    return [[decode_ptbr_text(line) for line in page] for page in pages]
+
+
+def build_ptbr_text(
+    pokered: Path, ptbr: Path, payloads: dict[str, dict]
+) -> dict:
+    """Sobrepõe diálogos/Pokédex/nomes com a tradução pt-BR de mesmo layout."""
+    text_index = build_text_index(ptbr)
+    texts, far = text_index
+
+    canonical = {row["event"]: row for row in payloads["trainer_dialogue.json"]["trainers"]}
+    translated = build_trainer_dialogue(ptbr, text_index)["trainers"]
+    dialogue = []
+    for row in translated:
+        base = canonical.get(row["event"], row)
+        dialogue.append(
+            {
+                "event": base["event"],
+                "before": _decode_pages(row["before"]),
+                "end": _decode_pages(row["end"]),
+                "after": _decode_pages(row["after"]),
+            }
+        )
+    dialogue.sort(key=lambda row: row["event"])
+    if len(dialogue) != 322:
+        raise ValueError(f"Tradução com {len(dialogue)} falas; esperava 322")
+
+    dex_pointers = parse_pointer_list(
+        pokered / "data/pokemon/dex_entries.asm", "PokedexEntryPointers"
+    )
+    dex_blocks = parse_labelled_blocks(
+        pokered / "data/pokemon/dex_entries.asm", "DexEntry"
+    )
+    dex_text: dict[str, list[list[str]]] = {}
+    for species in payloads["species.json"]["species"]:
+        body = dex_blocks[dex_pointers[species["internalIndex"] - 1]]
+        far_label = re.search(r"text_far\s+(\w+)", body)
+        if far_label is None:
+            raise ValueError(f"Pokédex sem rótulo: {species['key']}")
+        pages = resolve_text(texts, far, far_label.group(1))
+        if not pages:
+            pages = species["dex"]["textPages"]
+        dex_text[str(species["dexNumber"])] = _decode_pages(pages)
+    if len(dex_text) != 151:
+        raise ValueError(f"Tradução com {len(dex_text)} entradas de Pokédex")
+
+    def names_for(rows: list[dict], relative: str) -> dict[str, str]:
+        names = parse_quoted_list(ptbr / relative, r'li\s+"([^"]+)"')
+        if len(names) < len(rows):
+            raise ValueError(f"{relative}: {len(names)} nomes para {len(rows)} itens")
+        return {
+            row["key"]: decode_ptbr_text(name)
+            for row, name in zip(rows, names)
+        }
+
+    return {
+        "meta": {
+            "source": "pokeazul-ptbr",
+            "formatVersion": 1,
+            "trainerDialogue": len(dialogue),
+            "dexText": len(dex_text),
+            "moveNames": len(payloads["moves.json"]["moves"]),
+            "trainerClassNames": len(payloads["trainers.json"]["classes"]),
+        },
+        "trainerDialogue": dialogue,
+        "dexText": dex_text,
+        "moveNames": names_for(payloads["moves.json"]["moves"], "data/moves/names.asm"),
+        "trainerClassNames": names_for(
+            payloads["trainers.json"]["classes"], "data/trainers/names.asm"
+        ),
+    }
+
+
+# --------------------------------------------------------------------------
 # Build / check
 # --------------------------------------------------------------------------
-def build_all(pokered: Path) -> dict[str, str]:
+def build_all(pokered: Path, ptbr: Path | None = None) -> dict[str, str]:
     maps = load_pokemon_maps(pokered)
+    text_index = build_text_index(pokered)
+    trainers_doc = build_trainers(pokered, maps)
+    dialogue_doc = build_trainer_dialogue(pokered, text_index)
     payloads = {
-        "species.json": build_species(pokered, maps),
+        "species.json": build_species(pokered, maps, text_index),
         "moves.json": build_moves(pokered),
         "types.json": build_types(pokered),
         "items.json": build_items(pokered),
-        "trainers.json": build_trainers(pokered, maps),
+        "marts.json": build_marts(pokered),
+        "trainers.json": trainers_doc,
+        "trainer_dialogue.json": dialogue_doc,
+        "trainer_instances.json": build_trainer_instances(
+            pokered, trainers_doc, dialogue_doc
+        ),
         "wild.json": build_wild(pokered, maps),
+        "starters.json": build_starters(pokered),
     }
+    if ptbr is not None:
+        payloads["text_pt.json"] = build_ptbr_text(pokered, ptbr, payloads)
     return {
         name: json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         for name, data in payloads.items()
@@ -708,6 +1676,7 @@ def build_all(pokered: Path) -> dict[str, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pokered", type=Path, required=True)
+    parser.add_argument("--ptbr", type=Path)
     parser.add_argument("--out", type=Path, default=Path("assets/data/gen1"))
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
@@ -715,8 +1684,11 @@ def main() -> int:
     if not (args.pokered / "constants/pokemon_constants.asm").exists():
         print(f"pokered inválido: {args.pokered}", file=sys.stderr)
         return 2
+    if args.ptbr is not None and not (args.ptbr / "text").is_dir():
+        print(f"tradução pt-BR inválida: {args.ptbr}", file=sys.stderr)
+        return 2
 
-    rendered = build_all(args.pokered)
+    rendered = build_all(args.pokered, args.ptbr)
 
     if args.check:
         failures = []

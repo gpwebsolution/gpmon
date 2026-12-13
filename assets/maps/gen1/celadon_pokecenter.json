@@ -1,0 +1,825 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "celadon_pokecenter",
+ "name": "Celadon Pokecenter",
+ "width": 14,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "CELADON_POKECENTER"
+  },
+  {
+   "name": "displayName",
+   "value": "Celadon Pokecenter"
+  },
+  {
+   "name": "tileset",
+   "value": "POKECENTER"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_center"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 14,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    227,
+    228,
+    230,
+    231,
+    234,
+    227,
+    228,
+    230,
+    237,
+    237,
+    238,
+    237,
+    238,
+    237,
+    227,
+    229,
+    232,
+    233,
+    235,
+    227,
+    229,
+    236,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    239,
+    240,
+    241,
+    242,
+    241,
+    239,
+    241,
+    241,
+    241,
+    241,
+    243,
+    235,
+    243,
+    241,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    244,
+    245,
+    246,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    248,
+    247,
+    233,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    249,
+    249,
+    235,
+    235,
+    235,
+    235,
+    249,
+    249,
+    235,
+    235,
+    235,
+    235,
+    249,
+    249,
+    250,
+    250,
+    235,
+    251,
+    251,
+    235,
+    250,
+    250,
+    235,
+    235,
+    235,
+    235,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 14,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 14,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 14,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_celadon_pokecenter_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_city"
+      },
+      {
+       "name": "toX",
+       "value": 41
+      },
+      {
+       "name": "toY",
+       "value": 9
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_celadon_pokecenter_4_7",
+     "type": "warp",
+     "x": 4,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_city"
+      },
+      {
+       "name": "toX",
+       "value": 41
+      },
+      {
+       "name": "toY",
+       "value": 9
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_pokecenter_3_1",
+     "type": "npc",
+     "x": 3,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_pokecenter_text_celadonpokecenter_nurse"
+      },
+      {
+       "name": "sprite",
+       "value": "nurse"
+      },
+      {
+       "name": "role",
+       "value": "nurse"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_NURSE"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONPOKECENTER_NURSE"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Poké Flauta acorda\nPokémon com um\nsom que somente\neles podem ouvir!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_pokecenter_7_3",
+     "type": "npc",
+     "x": 7,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_pokecenter_text_celadonpokecenter_gentleman"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "LEFT_RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GENTLEMAN"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONPOKECENTER_GENTLEMAN"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Poké Flauta acorda\nPokémon com um\nsom que somente\neles podem ouvir!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_pokecenter_10_5",
+     "type": "npc",
+     "x": 10,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_pokecenter_text_celadonpokecenter_beauty"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "ANY_DIR"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BEAUTY"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONPOKECENTER_BEAUTY"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Eu vim de FÚCSIA\nladeira acima na\nROTA DO CICLISMO!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_pokecenter_11_2",
+     "type": "npc",
+     "x": 11,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_pokecenter_text_celadonpokecenter_link_receptionist"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_LINK_RECEPTIONIST"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONPOKECENTER_LINK_RECEPTIONIST"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Poké Flauta acorda\nPokémon com um\nsom que somente\neles podem ouvir!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -11,25 +11,31 @@ import 'map_models.dart';
 
 class TiledMapLoader {
   final AssetBundle bundle;
-  TiledMapLoader({AssetBundle? bundle}) : bundle = bundle ?? rootBundle;
+
+  /// Diretório dos mapas; a v1 usa `assets/maps` e a Gen 1 `assets/maps/gen1`.
+  final String base;
+
+  TiledMapLoader({AssetBundle? bundle, this.base = 'assets/maps'})
+      : bundle = bundle ?? rootBundle;
 
   Future<List<String>> loadIndex() async {
+    final indexPath = '$base/index.json';
     try {
-      final raw = await bundle.loadString('assets/maps/index.json');
+      final raw = await bundle.loadString(indexPath);
       final decoded = jsonDecode(raw);
       if (decoded is! List) {
-        throw DataException('assets/maps/index.json deve ser uma lista de ids');
+        throw DataException('$indexPath deve ser uma lista de ids');
       }
       return [for (final id in decoded) id.toString()];
     } on DataException {
       rethrow;
     } catch (e) {
-      throw DataException('Falha ao ler assets/maps/index.json: $e');
+      throw DataException('Falha ao ler $indexPath: $e');
     }
   }
 
   Future<MapDef> load(String id) async {
-    final path = 'assets/maps/$id.json';
+    final path = '$base/$id.json';
     try {
       final raw = await bundle.loadString(path);
       final decoded = jsonDecode(raw);
@@ -78,9 +84,18 @@ class TiledMapLoader {
     final expected = width * height;
 
     var tileCount = 0;
+    var tilesetImage = 'tiles.png';
+    var tilesetColumns = 0;
+    var tilesetTileSize = 16;
     final tilesets = json['tilesets'];
     if (tilesets is List && tilesets.isNotEmpty && tilesets.first is Map) {
-      tileCount = ((tilesets.first as Map)['tilecount'] as num?)?.toInt() ?? 0;
+      final tileset = Map<String, dynamic>.from(tilesets.first as Map);
+      tileCount = (tileset['tilecount'] as num?)?.toInt() ?? 0;
+      final image = tileset['image']?.toString();
+      if (image != null && image.isNotEmpty) tilesetImage = image;
+      tilesetColumns = (tileset['columns'] as num?)?.toInt() ?? 0;
+      tilesetTileSize =
+          (tileset['tilewidth'] as num?)?.toInt() ?? tilesetTileSize;
     }
 
     final layers = json['layers'];
@@ -149,6 +164,7 @@ class TiledMapLoader {
     final npcs = <NpcDef>[];
     final signs = <String, String>{};
     final signScripts = <String, String>{};
+    final signTextIds = <String, String>{};
     final items = <MapItemDef>[];
     final triggers = <TriggerDef>[];
 
@@ -204,9 +220,13 @@ class TiledMapLoader {
         case 'sign':
           final text = props['text']?.toString() ?? '';
           final script = props['script']?.toString();
+          final textId = props['textId']?.toString();
           if (text.isNotEmpty) signs['$ox,$oy'] = text;
           if (script != null && script.isNotEmpty) {
             signScripts['$ox,$oy'] = script;
+          }
+          if (textId != null && textId.isNotEmpty) {
+            signTextIds['$ox,$oy'] = textId;
           }
         case 'item':
           final itemId = props['itemId']?.toString() ?? '';
@@ -248,6 +268,9 @@ class TiledMapLoader {
       width: width,
       height: height,
       tileCount: tileCount,
+      tilesetImage: tilesetImage,
+      tilesetColumns: tilesetColumns,
+      tilesetTileSize: tilesetTileSize,
       ground: ground,
       collision: collision,
       above: above,
@@ -256,6 +279,7 @@ class TiledMapLoader {
       npcs: npcs,
       signs: signs,
       signScripts: signScripts,
+      signTextIds: signTextIds,
       items: items,
       triggers: triggers,
       wildPool: wildPool,

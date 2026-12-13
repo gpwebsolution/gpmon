@@ -1,0 +1,66 @@
+{
+ "id": "gen1_fuchsiagoodrodhousefishinggurutext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "status:wstatusflags1:bit_got_good_rod",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olá, jovem\n<PLAYER>!",
+      "Os peixes estão\nfisgando muito?"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu sou o irmão\nmais velho do\nGURU DA PESCARIA!",
+      "Eu simplesmente\naaaaamo pescar!",
+      "Você gosta\nde pescar?"
+     ]
+    },
+    {
+     "cmd": "choice",
+     "options": [
+      {
+       "label": "SIM",
+       "commands": [
+        {
+         "cmd": "giveItem",
+         "item": "good_rod",
+         "count": 1
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "status:wstatusflags1:bit_got_good_rod"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "BOA! Eu gostei\ndo seu estilo!",
+          "Pegue isso e vá\npescar, meu bom!",
+          "<PLAYER> recebeu\numa \n!"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "NÃO",
+       "commands": [
+        {
+         "cmd": "text",
+         "text": [
+          "Ah... Isso é tão\ndecepcionante..."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

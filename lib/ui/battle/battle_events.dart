@@ -48,14 +48,6 @@ extension _BattleEvents on _BattleOverlayState {
     switch (e.kind) {
       case EvKind.msg:
         await _say(e.text);
-      case EvKind.shiny:
-        AudioService.instance.sfx('sfx_shiny', priority: 88);
-        _fx.flash(
-          color: const Color(0xFFFFF080),
-          frames: 8,
-          maxAlpha: 0.55,
-        );
-        await _wait(FxTimings.shortPause);
       case EvKind.useMove:
         await _attackFx(e);
       case EvKind.hp:
@@ -123,7 +115,6 @@ extension _BattleEvents on _BattleOverlayState {
             ..name = e.name
             ..level = e.level
             ..species = e.species
-            ..shiny = e.shiny
             ..hp = e.hp.toDouble()
             ..maxHp = e.maxHp
             ..xp = e.value

@@ -1,0 +1,68 @@
+{
+ "id": "gen1_copycatshouse2fcopycattext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_tm31",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER>: Oi! \nObrigado pela\nMT31!",
+      "<PLAYER>: Perdão?",
+      "<PLAYER>: Você\nrealmente acha\ndivertido ficar\nme imitando?",
+      "COPIADORA:\nPode apostar!\nÉ o maior barato!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER>: Oi! Você\ngosta de Pokémon?",
+      "<PLAYER>: Hã não,\neu acabei de\nperguntar isso.",
+      "<PLAYER>: Hãh?\nVocê é estranha!",
+      "COPIADORA: Hmm?\nParar de imitar?",
+      "Mas, é meu passa-\ntempo favorito!"
+     ]
+    },
+    {
+     "cmd": "ifItem",
+     "item": "poke_doll",
+     "count": 1,
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Oh uau!\nUma Poké Boneca!",
+        "Pra mim?\nObrigada!",
+        "Você pode ficar\ncom isso, então!"
+       ]
+      },
+      {
+       "cmd": "giveItem",
+       "item": "tm31",
+       "count": 1
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "<PLAYER> recebeu\n\n!"
+       ]
+      },
+      {
+       "cmd": "takeItem",
+       "item": "poke_doll",
+       "count": 1
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_tm31"
+      }
+     ],
+     "else": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1083 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "fighting_dojo",
+ "name": "Fighting Dojo",
+ "width": 10,
+ "height": 12,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "FIGHTING_DOJO"
+  },
+  {
+   "name": "displayName",
+   "value": "Fighting Dojo"
+  },
+  {
+   "name": "tileset",
+   "value": "DOJO"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_world"
+  },
+  {
+   "name": "battleBg",
+   "value": "gym"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 10,
+   "height": 12,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    268,
+    213,
+    213,
+    268,
+    218,
+    218,
+    268,
+    213,
+    213,
+    268,
+    269,
+    219,
+    219,
+    269,
+    219,
+    219,
+    269,
+    219,
+    219,
+    269,
+    268,
+    219,
+    219,
+    268,
+    219,
+    219,
+    268,
+    219,
+    219,
+    268,
+    269,
+    219,
+    219,
+    272,
+    219,
+    219,
+    272,
+    219,
+    219,
+    269,
+    268,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    268,
+    269,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    269,
+    268,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    268,
+    269,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    269,
+    268,
+    219,
+    219,
+    286,
+    219,
+    219,
+    286,
+    219,
+    219,
+    268,
+    269,
+    219,
+    219,
+    287,
+    219,
+    219,
+    287,
+    219,
+    219,
+    269,
+    268,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    268,
+    279,
+    273,
+    276,
+    273,
+    226,
+    226,
+    276,
+    273,
+    276,
+    285
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 10,
+   "height": 12,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 10,
+   "height": 12,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 10,
+   "height": 12,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_fighting_dojo_4_11",
+     "type": "warp",
+     "x": 4,
+     "y": 11,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "saffron_city"
+      },
+      {
+       "name": "toX",
+       "value": 26
+      },
+      {
+       "name": "toY",
+       "value": 3
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_fighting_dojo_5_11",
+     "type": "warp",
+     "x": 5,
+     "y": 11,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "saffron_city"
+      },
+      {
+       "name": "toX",
+       "value": 26
+      },
+      {
+       "name": "toY",
+       "value": 3
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "trainer_fighting_dojo_5_3",
+     "type": "npc",
+     "x": 5,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fighting_dojo_text_fightingdojo_karate_master"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_HIKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FIGHTINGDOJO_KARATE_MASTER"
+      },
+      {
+       "name": "trainer",
+       "value": "trainer_fighting_dojo_5_3"
+      },
+      {
+       "name": "trainerClass",
+       "value": "blackbelt"
+      },
+      {
+       "name": "trainerParty",
+       "value": 1
+      },
+      {
+       "name": "sight",
+       "value": 0
+      },
+      {
+       "name": "event",
+       "value": null
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fighting_dojo_3_4",
+     "type": "npc",
+     "x": 3,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fighting_dojo_text_fightingdojo_blackbelt1"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_HIKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FIGHTINGDOJO_BLACKBELT1"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fighting_dojo_trainer_0"
+      },
+      {
+       "name": "trainerClass",
+       "value": "blackbelt"
+      },
+      {
+       "name": "trainerParty",
+       "value": 2
+      },
+      {
+       "name": "sight",
+       "value": 4
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_0"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fighting_dojo_3_6",
+     "type": "npc",
+     "x": 3,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fighting_dojo_text_fightingdojo_blackbelt2"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_HIKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FIGHTINGDOJO_BLACKBELT2"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fighting_dojo_trainer_1"
+      },
+      {
+       "name": "trainerClass",
+       "value": "blackbelt"
+      },
+      {
+       "name": "trainerParty",
+       "value": 3
+      },
+      {
+       "name": "sight",
+       "value": 4
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_1"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fighting_dojo_5_5",
+     "type": "npc",
+     "x": 5,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fighting_dojo_text_fightingdojo_blackbelt3"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_HIKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FIGHTINGDOJO_BLACKBELT3"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fighting_dojo_trainer_2"
+      },
+      {
+       "name": "trainerClass",
+       "value": "blackbelt"
+      },
+      {
+       "name": "trainerParty",
+       "value": 4
+      },
+      {
+       "name": "sight",
+       "value": 3
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_2"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fighting_dojo_5_7",
+     "type": "npc",
+     "x": 5,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fighting_dojo_text_fightingdojo_blackbelt4"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_HIKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FIGHTINGDOJO_BLACKBELT4"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fighting_dojo_trainer_3"
+      },
+      {
+       "name": "trainerClass",
+       "value": "blackbelt"
+      },
+      {
+       "name": "trainerParty",
+       "value": 5
+      },
+      {
+       "name": "sight",
+       "value": 3
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_3"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "npc_fighting_dojo_4_1",
+     "type": "npc",
+     "x": 4,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fighting_dojo_text_fightingdojo_hitmonlee_poke_ball"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_POKE_BALL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FIGHTINGDOJO_HITMONLEE_POKE_BALL"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Você vai querer o\ngrande chutador\nHITMONLEE?"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_fighting_dojo_5_1",
+     "type": "npc",
+     "x": 5,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fighting_dojo_text_fightingdojo_hitmonchan_poke_ball"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_POKE_BALL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FIGHTINGDOJO_HITMONCHAN_POKE_BALL"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Você vai querer o\npunho de pistão\nHITMONCHAN?"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

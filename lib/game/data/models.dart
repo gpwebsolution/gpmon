@@ -104,15 +104,29 @@ extension StatKindX on StatKind {
       };
 }
 
-/// Curvas de experiência por espécie.
-enum Growth { fast, medium, slow }
+/// Curvas de experiência por espécie (as 6 da Gen 1).
+///
+/// `medium` é a Medium Fast (`n³`) do Red; os nomes antigos foram mantidos
+/// para não quebrar saves e dados v1.
+enum Growth { fast, medium, slow, mediumSlow, slightlyFast, slightlySlow }
 
 extension GrowthX on Growth {
-  String get id => name;
+  String get id => switch (this) {
+        Growth.fast => 'fast',
+        Growth.medium => 'medium_fast',
+        Growth.slow => 'slow',
+        Growth.mediumSlow => 'medium_slow',
+        Growth.slightlyFast => 'slightly_fast',
+        Growth.slightlySlow => 'slightly_slow',
+      };
+
   static Growth fromId(String id) => switch (id) {
         'fast' => Growth.fast,
         'medium' || 'medium_fast' => Growth.medium,
         'slow' => Growth.slow,
+        'medium_slow' || 'mediumSlow' => Growth.mediumSlow,
+        'slightly_fast' || 'slightlyFast' => Growth.slightlyFast,
+        'slightly_slow' || 'slightlySlow' => Growth.slightlySlow,
         _ => throw ArgumentError('Curva de experiência desconhecida: $id'),
       };
 }
@@ -198,6 +212,9 @@ class Move {
   final List<MoveEffect> effects;
   final String anim;
 
+  /// Efeito do pokered (`moves.json → effectId`), quando conhecido.
+  final String? effectId;
+
   // Campos derivados para compatibilidade com o motor atual (P2 usa effects).
   final Status? inflicts;
   final int inflictChance;
@@ -221,6 +238,7 @@ class Move {
     this.priority = 0,
     this.effects = const [],
     this.anim = 'contact',
+    this.effectId,
     this.inflicts,
     this.inflictChance = 0,
     this.stat,
@@ -242,45 +260,6 @@ class Learn {
   final int level;
   final String move;
   const Learn(this.level, this.move);
-}
-
-/// Habilidade inata de uma espécie (F33-T3). O motor interpreta [kind].
-class Ability {
-  final String id;
-  final String name;
-  final String desc;
-  final String kind;
-  final Map<String, dynamic> params;
-  final List<String> species;
-  const Ability({
-    required this.id,
-    required this.name,
-    required this.desc,
-    required this.kind,
-    this.params = const {},
-    this.species = const [],
-  });
-
-  String? stringParam(String key) {
-    final v = params[key];
-    return v is String ? v : null;
-  }
-
-  int intParam(String key, [int fallback = 0]) {
-    final v = params[key];
-    return v is num ? v.toInt() : fallback;
-  }
-
-  double doubleParam(String key, [double fallback = 0]) {
-    final v = params[key];
-    return v is num ? v.toDouble() : fallback;
-  }
-
-  List<String> stringListParam(String key) {
-    final v = params[key];
-    if (v is List) return [for (final e in v) e.toString()];
-    return const [];
-  }
 }
 
 class Evolution {
@@ -308,9 +287,6 @@ class Species {
   final List<Learn> learnset;
   final List<Evolution> evolutions;
 
-  /// Habilidade inata ('' quando a espécie ainda não tem uma).
-  final String ability;
-
   // Dados de GPDex / apresentação.
   final double height;
   final double weight;
@@ -332,7 +308,6 @@ class Species {
     this.rarity = Rarity.common,
     required this.learnset,
     this.evolutions = const [],
-    this.ability = '',
     this.height = 0,
     this.weight = 0,
     this.category = '',
@@ -406,6 +381,22 @@ class Item {
 
   /// Passos de proteção do Repelente (0 quando não é um repelente).
   int get repelSteps => isRepel ? effectInt('steps') : 0;
+
+  /// Tipo de esfera (`poke`, `great`, `ultra`, `master`, `safari`).
+  ///
+  /// Usa o campo `effect.ball` quando existe (dados Gen 1) e cai para os ids
+  /// legados v1 (`ball_great`) para não quebrar enquanto o runtime não migra.
+  String get ballKind {
+    final raw = effect['ball'];
+    if (raw is String && raw.isNotEmpty) return raw;
+    return switch (id) {
+      'ball_great' || 'great_ball' => 'great',
+      'ball_ultra' || 'ultra_ball' => 'ultra',
+      'ball_master' || 'master_ball' => 'master',
+      'safari_ball' => 'safari',
+      _ => 'poke',
+    };
+  }
 
   /// Ícone 16x16 gerado por `tools/generate_assets.py`.
   String get iconAsset => 'assets/images/items/$id.png';
@@ -547,7 +538,6 @@ class GameData {
   final TypeChart typeChart;
   final Map<String, Move> moves;
   final Map<String, Species> species;
-  final Map<String, Ability> abilities;
   final Map<String, Item> items;
   final Map<String, TrainerDef> trainers;
   final Map<String, EncounterTable> encounters;
@@ -563,7 +553,6 @@ class GameData {
     required this.typeChart,
     required this.moves,
     required this.species,
-    required this.abilities,
     required this.items,
     required this.trainers,
     required this.encounters,

@@ -1,0 +1,1236 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "oaks_lab",
+ "name": "Oaks Lab",
+ "width": 10,
+ "height": 12,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "OAKS_LAB"
+  },
+  {
+   "name": "displayName",
+   "value": "Oaks Lab"
+  },
+  {
+   "name": "tileset",
+   "value": "DOJO"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_world"
+  },
+  {
+   "name": "battleBg",
+   "value": "gym"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 10,
+   "height": 12,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    213,
+    213,
+    213,
+    213,
+    218,
+    218,
+    220,
+    220,
+    220,
+    220,
+    214,
+    215,
+    216,
+    217,
+    219,
+    219,
+    221,
+    221,
+    221,
+    221,
+    222,
+    223,
+    222,
+    223,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    216,
+    224,
+    217,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    222,
+    225,
+    223,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    220,
+    220,
+    220,
+    220,
+    219,
+    219,
+    220,
+    220,
+    220,
+    220,
+    221,
+    221,
+    221,
+    221,
+    219,
+    219,
+    221,
+    221,
+    221,
+    221,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    226,
+    226,
+    219,
+    219,
+    219,
+    219
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 10,
+   "height": 12,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 10,
+   "height": 12,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 10,
+   "height": 12,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_oaks_lab_4_11",
+     "type": "warp",
+     "x": 4,
+     "y": 11,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "pallet_town"
+      },
+      {
+       "name": "toX",
+       "value": 12
+      },
+      {
+       "name": "toY",
+       "value": 11
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_oaks_lab_5_11",
+     "type": "warp",
+     "x": 5,
+     "y": 11,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "pallet_town"
+      },
+      {
+       "name": "toX",
+       "value": 12
+      },
+      {
+       "name": "toY",
+       "value": 11
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "trainer_oaks_lab_4_3",
+     "type": "npc",
+     "x": 4,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_rival"
+      },
+      {
+       "name": "sprite",
+       "value": "rival"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BLUE"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_RIVAL"
+      },
+      {
+       "name": "trainer",
+       "value": "trainer_oaks_lab_4_3"
+      },
+      {
+       "name": "trainerClass",
+       "value": "rival1"
+      },
+      {
+       "name": "trainerParty",
+       "value": 1
+      },
+      {
+       "name": "sight",
+       "value": 0
+      },
+      {
+       "name": "event",
+       "value": null
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_6_3",
+     "type": "npc",
+     "x": 6,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_charmander_poke_ball"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_POKE_BALL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_CHARMANDER_POKE_BALL"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Essas são Poké\nBOLAs. Elas\ncontém Pokémon!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_7_3",
+     "type": "npc",
+     "x": 7,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_squirtle_poke_ball"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_POKE_BALL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_SQUIRTLE_POKE_BALL"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Essas são Poké\nBOLAs. Elas\ncontém Pokémon!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_8_3",
+     "type": "npc",
+     "x": 8,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_bulbasaur_poke_ball"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_POKE_BALL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_BULBASAUR_POKE_BALL"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Essas são Poké\nBOLAs. Elas\ncontém Pokémon!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_5_2",
+     "type": "npc",
+     "x": 5,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_oak1"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_OAK"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_OAK1"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "CARVALHO: E então,\n<PLAYER> qual\nPokémon você vai\nescolher?"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_2_1",
+     "type": "npc",
+     "x": 2,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_pokedex1"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_POKEDEX"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_POKEDEX1"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Parece ser uma\nenciclopédia, mas\nas páginas estão\ntodas em branco!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_3_1",
+     "type": "npc",
+     "x": 3,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_pokedex2"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_POKEDEX"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_POKEDEX2"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Parece ser uma\nenciclopédia, mas\nas páginas estão\ntodas em branco!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_5_10",
+     "type": "npc",
+     "x": 5,
+     "y": 10,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_oak2"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "up"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "UP"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_OAK"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_OAK2"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "?"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_1_9",
+     "type": "npc",
+     "x": 1,
+     "y": 9,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_girl"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "UP_DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GIRL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_GIRL"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "PROF. CARVALHO é\numa autoridade em\nassuntos Pokémon!",
+        "Muitos treinadores\nPokémon têm muito\nrespeito por ele!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_2_10",
+     "type": "npc",
+     "x": 2,
+     "y": 10,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_scientist1"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SCIENTIST"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_SCIENTIST1"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Eu estudo Pokémon\ncomo ajudante do\nPROF. CARVALHO."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_oaks_lab_8_10",
+     "type": "npc",
+     "x": 8,
+     "y": 10,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "oaks_lab_text_oakslab_scientist2"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SCIENTIST"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_OAKSLAB_SCIENTIST2"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Eu estudo Pokémon\ncomo ajudante do\nPROF. CARVALHO."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

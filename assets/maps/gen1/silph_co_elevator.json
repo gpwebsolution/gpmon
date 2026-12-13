@@ -1,0 +1,199 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "silph_co_elevator",
+ "name": "Silph Co Elevator",
+ "width": 4,
+ "height": 4,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "SILPH_CO_ELEVATOR"
+  },
+  {
+   "name": "displayName",
+   "value": "Silph Co Elevator"
+  },
+  {
+   "name": "tileset",
+   "value": "LOBBY"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_world"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 4,
+   "height": 4,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    582,
+    582,
+    582,
+    624,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    596,
+    596,
+    615
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 4,
+   "height": 4,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 4,
+   "height": 4,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 4,
+   "height": 4,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "sign_silph_co_elevator_3_0",
+     "type": "sign",
+     "x": 3,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": ""
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_SILPHCOELEVATOR_ELEVATOR"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

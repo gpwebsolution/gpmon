@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/controller.dart';
@@ -42,6 +44,37 @@ void main() {
     await tester.pump();
 
     expect(find.text('A CARREGA   B VOLTA'), findsNothing);
+    ctrl.input.reset();
+  });
+
+  testWidgets('save v4 é removido e a tela inicial avisa', (tester) async {
+    final previous = SaveService.storage;
+    SaveService.storage = MemorySaveStorage();
+    addTearDown(() => SaveService.storage = previous);
+    final old = GameState.newGame().toJson()..['saveVersion'] = 4;
+    await SaveService.storage.write(
+      'gpmon_save_v2_slot0',
+      jsonEncode({'savedAt': 0, 'state': old}),
+    );
+
+    final ctrl = GameController();
+    addTearDown(ctrl.dispose);
+    await ctrl.refreshSaves();
+    expect(ctrl.hasSave, isFalse);
+    expect(SaveService.lastDiscardedSaveVersion, 4);
+
+    await tester.pumpWidget(MaterialApp(home: TitleScreen(ctrl: ctrl)));
+    expect(find.textContaining('SAVE ANTIGO INCOMPATÍVEL'), findsOneWidget);
+    expect(find.text('v4'), findsOneWidget);
+
+    ctrl.input.down(Btn.a);
+    await tester.pump();
+    expect(find.textContaining('SAVE ANTIGO INCOMPATÍVEL'), findsNothing);
+    expect(
+      await SaveService.storage.read('gpmon_save_v2_slot0'),
+      isNull,
+    );
+    expect(await SaveService.hasSave(), isFalse);
     ctrl.input.reset();
   });
 

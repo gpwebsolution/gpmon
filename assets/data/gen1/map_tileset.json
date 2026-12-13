@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "source": "pret/pokered",
+  "formatVersion": 1,
+  "count": 866
+ },
+ "atlas": "gen1.png",
+ "tileCount": 866,
+ "columns": 64,
+ "tileSize": 16,
+ "special": {
+  "tallGrass": 1,
+  "water": 3
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "gen1_pokemonmansion1fswitchtext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "Um botão secreto!",
+    "Apertar?"
+   ]
+  },
+  {
+   "cmd": "choice",
+   "options": [
+    {
+     "label": "SIM",
+     "commands": [
+      {
+       "cmd": "setFlag",
+       "flag": "status:wcurrentmapscriptflags:bit_cur_map_loaded_1"
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "Que não o faria?"
+       ]
+      },
+      {
+       "cmd": "ifFlag",
+       "flag": "event_mansion_switch_on",
+       "then": [
+        {
+         "cmd": "clearFlag",
+         "flag": "event_mansion_switch_on"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "setFlag",
+         "flag": "event_mansion_switch_on"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "NÃO",
+     "commands": [
+      {
+       "cmd": "text",
+       "text": [
+        "Não foi dessa vez!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

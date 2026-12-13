@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "source": "curadoria pt-BR",
+    "formatVersion": 1,
+    "count": 83
+  },
+  "items": {
+    "MASTER_BALL": {
+      "name": "Esfera Mestra",
+      "desc": "Captura qualquer criatura selvagem sem falhar."
+    },
+    "ULTRA_BALL": {
+      "name": "Ultra Esfera",
+      "desc": "Esfera de alto desempenho para criaturas difíceis."
+    },
+    "GREAT_BALL": {
+      "name": "Grande Esfera",
+      "desc": "Esfera melhorada, com maior chance de captura."
+    },
+    "POKE_BALL": {
+      "name": "Esfera",
+      "desc": "Tenta capturar uma criatura selvagem."
+    },
+    "TOWN_MAP": {
+      "name": "Mapa",
+      "desc": "Mostra o mapa da região."
+    },
+    "BICYCLE": {
+      "name": "Bicicleta",
+      "desc": "Dobra a velocidade no mundo. Use pela mochila para montar."
+    },
+    "SURFBOARD": {
+      "name": "Prancha",
+      "desc": "Prancha antiga usada para atravessar a água."
+    },
+    "SAFARI_BALL": {
+      "name": "Esfera de Safari",
+      "desc": "Esfera usada apenas na Zona Safári."
+    },
+    "POKEDEX": {
+      "name": "Pokédex",
+      "desc": "Registra as criaturas vistas e capturadas."
+    },
+    "MOON_STONE": {
+      "name": "Pedra da Lua",
+      "desc": "Evolui certas criaturas."
+    },
+    "ANTIDOTE": {
+      "name": "Antídoto",
+      "desc": "Cura o envenenamento de uma criatura."
+    },
+    "BURN_HEAL": {
+      "name": "Cura Queimadura",
+      "desc": "Cura a queimadura de uma criatura."
+    },
+    "ICE_HEAL": {
+      "name": "Cura Gelo",
+      "desc": "Descongela uma criatura congelada."
+    },
+    "AWAKENING": {
+      "name": "Despertar",
+      "desc": "Acorda uma criatura adormecida."
+    },
+    "PARLYZ_HEAL": {
+      "name": "Cura Paralisia",
+      "desc": "Cura a paralisia de uma criatura."
+    },
+    "FULL_RESTORE": {
+      "name": "Restaurador Total",
+      "desc": "Restaura todo o HP e cura qualquer status."
+    },
+    "MAX_POTION": {
+      "name": "Poção Máxima",
+      "desc": "Restaura todo o HP de uma criatura."
+    },
+    "HYPER_POTION": {
+      "name": "Hiper Poção",
+      "desc": "Restaura 200 HP de uma criatura."
+    },
+    "SUPER_POTION": {
+      "name": "Super Poção",
+      "desc": "Restaura 50 HP de uma criatura."
+    },
+    "POTION": {
+      "name": "Poção",
+      "desc": "Restaura 20 HP de uma criatura."
+    },
+    "BOULDERBADGE": {
+      "name": "Insígnia da Rocha",
+      "desc": "Insígnia conquistada na Cidade de Pedra."
+    },
+    "CASCADEBADGE": {
+      "name": "Insígnia da Cascata",
+      "desc": "Insígnia conquistada na Cidade de Cerúlea."
+    },
+    "THUNDERBADGE": {
+      "name": "Insígnia do Trovão",
+      "desc": "Insígnia conquistada na Cidade de Vermilion."
+    },
+    "RAINBOWBADGE": {
+      "name": "Insígnia do Arco-Íris",
+      "desc": "Insígnia conquistada na Cidade de Celadon."
+    },
+    "SOULBADGE": {
+      "name": "Insígnia da Alma",
+      "desc": "Insígnia conquistada na Cidade de Fuchsia."
+    },
+    "MARSHBADGE": {
+      "name": "Insígnia do Pântano",
+      "desc": "Insígnia conquistada na Cidade de Saffron."
+    },
+    "VOLCANOBADGE": {
+      "name": "Insígnia do Vulcão",
+      "desc": "Insígnia conquistada na Ilha de Cinnabar."
+    },
+    "EARTHBADGE": {
+      "name": "Insígnia da Terra",
+      "desc": "Insígnia conquistada na Cidade de Viridian."
+    },
+    "ESCAPE_ROPE": {
+      "name": "Corda de Fuga",
+      "desc": "Escapa de cavernas voltando ao último Centro de Cura."
+    },
+    "REPEL": {
+      "name": "Repelente",
+      "desc": "Afasta criaturas selvagens por 100 passos."
+    },
+    "OLD_AMBER": {
+      "name": "Âmbar Antigo",
+      "desc": "Âmbar antigo que esconde um segredo."
+    },
+    "FIRE_STONE": {
+      "name": "Pedra do Fogo",
+      "desc": "Evolui certas criaturas de fogo."
+    },
+    "THUNDER_STONE": {
+      "name": "Pedra do Trovão",
+      "desc": "Evolui certas criaturas elétricas."
+    },
+    "WATER_STONE": {
+      "name": "Pedra da Água",
+      "desc": "Evolui certas criaturas de água."
+    },
+    "HP_UP": {
+      "name": "Mais HP",
+      "desc": "Aumenta os stats de HP de uma criatura."
+    },
+    "PROTEIN": {
+      "name": "Proteína",
+      "desc": "Aumenta o Ataque de uma criatura."
+    },
+    "IRON": {
+      "name": "Ferro",
+      "desc": "Aumenta a Defesa de uma criatura."
+    },
+    "CARBOS": {
+      "name": "Carboidrato",
+      "desc": "Aumenta a Velocidade de uma criatura."
+    },
+    "CALCIUM": {
+      "name": "Cálcio",
+      "desc": "Aumenta o Especial de uma criatura."
+    },
+    "RARE_CANDY": {
+      "name": "Doce Raro",
+      "desc": "Sobe um nível de uma criatura."
+    },
+    "DOME_FOSSIL": {
+      "name": "Fóssil Domo",
+      "desc": "Fóssil de uma criatura extinta."
+    },
+    "HELIX_FOSSIL": {
+      "name": "Fóssil Hélice",
+      "desc": "Fóssil de uma criatura extinta."
+    },
+    "SECRET_KEY": {
+      "name": "Chave Secreta",
+      "desc": "Abre a porta secreta do Ginásio de Cinnabar."
+    },
+    "ITEM_2C": {
+      "name": "Item Desconhecido",
+      "desc": "Item desconhecido."
+    },
+    "BIKE_VOUCHER": {
+      "name": "Vale-Bicicleta",
+      "desc": "Pode ser trocado por uma Bicicleta."
+    },
+    "X_ACCURACY": {
+      "name": "X Precisão",
+      "desc": "Aumenta a precisão em batalha."
+    },
+    "LEAF_STONE": {
+      "name": "Pedra da Folha",
+      "desc": "Evolui certas criaturas de planta."
+    },
+    "CARD_KEY": {
+      "name": "Cartão-Chave",
+      "desc": "Abre portas do Edifício Silph."
+    },
+    "NUGGET": {
+      "name": "Pepita",
+      "desc": "Pepita de ouro. Pode ser vendida por um bom preço."
+    },
+    "ITEM_32": {
+      "name": "Item Desconhecido",
+      "desc": "Item desconhecido."
+    },
+    "POKE_DOLL": {
+      "name": "Poké Boneca",
+      "desc": "Permite fugir de uma batalha selvagem."
+    },
+    "FULL_HEAL": {
+      "name": "Restaurador",
+      "desc": "Cura qualquer status de uma criatura."
+    },
+    "REVIVE": {
+      "name": "Revive",
+      "desc": "Revive uma criatura desmaiada com metade do HP."
+    },
+    "MAX_REVIVE": {
+      "name": "Revive Máximo",
+      "desc": "Revive uma criatura desmaiada com todo o HP."
+    },
+    "GUARD_SPEC": {
+      "name": "Proteção Especial",
+      "desc": "Impede reduções de stats em batalha."
+    },
+    "SUPER_REPEL": {
+      "name": "Super Repelente",
+      "desc": "Afasta criaturas selvagens por 200 passos."
+    },
+    "MAX_REPEL": {
+      "name": "Repelente Máximo",
+      "desc": "Afasta criaturas selvagens por 250 passos."
+    },
+    "DIRE_HIT": {
+      "name": "X Crítico",
+      "desc": "Aumenta a chance de acerto crítico."
+    },
+    "COIN": {
+      "name": "Ficha",
+      "desc": "Ficha usada nos cassinos."
+    },
+    "FRESH_WATER": {
+      "name": "Água Mineral",
+      "desc": "Restaura 50 HP de uma criatura."
+    },
+    "SODA_POP": {
+      "name": "Refrigerante",
+      "desc": "Restaura 60 HP de uma criatura."
+    },
+    "LEMONADE": {
+      "name": "Limonada",
+      "desc": "Restaura 80 HP de uma criatura."
+    },
+    "S_S_TICKET": {
+      "name": "Bilhete St. Ana",
+      "desc": "Passagem para o navio St. Ana."
+    },
+    "GOLD_TEETH": {
+      "name": "Dentadura de Ouro",
+      "desc": "Dentadura de ouro perdida na Zona Safári."
+    },
+    "X_ATTACK": {
+      "name": "X Ataque",
+      "desc": "Aumenta o Ataque em batalha."
+    },
+    "X_DEFEND": {
+      "name": "X Defesa",
+      "desc": "Aumenta a Defesa em batalha."
+    },
+    "X_SPEED": {
+      "name": "X Agilidade",
+      "desc": "Aumenta a Velocidade em batalha."
+    },
+    "X_SPECIAL": {
+      "name": "X Especial",
+      "desc": "Aumenta o Especial em batalha."
+    },
+    "COIN_CASE": {
+      "name": "Porta-Fichas",
+      "desc": "Guarda fichas de cassino."
+    },
+    "OAKS_PARCEL": {
+      "name": "Encomenda do Oak",
+      "desc": "Encomenda do Professor Oak."
+    },
+    "ITEMFINDER": {
+      "name": "Localizador",
+      "desc": "Localiza itens escondidos."
+    },
+    "SILPH_SCOPE": {
+      "name": "Silfoscópio",
+      "desc": "Revela criaturas invisíveis."
+    },
+    "POKE_FLUTE": {
+      "name": "Poké Flauta",
+      "desc": "Acorda criaturas adormecidas."
+    },
+    "LIFT_KEY": {
+      "name": "Chave do Elevador",
+      "desc": "Abre o elevador do Edifício Silph."
+    },
+    "EXP_ALL": {
+      "name": "Partilha Exp.",
+      "desc": "Divide a experiência entre o time."
+    },
+    "OLD_ROD": {
+      "name": "Vara Velha",
+      "desc": "Pesca criaturas comuns."
+    },
+    "GOOD_ROD": {
+      "name": "Vara Boa",
+      "desc": "Pesca criaturas melhores."
+    },
+    "SUPER_ROD": {
+      "name": "Super Vara",
+      "desc": "Pesca as criaturas mais raras."
+    },
+    "PP_UP": {
+      "name": "PP Up",
+      "desc": "Aumenta o PP máximo de um golpe."
+    },
+    "ETHER": {
+      "name": "Éter",
+      "desc": "Restaura 10 PP de um golpe."
+    },
+    "MAX_ETHER": {
+      "name": "Éter Máximo",
+      "desc": "Restaura todo o PP de um golpe."
+    },
+    "ELIXER": {
+      "name": "Elixir",
+      "desc": "Restaura 10 PP de todos os golpes."
+    },
+    "MAX_ELIXER": {
+      "name": "Elixir Máximo",
+      "desc": "Restaura todo o PP de todos os golpes."
+    }
+  }
+}

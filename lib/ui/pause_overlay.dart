@@ -21,7 +21,6 @@ enum _Ph {
   team,
   bag,
   bagTarget,
-  heldTarget,
   summary,
   confirm,
   tm,
@@ -50,8 +49,8 @@ class _PauseOverlayState extends State<PauseOverlay> {
   int _ppTarget = 0;
   String _tmId = '';
   String _ppItem = '';
+  String _medicineItem = '';
   String _stoneItem = '';
-  String _heldId = '';
   String _msg = '';
   int _pocket = 0;
   bool _optionsOpen = false;
@@ -121,7 +120,6 @@ class _PauseOverlayState extends State<PauseOverlay> {
         _Ph.menu => _menu.length,
         _Ph.team ||
         _Ph.bagTarget ||
-        _Ph.heldTarget ||
         _Ph.tmTarget ||
         _Ph.ppTarget ||
         _Ph.stoneTarget ||
@@ -179,7 +177,6 @@ class _PauseOverlayState extends State<PauseOverlay> {
           _ph = _Ph.menu;
           _cursor = 0;
         case _Ph.bagTarget:
-        case _Ph.heldTarget:
           _ph = _Ph.bag;
           _cursor = 0;
         case _Ph.summary:
@@ -275,6 +272,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         final id = ids[i];
         final item = Data.items[id];
         if (item == null) return;
+        final kind = item.effect['kind'] as String? ?? '';
         if (item.isTm) {
           if (_ownedTms.isEmpty) {
             setState(() =>
@@ -284,18 +282,6 @@ class _PauseOverlayState extends State<PauseOverlay> {
               _ph = _Ph.tm;
               _cursor = 0;
               _msg = Data.string('pause_which_tm', 'Usar qual TM?');
-            });
-          }
-        } else if (item.category == 'berry') {
-          if (s.team.isEmpty) {
-            setState(() =>
-                _msg = Data.string('pause_no_creatures', 'Sem criaturas.'));
-          } else {
-            setState(() {
-              _heldId = id;
-              _ph = _Ph.heldTarget;
-              _cursor = 0;
-              _msg = Data.string('pause_berry_who', 'Dar a baga para quem?');
             });
           }
         } else if (item.isPpUp) {
@@ -310,18 +296,26 @@ class _PauseOverlayState extends State<PauseOverlay> {
               _msg = Data.string('pause_ppup_who', 'Usar PP Up em quem?');
             });
           }
-        } else if (id == 'potion') {
-          if (s.itemCount('potion') <= 0) {
-            setState(() =>
-                _msg = Data.string('pause_no_potions', 'Você não tem Poções!'));
+        } else if (kind == 'heal' || kind == 'status' || kind == 'revive') {
+          if (s.itemCount(id) <= 0) {
+            setState(() => _msg = Data.format(
+                  'pause_no_item',
+                  {'name': item.name},
+                  'Você não tem ${item.name}!',
+                ));
           } else if (s.team.isEmpty) {
             setState(() =>
                 _msg = Data.string('pause_no_creatures', 'Sem criaturas.'));
           } else {
             setState(() {
+              _medicineItem = id;
               _ph = _Ph.bagTarget;
               _cursor = 0;
-              _msg = Data.string('pause_potion_who', 'Usar Poção em quem?');
+              _msg = Data.format(
+                'pause_item_who',
+                {'name': item.name},
+                'Usar ${item.name} em quem?',
+              );
             });
           }
         } else if (item.isRepel) {
@@ -388,25 +382,8 @@ class _PauseOverlayState extends State<PauseOverlay> {
         }
       case _Ph.bagTarget:
         if (i < s.team.length) {
-          final m = c.usePotionOutside(s.team[i]);
+          final m = c.useMedicineOutside(s.team[i], _medicineItem);
           setState(() => _msg = m);
-        }
-      case _Ph.heldTarget:
-        if (i < s.team.length) {
-          final cr = s.team[i];
-          final item = Data.items[_heldId];
-          s.equipHeldItem(cr, _heldId);
-          setState(() {
-            _ph = _Ph.bag;
-            _cursor = 0;
-            _msg = item == null
-                ? ''
-                : Data.format(
-                    'pause_equipped',
-                    {'name': cr.name, 'item': item.name},
-                    '${cr.name} agora segura ${item.name}.',
-                  );
-          });
         }
       case _Ph.tm:
         if (i < _ownedTms.length) {
@@ -518,7 +495,6 @@ class _PauseOverlayState extends State<PauseOverlay> {
         if (_ph == _Ph.menu || _ph == _Ph.confirm) _menuBox(),
         if (_ph == _Ph.team ||
             _ph == _Ph.bagTarget ||
-            _ph == _Ph.heldTarget ||
             _ph == _Ph.tmTarget ||
             _ph == _Ph.ppTarget ||
             _ph == _Ph.stoneTarget ||
@@ -613,7 +589,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         color: sel ? Gb.shade : null,
         child: Row(children: [
           SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
-          PixelImage(cr.species.frontAsset, size: 19, shiny: cr.shiny),
+          PixelImage(cr.species.frontAsset, size: 19),
           const SizedBox(width: 3),
           Expanded(
             child: Column(
@@ -628,11 +604,6 @@ class _PauseOverlayState extends State<PauseOverlay> {
                   HpBar(fraction: cr.hp / cr.maxHp, width: 50),
                 ]),
           ),
-          if (Data.items[cr.heldItem] case final held?)
-            Padding(
-              padding: const EdgeInsets.only(left: 2),
-              child: PixelImage(held.iconAsset, size: 7),
-            ),
           Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 7)),
         ]),
       ),
@@ -907,7 +878,6 @@ class _PauseOverlayState extends State<PauseOverlay> {
               CreatureSprite(
                 asset: cr.species.frontAsset,
                 size: 60,
-                shiny: cr.shiny,
               ),
               Text(cr.type.label,
                   style: Gb.text(size: 7.5, color: cr.type.color)),
@@ -941,14 +911,6 @@ class _PauseOverlayState extends State<PauseOverlay> {
                   style: Gb.text(size: 7.5)),
               Text('${Data.string('stat_speed', 'VEL')} ${cr.speed}',
                   style: Gb.text(size: 7.5)),
-              if (Data.abilities[cr.species.ability] case final ability?)
-                AutoFitText(
-                    '${Data.string('stat_ability', 'HAB')} ${ability.name}',
-                    style: Gb.text(size: 6.5)),
-              if (Data.items[cr.heldItem] case final held?)
-                AutoFitText(
-                    '${Data.string('held_item', 'SEGURA')} ${held.name}',
-                    style: Gb.text(size: 6.5)),
               const SizedBox(height: 3),
               for (final m in cr.moves)
                 AutoFitText('${m.move.name} ${m.pp}/${m.maxPp}',

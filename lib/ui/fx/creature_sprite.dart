@@ -13,20 +13,18 @@ int creatureIdlePhase(int frame) => FxTimings.idlePhaseForFrame(frame);
 /// O idle é apenas um deslocamento vertical de 1 px alternado a cada
 /// [FxTimings.idleStep] frames; o [FrameClock] só notifica o
 /// [ValueListenableBuilder] quando a fase muda, sem recriar a árvore a cada
-/// frame. A paleta shiny continua sendo aplicada pelo [PixelImage].
+/// frame.
 class CreatureSprite extends StatefulWidget {
   const CreatureSprite({
     super.key,
     required this.asset,
     required this.size,
-    this.shiny = false,
     this.idle = true,
     this.shadow = true,
   });
 
   final String asset;
   final double size;
-  final bool shiny;
   final bool idle;
   final bool shadow;
 
@@ -84,7 +82,6 @@ class _CreatureSpriteState extends State<CreatureSprite>
                 child: PixelImage(
                   widget.asset,
                   size: widget.size,
-                  shiny: widget.shiny,
                 ),
               );
             },

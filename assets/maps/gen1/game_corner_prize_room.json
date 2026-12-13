@@ -1,0 +1,648 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "game_corner_prize_room",
+ "name": "Game Corner Prize Room",
+ "width": 10,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "GAME_CORNER_PRIZE_ROOM"
+  },
+  {
+   "name": "displayName",
+   "value": "Game Corner Prize Room"
+  },
+  {
+   "name": "tileset",
+   "value": "LOBBY"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_league"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    617,
+    617,
+    617,
+    617,
+    617,
+    617,
+    617,
+    617,
+    617,
+    617,
+    618,
+    618,
+    679,
+    618,
+    679,
+    618,
+    679,
+    618,
+    618,
+    618,
+    594,
+    594,
+    594,
+    594,
+    594,
+    594,
+    594,
+    594,
+    594,
+    594,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    615,
+    616,
+    616,
+    616,
+    616,
+    615,
+    615,
+    616,
+    616,
+    616,
+    616,
+    591,
+    591,
+    591,
+    591,
+    596,
+    596,
+    591,
+    591,
+    591,
+    591
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_game_corner_prize_room_4_7",
+     "type": "warp",
+     "x": 4,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_city"
+      },
+      {
+       "name": "toX",
+       "value": 33
+      },
+      {
+       "name": "toY",
+       "value": 19
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_game_corner_prize_room_5_7",
+     "type": "warp",
+     "x": 5,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_city"
+      },
+      {
+       "name": "toX",
+       "value": 33
+      },
+      {
+       "name": "toY",
+       "value": 19
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "sign_game_corner_prize_room_2_2",
+     "type": "sign",
+     "x": 2,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": ""
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_1"
+      }
+     ]
+    },
+    {
+     "name": "sign_game_corner_prize_room_4_2",
+     "type": "sign",
+     "x": 4,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": ""
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_2"
+      }
+     ]
+    },
+    {
+     "name": "sign_game_corner_prize_room_6_2",
+     "type": "sign",
+     "x": 6,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": ""
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_3"
+      }
+     ]
+    },
+    {
+     "name": "npc_game_corner_prize_room_1_4",
+     "type": "npc",
+     "x": 1,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "game_corner_prize_room_text_gamecornerprizeroom_balding_guy"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BALDING_GUY"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_GAMECORNERPRIZEROOM_BALDING_GUY"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Eu quero muito\num PORYGON!",
+        "Mas, é difícil\nvencer naqueles\ncaça-níqueis!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_game_corner_prize_room_7_3",
+     "type": "npc",
+     "x": 7,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "game_corner_prize_room_text_gamecornerprizeroom_gambler"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "LEFT_RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GAMBLER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_GAMECORNERPRIZEROOM_GAMBLER"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Eu tirei a sorte\ngrande hoje!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

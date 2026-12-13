@@ -1,0 +1,517 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "safari_zone_gate",
+ "name": "Safari Zone Gate",
+ "width": 8,
+ "height": 6,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "SAFARI_ZONE_GATE"
+  },
+  {
+   "name": "displayName",
+   "value": "Safari Zone Gate"
+  },
+  {
+   "name": "tileset",
+   "value": "GATE"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_world"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 6,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    397,
+    313,
+    293,
+    398,
+    399,
+    293,
+    313,
+    397,
+    397,
+    314,
+    297,
+    293,
+    293,
+    297,
+    314,
+    397,
+    397,
+    293,
+    312,
+    293,
+    293,
+    312,
+    293,
+    397,
+    397,
+    293,
+    312,
+    293,
+    293,
+    312,
+    293,
+    397,
+    397,
+    293,
+    298,
+    293,
+    293,
+    298,
+    293,
+    397,
+    397,
+    397,
+    293,
+    398,
+    399,
+    293,
+    397,
+    397
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 6,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 6,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 6,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_safari_zone_gate_3_5",
+     "type": "warp",
+     "x": 3,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "fuchsia_city"
+      },
+      {
+       "name": "toX",
+       "value": 18
+      },
+      {
+       "name": "toY",
+       "value": 3
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_safari_zone_gate_4_5",
+     "type": "warp",
+     "x": 4,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "fuchsia_city"
+      },
+      {
+       "name": "toX",
+       "value": 18
+      },
+      {
+       "name": "toY",
+       "value": 3
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_safari_zone_gate_3_0",
+     "type": "warp",
+     "x": 3,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "safari_zone_center"
+      },
+      {
+       "name": "toX",
+       "value": 14
+      },
+      {
+       "name": "toY",
+       "value": 25
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_safari_zone_gate_4_0",
+     "type": "warp",
+     "x": 4,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "safari_zone_center"
+      },
+      {
+       "name": "toX",
+       "value": 15
+      },
+      {
+       "name": "toY",
+       "value": 25
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_safari_zone_gate_6_2",
+     "type": "npc",
+     "x": 6,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "safari_zone_gate_text_safarizonegate_safari_zone_worker1"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SAFARI_ZONE_WORKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_SAFARIZONEGATE_SAFARI_ZONE_WORKER1"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Seja bem-vindo á\nZONA DO SAFARI!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_safari_zone_gate_1_4",
+     "type": "npc",
+     "x": 1,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "safari_zone_gate_text_safarizonegate_safari_zone_worker2"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SAFARI_ZONE_WORKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_SAFARIZONEGATE_SAFARI_ZONE_WORKER2"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Olá! É a primeira\nvez que vem aqui?"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

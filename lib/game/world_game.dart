@@ -16,6 +16,7 @@ import 'haptics.dart';
 import 'maps.dart';
 import 'models.dart';
 import 'options.dart';
+import 'script/scripts.dart';
 import 'world/day_cycle.dart';
 import 'world/encounters.dart';
 import 'world/render_cache.dart';
@@ -180,6 +181,7 @@ class RpgGame extends FlameGame {
   final List<_Actor> _actorBuffer = [];
 
   late Image _tiles;
+  final Map<String, Image> _tilesets = {};
   final Map<String, Image> _sprites = {};
   final Map<String, Image> _itemIcons = {};
   late MapDef map;
@@ -269,7 +271,13 @@ class RpgGame extends FlameGame {
 
   @override
   Future<void> onLoad() async {
-    _tiles = await images.load('tiles.png');
+    final tileImages = {for (final m in Maps.all.values) m.tilesetImage};
+    for (final image in tileImages) {
+      _tilesets[image] = image == 'tiles.png'
+          ? await images.load('tiles.png')
+          : await images.load('tilesets/$image');
+    }
+    _tiles = _tilesets['tiles.png'] ?? await images.load('tiles.png');
     await FxAtlas.load();
     for (final n in [
       'player',
@@ -306,6 +314,7 @@ class RpgGame extends FlameGame {
   void _loadMap(String id) {
     _endHealSequence();
     map = Maps.get(id);
+    _tiles = _tilesets[map.tilesetImage] ?? _tiles;
     _render = MapRenderCache.build(map);
     ctrl.state.mapId = id;
     AudioService.instance.playMap(id);
@@ -715,6 +724,12 @@ class RpgGame extends FlameGame {
     final signScript = map.signScripts['$tx,$ty'];
     if (signScript != null) {
       ctrl.runScript(signScript);
+      return;
+    }
+    final signTextId = map.signTextIds['$tx,$ty'];
+    final boundScript = Scripts.scriptForTextId(signTextId);
+    if (boundScript != null) {
+      ctrl.runScript(boundScript);
       return;
     }
     final sign = map.signs['$tx,$ty'];

@@ -1,0 +1,92 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gpmon/game/audio.dart';
+import 'package:gpmon/game/audio/audio_backend.dart';
+import 'package:gpmon/game/audio/audio_manifest.dart';
+import 'package:gpmon/game/battle.dart';
+import 'package:gpmon/game/controller.dart';
+import 'package:gpmon/game/data.dart';
+import 'package:gpmon/game/maps.dart';
+import 'package:gpmon/game/models.dart';
+
+class _FakeBackend implements AudioBackend {
+  @override
+  Future<void> init({required int sfxVoices}) async {}
+
+  @override
+  Future<void> preload(Iterable<String> assets) async {}
+
+  @override
+  Future<void> playBgm(String asset,
+      {String? intro, required double volume, required bool loop}) async {}
+
+  @override
+  Future<void> stopBgm() async {}
+
+  @override
+  Future<void> pauseBgm() async {}
+
+  @override
+  Future<void> resumeBgm() async {}
+
+  @override
+  Future<void> setBgmVolume(double value) async {}
+
+  @override
+  Future<void> fadeBgmTo(double value, int milliseconds) async {}
+
+  @override
+  Future<void> playSfx(int voice, String asset,
+      {required double volume, required bool loop}) async {}
+
+  @override
+  Future<void> stopSfx(int voice) async {}
+
+  @override
+  Future<void> stopAllSfx() async {}
+
+  @override
+  Future<void> playJingle(String asset, {required double volume}) async {}
+
+  @override
+  Future<void> stopJingle() async {}
+
+  @override
+  Future<void> dispose() async {}
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    await Data.loadGen1();
+    await Maps.loadGen1();
+    await AudioService.instance.init(
+      backend: _FakeBackend(),
+      manifest: const AudioManifest({}),
+      loadPrefs: false,
+    );
+  });
+
+  test('encontro estático inicia batalha e marca a flag ao vencer', () {
+    final map = Maps.get('power_plant');
+    final npc = map.npcs.firstWhere(
+      (n) => n.properties['staticSpecies'] is String,
+    );
+    final species = npc.properties['staticSpecies'] as String;
+    final level = (npc.properties['staticLevel'] as num).toInt();
+
+    final c = GameController();
+    c.state.mapId = map.id;
+    c.state.team.add(Creature.create('bulbasaur', 20));
+
+    c.interactNpc(npc);
+    expect(c.battle, isNotNull);
+    expect(c.battle!.enemyTeam.first.speciesId, species);
+    expect(c.battle!.enemyTeam.first.level, level);
+
+    c.finishBattle(BattleResult.win);
+    expect(c.state.flags, contains('static:${npc.id}'));
+    expect(c.battle, isNull);
+    c.dispose();
+  });
+}

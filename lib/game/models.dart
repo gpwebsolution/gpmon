@@ -3,7 +3,6 @@ library;
 
 import 'dart:convert';
 import 'dart:math';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
 import 'save_storage.dart';
 
@@ -60,54 +59,6 @@ class MoveSlot {
       );
 }
 
-/// Atributos que participam da Natureza na Geração 3.
-enum Stat5 { atk, def, spa, spd, spe }
-
-/// As 25 Naturezas da Geração 3: +10% em [up], -10% em [down].
-enum Nature {
-  hardy(null, null),
-  lonely(Stat5.atk, Stat5.def),
-  brave(Stat5.atk, Stat5.spe),
-  adamant(Stat5.atk, Stat5.spa),
-  naughty(Stat5.atk, Stat5.spd),
-  bold(Stat5.def, Stat5.atk),
-  docile(null, null),
-  relaxed(Stat5.def, Stat5.spe),
-  impish(Stat5.def, Stat5.spa),
-  lax(Stat5.def, Stat5.spd),
-  timid(Stat5.spe, Stat5.atk),
-  hasty(Stat5.spe, Stat5.def),
-  serious(null, null),
-  jolly(Stat5.spe, Stat5.spa),
-  naive(Stat5.spe, Stat5.spd),
-  modest(Stat5.spa, Stat5.atk),
-  mild(Stat5.spa, Stat5.def),
-  quiet(Stat5.spa, Stat5.spe),
-  bashful(null, null),
-  rash(Stat5.spa, Stat5.spd),
-  calm(Stat5.spd, Stat5.atk),
-  gentle(Stat5.spd, Stat5.def),
-  sassy(Stat5.spd, Stat5.spe),
-  careful(Stat5.spd, Stat5.spa),
-  quirky(null, null);
-
-  const Nature(this.up, this.down);
-
-  final Stat5? up;
-  final Stat5? down;
-
-  double modifier(Stat5 stat) {
-    if (up == stat) return 1.1;
-    if (down == stat) return 0.9;
-    return 1.0;
-  }
-
-  static Nature fromName(String? name) => values.firstWhere(
-        (n) => n.name == name,
-        orElse: () => Nature.hardy,
-      );
-}
-
 class Creature {
   String speciesId;
   int level;
@@ -122,9 +73,6 @@ class Creature {
   /// Apelido opcional (P4). Vazio significa usar o nome da espécie.
   String nickname;
 
-  /// Variante rara ("brilhante") com paleta alternativa e som próprio.
-  bool shiny;
-
   /// Determinant Values (0..15) — variam por indivíduo.
   ///
   /// O DV de HP é derivado dos bits menos significativos dos outros DVs na
@@ -135,18 +83,6 @@ class Creature {
   /// da criatura derrotada.
   int evHp, evAtk, evDef, evSpd, evSpecial;
 
-  /// Geração 3: Individual Values (0..31) por atributo.
-  int ivHp, ivAtk, ivDef, ivSpAtk, ivSpDef, ivSpd;
-
-  /// Geração 3: Effort Values (0..255 por atributo, 510 no total).
-  int ev3Hp, ev3Atk, ev3Def, ev3SpAtk, ev3SpDef, ev3Spd;
-
-  /// Natureza da Geração 3 (±10% em um atributo).
-  Nature nature;
-
-  /// Item segurado ('' = nenhum). Bagas são consumidas no fim do turno.
-  String heldItem;
-
   Creature({
     required this.speciesId,
     required this.level,
@@ -156,7 +92,6 @@ class Creature {
     this.status = Status.none,
     this.sleepTurns = 0,
     this.nickname = '',
-    this.shiny = false,
     this.dvHp = 8,
     this.dvAtk = 8,
     this.dvDef = 8,
@@ -167,24 +102,9 @@ class Creature {
     this.evDef = 0,
     this.evSpd = 0,
     this.evSpecial = 0,
-    this.ivHp = 15,
-    this.ivAtk = 15,
-    this.ivDef = 15,
-    this.ivSpAtk = 15,
-    this.ivSpDef = 15,
-    this.ivSpd = 15,
-    this.ev3Hp = 0,
-    this.ev3Atk = 0,
-    this.ev3Def = 0,
-    this.ev3SpAtk = 0,
-    this.ev3SpDef = 0,
-    this.ev3Spd = 0,
-    this.nature = Nature.hardy,
-    this.heldItem = '',
   });
 
-  factory Creature.create(String speciesId, int level,
-      {Random? rng, bool shiny = false}) {
+  factory Creature.create(String speciesId, int level, {Random? rng}) {
     final sp = Data.species[speciesId];
     if (sp == null) {
       throw StateError('Espécie desconhecida: $speciesId');
@@ -200,7 +120,6 @@ class Creature {
     final dvDef = dv();
     final dvSpd = dv();
     final dvSpecial = dv();
-    int iv() => r.nextInt(32);
     final c = Creature(
       speciesId: speciesId,
       level: level,
@@ -214,14 +133,6 @@ class Creature {
       dvDef: dvDef,
       dvSpd: dvSpd,
       dvSpecial: dvSpecial,
-      ivHp: iv(),
-      ivAtk: iv(),
-      ivDef: iv(),
-      ivSpAtk: iv(),
-      ivSpDef: iv(),
-      ivSpd: iv(),
-      nature: Nature.values[r.nextInt(Nature.values.length)],
-      shiny: shiny,
     );
     c.hp = c.maxHp;
     return c;
@@ -270,64 +181,6 @@ class Creature {
   int get speed => _stat(species.spd, dvSpd, evSpd);
   int get special => _stat(species.special, dvSpecial, evSpecial);
 
-  static int _iv3(int v) => v.clamp(0, 31);
-  static int _ev3(int v) => v.clamp(0, 255);
-
-  int _gen3Stat(int base, int iv, int ev, Stat5 stat) {
-    final core = ((base * 2 + _iv3(iv) + _ev3(ev) ~/ 4) * level) ~/ 100 + 5;
-    return min(999, (core * nature.modifier(stat)).floor());
-  }
-
-  /// HP da Geração 3: sem Natureza e com +10 no lugar de +5.
-  int get gen3MaxHp {
-    final core =
-        ((species.hp * 2 + _iv3(ivHp) + _ev3(ev3Hp) ~/ 4) * level) ~/ 100;
-    return min(999, core + level + 10);
-  }
-
-  int get gen3Attack => _gen3Stat(species.atk, ivAtk, ev3Atk, Stat5.atk);
-  int get gen3Defense => _gen3Stat(species.def, ivDef, ev3Def, Stat5.def);
-  int get gen3SpAtk => _gen3Stat(species.special, ivSpAtk, ev3SpAtk, Stat5.spa);
-  int get gen3SpDef => _gen3Stat(species.special, ivSpDef, ev3SpDef, Stat5.spd);
-  int get gen3Speed => _gen3Stat(species.spd, ivSpd, ev3Spd, Stat5.spe);
-
-  int get evTotal => ev3Hp + ev3Atk + ev3Def + ev3SpAtk + ev3SpDef + ev3Spd;
-
-  int _ev3For(Stat5 stat) => switch (stat) {
-        Stat5.atk => ev3Atk,
-        Stat5.def => ev3Def,
-        Stat5.spa => ev3SpAtk,
-        Stat5.spd => ev3SpDef,
-        Stat5.spe => ev3Spd,
-      };
-
-  void _setEv3(Stat5 stat, int value) {
-    switch (stat) {
-      case Stat5.atk:
-        ev3Atk = value;
-      case Stat5.def:
-        ev3Def = value;
-      case Stat5.spa:
-        ev3SpAtk = value;
-      case Stat5.spd:
-        ev3SpDef = value;
-      case Stat5.spe:
-        ev3Spd = value;
-    }
-  }
-
-  /// Concede EV da Geração 3 respeitando 255 por atributo e 510 no total.
-  int addEv3(Stat5 stat, int amount) {
-    if (amount <= 0) return 0;
-    final gain = min(
-      amount,
-      min(255 - _ev3For(stat), 510 - evTotal),
-    );
-    if (gain <= 0) return 0;
-    _setEv3(stat, _ev3For(stat) + gain);
-    return gain;
-  }
-
   bool get fainted => hp <= 0;
 
   /// Progresso (0..100) dentro do nível atual.
@@ -357,7 +210,6 @@ class Creature {
         'status': status.name,
         'sleep': sleepTurns,
         'nickname': nickname,
-        'shiny': shiny,
         'dvh': _hpDv,
         'dva': dvAtk,
         'dvd': dvDef,
@@ -368,20 +220,6 @@ class Creature {
         'evd': evDef,
         'evs': evSpd,
         'evspe': evSpecial,
-        'ivh': ivHp,
-        'iva': ivAtk,
-        'ivd': ivDef,
-        'ivspa': ivSpAtk,
-        'ivspd': ivSpDef,
-        'ivspe': ivSpd,
-        'ev3h': ev3Hp,
-        'ev3a': ev3Atk,
-        'ev3d': ev3Def,
-        'ev3spa': ev3SpAtk,
-        'ev3spd': ev3SpDef,
-        'ev3spe': ev3Spd,
-        'nat': nature.name,
-        'held': heldItem,
       };
 
   factory Creature.fromJson(Map<String, dynamic> j) => Creature(
@@ -399,7 +237,6 @@ class Creature {
         ),
         sleepTurns: _asInt(j['sleep']),
         nickname: _asString(j['nickname']),
-        shiny: j['shiny'] == true,
         dvHp: _asInt(
                 j['dvh'],
                 hpDvFrom(_asInt(j['dva'], 8), _asInt(j['dvd'], 8),
@@ -414,20 +251,6 @@ class Creature {
         evDef: _asInt(j['evd']).clamp(0, 65535),
         evSpd: _asInt(j['evs']).clamp(0, 65535),
         evSpecial: _asInt(j['evspe']).clamp(0, 65535),
-        ivHp: _asInt(j['ivh'], 15).clamp(0, 31),
-        ivAtk: _asInt(j['iva'], 15).clamp(0, 31),
-        ivDef: _asInt(j['ivd'], 15).clamp(0, 31),
-        ivSpAtk: _asInt(j['ivspa'], 15).clamp(0, 31),
-        ivSpDef: _asInt(j['ivspd'], 15).clamp(0, 31),
-        ivSpd: _asInt(j['ivspe'], 15).clamp(0, 31),
-        ev3Hp: _asInt(j['ev3h']).clamp(0, 255),
-        ev3Atk: _asInt(j['ev3a']).clamp(0, 255),
-        ev3Def: _asInt(j['ev3d']).clamp(0, 255),
-        ev3SpAtk: _asInt(j['ev3spa']).clamp(0, 255),
-        ev3SpDef: _asInt(j['ev3spd']).clamp(0, 255),
-        ev3Spd: _asInt(j['ev3spe']).clamp(0, 255),
-        nature: Nature.fromName(j['nat'] as String?),
-        heldItem: _asString(j['held']),
       );
 }
 
@@ -490,7 +313,7 @@ String playerSpriteFor(String gender) =>
     gender == 'girl' ? 'player_f' : 'player';
 
 class GameState {
-  static const currentSaveVersion = 4;
+  static const currentSaveVersion = 5;
   static const boxCount = 12;
   static const boxSize = 20;
 
@@ -800,15 +623,6 @@ class GameState {
     if (repelSteps > 0) repelSteps--;
   }
 
-  /// Equipa [itemId] em [c], devolvendo o item anterior para a bolsa.
-  bool equipHeldItem(Creature c, String itemId) {
-    if (itemCount(itemId) <= 0) return false;
-    useItem(itemId);
-    if (c.heldItem.isNotEmpty) addItem(c.heldItem, 1);
-    c.heldItem = itemId;
-    return true;
-  }
-
   void healAll() {
     for (final c in team) {
       c.heal();
@@ -903,16 +717,15 @@ class SaveService {
   static SaveStorage storage = SharedPreferencesSaveStorage();
   static const slotCount = 3;
   static const _slotPrefix = 'gpmon_save_v2_slot';
-  static const _legacyKeys = ['gpmon_save_v1', 'lumina_quest_save_v1'];
+
+  /// Versão de um save antigo descartado na última leitura (aviso para a UI).
+  static int? lastDiscardedSaveVersion;
 
   static String _slotKey(int slot) => '$_slotPrefix$slot';
 
   static Future<bool> hasSave() async {
     for (var i = 0; i < slotCount; i++) {
       if (await storage.read(_slotKey(i)) != null) return true;
-    }
-    for (final key in _legacyKeys) {
-      if (await _readLegacyRaw(key) != null) return true;
     }
     return false;
   }
@@ -946,12 +759,30 @@ class SaveService {
     );
   }
 
+  /// Remove slots cujo conteúdo principal e backup são ilegíveis ou de uma
+  /// versão antiga (≤ v4), registrando a versão descartada para aviso na UI.
+  static Future<void> purgeInvalidSlots() async {
+    for (var i = 0; i < slotCount; i++) {
+      final key = _slotKey(i);
+      try {
+        final raw = await storage.read(key);
+        if (raw == null) continue;
+        if (_decodeSafe(raw) != null) continue;
+        final backup = await storage.readBackup(key);
+        if (backup != null && _decodeSafe(backup) != null) continue;
+        await delete(i);
+      } catch (_) {}
+    }
+  }
+
   static Future<bool> save(GameState s, {int slot = 0}) async {
     if (slot < 0 || slot >= slotCount) return false;
     try {
+      final state = s.toJson();
       final envelope = jsonEncode({
         'savedAt': DateTime.now().millisecondsSinceEpoch,
-        'state': s.toJson(),
+        'checksum': _checksum(jsonEncode(state)),
+        'state': state,
       });
       await storage.write(_slotKey(slot), envelope);
       return true;
@@ -971,18 +802,6 @@ class SaveService {
       final backup = _decodeSafe(await storage.readBackup(_slotKey(slot)));
       if (backup != null) return backup;
 
-      // Migração de saves v1: só para o slot 0.
-      if (slot == 0) {
-        for (final key in _legacyKeys) {
-          final legacy = await _readLegacyRaw(key);
-          if (legacy == null) continue;
-          final migrated = _decodeState(legacy);
-          if (migrated == null) continue;
-          await save(migrated, slot: 0);
-          await _removeLegacy(key);
-          return migrated;
-        }
-      }
       return null;
     } catch (_) {
       return null;
@@ -1013,11 +832,28 @@ class SaveService {
     if (decoded is! Map) return null;
     final map = Map<String, dynamic>.from(decoded);
     final stateJson = map['state'];
-    if (stateJson is Map) {
-      return GameState.fromJson(Map<String, dynamic>.from(stateJson));
+    final state = stateJson is Map ? Map<String, dynamic>.from(stateJson) : map;
+    final checksum = map['checksum'];
+    if (stateJson is Map &&
+        checksum is num &&
+        checksum.toInt() != _checksum(jsonEncode(state))) {
+      return null;
     }
-    // Formato antigo: o JSON inteiro era o estado.
-    return GameState.fromJson(map);
+    final version = _asInt(state['saveVersion'], 1);
+    if (version < GameState.currentSaveVersion) {
+      lastDiscardedSaveVersion = version;
+      return null;
+    }
+    return GameState.fromJson(state);
+  }
+
+  static int _checksum(String text) {
+    var hash = 0x811c9dc5;
+    for (final unit in text.codeUnits) {
+      hash ^= unit;
+      hash = (hash * 0x01000193) & 0xFFFFFFFF;
+    }
+    return hash;
   }
 
   static int _savedAt(String raw) {
@@ -1028,21 +864,5 @@ class SaveService {
       }
     } catch (_) {}
     return 0;
-  }
-
-  static Future<String?> _readLegacyRaw(String key) async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      return prefs.getString(key);
-    } catch (_) {
-      return null;
-    }
-  }
-
-  static Future<void> _removeLegacy(String key) async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(key);
-    } catch (_) {}
   }
 }

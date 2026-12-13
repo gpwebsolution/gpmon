@@ -1,0 +1,9636 @@
+{
+  "meta": {
+    "source": "pokeazul-ptbr",
+    "formatVersion": 1,
+    "trainerDialogue": 322,
+    "dexText": 151,
+    "moveNames": 165,
+    "trainerClassNames": 47
+  },
+  "trainerDialogue": [
+    {
+      "event": "EVENT_BEAT_AGATHAS_ROOM_TRAINER_0",
+      "before": [
+        [
+          "Eu sou AGATHA, da",
+          "ELITE DOS QUATRO!"
+        ],
+        [
+          "O CARVALHO tem",
+          "muito interesse",
+          "em você, garoto!"
+        ],
+        [
+          "Aquele velho babão",
+          "já foi forte e",
+          "bonito um dia!",
+          "Mas isso foi",
+          "décadas atrás!"
+        ],
+        [
+          "Agora ele só quer",
+          "saber dessa tal",
+          "Pokédex dele!",
+          "Ele está errado!",
+          "Os Pokémon foram",
+          "feitos para usar",
+          "em batalhas, não",
+          "em estudos!"
+        ],
+        [
+          "<PLAYER>! Eu vou",
+          "te mostrar como",
+          "um treinador de",
+          "verdade luta!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh ho!",
+          "Você tem algo",
+          "especial, garoto!"
+        ]
+      ],
+      "after": [
+        [
+          "Você venceu! Agora",
+          "vejo o que aquele",
+          "velho babão viu",
+          "em você!"
+        ],
+        [
+          "Não tenho mais",
+          "nada a dizer! Vá",
+          "em frente agora,",
+          "garoto!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ARTICUNO",
+      "before": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "end": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "after": [
+        [
+          "Gyaoo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_BRUNOS_ROOM_TRAINER_0",
+      "before": [
+        [
+          "Eu sou BRUNO, da",
+          "ELITE DOS QUATRO!"
+        ],
+        [
+          "Através de rigoro-",
+          "sos treinamentos,",
+          "pessoas e Pokémon",
+          "podem ficar mais",
+          "fortes!"
+        ],
+        [
+          "Eu treinei levan-",
+          "tamento de peso",
+          "com meus Pokémon!"
+        ],
+        [
+          "<PLAYER>!"
+        ],
+        [
+          "Nós vamos triturar",
+          "vocês com nosso",
+          "poder superior!"
+        ],
+        [
+          "Hoo hah!"
+        ]
+      ],
+      "end": [
+        [
+          "Por quê?",
+          "Como eu perdi?"
+        ]
+      ],
+      "after": [
+        [
+          "Minha parte está",
+          "feita! Agora vá",
+          "encarar seu pró-",
+          "ximo desafio!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_0",
+      "before": [
+        [
+          "Ei!"
+        ],
+        [
+          "Você não pode",
+          "entrar aqui!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "é muito bruto!"
+        ]
+      ],
+      "after": [
+        [
+          "Buááá!",
+          "Espero que ERIKA",
+          "trucide você!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_1",
+      "before": [
+        [
+          "Eu estava ficando",
+          "entediada."
+        ]
+      ],
+      "end": [
+        [
+          "Minha",
+          "maquiagem!"
+        ]
+      ],
+      "after": [
+        [
+          "Pokémon tipo-Grama",
+          "são fortes contra",
+          "os tipo-água!"
+        ],
+        [
+          "Eles também têm",
+          "vantagem contra",
+          "os Pokémon de",
+          "pedra e terra!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_2",
+      "before": [
+        [
+          "Você é mais um",
+          "bisbilhoteiro?"
+        ]
+      ],
+      "end": [
+        [
+          "Estou",
+          "em choque!"
+        ]
+      ],
+      "after": [
+        [
+          "Ah, não estava",
+          "espiando? É que",
+          "recebemos muitos",
+          "curiosos aqui."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_3",
+      "before": [
+        [
+          "Olhe só o meu",
+          "Pokémon planta!"
+        ],
+        [
+          "São tão fáceis",
+          "de criar!"
+        ]
+      ],
+      "end": [
+        [
+          "Não!"
+        ]
+      ],
+      "after": [
+        [
+          "Nós usamos apenas",
+          "Pokémon do tipo",
+          "Planta em nosso",
+          "GINÁSIO!"
+        ],
+        [
+          "Também usamos eles",
+          "para fazer alguns",
+          "arranjos florais!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_4",
+      "before": [
+        [
+          "Não traga nenhum",
+          "Pokémon inseto ou",
+          "de fogo aqui!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "Você!"
+        ]
+      ],
+      "after": [
+        [
+          "A nossa LÍDER,",
+          "ERIKA, pode ser",
+          "quieta, mas ela é",
+          "muito talentosa!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_5",
+      "before": [
+        [
+          "Muito prazer!",
+          "Treinar Pokémon é",
+          "meu passa-tempo."
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "Esplendido!"
+        ]
+      ],
+      "after": [
+        [
+          "Tenho um encontro",
+          "em breve. Preciso",
+          "aprender a ser",
+          "educada."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_6",
+      "before": [
+        [
+          "Bem-vindo ao GINÁ-",
+          "SIO DE CÉLADON!"
+        ],
+        [
+          "Melhor você não",
+          "subestinar o",
+          "poder feminino!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "Fui derrotada!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu não usei meu",
+          "melhor Pokémon!"
+        ],
+        [
+          "Espera só da",
+          "próxima vez!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CERULEAN_GYM_TRAINER_0",
+      "before": [
+        [
+          "Sou mais que sufi-",
+          "ciente pra você!"
+        ],
+        [
+          "MISTY pode",
+          "esperar!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "me surpreendeu!"
+        ]
+      ],
+      "after": [
+        [
+          "Precisa enfrentar",
+          "outros treinado-",
+          "res para saber",
+          "o quão bom você",
+          "realmente é."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CERULEAN_GYM_TRAINER_1",
+      "before": [
+        [
+          "Tibum!"
+        ],
+        [
+          "Serei o primeiro!",
+          "Vamos começar!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "pode ser!"
+        ]
+      ],
+      "after": [
+        [
+          "MISTY continuará a",
+          "se aperfeiçoar!"
+        ],
+        [
+          "Ela não perderá",
+          "pra alguém assim",
+          "como você!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_0",
+      "before": [
+        [
+          "Hoargh! Tire os",
+          "seus sapatos!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "desisto!"
+        ]
+      ],
+      "after": [
+        [
+          "Espere só até você",
+          "ver nosso Mestre!"
+        ],
+        [
+          "Eu sou peixe pe-",
+          "queno perto dele!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_1",
+      "before": [
+        [
+          "Ouvi dizer que vo-",
+          "cê é bom! Mostre!"
+        ]
+      ],
+      "end": [
+        [
+          "Juiz!",
+          "1 ponto!"
+        ]
+      ],
+      "after": [
+        [
+          "Nosso Mestre é um",
+          "lutador profis-",
+          "sional!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_2",
+      "before": [
+        [
+          "Nada difícil",
+          "me assusta!"
+        ],
+        [
+          "Eu quebro pedras",
+          "como treinamento!"
+        ]
+      ],
+      "end": [
+        [
+          "Auu!",
+          "Machuquei a mão!"
+        ]
+      ],
+      "after": [
+        [
+          "A única coisa que",
+          "nos assusta são",
+          "poderes psíquicos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_3",
+      "before": [
+        [
+          "Uhah!"
+        ],
+        [
+          "Você está invadin-",
+          "do nosso DOJO DE",
+          "LUTAS!"
+        ]
+      ],
+      "end": [
+        [
+          "Urgh!",
+          "Eu deisto!"
+        ]
+      ],
+      "after": [
+        [
+          "Os melhores luta-",
+          "dores do mundo",
+          "treinam aqui."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_0",
+      "before": [
+        [
+          "Força não é a",
+          "chave do sucesso",
+          "Pokémon!"
+        ],
+        [
+          "É a estratégia!"
+        ],
+        [
+          "Eu vou te mostrar",
+          "como a estratégia",
+          "pode derrotar a",
+          "força bruta!"
+        ]
+      ],
+      "end": [
+        [
+          "Quê?",
+          "Extraordinário!"
+        ]
+      ],
+      "after": [
+        [
+          "Então, você mistu-",
+          "ra força bruta e",
+          "cérebro?",
+          "Boa estratégia!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_1",
+      "before": [
+        [
+          "Eu queria virar",
+          "um ninja, então",
+          "me juntei a esse",
+          "GINÁSIO!"
+        ]
+      ],
+      "end": [
+        [
+          "Já",
+          "chega pra mim!"
+        ]
+      ],
+      "after": [
+        [
+          "Vou continuar meu",
+          "treinamento com",
+          "KOGA, meu mestre",
+          "ninja!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_2",
+      "before": [
+        [
+          "Vamos ver se você",
+          "derrota minhas",
+          "técnicas secretas!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "me enganou!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu gosto das téc-",
+          "nicas de sono e",
+          "veneno, pois elas",
+          "duram até depois",
+          "da batalha!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_3",
+      "before": [
+        [
+          "Pare aí mesmo!"
+        ],
+        [
+          "Nossa paredes",
+          "invisíveis estão",
+          "te frustrando?"
+        ]
+      ],
+      "end": [
+        [
+          "Uou!",
+          "Você é bom!"
+        ]
+      ],
+      "after": [
+        [
+          "Você me impres-",
+          "sionou! Aqui vai",
+          "uma dica!"
+        ],
+        [
+          "Olhe bem de perto",
+          "para ver as fa-",
+          "lhas da parede",
+          "invisível!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_4",
+      "before": [
+        [
+          "Eu também estudo",
+          "os métodos ninja",
+          "do mestre KOGA!"
+        ],
+        [
+          "Os ninjas têm uma",
+          "longa história",
+          "usando animais!"
+        ]
+      ],
+      "end": [
+        [
+          "Au!"
+        ]
+      ],
+      "after": [
+        [
+          "Ainda tenho muito",
+          "o que aprender!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_5",
+      "before": [
+        [
+          "Mestre KOGA veio",
+          "de uma longa li-",
+          "nhagem de ninjas!"
+        ],
+        [
+          "E você, é descen-",
+          "dente do que?"
+        ]
+      ],
+      "end": [
+        [
+          "Der-",
+          "rubei as bolas!"
+        ]
+      ],
+      "after": [
+        [
+          "Onde há luz,",
+          "haverá sombras!"
+        ],
+        [
+          "Luz e sombra!",
+          "Qual você esco-",
+          "lhe?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_LANCES_ROOM_TRAINER_0",
+      "before": [
+        [
+          "Ah! Eu ouvi",
+          "muito sobre",
+          "você, <PLAYER>!"
+        ],
+        [
+          "Eu lidero a ELITE",
+          "DOS QUATRO! Você",
+          "pode me chamar de",
+          "LANCE, o treina-",
+          "dor de dragões!"
+        ],
+        [
+          "Você sabe que os",
+          "dragões são",
+          "Pokémon míticos!"
+        ],
+        [
+          "São difíceis de",
+          "capturar e criar,",
+          "mas seus poderes",
+          "são superiores!"
+        ],
+        [
+          "São virtualmente",
+          "indestrutíveis!"
+        ],
+        [
+          "Bem, já está pron-",
+          "to para perder?"
+        ],
+        [
+          "Seu desafio á LIGA",
+          "Pokémon termina",
+          "comigo, <PLAYER>!"
+        ]
+      ],
+      "end": [
+        [
+          "É isso!"
+        ],
+        [
+          "Eu odeio ter que",
+          "admitir, mas você",
+          "realmente é um",
+          "mestre Pokémon!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu ainda não con-",
+          "sigo acreditar",
+          "que meus dragões",
+          "perderam para",
+          "você, <PLAYER>!"
+        ],
+        [
+          "Você é o campeão",
+          "da LIGA Pokémon!"
+        ],
+        [
+          "...Ou, teria sido,",
+          "mas você ainda",
+          "terá que enfren-",
+          "tar mais um desa-",
+          "fio pela frente."
+        ],
+        [
+          "Você terá que",
+          "encarar outro",
+          "treinador!",
+          "Seu nome é..."
+        ],
+        [
+          "<RIVAL>!",
+          "Ele derrotou a",
+          "ELITE DOS QUATRO",
+          "antes de você!"
+        ],
+        [
+          "Ele é o verdadeiro",
+          "campeão atual da",
+          "LIGA Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_LORELEIS_ROOM_TRAINER_0",
+      "before": [
+        [
+          "Bem-vindo á",
+          "LIGA Pokémon!"
+        ],
+        [
+          "Eu sou LORELEI, da",
+          "ELITE DOS QUATRO!"
+        ],
+        [
+          "Ninguém pode me",
+          "superar quando o",
+          "assunto são os",
+          "Pokémon gelados!"
+        ],
+        [
+          "Golpes congelantes",
+          "são poderosos!"
+        ],
+        [
+          "Seus Pokémon vão",
+          "ficar a minha",
+          "mercê quando eles",
+          "estiverem todos",
+          "congelados!"
+        ],
+        [
+          "Hahaha!",
+          "Você está pronto?"
+        ]
+      ],
+      "end": [
+        [
+          "Como",
+          "se atreve!"
+        ]
+      ],
+      "after": [
+        [
+          "Você é melhor do",
+          "que eu pensei!",
+          "Vá em frente!"
+        ],
+        [
+          "Você sentiu apenas",
+          "um gostinho do",
+          "poder da LIGA",
+          "Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_1_TRAINER_0",
+      "before": [
+        [
+          "Quem é você? Não",
+          "deveria ter mais",
+          "ninguém aqui."
+        ]
+      ],
+      "end": [
+        [
+          "Ai!"
+        ]
+      ],
+      "after": [
+        [
+          "Uma chave? Eu não",
+          "faço ideia do que",
+          "está falando."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_2_TRAINER_0",
+      "before": [
+        [
+          "Não consigo sair!",
+          "Essa casa velha é",
+          "um labirinto!"
+        ]
+      ],
+      "end": [
+        [
+          "Ah não!",
+          "Meu saco de",
+          "pilhagem rasgou."
+        ]
+      ],
+      "after": [
+        [
+          "Os botões abrem e",
+          "fecham portas de",
+          "maneira alternada!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_3_TRAINER_0",
+      "before": [
+        [
+          "Esse lugar é,",
+          "tipo, enorme!"
+        ]
+      ],
+      "end": [
+        [
+          "Aiaa!"
+        ]
+      ],
+      "after": [
+        [
+          "Onde será que meu",
+          "parceiro se meteu?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_3_TRAINER_1",
+      "before": [
+        [
+          "Meu mentor já",
+          "morou aqui."
+        ]
+      ],
+      "end": [
+        [
+          "Ufa!",
+          "Avassalador!"
+        ]
+      ],
+      "after": [
+        [
+          "Então, está perdi-",
+          "do? Tente pular",
+          "e descer por ali!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_4_TRAINER_0",
+      "before": [
+        [
+          "Oh-oh. Onde eu",
+          "estou agora?"
+        ]
+      ],
+      "end": [
+        [
+          "Auuu!"
+        ]
+      ],
+      "after": [
+        [
+          "Você pode achar",
+          "algumas coisas",
+          "pelo chão daqui."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_4_TRAINER_1",
+      "before": [
+        [
+          "Esse lugar é",
+          "ideal para um",
+          "laboratório."
+        ]
+      ],
+      "end": [
+        [
+          "O que",
+          "foi isso?"
+        ]
+      ],
+      "after": [
+        [
+          "Eu gosto daqui!",
+          "É útil para meus",
+          "estudos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MEWTWO",
+      "before": [
+        [
+          "Mew!"
+        ]
+      ],
+      "end": [
+        [
+          "Mew!"
+        ]
+      ],
+      "after": [
+        [
+          "Mew!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MOLTRES",
+      "before": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "end": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "after": [
+        [
+          "Gyaoo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_0",
+      "before": [
+        [
+          "UAU! Você me sur-",
+          "preendeu! Ah, mas",
+          "é só uma criança!"
+        ]
+      ],
+      "end": [
+        [
+          "Uau!",
+          "Surpreso de novo!"
+        ]
+      ],
+      "after": [
+        [
+          "Crianças como você",
+          "não deveriam",
+          "estar por aqui!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_1",
+      "before": [
+        [
+          "Você  veio para",
+          "explorar também?"
+        ]
+      ],
+      "end": [
+        [
+          "Perder",
+          "é chato!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu vim até aqui",
+          "para me exibir",
+          "para as meninas."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_2",
+      "before": [
+        [
+          "Uau! Aqui dentro",
+          "é bem maior do",
+          "que eu imaginava!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "Eu perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Como faz pra",
+          "sair daqui?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_3",
+      "before": [
+        [
+          "Quê?! Não fique se",
+          "esgueirando!"
+        ]
+      ],
+      "end": [
+        [
+          "Meu",
+          "Pokémon perdeu!"
+        ]
+      ],
+      "after": [
+        [
+          "Preciso encontrar",
+          "um Pokémon que",
+          "seja mais forte."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_4",
+      "before": [
+        [
+          "O que foi? Estou",
+          "esperando meus",
+          "amigos virem ao",
+          "ao meu encontro."
+        ]
+      ],
+      "end": [
+        [
+          "Eu perdi?"
+        ]
+      ],
+      "after": [
+        [
+          "Ouvi que tem algum",
+          "tipo de fóssil",
+          "raro por aqui."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_5",
+      "before": [
+        [
+          "Pessoas suspeitas",
+          "estão na caverna.",
+          "Estão com você?"
+        ]
+      ],
+      "end": [
+        [
+          "",
+          "Você me pegou!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu os vi! Tenho",
+          "certeza que são",
+          "da EQUIPE ROCKET!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_6",
+      "before": [
+        [
+          "Siga por essa",
+          "caverna para",
+          "chegar na CIDADE",
+          "CERÚLEO!"
+        ]
+      ],
+      "end": [
+        [
+          "",
+          "Eu perdi."
+        ]
+      ],
+      "after": [
+        [
+          "ZUBATs são chatos!",
+          "Mas, podem ser",
+          "úteis se você",
+          "capturar um."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_3_TRAINER_0",
+      "before": [
+        [
+          "A EQUIPE ROCKET",
+          "vai encontrar os",
+          "fósseis, revivê-",
+          "los e vendê-los!"
+        ]
+      ],
+      "end": [
+        [
+          "Argh!",
+          "Agora eu fiquei",
+          "nervoso!"
+        ]
+      ],
+      "after": [
+        [
+          "Você me irritou!",
+          "A EQUIPE ROCKET",
+          "vai te colocar na",
+          "lista negra!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_3_TRAINER_1",
+      "before": [
+        [
+          "Nós, da EQUIPE",
+          "ROCKET, somos",
+          "mafiosos Pokémon!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "estraguei tudo!"
+        ]
+      ],
+      "after": [
+        [
+          "Se deu mal! Meus",
+          "companheiros não",
+          "vão deixar isso",
+          "passar batido!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_3_TRAINER_2",
+      "before": [
+        [
+          "Temos negócios",
+          "nessas bandas.",
+          "Vaza, pivete!"
+        ]
+      ],
+      "end": [
+        [
+          "Então,",
+          "você é bom."
+        ]
+      ],
+      "after": [
+        [
+          "Se você achar um",
+          "fóssil, dê ele",
+          "pra mim e vaza!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_3_TRAINER_3",
+      "before": [
+        [
+          "Crianças deveriam",
+          "deixar os adultos",
+          "em paz!"
+        ]
+      ],
+      "end": [
+        [
+          "Mas",
+          "que ódio!"
+        ]
+      ],
+      "after": [
+        [
+          "Pokémon viveram",
+          "aqui muito antes",
+          "das pessoas",
+          "chegarem aqui."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_PEWTER_GYM_TRAINER_0",
+      "before": [
+        [
+          "Pare aí mesmo,",
+          "pivete!"
+        ],
+        [
+          "Você ainda está",
+          "anos-luz de",
+          "enfrentar BROCK!"
+        ]
+      ],
+      "end": [
+        [
+          "Droga!"
+        ],
+        [
+          "Anos-luz não é",
+          "tempo! É usado",
+          "para distância!"
+        ]
+      ],
+      "after": [
+        [
+          "Você é bom, mas",
+          "não tão bom",
+          "quanto BROCK!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_3_TRAINER_0",
+      "before": [
+        [
+          "Urrg...Awaa...",
+          "Huhu...graa.."
+        ]
+      ],
+      "end": [
+        [
+          "Ufa!",
+          "Estou salvo!"
+        ]
+      ],
+      "after": [
+        [
+          "Os FANTASMAs podem",
+          "ser identificados",
+          "com o SILFOSCÓPIO."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_3_TRAINER_1",
+      "before": [
+        [
+          "Kekeke....",
+          "Kwaaah!"
+        ]
+      ],
+      "end": [
+        [
+          "Hã?",
+          "O que eu fiz?"
+        ]
+      ],
+      "after": [
+        [
+          "Me perdoe! Eu",
+          "estava possuído!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_3_TRAINER_2",
+      "before": [
+        [
+          "Vá embora!",
+          "Espírito maligno!"
+        ]
+      ],
+      "end": [
+        [
+          "Ufa! O",
+          "espírito se foi!"
+        ]
+      ],
+      "after": [
+        [
+          "Meus amigos também",
+          "foram possuídos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_4_TRAINER_0",
+      "before": [
+        [
+          "FANTASMA! Não!",
+          "Kwaaah!"
+        ]
+      ],
+      "end": [
+        [
+          "Onde",
+          "está o FANTASMA?"
+        ]
+      ],
+      "after": [
+        [
+          "Eu devia estar",
+          "sonhando..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_4_TRAINER_1",
+      "before": [
+        [
+          "Seja amaldiçoado",
+          "comigo! Kwaaah!"
+        ]
+      ],
+      "end": [
+        [
+          "Que!"
+        ]
+      ],
+      "after": [
+        [
+          "Nós não consegui-",
+          "mos desvendar a",
+          "identidade desses",
+          "FANTASMAs."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_4_TRAINER_2",
+      "before": [
+        [
+          "Huhuhu...",
+          "Não me derrotará!"
+        ]
+      ],
+      "end": [
+        [
+          "Hã?",
+          "Quem? O quê?"
+        ]
+      ],
+      "after": [
+        [
+          "Que as almas dos",
+          "Pokémon que já se",
+          "foram, descansem",
+          "em paz..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_5_TRAINER_0",
+      "before": [
+        [
+          "Me...dê...",
+          "sua...alma..."
+        ]
+      ],
+      "end": [
+        [
+          "Ufa!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu estava",
+          "possuído!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_5_TRAINER_1",
+      "before": [
+        [
+          "Você...deve...",
+          "vir...conosco..."
+        ]
+      ],
+      "end": [
+        [
+          "Mas",
+          "que pesadelo!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu estava mesmo",
+          "possuído!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_5_TRAINER_2",
+      "before": [
+        [
+          "Zumbis!"
+        ]
+      ],
+      "end": [
+        [
+          "Hã?"
+        ]
+      ],
+      "after": [
+        [
+          "Eu recuperei",
+          "meus sentidos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_5_TRAINER_3",
+      "before": [
+        [
+          "Blargh...",
+          "Argh...."
+        ]
+      ],
+      "end": [
+        [
+          "Ufa!"
+        ]
+      ],
+      "after": [
+        [
+          "Apesar do meu",
+          "treinamento, fui",
+          "dominado pelos",
+          "espíritos do mal."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_6_TRAINER_0",
+      "before": [
+        [
+          "Me...dê...",
+          "sangue..."
+        ]
+      ],
+      "end": [
+        [
+          "Arghh!"
+        ]
+      ],
+      "after": [
+        [
+          "Me sinto anêmico",
+          "e fraco..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_6_TRAINER_1",
+      "before": [
+        [
+          "Argh... Eca!"
+        ]
+      ],
+      "end": [
+        [
+          "Algo",
+          "caiu em mim!"
+        ]
+      ],
+      "after": [
+        [
+          "Não caiu nada!",
+          "Era um espírito",
+          "malígno!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_6_TRAINER_2",
+      "before": [
+        [
+          "He..he...he...",
+          "he..he...he!!"
+        ]
+      ],
+      "end": [
+        [
+          "Ahhh!"
+        ]
+      ],
+      "after": [
+        [
+          "O que aconteceu",
+          "aqui?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_7_TRAINER_0",
+      "before": [
+        [
+          "O que você quer?",
+          "Por que está aqui?"
+        ]
+      ],
+      "end": [
+        [
+          "Desisto!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu não vou me",
+          "esquecer disso!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_7_TRAINER_1",
+      "before": [
+        [
+          "Esse velhote veio",
+          "reclamar que nós",
+          "estamos ferindo",
+          "Pokémon inúteis!"
+        ],
+        [
+          "Estamos resolvendo",
+          "isso como adultos!"
+        ]
+      ],
+      "end": [
+        [
+          "Por favor!",
+          "Chega!"
+        ]
+      ],
+      "after": [
+        [
+          "Pokémon são bons",
+          "apenas pra fazer",
+          "dinheiro!"
+        ],
+        [
+          "Fique fora dos",
+          "nossos negócios!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_7_TRAINER_2",
+      "before": [
+        [
+          "Não está ajudando",
+          "ninguém, moleque!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "se meta conosco,",
+          "a EQUIPE ROCKET!"
+        ]
+      ],
+      "after": [
+        [
+          "Você não vai",
+          "escapar dessa!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_0",
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_1",
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_2",
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_3",
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_4",
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_5",
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_6",
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_7",
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_0",
+      "before": [
+        [
+          "Quem é você? Como",
+          "chegou até aqui?"
+        ]
+      ],
+      "end": [
+        [
+          "Ahh!",
+          "Fui derrotado!"
+        ]
+      ],
+      "after": [
+        [
+          "Ousa insultar a",
+          "EQUIPE ROCKET?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_1",
+      "before": [
+        [
+          "Você se meteu com",
+          "o nosso esquema?"
+        ]
+      ],
+      "end": [
+        [
+          "Tostado!"
+        ]
+      ],
+      "after": [
+        [
+          "Dessa vez você",
+          "não vai escapar,",
+          "pivete!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_2",
+      "before": [
+        [
+          "Alerta de Intruso!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "não consigo!"
+        ]
+      ],
+      "after": [
+        [
+          "SILFOSCÓPIO?",
+          "Eu não sei onde",
+          "isso está!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_3",
+      "before": [
+        [
+          "Por que você veio",
+          "aqui?"
+        ]
+      ],
+      "end": [
+        [
+          "Isso não",
+          "será suficiente!"
+        ]
+      ],
+      "after": [
+        [
+          "Tá bem, vou falar!",
+          "Pegue o elevador",
+          "se quiser chegar",
+          "até o meu CHEFE!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_4",
+      "before": [
+        [
+          "Está perdido, seu",
+          "pequeno rato?"
+        ]
+      ],
+      "end": [
+        [
+          "Como...?"
+        ]
+      ],
+      "after": [
+        [
+          "Eita, nossa luta",
+          "abriu a porta!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_2_TRAINER_0",
+      "before": [
+        [
+          "O CHEFE disse que",
+          "podemos ver os",
+          "fantasmas com",
+          "o SILFOSCÓPIO!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "desisto!"
+        ]
+      ],
+      "after": [
+        [
+          "O QG da EQUIPE",
+          "ROCKET possui",
+          "4 pisos. Você",
+          "consegue chegar",
+          "até o CHEFE?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_3_TRAINER_0",
+      "before": [
+        [
+          "Pare de se meter",
+          "nos assuntos da",
+          "EQUIPE ROCKET!"
+        ]
+      ],
+      "end": [
+        [
+          "Ahh!",
+          "Perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "SILFOSCÓPIO?",
+          "A máquina que o",
+          "CHEFE roubou...",
+          "Está por aqui",
+          "em algum lugar."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_3_TRAINER_1",
+      "before": [
+        [
+          "Recebemos um aviso",
+          "de cima, que você",
+          "estava a caminho!"
+        ]
+      ],
+      "end": [
+        [
+          "Quê?",
+          "Eu perdi? Não!"
+        ]
+      ],
+      "after": [
+        [
+          "Vá em frente!",
+          "Mas, você precisa",
+          "da CHAVE para",
+          "usar o elevador!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_0",
+      "before": [
+        [
+          "Eu te conheço!",
+          "Você que arruinou",
+          "nossos planos na",
+          "MONTANHA DA LUA!"
+        ]
+      ],
+      "end": [
+        [
+          "Perdi",
+          "de novo!"
+        ]
+      ],
+      "after": [
+        [
+          "Você tem alguma",
+          "coisa contra a",
+          "EQUIPE ROCKET?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_1",
+      "before": [
+        [
+          "Como você não",
+          "consegue ver a",
+          "beleza na maldade?"
+        ]
+      ],
+      "end": [
+        [
+          "Aiaia!"
+        ]
+      ],
+      "after": [
+        [
+          "CHEFE! Me perdoe,",
+          "eu falhei!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_2",
+      "before": [
+        [
+          "O elevador não",
+          "funciona? Hmm...",
+          "Com quem será que",
+          "está a CHAVE?"
+        ]
+      ],
+      "end": [
+        [
+          "Não!"
+        ]
+      ],
+      "after": [
+        [
+          "Ah não! Eu deixei",
+          "a CHAVE cair!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_0",
+      "before": [
+        [
+          "Esse túnel vai",
+          "longe, menino!"
+        ]
+      ],
+      "end": [
+        [
+          "Ugh!",
+          "Você venceu!"
+        ]
+      ],
+      "after": [
+        [
+          "Cuidado com ONIX!",
+          "Ele pode te dar",
+          "um belo apertão!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_1",
+      "before": [
+        [
+          "Hmm. Acho que eu",
+          "me perdi aqui..."
+        ]
+      ],
+      "end": [
+        [
+          "Ei!",
+          "Calma aí! Onde é",
+          "que eu estou?",
+          "Onde é a saída?"
+        ]
+      ],
+      "after": [
+        [
+          "Aquele Pokémon",
+          "dorminhoco da",
+          "ROTA 12 me forçou",
+          "a vir por aqui."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_2",
+      "before": [
+        [
+          "Forasteiros como",
+          "você precisam me",
+          "mostrar respeito!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "desisto!"
+        ]
+      ],
+      "after": [
+        [
+          "Você é talentoso",
+          "o bastante para",
+          "usar essa trilha."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_3",
+      "before": [
+        [
+          "É melhor se prepa-",
+          "rar! Que agora...",
+          "É HORA DO DUELO!"
+        ]
+      ],
+      "end": [
+        [
+          "Minha",
+          "armadilha falhou."
+        ]
+      ],
+      "after": [
+        [
+          "Fazer o que, acho",
+          "que vou pegar um",
+          "ZUBAT no caminho."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_4",
+      "before": [
+        [
+          "Eca! Não tente",
+          "nenhuma gracinha",
+          "no escurinho!"
+        ]
+      ],
+      "end": [
+        [
+          "Estava",
+          "muito escuro!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu vi um MACHOP",
+          "nesse túnel!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_5",
+      "before": [
+        [
+          "Vim tão longe",
+          "atrás de Pokémon!"
+        ]
+      ],
+      "end": [
+        [
+          "Fiquei",
+          "sem Pokémon!"
+        ]
+      ],
+      "after": [
+        [
+          "Você parecia fofo",
+          "e inofensivo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_6",
+      "before": [
+        [
+          "Você tem Pokémon!",
+          "Vamos batalhar!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "lutou pra valer!"
+        ]
+      ],
+      "after": [
+        [
+          "Ufa! Estou toda",
+          "suada agora!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_0",
+      "before": [
+        [
+          "Trilheiros deixam",
+          "galhos para",
+          "marcar o caminho."
+        ]
+      ],
+      "end": [
+        [
+          "Ahhh!",
+          "Dei meu melhor!"
+        ]
+      ],
+      "after": [
+        [
+          "Quero ir pra",
+          "casa!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_1",
+      "before": [
+        [
+          "Hahaha! Acha que",
+          "vencerá meu poder?"
+        ]
+      ],
+      "end": [
+        [
+          "Opa!",
+          "Fiquei sem força!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu foco em poder",
+          "porque odeio",
+          "ficar pensando!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_2",
+      "before": [
+        [
+          "Você tem uma",
+          "Pokédex?",
+          "Quero uma também!"
+        ]
+      ],
+      "end": [
+        [
+          "",
+          "Droga! Fiquei",
+          "com inveja!"
+        ]
+      ],
+      "after": [
+        [
+          "Quando você",
+          "completar a sua",
+          "Pokédex, posso",
+          "ficar com ela?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_3",
+      "before": [
+        [
+          "Já ouviu falar",
+          "sobre cosplayers?"
+        ]
+      ],
+      "end": [
+        [
+          "Bem,",
+          "então é isso."
+        ]
+      ],
+      "after": [
+        [
+          "Cosplayers se",
+          "vestem de Pokémon",
+          "por diversão."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_4",
+      "before": [
+        [
+          "Minhas técnicas",
+          "Pokémon vão te",
+          "fazer chorar!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "Desisto! A sua",
+          "técnica é melhor!"
+        ]
+      ],
+      "after": [
+        [
+          "Nas montanhas, é",
+          "comum encontrar ",
+          "Pokémon do tipo",
+          "pedra."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_5",
+      "before": [
+        [
+          "Eu não venho muito",
+          "por aqui, mas vou",
+          "lutar com você."
+        ]
+      ],
+      "end": [
+        [
+          "Ah!",
+          "Eu perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu só gosto dos",
+          "Pokémon pequenos,",
+          "os grandões são",
+          "assustadores!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_6",
+      "before": [
+        [
+          "Me acerte com seu",
+          "melhor golpe!"
+        ]
+      ],
+      "end": [
+        [
+          "Voei",
+          "longe!"
+        ]
+      ],
+      "after": [
+        [
+          "Vou treinar mais",
+          "meus Pokémon só",
+          "para derrotarem",
+          "os seus, pivete!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_7",
+      "before": [
+        [
+          "Quando estou em",
+          "casa, eu gosto de",
+          "desenhar Pokémon."
+        ]
+      ],
+      "end": [
+        [
+          "Puff!",
+          "Estou exausto!"
+        ]
+      ],
+      "after": [
+        [
+          "Sou um artista,",
+          "não um guerreiro."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_0",
+      "before": [
+        [
+          "Uau, você também é",
+          "um Pokémaníaco?",
+          "Quer ver minha",
+          "coleção?"
+        ]
+      ],
+      "end": [
+        [
+          "Humh.",
+          "Não fiquei bravo!"
+        ]
+      ],
+      "after": [
+        [
+          "Tenho mais Pokémon",
+          "raros em casa!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_1",
+      "before": [
+        [
+          "Ha-hahah-ah-ha!"
+        ]
+      ],
+      "end": [
+        [
+          "Ha-h!",
+          "Não estou rindo!",
+          "Ha-héh gripe!",
+          "Haha-ha-tchiimmm!"
+        ]
+      ],
+      "after": [
+        [
+          "Haha-ha-tchim!",
+          "Ha-tchim!",
+          "Snif! Snif!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_2",
+      "before": [
+        [
+          "Oi menino, quer",
+          "ver meus Pokémon?"
+        ]
+      ],
+      "end": [
+        [
+          "Não!",
+          "Meus Pokémon!"
+        ]
+      ],
+      "after": [
+        [
+          "Não gosto de você,",
+          "você me derrotou!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_3",
+      "before": [
+        [
+          "Já fui no GINÁSIO",
+          "Pokémon algumas",
+          "vezes. Mas, eu",
+          "perdi em todas."
+        ]
+      ],
+      "end": [
+        [
+          "Ahh!",
+          "Perdi de novo!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu percebi alguns",
+          "Pokémaníacos",
+          "andando por aí."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_4",
+      "before": [
+        [
+          "Ah!"
+        ],
+        [
+          "O ar dessa monta-",
+          "nha é delicioso!"
+        ]
+      ],
+      "end": [
+        [
+          "Isso",
+          "foi relaxante!"
+        ]
+      ],
+      "after": [
+        [
+          "Estou cheio de ar",
+          "da montanha!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_5",
+      "before": [
+        [
+          "Já estou cansada",
+          "com toda essa",
+          "caminhada pelas",
+          "montanhas."
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "sirvo pra isso!"
+        ]
+      ],
+      "after": [
+        [
+          "Os Pokémon aqui",
+          "são feiosos!",
+          "Poderia ter um",
+          "rosinha e estam-",
+          "pado com flores!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_0",
+      "before": [
+        [
+          "Ganhar, perder",
+          "ou empatar!"
+        ]
+      ],
+      "end": [
+        [
+          "Tá, tá!",
+          "Não saiu como eu",
+          "tinha planejado!"
+        ]
+      ],
+      "after": [
+        [
+          "Pokémon é viver!",
+          "E para viver",
+          "preciso apostar!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_1",
+      "before": [
+        [
+          "Competição! Não",
+          "posso ficar sem!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "tinha uma chance!"
+        ]
+      ],
+      "after": [
+        [
+          "Não dá pra ser",
+          "covarde aqui no",
+          "mundo Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_2",
+      "before": [
+        [
+          "Vamos nessa, mas",
+          "sem trapaças!"
+        ]
+      ],
+      "end": [
+        [
+          "Hãh?",
+          "Não tá certo!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu dei meu melhor!",
+          "Não me arrependo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_3",
+      "before": [
+        [
+          "Cuidado!",
+          "Estou instalando",
+          "alguns cabos!"
+        ]
+      ],
+      "end": [
+        [
+          "Isso",
+          "foi eletrizante!"
+        ]
+      ],
+      "after": [
+        [
+          "Temos que economi-",
+          "zar a energia!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_4",
+      "before": [
+        [
+          "Virei treinador a",
+          "pouco tempo! Mas,",
+          "acho que eu já",
+          "consigo vencer!"
+        ]
+      ],
+      "end": [
+        [
+          "Não!",
+          "Meus Pokémon!"
+        ]
+      ],
+      "after": [
+        [
+          "O que você quer?",
+          "Me deixe em paz!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_5",
+      "before": [
+        [
+          "Uahahaha! Eu nunca",
+          "perdi antes!"
+        ]
+      ],
+      "end": [
+        [
+          "Minha",
+          "primeira derrota!"
+        ]
+      ],
+      "after": [
+        [
+          "Foi uma jogada de",
+          "sorte! Só isso!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_6",
+      "before": [
+        [
+          "Eu nunca ganhei",
+          "antes..."
+        ]
+      ],
+      "end": [
+        [
+          "Eu já",
+          "previa isso..."
+        ]
+      ],
+      "after": [
+        [
+          "Sorte no jogo,",
+          "azar no amor..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_7",
+      "before": [
+        [
+          "Sou o melhor da",
+          "minha turma!"
+        ]
+      ],
+      "end": [
+        [
+          "Droga!",
+          "Tenho que deixar",
+          "meus Pokémon",
+          "mais fortes!"
+        ]
+      ],
+      "after": [
+        [
+          "Existe um Pokémon",
+          "gorducho que vem",
+          "das montanhas."
+        ],
+        [
+          "É bem forte, se",
+          "conseguir pegá-lo."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_8",
+      "before": [
+        [
+          "Cuidado com os ",
+          "cabos elétricos!"
+        ]
+      ],
+      "end": [
+        [
+          "Uau!",
+          "Você é chocante!"
+        ]
+      ],
+      "after": [
+        [
+          "Bem, melhor voltar",
+          "ao trabalho."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_9",
+      "before": [
+        [
+          "Meu Pokémon já",
+          "deveria estar",
+          "pronto pra tudo!"
+        ]
+      ],
+      "end": [
+        [
+          "Ainda",
+          "está muito fraco!"
+        ]
+      ],
+      "after": [
+        [
+          "Melhor eu procurar",
+          "uns mais fortes!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_0",
+      "before": [
+        [
+          "Isso! Consegui uma",
+          "fisgada, olha!"
+        ]
+      ],
+      "end": [
+        [
+          "Puff!",
+          "Era um pequeno!"
+        ]
+      ],
+      "after": [
+        [
+          "Espere aí! Minha",
+          "linha está presa!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_1",
+      "before": [
+        [
+          "Seja paciente!",
+          "Pescaria é a",
+          "arte da espera!"
+        ]
+      ],
+      "end": [
+        [
+          "Esse",
+          "fugiu!"
+        ]
+      ],
+      "after": [
+        [
+          "Se eu tivesse uma",
+          "VARA melhor, iria",
+          "pescar uns",
+          "Pokémon melhores!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_2",
+      "before": [
+        [
+          "Você encontrou uma",
+          "PEDRA DA LUA?"
+        ]
+      ],
+      "end": [
+        [
+          "Uau!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu poderia evoluir",
+          "meu Pokémon com",
+          "essa PEDRA DA LUA!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_3",
+      "before": [
+        [
+          "Eletricidade é mi-",
+          "nha especialidade!"
+        ]
+      ],
+      "end": [
+        [
+          "Fiquei",
+          "sem bateria!"
+        ]
+      ],
+      "after": [
+        [
+          "Água conduz",
+          "eletricidade,",
+          "então ela deve",
+          "fritar os",
+          "Pokémon aquáticos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_4",
+      "before": [
+        [
+          "O BOBO PESCADOR",
+          "vs. GURI Pokémon!"
+        ]
+      ],
+      "end": [
+        [
+          "Foi",
+          "demais!"
+        ]
+      ],
+      "after": [
+        [
+          "Você venceu em",
+          "Pokémon, mas em",
+          "pesca eu venço!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_5",
+      "before": [
+        [
+          "Prefiro voltar ao",
+          "trabalho!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "é fácil..."
+        ]
+      ],
+      "after": [
+        [
+          "Tudo bem.",
+          "Perder já não me",
+          "incomoda mais."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_6",
+      "before": [
+        [
+          "Nunca se sabe o",
+          "que vai fisgar!"
+        ]
+      ],
+      "end": [
+        [
+          "Escapou!"
+        ]
+      ],
+      "after": [
+        [
+          "Pesco MAGIKARP",
+          "o tempo todo, mas",
+          "são tão fracos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_0",
+      "before": [
+        [
+          "Meu Pokémon voador",
+          "quer ciscar!"
+        ]
+      ],
+      "end": [
+        [
+          "Meu",
+          "pássaro perdeu?"
+        ]
+      ],
+      "after": [
+        [
+          "Meu Pokémon está",
+          "feliz mesmo de-",
+          "pois da derrota."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_1",
+      "before": [
+        [
+          "Dizem que sou uma",
+          "menina prodígio!"
+        ]
+      ],
+      "end": [
+        [
+          "Ahh!",
+          "Eu perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu quero ser uma",
+          "boa treinadora.",
+          "Vou treinar duro."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_2",
+      "before": [
+        [
+          "Uau! Suas INSÍG-",
+          "NIAS são demais!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "foi o bastante!"
+        ]
+      ],
+      "after": [
+        [
+          "Você ganhou essas",
+          "INSÍGNIAS dos LÍ-",
+          "DERES de GINÁSIO.",
+          "Eu já sabia!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_3",
+      "before": [
+        [
+          "Meu Pokémon fofo",
+          "quer ser seu",
+          "amiguinho."
+        ]
+      ],
+      "end": [
+        [
+          "Uau!",
+          "Você me venceu!"
+        ]
+      ],
+      "after": [
+        [
+          "É preciso fazer os",
+          "Pokémon lutarem",
+          "para que eles fi-",
+          "quem mais fortes!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_4",
+      "before": [
+        [
+          "Uma vez encontrei",
+          "um V. CARBOIDRATO",
+          "numa caverna."
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "estraguei tudo!"
+        ]
+      ],
+      "after": [
+        [
+          "V. CARBOIDRATO fez",
+          "a AGILIDADE do",
+          "meu Pokémon subir."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_5",
+      "before": [
+        [
+          "Esse vento está",
+          "me atrapalhando!"
+        ]
+      ],
+      "end": [
+        [
+          "O",
+          "vento se foi!"
+        ]
+      ],
+      "after": [
+        [
+          "Fui derrotado. Eu",
+          "acho que vou VOAR",
+          "pra casa."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_6",
+      "before": [
+        [
+          "Claro, vou brincar",
+          "com você um pouco!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "Ora, seu bruto!"
+        ]
+      ],
+      "after": [
+        [
+          "Quem será que é",
+          "mais forte, os",
+          "Pokémon machos ou",
+          "as fêmeas?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_7",
+      "before": [
+        [
+          "Você quer batalhar",
+          "comigo?"
+        ]
+      ],
+      "end": [
+        [
+          "Já",
+          "acabou?"
+        ]
+      ],
+      "after": [
+        [
+          "Eu não sei nada",
+          "sobre Pokémon. Eu",
+          "só gosto dos mais",
+          "fofinhos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_8",
+      "before": [
+        [
+          "O que você",
+          "está olhando?"
+        ]
+      ],
+      "end": [
+        [
+          "Droga!",
+          "Parafuso torto!!"
+        ]
+      ],
+      "after": [
+        [
+          "Suma daqui!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_9",
+      "before": [
+        [
+          "Eu sempre uso",
+          "Pokémon pássaros!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "fiquei sem força!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu queria poder",
+          "voar como PIDGEY",
+          "e PIDGEOTTO..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_0",
+      "before": [
+        [
+          "Você precisar usar",
+          "MTs para ensinar",
+          "boas técnicas aos",
+          "seus Pokémon!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "fui o bastante!"
+        ]
+      ],
+      "after": [
+        [
+          "Você tem algumas",
+          "MOs, não é? Os",
+          "Pokémon jamais se",
+          "esquecem dessas",
+          "técnicas ocultas."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_1",
+      "before": [
+        [
+          "Meus Pokémon pás-",
+          "saros já estão",
+          "prontos pra lutar."
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "estavam prontos!"
+        ]
+      ],
+      "after": [
+        [
+          "Preciso ensiná-los",
+          "técnicas melhores."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_2",
+      "before": [
+        [
+          "MTs estão a venda",
+          "em CÉLADON!",
+          "Mas, poucas pes-",
+          "soas têm as MOs!"
+        ]
+      ],
+      "end": [
+        [
+          "Ah,",
+          "que chatice!"
+        ]
+      ],
+      "after": [
+        [
+          "Ensine técnicas do",
+          "mesmo elemento do",
+          "Pokémon para",
+          "mais potência."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_3",
+      "before": [
+        [
+          "Já ensinou seu",
+          "Pokémon pássaro a",
+          "técnica VOAR?"
+        ]
+      ],
+      "end": [
+        [
+          "Fui",
+          "abatido!"
+        ]
+      ],
+      "after": [
+        [
+          "Pássaros Pokémon",
+          "são minha paixão!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_4",
+      "before": [
+        [
+          "Já ouviu falar dos",
+          "Pokémon lendários?"
+        ]
+      ],
+      "end": [
+        [
+          "",
+          "Como?",
+          "Por que eu perdi?"
+        ]
+      ],
+      "after": [
+        [
+          "Todos 3 Pokémon",
+          "lendários são",
+          "aves de rapina."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_5",
+      "before": [
+        [
+          "Não estou a fim,",
+          "mas OK! Vamos lá!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "sabia!"
+        ]
+      ],
+      "after": [
+        [
+          "Vencer, perder,",
+          "isso não importa",
+          "nada no final!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_6",
+      "before": [
+        [
+          "Vamos, vamos!",
+          "Bora, bora, bora!"
+        ]
+      ],
+      "end": [
+        [
+          "Arrg!",
+          "Perdi! Sai daqui!"
+        ]
+      ],
+      "after": [
+        [
+          "Que, que, o que?",
+          "O que você quer?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_7",
+      "before": [
+        [
+          "Perfeito! Estava",
+          "mesmo precisando",
+          "de um passatempo!"
+        ]
+      ],
+      "end": [
+        [
+          "Que?",
+          "Você!?"
+        ]
+      ],
+      "after": [
+        [
+          "Criar Pokémon é",
+          "uma chatice, cara."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_8",
+      "before": [
+        [
+          "Pilotamos por aqui",
+          "porque tem mais",
+          "espaço!"
+        ]
+      ],
+      "end": [
+        [
+          "Fui",
+          "destruído!"
+        ]
+      ],
+      "after": [
+        [
+          "É bom que você",
+          "fez seus Pokémon",
+          "ficarem fortes!"
+        ],
+        [
+          "Força bruta é",
+          "o que conta!",
+          "E você sabe disso!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_9",
+      "before": [
+        [
+          "Batalha Pokémon?",
+          "Legal! Vrummm!"
+        ]
+      ],
+      "end": [
+        [
+          "Que",
+          "estouro!"
+        ]
+      ],
+      "after": [
+        [
+          "Você sabe quem",
+          "vence, eu e você,",
+          "um contra um!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_0",
+      "before": [
+        [
+          "Deixe-me testar o",
+          "novo Pokémon que",
+          "eu acabei de ga-",
+          "nhar em uma troca!"
+        ]
+      ],
+      "end": [
+        [
+          "Não foi",
+          "bom o bastante!"
+        ]
+      ],
+      "after": [
+        [
+          "Você não pode",
+          "mudar o apelido",
+          "de nenhum Pokémon",
+          "que você receber",
+          "em uma troca."
+        ],
+        [
+          "Apenas o Treinador",
+          "Original pode."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_1",
+      "before": [
+        [
+          "Você parece ser",
+          "gentil, então eu",
+          "acho que posso te",
+          "derrotar!"
+        ]
+      ],
+      "end": [
+        [
+          "Não,",
+          "errei feio!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu tenho medo dos",
+          "MOTOQUEIROs, eles",
+          "parecem ser tão",
+          "malvados e feios!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_2",
+      "before": [
+        [
+          "Com um assobio, eu",
+          "posso chamar meus",
+          "pássaros Pokémon!"
+        ]
+      ],
+      "end": [
+        [
+          "Ah!",
+          "Isso foi trágico!"
+        ]
+      ],
+      "after": [
+        [
+          "Acho que batalhar",
+          "não é pra mim."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_3",
+      "before": [
+        [
+          "Hmm? Meus pássaros",
+          "se eriçaram! Você",
+          "é forte, não é?"
+        ]
+      ],
+      "end": [
+        [
+          "Foi",
+          "como eu pensei!"
+        ]
+      ],
+      "after": [
+        [
+          "Você sabia que",
+          "os golpes como",
+          "TERREMOTO não tem",
+          "efeito algum nos",
+          "pássaros?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_4",
+      "before": [
+        [
+          "Oh, você é",
+          "uma gracinha!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "parecia fofinho!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu te perdoo!",
+          "Posso aturar isso!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_5",
+      "before": [
+        [
+          "Eu crio Pokémon",
+          "porque eu moro",
+          "sozinha!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu não",
+          "pedi por isso!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu só quero ir pra",
+          "casa ficar com",
+          "meus Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_6",
+      "before": [
+        [
+          "Ei, garoto! Vamos!",
+          "Eu acabei de",
+          "pegar esses daqui!"
+        ]
+      ],
+      "end": [
+        [
+          "Mas",
+          "por quê?"
+        ]
+      ],
+      "after": [
+        [
+          "Só se vive uma",
+          "vez, então eu",
+          "vivo as márgens",
+          "da lei!"
+        ],
+        [
+          "EQUIPE ROCKET",
+          "DOMINA!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_7",
+      "before": [
+        [
+          "Vai passando toda",
+          "sua grana depois",
+          "de perder a luta",
+          "pra mim, pivete!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "pode ser verdade!"
+        ]
+      ],
+      "after": [
+        [
+          "Aquele lance da",
+          "grana era só uma",
+          "brincadeira!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_8",
+      "before": [
+        [
+          "Você sabe o que",
+          "é mais legal?",
+          "Trocas Pokémon!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "disse trocas!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu troco Pokémon",
+          "com meus amigos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_9",
+      "before": [
+        [
+          "Quer brincar com",
+          "meu Pokémon?"
+        ]
+      ],
+      "end": [
+        [
+          "Eu fui",
+          "muito impaciente!"
+        ]
+      ],
+      "after": [
+        [
+          "Vou praticar com",
+          "alguém mais fraco."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_0",
+      "before": [
+        [
+          "What do you want?"
+        ]
+      ],
+      "end": [
+        [
+          "Don't you",
+          "dare laugh!"
+        ]
+      ],
+      "after": [
+        [
+          "We like just",
+          "hanging here,",
+          "what's it to you?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_1",
+      "before": [
+        [
+          "Nice BIKE!",
+          "Hand it over!"
+        ]
+      ],
+      "end": [
+        [
+          "Knock",
+          "out!"
+        ]
+      ],
+      "after": [
+        [
+          "Forget it, who",
+          "needs your BIKE!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_2",
+      "before": [
+        [
+          "Come out and play,",
+          "little mouse!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "little rat!"
+        ]
+      ],
+      "after": [
+        [
+          "I hate losing!",
+          "Get away from me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_3",
+      "before": [
+        [
+          "Hey, you just",
+          "bumped me!"
+        ]
+      ],
+      "end": [
+        [
+          "Kaboom!"
+        ]
+      ],
+      "after": [
+        [
+          "You can also get",
+          "to FUCHSIA from",
+          "VERMILION using a",
+          "coastal road."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_4",
+      "before": [
+        [
+          "I'm feeling",
+          "hungry and mean!"
+        ]
+      ],
+      "end": [
+        [
+          "Bad,",
+          "bad, bad!"
+        ]
+      ],
+      "after": [
+        [
+          "I like my Pokémon",
+          "ferocious! They",
+          "tear up enemies!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_5",
+      "before": [
+        [
+          "Sure, I'll go!"
+        ]
+      ],
+      "end": [
+        [
+          "Don't make",
+          "me mad!"
+        ]
+      ],
+      "after": [
+        [
+          "I like harassing",
+          "people with my",
+          "vicious Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_0",
+      "before": [
+        [
+          "Não dá lucro lutar",
+          "com criancinhas!"
+        ]
+      ],
+      "end": [
+        [
+          "Perdi",
+          "feio!"
+        ]
+      ],
+      "after": [
+        [
+          "Coisa boa mesmo é",
+          "ficar de boa na",
+          "ROTA DO CICLISMO!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_1",
+      "before": [
+        [
+          "O que você quer,",
+          "moleque?"
+        ]
+      ],
+      "end": [
+        [
+          "Uoou!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu posso te dar",
+          "uma barrigada pra",
+          "bem longe daqui!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_2",
+      "before": [
+        [
+          "Você está indo",
+          "para FÚCSIA?"
+        ]
+      ],
+      "end": [
+        [
+          "Fiquei",
+          "frito e tostado!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu amo correr",
+          "ladeira abaixo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_3",
+      "before": [
+        [
+          "Somos MOTOQUEIROs!",
+          "Rumo ás estrelas!"
+        ]
+      ],
+      "end": [
+        [
+          "Fui",
+          "defumado!"
+        ]
+      ],
+      "after": [
+        [
+          "Está procurando",
+          "por uma aventura?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_4",
+      "before": [
+        [
+          "Deixe meu VOLTORB",
+          "eletrocutar você!"
+        ]
+      ],
+      "end": [
+        [
+          "Estou",
+          "chocado!"
+        ]
+      ],
+      "after": [
+        [
+          "Peguei meu VOLTORB",
+          "na USINA ELÉTRICA",
+          "abandonada."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_5",
+      "before": [
+        [
+          "Meu Pokémon não",
+          "evolui! Por quê?"
+        ]
+      ],
+      "end": [
+        [
+          "Me",
+          "diga o porquê!"
+        ]
+      ],
+      "after": [
+        [
+          "Acho que alguns",
+          "Pokémon precisam",
+          "de PEDRAs elemen-",
+          "tais para evoluir."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_6",
+      "before": [
+        [
+          "Estou precisando",
+          "de um exercício!"
+        ]
+      ],
+      "end": [
+        [
+          "Ufa!",
+          "Bom aquecimento!"
+        ]
+      ],
+      "after": [
+        [
+          "Tenho certeza que",
+          "perdi peso nessa!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_7",
+      "before": [
+        [
+          "Seja rebelde!"
+        ]
+      ],
+      "end": [
+        [
+          "Aargh!"
+        ]
+      ],
+      "after": [
+        [
+          "Prepare-se para",
+          "lutar pela sua fé!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_8",
+      "before": [
+        [
+          "Bela BICICLETA!",
+          "Como é o guidão?"
+        ]
+      ],
+      "end": [
+        [
+          "Puxa!"
+        ]
+      ],
+      "after": [
+        [
+          "A descida dificul-",
+          "ta a direção aqui!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_9",
+      "before": [
+        [
+          "Sai fora, menino!",
+          "Estou cansadão!"
+        ]
+      ],
+      "end": [
+        [
+          "Está",
+          "satisfeito?"
+        ]
+      ],
+      "after": [
+        [
+          "Eu quero capturar",
+          "um SONINHO!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_18_TRAINER_0",
+      "before": [
+        [
+          "Eu sempre checo",
+          "toda área gramada",
+          "a procura de",
+          "novos Pokémon."
+        ]
+      ],
+      "end": [
+        [
+          " ",
+          "Tch!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu queria ter uma",
+          "BICICLETA!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_18_TRAINER_1",
+      "before": [
+        [
+          "Kurukkoo!",
+          "O que achou do meu",
+          "canto de pássaro?"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "tinha que tentar!"
+        ]
+      ],
+      "after": [
+        [
+          "Também caço os",
+          "Pokémon marinhos",
+          "nos domingos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_18_TRAINER_2",
+      "before": [
+        [
+          "Essa é minha área!",
+          "Saia já daqui!"
+        ]
+      ],
+      "end": [
+        [
+          "",
+          "Droga!"
+        ]
+      ],
+      "after": [
+        [
+          "Esse é meu local",
+          "favorito de caçar",
+          "Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_0",
+      "before": [
+        [
+          "Preciso me aquecer",
+          "antes de ir nadar!"
+        ]
+      ],
+      "end": [
+        [
+          "Agora",
+          "estou aquecido!"
+        ]
+      ],
+      "after": [
+        [
+          "Obrigado, menino!",
+          "Estou pronto para",
+          "ir nadar!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_1",
+      "before": [
+        [
+          "Calma aí! Não vá",
+          "ter um treco!"
+        ]
+      ],
+      "end": [
+        [
+          "Ooh!",
+          "Foi refrescante!"
+        ]
+      ],
+      "after": [
+        [
+          "Tome cuidado com",
+          "os TENTACOOL!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_2",
+      "before": [
+        [
+          "Eu adoro nadar!",
+          "E você?"
+        ]
+      ],
+      "end": [
+        [
+          "Cai",
+          "de barriga!"
+        ]
+      ],
+      "after": [
+        [
+          "Nado melhor que",
+          "muitos Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_3",
+      "before": [
+        [
+          "O que é aquilo",
+          "além do horizonte?"
+        ]
+      ],
+      "end": [
+        [
+          "Glub!",
+          "Glub!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu consigo ver al-",
+          "gumas ilhas daqui!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_4",
+      "before": [
+        [
+          "Eu tentei mergu-",
+          "lhar para pegar",
+          "Pokémon, mas não",
+          "foi uma boa ideia!"
+        ]
+      ],
+      "end": [
+        [
+          "Socorro!"
+        ]
+      ],
+      "after": [
+        [
+          "Preciso de uma",
+          "VARA para pescar",
+          "Pokémon marinhos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_5",
+      "before": [
+        [
+          "Eu olho para o mar",
+          "para esquecer",
+          "meus problemas!"
+        ]
+      ],
+      "end": [
+        [
+          "Ooh!",
+          "Traumático!"
+        ]
+      ],
+      "after": [
+        [
+          "Estou olhando para",
+          "o mar para esque-",
+          "cer essa derrota!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_6",
+      "before": [
+        [
+          "Oh, adorei essa",
+          "sua montaria! Eu",
+          "posso ficar com",
+          "ela se eu vencer?"
+        ]
+      ],
+      "end": [
+        [
+          "Ah!",
+          "Eu perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Ainda tem um longo",
+          "caminho em frente",
+          "até as ILHAS",
+          "ESPUMA DO MAR."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_7",
+      "before": [
+        [
+          "Nadar é tão legal!",
+          "Mas queimaduras",
+          "solares não são!"
+        ]
+      ],
+      "end": [
+        [
+          "Fiquei",
+          "chocada!"
+        ]
+      ],
+      "after": [
+        [
+          "Meu namorado quis",
+          "ir nadando até ",
+          "as ILHAS ESPUMA",
+          "DO MAR."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_8",
+      "before": [
+        [
+          "Essas águas são",
+          "traiçoeiras!"
+        ]
+      ],
+      "end": [
+        [
+          "Ooh!",
+          "Perigoso!"
+        ]
+      ],
+      "after": [
+        [
+          "Me deu uma cãibra!",
+          "Glub, glub..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_9",
+      "before": [
+        [
+          "Nadei até aqui,",
+          "mas foi cansativo."
+        ]
+      ],
+      "end": [
+        [
+          "Estou",
+          "exausta..."
+        ]
+      ],
+      "after": [
+        [
+          "LAPRAS é tão gran-",
+          "de que te deixa",
+          "seco até na água."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_0",
+      "before": [
+        [
+          "A água é mais",
+          "rasa aqui."
+        ]
+      ],
+      "end": [
+        [
+          "Tchibum!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu também queria",
+          "poder SURFAR com",
+          "meus Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_1",
+      "before": [
+        [
+          "As ilhas ESPUMA",
+          "DO MAR são um",
+          "bom esconderijo!"
+        ]
+      ],
+      "end": [
+        [
+          "Pode",
+          "parar!"
+        ]
+      ],
+      "after": [
+        [
+          "Tem uma caverna",
+          "enorme embaixo",
+          "dessa ilha."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_2",
+      "before": [
+        [
+          "Adoro ficar boian-",
+          "do com os peixes!"
+        ]
+      ],
+      "end": [
+        [
+          "Ai!"
+        ]
+      ],
+      "after": [
+        [
+          "Quer ficar boiando",
+          "comigo?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_3",
+      "before": [
+        [
+          "Você também está",
+          "de férias?"
+        ]
+      ],
+      "end": [
+        [
+          "Sem",
+          "misericórdia!"
+        ]
+      ],
+      "after": [
+        [
+          "ESPUMA DO MAR",
+          "costumava ser",
+          "apenas uma ilha!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_4",
+      "before": [
+        [
+          "Olha só meu",
+          "corpão definido!"
+        ]
+      ],
+      "end": [
+        [
+          "Covarde!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu deveria estar",
+          "fortalecendo meus",
+          "Pokémon, não eu!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_5",
+      "before": [
+        [
+          "Por que você está",
+          "montado em um",
+          "Pokémon? Você não",
+          "sabe nadar?"
+        ]
+      ],
+      "end": [
+        [
+          "Au!",
+          "Fui naufragado!"
+        ]
+      ],
+      "after": [
+        [
+          "Montar um Pokémon",
+          "parece divertido!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_6",
+      "before": [
+        [
+          "Vim voando com",
+          "meus pássaros",
+          "Pokémon até aqui!"
+        ]
+      ],
+      "end": [
+        [
+          "Ah",
+          "não!"
+        ]
+      ],
+      "after": [
+        [
+          "Meus pássaros não",
+          "podem VOAR agora!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_7",
+      "before": [
+        [
+          "Meu namorado me",
+          "deu algumas péro-",
+          "las enormes!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "toque nas minhas",
+          "pérolas!"
+        ]
+      ],
+      "after": [
+        [
+          "Será que minhas",
+          "pérolas vão cres-",
+          "cer mais dentro",
+          "de um CLOYSTER?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_8",
+      "before": [
+        [
+          "Eu vim até aqui",
+          "nadando, desde a",
+          "ILHA CINÁBRIO!"
+        ]
+      ],
+      "end": [
+        [
+          "Estou",
+          "tão desapontada!"
+        ]
+      ],
+      "after": [
+        [
+          "Pokémon selvagem",
+          "tomaram conta da",
+          "mansão abandonada",
+          "em CINÁBRIO!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_9",
+      "before": [
+        [
+          "Lá em CINÁBRIO, ao",
+          "oeste daqui, tem",
+          "um LABORATÓRIO de",
+          "pesquisa Pokémon."
+        ]
+      ],
+      "end": [
+        [
+          "Espere!"
+        ]
+      ],
+      "after": [
+        [
+          "CINÁBRIO é uma",
+          "ilha vulcânica!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_0",
+      "before": [
+        [
+          "Quer saber se os",
+          "peixes estão",
+          "mordendo a isca?"
+        ]
+      ],
+      "end": [
+        [
+          "Droga!"
+        ]
+      ],
+      "after": [
+        [
+          "Não consigo pescar",
+          "nada que preste!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_1",
+      "before": [
+        [
+          "Acho que peguei",
+          "um grandão!"
+        ]
+      ],
+      "end": [
+        [
+          "Droga,",
+          "outro MAGIKARP!"
+        ]
+      ],
+      "after": [
+        [
+          "Parece que só vou",
+          "pegar MAGIKARP!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_2",
+      "before": [
+        [
+          "O mar me limpa",
+          "de corpo e alma!"
+        ]
+      ],
+      "end": [
+        [
+          "Aiai!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu gosto das",
+          "montanhas também!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_3",
+      "before": [
+        [
+          "Qual o problema de",
+          "eu estar nadando?"
+        ]
+      ],
+      "end": [
+        [
+          "Golpe",
+          "baixo!"
+        ]
+      ],
+      "after": [
+        [
+          "Tá olhando o que?",
+          "Pareço uma boia",
+          "furada? Sai daqui!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_4",
+      "before": [
+        [
+          "Eu capturei todos",
+          "os meus Pokémon",
+          "aqui no mar!"
+        ]
+      ],
+      "end": [
+        [
+          "Afundei!",
+          "Fundo!!"
+        ]
+      ],
+      "after": [
+        [
+          "Onde você capturou",
+          "os seus Pokémon?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_5",
+      "before": [
+        [
+          "Estou no meio de",
+          "uma competição",
+          "de triatlo!"
+        ]
+      ],
+      "end": [
+        [
+          "Puff...",
+          "puff...puff..."
+        ]
+      ],
+      "after": [
+        [
+          "Estou acabado!",
+          "Mas, ainda tenho",
+          "pedalar e fazer a",
+          "maratona ainda!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_6",
+      "before": [
+        [
+          "Ahh! Sinta só esse",
+          "sol e o vento!"
+        ]
+      ],
+      "end": [
+        [
+          "Opa!",
+          "Eu perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Estou queimado que",
+          "nem um camarão!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_7",
+      "before": [
+        [
+          "Ei, não assuste",
+          "os peixes!"
+        ]
+      ],
+      "end": [
+        [
+          "Perdão!",
+          "Foi sem querer!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu só fiquei ner-",
+          "voso pois não",
+          "consigo pescar",
+          "nada."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_8",
+      "before": [
+        [
+          "Me faça companhia",
+          "até eu pegar algo!"
+        ]
+      ],
+      "end": [
+        [
+          "Isso",
+          "matou um tempo."
+        ]
+      ],
+      "after": [
+        [
+          "Ei! Algo mordeu",
+          "a isca! Isso!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_0",
+      "before": [
+        [
+          "Vi seus feitos",
+          "aqui da grama!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu nem",
+          "pisquei!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu me escondi aqui",
+          "porque as pessoas",
+          "lá da ponte me",
+          "assustaram!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_1",
+      "before": [
+        [
+          "OK! Eu sou o Nº5!",
+          "E vou te esmagar!"
+        ]
+      ],
+      "end": [
+        [
+          "Uau!",
+          "Foi demais!"
+        ]
+      ],
+      "after": [
+        [
+          "Dei meu melhor, e",
+          "não me arrependo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_2",
+      "before": [
+        [
+          "Eu sou a Nº4!",
+          "Ficando cansado?"
+        ]
+      ],
+      "end": [
+        [
+          "Eu também",
+          "perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Dei meu melhor,",
+          "então não posso",
+          "me arrepender!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_3",
+      "before": [
+        [
+          "Aqui vai o Nº3!",
+          "Não será fácil!"
+        ]
+      ],
+      "end": [
+        [
+          "Uou!",
+          "Fui esmagado!"
+        ]
+      ],
+      "after": [
+        [
+          "Dei meu melhor, e",
+          "não me arrependo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_4",
+      "before": [
+        [
+          "Sou a segunda!",
+          "Agora é sério!"
+        ]
+      ],
+      "end": [
+        [
+          "Como eu",
+          "pude perder?"
+        ]
+      ],
+      "after": [
+        [
+          "Dei meu melhor, e",
+          "não me arrependo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_5",
+      "before": [
+        [
+          "Essa é a PONTE DA",
+          "PEPITA! Derrote",
+          "os 5 treinadores",
+          "e ganhe um prêmio",
+          "fabuloso!"
+        ],
+        [
+          "Pensa que pode",
+          "nos derrotar?"
+        ]
+      ],
+      "end": [
+        [
+          "Au!",
+          "Essa foi boa!"
+        ]
+      ],
+      "after": [
+        [
+          "Dei meu melhor, e",
+          "não me arrependo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_0",
+      "before": [
+        [
+          "Treinadores locais",
+          "vêm aqui para",
+          "praticar!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "foi decente."
+        ]
+      ],
+      "after": [
+        [
+          "Todos os Pokémon",
+          "têm fraquezas.",
+          "É bom treinar",
+          "tipos diferentes."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_1",
+      "before": [
+        [
+          "Papai me levou a",
+          "uma grande festa",
+          "a bordo do navio",
+          "St.ANA na CIDADE",
+          "VERMELHÃO!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "estou bravo!"
+        ]
+      ],
+      "after": [
+        [
+          "No St.ANA, eu vi",
+          "treinadores do",
+          "mundo todo."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_2",
+      "before": [
+        [
+          "Sou um cara legal.",
+          "Eu tenho uma",
+          "namorada!"
+        ]
+      ],
+      "end": [
+        [
+          "Ah,",
+          "droga..."
+        ]
+      ],
+      "after": [
+        [
+          "Bom. Minha garota",
+          "vai me reanimar."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_3",
+      "before": [
+        [
+          "Oi! Meu namorado",
+          "é tão legal!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu fui",
+          "descuidada!"
+        ]
+      ],
+      "after": [
+        [
+          "Meu namorado podia",
+          "ser bom assim!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_4",
+      "before": [
+        [
+          "Eu sabia que iria",
+          "batalhar com você!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu já",
+          "sabia que iria",
+          "perder também!"
+        ]
+      ],
+      "after": [
+        [
+          "Se seu Pokémon",
+          "ficar confuso ou",
+          "cair no sono,",
+          "troque-o!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_5",
+      "before": [
+        [
+          "Meu amigo tem um",
+          "Pokémon fofo.",
+          "Estou com inveja!"
+        ]
+      ],
+      "end": [
+        [
+          "Não sou tão",
+          "invejosa assim!"
+        ]
+      ],
+      "after": [
+        [
+          "Você veio da",
+          "MONTANHA DA LUA?",
+          "Posso ficar com",
+          "uma CLEFAIRY?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_6",
+      "before": [
+        [
+          "Acabei de descer a",
+          "MONTANHA DA LUA,",
+          "mas estou pronto!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "treinou duro!"
+        ]
+      ],
+      "after": [
+        [
+          "Droga!",
+          "Um ZUBAT me",
+          "me mordeu quando",
+          "eu estava lá."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_7",
+      "before": [
+        [
+          "Vim para ver o tal",
+          "colecionador de",
+          "Pokémon que vive",
+          "no chalé adiante!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "me pegou."
+        ]
+      ],
+      "after": [
+        [
+          "O colecionador tem",
+          "muitos tipos ",
+          "raros de Pokémon."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_8",
+      "before": [
+        [
+          "Está indo visitar",
+          "o BILL? Antes,",
+          "vamos batalhar!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "é bom."
+        ]
+      ],
+      "after": [
+        [
+          "A trilha abaixo é",
+          "um atalho para a",
+          "CIDADE CERÚLEO."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_0",
+      "before": [
+        [
+          "Ei! Eu te vi",
+          "na FLORESTA",
+          "DE VIRIDIANA!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "me venceu mais",
+          "uma vez!"
+        ]
+      ],
+      "after": [
+        [
+          "Aqui tem outros",
+          "tipos de Pokémon",
+          "além daqueles",
+          "da floresta!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_1",
+      "before": [
+        [
+          "Oi! Eu gosto de",
+          "calções! Eles são",
+          "confortáveis e",
+          "fáceis de vestir!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu não",
+          "acredito nisso!"
+        ]
+      ],
+      "after": [
+        [
+          "Você está guardan-",
+          "do seus Pokémon",
+          "no PC? Cada Poké",
+          "CAIXA pode conter",
+          "até 20 Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_2",
+      "before": [
+        [
+          "Você estava me",
+          "encarando, não é?"
+        ]
+      ],
+      "end": [
+        [
+          "Seu",
+          "malvado!"
+        ]
+      ],
+      "after": [
+        [
+          "Pare de me encarar",
+          "se você não quer",
+          "batalhar!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_3",
+      "before": [
+        [
+          "É um treinador?",
+          "Então, batalhe!"
+        ]
+      ],
+      "end": [
+        [
+          "Se",
+          "eu tivesse novos",
+          "Pokémon, eu teria",
+          "vencido!"
+        ]
+      ],
+      "after": [
+        [
+          "Se a Poké CAIXA",
+          "do PC ficar lota-",
+          "da, é só trocar",
+          "por outra CAIXA!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_4",
+      "before": [
+        [
+          "Esse olhar que",
+          "você me deu, é",
+          "tão intrigante!"
+        ]
+      ],
+      "end": [
+        [
+          "Seja mais",
+          "gentil!"
+        ]
+      ],
+      "after": [
+        [
+          "Se quiser evitar",
+          "as batalhas,",
+          "não deixe que as",
+          "pessoas te vejam!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_5",
+      "before": [
+        [
+          "Ei! Você não está",
+          "usando calções!"
+        ]
+      ],
+      "end": [
+        [
+          "Perdi!",
+          "Perdi! Perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu sempre uso",
+          "calções, até",
+          "mesmo no inverno!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_6",
+      "before": [
+        [
+          "Agora você vai",
+          "enfrentar o meu",
+          "novo Pokémon!"
+        ]
+      ],
+      "end": [
+        [
+          "",
+          "Perdi até a fome!"
+        ]
+      ],
+      "after": [
+        [
+          "Pokémon treinados",
+          "são mais fortes",
+          "que os selvagens!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_7",
+      "before": [
+        [
+          "Eca! Você encostou",
+          "em mim?"
+        ]
+      ],
+      "end": [
+        [
+          "Só isso?"
+        ]
+      ],
+      "after": [
+        [
+          "A ROTA 4 fica do",
+          "outro lado da",
+          "MONTANHA DA LUA."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_4_TRAINER_0",
+      "before": [
+        [
+          "Eu vim pegar um",
+          "Pokémon cogumelo!"
+        ]
+      ],
+      "end": [
+        [
+          "Ah! Meu",
+          "querido Pokémon",
+          "cogumelo!"
+        ]
+      ],
+      "after": [
+        [
+          "Talvez não tenha",
+          "mais nenhum",
+          "cogumelo aqui."
+        ],
+        [
+          "Acho que peguei",
+          "todos eles."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_0",
+      "before": [
+        [
+          "Quem está aí?",
+          "Pare de nos",
+          "bisbilhotar!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "nunca ganho!"
+        ]
+      ],
+      "after": [
+        [
+          "Cochichos...",
+          "Cochichos..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_1",
+      "before": [
+        [
+          "Com licença! Essa",
+          "é uma conversa",
+          "particular!"
+        ]
+      ],
+      "end": [
+        [
+          "Ahh!",
+          "Odeio perder!"
+        ]
+      ],
+      "after": [
+        [
+          "Cochichos...",
+          "Cochichos..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_2",
+      "before": [
+        [
+          "Não tem muitos",
+          "insetos por aqui."
+        ]
+      ],
+      "end": [
+        [
+          "Não!",
+          "Tá de brincadeira",
+          "comigo?!"
+        ]
+      ],
+      "after": [
+        [
+          "Gosto de insetos,",
+          "então vou voltar",
+          "para a FLORESTA",
+          "DE VIRIDIANA."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_3",
+      "before": [
+        [
+          "Hã? Você quer",
+          "conversar comigo?"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "não comecei isso!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu deveria carre-",
+          "gar mais Pokémon",
+          "comigo por segu-",
+          "rança."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_4",
+      "before": [
+        [
+          "Eu? Bom, OK.",
+          "Vamos brincar!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "deu certo!"
+        ]
+      ],
+      "after": [
+        [
+          "Quero ficar mais",
+          "forte! Qual o",
+          "seu segredo?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_5",
+      "before": [
+        [
+          "Nunca te vi",
+          "por aqui!",
+          "Você é bom?"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "é bom demais!"
+        ]
+      ],
+      "after": [
+        [
+          "Meus Pokémon são",
+          "fracos? Ou, eu",
+          "que sou ruim?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_0",
+      "before": [
+        [
+          "Você parece ser",
+          "bom com Pokémon,",
+          "mas vamos testar",
+          "essa química?"
+        ]
+      ],
+      "end": [
+        [
+          "Au!",
+          "Explodiu tudo!"
+        ]
+      ],
+      "after": [
+        [
+          "Sou melhor na",
+          "escola do que",
+          "nisso aqui!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_1",
+      "before": [
+        [
+          "Tudo certo! Vamos",
+          "rolar os dados!"
+        ]
+      ],
+      "end": [
+        [
+          "Droga!",
+          "Tirei pouco!"
+        ]
+      ],
+      "after": [
+        [
+          "Dona Sorte não",
+          "está comigo hoje!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_2",
+      "before": [
+        [
+          "Precisa de estra-",
+          "tégia para vencer!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "tem lógica nisso!"
+        ]
+      ],
+      "after": [
+        [
+          "Vá com GRIMER",
+          "primeiro...e...",
+          "...e...então..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_3",
+      "before": [
+        [
+          "Eu gosto das",
+          "NIDORAN, então",
+          "eu as coleciono!"
+        ]
+      ],
+      "end": [
+        [
+          "Por quê?",
+          "Por quê??"
+        ]
+      ],
+      "after": [
+        [
+          "Quando os Pokémon",
+          "crescem, ficam",
+          "feiosos demais!",
+          "Acho que não",
+          "deviam evoluir!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_4",
+      "before": [
+        [
+          "Escola é legal,",
+          "e Pokémon também."
+        ]
+      ],
+      "end": [
+        [
+          "Eu vou",
+          "ficar na escola."
+        ]
+      ],
+      "after": [
+        [
+          "Estamos presos",
+          "aqui por causa",
+          "dos portões da",
+          "cidade AÇAFRÃO."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_5",
+      "before": [
+        [
+          "MEOWTH é tão fofo,",
+          "miau, miau, miau!"
+        ]
+      ],
+      "end": [
+        [
+          "Miau!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu acho que PIDGEY",
+          "e RATTATA são",
+          "fofinhos também!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_6",
+      "before": [
+        [
+          "Estamos passando",
+          "vergonha parados",
+          "aqui feito bobos!"
+        ]
+      ],
+      "end": [
+        [
+          "Olha o que",
+          "você fez!"
+        ]
+      ],
+      "after": [
+        [
+          "O vigia dos por-",
+          "tões da cidade",
+          "AÇAFRÃO não nos",
+          "deixou passar.",
+          "Ele é tão malvado!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_7",
+      "before": [
+        [
+          "Sou um jogador e",
+          "apostador, cara!"
+        ]
+      ],
+      "end": [
+        [
+          "Perdi",
+          "a grande jogada!"
+        ]
+      ],
+      "after": [
+        [
+          "Apostas e Pokémon",
+          "são como comer",
+          "amendoins! Não",
+          "consigo parar!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_8",
+      "before": [
+        [
+          "Quem é um Pokémon",
+          "rechonchudo e",
+          "muito fofinho?"
+        ]
+      ],
+      "end": [
+        [
+          "Pare!",
+          "Não seja malvado",
+          "com meu CLEFAIRY!"
+        ]
+      ],
+      "after": [
+        [
+          "Ouvi dizer que o",
+          "CLEFAIRY evolui",
+          "quando exposto a",
+          "uma PEDRA DA LUA."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_0",
+      "before": [
+        [
+          "Você tem Pokémon",
+          "com você!",
+          "Você é meu!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "me enganou!"
+        ]
+      ],
+      "after": [
+        [
+          "Precisa de luz se",
+          "quiser atravessar",
+          "aquele túnel",
+          "escuro a seguir."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_1",
+      "before": [
+        [
+          "Quem vem aí com",
+          "esses Pokémon",
+          "bonitões?"
+        ]
+      ],
+      "end": [
+        [
+          "Apagado",
+          "feito um fósforo!"
+        ]
+      ],
+      "after": [
+        [
+          "Continue andando!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_2",
+      "before": [
+        [
+          "Estou indo para",
+          "o TÚNEL ROCHOSO",
+          "para chegar em",
+          "LAVANDA..."
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "vejo a hora!"
+        ]
+      ],
+      "after": [
+        [
+          "Você também vai",
+          "ao TÚNEL ROCHOSO?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_3",
+      "before": [
+        [
+          "Não se atreva a",
+          "pegar leve!"
+        ]
+      ],
+      "end": [
+        [
+          "Não!",
+          "Você é demais!"
+        ]
+      ],
+      "after": [
+        [
+          "Você é obviamente",
+          "muito talentoso!",
+          "Boa sorte pra",
+          "você!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_4",
+      "before": [
+        [
+          "Bwahaha! Ótimo!",
+          "Eu estava ficando",
+          "entediado, hehe!"
+        ]
+      ],
+      "end": [
+        [
+          "Manda",
+          "mais, hehe!"
+        ],
+        [
+          "Ah, espere. Estou",
+          "sem Pokémon!"
+        ]
+      ],
+      "after": [
+        [
+          "Você teve muita",
+          "coragem ao me",
+          "enfrentar, hein?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_5",
+      "before": [
+        [
+          "Hahaha!",
+          "Está se achando",
+          "um valentão?!"
+        ]
+      ],
+      "end": [
+        [
+          "O que",
+          "foi isso?"
+        ]
+      ],
+      "after": [
+        [
+          "Hahaha! Você é",
+          "mesmo valente!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_6",
+      "before": [
+        [
+          "Acordei bem cedo",
+          "todo dia só para",
+          "ver meus Pokémon",
+          "saindo dos seus",
+          "casulos!"
+        ]
+      ],
+      "end": [
+        [
+          "QUÊ?",
+          "Mas que grande",
+          "perda de tempo!"
+        ]
+      ],
+      "after": [
+        [
+          "Acho que vou ter",
+          "que colecionar",
+          "mais que apenas",
+          "insetos se quiser",
+          "ficar forte..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_7",
+      "before": [
+        [
+          "Hahahaha!",
+          "Bora lá, carinha!"
+        ]
+      ],
+      "end": [
+        [
+          "Haha!",
+          "Me venceu mesmo!"
+        ]
+      ],
+      "after": [
+        [
+          "Hahahaha!",
+          "Sorrir é o melhor",
+          "remédio!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_8",
+      "before": [
+        [
+          "Vai, meu super",
+          "Pokémon inseto!"
+        ]
+      ],
+      "end": [
+        [
+          "",
+          "Meus insetos..."
+        ]
+      ],
+      "after": [
+        [
+          "Se você não gosta",
+          "de Pokémon inseto,",
+          "você me enoja!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_0",
+      "before": [
+        [
+          "SABRINA é mais",
+          "jovem que eu, mas",
+          "eu a respeito!"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "fui o bastante!"
+        ]
+      ],
+      "after": [
+        [
+          "Em uma batalha de",
+          "iguais, aquele",
+          "com mais força de",
+          "vontade vencerá!"
+        ],
+        [
+          "Se você quer der-",
+          "rotar a SABRINA,",
+          "foque na vitória!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_1",
+      "before": [
+        [
+          "Nosso poder oculto",
+          "te assusta?"
+        ]
+      ],
+      "end": [
+        [
+          "Não",
+          "previ isso!"
+        ]
+      ],
+      "after": [
+        [
+          "Pokémon Psíquicos",
+          "temem apenas os",
+          "do tipo Inseto!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_2",
+      "before": [
+        [
+          "Pokémon se moldam",
+          "a aparência de",
+          "seu treinador."
+        ],
+        [
+          "Seus Pokémon devem",
+          "ser durões, então!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "sabia!"
+        ]
+      ],
+      "after": [
+        [
+          "Tenho que ensinar",
+          "técnicas melhores",
+          "aos meus Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_3",
+      "before": [
+        [
+          "Você sabia que",
+          "apenas força não",
+          "é o bastante?"
+        ]
+      ],
+      "end": [
+        [
+          "Eu não",
+          "acredito nisso!"
+        ]
+      ],
+      "after": [
+        [
+          "SABRINA acabou de",
+          "derrotar o MESTRE",
+          "CARATÊ do lado!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_4",
+      "before": [
+        [
+          "Você e eu, nossos",
+          "Pokémon devem",
+          "batalhar!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "perdi afinal!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu já sabia que",
+          "isso iria aconte-",
+          "cer assim."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_5",
+      "before": [
+        [
+          "SABRINA é jovem,",
+          "mas ela também é",
+          "nossa LÍDER!"
+        ],
+        [
+          "Você não chegará",
+          "até ela tão",
+          "facilmente!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "perdi a minha",
+          "concentração!"
+        ]
+      ],
+      "after": [
+        [
+          "Antigamente tinham",
+          "2 GINÁSIOS Poké-",
+          "MON em AÇAFRÃO."
+        ],
+        [
+          "O DOJO DE LUTAS da",
+          "porta ao lado,",
+          "perdeu seu título",
+          "quando nós os",
+          "dizimamos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_6",
+      "before": [
+        [
+          "O GINÁSIO Pokémon",
+          "de AÇAFRÃO é fa-",
+          "moso por seus",
+          "paranormais!"
+        ],
+        [
+          "Você quer ver a",
+          "SABRINA!",
+          "Eu posso ver isso!"
+        ]
+      ],
+      "end": [
+        [
+          "Arrgh!"
+        ]
+      ],
+      "after": [
+        [
+          "Isso mesmo! Eu",
+          "usei telepatia",
+          "para ler a sua",
+          "mente!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_10F_TRAINER_0",
+      "before": [
+        [
+          "Bem-vindo ao 10º",
+          "andar! Que bom",
+          "que você chegou!"
+        ]
+      ],
+      "end": [
+        [
+          "Fiquei",
+          "atordoado!"
+        ]
+      ],
+      "after": [
+        [
+          "Boa tentativa, mas",
+          "a Sala de Reu-",
+          "niões fica no",
+          "andar de cima."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_10F_TRAINER_1",
+      "before": [
+        [
+          "Já chega dos seus",
+          "joguinhos!"
+        ]
+      ],
+      "end": [
+        [
+          "Minhas",
+          "vidas acabaram!"
+        ]
+      ],
+      "after": [
+        [
+          "Ficou satisfeito",
+          "em me derrotar?",
+          "Então vá pra casa!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_11F_TRAINER_0",
+      "before": [
+        [
+          "Pare aí mesmo!",
+          "Não se mova!"
+        ]
+      ],
+      "end": [
+        [
+          "Não...",
+          "Por favor!"
+        ]
+      ],
+      "after": [
+        [
+          "Então, você quer",
+          "ver meu CHEFE?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_11F_TRAINER_1",
+      "before": [
+        [
+          "Alto! Você tem",
+          "hora marcada com",
+          "meu CHEFE?"
+        ]
+      ],
+      "end": [
+        [
+          "Aaah!",
+          "Demolido!"
+        ]
+      ],
+      "after": [
+        [
+          "Tome cuidado, meu",
+          "CHEFE gosta de",
+          "Pokémon fortes!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_2F_TRAINER_0",
+      "before": [
+        [
+          "Socorro! Eu sou um",
+          "funcionário aqui."
+        ]
+      ],
+      "end": [
+        [
+          "Como",
+          "você sabia que eu",
+          "era um ROCKET?"
+        ]
+      ],
+      "after": [
+        [
+          "Eu trabalho para",
+          "os dois, SILFO e",
+          "EQUIPE ROCKET!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_2F_TRAINER_1",
+      "before": [
+        [
+          "Área restrita!",
+          "Vá pra casa!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "é bom."
+        ]
+      ],
+      "after": [
+        [
+          "Você consegue so-",
+          "lucionar o labi-",
+          "rinto que é aqui?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_2F_TRAINER_2",
+      "before": [
+        [
+          "Nenhuma criança é",
+          "permitida aqui!"
+        ]
+      ],
+      "end": [
+        [
+          "Forte!"
+        ]
+      ],
+      "after": [
+        [
+          "Blocos em formato",
+          "de losango são",
+          "teleportadores!"
+        ],
+        [
+          "Usam tecnologia de",
+          "ponta para trans-",
+          "portar pessoas!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_2F_TRAINER_3",
+      "before": [
+        [
+          "Ei, garoto! O que",
+          "faz aqui?"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "me atrapalhei!"
+        ]
+      ],
+      "after": [
+        [
+          "SILFO CO. vai se",
+          "unir a EQUIPE",
+          "ROCKET!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_3F_TRAINER_0",
+      "before": [
+        [
+          "Pare de se meter",
+          "conosco, pivete!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "desisto!"
+        ]
+      ],
+      "after": [
+        [
+          "Uma dica? Você",
+          "poderá abrir",
+          "portas com o",
+          "CARTÃO-CHAVE!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_3F_TRAINER_1",
+      "before": [
+        [
+          "Eu apoio a EQUIPE",
+          "ROCKET mais do",
+          "que a SILFO S.A.!"
+        ]
+      ],
+      "end": [
+        [
+          "Você me",
+          "pegou de jeito!"
+        ]
+      ],
+      "after": [
+        [
+          "Humph..."
+        ],
+        [
+          "A EQUIPE ROCKET me",
+          "disse que se eu",
+          "ajudasse, eles me",
+          "deixariam estudar",
+          "Pokémon raros!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_4F_TRAINER_0",
+      "before": [
+        [
+          "A EQUIPE ROCKET",
+          "tomou controle da",
+          "SILFO S.A.!"
+        ]
+      ],
+      "end": [
+        [
+          "Arrgh!"
+        ]
+      ],
+      "after": [
+        [
+          "Uahahaha!",
+          "Meu CHEFE estava",
+          "de olho aqui",
+          "nesse lugar!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_4F_TRAINER_1",
+      "before": [
+        [
+          "Meus Pokémon são",
+          "meus leais",
+          "soldados!"
+        ]
+      ],
+      "end": [
+        [
+          "Droga!",
+          "Pokémon fracotes!"
+        ]
+      ],
+      "after": [
+        [
+          "As portas estão",
+          "trancadas eletro-",
+          "nicamente! ",
+          "Um CARTÃO-CHAVE",
+          "vai abrí-las!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_4F_TRAINER_2",
+      "before": [
+        [
+          "Intruso avistado!"
+        ]
+      ],
+      "end": [
+        [
+          "Quem",
+          "é você?"
+        ]
+      ],
+      "after": [
+        [
+          "É melhor eu ir",
+          "avisar o CHEFE",
+          "lá no 11º andar!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_5F_TRAINER_0",
+      "before": [
+        [
+          "Eu ouvi que uma",
+          "criança estava",
+          "zanzando por aí."
+        ]
+      ],
+      "end": [
+        [
+          "Booom!"
+        ]
+      ],
+      "after": [
+        [
+          "Não é sábio entrar",
+          "numa briga contra",
+          "a EQUIPE ROCKET!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_5F_TRAINER_1",
+      "before": [
+        [
+          "Nós estudamos a",
+          "tecnologia das",
+          "Poké BolaS nesse",
+          "andar!"
+        ]
+      ],
+      "end": [
+        [
+          "Droga!",
+          "Que estouro!"
+        ]
+      ],
+      "after": [
+        [
+          "Nós trabalhamos na",
+          "Poké Bola suprema",
+          "que pode capturar",
+          "qualquer Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_5F_TRAINER_2",
+      "before": [
+        [
+          "O quê? Não era pra",
+          "não ter nenhuma",
+          "criança aqui?"
+        ]
+      ],
+      "end": [
+        [
+          "Ai",
+          "caramba!"
+        ]
+      ],
+      "after": [
+        [
+          "Você ainda está",
+          "no 4º andar. É um",
+          "longo caminho até",
+          "o meu CHEFE!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_5F_TRAINER_3",
+      "before": [
+        [
+          "Mostre á EQUIPE",
+          "ROCKET um pouco",
+          "de respeito!"
+        ]
+      ],
+      "end": [
+        [
+          "Coff...",
+          "Coff..."
+        ]
+      ],
+      "after": [
+        [
+          "Isso me fez",
+          "lembrar..."
+        ],
+        [
+          "KOFFING evolui",
+          "para WEEZING!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_6F_TRAINER_0",
+      "before": [
+        [
+          "Eu sou um dos 4",
+          "IRMÃOS ROCKET!"
+        ]
+      ],
+      "end": [
+        [
+          "Meu",
+          "fogo apagou!"
+        ]
+      ],
+      "after": [
+        [
+          "Não importa!",
+          "Meus irmãos vão",
+          "me vingar!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_6F_TRAINER_1",
+      "before": [
+        [
+          "Aquele PRESIDENTE",
+          "fedorento!"
+        ],
+        [
+          "Ele não deveria",
+          "ter me mandado",
+          "para a FILIAL DE",
+          "TIKSI!"
+        ]
+      ],
+      "end": [
+        [
+          "Droga!"
+        ]
+      ],
+      "after": [
+        [
+          "FILIAL DE TIKSI?",
+          "Fica na Rússia,",
+          "no meio do nada!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_6F_TRAINER_2",
+      "before": [
+        [
+          "Você ousa trair",
+          "A EQUIPE ROCKET?"
+        ]
+      ],
+      "end": [
+        [
+          "Seu",
+          "traidor!"
+        ]
+      ],
+      "after": [
+        [
+          "Se você defende a",
+          "justiça, você",
+          "traiu o mal!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_7F_TRAINER_0",
+      "before": [
+        [
+          "Essa não! Eu sinto",
+          "cheiro de um rato!"
+        ]
+      ],
+      "end": [
+        [
+          "Não con-",
+          "sigo ver nada!"
+        ]
+      ],
+      "after": [
+        [
+          "Você não vai achar",
+          "meu CHEFE ficando",
+          "zanzando por aí!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_7F_TRAINER_1",
+      "before": [
+        [
+          "Heheh!"
+        ],
+        [
+          "Você me confundiu",
+          "com um funcio-",
+          "nário da SILFO?"
+        ]
+      ],
+      "end": [
+        [
+          "Estou",
+          "acabado!"
+        ]
+      ],
+      "after": [
+        [
+          "Apesar da sua",
+          "idade, você é um",
+          "treinador muito",
+          "talentoso!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_7F_TRAINER_2",
+      "before": [
+        [
+          "Eu sou um dos 4",
+          "IRMÃOS ROCKET!"
+        ]
+      ],
+      "end": [
+        [
+          "Aahh!",
+          "Irmãos, eu perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Não importa.",
+          "Meus irmãos vão ",
+          "retribuir o favor!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_7F_TRAINER_3",
+      "before": [
+        [
+          "Uma criança",
+          "intrometida?",
+          "Deve ser você!"
+        ]
+      ],
+      "end": [
+        [
+          "Tudo bem!",
+          "Eu perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Vá pra casa, antes",
+          "que meu CHEFE",
+          "fique irritado!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_8F_TRAINER_0",
+      "before": [
+        [
+          "É o mais longe que",
+          "você vai chegar!"
+        ]
+      ],
+      "end": [
+        [
+          "Talvez um",
+          "pouco mais longe!"
+        ]
+      ],
+      "after": [
+        [
+          "Se você não desis-",
+          "tir, eu chamarei",
+          "reforços!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_8F_TRAINER_1",
+      "before": [
+        [
+          "Você está nos cau-",
+          "sando problemas!"
+        ]
+      ],
+      "end": [
+        [
+          "Heim?",
+          "Eu perdi?"
+        ]
+      ],
+      "after": [
+        [
+          "Então, você acha",
+          "que o prédio da",
+          "SILFO parece um",
+          "labirinto?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_8F_TRAINER_2",
+      "before": [
+        [
+          "Eu sou um dos 4",
+          "IRMÃOS ROCKET!"
+        ]
+      ],
+      "end": [
+        [
+          "Ahhh!",
+          "Meus irmãos!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu vou deixar você",
+          "para meus irmãos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_9F_TRAINER_0",
+      "before": [
+        [
+          "Seus Pokémon pare-",
+          "cem adorar você,",
+          "jovenzinho!"
+        ]
+      ],
+      "end": [
+        [
+          "Ghaaah!"
+        ]
+      ],
+      "after": [
+        [
+          "Se eu tivesse",
+          "começado a ser um",
+          "treinador na sua",
+          "idade..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_9F_TRAINER_1",
+      "before": [
+        [
+          "Seus Pokémon pos-",
+          "suem vários",
+          "pontos fracos!",
+          "Eu posso apontar",
+          "todos eles!"
+        ]
+      ],
+      "end": [
+        [
+          "Fiquei",
+          "desapontado!"
+        ]
+      ],
+      "after": [
+        [
+          "Explorar os pontos",
+          "fracos funcionam!",
+          "Estude sobre os",
+          "tipos elementais!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_9F_TRAINER_2",
+      "before": [
+        [
+          "Eu sou um dos 4",
+          "IRMÃOS ROCKET!"
+        ]
+      ],
+      "end": [
+        [
+          "Aarg!",
+          "Irmãos, eu perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Meus irmãos vão",
+          "me vingar!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_0",
+      "before": [
+        [
+          "Sabe o que dizem",
+          "sobre marinheiros",
+          "e brigas!"
+        ]
+      ],
+      "end": [
+        [
+          "Certo!",
+          "Boa briga, cara!"
+        ]
+      ],
+      "after": [
+        [
+          "Haha! Quer ser um",
+          "marinheiro, cara?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_1",
+      "before": [
+        [
+          "Meu orgulho de",
+          "marinheiro está",
+          "em jogo!"
+        ]
+      ],
+      "end": [
+        [
+          "Seu",
+          "espírito de luta",
+          "me afundou!"
+        ]
+      ],
+      "after": [
+        [
+          "Você viu o GURU",
+          "DA PESCARIA na",
+          "CIDADE VERMELHÃO?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_2",
+      "before": [
+        [
+          "Nós marinheiros",
+          "temos Pokémon",
+          "também!"
+        ]
+      ],
+      "end": [
+        [
+          "OK, ",
+          "você não é ruim."
+        ]
+      ],
+      "after": [
+        [
+          "Nós capturamos os",
+          "nossos Pokémon",
+          "em alto mar!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_3",
+      "before": [
+        [
+          "Gosto de meninos",
+          "emburrados assim",
+          "como você!"
+        ]
+      ],
+      "end": [
+        [
+          "Argh!",
+          "Eu perdi!"
+        ]
+      ],
+      "after": [
+        [
+          "Pokémon marinhos",
+          "vivem bem fundo",
+          "na água. Você vai",
+          "precisar de uma",
+          "VARA de pesca!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_4",
+      "before": [
+        [
+          "Mano, você vai",
+          "andar na prancha",
+          "se perder essa!"
+        ]
+      ],
+      "end": [
+        [
+          "Argh!",
+          "Derrotado por",
+          "um pirralho!"
+        ]
+      ],
+      "after": [
+        [
+          "Águas-vivas as",
+          "vezes derivam",
+          "junto do navio."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_5",
+      "before": [
+        [
+          "Olá, estranho!",
+          "Venha conversar!"
+        ],
+        [
+          "Todos os meus",
+          "Pokémon vieram",
+          "do mar!"
+        ]
+      ],
+      "end": [
+        [
+          "Droga!",
+          "Deixei essa",
+          "escapar!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu queria te usar",
+          "como meu assis-",
+          "tente de pesca!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_5_TRAINER_0",
+      "before": [
+        [
+          "E aí, maninho!"
+        ],
+        [
+          "Vamos fazer",
+          "um teste!"
+        ]
+      ],
+      "end": [
+        [
+          "Você é",
+          "impressionante!"
+        ]
+      ],
+      "after": [
+        [
+          "Quantas espécies",
+          "de Pokémon você",
+          "acha que existem?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_5_TRAINER_1",
+      "before": [
+        [
+          "Espere aí!",
+          "Ficou enjoado?"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "fui descuidado!"
+        ]
+      ],
+      "after": [
+        [
+          "Meu amigo me disse",
+          "que existem 100",
+          "tipos de Pokémon.",
+          "Mas eu acho que",
+          "existem bem mais."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_8_TRAINER_0",
+      "before": [
+        [
+          "I travel alone",
+          "Eu sempre viajo",
+          "sozinho em minhas",
+          "jornadas!"
+        ],
+        [
+          "Meus Pokémon são",
+          "meus únicos",
+          "amigos!"
+        ]
+      ],
+      "end": [
+        [
+          "Meus,",
+          "meus amigos..."
+        ]
+      ],
+      "after": [
+        [
+          "Você deveria ser",
+          "mais gentil com",
+          "os amigos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_8_TRAINER_1",
+      "before": [
+        [
+          "Seu pentelho!",
+          "Como é atrevido!"
+        ]
+      ],
+      "end": [
+        [
+          "Humph!",
+          "Criança rude!"
+        ]
+      ],
+      "after": [
+        [
+          "Quero ficar",
+          "sozinho! Saia!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_8_TRAINER_2",
+      "before": [
+        [
+          "Eu amo Pokémon!",
+          "E você?"
+        ]
+      ],
+      "end": [
+        [
+          "Uau! ",
+          "Você é bom!"
+        ]
+      ],
+      "after": [
+        [
+          "Me deixe ser seu",
+          "amigo, OK?"
+        ],
+        [
+          "Daí podemos trocar",
+          "Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_8_TRAINER_3",
+      "before": [
+        [
+          "Eu coleciono Poké-",
+          "MON de todas as",
+          "partes do mundo!"
+        ]
+      ],
+      "end": [
+        [
+          "Ah não!",
+          "Rodei o mundo",
+          "todo por esses!"
+        ]
+      ],
+      "after": [
+        [
+          "Você feriu os meus",
+          "queridos Pokémon",
+          "estrangeiros!"
+        ],
+        [
+          "Eu exijo que você",
+          "cure eles em um",
+          "CENTRO Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_9_TRAINER_0",
+      "before": [
+        [
+          "Competir contra os",
+          "jovens mantém",
+          "minha juventude."
+        ]
+      ],
+      "end": [
+        [
+          "Boa",
+          "luta! Ah, já me",
+          "sinto jovem de",
+          "novamente!"
+        ]
+      ],
+      "after": [
+        [
+          "15 anos atrás, eu",
+          "teria vencido!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_9_TRAINER_1",
+      "before": [
+        [
+          "Olha só o que",
+          "eu fisguei!"
+        ]
+      ],
+      "end": [
+        [
+          "Estou",
+          "sem nada!"
+        ]
+      ],
+      "after": [
+        [
+          "Festa?"
+        ],
+        [
+          "As festividades do",
+          "cruzeiro já foram",
+          "encerradas."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_9_TRAINER_2",
+      "before": [
+        [
+          "Qual você prefere,",
+          "um Pokémon raro",
+          "ou um forte?"
+        ]
+      ],
+      "end": [
+        [
+          "Meus",
+          "cumprimentos!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu prefiro um",
+          "raro e forte."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_9_TRAINER_3",
+      "before": [
+        [
+          "Eu não te vi",
+          "na festa."
+        ]
+      ],
+      "end": [
+        [
+          "Pega leve!",
+          " "
+        ]
+      ],
+      "after": [
+        [
+          "Oh, adorei seu",
+          "Pokémon fortinho!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VERMILION_GYM_TRAINER_0",
+      "before": [
+        [
+          "Quando eu estava",
+          "no exército, o",
+          "Tenente SURGE era",
+          "meu comandante!"
+        ]
+      ],
+      "end": [
+        [
+          "Pare!",
+          "Você é muito bom!"
+        ]
+      ],
+      "after": [
+        [
+          "A porta não quer",
+          "abrir?"
+        ],
+        [
+          "Tenente SURGE é",
+          "muito cauteloso!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VERMILION_GYM_TRAINER_1",
+      "before": [
+        [
+          "Posso não ser um",
+          "guerreiro mas eu",
+          "sou muito bom",
+          "com eletricidade!"
+        ]
+      ],
+      "end": [
+        [
+          "Frito!"
+        ]
+      ],
+      "after": [
+        [
+          "OK, vou falar!"
+        ],
+        [
+          "TEN. SURGE disse",
+          "que escondeu os",
+          "botões que ativam",
+          "as portas dentro",
+          "de alguma coisa."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VERMILION_GYM_TRAINER_2",
+      "before": [
+        [
+          "Aqui não é lugar",
+          "para crianças!"
+        ]
+      ],
+      "end": [
+        [
+          "Uau!",
+          "Me surpreendeu!"
+        ]
+      ],
+      "after": [
+        [
+          "TEN. SURGE armou",
+          "trancas duplas!",
+          "Aqui vai a dica!"
+        ],
+        [
+          "Quando abrir a",
+          "1ª tranca, a 2ª",
+          "tranca estará bem",
+          "ao lado dessa!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_1_TRAINER_0",
+      "before": [
+        [
+          "Imagino se você",
+          "será bom o sufi-",
+          "ciente pra mim!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "perdi feio!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu queria nunca",
+          "ter perdido para",
+          "ninguém!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_1_TRAINER_1",
+      "before": [
+        [
+          "Posso ver que você",
+          "é bom! Permita-me",
+          "ver exatamente o",
+          "quão bom você é!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "tinha uma chance…"
+        ]
+      ],
+      "after": [
+        [
+          "Eu admito, você é",
+          "melhor do que eu!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_0",
+      "before": [
+        [
+          "ROTA DA VITÓRIA é",
+          "o teste final",
+          "dos treinadores!"
+        ]
+      ],
+      "end": [
+        [
+          "Aiah!"
+        ]
+      ],
+      "after": [
+        [
+          "Se estiver preso,",
+          "tente mover algu-",
+          "mas rochas por aí!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_1",
+      "before": [
+        [
+          "Ah, então você",
+          "quer desafiar a",
+          "ELITE DOS QUATRO?"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "me venceu!"
+        ]
+      ],
+      "after": [
+        [
+          "<RIVAL> também",
+          "passou por aqui!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_2",
+      "before": [
+        [
+          "Vamos!",
+          "Vou te chicotear!"
+        ]
+      ],
+      "end": [
+        [
+          "Fui",
+          "chicoteado!"
+        ]
+      ],
+      "after": [
+        [
+          "Você merece mesmo",
+          "estar aqui na",
+          "ROTA DA VITORIA!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_3",
+      "before": [
+        [
+          "Se você conseguir",
+          "passar por aqui,",
+          "você poderá ir",
+          "enfrentar a",
+          "ELITE DOS QUATRO!"
+        ]
+      ],
+      "end": [
+        [
+          "Não!",
+          "Inacreditável!"
+        ]
+      ],
+      "after": [
+        [
+          "Eu posso te vencer",
+          "quando se trata",
+          "de conhecimento",
+          "sobre Pokémon!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_4",
+      "before": [
+        [
+          "A ROTA DA VITÓRIA",
+          "é muito difícil?"
+        ]
+      ],
+      "end": [
+        [
+          "Bem",
+          "feito!"
+        ]
+      ],
+      "after": [
+        [
+          "Muitos treinadores",
+          "desistem do desa-",
+          "fio aqui."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_3_TRAINER_0",
+      "before": [
+        [
+          "Eu ouvi alguns",
+          "rumores sobre um",
+          "garoto prodígio!"
+        ]
+      ],
+      "end": [
+        [
+          "Os",
+          "rumores eram",
+          "mesmo verdade!"
+        ]
+      ],
+      "after": [
+        [
+          "Você derrotou",
+          "o GIOVANNI da",
+          "EQUIPE ROCKET?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_3_TRAINER_1",
+      "before": [
+        [
+          "Vou te mostrar o",
+          "quão bom você é!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "estou furiosa!"
+        ]
+      ],
+      "after": [
+        [
+          "Você me mostrou o",
+          "quão boa eu era!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_3_TRAINER_2",
+      "before": [
+        [
+          "Apenas o escolhido",
+          "pode passar aqui!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "não acredito!"
+        ]
+      ],
+      "after": [
+        [
+          "Todos os treina-",
+          "dores aqui estão",
+          "a caminho da LIGA",
+          "Pokémon!",
+          "Seja cuidadoso!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_3_TRAINER_3",
+      "before": [
+        [
+          "Treinadores vivem",
+          "a procura de",
+          "adversários mais",
+          "poderosos!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "Tão forte!"
+        ]
+      ],
+      "after": [
+        [
+          "Enfrentar batalhas",
+          "difíceis, vai te",
+          "deixar mais forte!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_0",
+      "before": [
+        [
+          "Ei! Você tem",
+          "Pokémon! Vamos",
+          "batalhar!"
+        ]
+      ],
+      "end": [
+        [
+          "Não!",
+          "Meu CATERPIE não",
+          "conseguiu vencer!"
+        ]
+      ],
+      "after": [
+        [
+          "Shiu! Você vai es-",
+          "pantar os insetos!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_1",
+      "before": [
+        [
+          "Ei! Não vou deixar",
+          "você escapar se",
+          "for um treinador!"
+        ]
+      ],
+      "end": [
+        [
+          "Hã?",
+          "Eu fiquei sem",
+          "nenhum Pokémon!"
+        ]
+      ],
+      "after": [
+        [
+          "Droga! Vou pegar",
+          "uns mais fortes!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_2",
+      "before": [
+        [
+          "Ei, espere aí!",
+          "Por que a pressa?"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "desisto! Você",
+          "é bom nisso!"
+        ]
+      ],
+      "after": [
+        [
+          "As vezes, você",
+          "pode encontrar",
+          "coisas no chão!"
+        ],
+        [
+          "Estou procurando",
+          "por algo que eu",
+          "deixei cair!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_0",
+      "before": [
+        [
+          "Hehe! Você já deve",
+          "estar sem gás a",
+          "essa hora!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "fiquei sem gás!"
+        ]
+      ],
+      "after": [
+        [
+          "Você precisa de",
+          "mais poder para",
+          "enfrentar o LÍDER",
+          "DO GINÁSIO!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_1",
+      "before": [
+        [
+          "Rrrroar! Estou",
+          "me enfurecendo!"
+        ]
+      ],
+      "end": [
+        [
+          "Argh!"
+        ]
+      ],
+      "after": [
+        [
+          "Ainda não sou",
+          "digno!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_2",
+      "before": [
+        [
+          "Pokémon e eu, nós",
+          "fazemos músicas",
+          "incríveis juntos!"
+        ]
+      ],
+      "end": [
+        [
+          "Você",
+          "está em perfeita",
+          "harmonia!"
+        ]
+      ],
+      "after": [
+        [
+          "Você sabe a iden-",
+          "tidade do nosso",
+          "LÍDER DE GINÁSIO?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_3",
+      "before": [
+        [
+          "Caratê é o estilo",
+          "supremo das artes",
+          "marciais!"
+        ]
+      ],
+      "end": [
+        [
+          "",
+          "Atchim!"
+        ]
+      ],
+      "after": [
+        [
+          "Se meus Pokémon",
+          "fossem bons de",
+          "Caratê como eu..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_4",
+      "before": [
+        [
+          "Um talentoso de",
+          "verdade vence com",
+          "estilo!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "escorreguei!"
+        ]
+      ],
+      "after": [
+        [
+          "O LÍDER vai me",
+          "repreender por",
+          "essa derrota!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_5",
+      "before": [
+        [
+          "Eu sou o REI DO",
+          "CARATÊ! Seu fim",
+          "será aqui comigo!"
+        ]
+      ],
+      "end": [
+        [
+          "Ayah!"
+        ]
+      ],
+      "after": [
+        [
+          "LIGA Pokémon?",
+          "Você? Não fique",
+          "tão convencido!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_6",
+      "before": [
+        [
+          "Seus Pokémon vão",
+          "se acovardar com",
+          "o estalo do meu",
+          "chicote!"
+        ]
+      ],
+      "end": [
+        [
+          "Au!",
+          "Que chicotada!"
+        ]
+      ],
+      "after": [
+        [
+          "Calma! Eu só fui",
+          "descuidado!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_7",
+      "before": [
+        [
+          "O GINÁSIO Pokémon",
+          "de VIRIDIANA es-",
+          "teve fechado por",
+          "muito tempo, mas",
+          "agora, o nosso",
+          "LÍDER voltou!"
+        ]
+      ],
+      "end": [
+        [
+          "Eu",
+          "fui derrotado?"
+        ]
+      ],
+      "after": [
+        [
+          "Você só poderá ir",
+          "na LIGA Pokémon",
+          "se derrotar nosso",
+          "LÍDER DE GINÁSIO!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ZAPDOS",
+      "before": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "end": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "after": [
+        [
+          "Gyaoo!"
+        ]
+      ]
+    }
+  ],
+  "dexText": {
+    "1": [
+      [
+        "Ao nascer uma",
+        "estranha semente",
+        "foi plantada em"
+      ],
+      [
+        "suas costas, ela",
+        "cresce e floresce",
+        "com esse Pokémon"
+      ]
+    ],
+    "2": [
+      [
+        "Quando o bulbo em",
+        "suas costas cresce",
+        "demais, ele perde"
+      ],
+      [
+        "a capacidade de",
+        "ficar de pé sobre",
+        "as patas de trás"
+      ]
+    ],
+    "3": [
+      [
+        "A planta floresce",
+        "quando está absor-",
+        "vendo a energia"
+      ],
+      [
+        "solar. Ele se man-",
+        "tém em movimento",
+        "a procura de luz"
+      ]
+    ],
+    "4": [
+      [
+        "Prefere ficar em",
+        "ambientes quentes.",
+        "Quando chove,"
+      ],
+      [
+        "dizem que jorra",
+        "vapor da ponta",
+        "de sua cauda"
+      ]
+    ],
+    "5": [
+      [
+        "Quando balança suaWhen it swings",
+        "cauda flamejante,its burning tail,",
+        "consegue elevar ait elevates the"
+      ],
+      [
+        "temperatura dotemperature to",
+        "ambiente a níveisunbearably high",
+        "insuportáveislevels"
+      ]
+    ],
+    "6": [
+      [
+        "Cospe fogo quente",
+        "suficiente para",
+        "derreter pedras."
+      ],
+      [
+        "Costuma causar in-",
+        "cêndios florestais",
+        "por acidente"
+      ]
+    ],
+    "7": [
+      [
+        "Após nascer, suas",
+        "costas endurecem",
+        "formando um casco."
+      ],
+      [
+        "Lança poderosos",
+        "jatos de espuma",
+        "pela boca"
+      ]
+    ],
+    "8": [
+      [
+        "Se esconde na água",
+        "para observar suas",
+        "presas desatentas."
+      ],
+      [
+        "Ao nadar, move as",
+        "suas orelhas para",
+        "se equilibrar"
+      ]
+    ],
+    "9": [
+      [
+        "Um Pokémon brutal",
+        "com canhões de ",
+        "água pressurizada"
+      ],
+      [
+        "em seu casco. Os",
+        "usa para golpes em",
+        "alta velocidade"
+      ]
+    ],
+    "10": [
+      [
+        "Seus pés curtos",
+        "são repletos de",
+        "ventosas que o "
+      ],
+      [
+        "permitem escalar",
+        "facilmente paredes",
+        "e encostas"
+      ]
+    ],
+    "11": [
+      [
+        "Esse Pokémon fica",
+        "vulnerável a ata-",
+        "ques enquanto sua"
+      ],
+      [
+        "casca está mole,",
+        "expondo seu corpo",
+        "fraco e delicado"
+      ]
+    ],
+    "12": [
+      [
+        "Em batalha, bate",
+        "suas asas em alta",
+        "velocidade para"
+      ],
+      [
+        "soltar no ar uma",
+        "poeira altamente",
+        "tóxica"
+      ]
+    ],
+    "13": [
+      [
+        "Comumente achado",
+        "em florestas,",
+        "comendo folhas."
+      ],
+      [
+        "Possui um afiado",
+        "e venenoso ferrão",
+        "em sua cabeça"
+      ]
+    ],
+    "14": [
+      [
+        "Praticamente inca-",
+        "paz de se mover,",
+        "esse Pokémon pode"
+      ],
+      [
+        "apenas endurecer o",
+        "seu casulo como",
+        "forma de proteção"
+      ]
+    ],
+    "15": [
+      [
+        "Voa em alta velo-",
+        "cidade e ataca",
+        "usando seus enor-"
+      ],
+      [
+        "mes ferrões vene-",
+        "nosos dos seus",
+        "braços e cauda"
+      ]
+    ],
+    "16": [
+      [
+        "É comumente visto;",
+        "em qualquer bosque;",
+        "ou florestas. Ele;"
+      ],
+      [
+        "bate as asas no;",
+        "nível do solo para;",
+        "levantar poeira;"
+      ]
+    ],
+    "17": [
+      [
+        "Muito protetivo de",
+        "sua vasta área",
+        "territorial,"
+      ],
+      [
+        "esse Pokémon irá",
+        "bicar ferozmente",
+        "qualquer intruso"
+      ]
+    ],
+    "18": [
+      [
+        "Para caçar, ele",
+        "voa sobre a água",
+        "em alta velocidade"
+      ],
+      [
+        "para pegar presas",
+        "distraídas, como",
+        "as MAGIKARP"
+      ]
+    ],
+    "19": [
+      [
+        "Morde qualquer ",
+        "coisa quando é",
+        "atacado. Pequenos"
+      ],
+      [
+        "e bem rápidos, são",
+        "uma visão comum em",
+        "vários locais"
+      ]
+    ],
+    "20": [
+      [
+        "Usa seus bigodes",
+        "para manter o seu",
+        "equilíbrio. E apa-"
+      ],
+      [
+        "renta andar mais",
+        "devagar caso eles",
+        "forem cortados"
+      ]
+    ],
+    "21": [
+      [
+        "Come insetos em",
+        "áreas gramadas.",
+        "Ele bate suas asas"
+      ],
+      [
+        "em alta velocidade",
+        "para se manter",
+        "pairando no ar"
+      ]
+    ],
+    "22": [
+      [
+        "Com suas grandes e",
+        "magníficas asas,",
+        "ele pode se manter"
+      ],
+      [
+        "pairando no ar sem",
+        "nunca ter que pou-",
+        "sar e descansar"
+      ]
+    ],
+    "23": [
+      [
+        "Se move de forma",
+        "furtiva e silenci-",
+        "osa. Come os ovos"
+      ],
+      [
+        "de aves pequenas,",
+        "como PIDGEY, engo-",
+        "lindo-os inteiros"
+      ]
+    ],
+    "24": [
+      [
+        "Há rumores que as",
+        "ferozes marcas de",
+        "aviso em seu ven-"
+      ],
+      [
+        "tre são diferentes",
+        "de acordo com a",
+        "região que vive"
+      ]
+    ],
+    "25": [
+      [
+        "Quando vários",
+        "desses Pokémon se",
+        "reúnem, a sua "
+      ],
+      [
+        "eletricidade pode",
+        "causar tempesta-",
+        "des elétricas"
+      ]
+    ],
+    "26": [
+      [
+        "Sua longa cauda",
+        "serve como fio",
+        "terra para se"
+      ],
+      [
+        "proteger de sua",
+        "própria alta",
+        "voltagem"
+      ]
+    ],
+    "27": [
+      [
+        "Cava fundo no solo",
+        "em locais áridos e",
+        "distantes da água."
+      ],
+      [
+        "Ele emerge para a",
+        "superfície apenas",
+        "para caçar comida"
+      ]
+    ],
+    "28": [
+      [
+        "Se enrola em uma",
+        "bola espinhenta",
+        "quando é ameaçado,"
+      ],
+      [
+        "assim pode rolar",
+        "tanto para atacar",
+        "quanto escapar"
+      ]
+    ],
+    "29": [
+      [
+        "Embora pequena,",
+        "seus espinhos",
+        "venenosos a"
+      ],
+      [
+        "tornam perigosa.",
+        "As fêmeas possuem",
+        "chifres menores"
+      ]
+    ],
+    "30": [
+      [
+        "O chifre da fêmea",
+        "cresce mais deva-",
+        "gar. Ela prefere"
+      ],
+      [
+        "usar ataques físi-",
+        "cos como arranhões",
+        "e mordidas"
+      ]
+    ],
+    "31": [
+      [
+        "Suas escamas duras",
+        "lhe dão uma forte",
+        "proteção. Ela usa"
+      ],
+      [
+        "sua massa robusta",
+        "para executar ",
+        "golpes poderosos"
+      ]
+    ],
+    "32": [
+      [
+        "Ergue suas orelhas",
+        "para sentir o pe-",
+        "rigo. Quanto maior"
+      ],
+      [
+        "são seus espinhos,",
+        "mais forte será o",
+        "veneno secretado"
+      ]
+    ],
+    "33": [
+      [
+        "Um Pokémon muito",
+        "agressivo que é",
+        "rápido no ataque."
+      ],
+      [
+        "O chifre em sua",
+        "cabeça secreta um",
+        "poderoso veneno"
+      ]
+    ],
+    "34": [
+      [
+        "Usa sua poderosa",
+        "cauda em batalha",
+        "para apertar, es-"
+      ],
+      [
+        "magar, e então",
+        "quebrar os ossos",
+        "de suas presas"
+      ]
+    ],
+    "35": [
+      [
+        "Sua aparência fofa",
+        "e mágica têm mui-",
+        "tos admiradores."
+      ],
+      [
+        "É raro e encontra-",
+        "do apenas em ",
+        "algumas áreas"
+      ]
+    ],
+    "36": [
+      [
+        "Um Pokémon fada",
+        "tímido e raramente",
+        "visto. Vai correr"
+      ],
+      [
+        "e se esconder no",
+        "momento que sentir",
+        "presença humana"
+      ]
+    ],
+    "37": [
+      [
+        "Em seu nascimento,",
+        "possui apenas uma",
+        "cauda. Ela então"
+      ],
+      [
+        "se divide a partir",
+        "da ponta enquanto",
+        "ele envelhece"
+      ]
+    ],
+    "38": [
+      [
+        "Muito inteligente",
+        "e vingativo. Agar-",
+        "rar uma de suas"
+      ],
+      [
+        "várias caudas pode",
+        "resultar em 1000",
+        "anos de maldição"
+      ]
+    ],
+    "39": [
+      [
+        "Quando seus olhos",
+        "enormes se ilumi-",
+        "nam, uma melodia"
+      ],
+      [
+        "suave e misteriosa",
+        "embala seus inimi-",
+        "gos e os adormece"
+      ]
+    ],
+    "40": [
+      [
+        "Seu corpo é macio",
+        "e emborrachado. ",
+        "Quando se irrita,"
+      ],
+      [
+        "ele suga ar e se",
+        "infla até atingir",
+        "um tamanho enorme"
+      ]
+    ],
+    "41": [
+      [
+        "Forma colônias em",
+        "locais eternamente",
+        "escuros. Usa ondas"
+      ],
+      [
+        "ultrassônicas para",
+        "identificar e cap-",
+        "turar suas presas"
+      ]
+    ],
+    "42": [
+      [
+        "Quando ataca, não",
+        "vai parar de sugar",
+        "energia da vítima"
+      ],
+      [
+        "mesmo que fique",
+        "pesado demais para",
+        "conseguir voar"
+      ]
+    ],
+    "43": [
+      [
+        "Durante o dia,",
+        "mantém sua face",
+        "enterrada no solo."
+      ],
+      [
+        "À noite, vagueia",
+        "pelos campos plan-",
+        "tando sementes"
+      ]
+    ],
+    "44": [
+      [
+        "O fluído que ",
+        "escorre de sua",
+        "boca não é baba,"
+      ],
+      [
+        "é nectar, usado",
+        "para atrair as",
+        "suas presas"
+      ]
+    ],
+    "45": [
+      [
+        "Quanto maior são",
+        "suas pétalas,",
+        "mais pólen tóxico"
+      ],
+      [
+        "irá armazenar. Sua",
+        "cabeça fica pesada",
+        "e difícil erguer"
+      ]
+    ],
+    "46": [
+      [
+        "Cava para sugar as",
+        "raízes de árvores.",
+        "O cogumelo em suas"
+      ],
+      [
+        "costas cresce su-",
+        "gando nutrientes",
+        "do seu hospedeiro"
+      ]
+    ],
+    "47": [
+      [
+        "Um par de parasita",
+        "e hospedeiro, onde",
+        "o fungo parasita"
+      ],
+      [
+        "já tomou conta do",
+        "inseto hospedeiro.",
+        "Gosta de humidade"
+      ]
+    ],
+    "48": [
+      [
+        "Vive nas sombras ",
+        "de árvores altas,",
+        "onde se alimenta"
+      ],
+      [
+        "de insetos. Ele é",
+        "atraído por luzes",
+        "durante a noite"
+      ]
+    ],
+    "49": [
+      [
+        "As escamas finas",
+        "como pó que cobrem",
+        "as suas asas são"
+      ],
+      [
+        "coloridas para",
+        "indicar o tipo de",
+        "veneno que possui"
+      ]
+    ],
+    "50": [
+      [
+        "Vive a cerca de um",
+        "metro no subsolo,",
+        "se alimentando das"
+      ],
+      [
+        "raízes de plantas.",
+        "Raramente aparece",
+        "acima da terra"
+      ]
+    ],
+    "51": [
+      [
+        "Uma equipe de DI-",
+        "GLETTs trigêmeos.",
+        "Podem desencadear"
+      ],
+      [
+        "grandes terremotos",
+        "enquanto cava a ",
+        "100km no subsolo"
+      ]
+    ],
+    "52": [
+      [
+        "Adora objetos cir-",
+        "curales. Durante",
+        "a noite, costuma"
+      ],
+      [
+        "vagar pelas ruas",
+        "a procura de",
+        "moedas perdidas"
+      ]
+    ],
+    "53": [
+      [
+        "Apesar do seu pelo",
+        "ter muitos admira-",
+        "dores, ele é muito"
+      ],
+      [
+        "difícil de criar",
+        "devido a sua natu-",
+        "reza malvada"
+      ]
+    ],
+    "54": [
+      [
+        "Enquanto distrai",
+        "seus inimigos com",
+        "seu olhar vago,"
+      ],
+      [
+        "esse Pokémon astu-",
+        "to usa seus pode-",
+        "res telecinéticos"
+      ]
+    ],
+    "55": [
+      [
+        "Comumente visto",
+        "nadando elegante-",
+        "mente na margem de"
+      ],
+      [
+        "lagos. As vezes é",
+        "confundido com o",
+        "mitológico Kappa"
+      ]
+    ],
+    "56": [
+      [
+        "Extremamente rápi-",
+        "do e nervoso. Ele",
+        "pode estar dócil"
+      ],
+      [
+        "em um momento e",
+        "então se agitar",
+        "em um instante"
+      ]
+    ],
+    "57": [
+      [
+        "Está sempre furio-",
+        "so e pronto para",
+        "atacar. Nunca para"
+      ],
+      [
+        "de perseguir sua",
+        "presa até que con-",
+        "siga capturá-las"
+      ]
+    ],
+    "58": [
+      [
+        "É muito territori-",
+        "alista. Costuma",
+        "latir e morder"
+      ],
+      [
+        "para repelir os",
+        "intrusos de seu",
+        "território"
+      ]
+    ],
+    "59": [
+      [
+        "Um Pokémon que tem",
+        "sido admirado des-",
+        "de o passado pela"
+      ],
+      [
+        "sua beleza. Corre",
+        "agilmente como se",
+        "tivesse asas"
+      ]
+    ],
+    "60": [
+      [
+        "Suas pernas recém-",
+        "nascidas não lhe",
+        "deixam correr. Ele"
+      ],
+      [
+        "prefere continuar",
+        "nadando do que",
+        "tentar caminhar"
+      ]
+    ],
+    "61": [
+      [
+        "Capaz de viver",
+        "dentro e fora da",
+        "água. Quando está"
+      ],
+      [
+        "fora, sua bastante",
+        "para manter seu",
+        "corpo úmido"
+      ]
+    ],
+    "62": [
+      [
+        "Um exímio nadador,",
+        "na modalidade de",
+        "peito e borboleta,"
+      ],
+      [
+        "facilmente vencen-",
+        "do os melhores",
+        "nadadores humanos"
+      ]
+    ],
+    "63": [
+      [
+        "Com sua habilidadeUsing its ability",
+        "de ler mentes, eleto read minds, it",
+        "pode pressentirwill identify"
+      ],
+      [
+        "o perigo e o caosimpending danger",
+        "e com sua menteand TELEPORT to",
+        "se TELEPORTARsafety"
+      ]
+    ],
+    "64": [
+      [
+        "Seu corpo emite",
+        "ondas alfa espe-",
+        "ciais que induzem"
+      ],
+      [
+        "dores de cabeças",
+        "apenas por estar",
+        "perto dele"
+      ]
+    ],
+    "65": [
+      [
+        "Seu cérebro pode",
+        "superar um super-",
+        "computador."
+      ],
+      [
+        "Seu quociente de",
+        "inteligência pode",
+        "passar de 5,000"
+      ]
+    ],
+    "66": [
+      [
+        "Adora exercitar os",
+        "seus músculos. ",
+        "Treina todo tipo"
+      ],
+      [
+        "de artes marciais",
+        "para ficar cada",
+        "vez mais forte"
+      ]
+    ],
+    "67": [
+      [
+        "Seu corpo musculo-",
+        "so é tão poderoso,",
+        "que ele precisa de"
+      ],
+      [
+        "um cinto especial",
+        "para regular seus",
+        "movimentos"
+      ]
+    ],
+    "68": [
+      [
+        "Usando seus múscu-",
+        "los incríveis, ele",
+        "dispara socos po-"
+      ],
+      [
+        "derosos que podem",
+        "enviar a vítima",
+        "além do horizonte"
+      ]
+    ],
+    "69": [
+      [
+        "Um Pokémon carní-",
+        "voro que aprisiona",
+        "e come insetos."
+      ],
+      [
+        "Utiliza seus pés",
+        "enraizados no solo",
+        "para se hidratar"
+      ]
+    ],
+    "70": [
+      [
+        "Cospe Pó VENENOSO",
+        "para imobilizar o",
+        "inimigo e então"
+      ],
+      [
+        "finalizá-lo com",
+        "seus poderosos",
+        "borrifos de ÁCIDO"
+      ]
+    ],
+    "71": [
+      [
+        "Dizem que vivem em",
+        "colônias enormes",
+        "em mata fechada,"
+      ],
+      [
+        "apesar que ninguém",
+        "nunca jamais tenha",
+        "retornado de lá"
+      ]
+    ],
+    "72": [
+      [
+        "Deriva nos mares",
+        "rasos. Pescadores",
+        "que o pegam por"
+      ],
+      [
+        "acidente acabam",
+        "sendo punidos por",
+        "seu ácido ardente"
+      ]
+    ],
+    "73": [
+      [
+        "Os tentáculos nor-",
+        "malmente se mantém",
+        "curtos. Mas quando"
+      ],
+      [
+        "caça, se extendem",
+        "para agarrar as",
+        "suas presas"
+      ]
+    ],
+    "74": [
+      [
+        "Encontrado em cam-",
+        "pos e montanhas.",
+        "Confundido por"
+      ],
+      [
+        "rochas, as pessoas",
+        "comumente pisam ou",
+        "tropeçam neles"
+      ]
+    ],
+    "75": [
+      [
+        "Rola ladeira abai-",
+        "xo para se mover.",
+        "Passa por cima de"
+      ],
+      [
+        "qualquer obstáculo",
+        "sem desviar ou",
+        "perder velocidade"
+      ]
+    ],
+    "76": [
+      [
+        "Seu corpo de pedra",
+        "é extremamente du-",
+        "ro e resistente."
+      ],
+      [
+        "Pode facilmente",
+        "aguentar explosões",
+        "de dinamite"
+      ]
+    ],
+    "77": [
+      [
+        "Seus cascos são 10",
+        "vezes mais duros",
+        "que diamante. Pode"
+      ],
+      [
+        "pisotear qualquer",
+        "coisa em instan-",
+        "tes, até virar po"
+      ]
+    ],
+    "78": [
+      [
+        "Muito competitivo,",
+        "esse Pokémon vai",
+        "perseguir qualquer"
+      ],
+      [
+        "coisa que se mova",
+        "rápido apenas para",
+        "apostar corrida"
+      ]
+    ],
+    "79": [
+      [
+        "Inacreditavelmente",
+        "lento e desligado.",
+        "Demora 5 segundos"
+      ],
+      [
+        "para que ele sinta",
+        "alguma dor quando",
+        "está sob ataque"
+      ]
+    ],
+    "80": [
+      [
+        "O SHELLDER que",
+        "está preso em sua",
+        "cauda, parece se"
+      ],
+      [
+        "alimentar dos res-",
+        "tos deixados pelo",
+        "seu hospedeiro"
+      ]
+    ],
+    "81": [
+      [
+        "Usa anti-gravidade",
+        "para se manter em",
+        "suspensão. Aparece"
+      ],
+      [
+        "sem qualquer aviso",
+        "usando golpes como",
+        "ONDAS TROVãO"
+      ]
+    ],
+    "82": [
+      [
+        "Formado por vários",
+        "MAGNEMITEs ligados",
+        "juntos. Aparecem"
+      ],
+      [
+        "quando as manchas",
+        "e tempestades",
+        "solares aumentam"
+      ]
+    ],
+    "83": [
+      [
+        "O ramo de cebola",
+        "verde que ele se-",
+        "gura é uma arma."
+      ],
+      [
+        "Ele usa isso como",
+        "se fosse uma espa-",
+        "da de metal"
+      ]
+    ],
+    "84": [
+      [
+        "Uma ave que com-",
+        "pensa sua falta de",
+        "voo com sua alta"
+      ],
+      [
+        "velocidade com os",
+        "pés, deixando lar-",
+        "gas pegadas"
+      ]
+    ],
+    "85": [
+      [
+        "Usa seus três cé-",
+        "rebros para criar",
+        "planos complexos."
+      ],
+      [
+        "Enquanto duas ca-",
+        "beças dormem, uma",
+        "fica acordada"
+      ]
+    ],
+    "86": [
+      [
+        "O chifre protube-",
+        "rante de sua cabe-",
+        "ça é muito duro."
+      ],
+      [
+        "Ele é usado para",
+        "atravessar grossos",
+        "blocos de gelo"
+      ]
+    ],
+    "87": [
+      [
+        "Armazena energia",
+        "térmica em seu",
+        "corpo. Nada a"
+      ],
+      [
+        "estáveis 15km/h",
+        "mesmo em intensas",
+        "águas geladas"
+      ]
+    ],
+    "88": [
+      [
+        "Aparece em áreas",
+        "imundas. Sobrevive",
+        "sugando a lama po-"
+      ],
+      [
+        "luída que é despe-",
+        "jada por fábricas",
+        "e indústrias"
+      ]
+    ],
+    "89": [
+      [
+        "Coberto por uma",
+        "grossa camada de",
+        "lama imunda e no-"
+      ],
+      [
+        "jenta, que até as",
+        "suas pegadas são",
+        "cheias de veneno"
+      ]
+    ],
+    "90": [
+      [
+        "Sua concha dura",
+        "repele qualquer",
+        "tipo de ataque."
+      ],
+      [
+        "Só fica vulnerável",
+        "quando a sua con-",
+        "cha está aberta"
+      ]
+    ],
+    "91": [
+      [
+        "Quando é atacado,",
+        "lança seus espi-",
+        "nhos em rápidas"
+      ],
+      [
+        "rajadas. O seu",
+        "interior nunca",
+        "foi visto"
+      ]
+    ],
+    "92": [
+      [
+        "Quase invisível,",
+        "esse Pokémon gaso-",
+        "so envolve sua"
+      ],
+      [
+        "presa e a coloca",
+        "para dormir sem",
+        "que ela perceba"
+      ]
+    ],
+    "93": [
+      [
+        "Por causa de sua",
+        "habilidade de ",
+        "atravessar paredes"
+      ],
+      [
+        "sólidas, é dito",
+        "que veio de outra",
+        "dimensão"
+      ]
+    ],
+    "94": [
+      [
+        "Sob a lua cheia,",
+        "esse Pokémon gosta",
+        "de imitar a sombra"
+      ],
+      [
+        "das pessoas para",
+        "então rir quando",
+        "elas se assustam"
+      ]
+    ],
+    "95": [
+      [
+        "Conforme cresce,",
+        "as partes de pedra",
+        "seu corpo endure-"
+      ],
+      [
+        "cem ficando pare-",
+        "cidas com diamante",
+        "de cor escura"
+      ]
+    ],
+    "96": [
+      [
+        "Coloca os inimigos",
+        "para dormir e come",
+        "os seus sonhos."
+      ],
+      [
+        "Ocasionalmente fi-",
+        "ca doente se comer",
+        "sonhos ruins"
+      ]
+    ],
+    "97": [
+      [
+        "Quando fixa seu",
+        "olhar em um inimi-",
+        "go, usa uma mistu-"
+      ],
+      [
+        "ra de ataques psí-",
+        "quicos, como CON-",
+        "FUSãO e HIPNOSE"
+      ]
+    ],
+    "98": [
+      [
+        "Suas pinças não",
+        "são apenas podero-",
+        "sas armas, mas"
+      ],
+      [
+        "também usadas para",
+        "se equilibrar en-",
+        "quanto anda"
+      ]
+    ],
+    "99": [
+      [
+        "Sua pinça maior",
+        "possui 10000CV",
+        "de esmagamento."
+      ],
+      [
+        "Entretanto, seu",
+        "tamanho a torna",
+        "difícil manusear"
+      ]
+    ],
+    "100": [
+      [
+        "Geralmente encon-",
+        "trado em úsinas",
+        "elétricas. Facil-"
+      ],
+      [
+        "mente confundido",
+        "com uma Poké Bola,",
+        "ataca os curiosos"
+      ]
+    ],
+    "101": [
+      [
+        "Armazena energia",
+        "elétrica sob alta",
+        "pressão. As vezes"
+      ],
+      [
+        "pode explodir por",
+        "pouca ou nenhuma",
+        "provocação"
+      ]
+    ],
+    "102": [
+      [
+        "Comumente confun-",
+        "dido com ovos.",
+        "Quando incomodado,"
+      ],
+      [
+        "eles se juntam ra-",
+        "pidamente e atacam",
+        "em conjunto"
+      ]
+    ],
+    "103": [
+      [
+        "Diz a lenda que em",
+        "raras ocasiões, ",
+        "uma de suas cabe-"
+      ],
+      [
+        "ças cai e continua",
+        "a viver, na forma",
+        "de um EXEGGCUTE"
+      ]
+    ],
+    "104": [
+      [
+        "Como ele nunca re-",
+        "move seu capacete",
+        "de crânio, ninguém"
+      ],
+      [
+        "nunca viu o rosto",
+        "verdadeiro desse",
+        "Pokémon"
+      ]
+    ],
+    "105": [
+      [
+        "O osso que ele",
+        "segura é sua prin-",
+        "cipal arma. Habil-"
+      ],
+      [
+        "mente o atira como",
+        "um bumerangue para",
+        "acertar inimigos"
+      ]
+    ],
+    "106": [
+      [
+        "Quando está com",
+        "pressa, alonga",
+        "suas pernas."
+      ],
+      [
+        "Corre suavemente",
+        "num galope de pas-",
+        "sos extra longos"
+      ]
+    ],
+    "107": [
+      [
+        "Enquanto aparenta",
+        "não estar fazendo",
+        "nada, dispara seus"
+      ],
+      [
+        "socos tão rápidos",
+        "que é impossível",
+        "de se ver"
+      ]
+    ],
+    "108": [
+      [
+        "Sua língua pode se",
+        "extender como a de",
+        "um camaleão. Deixa"
+      ],
+      [
+        "uma sensação de",
+        "formigamento em",
+        "quem for lambido"
+      ]
+    ],
+    "109": [
+      [
+        "Como ele armazena",
+        "diversos tipos de",
+        "gases tóxicos em"
+      ],
+      [
+        "seu corpo, pode",
+        "explodir a qual-",
+        "quer momento"
+      ]
+    ],
+    "110": [
+      [
+        "Quando dois tipos",
+        "de gases venenosos",
+        "se encontram, 2"
+      ],
+      [
+        "KOFFINGs se fundem",
+        "em um WEEZING após",
+        "muitos anos"
+      ]
+    ],
+    "111": [
+      [
+        "Seus ossos massi-",
+        "vos são 1000 vezes",
+        "mais duros que os"
+      ],
+      [
+        "de humano. Podendo",
+        "facilmente mandar",
+        "carros pelos ares"
+      ]
+    ],
+    "112": [
+      [
+        "Protegido por um",
+        "couro que parece",
+        "uma armadura, ele"
+      ],
+      [
+        "é capaz de viver",
+        "em lava derretida",
+        "a 2000º Celcius"
+      ]
+    ],
+    "113": [
+      [
+        "Um Pokémon raro eA rare and elusive",
+        "elusivo que dizemPokémon that is",
+        "trazer felicidadesaid to bring"
+      ],
+      [
+        "para aqueleshappiness to those",
+        "que conseguemwho manage to get",
+        "capturá-loit"
+      ]
+    ],
+    "114": [
+      [
+        "Todo o seu corpo é",
+        "enrolado por lar-",
+        "gas vinhas que se"
+      ],
+      [
+        "parecem com algas",
+        "marinhas, que se",
+        "balançam ao andar"
+      ]
+    ],
+    "115": [
+      [
+        "Antes de completarThe infant rarely",
+        "3 anos de idade,ventures out of",
+        "seu filhoteits mother's"
+      ],
+      [
+        "raramente saiprotective pouch",
+        "de sua bolsauntil it is 3",
+        "protetorayears old"
+      ]
+    ],
+    "116": [
+      [
+        "Conhecido por der-",
+        "rubar insetos em",
+        "pleno voo, com"
+      ],
+      [
+        "seu preciso jato",
+        "de tinta. Faz seu",
+        "ninho em corais"
+      ]
+    ],
+    "117": [
+      [
+        "É capaz de nadar",
+        "rapidamente para",
+        "trás usando suas"
+      ],
+      [
+        "nadadeiras peito-",
+        "rais em forma de",
+        "asas e sua cauda"
+      ]
+    ],
+    "118": [
+      [
+        "Sua nadadeira tra-",
+        "seira ondula como",
+        "um elegante vesti-"
+      ],
+      [
+        "do de gala, lhe",
+        "dando o apelido de",
+        "a Rainha d'água"
+      ]
+    ],
+    "119": [
+      [
+        "Durante a estação",
+        "de acasalamento no",
+        "outono, são vistos"
+      ],
+      [
+        "nadando poderosa-",
+        "mente em afluentes",
+        "rio acima"
+      ]
+    ],
+    "120": [
+      [
+        "Um Pokémon enigmá-",
+        "tico que pode re-",
+        "generar qualquer"
+      ],
+      [
+        "apêndice de seu",
+        "corpo que for per-",
+        "dido em batalha"
+      ]
+    ],
+    "121": [
+      [
+        "A pedra em seu",
+        "centro brilha com",
+        "as sete cores do"
+      ],
+      [
+        "arco-íris. Algumas",
+        "pessoas a usam",
+        "como joia"
+      ]
+    ],
+    "122": [
+      [
+        "Se for interrompi-",
+        "do enquanto faz a",
+        "sua mímica, irá"
+      ],
+      [
+        "encher o agressor",
+        "de tapas com suas",
+        "mãos enormes"
+      ]
+    ],
+    "123": [
+      [
+        "Ágil e rápido como",
+        "um ninja, é capaz",
+        "de criar a ilusão"
+      ],
+      [
+        "de haver mais de",
+        "um dele, enquanto",
+        "fatia suas presas"
+      ]
+    ],
+    "124": [
+      [
+        "Move seus quadris",
+        "de forma sedutora",
+        "enquanto anda. Faz"
+      ],
+      [
+        "com que as pessoas",
+        "dancem em uníssono",
+        "a seus movimentos"
+      ]
+    ],
+    "125": [
+      [
+        "Normalmente encon-",
+        "trado perto de",
+        "usinas elétricas,"
+      ],
+      [
+        "perambulam e podem",
+        "causar apagões nas",
+        "cidades próximas"
+      ]
+    ],
+    "126": [
+      [
+        "Seu corpo sempre",
+        "queima em um bri-",
+        "lho laranjado que"
+      ],
+      [
+        "o permite a se ",
+        "esconder perfeita-",
+        "mente no fogo"
+      ]
+    ],
+    "127": [
+      [
+        "Se não conseguir",
+        "esmagar suas víti-",
+        "mas com suas pin-"
+      ],
+      [
+        "ças, ele as gira e",
+        "arremessa com um",
+        "força violenta"
+      ]
+    ],
+    "128": [
+      [
+        "Quando ele tem um",
+        "inimigo em mira,",
+        "avança furiosamen-"
+      ],
+      [
+        "te enquanto chico-",
+        "teia seu corpo com",
+        "seus longos rabos"
+      ]
+    ],
+    "129": [
+      [
+        "Num passado dis-",
+        "tante, já foi bem",
+        "mais poderoso que"
+      ],
+      [
+        "que seus fracos",
+        "descendentes que",
+        "existem hoje"
+      ]
+    ],
+    "130": [
+      [
+        "Raramente visto na",
+        "natureza. Grande e",
+        "feroz, é capaz de"
+      ],
+      [
+        "destruir cidades",
+        "inteiras durante",
+        "ataques de fúria"
+      ]
+    ],
+    "131": [
+      [
+        "Um Pokémon que foi",
+        "caçado até quase a",
+        "extinção. Eles"
+      ],
+      [
+        "podem transportar",
+        "pessoas através",
+        "da água"
+      ]
+    ],
+    "132": [
+      [
+        "Capaz de copiar o",
+        "código genético do",
+        "inimigo para então"
+      ],
+      [
+        "se transformatar",
+        "instantaneamente",
+        "em sua duplicata"
+      ]
+    ],
+    "133": [
+      [
+        "Seu código genéti-",
+        "co é irregular,",
+        "e pode sofrer"
+      ],
+      [
+        "mutações se for",
+        "exposto a alguma",
+        "PEDRA elemental"
+      ]
+    ],
+    "134": [
+      [
+        "Vive próximo da",
+        "água. Devido sua",
+        "longa cauda com"
+      ],
+      [
+        "barbatanas as ",
+        "vezes é confundido",
+        "com uma sereia"
+      ]
+    ],
+    "135": [
+      [
+        "Ele acumula íons",
+        "negativos da",
+        "atmosfera para"
+      ],
+      [
+        "disparar raios",
+        "elétricos de mais",
+        "de 10000 volts"
+      ]
+    ],
+    "136": [
+      [
+        "Enquanto armazena",
+        "energia térmica em",
+        "seu corpo, sua"
+      ],
+      [
+        "temperatura pode",
+        "atingir mais de",
+        "800 graus Celsius"
+      ]
+    ],
+    "137": [
+      [
+        "Um Pokémon feito",
+        "inteiramente em",
+        "código de progra-"
+      ],
+      [
+        "mação. Capaz de se",
+        "mover livremente",
+        "no ciberespaço"
+      ]
+    ],
+    "138": [
+      [
+        "Apesar de estar",
+        "extinto, em raras",
+        "ocasiões, ele pode"
+      ],
+      [
+        "ser geneticamente",
+        "ressuscitado atra-",
+        "vés de fósseis"
+      ]
+    ],
+    "139": [
+      [
+        "Um Pokémon pré-",
+        "histórico que",
+        "morreu quando sua"
+      ],
+      [
+        "concha ficou pesa-",
+        "da demais, impos-",
+        "silitando caçar"
+      ]
+    ],
+    "140": [
+      [
+        "Um Pokémon que foi",
+        "ressuscitado de",
+        "um fóssil encon-"
+      ],
+      [
+        "trado onde um dia",
+        "já foi o fundo dos",
+        "oceanos antigos"
+      ]
+    ],
+    "141": [
+      [
+        "Sua forma lisa é",
+        "perfeita para na-",
+        "dar. Usa as garras"
+      ],
+      [
+        "para fatiar presas",
+        "e drenar os seus",
+        "fluídos corporais"
+      ]
+    ],
+    "142": [
+      [
+        "Um feroz, e pré-",
+        "histórico Pokémon",
+        "que ataca a gar-"
+      ],
+      [
+        "ganta de sua presa",
+        "com dentes afiados",
+        "em forma de serra"
+      ]
+    ],
+    "143": [
+      [
+        "Muito preguiçoso.",
+        "Só come e dorme.",
+        "Conforme aumenta"
+      ],
+      [
+        "seu peso enorme,",
+        "fica cada vez mais",
+        "preguiçoso"
+      ]
+    ],
+    "144": [
+      [
+        "Uma lendária ave",
+        "Pokémon que dizem",
+        "aparecer para as"
+      ],
+      [
+        "pessoas condenadas",
+        "que se perderam em",
+        "montanhas geladas"
+      ]
+    ],
+    "145": [
+      [
+        "Uma lendária ave",
+        "Pokémon que dizem",
+        "aparecer dos céus"
+      ],
+      [
+        "entre as nuvens,",
+        "atirando enormes",
+        "rajadas de raios"
+      ]
+    ],
+    "146": [
+      [
+        "Conhecido como a",
+        "lendária ave de",
+        "fogo. A cada bater"
+      ],
+      [
+        "de suas asas, ele",
+        "cria deslumbrantes",
+        "clarões de chamas"
+      ]
+    ],
+    "147": [
+      [
+        "Há muito tempo",
+        "considerado um",
+        "Pokémon mítico,"
+      ],
+      [
+        "até encontrarem",
+        "pequenas colônias",
+        "subaquáticas"
+      ]
+    ],
+    "148": [
+      [
+        "Um Pokémon místico",
+        "que exala uma aura",
+        "gentil. Possui a"
+      ],
+      [
+        "habilidade de",
+        "alterar as condi-",
+        "ções climáticas"
+      ]
+    ],
+    "149": [
+      [
+        "Um Pokémon marinho",
+        "raramente visto.",
+        "Sua inteligência"
+      ],
+      [
+        "chega a níveis",
+        "altos, comparável",
+        "com a dos humanos"
+      ]
+    ],
+    "150": [
+      [
+        "Foi criado por um",
+        "ciêntista após ",
+        "anos de terríveis"
+      ],
+      [
+        "experimentos com",
+        "reconstrução e en-",
+        "genharia genética"
+      ]
+    ],
+    "151": [
+      [
+        "Tão raro que aindaSo rare that it",
+        "é considerado umais still said to",
+        "miragem por muitosbe a mirage by"
+      ],
+      [
+        "especialistas.many experts. Only",
+        "Poucas pessoas noa few people have",
+        "mundo o viramseen it worldwide"
+      ]
+    ]
+  },
+  "moveNames": {
+    "POUND": "PANCADA",
+    "KARATE_CHOP": "CORTE CARATÊ",
+    "DOUBLESLAP": "TAPA DUPLO",
+    "COMET_PUNCH": "SOCO COMETA",
+    "MEGA_PUNCH": "MEGASSOCO",
+    "PAY_DAY": "DIA DE PAGAMENTO",
+    "FIRE_PUNCH": "SOCO FLAMEJANTE",
+    "ICE_PUNCH": "SOCO CONGELANTE",
+    "THUNDERPUNCH": "SOCO TROVEJANTE",
+    "SCRATCH": "ARRANHÃO",
+    "VICEGRIP": "APERTÃO VICIOSO",
+    "GUILLOTINE": "GUILHOTINA",
+    "RAZOR_WIND": "LÂMINA DE VENTO",
+    "SWORDS_DANCE": "DANÇA DAS ESPADAS",
+    "CUT": "CORTAR",
+    "GUST": "LUFADA DE VENTO",
+    "WING_ATTACK": "ATAQUE DE ASA",
+    "WHIRLWIND": "REDEMOINHO",
+    "FLY": "VOAR",
+    "BIND": "ENLAÇAR",
+    "SLAM": "PANCADA BRUSCA",
+    "VINE_WHIP": "CHICOTE DE VINHA",
+    "STOMP": "PISOTEAR",
+    "DOUBLE_KICK": "CHUTE DUPLO",
+    "MEGA_KICK": "MEGACHUTE",
+    "JUMP_KICK": "CHUTE VOADORA",
+    "ROLLING_KICK": "CHUTE CIRCULAR",
+    "SAND_ATTACK": "ATAQUE DE AREIA",
+    "HEADBUTT": "CABEÇADA",
+    "HORN_ATTACK": "ATAQUE DE CHIFRE",
+    "FURY_ATTACK": "ATAQUE DE FÚRIA",
+    "HORN_DRILL": "CHIFRE BROCA",
+    "TACKLE": "INVESTIDA",
+    "BODY_SLAM": "PANCADA CORPORAL",
+    "WRAP": "ENROLAR",
+    "TAKE_DOWN": "DERRUBADA",
+    "THRASH": "ESPANCAMENTO",
+    "DOUBLE_EDGE": "GUME-DUPLO",
+    "TAIL_WHIP": "ABANAR CAUDA",
+    "POISON_STING": "FERROADA VENENOSA",
+    "TWINEEDLE": "AGULHADA DUPLA",
+    "PIN_MISSILE": "MÍSSIL AGULHA",
+    "LEER": "ENCARADA",
+    "BITE": "MORDIDA",
+    "GROWL": "ROSNADO",
+    "ROAR": "RUGIDO",
+    "SING": "CANTO",
+    "SUPERSONIC": "SUPERSÔNICO",
+    "SONICBOOM": "ESTOURO SÔNICO",
+    "DISABLE": "DESABILITAR",
+    "ACID": "ÁCIDO",
+    "EMBER": "BRASAS",
+    "FLAMETHROWER": "LANÇA-CHAMAS",
+    "MIST": "NÉVOA",
+    "WATER_GUN": "PISTOLA D'ÁGUA",
+    "HYDRO_PUMP": "HIDRO BOMBA",
+    "SURF": "SURFAR",
+    "ICE_BEAM": "RAIO DE GELO",
+    "BLIZZARD": "NEVASCA",
+    "PSYBEAM": "RAIO PSÍQUICO",
+    "BUBBLEBEAM": "RAIO DE BOLHAS",
+    "AURORA_BEAM": "RAIO AURORA",
+    "HYPER_BEAM": "HIPER-RAIO",
+    "PECK": "BICADA",
+    "DRILL_PECK": "BICO BROCA",
+    "SUBMISSION": "SUBMISSÃO",
+    "LOW_KICK": "CHUTE RASTEIRO",
+    "COUNTER": "CONTRA-ATAQUE",
+    "SEISMIC_TOSS": "ARREMESSO SÍSMICO",
+    "STRENGTH": "SUPERFORÇA",
+    "ABSORB": "ABSORÇÃO",
+    "MEGA_DRAIN": "MEGA DRENO",
+    "LEECH_SEED": "SEMENTE SUGA-VIDA",
+    "GROWTH": "CRESCIMENTO",
+    "RAZOR_LEAF": "FOLHAS NAVALHAS",
+    "SOLARBEAM": "RAIO SOLAR",
+    "POISONPOWDER": "PÓ VENENOSO",
+    "STUN_SPORE": "PÓ PARALISANTE",
+    "SLEEP_POWDER": "PÓ DO SONO",
+    "PETAL_DANCE": "DANÇA DAS PÉTALAS",
+    "STRING_SHOT": "JATO DE TEIAS",
+    "DRAGON_RAGE": "CÓLERA DO DRAGÃO",
+    "FIRE_SPIN": "ESPIRAL DE FOGO",
+    "THUNDERSHOCK": "CHOQUE ELÉTRICO",
+    "THUNDERBOLT": "100.000VOLTS",
+    "THUNDER_WAVE": "ONDA DO TROVÃO",
+    "THUNDER": "TROVOADA",
+    "ROCK_THROW": "PEDRADA",
+    "EARTHQUAKE": "TERREMOTO",
+    "FISSURE": "FISSURA",
+    "DIG": "CAVAR",
+    "TOXIC": "TÓXICO",
+    "CONFUSION": "CONFUSÃO",
+    "PSYCHIC_M": "PSÍQUICO",
+    "HYPNOSIS": "HIPNOSE",
+    "MEDITATE": "MEDITAÇÃO",
+    "AGILITY": "AGILIDADE",
+    "QUICK_ATTACK": "ATAQUE RÁPIDO",
+    "RAGE": "FÚRIA",
+    "TELEPORT": "TELEPORTAR",
+    "NIGHT_SHADE": "SOMBRA NOTURNA",
+    "MIMIC": "MÍMICA",
+    "SCREECH": "GUINCHO",
+    "DOUBLE_TEAM": "TIME DUPLO",
+    "RECOVER": "RECUPERAÇÃO",
+    "HARDEN": "ENRIJECIMENTO",
+    "MINIMIZE": "MINIMIZAR",
+    "SMOKESCREEN": "CORTINA DE FUMAÇA",
+    "CONFUSE_RAY": "RAIO DE CONFUSÃO",
+    "WITHDRAW": "RETIRADA",
+    "DEFENSE_CURL": "DEFESA ENROLADA",
+    "BARRIER": "BARREIRA",
+    "LIGHT_SCREEN": "CORTINA DE LUZ",
+    "HAZE": "NÉVOA ESCURA",
+    "REFLECT": "REFLETOR",
+    "FOCUS_ENERGY": "FOCALIZAR ENERGIA",
+    "BIDE": "PERSEVERANÇA",
+    "METRONOME": "METRÔNOMO",
+    "MIRROR_MOVE": "GOLPE ESPELHADO",
+    "SELFDESTRUCT": "AUTODESTRUIÇÃO",
+    "EGG_BOMB": "OVO BOMBA",
+    "LICK": "LAMBIDA",
+    "SMOG": "NEVÓA DE POLUIÇÃO",
+    "SLUDGE": "ATAQUE DE LAMA",
+    "BONE_CLUB": "CLAVA DE OSSO",
+    "FIRE_BLAST": "EXPLOSÃO DE FOGO",
+    "WATERFALL": "ESCALA CACHOEIRA",
+    "CLAMP": "CONCHA MORSA",
+    "SWIFT": "PODER ESTELAR",
+    "SKULL_BASH": "CABEÇADA FOGUETE",
+    "SPIKE_CANNON": "CANHÃO DE ESPETOS",
+    "CONSTRICT": "CONSTRIÇÃO",
+    "AMNESIA": "AMNÉSIA",
+    "KINESIS": "ENTORTA COLHERES",
+    "SOFTBOILED": "OVOTERAPIA",
+    "HI_JUMP_KICK": "HIPERCHUTEVOADORA",
+    "GLARE": "OLHAR PENETRANTE",
+    "DREAM_EATER": "COMEDOR DE SONHOS",
+    "POISON_GAS": "GÁS VENENOSO",
+    "BARRAGE": "BARRAGEM",
+    "LEECH_LIFE": "SUGA-VIDAS",
+    "LOVELY_KISS": "BEIJO ADORÁVEL",
+    "SKY_ATTACK": "ATAQUE CELESTIAL",
+    "TRANSFORM": "TRANSFORMAÇÃO",
+    "BUBBLE": "BOLHAS",
+    "DIZZY_PUNCH": "SOCO ATORDOANTE",
+    "SPORE": "ESPOROS",
+    "FLASH": "CLARÃO",
+    "PSYWAVE": "ONDA PSÍQUICA",
+    "SPLASH": "SALTITAR",
+    "ACID_ARMOR": "ARMADURA ÁCIDA",
+    "CRABHAMMER": "MARTELO DE SIRI",
+    "EXPLOSION": "EXPLOSÃO",
+    "FURY_SWIPES": "GARRAS FURIOSAS",
+    "BONEMERANG": "OSSO-BUMERANGUE",
+    "REST": "REPOUSAR",
+    "ROCK_SLIDE": "DESLIZE DE PEDRAS",
+    "HYPER_FANG": "HIPERPRESAS",
+    "SHARPEN": "AFIAR",
+    "CONVERSION": "CONVERSÃO",
+    "TRI_ATTACK": "TRIATAQUE",
+    "SUPER_FANG": "SUPERPRESAS",
+    "SLASH": "TALHO",
+    "SUBSTITUTE": "SUBSTITUTO",
+    "STRUGGLE": "DEBATER-SE"
+  },
+  "trainerClassNames": {
+    "YOUNGSTER": "JOVENZINHO",
+    "BUG_CATCHER": "CAÇA-INSETOS",
+    "LASS": "MOÇA",
+    "SAILOR": "MARINHEIRO",
+    "JR_TRAINER_M": "ESCOTEIRO",
+    "JR_TRAINER_F": "ESCOTEIRA",
+    "POKEMANIAC": "POKèMANÍACO",
+    "SUPER_NERD": "SUPER NERD",
+    "HIKER": "MONTANHISTA",
+    "BIKER": "MOTOQUEIRO",
+    "BURGLAR": "GATUNO",
+    "ENGINEER": "ELETRICISTA",
+    "UNUSED_JUGGLER": "MALABARISTA",
+    "FISHER": "PESCADOR",
+    "SWIMMER": "BANHISTA",
+    "CUE_BALL": "ARRUACEIRO",
+    "GAMBLER": "APOSTADOR",
+    "BEAUTY": "DONZELA",
+    "PSYCHIC_TR": "PSÍQUICO",
+    "ROCKER": "ROQUEIRO",
+    "JUGGLER": "MALABARISTA",
+    "TAMER": "DOMADOR",
+    "BIRD_KEEPER": "PASSARINHEIRO",
+    "BLACKBELT": "FAIXA-PRETA",
+    "RIVAL1": "RIVAL1",
+    "PROF_OAK": "PROF.CARVALHO",
+    "CHIEF": "EQUIPE ROCKET",
+    "SCIENTIST": "CIENTISTA",
+    "GIOVANNI": "GIOVANNI",
+    "ROCKET": "ROCKET",
+    "COOLTRAINER_M": "TREINADOR ÁS",
+    "COOLTRAINER_F": "TREINADORA ÁS",
+    "BRUNO": "BRUNO",
+    "BROCK": "BROCK",
+    "MISTY": "MISTY",
+    "LT_SURGE": "TENENTE SURGE",
+    "ERIKA": "ERIKA",
+    "KOGA": "KOGA",
+    "BLAINE": "BLAINE",
+    "SABRINA": "SABRINA",
+    "GENTLEMAN": "CAVALHEIRO",
+    "RIVAL2": "RIVAL2",
+    "RIVAL3": "RIVAL3",
+    "LORELEI": "LORELEI",
+    "CHANNELER": "EXORCISTA",
+    "AGATHA": "AGATHA",
+    "LANCE": "LANCE"
+  }
+}

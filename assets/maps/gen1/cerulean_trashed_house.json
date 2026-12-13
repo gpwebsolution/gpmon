@@ -1,0 +1,576 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "cerulean_trashed_house",
+ "name": "Cerulean Trashed House",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "CERULEAN_TRASHED_HOUSE"
+  },
+  {
+   "name": "displayName",
+   "value": "Cerulean Trashed House"
+  },
+  {
+   "name": "tileset",
+   "value": "HOUSE"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_city"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    203,
+    203,
+    363,
+    364,
+    202,
+    199,
+    363,
+    363,
+    204,
+    204,
+    365,
+    366,
+    201,
+    201,
+    201,
+    201,
+    367,
+    368,
+    366,
+    369,
+    201,
+    201,
+    371,
+    372,
+    201,
+    201,
+    205,
+    206,
+    207,
+    370,
+    373,
+    374,
+    201,
+    201,
+    370,
+    375,
+    209,
+    205,
+    201,
+    201,
+    201,
+    201,
+    371,
+    372,
+    201,
+    201,
+    201,
+    201,
+    210,
+    201,
+    201,
+    201,
+    371,
+    372,
+    201,
+    201,
+    211,
+    201,
+    212,
+    212,
+    373,
+    374,
+    376,
+    377
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_cerulean_trashed_house_2_7",
+     "type": "warp",
+     "x": 2,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "cerulean_city"
+      },
+      {
+       "name": "toX",
+       "value": 27
+      },
+      {
+       "name": "toY",
+       "value": 11
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_cerulean_trashed_house_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "cerulean_city"
+      },
+      {
+       "name": "toX",
+       "value": 27
+      },
+      {
+       "name": "toY",
+       "value": 11
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_cerulean_trashed_house_3_0",
+     "type": "warp",
+     "x": 3,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "cerulean_city"
+      },
+      {
+       "name": "toX",
+       "value": 27
+      },
+      {
+       "name": "toY",
+       "value": 9
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "sign_cerulean_trashed_house_3_0",
+     "type": "sign",
+     "x": 3,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "A EQUIPE ROCKET\ndeixou um belo\nde um rastro!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CERULEANTRASHEDHOUSE_WALL_HOLE"
+      }
+     ]
+    },
+    {
+     "name": "npc_cerulean_trashed_house_2_1",
+     "type": "npc",
+     "x": 2,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "cerulean_trashed_house_text_ceruleantrashedhouse_fishing_guru"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_FISHING_GURU"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CERULEANTRASHEDHOUSE_FISHING_GURU"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Esses malditos\nROCKETs!",
+        "Olha o que\nfizeram aqui!",
+        "Roubaram minha MT\npara ensinar os\nPokémon como\nCAVAR buracos!",
+        "Isso me deu um\nbaita prejuízo!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_cerulean_trashed_house_5_6",
+     "type": "npc",
+     "x": 5,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "cerulean_trashed_house_text_ceruleantrashedhouse_girl"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "LEFT_RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GIRL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CERULEANTRASHEDHOUSE_GIRL"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "A EQUIPE ROCKET\ndeve estar que-\nrendo CAVAR para\nentrar em alguma\nfalcatrua!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

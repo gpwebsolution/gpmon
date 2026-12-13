@@ -1,0 +1,24 @@
+{
+ "id": "gen1_pokemontower7fmrfujitext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "SR.FUJI: Hã? Você\nveio me salvar?",
+    "Obrigado. Mas, eu\nvim aqui por \nvontade própria.",
+    "Vim para tentar\nacalmar a alma da\nmãe dos CUBONEs.",
+    "Acho que o espíri-\nto da MAROWAK já\npartiu para o\nalém-vida.",
+    "Devo te agradecer\npor sua bondosa\npreocupação!",
+    "Venha comigo até\nminha casa, fica\nbem no centro do\nVILAREJO LAVANDA\nna CASA Pokémon."
+   ]
+  },
+  {
+   "cmd": "setFlag",
+   "flag": "event_rescued_mr_fuji"
+  },
+  {
+   "cmd": "setFlag",
+   "flag": "event_rescued_mr_fuji_2"
+  }
+ ]
+}

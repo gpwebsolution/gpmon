@@ -9,11 +9,11 @@ Nada de arte gerada por script como asset final. Os sprites vêm do Red, em
 escala inteira. A antiga pasta `assets/images/creatures/` (100 criaturas
 inventadas) será **removida**.
 
-## Pipeline (`tools/import_assets.py`, Fase 3)
+## Pipeline (`tools/import_assets.py`, iniciado)
 
 1. Lê `assets_src/pokemon_front/` (RB nativo 56×56) e `assets_src/pokemon_back/`
-   (32×32). Se ausentes, cai no fallback `recover_native_sprite.py` sobre
-   `assets_src/pokemon_raw/` (miniaturas RG).
+   (32×32). Se ausentes, usa o fallback embutido no próprio
+   `tools/import_assets.py` sobre `assets_src/pokemon_raw/` (miniaturas RG).
 2. Corta margem transparente, estima o fator de escala, reduz com
    **vizinho-mais-próximo** para 56×56 (frente) e 32×32 (costas).
 3. Quantiza a **exatamente 4 tons** (paleta DMG) e zera semitransparência.
@@ -21,7 +21,11 @@ inventadas) será **removida**.
    múltiplas de 8).
 5. Grava `assets/images/pokemon/front/001.png … 151.png` e
    `back/001.png … 151.png` (ID = número da Pokédex).
-6. Gera `docs/galeria/` com os 151 frente/costas para conferência humana.
+6. Gera `docs/galeria/front.png` e `back.png` com os 151 frente/costas para
+   conferência humana e `assets/images/pokemon/manifest.json` com a origem.
+
+Implementado em 2026-12-12: 151 frentes e costas placeholder já geradas; o
+manifesto e o teste `test/pokemon_assets_test.dart` garantem os tamanhos.
 
 Assets marcados `placeholder=true` (costas derivadas da frente) ficam listados
 em `PENDENCIAS.md` até o autor fornecer os originais.
@@ -50,8 +54,17 @@ em `PENDENCIAS.md` até o autor fornecer os originais.
 
 ## Logo GPMON
 
-`assets/brand/gpmon.png` (1536×1024) é intocável. Derivados (ícone/splash) só
-via `tools/generate_brand.py` (LANCZOS, alpha preservado), sempre do original.
+`assets/brand/gpmon.png` (1536×1024) é intocável. Derivados (ícone) só via
+`tools/generate_brand.py` (LANCZOS, alpha preservado), sempre do original.
+
+## Splash (espera)
+
+A tela de espera (`BootSplash` e o launch screen do Android) **não** usa a
+logo: mostra uma **Pokébola** no estilo do Red. A arte é desenhada em grade
+32×32 e ampliada com vizinho-mais-próximo por `tools/make_pokeball.py`, que
+gera `assets/images/pokeball.png` (512×512) e os `splash_logo.png` de cada
+densidade Android (200/300/400/600/800 px). Metade vermelha, metade branca,
+contorno/faixa pretos e botão central branco, como no sprite do jogo.
 
 ---
 

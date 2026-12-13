@@ -29,11 +29,17 @@ flutter:
     - assets/images/fx/
     - assets/images/items/
     - assets/images/badges/
+    - assets/images/pokemon/front/
+    - assets/images/pokemon/back/
+    - assets/images/pokemon/manifest.json
+    - assets/images/tilesets/
     - assets/audio/
     - assets/data/
     - assets/data/gen1/
     - assets/maps/
+    - assets/maps/gen1/
     - assets/scripts/
+    - assets/scripts/gen1/
   fonts:
     - family: PixelifySans
       fonts:

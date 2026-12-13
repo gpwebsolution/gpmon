@@ -50,9 +50,16 @@ class MapRenderCache {
       if (t > maxTile) maxTile = t;
     }
     final count = maxTile + 1 > map.tileCount ? maxTile + 1 : map.tileCount;
+    final size = map.tilesetTileSize.toDouble();
+    final columns = map.tilesetColumns > 0 ? map.tilesetColumns : count;
     final sources = List<Rect>.generate(
       count < 1 ? 1 : count,
-      (i) => Rect.fromLTWH(i * 16.0, 0, 16, 16),
+      (i) => Rect.fromLTWH(
+        (i % columns) * size,
+        (i ~/ columns) * size,
+        size,
+        size,
+      ),
       growable: false,
     );
     final destinations = List<Rect>.generate(

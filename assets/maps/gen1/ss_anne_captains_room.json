@@ -1,0 +1,425 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "ss_anne_captains_room",
+ "name": "Ss Anne Captains Room",
+ "width": 6,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "SS_ANNE_CAPTAINS_ROOM"
+  },
+  {
+   "name": "displayName",
+   "value": "Ss Anne Captains Room"
+  },
+  {
+   "name": "tileset",
+   "value": "SHIP"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_league"
+  },
+  {
+   "name": "battleBg",
+   "value": "water"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 866,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 6,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    511,
+    549,
+    511,
+    512,
+    511,
+    551,
+    531,
+    550,
+    531,
+    531,
+    534,
+    552,
+    553,
+    554,
+    533,
+    531,
+    531,
+    531,
+    555,
+    556,
+    557,
+    531,
+    531,
+    558,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    558,
+    531,
+    531,
+    531,
+    531,
+    531,
+    531,
+    524,
+    531,
+    531,
+    531,
+    531,
+    531
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 6,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 6,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 6,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_ss_anne_captains_room_0_7",
+     "type": "warp",
+     "x": 0,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "ss_anne_2f"
+      },
+      {
+       "name": "toX",
+       "value": 36
+      },
+      {
+       "name": "toY",
+       "value": 4
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "sign_ss_anne_captains_room_4_1",
+     "type": "sign",
+     "x": 4,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Eca! Não deveria\nter olhado isso!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_SSANNECAPTAINSROOM_TRASH"
+      }
+     ]
+    },
+    {
+     "name": "sign_ss_anne_captains_room_1_2",
+     "type": "sign",
+     "x": 1,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Como Não Ficar\nEnjoado no Mar...\nO CAPITÃO estava\nlendo isso!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_SSANNECAPTAINSROOM_SEASICK_BOOK"
+      }
+     ]
+    },
+    {
+     "name": "npc_ss_anne_captains_room_4_2",
+     "type": "npc",
+     "x": 4,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "ss_anne_captains_room_text_ssannecaptainsroom_captain"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "up"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "UP"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_CAPTAIN"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_SSANNECAPTAINSROOM_CAPTAIN"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "CAPITÃO: Ooargh...\nNão me sinto bem.\nUrrp! Enjoado...",
+        "<PLAYER> esfregou\nas costas do\nCAPITÃO!",
+        "Esfrega-esfrega...\nEsfrega-esfrega..."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -123,6 +123,16 @@ class MapDef {
   final String name;
   final int width, height;
   final int tileCount;
+
+  /// Imagem do tileset (ex.: `tiles.png` ou `gen1.png`).
+  final String tilesetImage;
+
+  /// Colunas do atlas; 0 mantém o leiaute legado de linha única.
+  final int tilesetColumns;
+
+  /// Lado do tile no atlas em pixels.
+  final int tilesetTileSize;
+
   final List<int> ground;
   final List<int> collision;
   final List<int> above;
@@ -131,6 +141,7 @@ class MapDef {
   final List<NpcDef> npcs;
   final Map<String, String> signs;
   final Map<String, String> signScripts;
+  final Map<String, String> signTextIds;
   final List<MapItemDef> items;
   final List<TriggerDef> triggers;
   final List<String> wildPool;
@@ -153,6 +164,9 @@ class MapDef {
     required this.width,
     required this.height,
     this.tileCount = 0,
+    this.tilesetImage = 'tiles.png',
+    this.tilesetColumns = 0,
+    this.tilesetTileSize = 16,
     required this.ground,
     required this.collision,
     required this.above,
@@ -161,6 +175,7 @@ class MapDef {
     this.npcs = const [],
     this.signs = const {},
     this.signScripts = const {},
+    this.signTextIds = const {},
     this.items = const [],
     this.triggers = const [],
     this.wildPool = const [],

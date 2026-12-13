@@ -1,0 +1,44 @@
+{
+ "id": "gen1_mrfujishousemrfujitext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_poke_flute",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "SR.FUJI: Minha\nFLAUTA te ajudou?"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "SR.FUJI: <PLAYER>.",
+      "Sua missão de\ncompletar a sua\nPokédex poderá\nfalhar sem amor\npor seus Pokémon.",
+      "Eu acho que isso\npode te ajudar em\nsua missão."
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "poke_flute",
+     "count": 1
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na \n!",
+      "Ao escutar o som\nda Poké Flauta, os\nPokémon que estão\ndormindo irão\nacordar na hora.",
+      "Funciona em todos\nos Pokémon que\nestão dormindo."
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_poke_flute"
+    }
+   ]
+  }
+ ]
+}

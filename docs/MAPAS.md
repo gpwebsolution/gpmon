@@ -1,6 +1,15 @@
 # MAPAS — Kanto e progressão
 
-Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-12 · Responsável: DeepSeek (opencode)
+
+## Estado atual
+
+Os **222 mapas** do Red já são gerados em `assets/maps/gen1/` (+ `index.json`)
+e carregados por `Maps.loadGen1()`, com o atlas `assets/images/tilesets/
+gen1.png` (866 tiles, 64 colunas, 16 px). `MapDef` leva `tilesetImage`,
+`tilesetColumns` e `tilesetTileSize`; `MapRenderCache` corta o tile na coluna
+certa e `world_game.dart` pré-carrega/seleciona o tileset por mapa. O runtime
+padrão segue na v1 até scripts e fluxo de início migrarem.
 
 ## Formato
 
@@ -8,10 +17,20 @@ Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
   8×8 = 32×32 px. O jogador anda em passos de 16 px (meio bloco), conforme o
   Red.
 - `tools/build_maps_from_pokered.py` lê `maps/`, `data/maps/` (headers, warps,
-  objetos), `gfx/blocksets/` e `gfx/tilesets/` e gera `assets/maps/<nome>.json`
-  + `assets/images/tilesets/` + `blocksets/`.
+  objetos), `gfx/blocksets/` e `gfx/tilesets/` e gera `assets/maps/gen1/
+  <nome>.json`, `assets/images/tilesets/gen1.png` e
+  `assets/data/gen1/map_tileset.json`.
 - Conexões norte/sul/leste/oeste com deslocamento; warps de ida e volta;
   eventos (placas, NPCs, itens ocultos, gatilhos ao pisar/entrar).
+- Itens `TM_*`/`HM_*` do asm viram `tmNN`/`hmNN` no JSON. Os 12 encontros
+  estáticos (Voltorb/Electrode/Zapdos, Mewtwo, Articuno, Moltres) saem como NPC
+  com `staticSpecies`/`staticLevel` e já iniciam batalha via
+  `Controller.startStatic` (flag `static:<npc>` ao vencer).
+- Clerks de loja (14) são reconhecidos pelo label do script e viram
+  `role: shop` + `shopId`; `SPRITE_NURSE` (13) vira `role: nurse` e usa a cura
+  padrão do runtime.
+- Com `--ptbr /tmp/pokeazul-ptbr`, falas de NPCs e placas vêm traduzidas
+  (393 NPCs com fala); sem o argumento, caem no inglês do pokered.
 
 ## Conteúdo obrigatório
 

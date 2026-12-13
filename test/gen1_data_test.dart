@@ -67,7 +67,10 @@ void main() {
         'moves.json',
         'types.json',
         'items.json',
+        'marts.json',
         'trainers.json',
+        'trainer_dialogue.json',
+        'trainer_instances.json',
         'wild.json',
       ]) {
         expect(File('assets/data/gen1/$name').existsSync(), isTrue,
@@ -84,9 +87,15 @@ void main() {
       expect(species.map((s) => s['internalIndex']).toSet(), hasLength(151));
       for (final s in species) {
         expect(s['name'], isA<String>(), reason: '${s['key']}');
-        expect((s['types'] as List), isNotEmpty, reason: '${s['key']}');
+        final spTypes = (s['types'] as List).cast<String>();
+        expect(spTypes, isNotEmpty, reason: '${s['key']}');
+        expect(spTypes.toSet(), hasLength(spTypes.length),
+            reason: '${s['key']} tem tipos duplicados');
+        expect(spTypes.length, lessThanOrEqualTo(2), reason: '${s['key']}');
         expect(s['dex'], isNotNull, reason: '${s['key']}');
       }
+      final pikachu = species.firstWhere((s) => s['key'] == 'PIKACHU');
+      expect(pikachu['types'], ['ELECTRIC']);
     });
 
     test('tabela de tipos bate com lib/core/type_chart.dart', () {
@@ -157,7 +166,7 @@ void main() {
         'speed': 100,
         'special': 100,
       });
-      expect(mew['types'], ['PSYCHIC', 'PSYCHIC']);
+      expect(mew['types'], ['PSYCHIC']);
     });
 
     test('165 golpes com ids contíguos e Tackle correto', () {
@@ -178,6 +187,57 @@ void main() {
         expect(m['pp'] as int, inInclusiveRange(1, 40),
             reason: m['key'] as String);
       }
+    });
+
+    test('golpes têm efeitos declarativos, categoria e prioridade', () {
+      final byKey = {for (final m in moves) m['key'] as String: m};
+      const kinds = {
+        'inflictStatus',
+        'confuse',
+        'flinch',
+        'statStage',
+        'multiHit',
+        'recoil',
+        'drain',
+        'heal',
+        'ohko',
+        'fixedDamage',
+        'payDay',
+        'selfDestruct',
+        'recharge',
+        'neverMiss',
+        'noEffect',
+        'jumpKick',
+        'deferred',
+      };
+      for (final m in moves) {
+        final key = m['key'] as String;
+        expect(m['category'], isIn(['physical', 'special', 'status']),
+            reason: key);
+        for (final e in (m['effects'] as List)) {
+          expect(kinds, contains((e as Map)['kind']), reason: key);
+        }
+      }
+      expect(byKey['TACKLE']!['effects'], isEmpty);
+      expect((byKey['EMBER']!['effects'] as List).single['status'], 'burn');
+      expect((byKey['EMBER']!['effects'] as List).single['chance'], 10);
+      expect(byKey['SLASH']!['highCrit'], isTrue);
+      expect(byKey['QUICK_ATTACK']!['priority'], 1);
+      expect(byKey['COUNTER']!['priority'], -1);
+      expect(byKey['SLEEP_POWDER']!['category'], 'status');
+      expect(byKey['THUNDERBOLT']!['category'], 'special');
+
+      final deferred = {
+        for (final m in moves)
+          for (final e in (m['effects'] as List))
+            if ((e as Map)['kind'] == 'deferred') e['effect'] as String,
+      };
+      expect(deferred, hasLength(20));
+      final highCrit = [
+        for (final m in moves)
+          if (m['highCrit'] == true) m['key'],
+      ];
+      expect(highCrit, ['KARATE_CHOP', 'RAZOR_LEAF', 'CRABHAMMER', 'SLASH']);
     });
 
     test('referências cruzadas de espécies, golpes e itens existem', () {
@@ -228,6 +288,50 @@ void main() {
       expect(machines.first['key'], 'HM01');
       expect(machines.last['key'], 'TM50');
       expect(items.first['key'], 'MASTER_BALL');
+    });
+
+    test('itens têm uso, categoria, bolso e efeito derivados do pokered', () {
+      const categories = {
+        'ball',
+        'medicine',
+        'key',
+        'misc',
+        'stone',
+        'battle',
+        'tm',
+      };
+      const pockets = {'items', 'balls', 'tms', 'key'};
+      for (final item in items) {
+        final key = item['key'] as String;
+        expect(
+          item['use'],
+          anyOf(startsWith('ItemUse'), 'UnusableItem'),
+          reason: key,
+        );
+        expect(categories, contains(item['category']), reason: key);
+        expect(pockets, contains(item['pocket']), reason: key);
+        final effect = item['effect'] as Map<String, dynamic>;
+        expect(effect['kind'], isNotEmpty, reason: key);
+      }
+      final byKey = {
+        for (final item in items) item['key'] as String: item,
+      };
+      expect(byKey['MASTER_BALL']!['use'], 'ItemUseBall');
+      expect((byKey['MASTER_BALL']!['effect'] as Map)['kind'], 'capture');
+      expect((byKey['POTION']!['effect'] as Map)['amount'], 20);
+      expect((byKey['FULL_RESTORE']!['effect'] as Map)['curesAll'], isTrue);
+      expect((byKey['MAX_REVIVE']!['effect'] as Map)['fraction'], 1.0);
+      expect((byKey['MAX_REPEL']!['effect'] as Map)['steps'], 250);
+      expect(byKey['FIRE_STONE']!['category'], 'stone');
+      expect(byKey['BICYCLE']!['pocket'], 'key');
+      for (final machine in machines) {
+        final effect = machine['effect'] as Map<String, dynamic>;
+        expect(machine['category'], 'tm', reason: machine['key'] as String);
+        expect(machine['pocket'], 'tms', reason: machine['key'] as String);
+        expect(effect['kind'], 'teach', reason: machine['key'] as String);
+        expect(effect['move'], machine['move']);
+        expect(effect['hm'], machine['kind'] == 'HM');
+      }
     });
 
     test('47 treinadores com parties válidas', () {

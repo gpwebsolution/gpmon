@@ -19,9 +19,9 @@ class BootSplash extends StatelessWidget {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Image(
-                  image: AssetImage('assets/images/logo.png'),
-                  width: 300,
-                  filterQuality: FilterQuality.medium,
+                  image: AssetImage('assets/images/pokeball.png'),
+                  width: 208,
+                  filterQuality: FilterQuality.none,
                 ),
               ),
               SizedBox(height: 18),

@@ -221,7 +221,9 @@ class ScriptEngine {
 
 class ScriptLoader {
   final AssetBundle bundle;
-  ScriptLoader({AssetBundle? bundle}) : bundle = bundle ?? rootBundle;
+  final String base;
+  ScriptLoader({AssetBundle? bundle, this.base = 'assets/scripts'})
+      : bundle = bundle ?? rootBundle;
 
   static const _commands = {
     'text',
@@ -263,21 +265,21 @@ class ScriptLoader {
 
   Future<List<String>> _loadIndex() async {
     try {
-      final raw = await bundle.loadString('assets/scripts/index.json');
+      final raw = await bundle.loadString('$base/index.json');
       final decoded = jsonDecode(raw);
       if (decoded is! List) {
-        throw DataException('assets/scripts/index.json deve ser uma lista');
+        throw DataException('$base/index.json deve ser uma lista');
       }
       return [for (final id in decoded) id.toString()];
     } on DataException {
       rethrow;
     } catch (e) {
-      throw DataException('Falha ao ler assets/scripts/index.json: $e');
+      throw DataException('Falha ao ler $base/index.json: $e');
     }
   }
 
   Future<ScriptDef> _loadOne(String id) async {
-    final path = 'assets/scripts/$id.json';
+    final path = '$base/$id.json';
     try {
       final raw = await bundle.loadString(path);
       final decoded = jsonDecode(raw);

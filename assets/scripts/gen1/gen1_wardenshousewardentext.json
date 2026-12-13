@@ -1,0 +1,133 @@
+{
+ "id": "gen1_wardenshousewardentext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_hm04",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "DIRETOR: MO04 en-\nsina SUPERFORÇA!",
+      "Isso faz com que\no Pokémon possa\nmover grandes\nrochas do seu ca-\nminho fora das\nbatalhas.",
+      "Ah sim, você já\nencontrou a CASA\nSECRETA da ZONA\nDO SAFARI?",
+      "Se você achar,\nganhará uma MO!",
+      "Ouvi dizer que é a\nrara MO - SURFAR."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifItem",
+     "item": "gold_teeth",
+     "count": 1,
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "<PLAYER> entregou\na DENTADURA para\no DIRETOR!"
+       ]
+      },
+      {
+       "cmd": "takeItem",
+       "item": "gold_teeth",
+       "count": 1
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_gave_gold_teeth"
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "DIRETOR: Obrigado,\ngaroto! Ninguém\nconseguia enten-\nder uma palavra\nque eu dizia.",
+        "Eu não conseguia\ntrabalhar assim.\nDeixe-me te recom-\npensar pela sua\najuda."
+       ]
+      },
+      {
+       "cmd": "giveItem",
+       "item": "hm04",
+       "count": 1
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "<PLAYER> recebeu\na \n!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_hm04"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifFlag",
+       "flag": "event_gave_gold_teeth",
+       "then": [
+        {
+         "cmd": "text",
+         "text": [
+          "DIRETOR: Obrigado,\ngaroto! Ninguém\nconseguia enten-\nder uma palavra\nque eu dizia.",
+          "Eu não conseguia\ntrabalhar assim.\nDeixe-me te recom-\npensar pela sua\najuda."
+         ]
+        },
+        {
+         "cmd": "giveItem",
+         "item": "hm04",
+         "count": 1
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "<PLAYER> recebeu\na \n!"
+         ]
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_got_hm04"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "text",
+         "text": [
+          "DIRETOR: Hif fuff\nhefifoo!",
+          "He pefi ha feefafu\nfaf ha hafahi ho.\nHeff hee fwee!"
+         ]
+        },
+        {
+         "cmd": "choice",
+         "options": [
+          {
+           "label": "SIM",
+           "commands": [
+            {
+             "cmd": "text",
+             "text": [
+              "Ah howhee ho hoo!\nEef ee hafahi ho!"
+             ]
+            }
+           ]
+          },
+          {
+           "label": "NÃO",
+           "commands": [
+            {
+             "cmd": "text",
+             "text": [
+              "Hã? He ohay heh\nha hoo ee haheh!"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "gen1_celadondinergymguidetext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_coin_case",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu sempre pensava\nque conseguiria\nrecuperar tudo..."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Vá em frente! Ria!",
+      "Estou falido!",
+      "Chega de casino\npra mim! Estou\nfalando sério!",
+      "Aqui! Eu não vou\nmais precisar\ndisso aqui, pode\nficar pra você!"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "coin_case",
+     "count": 1
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_coin_case"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na \n!"
+     ]
+    }
+   ]
+  }
+ ]
+}

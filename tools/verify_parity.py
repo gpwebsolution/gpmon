@@ -12,11 +12,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_data_from_pokered as gen  # noqa: E402
+import build_scripts_from_pokered as scripts  # noqa: E402
 
 OUT = Path("assets/data/gen1")
 
@@ -37,9 +39,10 @@ def fail(problems: list[str], message: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pokered", type=Path, required=True)
+    parser.add_argument("--ptbr", type=Path)
     args = parser.parse_args()
 
-    rendered = gen.build_all(args.pokered)
+    rendered = gen.build_all(args.pokered, args.ptbr)
     problems: list[str] = []
 
     for name, text in rendered.items():
@@ -47,12 +50,31 @@ def main() -> int:
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             fail(problems, f"{name}: desatualizado em relação ao pokered")
 
+    script_files, script_extra = scripts.build(args.pokered, args.ptbr)
+    if args.ptbr is not None:
+        # Os textos dos scripts são localizados; sem a tradução o conteúdo em
+        # inglês não bate com os arquivos versionados (gerados com --ptbr).
+        for name, data in script_files.items():
+            path = scripts.OUT_DIR / name
+            if not path.exists() or path.read_bytes() != data:
+                fail(
+                    problems,
+                    f"scripts/{name}: desatualizado em relação ao pokered",
+                )
+    for path_name, data in script_extra.items():
+        path = Path(path_name)
+        if not path.exists() or path.read_bytes() != data:
+            fail(problems, f"{path_name}: desatualizado em relação ao pokered")
+
     species = json.loads(rendered["species.json"])["species"]
     moves = json.loads(rendered["moves.json"])["moves"]
     types = json.loads(rendered["types.json"])
     items_doc = json.loads(rendered["items.json"])
     trainers = json.loads(rendered["trainers.json"])["classes"]
     wild = json.loads(rendered["wild.json"])["maps"]
+    marts = json.loads(rendered["marts.json"])["marts"]
+    dialogue = json.loads(rendered["trainer_dialogue.json"])["trainers"]
+    instances = json.loads(rendered["trainer_instances.json"])["trainers"]
 
     species_keys = {s["key"] for s in species}
     move_keys = {m["key"] for m in moves}
@@ -61,6 +83,9 @@ def main() -> int:
     }
     type_keys = {t["key"] for t in types["types"]}
     dex_numbers = {s["dexNumber"] for s in species}
+    item_ids = {i["id"] for i in items_doc["items"]} | {
+        m["id"] for m in items_doc["machines"]
+    }
 
     if [s["dexNumber"] for s in species] != list(range(1, 152)):
         fail(problems, "espécies não cobrem 1..151")
@@ -78,6 +103,10 @@ def main() -> int:
         fail(problems, "treinadores não cobrem 1..47")
     if len({m["key"] for m in wild}) != len(wild):
         fail(problems, "chave de mapa selvagem duplicada")
+    if len(marts) != 16 or len({m["key"] for m in marts}) != len(marts):
+        fail(problems, "lojas não cobrem 16 entradas únicas")
+    if sum(1 for m in marts if m["unreferenced"]) != 2:
+        fail(problems, "lojas não marcadas: esperava 2 não referenciadas")
 
     for s in species:
         prefix = f"espécie {s['key']}"
@@ -85,10 +114,21 @@ def main() -> int:
             fail(problems, f"{prefix}: growthRate {s['growthRate']} desconhecido")
         if not (1 <= len(s["types"]) <= 2) or any(t not in type_keys for t in s["types"]):
             fail(problems, f"{prefix}: tipos inválidos {s['types']}")
+        if len(set(s["types"])) != len(s["types"]):
+            fail(problems, f"{prefix}: tipos duplicados {s['types']}")
         if not (0 <= s["catchRate"] <= 255) or s["baseExp"] <= 0:
             fail(problems, f"{prefix}: catchRate/baseExp inválidos")
         if s["dex"] is None:
             fail(problems, f"{prefix}: sem entrada de Pokédex")
+        else:
+            pages = s["dex"].get("textPages")
+            if not pages or not all(
+                isinstance(page, list)
+                and page
+                and all(isinstance(line, str) and line for line in page)
+                for page in pages
+            ):
+                fail(problems, f"{prefix}: texto de Pokédex inválido")
         for mv in s["level1Moves"] + s["tmhm"] + [x["move"] for x in s["learnset"]]:
             if mv not in move_keys:
                 fail(problems, f"{prefix}: golpe inexistente {mv}")
@@ -104,6 +144,49 @@ def main() -> int:
         ):
             fail(problems, f"{prefix}: medidas da Pokédex inválidas")
 
+    effect_kinds = {
+        "inflictStatus",
+        "confuse",
+        "flinch",
+        "statStage",
+        "multiHit",
+        "recoil",
+        "drain",
+        "heal",
+        "ohko",
+        "fixedDamage",
+        "payDay",
+        "selfDestruct",
+        "recharge",
+        "neverMiss",
+        "noEffect",
+        "jumpKick",
+        "deferred",
+    }
+    special_types = {"FIRE", "WATER", "GRASS", "ELECTRIC", "PSYCHIC", "ICE", "DRAGON"}
+    deferred_effects = {
+        "BIDE_EFFECT",
+        "CHARGE_EFFECT",
+        "CONVERSION_EFFECT",
+        "DISABLE_EFFECT",
+        "FLY_EFFECT",
+        "FOCUS_ENERGY_EFFECT",
+        "HAZE_EFFECT",
+        "LEECH_SEED_EFFECT",
+        "LIGHT_SCREEN_EFFECT",
+        "METRONOME_EFFECT",
+        "MIMIC_EFFECT",
+        "MIRROR_MOVE_EFFECT",
+        "MIST_EFFECT",
+        "RAGE_EFFECT",
+        "REFLECT_EFFECT",
+        "SUBSTITUTE_EFFECT",
+        "SWITCH_AND_TELEPORT_EFFECT",
+        "THRASH_PETAL_DANCE_EFFECT",
+        "TRANSFORM_EFFECT",
+        "TRAPPING_EFFECT",
+    }
+    seen_deferred: set[str] = set()
     for m in moves:
         if m["type"] not in type_keys:
             fail(problems, f"golpe {m['key']}: tipo {m['type']} inexistente")
@@ -111,14 +194,123 @@ def main() -> int:
             fail(problems, f"golpe {m['key']}: power/accuracy inválidos")
         if not (1 <= m["pp"] <= 40):
             fail(problems, f"golpe {m['key']}: PP inválido")
+        if not (0 <= m["effectId"] <= 0x56):
+            fail(problems, f"golpe {m['key']}: effectId inválido {m['effectId']}")
+        if m["power"] == 0:
+            expected_category = "status"
+        elif m["type"] in special_types:
+            expected_category = "special"
+        else:
+            expected_category = "physical"
+        if m["category"] != expected_category:
+            fail(problems, f"golpe {m['key']}: categoria {m['category']} inválida")
+        if not isinstance(m["effects"], list):
+            fail(problems, f"golpe {m['key']}: effects não é lista")
+        for effect in m["effects"]:
+            kind = effect.get("kind")
+            if kind not in effect_kinds:
+                fail(problems, f"golpe {m['key']}: efeito {kind} desconhecido")
+            if kind == "deferred":
+                seen_deferred.add(effect["effect"])
+                if effect["effect"] not in deferred_effects:
+                    fail(problems, f"golpe {m['key']}: adiado {effect['effect']} fora da lista")
+    if seen_deferred != deferred_effects:
+        fail(problems, f"efeitos adiados cobertos: {sorted(seen_deferred ^ deferred_effects)}")
+    if [m["key"] for m in moves if m["highCrit"]] != [
+        "KARATE_CHOP",
+        "RAZOR_LEAF",
+        "CRABHAMMER",
+        "SLASH",
+    ]:
+        fail(problems, "golpes de crítico alto divergentes de HighCriticalMoves")
+    by_key = {m["key"]: m for m in moves}
+    if by_key["QUICK_ATTACK"]["priority"] != 1 or by_key["COUNTER"]["priority"] != -1:
+        fail(problems, "prioridade de Quick Attack/Counter inválida")
+    if by_key["EMBER"]["effects"][0].get("status") != "burn":
+        fail(problems, "EMBER: deveria queimar")
+    if by_key["SLASH"]["highCrit"] is not True:
+        fail(problems, "SLASH: deveria ser crítico alto")
+    item_categories = {"ball", "medicine", "key", "misc", "stone", "battle", "tm"}
+    item_pockets = {"items", "balls", "tms", "key"}
+    for item in items_doc["items"]:
+        prefix = f"item {item['key']}"
+        for field in ("use", "category", "pocket", "effect"):
+            if not item.get(field):
+                fail(problems, f"{prefix}: campo {field} ausente")
+        if not re.match(r"^(ItemUse\w+|UnusableItem)$", item["use"]):
+            fail(problems, f"{prefix}: rotina de uso inválida {item['use']}")
+        if item["category"] not in item_categories:
+            fail(problems, f"{prefix}: categoria inválida {item['category']}")
+        if item["pocket"] not in item_pockets:
+            fail(problems, f"{prefix}: bolso inválido {item['pocket']}")
+        if not item["effect"].get("kind"):
+            fail(problems, f"{prefix}: efeito sem kind")
+        if item["category"] == "ball" and item["effect"]["kind"] != "capture":
+            fail(problems, f"{prefix}: esfera sem efeito de captura")
+        if item["category"] == "stone" and item["effect"]["kind"] != "evolve":
+            fail(problems, f"{prefix}: pedra sem efeito de evolução")
+    anchors = {i["key"]: i for i in items_doc["items"]}
+    if anchors["POTION"]["effect"].get("amount") != 20:
+        fail(problems, "POTION: cura deveria ser 20")
+    if anchors["FULL_RESTORE"]["effect"].get("curesAll") is not True:
+        fail(problems, "FULL_RESTORE: deveria curar status")
+    if anchors["MAX_REVIVE"]["effect"].get("fraction") != 1.0:
+        fail(problems, "MAX_REVIVE: deveria reviver com HP cheio")
+    if anchors["MAX_REPEL"]["effect"].get("steps") != 250:
+        fail(problems, "MAX_REPEL: deveria durar 250 passos")
+    for ball, kind in (
+        ("POKE_BALL", "poke"),
+        ("GREAT_BALL", "great"),
+        ("ULTRA_BALL", "ultra"),
+        ("MASTER_BALL", "master"),
+        ("SAFARI_BALL", "safari"),
+    ):
+        if anchors[ball]["effect"].get("ball") != kind:
+            fail(problems, f"{ball}: tipo de esfera deveria ser {kind}")
     for machine in items_doc["machines"]:
         if machine["move"] not in move_keys:
             fail(problems, f"máquina {machine['key']}: golpe {machine['move']} inexistente")
+        if machine["category"] != "tm" or machine["pocket"] != "tms":
+            fail(problems, f"máquina {machine['key']}: categoria/bolso inválidos")
+        effect = machine["effect"]
+        if effect.get("kind") != "teach" or effect.get("move") != machine["move"]:
+            fail(problems, f"máquina {machine['key']}: efeito teach inválido")
+        if effect.get("hm") != (machine["kind"] == "HM"):
+            fail(problems, f"máquina {machine['key']}: flag hm inválida")
 
     unused_trainers = {"UNUSED_JUGGLER", "CHIEF"}
+    ai_routines = {
+        "GenericAI",
+        "JugglerAI",
+        "BlackbeltAI",
+        "GiovanniAI",
+        "CooltrainerMAI",
+        "CooltrainerFAI",
+        "BrockAI",
+        "MistyAI",
+        "LtSurgeAI",
+        "ErikaAI",
+        "KogaAI",
+        "BlaineAI",
+        "SabrinaAI",
+        "Rival2AI",
+        "Rival3AI",
+        "LoreleiAI",
+        "BrunoAI",
+        "AgathaAI",
+        "LanceAI",
+    }
     for c in trainers:
         if not c["parties"] and c["key"] not in unused_trainers:
             fail(problems, f"treinador {c['key']}: sem party")
+        if any(mod not in (1, 2, 3, 4) for mod in c["moveChoiceMods"]):
+            fail(problems, f"treinador {c['key']}: moveChoiceMods inválidos")
+        if len(c["moveChoiceMods"]) != len(set(c["moveChoiceMods"])):
+            fail(problems, f"treinador {c['key']}: moveChoiceMods duplicados")
+        if c["ai"]["routine"] not in ai_routines:
+            fail(problems, f"treinador {c['key']}: IA desconhecida")
+        if not (1 <= c["ai"]["uses"] <= 5):
+            fail(problems, f"treinador {c['key']}: usos de IA inválidos")
         for party in c["parties"]:
             if not party:
                 fail(problems, f"treinador {c['key']}: party vazia")
@@ -127,6 +319,108 @@ def main() -> int:
                     fail(problems, f"treinador {c['key']}: espécie {mon['species']} inválida")
                 if not (1 <= mon["level"] <= 100):
                     fail(problems, f"treinador {c['key']}: nível {mon['level']} inválido")
+
+    if len(dialogue) != 322 or len({d["event"] for d in dialogue}) != len(dialogue):
+        fail(problems, "falas de treinador não cobrem 322 eventos únicos")
+    for row in dialogue:
+        if not row["map"] or not row["header"]:
+            fail(problems, f"fala {row['event']}: origem ausente")
+        if not (0 <= row["sight"] <= 15):
+            fail(problems, f"fala {row['event']}: sight inválido")
+        for key in ("before", "end", "after"):
+            if not row[key]:
+                fail(problems, f"fala {row['event']}/{key}: vazia")
+
+    for mart in marts:
+        if not mart["items"]:
+            fail(problems, f"loja {mart['key']}: estoque vazio")
+        for item in mart["items"]:
+            if item["id"] not in item_ids:
+                fail(problems, f"loja {mart['key']}: item {item['key']} inválido")
+
+    classes_by_key = {c["key"]: c for c in trainers}
+    dialogue_events = {d["event"] for d in dialogue}
+    if len(instances) != 334:
+        fail(problems, f"instâncias de treinador != 334 ({len(instances)})")
+    with_event = [row for row in instances if row["event"]]
+    if len(with_event) != 310:
+        fail(
+            problems,
+            f"instâncias com evento != 310 ({len(with_event)})",
+        )
+    if len(instances) - len(with_event) != 24:
+        fail(
+            problems,
+            f"instâncias sem evento != 24 ({len(instances) - len(with_event)})",
+        )
+    instance_events = {row["event"] for row in with_event}
+    if len(instance_events) != len(with_event):
+        fail(problems, "evento de treinador em mais de um objeto de mapa")
+    if not instance_events <= dialogue_events:
+        fail(problems, "instância usa evento sem fala de treinador")
+    positions = {(row["map"], row["x"], row["y"]) for row in instances}
+    if len(positions) != len(instances):
+        fail(problems, "dois treinadores na mesma posição de mapa")
+    for row in instances:
+        prefix = f"treinador {row['map']}/{row['text']}"
+        for key in ("map", "sprite", "text", "class"):
+            if not row[key]:
+                fail(problems, f"{prefix}: campo {key} ausente")
+        if row["x"] < 0 or row["y"] < 0:
+            fail(problems, f"{prefix}: coordenada inválida")
+        trainer = classes_by_key.get(row["class"])
+        if trainer is None:
+            fail(problems, f"{prefix}: classe {row['class']} desconhecida")
+        elif not (1 <= row["party"] <= len(trainer["parties"])):
+            fail(problems, f"{prefix}: party {row['party']} fora da faixa")
+        if row["event"] is None:
+            continue
+        if not (0 <= row["sight"] <= 15):
+            fail(problems, f"{prefix}: sight inválido")
+        for key in ("before", "end", "after"):
+            if not row[key]:
+                fail(problems, f"{prefix}/{key}: fala vazia")
+
+    text_pt_path = OUT / "text_pt.json"
+    if not text_pt_path.exists():
+        fail(problems, "text_pt.json: tradução pt-BR ausente")
+    else:
+        text_pt = json.loads(text_pt_path.read_text(encoding="utf-8"))
+        pt_dialogue = {row["event"]: row for row in text_pt["trainerDialogue"]}
+        if len(pt_dialogue) != 322:
+            fail(problems, f"text_pt: {len(pt_dialogue)} falas de treinador")
+        if set(pt_dialogue) != dialogue_events:
+            fail(problems, "text_pt: eventos de treinador divergentes")
+        if set(text_pt["dexText"]) != {str(n) for n in dex_numbers}:
+            fail(problems, "text_pt: Pokédex divergente")
+        if set(text_pt["moveNames"]) != move_keys:
+            fail(problems, "text_pt: nomes de golpes divergentes")
+        if set(text_pt["trainerClassNames"]) != {c["key"] for c in trainers}:
+            fail(problems, "text_pt: classes de treinador divergentes")
+        for row in pt_dialogue.values():
+            for section in ("before", "end", "after"):
+                if not row[section]:
+                    fail(problems, f"text_pt/{row['event']}/{section}: fala vazia")
+        for number, pages in text_pt["dexText"].items():
+            if not any(any(line.strip() for line in page) for page in pages):
+                fail(problems, f"text_pt: Pokédex {number} vazia")
+        pt_blob = json.dumps(text_pt, ensure_ascii=False)
+        for mark in ("´", "`", "^", "~"):
+            if mark in pt_blob:
+                fail(problems, f"text_pt: marcador de acento não decodificado {mark!r}")
+
+    items_pt_path = OUT / "items_pt.json"
+    if not items_pt_path.exists():
+        fail(problems, "items_pt.json: tradução de itens ausente")
+    else:
+        items_pt = json.loads(items_pt_path.read_text(encoding="utf-8"))["items"]
+        if set(items_pt) != {i["key"] for i in items_doc["items"]}:
+            fail(problems, "items_pt: chaves de itens divergentes")
+        for key, entry in items_pt.items():
+            if not entry.get("name") or not entry.get("desc"):
+                fail(problems, f"items_pt/{key}: nome ou descrição vazios")
+            if any(mark in json.dumps(entry, ensure_ascii=False) for mark in ("´", "`", "^", "~")):
+                fail(problems, f"items_pt/{key}: marcador de acento não decodificado")
 
     for area in wild:
         for kind in ("grass", "water"):
@@ -153,7 +447,10 @@ def main() -> int:
         "Paridade: OK "
         f"({len(species)} espécies, {len(moves)} golpes, {len(types['matchups'])} matchups, "
         f"{len(items_doc['items'])}+{len(items_doc['machines'])} itens, "
-        f"{len(trainers)} treinadores, {len(wild)} áreas selvagens)"
+        f"{len(trainers)} treinadores, {len(wild)} áreas selvagens, "
+        f"{len(marts)} lojas, {len(dialogue)} falas de treinador, "
+        f"{len(instances)} treinadores de mapa, "
+        f"{len(script_files) - 1} scripts)"
     )
     return 0
 

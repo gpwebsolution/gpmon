@@ -1,6 +1,6 @@
 # REGRAS Gen 1 — referência de implementação
 
-Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-13 · Responsável: DeepSeek (opencode)
 
 Fonte: [`pret/pokered`](https://github.com/pret/pokered). Toda fórmula aqui foi
 conferida nos arquivos citados; o que ainda depende de leitura do motor está
@@ -83,8 +83,8 @@ Precisão/evasão usam a **mesma** tabela no Red, com a evasão refletida
 - **Paralisia:** Velocidade ÷4; 25% de "totalmente paralisado" (`< 63/256`).
 - **Queimadura:** Ataque ÷2 no dano físico + 1/16 do HP por turno.
 - **Veneno:** 1/16 do HP; **Toxic** multiplica pelo contador crescente
-  (1×, 2×, 3×…). O glitch de acumular com Leech Seed será modelado junto com
-  Leech Seed.
+  (1×, 2×, 3×…). **B-08:** o Leech Seed usa o mesmo contador e adiciona +1 por
+  turno, então Toxic + Leech Seed acelera o dano do veneno.
 - **Sono:** contador 1–7; não age; ao acordar **perde o turno**.
 - **Congelamento:** só descongela ao receber golpe de Fogo com chance de
   queimar (Fire Spin não descongela).
@@ -127,12 +127,13 @@ secundários usam `+ 1` no limite, exceto confusão.
 - **Pay Day:** espalha moedas = `nível * 2`.
 - **Explosion/Selfdestruct:** usuário desmaia; **Hyper Beam** recarrega;
   **Swift** nunca erra; **Splash** não faz nada.
-- Efeitos que dependem de estado (Bide, Charge, Conversion, Disable, Fly,
-  Focus Energy, Haze, Leech Seed, Light Screen, Metronome, Mimic, Mirror Move,
-  Mist, Rage, Reflect, Substitute, Whirlwind/Roar/Teleport, Thrash/Petal
-  Dance, Transform, trapping) estão classificados em `deferredEffects` e serão
-  ligados ao motor de batalha na Fase 3.
-- Implementado em `lib/core/move_effect_gen1.dart`.
+- Efeitos que dependem de estado: **os 20 estão no motor** (`Battle` +
+  `lib/core/volatile_gen1.dart`): Charge (dois turnos), Disable, Fly (fora de
+  alcance), Focus Energy, Haze, Leech Seed, Light Screen, Mist, Rage, Reflect,
+  Substitute, Thrash/Petal Dance, Bide, Conversion, Metronome, Mimic, Mirror
+  Move, Whirlwind/Roar/Teleport, Transform e trapping.
+- Implementado em `lib/core/move_effect_gen1.dart`, nos helpers de
+  `lib/core/volatile_gen1.dart` e ligado ao runtime em `lib/game/battle.dart`.
 
 ## Captura (`engine/items/item_effects.asm`, `ItemUseBall`)
 

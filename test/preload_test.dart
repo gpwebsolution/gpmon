@@ -7,7 +7,7 @@ import 'package:gpmon/ui/boot_splash.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('sprites do mundo e logo estão no bundle para a splash', () async {
+  test('sprites do mundo e pokébola estão no bundle para a splash', () async {
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     final assets = manifest.listAssets().toSet();
     for (final name in GamePreloader.worldSprites) {
@@ -15,6 +15,7 @@ void main() {
       expect(assets, contains(path), reason: path);
     }
     expect(assets, contains('assets/images/logo.png'));
+    expect(assets, contains('assets/images/pokeball.png'));
   });
 
   test('pré-carga de boot usa allowlist e não varre o bundle', () async {
@@ -44,12 +45,13 @@ void main() {
     }
   });
 
-  testWidgets('splash mostra a logo e o aviso de carregamento', (tester) async {
+  testWidgets('splash mostra a pokébola e o aviso de carregamento',
+      (tester) async {
     await tester.pumpWidget(const MaterialApp(home: BootSplash()));
     expect(find.text('CARREGANDO...'), findsOneWidget);
     final image = tester.widget<Image>(find.byType(Image));
     expect(image.image, isA<AssetImage>());
-    expect((image.image as AssetImage).assetName, 'assets/images/logo.png');
+    expect((image.image as AssetImage).assetName, 'assets/images/pokeball.png');
     await tester.pump();
   });
 }

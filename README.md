@@ -29,6 +29,8 @@ com tela lógica fixa de **160×144**, texto em **pt-BR**, alvo principal
   `assets/brand/icon.png`. Derivados só via `tools/generate_brand.py`
   (LANCZOS, alpha preservado), sempre a partir do original. **Proibido**
   reamostrar, recomprimir com perda ou rebaixar a logo.
+- A tela de espera usa uma **Pokébola** estilo Red, gerada por
+  `tools/make_pokeball.py` (`assets/images/pokeball.png` + `splash_logo.png`).
 - Fonte: fonte bitmap do Game Boy (atlas de glifos), com acentos pt-BR
   desenhados no mesmo estilo. A antiga Pixelify Sans será removida.
 - Android: `applicationId` **com.gpwebsolution.gpmon**, rótulo **GPMON**.

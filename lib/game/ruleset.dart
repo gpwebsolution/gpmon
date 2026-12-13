@@ -1,4 +1,4 @@
-/// Regras de cálculo de atributos (D1: Gen 3 ao lado da Gen 1).
+/// Regras de cálculo de atributos da Gen 1 (D1).
 library;
 
 import 'dart:math';
@@ -6,7 +6,7 @@ import 'dart:math';
 import 'data.dart';
 import 'models.dart';
 
-enum RulesetKind { gen1, gen3 }
+enum RulesetKind { gen1 }
 
 MoveCategory _gen1CategoryFor(ElementType type) => switch (type) {
       ElementType.fire ||
@@ -86,47 +86,7 @@ class Gen1Ruleset extends Ruleset {
   int get damageRollDivisor => 255;
 }
 
-class Gen3Ruleset extends Ruleset {
-  const Gen3Ruleset();
-
-  @override
-  RulesetKind get kind => RulesetKind.gen3;
-
-  @override
-  int maxHp(Creature c) => c.gen3MaxHp;
-
-  @override
-  int attack(Creature c) => c.gen3Attack;
-
-  @override
-  int defense(Creature c) => c.gen3Defense;
-
-  @override
-  int specialAttack(Creature c) => c.gen3SpAtk;
-
-  @override
-  int specialDefense(Creature c) => c.gen3SpDef;
-
-  @override
-  int speed(Creature c) => c.gen3Speed;
-
-  @override
-  MoveCategory categoryOf(Move move) =>
-      move.power <= 0 ? MoveCategory.status : move.category;
-
-  @override
-  bool rollCrit(Random rng, Creature attacker, Move move) =>
-      rng.nextInt(move.highCrit ? 4 : 16) == 0;
-
-  @override
-  int damageRoll(Random rng) => 85 + rng.nextInt(16);
-
-  @override
-  int get damageRollDivisor => 100;
-}
-
 const gen1Ruleset = Gen1Ruleset();
-const gen3Ruleset = Gen3Ruleset();
 
-/// Padrão adotado na D1; o motor de batalha migra para ele em F33-T2.
-const Ruleset defaultRuleset = gen3Ruleset;
+/// Regras ativas da réplica do Red (D1: somente Gen 1).
+const Ruleset defaultRuleset = gen1Ruleset;

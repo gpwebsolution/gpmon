@@ -75,6 +75,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   NpcDef? _battleNpc;
   String? _battleTrainerId;
+  String? _battleStaticFlag;
   bool _scriptBattle = false;
   bool _scriptRunning = false;
   Completer<BattleResult>? _battleCompleter;
@@ -110,8 +111,10 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   Future<void> refreshSaves() async {
-    hasSave = await SaveService.hasSave();
+    SaveService.lastDiscardedSaveVersion = null;
     saveSlots = await SaveService.listSlots();
+    await SaveService.purgeInvalidSlots();
+    hasSave = saveSlots.any((slot) => slot != null);
   }
 
   bool get muted => AudioService.instance.muted;
@@ -309,6 +312,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;
+    _battleStaticFlag = null;
     _battleCompleter = null;
     screens.resetTo(AppScreen.newGameIntro);
     notifyListeners();
@@ -365,6 +369,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;
+    _battleStaticFlag = null;
     _battleCompleter = null;
     screens.resetTo(AppScreen.overworld);
     _applyInputRepeat();
@@ -386,6 +391,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;
+    _battleStaticFlag = null;
     _battleCompleter = null;
     screens.resetTo(AppScreen.title);
     input.reset();
@@ -594,7 +600,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
         battleBg: _battleBgKey(),
         battleWeather: _battleWeatherKey(),
         battleDayPhase: _battleDayPhaseKey(),
-        ruleset: gen3Ruleset,
+        ruleset: gen1Ruleset,
         rng: _rng,
       );
 
@@ -782,10 +788,21 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   // ------------------------------------------------------------ NPCs
+  /// Script explícito do NPC ou o vinculado ao `textId` (scripts Gen 1).
+  String? _npcScript(NpcDef npc) {
+    final explicit = npc.script;
+    if (explicit != null && explicit.isNotEmpty) return explicit;
+    return Scripts.scriptForTextId(npc.properties['textId']?.toString());
+  }
+
   void interactNpc(NpcDef npc) {
-    final script = npc.script;
+    final script = _npcScript(npc);
     if (script != null && script.isNotEmpty && Scripts.isLoaded) {
       runScript(script);
+      return;
+    }
+    if (npc.properties['staticSpecies'] is String) {
+      startStatic(npc);
       return;
     }
     switch (npc.role) {
@@ -867,7 +884,6 @@ class GameController extends ChangeNotifier implements ScriptHost {
     final table = forced ?? Data.encounters[methodId ?? m.encounterId ?? m.id];
     final rareWild = forced != null &&
         (forced.requiresFlag != null || forced.requiresBadges > 0);
-    final shiny = rareWild ? _rng.nextInt(64) == 0 : _rng.nextInt(512) == 0;
     String? species;
     int? level;
     if (table != null && table.slots.isNotEmpty) {
@@ -898,10 +914,11 @@ class GameController extends ChangeNotifier implements ScriptHost {
     state.registerSeen(species);
     _battleNpc = null;
     _battleTrainerId = null;
+    _battleStaticFlag = null;
     _scriptBattle = false;
     final battle = Battle(
       playerTeam: state.team,
-      enemyTeam: [Creature.create(species, level, rng: _rng, shiny: shiny)],
+      enemyTeam: [Creature.create(species, level, rng: _rng)],
       state: state,
       rareWild: rareWild,
       battleBg: m.battleBg,
@@ -911,7 +928,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
         properties: m.properties,
       ).name,
       battleDayPhase: _battleDayPhaseKey(),
-      ruleset: gen3Ruleset,
+      ruleset: gen1Ruleset,
       rng: _rng,
     );
     final legendary = Data.species[species]?.rarity == Rarity.legendary;
@@ -940,8 +957,9 @@ class GameController extends ChangeNotifier implements ScriptHost {
       startWild(m, tableId: tableId, method: EncounterMethod.fishing);
 
   void startTrainer(NpcDef npc) {
-    if (npc.script != null && npc.script!.isNotEmpty && Scripts.isLoaded) {
-      runScript(npc.script!);
+    final script = _npcScript(npc);
+    if (script != null && script.isNotEmpty && Scripts.isLoaded) {
+      runScript(script);
       return;
     }
     final trainerId = npc.trainerId;
@@ -961,6 +979,39 @@ class GameController extends ChangeNotifier implements ScriptHost {
     showDialog(npc.lines, onDone: () {
       unawaited(_startTrainerTransition(trainerId, trainer));
     });
+  }
+
+  /// Encontro estático (ex.: lendários e Voltorb disfarçados do Red).
+  void startStatic(NpcDef npc) {
+    final species = npc.properties['staticSpecies']?.toString();
+    if (species == null || species.isEmpty) return;
+    final flag = 'static:${npc.id}';
+    if (state.flags.contains(flag)) {
+      showDialog(npc.afterLines.isEmpty ? npc.lines : npc.afterLines);
+      return;
+    }
+    final level = (npc.properties['staticLevel'] as num?)?.toInt() ?? 5;
+    final m = Maps.isLoaded ? Maps.all[state.mapId] : null;
+    state.registerSeen(species);
+    _battleNpc = npc;
+    _battleTrainerId = null;
+    _battleStaticFlag = flag;
+    _scriptBattle = false;
+    final b = Battle(
+      playerTeam: state.team,
+      enemyTeam: [Creature.create(species, level, rng: _rng)],
+      state: state,
+      battleBg: m?.battleBg ?? _battleBgKey(),
+      battleWeather: _battleWeatherKey(),
+      battleDayPhase: _battleDayPhaseKey(),
+      ruleset: gen1Ruleset,
+      rng: _rng,
+    );
+    if (npc.lines.isEmpty) {
+      _beginBattle(b);
+    } else {
+      showDialog(npc.lines, onDone: () => _beginBattle(b));
+    }
   }
 
   String _battleBgKey() {
@@ -1029,10 +1080,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
     final npc = _battleNpc;
     final trainerId = _battleTrainerId;
     final trainer = trainerId == null ? null : Data.trainers[trainerId];
+    final staticFlag = _battleStaticFlag;
     final scripted = _scriptBattle;
     final completer = _battleCompleter;
     _battleNpc = null;
     _battleTrainerId = null;
+    _battleStaticFlag = null;
     _scriptBattle = false;
     _battleCompleter = null;
 
@@ -1087,6 +1140,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
               'Você recebeu ¥$prize!',
               if (badgePrize > 0) 'Insígnia conquistada! +¥$badgePrize',
             ]);
+          }
+        }
+        if (staticFlag != null) {
+          state.flags.add(staticFlag);
+          if (npc != null && npc.afterLines.isNotEmpty) {
+            showDialog(npc.afterLines);
           }
         }
         AudioService.instance.playJingle(
@@ -1236,12 +1295,66 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   /// Usa uma Poção fora de batalha. Retorna mensagem para exibir.
-  String usePotionOutside(Creature c) {
-    if (c.fainted) return '${c.name} está sem energia!';
-    if (c.hp >= c.maxHp) return 'Não terá efeito.';
-    if (!state.useItem('potion')) return 'Você não tem Poções!';
-    c.hp = min(c.maxHp, c.hp + 20);
-    notifyListeners();
-    return '${c.name} recuperou HP!';
+  String usePotionOutside(Creature c) => useMedicineOutside(c, 'potion');
+
+  /// Usa um item de medicina (cura, status ou revive) fora de batalha.
+  String useMedicineOutside(Creature c, String itemId) {
+    final item = Data.items[itemId];
+    if (item == null) return 'Item desconhecido.';
+    final name = item.name;
+    if (state.itemCount(itemId) <= 0) return 'Você não tem $name!';
+    final kind = item.effect['kind'] as String? ?? 'heal';
+    switch (kind) {
+      case 'heal':
+        final amount = item.effectInt('amount', 20);
+        final cures = item.effect['cureStatus'] == true;
+        if (c.fainted) return '${c.name} está sem energia!';
+        if (c.hp >= c.maxHp && !(cures && c.status != Status.none)) {
+          return 'Não terá efeito.';
+        }
+        if (!state.useItem(itemId)) return 'Você não tem $name!';
+        c.hp = min(c.maxHp, c.hp + amount);
+        if (cures && c.status != Status.none) {
+          c.status = Status.none;
+          c.sleepTurns = 0;
+        }
+        notifyListeners();
+        return '${c.name} recuperou HP!';
+      case 'status':
+        final curesAll = item.effect['curesAll'] == true;
+        final cures =
+            (item.effect['cures'] as List?)?.cast<String>() ?? const <String>[];
+        if (c.fainted) return '${c.name} está sem energia!';
+        if (c.status == Status.none ||
+            !(curesAll || cures.contains(_statusId(c.status)))) {
+          return 'Não terá efeito.';
+        }
+        if (!state.useItem(itemId)) return 'Você não tem $name!';
+        c.status = Status.none;
+        c.sleepTurns = 0;
+        notifyListeners();
+        return '${c.name} ficou curado!';
+      case 'revive':
+        if (!c.fainted) return 'Não terá efeito.';
+        final frac = (item.effect['fraction'] as num?)?.toDouble() ?? 0.5;
+        if (!state.useItem(itemId)) return 'Você não tem $name!';
+        c.hp = frac >= 1 ? c.maxHp : max(1, (c.maxHp * frac).round());
+        c.status = Status.none;
+        c.sleepTurns = 0;
+        notifyListeners();
+        return '${c.name} foi revivido!';
+      default:
+        return 'Use este item durante a batalha.';
+    }
   }
+
+  static String _statusId(Status status) => switch (status) {
+        Status.poison => 'poison',
+        Status.toxic => 'toxic',
+        Status.burn => 'burn',
+        Status.freeze => 'freeze',
+        Status.sleep => 'sleep',
+        Status.paralysis => 'paralysis',
+        Status.none => 'none',
+      };
 }

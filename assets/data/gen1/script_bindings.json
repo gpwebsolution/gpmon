@@ -1,0 +1,34 @@
+{
+ "meta": {
+  "source": "pret/pokered",
+  "formatVersion": 1,
+  "count": 25
+ },
+ "bindings": {
+  "TEXT_BILLSHOUSE_BILL_SS_TICKET": "gen1_billshousebillsstickettext",
+  "TEXT_BLUESHOUSE_DAISY_SITTING": "gen1_blueshousedaisysittingtext",
+  "TEXT_CELADONCITY_GRAMPS3": "gen1_celadoncitygramps3text",
+  "TEXT_CELADONDINER_GYM_GUIDE": "gen1_celadondinergymguidetext",
+  "TEXT_CELADONMART3F_CLERK": "gen1_celadonmart3fclerktext",
+  "TEXT_CINNABARLABMETRONOMEROOM_SCIENTIST1": "gen1_cinnabarlabmetronomeroomscientist1text",
+  "TEXT_COPYCATSHOUSE2F_COPYCAT": "gen1_copycatshouse2fcopycattext",
+  "TEXT_FUCHSIAGOODRODHOUSE_FISHING_GURU": "gen1_fuchsiagoodrodhousefishinggurutext",
+  "TEXT_MRFUJISHOUSE_MR_FUJI": "gen1_mrfujishousemrfujitext",
+  "TEXT_MRPSYCHICSHOUSE_MR_PSYCHIC": "gen1_mrpsychicshousemrpsychictext",
+  "TEXT_MUSEUM1F_SCIENTIST2": "gen1_museum1fscientist2text",
+  "TEXT_POKEMONFANCLUB_PIKACHU_FAN": "gen1_pokemonfanclubpikachufantext",
+  "TEXT_POKEMONFANCLUB_SEEL_FAN": "gen1_pokemonfanclubseelfantext",
+  "TEXT_POKEMONTOWER7F_MR_FUJI": "gen1_pokemontower7fmrfujitext",
+  "TEXT_ROUTE12GATE2F_BRUNETTE_GIRL": "gen1_route12gate2fbrunettegirltext",
+  "TEXT_ROUTE12SUPERRODHOUSE_FISHING_GURU": "gen1_route12superrodhousefishinggurutext",
+  "TEXT_ROUTE16FLYHOUSE_BRUNETTE_GIRL": "gen1_route16flyhousebrunettegirltext",
+  "TEXT_ROUTE1_YOUNGSTER1": "gen1_route1youngster1text",
+  "TEXT_SAFARIZONESECRETHOUSE_FISHING_GURU": "gen1_safarizonesecrethousefishinggurutext",
+  "TEXT_SILPHCO11F_SILPH_PRESIDENT": "gen1_silphco11fsilphpresidenttext",
+  "TEXT_SILPHCO2F_SILPH_WORKER_F": "gen1_silphco2fsilphworkerftext",
+  "TEXT_SSANNECAPTAINSROOM_CAPTAIN": "gen1_ssannecaptainsroomcaptaintext",
+  "TEXT_VERMILIONOLDRODHOUSE_FISHING_GURU": "gen1_vermilionoldrodhousefishinggurutext",
+  "TEXT_VIRIDIANCITY_FISHER": "gen1_viridiancityfishertext",
+  "TEXT_WARDENSHOUSE_WARDEN": "gen1_wardenshousewardentext"
+ }
+}

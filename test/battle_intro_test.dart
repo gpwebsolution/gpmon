@@ -8,7 +8,6 @@ import 'package:gpmon/game/models.dart';
 Battle _battle({
   bool trainer = false,
   bool rare = false,
-  bool shiny = false,
   List<Creature>? team,
   int seed = 1,
 }) {
@@ -16,7 +15,7 @@ Battle _battle({
   s.team.addAll(team ?? [Creature.create('brasito', 8)]);
   return Battle(
     playerTeam: s.team,
-    enemyTeam: [Creature.create('folhinha', 4, shiny: shiny)],
+    enemyTeam: [Creature.create('folhinha', 4)],
     state: s,
     isTrainer: trainer,
     trainerName: trainer ? 'Caio' : '',
@@ -66,18 +65,6 @@ void main() {
 
   test('batalha carrega o contexto de fundo do mapa', () {
     expect(_battle().battleBg, 'grass');
-  });
-
-  test('encontro brilhante emite evento shiny e anuncia', () {
-    final ev = _battle(shiny: true).start();
-    final shinyIdx = ev.indexWhere((e) => e.kind == EvKind.shiny);
-    expect(shinyIdx, greaterThanOrEqualTo(0));
-    final msgIdx = ev.indexWhere(
-        (e) => e.kind == EvKind.msg && e.text == 'CRIATURA BRILHANTE!');
-    expect(msgIdx, greaterThan(shinyIdx));
-    final enemySend =
-        ev.firstWhere((e) => e.kind == EvKind.sendOut && e.side == Side.enemy);
-    expect(enemySend.shiny, isTrue);
   });
 
   test('troca do jogador emite recall antes de enviar a próxima', () {

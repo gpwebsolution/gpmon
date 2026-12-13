@@ -117,7 +117,7 @@ extension _BattleMenu on _BattleOverlayState {
         _grid(btn, 4);
         if (btn == Btn.a) _selectMain();
       case _Phase.moves:
-        _grid(btn, max(1, b.player.moves.length));
+        _grid(btn, max(1, b.playerMoves.length));
         if (btn == Btn.b) _toMain();
         if (btn == Btn.a) _selectMove();
       case _Phase.bag:
@@ -203,7 +203,7 @@ extension _BattleMenu on _BattleOverlayState {
   }
 
   void _selectMove() {
-    final moves = b.player.moves;
+    final moves = b.playerMoves;
     if (moves.isEmpty || moves.every((m) => m.pp <= 0)) {
       _play(b.fight(-1));
       return;
@@ -213,6 +213,13 @@ extension _BattleMenu on _BattleOverlayState {
       _setState(() => _text.value = Data.string(
             'battle_no_pp',
             'Sem PP para esse golpe!',
+          ));
+      return;
+    }
+    if (b.isMoveDisabled(_cursor)) {
+      _setState(() => _text.value = Data.string(
+            'battle_disabled',
+            'Esse golpe está desabilitado!',
           ));
       return;
     }
@@ -227,8 +234,8 @@ extension _BattleMenu on _BattleOverlayState {
   }
 
   Widget _bottomFor(String text) {
-    final move = (_phase == _Phase.moves && _cursor < b.player.moves.length)
-        ? b.player.moves[_cursor]
+    final move = (_phase == _Phase.moves && _cursor < b.playerMoves.length)
+        ? b.playerMoves[_cursor]
         : null;
     return HudBox(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
@@ -314,17 +321,18 @@ extension _BattleMenu on _BattleOverlayState {
                     ),
             ),
             Expanded(
-              child: b.player.moves.isEmpty
+              child: b.playerMoves.isEmpty
                   ? _BattleMenuRow(
                       label: Data.string('battle_effort', 'ESFORÇO'),
                       selected: true,
                       onTap: () => _tap(0))
                   : Column(children: [
-                      for (var i = 0; i < b.player.moves.length; i++)
+                      for (var i = 0; i < b.playerMoves.length; i++)
                         _BattleMenuRow(
-                          label: b.player.moves[i].move.name,
+                          label: b.playerMoves[i].move.name,
                           selected: i == _cursor,
-                          enabled: b.player.moves[i].pp > 0,
+                          enabled:
+                              b.playerMoves[i].pp > 0 && !b.isMoveDisabled(i),
                           height: 9,
                           onTap: () => _tap(i),
                         ),

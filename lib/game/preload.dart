@@ -43,6 +43,7 @@ class GamePreloader {
     'battle_platform_gym.png',
     'battle_platform_water.png',
     'logo.png',
+    'pokeball.png',
     'potion.png',
     'tiles.png',
     'title_bg.png',

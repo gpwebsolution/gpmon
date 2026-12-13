@@ -276,6 +276,8 @@
     "newgame_space": "ESPAÇO",
     "newgame_delete": "APAGAR",
     "newgame_ok": "OK",
-    "newgame_ready": "Tudo pronto, {name}! Sua aventura começa agora."
+    "newgame_ready": "Tudo pronto, {name}! Sua aventura começa agora.",
+    "old_save_removed": "SAVE ANTIGO INCOMPATÍVEL.\nELE FOI REMOVIDO.",
+    "old_save_hint": "A CONTINUA"
   }
 }

@@ -132,6 +132,24 @@ class TypeChart {
     return neutral;
   }
 
+  /// Efetividade usada pela IA da Gen 1 (`AIGetTypeEffectiveness`).
+  ///
+  /// Dois bugs fiéis ao Red:
+  /// - neutro vale **16** (o asm inicializa `$10`, não `EFFECTIVE=10`);
+  /// - usa só o **primeiro** par que casa na tabela, sem multiplicar tipos.
+  static int aiFactor(
+    PokemonType attacker,
+    List<PokemonType> defenderTypes,
+  ) {
+    for (final effect in typeEffects) {
+      if (effect.attacker == attacker &&
+          defenderTypes.contains(effect.defender)) {
+        return effect.factor;
+      }
+    }
+    return 16;
+  }
+
   /// Gen 1: físico/especial é decidido pelo **tipo** do golpe.
   static bool isPhysical(PokemonType type) {
     switch (type) {
