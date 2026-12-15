@@ -6,8 +6,8 @@ Atualizado em 2026-12-13 · Responsável: DeepSeek (opencode)
 
 | # | Item | Caminho esperado | Fallback enquanto não chega |
 |---|---|---|---|
-| P-01 | Sprites **frente** Red/Blue nativos (56×56, 4 tons) | `assets_src/pokemon_front/001.png … 151.png` | **Feito (placeholder):** `tools/import_assets.py` gera 151 frentes dos RG, marcadas no manifesto. |
-| P-02 | Sprites **costas** (32×32, 4 tons) | `assets_src/pokemon_back/001.png … 151.png` | **Feito (placeholder):** costas espelhadas/escurecidas para 32×32, marcadas no manifesto. |
+| P-01 | Sprites **frente** Red/Blue nativos (56×56, 4 tons) | `assets_src/pokemon_front/001.png … 151.png` | **Resolvido:** `tools/import_assets.py --pokered` importa os 151 originais de `gfx/pokemon/front/` (fundo externo transparente, base alinhada em 56×56). |
+| P-02 | Sprites **costas** (32×32, 4 tons) | `assets_src/pokemon_back/001.png … 151.png` | **Resolvido:** costas nativas de `gfx/pokemon/back/` (32×32), exibidas em 64×64. |
 | P-03 | Músicas do Red em OGG/MP3 | `assets_src/audio/<nome>.ogg` | Sintetizador de 4 canais do GB a partir de `audio/` do pokered. |
 | P-04 | Retratos de treinador nativos (56×56) | `assets_src/trainers/` | Usar os retratos RG como referência e redesenhar. |
 

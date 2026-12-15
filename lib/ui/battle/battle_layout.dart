@@ -78,6 +78,13 @@ class BattleLayout {
   static const double platformHalfWidth = 28;
   static const double platformHeight = 12;
 
+  /// Frente nativa do Red (56×56); costas em 32×32 exibidas em 64×64 (2×).
+  static const double enemySpriteSize = 56;
+  static const double playerSpriteSize = 64;
+
+  static double spriteSize(bool player) =>
+      player ? playerSpriteSize : enemySpriteSize;
+
   // Centros proporcionais à arena. O inimigo sobe um pouco (32/98) para que a
   // plataforma não encoste na caixa de HP do jogador em telas baixas/largas.
   Offset get enemyCenter => Offset(width * 124 / 160, arenaHeight * 32 / 98);
@@ -90,22 +97,22 @@ class BattleLayout {
 
   Offset centerOf(bool player) => player ? playerCenter : enemyCenter;
 
-  /// Sprite de 64×64 centrado no respectivo centro.
+  /// Sprite centrado no respectivo centro (frente 56, costas 64).
   Rect get enemySpriteRect => Rect.fromCenter(
         center: enemyCenter,
-        width: 64,
-        height: 64,
+        width: enemySpriteSize,
+        height: enemySpriteSize,
       );
   Rect get playerSpriteRect => Rect.fromCenter(
         center: playerCenter,
-        width: 64,
-        height: 64,
+        width: playerSpriteSize,
+        height: playerSpriteSize,
       );
 
-  /// Plataforma ancorada nos pés do sprite (parte inferior do quadro 64×64).
+  /// Plataforma ancorada nos pés do sprite (parte inferior do quadro).
   Rect platformRect(bool player) {
     final c = centerOf(player);
-    final feet = c.dy + 32;
+    final feet = c.dy + spriteSize(player) / 2;
     return Rect.fromLTWH(
       c.dx - platformHalfWidth,
       feet - (platformHeight - 4),

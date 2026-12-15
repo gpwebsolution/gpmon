@@ -251,7 +251,8 @@ extension _BattleScene on _BattleOverlayState {
     if (sp == null) return const SizedBox.shrink();
     Widget img = CreatureSprite(
       asset: enemy ? sp.frontAsset : sp.backAsset,
-      size: 64,
+      size:
+          enemy ? BattleLayout.enemySpriteSize : BattleLayout.playerSpriteSize,
     );
     final flash = enemy ? _enemyFlash : _playerFlash;
     if (flash > 0.01) {

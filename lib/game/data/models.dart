@@ -287,6 +287,9 @@ class Species {
   final List<Learn> learnset;
   final List<Evolution> evolutions;
 
+  /// Número da Pokédex nacional (1..151) na fonte do Red; `0` no conteúdo v1.
+  final int dex;
+
   // Dados de GPDex / apresentação.
   final double height;
   final double weight;
@@ -308,6 +311,7 @@ class Species {
     this.rarity = Rarity.common,
     required this.learnset,
     this.evolutions = const [],
+    this.dex = 0,
     this.height = 0,
     this.weight = 0,
     this.category = '',
@@ -318,9 +322,18 @@ class Species {
   bool get dualType => types.length > 1;
   bool get isRare => rarity == Rarity.rare || rarity == Rarity.legendary;
 
-  String get frontAsset => 'assets/images/creatures/${id}_front.png';
-  String get backAsset => 'assets/images/creatures/${id}_back.png';
-  String get iconAsset => 'assets/images/creatures/${id}_icon.png';
+  /// Prefixo de 3 dígitos da Pokédex usado nos assets nativos do Red.
+  String get dexName => dex.toString().padLeft(3, '0');
+
+  String get frontAsset => dex > 0
+      ? 'assets/images/pokemon/front/$dexName.png'
+      : 'assets/images/creatures/${id}_front.png';
+  String get backAsset => dex > 0
+      ? 'assets/images/pokemon/back/$dexName.png'
+      : 'assets/images/creatures/${id}_back.png';
+  String get iconAsset => dex > 0
+      ? 'assets/images/pokemon/front/$dexName.png'
+      : 'assets/images/creatures/${id}_icon.png';
 
   /// Primeira evolução por nível (compatibilidade com o motor atual).
   Evolution? get levelEvolution {
@@ -344,6 +357,14 @@ class Species {
   Evolution? stoneEvolutionFor(String itemId) {
     for (final e in evolutions) {
       if (e.method == EvoMethod.stone && e.item == itemId) return e;
+    }
+    return null;
+  }
+
+  /// Evolução por troca (Kadabra→Alakazam etc.), usada pelo Cabo Link (D15).
+  Evolution? get tradeEvolution {
+    for (final e in evolutions) {
+      if (e.method == EvoMethod.trade) return e;
     }
     return null;
   }
@@ -378,6 +399,9 @@ class Item {
   bool get isRod => effect['kind'] == 'rod';
   bool get isEscapeRope => effect['kind'] == 'escapeRope';
   bool get isRareCandy => effect['kind'] == 'rareCandy';
+
+  /// Item fictício do single-player que substitui a troca (D15).
+  bool get isLinkCable => effect['kind'] == 'linkTrade';
 
   /// Passos de proteção do Repelente (0 quando não é um repelente).
   int get repelSteps => isRepel ? effectInt('steps') : 0;

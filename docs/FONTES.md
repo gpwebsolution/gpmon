@@ -25,6 +25,15 @@ Tabela de tipos confirmada em `data/types/type_matchups.asm` (lida em
 2026-12-11). Modificadores de estágio confirmados em
 `data/battle/stat_modifiers.asm`.
 
+**Commit de referência usado na importação de sprites e dados:**
+`1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7` (2026-11-24). Registrado também
+no cabeçalho de `assets/images/pokemon/manifest.json`.
+
+Sprites de frente/costas: `gfx/pokemon/front/<nome>.png` e
+`gfx/pokemon/back/<nome>b.png`, importados para
+`assets/images/pokemon/{front,back}/<dex>.png` sem reamostragem (4 tons, fundo
+externo transparente por flood fill).
+
 ## Outras referências
 
 - **Bulbapedia** — conferência pontual de mecânicas e nomes.

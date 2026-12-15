@@ -18,6 +18,16 @@ class Gen1DataLoader {
   static const _base = 'assets/data/gen1';
   static const _shared = 'assets/data';
 
+  /// Item fictício do single-player para as evoluções por troca (D15).
+  static const linkCable = Item(
+    id: 'link_cable',
+    name: 'Cabo Link',
+    desc: 'Cabo especial que faz criaturas de troca evoluírem.',
+    category: 'evolution',
+    pocket: 'key',
+    effect: {'kind': 'linkTrade'},
+  );
+
   Future<GameData> load() async {
     final typesJson = await _readMap('$_base/types.json');
     final movesJson = await _readMap('$_base/moves.json');
@@ -65,7 +75,7 @@ class Gen1DataLoader {
       typeChart: gen1.typeChart,
       moves: gen1.moves,
       species: gen1.species,
-      items: gen1.items,
+      items: {...gen1.items, linkCable.id: linkCable},
       trainers: _buildTrainers(gen1),
       encounters: gen1.encounters,
       shops: gen1.shops,

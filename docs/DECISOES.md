@@ -19,3 +19,7 @@ houver divergência, ela é registrada aqui antes de implementar.
 | D10 | Determinismo | Todo RNG atrás de `GameRng` com seed; batalhas reproduzíveis. | `Random()` global. |
 | D11 | Ghost→Psychic (Gen 1) | **0×**, conforme `data/types/type_matchups.asm` (`GHOST, PSYCHIC_TYPE, NO_EFFECT`). | Usar 1× (não fiel). |
 | D12 | Baseline | Tag `gpmon-v1.1.0-baseline` preservada; histórico não reescrito. | — |
+| D13 | Assets de terceiros | **Repositório privado**: sprites/mapas/áudio derivados do `pret/pokered` ficam versionados no git. O APK continua por sideload, sem loja. | Assets fora do git (regeneração local). |
+| D14 | Áudio | **Síntese fiel por parâmetros**: as 4 vozes do Game Boy são renderizadas a partir de `audio/` e `cries.asm` do pokered; nenhum arquivo de áudio de terceiros entra no repo. | Composição original ou arquivos do autor. |
+| D15 | Evolução por troca | **Item "Cabo Link"** (nome provisório pt-BR) permite Kadabra→Alakazam, Machoke→Machamp, Graveler→Golem e Haunter→Gengar no single-player. | Evoluir por nível ou manter bloqueado. |
+| D16 | Conexões de mapa | **Transição contínua** nas bordas com o deslocamento em blocos do Red (já implementada em `world_game.dart`), sem warp automático. | Warp com fade na borda. |

@@ -4,7 +4,11 @@ Atualizado em 2026-12-14 · Responsável: DeepSeek (opencode)
 
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Versão:** 2.0.0+1 · **Fase atual:** Fase 2 — núcleo Gen 1 (em andamento)
-**PARADO EM:** P2-T1 a P2-T7 concluídas e dados Gen 1 extraídos, incluindo os
+**PARADO EM:** sprites nativos do Red importados (`gfx/pokemon/front|back`) e
+ligados ao runtime pelas 151 espécies Gen 1 (`Species.dex`); evolução por troca
+resolvida pelo item reutilizável **Cabo Link** (D15). As decisões de
+assets/áudio/troca/conexões foram registradas (D13–D16). Antes: P2-T1 a P2-T7
+concluídas e dados Gen 1 extraídos, incluindo os
 334 treinadores de mapa ligados a classe/party/evento. Bolas e medicina fora de
 batalha agora são data-driven. O motor jogável já
 delega dano, estágios, Velocidade e precisão a `lib/core`. Iniciado o pipeline
@@ -37,7 +41,7 @@ continuam verdes via `Data.load()`
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **847 verdes** |
+| `flutter test --concurrency=1` | **855 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
@@ -202,16 +206,42 @@ Testes correspondentes em `test/core/` (113 testes).
 - `assets/data/abilities.json` ficou órfão; será apagado junto com a limpeza
   final dos dados antigos.
 
-### Fase 3 — arte (início)
+### Fase 3 — sprites nativos (concluído)
 
-- `tools/import_assets.py` gera 151 frentes 56×56 e 151 costas 32×32 a partir
-  das miniaturas RG (`assets_src/pokemon_raw/`), com alpha binário, redução
-  vizinho-mais-próximo e quantização nos 4 tons DMG.
-- Cada sprite é marcado como placeholder (`frontPlaceholder`/`backPlaceholder`)
-  até o autor fornecer os originais RB; costas são frente espelhada/escurecida.
-- `assets/images/pokemon/manifest.json` liga dex → arquivos → fonte original;
-  `docs/galeria/front.png` e `back.png` são folhas de conferência.
-- `test/pokemon_assets_test.dart` valida os 151 pares, dimensões e placeholders.
+- `tools/import_assets.py --pokered /tmp/pokered` importa os 151 originais de
+  `gfx/pokemon/front/` (40/48/56) e `gfx/pokemon/back/` (32×32) **sem**
+  reamostragem: fundo externo vira transparente por flood fill a partir das
+  bordas (brancos internos preservados), frente centralizada na horizontal e
+  alinhada pela base em 56×56, costas em 32×32, 4 tons mapeados para a paleta
+  DMG canônica.
+- `assets/images/pokemon/manifest.json` registra o commit do pokered
+  (`1982c0c…`), a fonte de cada arquivo e `frontPlaceholder`/`backPlaceholder`
+  = false. O modo fallback RG do script continua disponível.
+- `Species` ganhou `dex` (1..151) e `frontAsset`/`backAsset`/`iconAsset`
+  passam a apontar para `assets/images/pokemon/{front,back}/<dex>.png`; o
+  conteúdo v1 (`dex = 0`) continua usando `assets/images/creatures/`.
+- `Gen1Adapter.parseSpecies` preenche `dex` com `dexNumber`; batalha, GPDex,
+  PC, time e final usam os sprites novos sem mudança de layout.
+- `test/pokemon_assets_test.dart` valida os 151 pares, dimensões, ≤4 tons
+  opacos, alfa binário e transparência; `test/gen1_loader_test.dart` valida que
+  as 151 espécies apontam para arquivos existentes.
+### Evolução por troca — Cabo Link (D15, concluído)
+
+- `Item.isLinkCable`/`Species.tradeEvolution` e `EvolutionLogic.useStone`
+  aceitam o item-chave reutilizável **Cabo Link** (`link_cable`), que evolui
+  Kadabra→Alakazam, Machoke→Machamp, Graveler→Golem e Haunter→Gengar
+  preservando a fração de HP e aprendendo os golpes do nível.
+- O item é injetado pelo `Gen1DataLoader` (não altera os JSON gerados) e o
+  novo jogo Gen 1 começa com 1 unidade; a mochila usa a fase de pedra sem
+  consumir o cabo. Textos `pause_cable_who` em PT/EN.
+- `test/trade_evolution_test.dart` (6 testes) cobre o item, as quatro espécies
+  e a recusa em quem não evolui por troca.
+
+- Layout de batalha: frente inimiga desenhada em **56×56** e costas do jogador
+  em **64×64** (32×32 nativo em 2×). `BattleLayout.enemySpriteSize/
+  playerSpriteSize`, as posições em `battle_overlay.dart` e a plataforma
+  (ancorada nos pés) acompanham; goldens de batalha dos 3 tamanhos regenerados
+  em Linux (`test/goldens/battle/*.png`).
 
 ### P2-T2c — boot Gen 1 no app (concluído)
 
@@ -344,7 +374,7 @@ Testes correspondentes em `test/core/` (113 testes).
   usam a mesma regra de colisão do mapa base.
 - Testes: 11 em `gen1_boot_test.dart` (PCs, moedas, caça-níqueis, Mansão,
   quiz, textos e banco) e o teste de portões em `gen1_maps_test.dart`. Suíte em
-  **847 verdes**.
+  **855 verdes**.
 
 ### Lixeiras, porta e estátuas do Ginásio (concluído)
 
@@ -364,7 +394,7 @@ Testes correspondentes em `test/core/` (113 testes).
   responde encarando para cima e mostra o rival (e o jogador, se já venceu).
 - Testes: 2 em `gen1_maps_test.dart` (ginásios e porta) e 4 em
   `gen1_boot_test.dart` (tabela/bug, 1ª trava, porta, estátua). Suíte em
-  **847 verdes**.
+  **855 verdes**.
 
 ## Fase 2 — o que falta
 

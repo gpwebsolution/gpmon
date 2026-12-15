@@ -404,7 +404,7 @@ class GameState {
       boxes: boxes,
       currentBox: 0,
       items: gen1
-          ? {'potion': 3, 'super_potion': 1, 'poke_ball': 5}
+          ? {'potion': 3, 'super_potion': 1, 'poke_ball': 5, 'link_cable': 1}
           : {'potion': 3, 'superpotion': 1, 'ball': 5},
       flags: {},
       playerName: 'JOGADOR',

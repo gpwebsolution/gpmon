@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -19,13 +20,53 @@ Map<String, dynamic> _manifest() =>
   return (u32(16), u32(20));
 }
 
+Future<Set<int>> _opaqueTones(File file) async {
+  final codec = await ui.instantiateImageCodec(file.readAsBytesSync());
+  final frame = await codec.getNextFrame();
+  final data = await frame.image.toByteData(format: ui.ImageByteFormat.rawRgba);
+  final bytes = data!.buffer.asUint8List();
+  final tones = <int>{};
+  for (var i = 0; i + 3 < bytes.length; i += 4) {
+    if (bytes[i + 3] == 0) continue;
+    expect(bytes[i + 3], 255, reason: 'alpha parcial em ${file.path}');
+    tones.add((bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2]);
+  }
+  frame.image.dispose();
+  codec.dispose();
+  return tones;
+}
+
+Future<List<int>> _cornerAlphas(File file) async {
+  final codec = await ui.instantiateImageCodec(file.readAsBytesSync());
+  final frame = await codec.getNextFrame();
+  final image = frame.image;
+  final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+  final bytes = data!.buffer.asUint8List();
+  final width = image.width;
+  final height = image.height;
+  int alphaAt(int x, int y) => bytes[(y * width + x) * 4 + 3];
+  final corners = [
+    alphaAt(0, 0),
+    alphaAt(width - 1, 0),
+    alphaAt(0, height - 1),
+    alphaAt(width - 1, height - 1),
+  ];
+  image.dispose();
+  codec.dispose();
+  return corners;
+}
+
 void main() {
-  test('151 sprites de Pokémon com manifesto e tamanhos corretos', () {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('151 sprites nativos do Red com manifesto e tamanhos corretos', () {
     final doc = _manifest();
     final meta = doc['meta'] as Map<String, dynamic>;
     expect(meta['count'], 151);
     expect(meta['frontSize'], 56);
     expect(meta['backSize'], 32);
+    expect(meta['source'], 'pret/pokered');
+    expect((meta['pokeredCommit'] as String).length, 40);
 
     final pokemon = (doc['pokemon'] as List).cast<Map<String, dynamic>>();
     expect(pokemon, hasLength(151));
@@ -39,8 +80,24 @@ void main() {
       expect(back.existsSync(), isTrue, reason: back.path);
       expect(_pngSize(front), (56, 56), reason: front.path);
       expect(_pngSize(back), (32, 32), reason: back.path);
-      expect(entry['frontPlaceholder'], isTrue);
-      expect(entry['backPlaceholder'], isTrue);
+      expect(entry['frontPlaceholder'], isFalse);
+      expect(entry['backPlaceholder'], isFalse);
+      expect(entry['source'] as String, startsWith('pret/pokered@'));
+    }
+  });
+
+  test('sprites têm 4 tons opacos no máximo e fundo transparente', () async {
+    final doc = _manifest();
+    final pokemon = (doc['pokemon'] as List).cast<Map<String, dynamic>>();
+    for (final entry in pokemon) {
+      for (final key in ['front', 'back']) {
+        final file = File(entry[key] as String);
+        final tones = await _opaqueTones(file);
+        expect(tones.length, lessThanOrEqualTo(4), reason: file.path);
+        expect(tones.length, greaterThan(1), reason: file.path);
+        final corners = await _cornerAlphas(file);
+        expect(corners, contains(0), reason: file.path);
+      }
     }
   });
 }

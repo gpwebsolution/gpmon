@@ -415,6 +415,7 @@ class Gen1DataAdapter {
         ),
         learnset: learnset,
         evolutions: evolutions,
+        dex: (entry['dexNumber'] as num?)?.toInt() ?? 0,
         height: _round(heightMeters),
         weight: _round(weightKg),
         category: (dex['category'] as String?) ?? '',

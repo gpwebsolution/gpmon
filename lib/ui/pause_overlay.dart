@@ -365,7 +365,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
             setState(() => _msg =
                 Data.string('pause_no_rope', 'Você não tem Corda de Fuga!'));
           }
-        } else if (item.isStone) {
+        } else if (item.isStone || item.isLinkCable) {
           if (s.team.isEmpty) {
             setState(() =>
                 _msg = Data.string('pause_no_creatures', 'Sem criaturas.'));
@@ -374,7 +374,9 @@ class _PauseOverlayState extends State<PauseOverlay> {
               _stoneItem = id;
               _ph = _Ph.stoneTarget;
               _cursor = 0;
-              _msg = Data.string('pause_stone_who', 'Usar a pedra em quem?');
+              _msg = item.isLinkCable
+                  ? Data.string('pause_cable_who', 'Usar o Cabo Link em quem?')
+                  : Data.string('pause_stone_who', 'Usar a pedra em quem?');
             });
           }
         } else {
@@ -458,7 +460,10 @@ class _PauseOverlayState extends State<PauseOverlay> {
           setState(() {
             _msg = result.message;
             if (result.evolved) {
-              s.useItem(_stoneItem);
+              // O Cabo Link é reutilizável; a pedra é consumida.
+              if (!(Data.items[_stoneItem]?.isLinkCable ?? false)) {
+                s.useItem(_stoneItem);
+              }
               s.registerCaught(cr.speciesId);
               _ph = _Ph.bag;
               _cursor = 0;

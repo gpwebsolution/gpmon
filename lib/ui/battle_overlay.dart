@@ -239,10 +239,14 @@ class _BattleOverlayState extends State<BattleOverlay> {
                             width: layout.enemyInfoRect.width,
                             child: _infoBox(_pe, player: false)),
                         Positioned(
-                          left: layout.enemyCenter.dx - 32 + _enemyDx,
-                          top: layout.enemyCenter.dy - 32 + _enemyDy,
-                          width: 64,
-                          height: 64,
+                          left: layout.enemyCenter.dx -
+                              BattleLayout.enemySpriteSize / 2 +
+                              _enemyDx,
+                          top: layout.enemyCenter.dy -
+                              BattleLayout.enemySpriteSize / 2 +
+                              _enemyDy,
+                          width: BattleLayout.enemySpriteSize,
+                          height: BattleLayout.enemySpriteSize,
                           child: _creatureSprite(_pe, enemy: true),
                         ),
                         if (_trainerVisible)

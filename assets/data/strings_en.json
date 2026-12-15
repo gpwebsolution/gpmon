@@ -278,6 +278,7 @@
     "newgame_ok": "OK",
     "newgame_ready": "All set, {name}! Your adventure begins now.",
     "old_save_removed": "OLD SAVE INCOMPATIBLE.\nIT WAS REMOVED.",
-    "old_save_hint": "A CONTINUES"
+    "old_save_hint": "A CONTINUES",
+    "pause_cable_who": "Use the Link Cable on who?"
   }
 }

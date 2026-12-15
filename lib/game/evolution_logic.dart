@@ -11,13 +11,19 @@ class StoneEvolutionResult {
 }
 
 class EvolutionLogic {
-  /// Aplica a pedra [itemId] em [c]. Consome a pedra apenas quando evolui.
+  /// Aplica um item de evolução em [c] (pedra ou Cabo Link, D15).
+  ///
+  /// O chamador consome a pedra apenas quando [StoneEvolutionResult.evolved];
+  /// o Cabo Link é item-chave reutilizável e não é consumido.
   static StoneEvolutionResult useStone(Creature c, String itemId) {
     final item = Data.items[itemId];
-    if (item == null || !item.isStone) {
-      return const StoneEvolutionResult(false, 'Este item não é uma pedra.');
+    if (item == null || (!item.isStone && !item.isLinkCable)) {
+      return const StoneEvolutionResult(
+          false, 'Este item não evolui criaturas.');
     }
-    final evo = c.species.stoneEvolutionFor(itemId);
+    final evo = item.isLinkCable
+        ? c.species.tradeEvolution
+        : c.species.stoneEvolutionFor(itemId);
     if (evo == null) {
       return StoneEvolutionResult(
           false, '${c.name} não reagiu a ${item.name}.');

@@ -1,7 +1,8 @@
 {
   "meta": {
     "generatedBy": "tools/import_assets.py",
-    "source": "RG fallback (assets_src/pokemon_raw)",
+    "source": "pret/pokered",
+    "pokeredCommit": "1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7",
     "frontSize": 56,
     "backSize": 32,
     "palette": [
@@ -19,9 +20,9 @@
       "name": "BULBASAUR",
       "front": "assets/images/pokemon/front/001.png",
       "back": "assets/images/pokemon/back/001.png",
-      "source": "240px-001Bulbasaur_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/bulbasaur.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 2,
@@ -29,9 +30,9 @@
       "name": "IVYSAUR",
       "front": "assets/images/pokemon/front/002.png",
       "back": "assets/images/pokemon/back/002.png",
-      "source": "240px-002Ivysaur_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/ivysaur.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 3,
@@ -39,9 +40,9 @@
       "name": "VENUSAUR",
       "front": "assets/images/pokemon/front/003.png",
       "back": "assets/images/pokemon/back/003.png",
-      "source": "240px-003Venusaur_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/venusaur.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 4,
@@ -49,9 +50,9 @@
       "name": "CHARMANDER",
       "front": "assets/images/pokemon/front/004.png",
       "back": "assets/images/pokemon/back/004.png",
-      "source": "210px-004Charmander_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/charmander.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 5,
@@ -59,9 +60,9 @@
       "name": "CHARMELEON",
       "front": "assets/images/pokemon/front/005.png",
       "back": "assets/images/pokemon/back/005.png",
-      "source": "240px-005Charmeleon_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/charmeleon.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 6,
@@ -69,9 +70,9 @@
       "name": "CHARIZARD",
       "front": "assets/images/pokemon/front/006.png",
       "back": "assets/images/pokemon/back/006.png",
-      "source": "209px-006Charizard_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/charizard.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 7,
@@ -79,9 +80,9 @@
       "name": "SQUIRTLE",
       "front": "assets/images/pokemon/front/007.png",
       "back": "assets/images/pokemon/back/007.png",
-      "source": "240px-007Squirtle_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/squirtle.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 8,
@@ -89,9 +90,9 @@
       "name": "WARTORTLE",
       "front": "assets/images/pokemon/front/008.png",
       "back": "assets/images/pokemon/back/008.png",
-      "source": "205px-008Wartortle_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/wartortle.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 9,
@@ -99,9 +100,9 @@
       "name": "BLASTOISE",
       "front": "assets/images/pokemon/front/009.png",
       "back": "assets/images/pokemon/back/009.png",
-      "source": "224px-009Blastoise_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/blastoise.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 10,
@@ -109,9 +110,9 @@
       "name": "CATERPIE",
       "front": "assets/images/pokemon/front/010.png",
       "back": "assets/images/pokemon/back/010.png",
-      "source": "239px-010Caterpie_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/caterpie.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 11,
@@ -119,9 +120,9 @@
       "name": "METAPOD",
       "front": "assets/images/pokemon/front/011.png",
       "back": "assets/images/pokemon/back/011.png",
-      "source": "190px-011Metapod_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/metapod.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 12,
@@ -129,9 +130,9 @@
       "name": "BUTTERFREE",
       "front": "assets/images/pokemon/front/012.png",
       "back": "assets/images/pokemon/back/012.png",
-      "source": "224px-012Butterfree_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/butterfree.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 13,
@@ -139,9 +140,9 @@
       "name": "WEEDLE",
       "front": "assets/images/pokemon/front/013.png",
       "back": "assets/images/pokemon/back/013.png",
-      "source": "228px-013Weedle_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/weedle.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 14,
@@ -149,9 +150,9 @@
       "name": "KAKUNA",
       "front": "assets/images/pokemon/front/014.png",
       "back": "assets/images/pokemon/back/014.png",
-      "source": "115px-014Kakuna_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/kakuna.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 15,
@@ -159,9 +160,9 @@
       "name": "BEEDRILL",
       "front": "assets/images/pokemon/front/015.png",
       "back": "assets/images/pokemon/back/015.png",
-      "source": "240px-015Beedrill_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/beedrill.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 16,
@@ -169,9 +170,9 @@
       "name": "PIDGEY",
       "front": "assets/images/pokemon/front/016.png",
       "back": "assets/images/pokemon/back/016.png",
-      "source": "229px-016Pidgey_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/pidgey.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 17,
@@ -179,9 +180,9 @@
       "name": "PIDGEOTTO",
       "front": "assets/images/pokemon/front/017.png",
       "back": "assets/images/pokemon/back/017.png",
-      "source": "232px-017Pidgeotto_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/pidgeotto.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 18,
@@ -189,9 +190,9 @@
       "name": "PIDGEOT",
       "front": "assets/images/pokemon/front/018.png",
       "back": "assets/images/pokemon/back/018.png",
-      "source": "175px-018Pidgeot_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/pidgeot.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 19,
@@ -199,9 +200,9 @@
       "name": "RATTATA",
       "front": "assets/images/pokemon/front/019.png",
       "back": "assets/images/pokemon/back/019.png",
-      "source": "240px-019Rattata_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/rattata.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 20,
@@ -209,9 +210,9 @@
       "name": "RATICATE",
       "front": "assets/images/pokemon/front/020.png",
       "back": "assets/images/pokemon/back/020.png",
-      "source": "240px-020Raticate_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/raticate.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 21,
@@ -219,9 +220,9 @@
       "name": "SPEAROW",
       "front": "assets/images/pokemon/front/021.png",
       "back": "assets/images/pokemon/back/021.png",
-      "source": "240px-021Spearow_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/spearow.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 22,
@@ -229,9 +230,9 @@
       "name": "FEAROW",
       "front": "assets/images/pokemon/front/022.png",
       "back": "assets/images/pokemon/back/022.png",
-      "source": "240px-022Fearow_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/fearow.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 23,
@@ -239,9 +240,9 @@
       "name": "EKANS",
       "front": "assets/images/pokemon/front/023.png",
       "back": "assets/images/pokemon/back/023.png",
-      "source": "240px-023Ekans_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/ekans.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 24,
@@ -249,9 +250,9 @@
       "name": "ARBOK",
       "front": "assets/images/pokemon/front/024.png",
       "back": "assets/images/pokemon/back/024.png",
-      "source": "216px-024Arbok_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/arbok.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 25,
@@ -259,9 +260,9 @@
       "name": "PIKACHU",
       "front": "assets/images/pokemon/front/025.png",
       "back": "assets/images/pokemon/back/025.png",
-      "source": "240px-025Pikachu_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/pikachu.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 26,
@@ -269,9 +270,9 @@
       "name": "RAICHU",
       "front": "assets/images/pokemon/front/026.png",
       "back": "assets/images/pokemon/back/026.png",
-      "source": "240px-026Raichu_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/raichu.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 27,
@@ -279,9 +280,9 @@
       "name": "SANDSHREW",
       "front": "assets/images/pokemon/front/027.png",
       "back": "assets/images/pokemon/back/027.png",
-      "source": "223px-027Sandshrew_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/sandshrew.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 28,
@@ -289,9 +290,9 @@
       "name": "SANDSLASH",
       "front": "assets/images/pokemon/front/028.png",
       "back": "assets/images/pokemon/back/028.png",
-      "source": "240px-028Sandslash_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/sandslash.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 29,
@@ -299,9 +300,9 @@
       "name": "NIDORAN♀",
       "front": "assets/images/pokemon/front/029.png",
       "back": "assets/images/pokemon/back/029.png",
-      "source": "240px-029Nidoran_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/nidoranf.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 30,
@@ -309,9 +310,9 @@
       "name": "NIDORINA",
       "front": "assets/images/pokemon/front/030.png",
       "back": "assets/images/pokemon/back/030.png",
-      "source": "240px-030Nidorina_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/nidorina.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 31,
@@ -319,9 +320,9 @@
       "name": "NIDOQUEEN",
       "front": "assets/images/pokemon/front/031.png",
       "back": "assets/images/pokemon/back/031.png",
-      "source": "223px-031Nidoqueen_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/nidoqueen.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 32,
@@ -329,9 +330,9 @@
       "name": "NIDORAN♂",
       "front": "assets/images/pokemon/front/032.png",
       "back": "assets/images/pokemon/back/032.png",
-      "source": "227px-032Nidoran_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/nidoranm.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 33,
@@ -339,9 +340,9 @@
       "name": "NIDORINO",
       "front": "assets/images/pokemon/front/033.png",
       "back": "assets/images/pokemon/back/033.png",
-      "source": "193px-033Nidorino_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/nidorino.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 34,
@@ -349,9 +350,9 @@
       "name": "NIDOKING",
       "front": "assets/images/pokemon/front/034.png",
       "back": "assets/images/pokemon/back/034.png",
-      "source": "240px-034Nidoking_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/nidoking.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 35,
@@ -359,9 +360,9 @@
       "name": "CLEFAIRY",
       "front": "assets/images/pokemon/front/035.png",
       "back": "assets/images/pokemon/back/035.png",
-      "source": "240px-035Clefairy_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/clefairy.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 36,
@@ -369,9 +370,9 @@
       "name": "CLEFABLE",
       "front": "assets/images/pokemon/front/036.png",
       "back": "assets/images/pokemon/back/036.png",
-      "source": "240px-036Clefable_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/clefable.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 37,
@@ -379,9 +380,9 @@
       "name": "VULPIX",
       "front": "assets/images/pokemon/front/037.png",
       "back": "assets/images/pokemon/back/037.png",
-      "source": "240px-037Vulpix_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/vulpix.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 38,
@@ -389,9 +390,9 @@
       "name": "NINETALES",
       "front": "assets/images/pokemon/front/038.png",
       "back": "assets/images/pokemon/back/038.png",
-      "source": "240px-038Ninetales_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/ninetales.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 39,
@@ -399,9 +400,9 @@
       "name": "JIGGLYPUFF",
       "front": "assets/images/pokemon/front/039.png",
       "back": "assets/images/pokemon/back/039.png",
-      "source": "223px-039Jigglypuff_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/jigglypuff.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 40,
@@ -409,9 +410,9 @@
       "name": "WIGGLYTUFF",
       "front": "assets/images/pokemon/front/040.png",
       "back": "assets/images/pokemon/back/040.png",
-      "source": "240px-040Wigglytuff_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/wigglytuff.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 41,
@@ -419,9 +420,9 @@
       "name": "ZUBAT",
       "front": "assets/images/pokemon/front/041.png",
       "back": "assets/images/pokemon/back/041.png",
-      "source": "238px-041Zubat_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/zubat.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 42,
@@ -429,9 +430,9 @@
       "name": "GOLBAT",
       "front": "assets/images/pokemon/front/042.png",
       "back": "assets/images/pokemon/back/042.png",
-      "source": "240px-042Golbat_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/golbat.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 43,
@@ -439,9 +440,9 @@
       "name": "ODDISH",
       "front": "assets/images/pokemon/front/043.png",
       "back": "assets/images/pokemon/back/043.png",
-      "source": "230px-043Oddish_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/oddish.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 44,
@@ -449,9 +450,9 @@
       "name": "GLOOM",
       "front": "assets/images/pokemon/front/044.png",
       "back": "assets/images/pokemon/back/044.png",
-      "source": "240px-044Gloom_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/gloom.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 45,
@@ -459,9 +460,9 @@
       "name": "VILEPLUME",
       "front": "assets/images/pokemon/front/045.png",
       "back": "assets/images/pokemon/back/045.png",
-      "source": "240px-045Vileplume_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/vileplume.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 46,
@@ -469,9 +470,9 @@
       "name": "PARAS",
       "front": "assets/images/pokemon/front/046.png",
       "back": "assets/images/pokemon/back/046.png",
-      "source": "240px-046Paras_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/paras.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 47,
@@ -479,9 +480,9 @@
       "name": "PARASECT",
       "front": "assets/images/pokemon/front/047.png",
       "back": "assets/images/pokemon/back/047.png",
-      "source": "240px-047Parasect_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/parasect.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 48,
@@ -489,9 +490,9 @@
       "name": "VENONAT",
       "front": "assets/images/pokemon/front/048.png",
       "back": "assets/images/pokemon/back/048.png",
-      "source": "214px-048Venonat_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/venonat.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 49,
@@ -499,9 +500,9 @@
       "name": "VENOMOTH",
       "front": "assets/images/pokemon/front/049.png",
       "back": "assets/images/pokemon/back/049.png",
-      "source": "240px-049Venomoth_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/venomoth.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 50,
@@ -509,9 +510,9 @@
       "name": "DIGLETT",
       "front": "assets/images/pokemon/front/050.png",
       "back": "assets/images/pokemon/back/050.png",
-      "source": "240px-050Diglett_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/diglett.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 51,
@@ -519,9 +520,9 @@
       "name": "DUGTRIO",
       "front": "assets/images/pokemon/front/051.png",
       "back": "assets/images/pokemon/back/051.png",
-      "source": "240px-051Dugtrio_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/dugtrio.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 52,
@@ -529,9 +530,9 @@
       "name": "MEOWTH",
       "front": "assets/images/pokemon/front/052.png",
       "back": "assets/images/pokemon/back/052.png",
-      "source": "240px-052Meowth_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/meowth.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 53,
@@ -539,9 +540,9 @@
       "name": "PERSIAN",
       "front": "assets/images/pokemon/front/053.png",
       "back": "assets/images/pokemon/back/053.png",
-      "source": "240px-053Persian_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/persian.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 54,
@@ -549,9 +550,9 @@
       "name": "PSYDUCK",
       "front": "assets/images/pokemon/front/054.png",
       "back": "assets/images/pokemon/back/054.png",
-      "source": "213px-054Psyduck_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/psyduck.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 55,
@@ -559,9 +560,9 @@
       "name": "GOLDUCK",
       "front": "assets/images/pokemon/front/055.png",
       "back": "assets/images/pokemon/back/055.png",
-      "source": "222px-055Golduck_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/golduck.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 56,
@@ -569,9 +570,9 @@
       "name": "MANKEY",
       "front": "assets/images/pokemon/front/056.png",
       "back": "assets/images/pokemon/back/056.png",
-      "source": "240px-056Mankey_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/mankey.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 57,
@@ -579,9 +580,9 @@
       "name": "PRIMEAPE",
       "front": "assets/images/pokemon/front/057.png",
       "back": "assets/images/pokemon/back/057.png",
-      "source": "240px-057Primeape_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/primeape.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 58,
@@ -589,9 +590,9 @@
       "name": "GROWLITHE",
       "front": "assets/images/pokemon/front/058.png",
       "back": "assets/images/pokemon/back/058.png",
-      "source": "240px-058Growlithe_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/growlithe.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 59,
@@ -599,9 +600,9 @@
       "name": "ARCANINE",
       "front": "assets/images/pokemon/front/059.png",
       "back": "assets/images/pokemon/back/059.png",
-      "source": "240px-059Arcanine_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/arcanine.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 60,
@@ -609,9 +610,9 @@
       "name": "POLIWAG",
       "front": "assets/images/pokemon/front/060.png",
       "back": "assets/images/pokemon/back/060.png",
-      "source": "240px-060Poliwag_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/poliwag.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 61,
@@ -619,9 +620,9 @@
       "name": "POLIWHIRL",
       "front": "assets/images/pokemon/front/061.png",
       "back": "assets/images/pokemon/back/061.png",
-      "source": "240px-061Poliwhirl_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/poliwhirl.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 62,
@@ -629,9 +630,9 @@
       "name": "POLIWRATH",
       "front": "assets/images/pokemon/front/062.png",
       "back": "assets/images/pokemon/back/062.png",
-      "source": "240px-062Poliwrath_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/poliwrath.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 63,
@@ -639,9 +640,9 @@
       "name": "ABRA",
       "front": "assets/images/pokemon/front/063.png",
       "back": "assets/images/pokemon/back/063.png",
-      "source": "230px-063Abra_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/abra.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 64,
@@ -649,9 +650,9 @@
       "name": "KADABRA",
       "front": "assets/images/pokemon/front/064.png",
       "back": "assets/images/pokemon/back/064.png",
-      "source": "240px-064Kadabra_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/kadabra.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 65,
@@ -659,9 +660,9 @@
       "name": "ALAKAZAM",
       "front": "assets/images/pokemon/front/065.png",
       "back": "assets/images/pokemon/back/065.png",
-      "source": "240px-065Alakazam_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/alakazam.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 66,
@@ -669,9 +670,9 @@
       "name": "MACHOP",
       "front": "assets/images/pokemon/front/066.png",
       "back": "assets/images/pokemon/back/066.png",
-      "source": "166px-066Machop_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/machop.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 67,
@@ -679,9 +680,9 @@
       "name": "MACHOKE",
       "front": "assets/images/pokemon/front/067.png",
       "back": "assets/images/pokemon/back/067.png",
-      "source": "238px-067Machoke_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/machoke.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 68,
@@ -689,9 +690,9 @@
       "name": "MACHAMP",
       "front": "assets/images/pokemon/front/068.png",
       "back": "assets/images/pokemon/back/068.png",
-      "source": "223px-068Machamp_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/machamp.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 69,
@@ -699,9 +700,9 @@
       "name": "BELLSPROUT",
       "front": "assets/images/pokemon/front/069.png",
       "back": "assets/images/pokemon/back/069.png",
-      "source": "165px-069Bellsprout_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/bellsprout.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 70,
@@ -709,9 +710,9 @@
       "name": "WEEPINBELL",
       "front": "assets/images/pokemon/front/070.png",
       "back": "assets/images/pokemon/back/070.png",
-      "source": "240px-070Weepinbell_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/weepinbell.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 71,
@@ -719,9 +720,9 @@
       "name": "VICTREEBEL",
       "front": "assets/images/pokemon/front/071.png",
       "back": "assets/images/pokemon/back/071.png",
-      "source": "240px-071Victreebel_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/victreebel.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 72,
@@ -729,9 +730,9 @@
       "name": "TENTACOOL",
       "front": "assets/images/pokemon/front/072.png",
       "back": "assets/images/pokemon/back/072.png",
-      "source": "240px-072Tentacool_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/tentacool.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 73,
@@ -739,9 +740,9 @@
       "name": "TENTACRUEL",
       "front": "assets/images/pokemon/front/073.png",
       "back": "assets/images/pokemon/back/073.png",
-      "source": "240px-073Tentacruel_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/tentacruel.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 74,
@@ -749,9 +750,9 @@
       "name": "GEODUDE",
       "front": "assets/images/pokemon/front/074.png",
       "back": "assets/images/pokemon/back/074.png",
-      "source": "240px-074Geodude_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/geodude.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 75,
@@ -759,9 +760,9 @@
       "name": "GRAVELER",
       "front": "assets/images/pokemon/front/075.png",
       "back": "assets/images/pokemon/back/075.png",
-      "source": "240px-075Graveler_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/graveler.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 76,
@@ -769,9 +770,9 @@
       "name": "GOLEM",
       "front": "assets/images/pokemon/front/076.png",
       "back": "assets/images/pokemon/back/076.png",
-      "source": "240px-076Golem_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/golem.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 77,
@@ -779,9 +780,9 @@
       "name": "PONYTA",
       "front": "assets/images/pokemon/front/077.png",
       "back": "assets/images/pokemon/back/077.png",
-      "source": "201px-077Ponyta_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/ponyta.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 78,
@@ -789,9 +790,9 @@
       "name": "RAPIDASH",
       "front": "assets/images/pokemon/front/078.png",
       "back": "assets/images/pokemon/back/078.png",
-      "source": "240px-078Rapidash_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/rapidash.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 79,
@@ -799,9 +800,9 @@
       "name": "SLOWPOKE",
       "front": "assets/images/pokemon/front/079.png",
       "back": "assets/images/pokemon/back/079.png",
-      "source": "240px-079Slowpoke_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/slowpoke.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 80,
@@ -809,9 +810,9 @@
       "name": "SLOWBRO",
       "front": "assets/images/pokemon/front/080.png",
       "back": "assets/images/pokemon/back/080.png",
-      "source": "240px-080Slowbro_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/slowbro.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 81,
@@ -819,9 +820,9 @@
       "name": "MAGNEMITE",
       "front": "assets/images/pokemon/front/081.png",
       "back": "assets/images/pokemon/back/081.png",
-      "source": "240px-081Magnemite_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/magnemite.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 82,
@@ -829,9 +830,9 @@
       "name": "MAGNETON",
       "front": "assets/images/pokemon/front/082.png",
       "back": "assets/images/pokemon/back/082.png",
-      "source": "240px-082Magneton_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/magneton.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 83,
@@ -839,9 +840,9 @@
       "name": "FARFETCH'D",
       "front": "assets/images/pokemon/front/083.png",
       "back": "assets/images/pokemon/back/083.png",
-      "source": "183px-083Farfetch'd_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/farfetchd.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 84,
@@ -849,9 +850,9 @@
       "name": "DODUO",
       "front": "assets/images/pokemon/front/084.png",
       "back": "assets/images/pokemon/back/084.png",
-      "source": "169px-084Doduo_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/doduo.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 85,
@@ -859,9 +860,9 @@
       "name": "DODRIO",
       "front": "assets/images/pokemon/front/085.png",
       "back": "assets/images/pokemon/back/085.png",
-      "source": "210px-085Dodrio_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/dodrio.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 86,
@@ -869,9 +870,9 @@
       "name": "SEEL",
       "front": "assets/images/pokemon/front/086.png",
       "back": "assets/images/pokemon/back/086.png",
-      "source": "240px-086Seel_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/seel.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 87,
@@ -879,9 +880,9 @@
       "name": "DEWGONG",
       "front": "assets/images/pokemon/front/087.png",
       "back": "assets/images/pokemon/back/087.png",
-      "source": "171px-087Dewgong_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/dewgong.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 88,
@@ -889,9 +890,9 @@
       "name": "GRIMER",
       "front": "assets/images/pokemon/front/088.png",
       "back": "assets/images/pokemon/back/088.png",
-      "source": "219px-088Grimer_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/grimer.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 89,
@@ -899,9 +900,9 @@
       "name": "MUK",
       "front": "assets/images/pokemon/front/089.png",
       "back": "assets/images/pokemon/back/089.png",
-      "source": "240px-089Muk_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/muk.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 90,
@@ -909,9 +910,9 @@
       "name": "SHELLDER",
       "front": "assets/images/pokemon/front/090.png",
       "back": "assets/images/pokemon/back/090.png",
-      "source": "240px-090Shellder_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/shellder.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 91,
@@ -919,9 +920,9 @@
       "name": "CLOYSTER",
       "front": "assets/images/pokemon/front/091.png",
       "back": "assets/images/pokemon/back/091.png",
-      "source": "234px-091Cloyster_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/cloyster.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 92,
@@ -929,9 +930,9 @@
       "name": "GASTLY",
       "front": "assets/images/pokemon/front/092.png",
       "back": "assets/images/pokemon/back/092.png",
-      "source": "240px-092Gastly_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/gastly.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 93,
@@ -939,9 +940,9 @@
       "name": "HAUNTER",
       "front": "assets/images/pokemon/front/093.png",
       "back": "assets/images/pokemon/back/093.png",
-      "source": "240px-093Haunter_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/haunter.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 94,
@@ -949,9 +950,9 @@
       "name": "GENGAR",
       "front": "assets/images/pokemon/front/094.png",
       "back": "assets/images/pokemon/back/094.png",
-      "source": "206px-094Gengar_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/gengar.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 95,
@@ -959,9 +960,9 @@
       "name": "ONIX",
       "front": "assets/images/pokemon/front/095.png",
       "back": "assets/images/pokemon/back/095.png",
-      "source": "240px-095Onix_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/onix.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 96,
@@ -969,9 +970,9 @@
       "name": "DROWZEE",
       "front": "assets/images/pokemon/front/096.png",
       "back": "assets/images/pokemon/back/096.png",
-      "source": "240px-096Drowzee_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/drowzee.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 97,
@@ -979,9 +980,9 @@
       "name": "HYPNO",
       "front": "assets/images/pokemon/front/097.png",
       "back": "assets/images/pokemon/back/097.png",
-      "source": "192px-097Hypno_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/hypno.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 98,
@@ -989,9 +990,9 @@
       "name": "KRABBY",
       "front": "assets/images/pokemon/front/098.png",
       "back": "assets/images/pokemon/back/098.png",
-      "source": "240px-098Krabby_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/krabby.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 99,
@@ -999,9 +1000,9 @@
       "name": "KINGLER",
       "front": "assets/images/pokemon/front/099.png",
       "back": "assets/images/pokemon/back/099.png",
-      "source": "240px-099Kingler_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/kingler.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 100,
@@ -1009,9 +1010,9 @@
       "name": "VOLTORB",
       "front": "assets/images/pokemon/front/100.png",
       "back": "assets/images/pokemon/back/100.png",
-      "source": "240px-100Voltorb_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/voltorb.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 101,
@@ -1019,9 +1020,9 @@
       "name": "ELECTRODE",
       "front": "assets/images/pokemon/front/101.png",
       "back": "assets/images/pokemon/back/101.png",
-      "source": "240px-101Electrode_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/electrode.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 102,
@@ -1029,9 +1030,9 @@
       "name": "EXEGGCUTE",
       "front": "assets/images/pokemon/front/102.png",
       "back": "assets/images/pokemon/back/102.png",
-      "source": "240px-102Exeggcute_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/exeggcute.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 103,
@@ -1039,9 +1040,9 @@
       "name": "EXEGGUTOR",
       "front": "assets/images/pokemon/front/103.png",
       "back": "assets/images/pokemon/back/103.png",
-      "source": "240px-103Exeggutor_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/exeggutor.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 104,
@@ -1049,9 +1050,9 @@
       "name": "CUBONE",
       "front": "assets/images/pokemon/front/104.png",
       "back": "assets/images/pokemon/back/104.png",
-      "source": "229px-104Cubone_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/cubone.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 105,
@@ -1059,9 +1060,9 @@
       "name": "MAROWAK",
       "front": "assets/images/pokemon/front/105.png",
       "back": "assets/images/pokemon/back/105.png",
-      "source": "203px-105Marowak_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/marowak.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 106,
@@ -1069,9 +1070,9 @@
       "name": "HITMONLEE",
       "front": "assets/images/pokemon/front/106.png",
       "back": "assets/images/pokemon/back/106.png",
-      "source": "229px-106Hitmonlee_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/hitmonlee.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 107,
@@ -1079,9 +1080,9 @@
       "name": "HITMONCHAN",
       "front": "assets/images/pokemon/front/107.png",
       "back": "assets/images/pokemon/back/107.png",
-      "source": "173px-107Hitmonchan_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/hitmonchan.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 108,
@@ -1089,9 +1090,9 @@
       "name": "LICKITUNG",
       "front": "assets/images/pokemon/front/108.png",
       "back": "assets/images/pokemon/back/108.png",
-      "source": "240px-108Lickitung_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/lickitung.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 109,
@@ -1099,9 +1100,9 @@
       "name": "KOFFING",
       "front": "assets/images/pokemon/front/109.png",
       "back": "assets/images/pokemon/back/109.png",
-      "source": "225px-109Koffing_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/koffing.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 110,
@@ -1109,9 +1110,9 @@
       "name": "WEEZING",
       "front": "assets/images/pokemon/front/110.png",
       "back": "assets/images/pokemon/back/110.png",
-      "source": "240px-110Weezing_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/weezing.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 111,
@@ -1119,9 +1120,9 @@
       "name": "RHYHORN",
       "front": "assets/images/pokemon/front/111.png",
       "back": "assets/images/pokemon/back/111.png",
-      "source": "240px-111Rhyhorn_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/rhyhorn.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 112,
@@ -1129,9 +1130,9 @@
       "name": "RHYDON",
       "front": "assets/images/pokemon/front/112.png",
       "back": "assets/images/pokemon/back/112.png",
-      "source": "240px-112Rhydon_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/rhydon.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 113,
@@ -1139,9 +1140,9 @@
       "name": "CHANSEY",
       "front": "assets/images/pokemon/front/113.png",
       "back": "assets/images/pokemon/back/113.png",
-      "source": "240px-113Chansey_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/chansey.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 114,
@@ -1149,9 +1150,9 @@
       "name": "TANGELA",
       "front": "assets/images/pokemon/front/114.png",
       "back": "assets/images/pokemon/back/114.png",
-      "source": "211px-114Tangela_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/tangela.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 115,
@@ -1159,9 +1160,9 @@
       "name": "KANGASKHAN",
       "front": "assets/images/pokemon/front/115.png",
       "back": "assets/images/pokemon/back/115.png",
-      "source": "233px-115Kangaskhan_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/kangaskhan.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 116,
@@ -1169,9 +1170,9 @@
       "name": "HORSEA",
       "front": "assets/images/pokemon/front/116.png",
       "back": "assets/images/pokemon/back/116.png",
-      "source": "193px-116Horsea_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/horsea.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 117,
@@ -1179,9 +1180,9 @@
       "name": "SEADRA",
       "front": "assets/images/pokemon/front/117.png",
       "back": "assets/images/pokemon/back/117.png",
-      "source": "240px-117Seadra_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/seadra.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 118,
@@ -1189,9 +1190,9 @@
       "name": "GOLDEEN",
       "front": "assets/images/pokemon/front/118.png",
       "back": "assets/images/pokemon/back/118.png",
-      "source": "240px-118Goldeen_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/goldeen.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 119,
@@ -1199,9 +1200,9 @@
       "name": "SEAKING",
       "front": "assets/images/pokemon/front/119.png",
       "back": "assets/images/pokemon/back/119.png",
-      "source": "240px-119Seaking_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/seaking.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 120,
@@ -1209,9 +1210,9 @@
       "name": "STARYU",
       "front": "assets/images/pokemon/front/120.png",
       "back": "assets/images/pokemon/back/120.png",
-      "source": "220px-120Staryu_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/staryu.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 121,
@@ -1219,9 +1220,9 @@
       "name": "STARMIE",
       "front": "assets/images/pokemon/front/121.png",
       "back": "assets/images/pokemon/back/121.png",
-      "source": "225px-121Starmie_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/starmie.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 122,
@@ -1229,9 +1230,9 @@
       "name": "MR.MIME",
       "front": "assets/images/pokemon/front/122.png",
       "back": "assets/images/pokemon/back/122.png",
-      "source": "181px-122Mr._Mime_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/mr.mime.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 123,
@@ -1239,9 +1240,9 @@
       "name": "SCYTHER",
       "front": "assets/images/pokemon/front/123.png",
       "back": "assets/images/pokemon/back/123.png",
-      "source": "223px-123Scyther_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/scyther.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 124,
@@ -1249,9 +1250,9 @@
       "name": "JYNX",
       "front": "assets/images/pokemon/front/124.png",
       "back": "assets/images/pokemon/back/124.png",
-      "source": "240px-124Jynx_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/jynx.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 125,
@@ -1259,9 +1260,9 @@
       "name": "ELECTABUZZ",
       "front": "assets/images/pokemon/front/125.png",
       "back": "assets/images/pokemon/back/125.png",
-      "source": "220px-125Electabuzz_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/electabuzz.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 126,
@@ -1269,9 +1270,9 @@
       "name": "MAGMAR",
       "front": "assets/images/pokemon/front/126.png",
       "back": "assets/images/pokemon/back/126.png",
-      "source": "240px-126Magmar_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/magmar.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 127,
@@ -1279,9 +1280,9 @@
       "name": "PINSIR",
       "front": "assets/images/pokemon/front/127.png",
       "back": "assets/images/pokemon/back/127.png",
-      "source": "240px-127Pinsir_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/pinsir.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 128,
@@ -1289,9 +1290,9 @@
       "name": "TAUROS",
       "front": "assets/images/pokemon/front/128.png",
       "back": "assets/images/pokemon/back/128.png",
-      "source": "240px-128Tauros_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/tauros.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 129,
@@ -1299,9 +1300,9 @@
       "name": "MAGIKARP",
       "front": "assets/images/pokemon/front/129.png",
       "back": "assets/images/pokemon/back/129.png",
-      "source": "232px-129Magikarp_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/magikarp.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 130,
@@ -1309,9 +1310,9 @@
       "name": "GYARADOS",
       "front": "assets/images/pokemon/front/130.png",
       "back": "assets/images/pokemon/back/130.png",
-      "source": "240px-130Gyarados_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/gyarados.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 131,
@@ -1319,9 +1320,9 @@
       "name": "LAPRAS",
       "front": "assets/images/pokemon/front/131.png",
       "back": "assets/images/pokemon/back/131.png",
-      "source": "230px-131Lapras_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/lapras.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 132,
@@ -1329,9 +1330,9 @@
       "name": "DITTO",
       "front": "assets/images/pokemon/front/132.png",
       "back": "assets/images/pokemon/back/132.png",
-      "source": "240px-132Ditto_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/ditto.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 133,
@@ -1339,9 +1340,9 @@
       "name": "EEVEE",
       "front": "assets/images/pokemon/front/133.png",
       "back": "assets/images/pokemon/back/133.png",
-      "source": "240px-133Eevee_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/eevee.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 134,
@@ -1349,9 +1350,9 @@
       "name": "VAPOREON",
       "front": "assets/images/pokemon/front/134.png",
       "back": "assets/images/pokemon/back/134.png",
-      "source": "240px-134Vaporeon_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/vaporeon.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 135,
@@ -1359,9 +1360,9 @@
       "name": "JOLTEON",
       "front": "assets/images/pokemon/front/135.png",
       "back": "assets/images/pokemon/back/135.png",
-      "source": "240px-135Jolteon_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/jolteon.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 136,
@@ -1369,9 +1370,9 @@
       "name": "FLAREON",
       "front": "assets/images/pokemon/front/136.png",
       "back": "assets/images/pokemon/back/136.png",
-      "source": "240px-136Flareon_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/flareon.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 137,
@@ -1379,9 +1380,9 @@
       "name": "PORYGON",
       "front": "assets/images/pokemon/front/137.png",
       "back": "assets/images/pokemon/back/137.png",
-      "source": "240px-137Porygon_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/porygon.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 138,
@@ -1389,9 +1390,9 @@
       "name": "OMANYTE",
       "front": "assets/images/pokemon/front/138.png",
       "back": "assets/images/pokemon/back/138.png",
-      "source": "217px-138Omanyte_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/omanyte.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 139,
@@ -1399,9 +1400,9 @@
       "name": "OMASTAR",
       "front": "assets/images/pokemon/front/139.png",
       "back": "assets/images/pokemon/back/139.png",
-      "source": "240px-139Omastar_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/omastar.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 140,
@@ -1409,9 +1410,9 @@
       "name": "KABUTO",
       "front": "assets/images/pokemon/front/140.png",
       "back": "assets/images/pokemon/back/140.png",
-      "source": "240px-140Kabuto_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/kabuto.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 141,
@@ -1419,9 +1420,9 @@
       "name": "KABUTOPS",
       "front": "assets/images/pokemon/front/141.png",
       "back": "assets/images/pokemon/back/141.png",
-      "source": "240px-141Kabutops_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/kabutops.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 142,
@@ -1429,9 +1430,9 @@
       "name": "AERODACTYL",
       "front": "assets/images/pokemon/front/142.png",
       "back": "assets/images/pokemon/back/142.png",
-      "source": "240px-142Aerodactyl_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/aerodactyl.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 143,
@@ -1439,9 +1440,9 @@
       "name": "SNORLAX",
       "front": "assets/images/pokemon/front/143.png",
       "back": "assets/images/pokemon/back/143.png",
-      "source": "240px-143Snorlax_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/snorlax.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 144,
@@ -1449,9 +1450,9 @@
       "name": "ARTICUNO",
       "front": "assets/images/pokemon/front/144.png",
       "back": "assets/images/pokemon/back/144.png",
-      "source": "165px-144Articuno_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/articuno.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 145,
@@ -1459,9 +1460,9 @@
       "name": "ZAPDOS",
       "front": "assets/images/pokemon/front/145.png",
       "back": "assets/images/pokemon/back/145.png",
-      "source": "240px-145Zapdos_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/zapdos.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 146,
@@ -1469,9 +1470,9 @@
       "name": "MOLTRES",
       "front": "assets/images/pokemon/front/146.png",
       "back": "assets/images/pokemon/back/146.png",
-      "source": "199px-146Moltres_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/moltres.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 147,
@@ -1479,9 +1480,9 @@
       "name": "DRATINI",
       "front": "assets/images/pokemon/front/147.png",
       "back": "assets/images/pokemon/back/147.png",
-      "source": "219px-147Dratini_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/dratini.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 148,
@@ -1489,9 +1490,9 @@
       "name": "DRAGONAIR",
       "front": "assets/images/pokemon/front/148.png",
       "back": "assets/images/pokemon/back/148.png",
-      "source": "240px-148Dragonair_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/dragonair.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 149,
@@ -1499,9 +1500,9 @@
       "name": "DRAGONITE",
       "front": "assets/images/pokemon/front/149.png",
       "back": "assets/images/pokemon/back/149.png",
-      "source": "219px-149Dragonite_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/dragonite.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 150,
@@ -1509,9 +1510,9 @@
       "name": "MEWTWO",
       "front": "assets/images/pokemon/front/150.png",
       "back": "assets/images/pokemon/back/150.png",
-      "source": "177px-150Mewtwo_RG.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/mewtwo.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     },
     {
       "dex": 151,
@@ -1519,9 +1520,9 @@
       "name": "MEW",
       "front": "assets/images/pokemon/front/151.png",
       "back": "assets/images/pokemon/back/151.png",
-      "source": "240px-151Mew_RG_2.png",
-      "frontPlaceholder": true,
-      "backPlaceholder": true
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/pokemon/front/mew.png",
+      "frontPlaceholder": false,
+      "backPlaceholder": false
     }
   ]
 }

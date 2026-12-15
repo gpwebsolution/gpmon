@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/data.dart';
 import 'package:gpmon/game/data/gen1_loader.dart';
@@ -20,6 +22,18 @@ void main() {
     expect(bulbasaur.evolutions.single.to, 'ivysaur');
     expect(bulbasaur.evolutions.single.level, 16);
     expect(bulbasaur.description, isNotEmpty);
+  });
+
+  test('as 151 espécies apontam para sprites nativos existentes', () {
+    expect(data.species.length, 151);
+    final dexes = <int>{};
+    for (final species in data.species.values) {
+      expect(species.dex, inInclusiveRange(1, 151), reason: species.id);
+      dexes.add(species.dex);
+      expect(File(species.frontAsset).existsSync(), isTrue, reason: species.id);
+      expect(File(species.backAsset).existsSync(), isTrue, reason: species.id);
+    }
+    expect(dexes.length, 151);
   });
 
   test('golpes e itens usam ids snake_case e efeitos do runtime', () {

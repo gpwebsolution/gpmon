@@ -278,6 +278,7 @@
     "newgame_ok": "OK",
     "newgame_ready": "Tudo pronto, {name}! Sua aventura começa agora.",
     "old_save_removed": "SAVE ANTIGO INCOMPATÍVEL.\nELE FOI REMOVIDO.",
-    "old_save_hint": "A CONTINUA"
+    "old_save_hint": "A CONTINUA",
+    "pause_cable_who": "Usar o Cabo Link em quem?"
   }
 }
