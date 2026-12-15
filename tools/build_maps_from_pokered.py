@@ -317,6 +317,201 @@ def parse_collision(pokered: Path) -> dict[str, list[int]]:
     return out
 
 
+def parse_ledges(pokered: Path) -> dict[int, str]:
+    """Mapeia o tile 8x8 de barranco para a direção do salto (`LedgeTiles`)."""
+    inputs = {
+        "PAD_DOWN": "down",
+        "PAD_UP": "up",
+        "PAD_LEFT": "left",
+        "PAD_RIGHT": "right",
+    }
+    out: dict[int, str] = {}
+    for raw in read(pokered / "data/tilesets/ledge_tiles.asm").splitlines():
+        code = strip_comment(raw).strip()
+        m = re.match(
+            r"db\s+SPRITE_FACING_\w+\s*,\s*(\$\w+)\s*,\s*(\$\w+)\s*,\s*(\w+)",
+            code,
+        )
+        if not m:
+            continue
+        direction = inputs.get(m.group(3))
+        if direction is None:
+            continue
+        out[int(m.group(2).lstrip("$"), 16)] = direction
+    return out
+
+
+def parse_cut_tree_blocks(pokered: Path) -> dict[int, int]:
+    """Lê `CutTreeBlockSwaps`: bloco com árvore → bloco sem árvore."""
+    out: dict[int, int] = {}
+    for raw in read(pokered / "data/tilesets/cut_tree_blocks.asm").splitlines():
+        code = strip_comment(raw).strip()
+        m = re.match(r"db\s+(\$\w+)\s*,\s*(\$\w+)", code)
+        if not m:
+            continue
+        out[int(m.group(1).lstrip("$"), 16)] = int(
+            m.group(2).lstrip("$"), 16
+        )
+    return out
+
+
+def parse_spinners(pokered: Path) -> dict[str, list[list]]:
+    """Lê os `*ArrowTilePlayerMovement` (spinners) dos scripts de mapa.
+
+    As coordenadas do pokered já estão em tiles de 16×16 (as mesmas do runtime)
+    e cada caminho é a sequência de passos forçados, em ordem de execução.
+    """
+    step = {"UP": "U", "DOWN": "D", "LEFT": "L", "RIGHT": "R"}
+    out: dict[str, list[list]] = {}
+    for script in sorted((pokered / "scripts").glob("*.asm")):
+        text = read(script)
+        marker = "ArrowTilePlayerMovement:"
+        if marker not in text:
+            continue
+        header_path = (
+            pokered / "data/maps/headers" / f"{script.stem}.asm"
+        )
+        if not header_path.exists():
+            continue
+        header = re.search(
+            r"map_header\s+\w+\s*,\s*(\w+)\s*,", read(header_path)
+        )
+        if not header:
+            continue
+        const = header.group(1)
+        tail = text[text.index(marker) :]
+        table: list[tuple[int, int, str]] = []
+        for raw in tail.splitlines():
+            code = strip_comment(raw).strip()
+            m = re.match(
+                r"map_coord_movement\s+(\d+)\s*,\s*(\d+)\s*,\s*(\w+)",
+                code,
+            )
+            if m:
+                table.append(
+                    (int(m.group(1)), int(m.group(2)), m.group(3))
+                )
+            elif table and code == "db -1":
+                break
+        paths: dict[str, str] = {}
+        for _, _, label in table:
+            m = re.search(rf"^{re.escape(label)}:", text, re.M)
+            if not m:
+                continue
+            pairs: list[tuple[str, int]] = []
+            for raw in text[m.end() :].splitlines():
+                code = strip_comment(raw).strip()
+                if not code:
+                    continue
+                if code.endswith(":"):
+                    break
+                if not code.startswith("db"):
+                    if pairs:
+                        break
+                    continue
+                arg = code[2:].strip()
+                if arg == "-1":
+                    break
+                dm = re.match(r"PAD_(UP|DOWN|LEFT|RIGHT)\s*,\s*(\d+)", arg)
+                if dm:
+                    pairs.append((step[dm.group(1)], int(dm.group(2))))
+            paths[label] = "".join(
+                d * count for d, count in reversed(pairs)
+            )
+        entries = [
+            [x, y, paths[label]]
+            for x, y, label in table
+            if paths.get(label)
+        ]
+        if entries:
+            out[const] = entries
+    return out
+
+
+def parse_hidden_events(pokered: Path) -> dict[str, list[dict]]:
+    """Lê `data/events/hidden_events.asm` (itens ocultos, lixeiras etc.).
+
+    As coordenadas já estão em tiles de 16×16. Cada evento guarda a função do
+    Red e o argumento literal (item, índice da lixeira ou direção), resolvidos
+    depois para o vocabulário do runtime.
+    """
+    out: dict[str, list[dict]] = {}
+    current: str | None = None
+    for raw in read(pokered / "data/events/hidden_events.asm").splitlines():
+        code = strip_comment(raw).strip()
+        m = re.match(r"hidden_events_for\s+(\w+)", code)
+        if m:
+            current = m.group(1)
+            out.setdefault(current, [])
+            continue
+        m = re.match(r"hidden_event\s+(.*)$", code)
+        if not m or current is None:
+            continue
+        args = split_args(m.group(1))
+        if len(args) < 4:
+            raise ValueError(f"hidden_event curto: {code}")
+        out[current].append(
+            {
+                "x": int(args[0], 0),
+                "y": int(args[1], 0),
+                "function": args[2],
+                "arg": args[3],
+            }
+        )
+    return out
+
+
+def parse_gym_info(pokered: Path) -> dict[str, dict]:
+    """Cidade/líder/insígnia dos ginásios (`LoadGymLeaderAndCityName`)."""
+    order = [
+        "BIT_BOULDERBADGE",
+        "BIT_CASCADEBADGE",
+        "BIT_THUNDERBADGE",
+        "BIT_RAINBOWBADGE",
+        "BIT_SOULBADGE",
+        "BIT_MARSHBADGE",
+        "BIT_VOLCANOBADGE",
+        "BIT_EARTHBADGE",
+    ]
+    badge_by_map: dict[str, int] = {}
+    for raw in read(pokered / "data/maps/badge_maps.asm").splitlines():
+        code = strip_comment(raw).strip()
+        m = re.match(r"db\s+(\w+)\s*,\s*1\s*<<\s*(\w+)", code)
+        if m and m.group(2) in order:
+            badge_by_map[m.group(1)] = order.index(m.group(2))
+
+    out: dict[str, dict] = {}
+    for script in sorted((pokered / "scripts").glob("*.asm")):
+        text = read(script)
+        if "LoadGymLeaderAndCityName" not in text:
+            continue
+        header_path = pokered / "data/maps/headers" / f"{script.stem}.asm"
+        if not header_path.exists():
+            continue
+        header = re.search(
+            r"map_header\s+\w+\s*,\s*(\w+)\s*,", read(header_path)
+        )
+        if not header:
+            continue
+        const = header.group(1)
+        if const not in badge_by_map:
+            continue
+        city = re.search(
+            r'\.CityName:\s*\n\s*db\s+"([^"@]*)@', text
+        )
+        leader = re.search(
+            r'\.LeaderName:\s*\n\s*db\s+"([^"@]*)@', text
+        )
+        if not city or not leader:
+            continue
+        out[const] = {
+            "city": city.group(1),
+            "leader": leader.group(1),
+            "badge": badge_by_map[const],
+        }
+    return out
+
+
 def parse_tilesets(
     pokered: Path, gfx: dict[str, str], blocks: dict[str, str]
 ) -> dict[str, dict]:
@@ -533,6 +728,11 @@ def build(
     map_blocks = parse_map_blocks(pokered)
     gfx, blocks = parse_gfx_and_blocks(pokered)
     collisions = parse_collision(pokered)
+    ledge_tiles = parse_ledges(pokered)
+    cut_tree_blocks = parse_cut_tree_blocks(pokered)
+    spinner_paths = parse_spinners(pokered)
+    hidden_events = parse_hidden_events(pokered)
+    gym_info = parse_gym_info(pokered)
     tilesets = parse_tilesets(pokered, gfx, blocks)
     labels = parse_text_label_map(pokered)
     text_index = build_text_index(pokered)
@@ -557,6 +757,16 @@ def build(
         if key.startswith("HM_"):
             return hm_by_move.get(key[3:], key.lower())
         return key.lower()
+
+    def hidden_arg(function: str, arg: str) -> str | int:
+        if function == "HiddenItems":
+            return runtime_item(arg)
+        if arg.startswith("SPRITE_FACING_"):
+            return slug(arg.removeprefix("SPRITE_FACING_"))
+        try:
+            return int(arg, 0)
+        except ValueError:
+            return slug(arg)
 
     wild = load_json(Path("assets/data/gen1/wild.json"))
     wild_by_const = {entry["key"]: entry for entry in wild["maps"]}
@@ -611,6 +821,9 @@ def build(
         out_w, out_h = width * 2, height * 2
         ground = [0] * (out_w * out_h)
         collision = [0] * (out_w * out_h)
+        ledges: list[list] = []
+        mark_ledges = header["tileset"] == "OVERWORLD"
+        cut_blocks: list[list] = []
 
         for by in range(height):
             for bx in range(width):
@@ -621,6 +834,9 @@ def build(
                         f"({block_count})"
                     )
                 block = block_data[block_id * 16 : (block_id + 1) * 16]
+                cut_repl = None
+                if mark_ledges and 0x3D in block:
+                    cut_repl = cut_tree_blocks.get(block_id)
                 for qy in range(2):
                     for qx in range(2):
                         ids = (
@@ -639,10 +855,35 @@ def build(
                         tile = atlas.index(key, pixels, special)
                         index = (by * 2 + qy) * out_w + (bx * 2 + qx)
                         ground[index] = tile
-                        blocked = not all(
-                            i in passable_tiles for i in ids
-                        )
+                        # O Red testa a colisão num único tile 8×8 (o dos pés),
+                        # não nos quatro subtiles do metatile 16×16. O canto
+                        # inferior esquerdo é o que reproduz o piso andável dos
+                        # interiores (ex.: Centro Pokémon e Cassino).
+                        blocked = ids[2] not in passable_tiles
                         collision[index] = 1 if blocked else 0
+                        if cut_repl is not None and 0x3D in ids:
+                            cut_blocks.append(
+                                [
+                                    bx * 2 + qx,
+                                    by * 2 + qy,
+                                    bx * 2,
+                                    by * 2,
+                                    cut_repl,
+                                ]
+                            )
+                        if mark_ledges:
+                            ledge = next(
+                                (
+                                    ledge_tiles[i]
+                                    for i in ids
+                                    if i in ledge_tiles
+                                ),
+                                None,
+                            )
+                            if ledge is not None:
+                                ledges.append(
+                                    [bx * 2 + qx, by * 2 + qy, ledge]
+                                )
 
         map_warps[const] = objects[name]["warps"]
 
@@ -654,9 +895,185 @@ def build(
             "collision": collision,
             "objects": objects[name],
             "tileset": header["tileset"],
+            "tilesetKey": header["tileset"].replace("_", ""),
             "connections": header["connections"],
             "border": objects[name]["border"],
+            "ledges": ledges,
+            "cutBlocks": cut_blocks,
         }
+
+    # Resolve as árvores de CORTE depois que o atlas já tem os tiles de todos
+    # os mapas; assim nenhum tile novo desloca os índices existentes.
+    cut_cache: dict[tuple[str, int], tuple[list[int], list[int]]] = {}
+    for const, data in maps_out.items():
+        data["spinners"] = spinner_paths.get(const, [])
+        cut_trees: list[list] = []
+        for tx, ty, bx, by, repl in data["cutBlocks"]:
+            key = (data["tilesetKey"], repl)
+            resolved = cut_cache.get(key)
+            if resolved is None:
+                tileset = tilesets[key[0]]
+                block = block_cache[tileset["blocks"]][
+                    repl * 16 : (repl + 1) * 16
+                ]
+                if len(block) < 16:
+                    raise ValueError(
+                        f"{data['name']}: bloco de CORTE {repl} inválido"
+                    )
+                passable = set(collisions.get(key[0], []))
+                grounds: list[int] = []
+                colls: list[int] = []
+                for qy in range(2):
+                    for qx in range(2):
+                        ids = (
+                            block[(qy * 2 + 0) * 4 + (qx * 2 + 0)],
+                            block[(qy * 2 + 0) * 4 + (qx * 2 + 1)],
+                            block[(qy * 2 + 1) * 4 + (qx * 2 + 0)],
+                            block[(qy * 2 + 1) * 4 + (qx * 2 + 1)],
+                        )
+                        grounds.append(
+                            atlas.index(
+                                (tileset["gfx"], ids),
+                                compose_quadrant(gfx_cache[tileset["gfx"]], ids),
+                                None,
+                            )
+                        )
+                        colls.append(
+                            0 if ids[2] in passable else 1
+                        )
+                resolved = (grounds, colls)
+                cut_cache[key] = resolved
+            grounds, colls = resolved
+            cut_trees.append([tx, ty, bx, by, *grounds, *colls])
+        data["cutTrees"] = cut_trees
+
+    # Porta motorizada do Ginásio de Vermilion: o Red troca o bloco 2×2 em
+    # runtime ($24 fechado / $05 aberto). Resolve os dois blocos no atlas.
+    door_cache: dict[tuple[str, int], tuple[list[int], list[int]]] = {}
+
+    def resolve_block(key: str, block_id: int) -> tuple[list[int], list[int]]:
+        cached = door_cache.get((key, block_id))
+        if cached is not None:
+            return cached
+        tileset = tilesets[key]
+        block = block_cache[tileset["blocks"]][
+            block_id * 16 : (block_id + 1) * 16
+        ]
+        if len(block) < 16:
+            raise ValueError(f"bloco {block_id} inválido em {key}")
+        passable = set(collisions.get(key, []))
+        grounds: list[int] = []
+        colls: list[int] = []
+        for qy in range(2):
+            for qx in range(2):
+                ids = (
+                    block[(qy * 2 + 0) * 4 + (qx * 2 + 0)],
+                    block[(qy * 2 + 0) * 4 + (qx * 2 + 1)],
+                    block[(qy * 2 + 1) * 4 + (qx * 2 + 0)],
+                    block[(qy * 2 + 1) * 4 + (qx * 2 + 1)],
+                )
+                grounds.append(
+                    atlas.index(
+                        (tileset["gfx"], ids),
+                        compose_quadrant(gfx_cache[tileset["gfx"]], ids),
+                        None,
+                    )
+                )
+                colls.append(0 if ids[2] in passable else 1)
+        door_cache[(key, block_id)] = (grounds, colls)
+        return grounds, colls
+
+    vermilion = maps_out.get("VERMILION_GYM")
+    if vermilion is not None:
+        key = vermilion["tilesetKey"]
+        closed_ground, closed_collision = resolve_block(key, 0x24)
+        open_ground, open_collision = resolve_block(key, 0x05)
+        vermilion["door"] = [
+            4,
+            4,
+            *closed_ground,
+            *closed_collision,
+            *open_ground,
+            *open_collision,
+        ]
+
+    # Interruptores da Mansão Pokémon (`EVENT_MANSION_SWITCH_ON`). Cada linha é
+    # (blocoX, blocoY, blocoDesligado, blocoLigado), em blocos de 16×16; as
+    # coordenadas vêm dos scripts `Mansion*ReplaceSwitchDoorBlocks`.
+    mansion_switch_blocks = {
+        "POKEMON_MANSION_1F": [
+            (12, 6, 0x0E, 0x2D),
+            (8, 3, 0x2D, 0x0E),
+            (10, 8, 0x2D, 0x0E),
+            (13, 13, 0x2D, 0x0E),
+        ],
+        "POKEMON_MANSION_2F": [
+            (4, 2, 0x0E, 0x5F),
+            (9, 4, 0x54, 0x0E),
+            (3, 11, 0x5F, 0x0E),
+        ],
+        "POKEMON_MANSION_3F": [
+            (7, 2, 0x0E, 0x5F),
+            (7, 5, 0x5F, 0x0E),
+        ],
+        "POKEMON_MANSION_B1F": [
+            (13, 8, 0x0E, 0x2D),
+            (6, 11, 0x0E, 0x5F),
+            (4, 3, 0x5F, 0x0E),
+            (8, 8, 0x54, 0x0E),
+        ],
+    }
+    for const, entries in mansion_switch_blocks.items():
+        mansion = maps_out.get(const)
+        if mansion is None:
+            continue
+        key = mansion["tilesetKey"]
+        rows: list[list[int]] = []
+        for bx, by, off_block, on_block in entries:
+            off_ground, off_collision = resolve_block(key, off_block)
+            on_ground, on_collision = resolve_block(key, on_block)
+            rows.append(
+                [
+                    bx * 2,
+                    by * 2,
+                    *off_ground,
+                    *off_collision,
+                    *on_ground,
+                    *on_collision,
+                ]
+            )
+        mansion["switchDoors"] = rows
+
+    # Portões do quiz do Ginásio de Cinnabar (`CinnabarGymGateCoords`): cada
+    # acerto destranca um bloco (`EVENT_CINNABAR_GYM_GATE0_UNLOCKED`…).
+    cinnabar = maps_out.get("CINNABAR_GYM")
+    if cinnabar is not None:
+        key = cinnabar["tilesetKey"]
+        open_ground, open_collision = resolve_block(key, 0x0E)
+        gate_blocks = [
+            (9, 3, 1, 0x54),
+            (6, 3, 2, 0x54),
+            (6, 6, 3, 0x54),
+            (3, 8, 4, 0x5F),
+            (2, 6, 5, 0x54),
+            (2, 3, 6, 0x54),
+        ]
+        gates: list[list[int]] = []
+        for bx, by, index, locked_block in gate_blocks:
+            locked_ground, locked_collision = resolve_block(key, locked_block)
+            gates.append(
+                [
+                    bx * 2,
+                    by * 2,
+                    index,
+                    *locked_ground,
+                    *locked_collision,
+                    *open_ground,
+                    *open_collision,
+                ]
+            )
+        cinnabar["gymGates"] = gates
+
 
     # Resolve warps (inclusive LAST_MAP) depois de ler todos os mapas.
     warp_targets: dict[str, list[dict]] = {}
@@ -921,6 +1338,33 @@ def build(
             "connections": data["connections"],
             **wild_props,
         }
+        hidden = [
+            [
+                event["x"],
+                event["y"],
+                event["function"],
+                hidden_arg(event["function"], event["arg"]),
+            ]
+            for event in hidden_events.get(const, [])
+            if 0 <= event["x"] < data["width"]
+            and 0 <= event["y"] < data["height"]
+        ]
+        if data["ledges"]:
+            props["ledges"] = data["ledges"]
+        if data["cutTrees"]:
+            props["cutTrees"] = data["cutTrees"]
+        if data["spinners"]:
+            props["spinners"] = data["spinners"]
+        if hidden:
+            props["hiddenEvents"] = hidden
+        if const in gym_info:
+            props["gym"] = gym_info[const]
+        if "door" in data:
+            props["door"] = data["door"]
+        if "switchDoors" in data:
+            props["switchDoors"] = data["switchDoors"]
+        if "gymGates" in data:
+            props["gymGates"] = data["gymGates"]
         map_json = {
             "type": "map",
             "version": 1,

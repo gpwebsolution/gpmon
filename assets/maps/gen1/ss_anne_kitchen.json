@@ -38,6 +38,29 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     13,
+     5,
+     "PrintTrashText",
+     "down"
+    ],
+    [
+     13,
+     7,
+     "PrintTrashText",
+     "down"
+    ],
+    [
+     13,
+     9,
+     "HiddenItems",
+     "great_ball"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +72,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

@@ -6,7 +6,7 @@ Atualizado em 2026-12-12 · Responsável: DeepSeek (opencode)
 
 Os **222 mapas** do Red já são gerados em `assets/maps/gen1/` (+ `index.json`)
 e carregados por `Maps.loadGen1()`, com o atlas `assets/images/tilesets/
-gen1.png` (866 tiles, 64 colunas, 16 px). `MapDef` leva `tilesetImage`,
+gen1.png` (868 tiles, 64 colunas, 16 px). `MapDef` leva `tilesetImage`,
 `tilesetColumns` e `tilesetTileSize`; `MapRenderCache` corta o tile na coluna
 certa e `world_game.dart` pré-carrega/seleciona o tileset por mapa. O runtime
 padrão segue na v1 até scripts e fluxo de início migrarem.
@@ -21,7 +21,7 @@ padrão segue na v1 até scripts e fluxo de início migrarem.
   <nome>.json`, `assets/images/tilesets/gen1.png` e
   `assets/data/gen1/map_tileset.json`.
 - Conexões norte/sul/leste/oeste com deslocamento; warps de ida e volta;
-  eventos (placas, NPCs, itens ocultos, gatilhos ao pisar/entrar).
+  eventos (placas, NPCs, eventos ocultos, gatilhos ao pisar/entrar).
 - Itens `TM_*`/`HM_*` do asm viram `tmNN`/`hmNN` no JSON. Os 12 encontros
   estáticos (Voltorb/Electrode/Zapdos, Mewtwo, Articuno, Moltres) saem como NPC
   com `staticSpecies`/`staticLevel` e já iniciam batalha via
@@ -49,7 +49,41 @@ Name Rater, Trade/Cable Club).
 - Bump com SFX; barrancos (ledges) com salto; grama alta com animação e
   encontros por passo; água (Surf) com montaria e música; portas/escadas com
   warp; tiles de spin; pedras empurráveis (Força); árvores cortáveis (Corte);
-  cavernas escuras (Flash); gelo (Seafoam); lixeiras do Surge.
+  cavernas escuras (Flash); correntes de água (Seafoam).
+- Saída pela borda atravessa a conexão norte/sul/leste/oeste usando o
+  deslocamento em blocos (`offset * 2`) e entra no tile oposto, sem fade/SFX de
+  warp; sem Surf, a travessia é recusada quando o destino é água/sólido.
+- A Caverna de Pedra (1F/B1F) fica escura até o jogador usar FLASH; pedras
+  `SPRITE_BOULDER` só se movem com FORÇA, empurrando o jogador junto.
+- Barrancos (`ledges`) dos mapas `OVERWORLD` são pulados na direção marcada,
+  caindo duas casas à frente quando a queda é andável.
+- Árvores de CORTE (`cutTrees`) dos 15 mapas `OVERWORLD`: a tecla A na frente
+  da árvore usa CORTE e troca o bloco 2×2 por chão; sem o golpe, só avisa.
+- Spinners (`spinners`) do Ginásio de Viridian e das bases Rocket B2F/B3F:
+  pisar na seta inicia uma sequência de passos forçados, ignorando o direcional
+  até o fim do caminho.
+- Eventos ocultos (`hiddenEvents`) vêm de `data/events/hidden_events.asm` com a
+  função e o argumento do Red; a tecla A no tile à frente pega os 52 itens
+  escondidos e grava `hidden_item:<mapa>:<x>:<y>` no save. PCs
+  (`OpenPokemonCenterPC`/`OpenRedsPC`/`BillsHousePC`), bancos
+  (`BenchGuyTextPointers`), moedas escondidas (COIN CASE) e caça-níqueis
+  (roletas `slot_machine_wheels.asm`) também respondem no mundo.
+- Interruptores da Mansão (`switchDoors`) alternam blocos 2×2 conforme
+  `EVENT_MANSION_SWITCH_ON`; o quiz de Cinnabar (`gymGates`) destranca o portão
+  da pergunta certa (`EVENT_CINNABAR_GYM_GATE<n>_UNLOCKED`).
+- A colisão de cada tile 16×16 usa o subtile 8×8 inferior esquerdo (o que o Red
+  consulta nos pés); por isso pisos de Centro Pokémon, Loja, Cassino,
+  Laboratório, Museu e Portões são andáveis.
+- Lixeiras do Ginásio de Vermilion (`GymTrashScript`): a 1ª trava sorteia uma
+  das 15 lixeiras, a 2ª sorteia uma vizinha pela tabela `GymTrashCans`
+  (preservando o bug original) e libera `EVENT_2ND_LOCK_OPENED`; errar a 2ª
+  reinicia as travas.
+- Porta motorizada do Ginásio de Vermilion (`door`, blocos `$24`/`$05` em
+  (4,4)) abre quando as duas travas estão resolvidas e é reaplicada em cada
+  carga do mapa.
+- Estátuas de ginásio (`GymStatues`, precisa encarar para cima) mostram
+  cidade, líder e os treinadores que venceram, com a insígnia vinda de
+  `data/maps/badge_maps.asm` (`gym` nos mapas).
 - NPCs com movimento, linha de visão do treinador ("!" + caminhada), diálogo,
   vendedor, enfermeira (cura animada), placas.
 - Encontros: contador de passos, taxa por mapa, grama vs. água, repelente,

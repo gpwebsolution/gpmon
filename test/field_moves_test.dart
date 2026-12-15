@@ -60,6 +60,16 @@ void main() {
     expect(FieldMoves.canRideBike(s), isFalse);
   });
 
+  test('ids do Red (Gen 1) também habilitam CORTE e FORÇA', () {
+    final s = GameState.newGame();
+    final c = mon('brasito', 10)
+      ..moves = [MoveSlot('cut', 30), MoveSlot('strength', 15)];
+    s.team = [c];
+    expect(FieldMoves.canCut(s), isTrue);
+    expect(FieldMoves.canStrength(s), isTrue);
+    expect(FieldMoves.canSurf(s), isFalse);
+  });
+
   test('HM ensina sem ser consumida; TM continua consumida', () {
     final c = GameController();
     addTearDown(c.dispose);

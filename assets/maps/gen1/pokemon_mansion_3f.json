@@ -42,6 +42,68 @@
   {
    "name": "encounterId",
    "value": "pokemon_mansion_3f"
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     1,
+     9,
+     "HiddenItems",
+     "max_revive"
+    ],
+    [
+     10,
+     5,
+     "Mansion3Script_Switches",
+     "up"
+    ]
+   ]
+  },
+  {
+   "name": "switchDoors",
+   "value": [
+    [
+     14,
+     4,
+     410,
+     410,
+     410,
+     410,
+     0,
+     0,
+     0,
+     0,
+     410,
+     867,
+     410,
+     867,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     14,
+     10,
+     410,
+     867,
+     410,
+     867,
+     0,
+     1,
+     0,
+     1,
+     410,
+     410,
+     410,
+     410,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -53,7 +115,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

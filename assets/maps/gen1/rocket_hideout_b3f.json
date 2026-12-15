@@ -38,6 +38,102 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "spinners",
+   "value": [
+    [
+     10,
+     13,
+     "RRRR"
+    ],
+    [
+     10,
+     19,
+     "RRRRUUUURRRR"
+    ],
+    [
+     11,
+     18,
+     "RRRRDDDD"
+    ],
+    [
+     12,
+     11,
+     "LL"
+    ],
+    [
+     12,
+     17,
+     "RRUURRRR"
+    ],
+    [
+     12,
+     20,
+     "UUURRUURRRR"
+    ],
+    [
+     13,
+     16,
+     "RRRR"
+    ],
+    [
+     14,
+     11,
+     "RR"
+    ],
+    [
+     14,
+     15,
+     "RRRR"
+    ],
+    [
+     14,
+     17,
+     "UURRRR"
+    ],
+    [
+     14,
+     19,
+     "UUUURRRR"
+    ],
+    [
+     15,
+     16,
+     "RR"
+    ],
+    [
+     15,
+     18,
+     "DDDD"
+    ],
+    [
+     16,
+     13,
+     "UU"
+    ],
+    [
+     17,
+     12,
+     "DDDD"
+    ],
+    [
+     18,
+     16,
+     "U"
+    ]
+   ]
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     27,
+     17,
+     "HiddenItems",
+     "nugget"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +145,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

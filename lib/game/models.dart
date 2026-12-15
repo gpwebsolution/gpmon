@@ -320,6 +320,9 @@ class GameState {
   /// Teto de dinheiro exibível no HUD (¥999.999).
   static const maxMoney = 999999;
 
+  /// Teto de moedas do Cassino (a COIN CASE guarda até 9999).
+  static const maxCoins = 9999;
+
   int saveVersion;
   String mapId;
   int x;
@@ -331,6 +334,7 @@ class GameState {
   String gender; // 'boy' | 'girl' (intro do professor)
   int trainerId;
   int money;
+  int coins; // moedas do Cassino (COIN CASE)
   int badges; // bitmask de 8 insígnias
   Set<String> dexSeen;
   Set<String> dexOwned;
@@ -369,6 +373,7 @@ class GameState {
     this.gender = 'boy',
     required this.trainerId,
     required this.money,
+    this.coins = 0,
     required this.badges,
     required this.dexSeen,
     required this.dexOwned,
@@ -452,6 +457,7 @@ class GameState {
         'gender': gender,
         'trainerId': trainerId,
         'money': money,
+        'coins': coins,
         'badges': badges,
         'dexSeen': dexSeen.toList(),
         'dexOwned': dexOwned.toList(),
@@ -556,6 +562,7 @@ class GameState {
       gender: _asString(j['gender'], 'boy') == 'girl' ? 'girl' : 'boy',
       trainerId: _asInt(j['trainerId']),
       money: max(0, min(maxMoney, _asInt(j['money'], 3000))),
+      coins: max(0, min(maxCoins, _asInt(j['coins']))),
       badges: _asInt(j['badges']),
       dexSeen: seen,
       dexOwned: owned,
@@ -597,6 +604,21 @@ class GameState {
     if (n <= 0) return;
     items[id] = itemCount(id) + n;
   }
+
+  /// Soma moedas do Cassino respeitando o teto da COIN CASE.
+  void addCoins(int n) {
+    if (n <= 0) return;
+    coins = min(maxCoins, coins + n);
+  }
+
+  /// Subtrai moedas (aposta); devolve `false` se não houver saldo.
+  bool spendCoins(int n) {
+    if (n <= 0 || coins < n) return false;
+    coins -= n;
+    return true;
+  }
+
+  bool get hasCoinCase => itemCount('coin_case') > 0;
 
   bool useItem(String id) {
     if (itemCount(id) <= 0) return false;

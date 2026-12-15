@@ -38,6 +38,47 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     1,
+     0,
+     "PrintNewBikeText",
+     "any_facing"
+    ],
+    [
+     2,
+     1,
+     "PrintNewBikeText",
+     "any_facing"
+    ],
+    [
+     1,
+     2,
+     "PrintNewBikeText",
+     "any_facing"
+    ],
+    [
+     3,
+     2,
+     "PrintNewBikeText",
+     "any_facing"
+    ],
+    [
+     0,
+     4,
+     "PrintNewBikeText",
+     "any_facing"
+    ],
+    [
+     1,
+     5,
+     "PrintNewBikeText",
+     "any_facing"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +90,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

@@ -232,6 +232,7 @@ void main() {
         ..playerName = 'ANA'
         ..rivalName = 'BIA'
         ..money = 1234
+        ..coins = 250
         ..badges = 3
         ..playTimeSeconds = 3661;
       s.team.add(Creature.create('brasito', 9));
@@ -251,6 +252,7 @@ void main() {
       expect(r.playerName, 'ANA');
       expect(r.rivalName, 'BIA');
       expect(r.money, 1234);
+      expect(r.coins, 250);
       expect(r.badges, 3);
       expect(r.playTimeSeconds, 3661);
       expect(r.team.first.speciesId, 'brasito');

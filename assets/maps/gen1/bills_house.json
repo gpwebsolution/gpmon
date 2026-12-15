@@ -38,6 +38,17 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     1,
+     4,
+     "BillsHousePC",
+     "up"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +60,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],
@@ -156,25 +167,17 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    0,
     0,
     1,
-    1,
-    1,
-    0,
-    0,
-    0,
-    0,
-    0,
     0,
     0,
     0,
     0,
     1,
-    1,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,
@@ -183,6 +186,14 @@
     0,
     1,
     1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,

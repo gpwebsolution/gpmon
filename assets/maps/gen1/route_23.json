@@ -55,6 +55,29 @@
   {
    "name": "encounterId",
    "value": "route_23"
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     9,
+     44,
+     "HiddenItems",
+     "full_restore"
+    ],
+    [
+     19,
+     70,
+     "HiddenItems",
+     "ultra_ball"
+    ],
+    [
+     8,
+     90,
+     "HiddenItems",
+     "max_ether"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -66,7 +89,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

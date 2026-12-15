@@ -55,6 +55,42 @@
   {
    "name": "encounterId",
    "value": "route_13"
+  },
+  {
+   "name": "cutTrees",
+   "value": [
+    [
+     34,
+     4,
+     34,
+     4,
+     39,
+     39,
+     75,
+     75,
+     0,
+     0,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     1,
+     14,
+     "HiddenItems",
+     "pp_up"
+    ],
+    [
+     16,
+     13,
+     "HiddenItems",
+     "calcium"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -66,7 +102,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

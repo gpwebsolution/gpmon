@@ -43,14 +43,18 @@ int worldAnimFrame({
 class _Actor {
   int x, y;
   int toX, toY;
+  final int homeX, homeY;
   Dir dir;
   double t = 0;
+  double wanderT = 0;
   bool moving = false;
   final String sprite;
   final NpcDef? def;
   _Actor(this.x, this.y, this.dir, this.sprite, {this.def})
       : toX = x,
-        toY = y;
+        toY = y,
+        homeX = x,
+        homeY = y;
 
   double get drawX => x * 16.0 + (toX - x) * 16.0 * (moving ? t : 0);
   double get drawY => y * 16.0 + (toY - y) * 16.0 * (moving ? t : 0);
@@ -68,8 +72,269 @@ bool towerLightAt({
 }) =>
     tile == 6 && above != 6 && left != 6;
 
+/// Entrada no mapa conectado ao sair pela borda, usando a fórmula do motor
+/// Gen 1: o offset está em blocos (2 tiles) e desloca a coordenada no eixo
+/// perpendicular em `offset * -2`. Retorna `null` se cair fora do destino.
+({int x, int y})? connectionEntry({
+  required MapDef target,
+  required String direction,
+  required int offset,
+  required int x,
+  required int y,
+}) {
+  final shift = offset * 2;
+  final (int nx, int ny) = switch (direction) {
+    'north' => (x - shift, target.height - 1),
+    'south' => (x - shift, 0),
+    'west' => (target.width - 1, y - shift),
+    'east' => (0, y - shift),
+    _ => (-1, -1),
+  };
+  if (nx < 0 || ny < 0 || nx >= target.width || ny >= target.height) {
+    return null;
+  }
+  return (x: nx, y: ny);
+}
+
+/// Linha de visão do treinador do Red (`CheckSpriteCanSeePlayer`): o jogador
+/// precisa estar na mesma coluna (cima/baixo) ou linha (esquerda/direita), à
+/// frente e dentro do alcance. Não há obstáculo bloqueando a visão no original.
+bool trainerSeesPlayer({
+  required Dir dir,
+  required int sight,
+  required int dx,
+  required int dy,
+}) =>
+    switch (dir) {
+      Dir.down => dx == 0 && dy > 0 && dy <= sight,
+      Dir.up => dx == 0 && dy < 0 && -dy <= sight,
+      Dir.right => dy == 0 && dx > 0 && dx <= sight,
+      Dir.left => dy == 0 && dx < 0 && -dx <= sight,
+    };
+
 /// O PC ocupa o início de cada fileira de prateleiras (tile 14).
 bool pcAt({required int tile, required int left}) => tile == 14 && left != 14;
+
+/// Objetos `SPRITE_BOULDER` do Red: empurráveis com FORÇA, não falam.
+bool isBoulderNpc(NpcDef def) =>
+    def.properties['originalSprite'] == 'SPRITE_BOULDER';
+
+/// Flag única de um item oculto já pego (`EVENT_*` do Red vira flag do save).
+String hiddenItemFlag(String mapId, HiddenEvent event) =>
+    'hidden_item:$mapId:${event.x}:${event.y}';
+
+/// Flag única de moedas ocultas já pegas (namespace separado do Red:
+/// `wObtainedHiddenCoinsFlags`).
+String hiddenCoinFlag(String mapId, HiddenEvent event) =>
+    'hidden_coin:$mapId:${event.x}:${event.y}';
+
+/// Direção que o jogador precisa encarar para disparar alguns eventos ocultos.
+///
+/// `PrintBenchGuyText` usa a tabela `BenchGuyTextPointers` (sempre LEFT) e
+/// ignora o argumento; os demais seguem a checagem do handler do Red.
+Dir? requiredHiddenFacing(String function, Object? arg) {
+  switch (function) {
+    case 'PrintBenchGuyText':
+      return Dir.left;
+    case 'OpenPokemonCenterPC':
+    case 'OpenRedsPC':
+    case 'BillsHousePC':
+    case 'GymStatues':
+    case 'PrintIndigoPlateauHQText':
+    case 'Route15GateLeftBinoculars':
+    case 'PrintCinnabarQuiz':
+    case 'Mansion1Script_Switches':
+    case 'Mansion2Script_Switches':
+    case 'Mansion3Script_Switches':
+    case 'Mansion4Script_Switches':
+    case 'DisplayOakLabEmailText':
+      return Dir.up;
+  }
+  return null;
+}
+
+/// Moedas escondidas do Cassino. O Red tem um bug: `coin_40` cai no ramo do
+/// 20 (o rótulo `bcd40` nunca é usado), então 40 também vale 20.
+int hiddenCoinAmount(Object? arg) => switch (arg?.toString()) {
+      'coin_10' => 10,
+      'coin_20' || 'coin_40' => 20,
+      'coin_100' => 100,
+      _ => 0,
+    };
+
+/// Flag do portão do quiz (`EVENT_CINNABAR_GYM_GATE1_UNLOCKED`…), índice 1–6.
+///
+/// O Red usa `AdjustEventBit` a partir de `...GATE0_UNLOCKED` sem subtrair 1,
+/// então os seis portões caem em GATE1…GATE6 (GATE0 fica sem uso).
+String cinnabarGateFlag(int index) =>
+    'EVENT_CINNABAR_GYM_GATE${index}_UNLOCKED';
+
+/// Flag global dos interruptores da Mansão Pokémon.
+const String mansionSwitchFlag = 'EVENT_MANSION_SWITCH_ON';
+
+/// Moedas do Cassino: teto da COIN CASE.
+const int maxSlotCoins = 9999;
+
+/// Roletas do caça-níqueis do Red (`data/events/slot_machine_wheels.asm`).
+const List<String> slotWheel1 = [
+  '7',
+  'mouse',
+  'fish',
+  'bar',
+  'cherry',
+  '7',
+  'fish',
+  'bird',
+  'bar',
+  'cherry',
+  '7',
+  'mouse',
+  'bird',
+  'bar',
+  'cherry',
+  '7',
+  'mouse',
+  'fish',
+];
+const List<String> slotWheel2 = [
+  '7',
+  'fish',
+  'cherry',
+  'bird',
+  'mouse',
+  'bar',
+  'cherry',
+  'fish',
+  'bird',
+  'cherry',
+  'bar',
+  'fish',
+  'bird',
+  'cherry',
+  'mouse',
+  '7',
+  'fish',
+  'cherry',
+];
+const List<String> slotWheel3 = [
+  '7',
+  'bird',
+  'fish',
+  'cherry',
+  'mouse',
+  'bird',
+  'fish',
+  'cherry',
+  'mouse',
+  'bird',
+  'fish',
+  'cherry',
+  'mouse',
+  'bird',
+  'bar',
+  '7',
+  'bird',
+  'fish',
+];
+
+/// Prêmio de um símbolo alinhado (`SlotRewardPointers`).
+int slotReward(String symbol) => switch (symbol) {
+      '7' => 300,
+      'bar' => 100,
+      'cherry' => 8,
+      _ => 15,
+    };
+
+/// Símbolo vencedor quando as três roletas param em [o1], [o2] e [o3].
+String? slotMatchedSymbol(int o1, int o2, int o3) {
+  final a = slotWheel1[o1 % slotWheel1.length];
+  final b = slotWheel2[o2 % slotWheel2.length];
+  final c = slotWheel3[o3 % slotWheel3.length];
+  return a == b && b == c ? a : null;
+}
+
+/// Nome pt-BR do símbolo da roleta.
+String slotSymbolName(String symbol) => switch (symbol) {
+      '7' => '7',
+      'bar' => 'BARRA',
+      'cherry' => 'CEREJA',
+      'fish' => 'PEIXE',
+      'bird' => 'PÁSSARO',
+      'mouse' => 'RATO',
+      _ => symbol.toUpperCase(),
+    };
+
+/// Lixeiras do Ginásio de Vermilion na ordem do Red (`GymTrashCans`).
+///
+/// Cada linha traz a máscara e os índices que podem ter a segunda trava.
+const List<List<int>> gymTrashCans = [
+  [2, 1, 3, 0, 0],
+  [3, 0, 2, 4, 0],
+  [2, 1, 5, 0, 0],
+  [3, 0, 4, 6, 0],
+  [4, 1, 3, 5, 7],
+  [3, 2, 4, 8, 0],
+  [3, 3, 7, 9, 0],
+  [4, 4, 6, 8, 10],
+  [3, 5, 7, 11, 0],
+  [3, 6, 10, 12, 0],
+  [4, 7, 9, 11, 13],
+  [3, 8, 10, 14, 0],
+  [2, 9, 13, 0, 0],
+  [3, 10, 12, 14, 0],
+  [2, 11, 13, 0, 0],
+];
+
+const String trashFirstPrefix = 'trash:first:';
+const String trashSecondPrefix = 'trash:second:';
+const String trashFirstOpenedFlag = 'EVENT_1ST_LOCK_OPENED';
+const String trashSecondOpenedFlag = 'EVENT_2ND_LOCK_OPENED';
+
+/// Índice da lixeira guardada em uma flag `trash:first:<n>`.
+int? trashCanTarget(Set<String> flags, String prefix) {
+  for (final f in flags) {
+    if (!f.startsWith(prefix)) continue;
+    final value = int.tryParse(f.substring(prefix.length));
+    if (value != null) return value;
+  }
+  return null;
+}
+
+/// Grava o índice da lixeira sorteada, substituindo o anterior.
+void setTrashCanTarget(Set<String> flags, String prefix, int index) {
+  flags.removeWhere((f) => f.startsWith(prefix));
+  flags.add('$prefix$index');
+}
+
+/// Segunda trava do Red: `(máscara & random) - 1` na tabela; o bug original
+/// faz `random & mask == 0` apontar para a lixeira 0.
+///
+/// `randomNibble` é o nibble alto de `Random` após o `swap a` (0–15).
+int trashSecondCan(int first, int randomNibble) {
+  if (first < 0 || first >= gymTrashCans.length) return 0;
+  final row = gymTrashCans[first];
+  final index = (row[0] & randomNibble) - 1;
+  if (index < 0) return 0;
+  final value = index + 1 < row.length ? row[index + 1] : 0;
+  return value & 0xF;
+}
+
+/// Nome do sprite de mundo; pedras usam a arte própria em vez do aldeão.
+String npcSprite(NpcDef def) => isBoulderNpc(def) ? 'boulder' : def.sprite;
+
+/// Calcula o destino de uma pedra empurrada uma casa na direção [dir].
+/// Retorna `null` quando o destino está fora do mapa.
+({int x, int y})? boulderDestination({
+  required MapDef map,
+  required int x,
+  required int y,
+  required int dx,
+  required int dy,
+}) {
+  final nx = x + dx, ny = y + dy;
+  if (!map.inBounds(nx, ny)) return null;
+  return (x: nx, y: ny);
+}
 
 /// Tile dedicado de escada entre andares (índice 16 em tiles.png).
 const int stairsTile = 16;
@@ -89,6 +354,12 @@ bool encounterTile({
   required Set<String> flags,
 }) =>
     tallGrass || cave || (water && canWalkOnWater(flags));
+
+/// Arco do salto de barranco: 0 nas pontas e até 6 px acima no meio.
+double ledgeHopOffset(double progress) {
+  if (progress <= 0 || progress >= 1) return 0;
+  return -sin(pi * progress) * 6;
+}
 
 /// Alterna a tela do PC (ligado/desligado) a 2 FPS.
 bool pcScreenOn(double time) => (time * 2).floor().isOdd;
@@ -178,6 +449,9 @@ class RpgGame extends FlameGame {
   final Paint _overlayPaint = Paint()..isAntiAlias = false;
   final Paint _flashPaint = Paint()..isAntiAlias = false;
   final Paint _tintPaint = Paint()..isAntiAlias = false;
+  final Paint _darkPaint = Paint()
+    ..color = const Color(0xA00A1220)
+    ..isAntiAlias = false;
   final Paint _uiPaint = Paint()..isAntiAlias = false;
   final List<_Actor> _actorBuffer = [];
 
@@ -199,6 +473,8 @@ class RpgGame extends FlameGame {
 
   bool _ready = false;
   bool _pendingArrive = false;
+  bool _hopping = false;
+  final List<Dir> _spinnerPath = [];
   int _prevX = 0, _prevY = 0;
   Dir? _bumpDir;
   Vector2 _viewSize = Vector2(160, 144);
@@ -287,7 +563,8 @@ class RpgGame extends FlameGame {
       'villager',
       'nurse',
       'prof',
-      'trainer'
+      'trainer',
+      'boulder'
     ]) {
       _sprites[n] = await images.load('chars/$n.png');
     }
@@ -317,13 +594,20 @@ class RpgGame extends FlameGame {
 
   void _loadMap(String id) {
     _endHealSequence();
+    _hopping = false;
+    _spinnerPath.clear();
     map = Maps.get(id);
+    map.setDoor(closed: !ctrl.state.flags.contains(trashSecondOpenedFlag));
+    map.applySwitchDoors(on: ctrl.state.flags.contains(mansionSwitchFlag));
+    map.applyGymGates(ctrl.state.flags);
     _tiles = _tilesets[map.tilesetImage] ?? _tiles;
     _render = MapRenderCache.build(map);
     ctrl.state.mapId = id;
     AudioService.instance.playMap(id);
     _npcs = [
-      for (final d in map.npcs) _Actor(d.x, d.y, d.dir, d.sprite, def: d),
+      for (final d in map.npcs)
+        _Actor(d.x, d.y, d.dir, npcSprite(d), def: d)
+          ..wanderT = _rng.nextDouble() * 2.0,
     ];
   }
 
@@ -338,6 +622,9 @@ class RpgGame extends FlameGame {
 
     _fxClock.tick(dt);
     _updateHealSequence(dt);
+    for (final n in _npcs) {
+      _advanceNpcStep(n, dt);
+    }
 
     if (_encounterActive) {
       _encounterT += dt;
@@ -380,6 +667,16 @@ class RpgGame extends FlameGame {
       }
     }
 
+    if (!ctrl.modal &&
+        !_transitioning &&
+        !_encounterActive &&
+        !_healing &&
+        _alertNpc == null) {
+      for (final n in _npcs) {
+        _updateWander(n, dt);
+      }
+    }
+
     if (_emoteTimer > 0) {
       _emoteTimer -= dt;
       if (_emoteTimer <= 0) {
@@ -400,6 +697,7 @@ class RpgGame extends FlameGame {
         _player.moving = false;
         _player.x = _player.toX;
         _player.y = _player.toY;
+        _hopping = false;
         if (ctrl.modal) {
           _pendingArrive = true;
         } else {
@@ -410,6 +708,25 @@ class RpgGame extends FlameGame {
 
     final busy = _transitioning || _alertTimer > 0 || _encounterActive;
     if (!_player.moving && !ctrl.modal && !_pendingArrive && !busy) {
+      if (_spinnerPath.isNotEmpty) {
+        final d = _spinnerPath.removeAt(0);
+        _player.dir = d;
+        final tx = _player.x + d.dx, ty = _player.y + d.dy;
+        if (_canWalk(tx, ty)) {
+          _prevX = _player.x;
+          _prevY = _player.y;
+          _hopping = false;
+          _player.toX = tx;
+          _player.toY = ty;
+          _player.moving = true;
+          _player.t = 0;
+          _bumpDir = null;
+        } else {
+          _spinnerPath.clear();
+        }
+        _updateCamera();
+        return;
+      }
       final d = ctrl.input.heldDir;
       if (d != null) {
         _player.dir = d;
@@ -417,10 +734,17 @@ class RpgGame extends FlameGame {
         if (_canWalk(tx, ty)) {
           _prevX = _player.x;
           _prevY = _player.y;
+          _hopping = false;
           _player.toX = tx;
           _player.toY = ty;
           _player.moving = true;
           _player.t = 0;
+          _bumpDir = null;
+        } else if (!map.inBounds(tx, ty) && _tryCrossConnection(d)) {
+          _bumpDir = null;
+        } else if (_tryLedgeHop(d)) {
+          _bumpDir = null;
+        } else if (_tryPushBoulder(d)) {
           _bumpDir = null;
         } else if (_bumpDir != d) {
           // Bateu na parede/NPC: um toque por direção, sem vibrar sem parar.
@@ -508,6 +832,65 @@ class RpgGame extends FlameGame {
     return true;
   }
 
+  Map<String, dynamic>? _connectionFor(Dir d) {
+    final raw = map.properties['connections'];
+    if (raw is! List) return null;
+    final direction = switch (d) {
+      Dir.up => 'north',
+      Dir.down => 'south',
+      Dir.left => 'west',
+      Dir.right => 'east',
+    };
+    for (final c in raw) {
+      if (c is Map && c['direction'] == direction) {
+        return Map<String, dynamic>.from(c);
+      }
+    }
+    return null;
+  }
+
+  /// Atravessa a borda para o mapa conectado (Gen 1 não usa fade aqui, mas o
+  /// fluxo de warp reaproveita o carregamento e a câmera).
+  bool _tryCrossConnection(Dir d) {
+    final c = _connectionFor(d);
+    if (c == null) return false;
+    final targetId = c['target']?.toString().toLowerCase();
+    if (targetId == null || !Maps.all.containsKey(targetId)) return false;
+    final target = Maps.get(targetId);
+    final entry = connectionEntry(
+      target: target,
+      direction: c['direction'] as String,
+      offset: (c['offset'] as num?)?.toInt() ?? 0,
+      x: _player.x,
+      y: _player.y,
+    );
+    if (entry == null) return false;
+    final solid = target.isSolid(entry.x, entry.y);
+    final surfable =
+        target.isWater(entry.x, entry.y) && FieldMoves.canSurf(ctrl.state);
+    if (solid && !surfable) return false;
+    _crossTo(targetId, entry.x, entry.y, d);
+    return true;
+  }
+
+  /// Troca de mapa ao cruzar uma borda. O Red rola os dois mapas; aqui a troca
+  /// é imediata e sem fade/SFX de warp, com o jogador já no tile do outro lado.
+  void _crossTo(String id, int x, int y, Dir d) {
+    _loadMap(id);
+    _player
+      ..x = x
+      ..y = y
+      ..toX = x
+      ..toY = y
+      ..dir = d
+      ..moving = false
+      ..t = 0;
+    _prevX = x;
+    _prevY = y;
+    _updateCamera();
+    ctrl.onMapEntered(id);
+  }
+
   void _arrived() {
     ctrl.state.tickRepel();
     final w = map.warpAt(_player.x, _player.y);
@@ -531,6 +914,14 @@ class RpgGame extends FlameGame {
             !ctrl.state.flags.contains(trigger.onceFlag))) {
       if (trigger.onceFlag != null) ctrl.state.flags.add(trigger.onceFlag!);
       ctrl.runScript(trigger.script);
+      return;
+    }
+
+    if (_spinnerPath.isNotEmpty) return;
+    final spinner = map.spinnerAt(_player.x, _player.y);
+    if (spinner != null) {
+      _spinnerPath.addAll(spinner);
+      _bumpDir = null;
       return;
     }
 
@@ -590,13 +981,12 @@ class RpgGame extends FlameGame {
 
   bool _sees(_Actor n) {
     final d = n.def!;
-    final dx = _player.x - n.x, dy = _player.y - n.y;
-    return switch (n.dir) {
-      Dir.down => dy > 0 && dy <= d.sight && dx.abs() <= 1,
-      Dir.up => dy < 0 && -dy <= d.sight && dx.abs() <= 1,
-      Dir.right => dx > 0 && dx <= d.sight && dy.abs() <= 1,
-      Dir.left => dx < 0 && -dx <= d.sight && dy.abs() <= 1,
-    };
+    return trainerSeesPlayer(
+      dir: n.dir,
+      sight: d.sight,
+      dx: _player.x - n.x,
+      dy: _player.y - n.y,
+    );
   }
 
   /// Move o treinador um tile na direção do jogador até ficar adjacente.
@@ -623,6 +1013,123 @@ class RpgGame extends FlameGame {
         ..t = 0;
       return;
     }
+  }
+
+  /// Direções permitidas pelo ``range`` do objeto do Red (STAY/WALK).
+  static List<Dir> wanderDirs(String? range) => switch (range) {
+        'UP' => const [Dir.up],
+        'DOWN' => const [Dir.down],
+        'LEFT' => const [Dir.left],
+        'RIGHT' => const [Dir.right],
+        'UP_DOWN' => const [Dir.up, Dir.down],
+        'LEFT_RIGHT' => const [Dir.left, Dir.right],
+        'ANY_DIR' => Dir.values,
+        _ => const [],
+      };
+
+  /// Avança qualquer NPC em movimento (andar ambiente ou pedra empurrada).
+  void _advanceNpcStep(_Actor n, double dt) {
+    if (!n.moving) return;
+    n.t += dt / stepTime;
+    if (n.t >= 1) {
+      n.t = 0;
+      n.moving = false;
+      n.x = n.toX;
+      n.y = n.toY;
+    }
+  }
+
+  /// NPCs com `movement: WALK` dão passos curtos ao redor do ponto de origem,
+  /// parando quando o jogador está em diálogo/batalha.
+  void _updateWander(_Actor n, double dt) {
+    final def = n.def;
+    if (def == null ||
+        def.role != NpcRole.talk ||
+        def.properties['movement'] != 'WALK') {
+      return;
+    }
+    if (n.moving) return;
+    n.wanderT -= dt;
+    if (n.wanderT > 0) return;
+    n.wanderT = 1.2 + _rng.nextDouble() * 1.8;
+    final dirs = wanderDirs(def.properties['range'] as String?);
+    if (dirs.isEmpty) return;
+    final d = dirs[_rng.nextInt(dirs.length)];
+    n.dir = d;
+    final tx = n.x + d.dx, ty = n.y + d.dy;
+    if ((tx - n.homeX).abs() + (ty - n.homeY).abs() > 1) return;
+    if (map.isSolid(tx, ty)) return;
+    if (tx == _player.x && ty == _player.y) return;
+    if (_npcs.any((o) => o != n && o.x == tx && o.y == ty)) return;
+    n
+      ..toX = tx
+      ..toY = ty
+      ..moving = true
+      ..t = 0;
+  }
+
+  /// Pula um barranco na direção [d]: a casa do barranco é pulada e o jogador
+  /// cai duas casas à frente, como os dois passos simulados do Red.
+  bool _tryLedgeHop(Dir d) {
+    final lx = _player.x + d.dx, ly = _player.y + d.dy;
+    if (map.ledgeAt(lx, ly) != d) return false;
+    final tx = lx + d.dx, ty = ly + d.dy;
+    if (!_canWalk(tx, ty)) return false;
+    _prevX = _player.x;
+    _prevY = _player.y;
+    _hopping = true;
+    _player
+      ..dir = d
+      ..toX = tx
+      ..toY = ty
+      ..moving = true
+      ..t = 0;
+    return true;
+  }
+
+  /// Empurra uma pedra com FORÇA: a pedra e o jogador andam juntos uma casa.
+  bool _tryPushBoulder(Dir d) {
+    if (!FieldMoves.canStrength(ctrl.state)) return false;
+    final tx = _player.x + d.dx, ty = _player.y + d.dy;
+    _Actor? boulder;
+    for (final n in _npcs) {
+      if (n.x == tx && n.y == ty && n.def != null && isBoulderNpc(n.def!)) {
+        boulder = n;
+        break;
+      }
+    }
+    if (boulder == null) return false;
+    final dest = boulderDestination(
+      map: map,
+      x: boulder.x,
+      y: boulder.y,
+      dx: d.dx,
+      dy: d.dy,
+    );
+    if (dest == null) return false;
+    if (map.isSolid(dest.x, dest.y)) return false;
+    if (dest.x == _player.x && dest.y == _player.y) return false;
+    if (_npcs.any((o) => o != boulder && o.x == dest.x && o.y == dest.y)) {
+      return false;
+    }
+
+    boulder
+      ..dir = d
+      ..toX = dest.x
+      ..toY = dest.y
+      ..moving = true
+      ..t = 0;
+
+    _prevX = _player.x;
+    _prevY = _player.y;
+    _player
+      ..dir = d
+      ..toX = tx
+      ..toY = ty
+      ..moving = true
+      ..t = 0;
+    AudioService.instance.sfx('sfx_hit_normal');
+    return true;
   }
 
   void _warpTo(String id, int x, int y, Dir d) {
@@ -695,6 +1202,9 @@ class RpgGame extends FlameGame {
     if (!_ready || _player.moving || ctrl.modal) return;
     final tx = _player.x + _player.dir.dx, ty = _player.y + _player.dir.dy;
 
+    final hidden = map.hiddenEventAt(tx, ty);
+    if (hidden != null && _dispatchHiddenEvent(hidden)) return;
+
     final item = map.itemAt(tx, ty);
     if (item != null) {
       if (item.flag == null || !ctrl.state.flags.contains(item.flag)) {
@@ -715,9 +1225,26 @@ class RpgGame extends FlameGame {
     for (final n in _npcs) {
       if (n.x == tx && n.y == ty) {
         n.dir = _player.dir.opposite;
-        ctrl.interactNpc(n.def!);
+        final def = n.def!;
+        if (isBoulderNpc(def)) {
+          ctrl.showDialog(['Isto exige FORÇA para mover!']);
+          return;
+        }
+        ctrl.interactNpc(def);
         return;
       }
+    }
+
+    final tree = map.cutTreeAt(tx, ty);
+    if (tree != null) {
+      if (!FieldMoves.canCut(ctrl.state)) {
+        ctrl.showDialog(['Isto precisa de CORTE!']);
+        return;
+      }
+      map.cutTree(tree);
+      AudioService.instance.sfx('sfx_hit_normal');
+      ctrl.showDialog(['Usou CORTE!']);
+      return;
     }
 
     if (map.isWater(tx, ty) && FieldMoves.canFish(ctrl.state)) {
@@ -740,6 +1267,346 @@ class RpgGame extends FlameGame {
     if (sign != null) {
       ctrl.showDialog([sign]);
     }
+  }
+
+  /// Executa um evento oculto. Devolve `true` quando consumiu o A.
+  bool _dispatchHiddenEvent(HiddenEvent hidden) {
+    final facing = requiredHiddenFacing(hidden.function, hidden.arg);
+    if (facing != null && _player.dir != facing) return false;
+
+    switch (hidden.function) {
+      case 'HiddenItems':
+        final itemId = hidden.arg?.toString() ?? '';
+        final flag = hiddenItemFlag(map.id, hidden);
+        if (itemId.isEmpty || ctrl.state.flags.contains(flag)) return false;
+        ctrl.state.flags.add(flag);
+        ctrl.giveItem(itemId, 1);
+        final itemDef = Data.items[itemId];
+        final name = itemDef?.name ?? itemId;
+        AudioService.instance.sfx('sfx_buy');
+        ctrl.showDialog(['Você achou $name!'], iconAsset: itemDef?.iconAsset);
+        return true;
+      case 'HiddenCoins':
+        return _pickHiddenCoins(hidden);
+      case 'StartSlotMachine':
+        return _useSlotMachine(hidden);
+      case 'GymTrashScript':
+        _useTrashCan((hidden.arg as num?)?.toInt() ?? 0);
+        return true;
+      case 'PrintTrashText':
+        ctrl.showDialog(['Só tem lixo aqui.']);
+        return true;
+      case 'GymStatues':
+        ctrl.showDialog(_statueLines());
+        return true;
+      case 'OpenPokemonCenterPC':
+      case 'OpenRedsPC':
+      case 'BillsHousePC':
+        ctrl.openPc();
+        return true;
+      case 'PrintBenchGuyText':
+        ctrl.showDialog(_benchGuyLines());
+        return true;
+      case 'DisplayOakLabRightPoster':
+        ctrl.showDialog(
+          ctrl.state.dexOwned.length >= 2
+              ? ['Todos os tipos de POKéMON têm\nforças e fraquezas.']
+              : ['A opção SALVAR fica\nna tela do MENU.'],
+        );
+        return true;
+      case 'PrintCinnabarQuiz':
+        return _useCinnabarQuiz(hidden.arg);
+      case 'Mansion1Script_Switches':
+      case 'Mansion2Script_Switches':
+      case 'Mansion3Script_Switches':
+      case 'Mansion4Script_Switches':
+        _useMansionSwitch();
+        return true;
+      case 'Route15GateLeftBinoculars':
+        AudioService.instance.cry('articuno', priority: 96);
+        ctrl.showDialog([
+          'Olhou pelos binóculos...',
+          'Um grande pássaro\nbrilhante voa em\ndireção ao mar.',
+        ]);
+        return true;
+      case 'AerodactylFossil':
+        ctrl.showDialog([
+          'FÓSSIL DE AERODACTYL',
+          'Um POKéMON primitivo\ne raro.',
+        ]);
+        return true;
+      case 'KabutopsFossil':
+        ctrl.showDialog([
+          'FÓSSIL DE KABUTOPS',
+          'Um POKéMON primitivo\ne raro.',
+        ]);
+        return true;
+      case 'CableClubLeftGameboy':
+        if (_player.dir != Dir.right) return false;
+        ctrl.showDialog(['Só um momento.']);
+        return true;
+      case 'CableClubRightGameboy':
+        if (_player.dir != Dir.left) return false;
+        ctrl.showDialog(['Só um momento.']);
+        return true;
+    }
+    final lines = _staticHiddenLines(hidden.function);
+    if (lines != null) {
+      ctrl.showDialog(lines);
+      return true;
+    }
+    return false;
+  }
+
+  List<String>? _staticHiddenLines(String function) => switch (function) {
+        'PrintBookcaseText' => ['Cheio de livros sobre POKéMON!'],
+        'PrintMagazinesText' => [
+            'Revistas de POKéMON!',
+            'Cadernos de POKéMON!',
+            'Gráficos de POKéMON!',
+          ],
+        'PrintNewBikeText' => ['Uma BICICLETA nova e brilhante!'],
+        'PrintFightingDojoText' => ['DOJÔ DE LUTA'],
+        'PrintFightingDojoText2' => ['Inimigos por todo lado!'],
+        'PrintFightingDojoText3' => ['Quem semeia vento\ncolhe tempestade!'],
+        'PrintIndigoPlateauHQText' => [
+            'PLATÔ INDIGO',
+            'SEDE DA LIGA POKéMON',
+          ],
+        'PrintRedSNESText' => [
+            '${ctrl.state.playerName} está jogando o SNES!',
+            '...Tudo bem!',
+            'Hora de ir!',
+          ],
+        'DisplayOakLabEmailText' => [
+            'Há uma mensagem de e-mail aqui!',
+            '...',
+            'Chamando todos os treinadores POKéMON!',
+            'Os melhores da LIGA POKéMON estão prontos!',
+          ],
+        'DisplayOakLabLeftPoster' => ['Aperte START para abrir o MENU!'],
+        _ => null,
+      };
+
+  List<String> _benchGuyLines() {
+    final maps = {
+      'viridian_pokecenter': 'Os CENTROS POKéMON curam seus POKéMON cansados!',
+      'pewter_pokecenter':
+          'Aaah...\nQuando JIGGLYPUFF canta, os POKéMON ficam sonolentos...',
+      'cerulean_pokecenter':
+          'O BILL tem muitos POKéMON!\nEle também coleciona raros!',
+      'lavender_pokecenter':
+          'Dizem que CUBONE usa um crânio...\nAs pessoas pagam caro por um!',
+      'vermilion_pokecenter':
+          'Um POKéMON de nível alto é mais forte...\nMas todos têm fraquezas de tipo.',
+      'celadon_pokecenter': 'Se eu tivesse uma BICICLETA, iria à CICLOVIA!',
+      'fuchsia_pokecenter': 'Se você estuda POKéMON, visite a ZONA DO SAFÁRI!',
+      'cinnabar_pokecenter':
+          'POKéMON ainda aprendem golpes depois de cancelar a evolução.',
+      'mt_moon_pokecenter': 'Se você tem muitos POKéMON, guarde-os no PC!',
+      'rock_tunnel_pokecenter': 'Ouvi dizer que FANTASMAS assombram LAVENDER!',
+      'celadon_hotel': 'Minha irmã me trouxe nestas férias!',
+    };
+    if (map.id == 'saffron_pokecenter') {
+      return ctrl.state.flags.contains('EVENT_BEAT_SILPH_CO_GIOVANNI')
+          ? ['A EQUIPE ROCKET foi embora!\nPodemos sair em segurança!']
+          : [
+              'Seria ótimo se a ELITE DOS QUATRO viesse e derrubasse a EQUIPE ROCKET!'
+            ];
+    }
+    return [
+      maps[map.id] ?? 'O ar do SAFÁRI é ótimo para descansar!',
+    ];
+  }
+
+  bool _pickHiddenCoins(HiddenEvent hidden) {
+    final state = ctrl.state;
+    if (!state.hasCoinCase) {
+      ctrl.showDialog(['É preciso uma COIN CASE!']);
+      return true;
+    }
+    final flag = hiddenCoinFlag(map.id, hidden);
+    final amount = hiddenCoinAmount(hidden.arg);
+    if (amount == 0 || state.flags.contains(flag)) return false;
+    state.flags.add(flag);
+    state.addCoins(amount);
+    AudioService.instance.sfx('sfx_coin');
+    ctrl.showDialog(['Você achou $amount moedas!']);
+    return true;
+  }
+
+  bool _useSlotMachine(HiddenEvent hidden) {
+    final arg = hidden.arg?.toString();
+    final special = switch (arg) {
+      'slots_outoforder' => 'FORA DE SERVIÇO\nEstá quebrada.',
+      'slots_outtolunch' => 'FORA PARA O ALMOÇO\nEstá reservada.',
+      'slots_someoneskeys' => 'Chaves de alguém!\nJá voltam.',
+      _ => null,
+    };
+    if (special != null) {
+      ctrl.showDialog([special]);
+      return true;
+    }
+    final state = ctrl.state;
+    if (!state.hasCoinCase) {
+      ctrl.showDialog(['É preciso uma COIN CASE!']);
+      return true;
+    }
+    if (state.coins <= 0) {
+      ctrl.showDialog(['Você não tem moedas!']);
+      return true;
+    }
+    state.spendCoins(1);
+    final o1 = _rng.nextInt(slotWheel1.length);
+    final o2 = _rng.nextInt(slotWheel2.length);
+    final o3 = _rng.nextInt(slotWheel3.length);
+    final symbol = slotMatchedSymbol(o1, o2, o3);
+    if (symbol == null) {
+      AudioService.instance.sfx('sfx_menu_error');
+      ctrl.showDialog(['As roletas param...', 'Não foi dessa vez!']);
+      return true;
+    }
+    final reward = slotReward(symbol);
+    state.addCoins(reward);
+    AudioService.instance.sfx('sfx_coin');
+    ctrl.showDialog([
+      '${slotSymbolName(symbol)} alinhados!',
+      'Você ganhou $reward moedas!',
+    ]);
+    return true;
+  }
+
+  bool _useCinnabarQuiz(Object? rawArg) {
+    final parts = rawArg?.toString().split('_') ?? const [];
+    if (parts.length < 3) {
+      ctrl.showDialog(['O quiz está quebrado.']);
+      return true;
+    }
+    final answer = parts[0] == 'true' ? 1 : 0; // 0 = SIM, 1 = NÃO
+    final index = int.tryParse(parts[2]) ?? 0;
+    if (index < 1 || index > 6) return false;
+    ctrl.showDialog(
+      [
+        'QUIZ POKéMON!',
+        'Acerte e a porta abre!',
+        'Erre e enfrente um treinador!',
+        _cinnabarQuizQuestion(index),
+      ],
+      choices: ['SIM', 'NÃO'],
+      onChoice: (choice) {
+        if (choice != answer) {
+          AudioService.instance.sfx('sfx_menu_error');
+          ctrl.showDialog(['Resposta errada!']);
+          return;
+        }
+        ctrl.state.flags.add(cinnabarGateFlag(index));
+        map.applyGymGates(ctrl.state.flags);
+        AudioService.instance.sfx('sfx_select');
+        ctrl.showDialog(['Você acertou!', 'Pode passar!']);
+      },
+    );
+    return true;
+  }
+
+  String _cinnabarQuizQuestion(int index) => switch (index) {
+        1 => 'CATERPIE evolui para BUTTERFREE?',
+        2 => 'Existem 9 insígnias certificadas da LIGA?',
+        3 => 'POLIWAG evolui 3 vezes?',
+        4 => 'Golpes elétricos funcionam contra POKéMON de terra?',
+        5 => 'POKéMON da mesma espécie e nível não são idênticos?',
+        _ => 'TM28 contém TUMBA?',
+      };
+
+  void _useMansionSwitch() {
+    ctrl.showDialog(
+      ['Um interruptor secreto!', 'Apertar?'],
+      choices: ['SIM', 'NÃO'],
+      onChoice: (choice) {
+        if (choice != 0) {
+          ctrl.showDialog(['Ainda não!']);
+          return;
+        }
+        final flags = ctrl.state.flags;
+        if (!flags.add(mansionSwitchFlag)) {
+          flags.remove(mansionSwitchFlag);
+        }
+        map.applySwitchDoors(on: flags.contains(mansionSwitchFlag));
+        AudioService.instance.sfx('sfx_warp');
+        ctrl.showDialog(['Quem não apertaria?']);
+      },
+    );
+  }
+
+  List<String> _statueLines() {
+    final raw = map.properties['gym'];
+    final city = raw is Map ? raw['city']?.toString() : null;
+    final leader = raw is Map ? raw['leader']?.toString() : null;
+    final badge = raw is Map ? (raw['badge'] as num?)?.toInt() : null;
+    final won = badge != null && ctrl.state.hasBadge(badge);
+    final winners = won
+        ? '${ctrl.state.rivalName}\n${ctrl.state.playerName}'
+        : ctrl.state.rivalName;
+    return [
+      '${city ?? map.name}\nGINÁSIO POKéMON\nLÍDER: ${leader ?? '???'}',
+      'TREINADORES QUE VENCERAM:\n$winners',
+    ];
+  }
+
+  /// Lixeiras do Ten. Surge: a 1ª trava sorteia uma lixeira; acertar abre a
+  /// segunda, que sorteia uma vizinha; errar a segunda reinicia as travas.
+  void _useTrashCan(int can) {
+    final flags = ctrl.state.flags;
+    if (flags.contains(trashSecondOpenedFlag)) {
+      ctrl.showDialog(['Só tem lixo aqui.']);
+      return;
+    }
+    if (!flags.contains(trashFirstOpenedFlag)) {
+      var first = trashCanTarget(flags, trashFirstPrefix);
+      if (first == null) {
+        first = _rng.nextInt(gymTrashCans.length);
+        setTrashCanTarget(flags, trashFirstPrefix, first);
+      }
+      if (can != first) {
+        ctrl.showDialog(['Só tem lixo aqui.']);
+        return;
+      }
+      flags.add(trashFirstOpenedFlag);
+      setTrashCanTarget(
+        flags,
+        trashSecondPrefix,
+        trashSecondCan(can, _rng.nextInt(16)),
+      );
+      AudioService.instance.sfx('sfx_select');
+      ctrl.showDialog([
+        'Tem um interruptor sob o lixo!',
+        'A 1ª trava elétrica abriu!',
+      ]);
+      return;
+    }
+
+    final second = trashCanTarget(flags, trashSecondPrefix);
+    if (can == second) {
+      flags.add(trashSecondOpenedFlag);
+      map.setDoor(closed: false);
+      AudioService.instance.sfx('sfx_warp');
+      ctrl.showDialog([
+        'A 2ª trava elétrica abriu!',
+        'A porta motorizada abriu!',
+      ]);
+      return;
+    }
+
+    flags.remove(trashFirstOpenedFlag);
+    flags.removeWhere((f) => f.startsWith(trashSecondPrefix));
+    setTrashCanTarget(
+      flags,
+      trashFirstPrefix,
+      _rng.nextInt(gymTrashCans.length),
+    );
+    ctrl.showDialog([
+      'Só tem lixo aqui.',
+      'As travas elétricas foram reiniciadas!',
+    ]);
   }
 
   /// Copia a posição atual para o estado salvável.
@@ -896,6 +1763,7 @@ class RpgGame extends FlameGame {
       ..add(_player)
       ..sort(_compareActorDepth);
     for (final a in _actorBuffer) {
+      final hop = identical(a, _player) && _hopping ? ledgeHopOffset(a.t) : 0.0;
       final surfing = a.sprite.startsWith('player') &&
           map.isWater(a.x, a.y) &&
           canWalkOnWater(ctrl.state.flags);
@@ -906,7 +1774,7 @@ class RpgGame extends FlameGame {
           canvas.drawImageRect(
             surfImg,
             surf.frameRect(1),
-            Rect.fromLTWH(a.drawX, a.drawY, 16, 16),
+            Rect.fromLTWH(a.drawX, a.drawY + hop, 16, 16),
             _paint,
           );
           continue;
@@ -923,7 +1791,7 @@ class RpgGame extends FlameGame {
         canvas.drawImageRect(
           animImg,
           anim.frameRect(frame),
-          Rect.fromLTWH(a.drawX, a.drawY, 16, 16),
+          Rect.fromLTWH(a.drawX, a.drawY + hop, 16, 16),
           _paint,
         );
         continue;
@@ -941,7 +1809,7 @@ class RpgGame extends FlameGame {
                 ball,
                 Rect.fromLTWH(
                     0, 0, ball.width.toDouble(), ball.height.toDouble()),
-                Rect.fromLTWH(a.drawX, a.drawY, 16, 16),
+                Rect.fromLTWH(a.drawX, a.drawY + hop, 16, 16),
                 _paint,
               );
               continue;
@@ -953,7 +1821,7 @@ class RpgGame extends FlameGame {
             canvas.drawImageRect(
               fallback,
               Rect.fromLTWH(frame * 16.0, 0, 16, 16),
-              Rect.fromLTWH(a.drawX, a.drawY, 16, 16),
+              Rect.fromLTWH(a.drawX, a.drawY + hop, 16, 16),
               _paint,
             );
             continue;
@@ -961,11 +1829,13 @@ class RpgGame extends FlameGame {
         }
         continue;
       }
-      final frame = a.dir.index * 2 + (a.moving && a.t < 0.5 ? 1 : 0);
+      final frame = a.sprite == 'boulder'
+          ? 0
+          : a.dir.index * 2 + (a.moving && a.t < 0.5 ? 1 : 0);
       canvas.drawImageRect(
         img,
         Rect.fromLTWH(frame * 16.0, 0, 16, 16),
-        Rect.fromLTWH(a.drawX, a.drawY, 16, 16),
+        Rect.fromLTWH(a.drawX, a.drawY + hop, 16, 16),
         _paint,
       );
     }
@@ -981,6 +1851,10 @@ class RpgGame extends FlameGame {
           _paint,
         );
       }
+    }
+
+    if (map.isDark && !FieldMoves.canFlash(ctrl.state)) {
+      canvas.drawRect(view, _darkPaint);
     }
 
     final screen = view;

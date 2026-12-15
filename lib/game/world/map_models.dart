@@ -118,6 +118,97 @@ class TriggerDef {
       px >= x && py >= y && px < x + width && py < y + height;
 }
 
+/// Árvore cortável do Red: o bloco 2×2 vira chão após usar CORTE.
+class CutTree {
+  /// Tile (16×16) em que o jogador precisa interagir (contém o tile $3D).
+  final int x, y;
+
+  /// Canto superior esquerdo do bloco 2×2 substituído.
+  final int blockX, blockY;
+
+  /// Novos índices de chão e colisão, na ordem TL, TR, BL, BR.
+  final List<int> ground;
+  final List<int> collision;
+
+  const CutTree({
+    required this.x,
+    required this.y,
+    required this.blockX,
+    required this.blockY,
+    required this.ground,
+    required this.collision,
+  });
+}
+
+/// Porta trocável em runtime (ex.: porta motorizada do Ginásio de Vermilion).
+///
+/// Guarda o bloco 2×2 fechado e o aberto já resolvidos no atlas.
+class DoorBlock {
+  final int x, y;
+  final List<int> closedGround, closedCollision;
+  final List<int> openGround, openCollision;
+
+  const DoorBlock({
+    required this.x,
+    required this.y,
+    required this.closedGround,
+    required this.closedCollision,
+    required this.openGround,
+    required this.openCollision,
+  });
+}
+
+/// Bloco 2×2 trocado quando um interruptor da Mansão Pokémon alterna.
+class SwitchDoor {
+  final int x, y;
+  final List<int> offGround, offCollision;
+  final List<int> onGround, onCollision;
+
+  const SwitchDoor({
+    required this.x,
+    required this.y,
+    required this.offGround,
+    required this.offCollision,
+    required this.onGround,
+    required this.onCollision,
+  });
+}
+
+/// Portão do Ginásio de Cinnabar destrancado ao acertar uma pergunta.
+class GymGate {
+  /// Índice 1–6; o Red usa `EVENT_CINNABAR_GYM_GATE1_UNLOCKED`…`GATE6`.
+  final int index;
+  final int x, y;
+  final List<int> lockedGround, lockedCollision;
+  final List<int> openGround, openCollision;
+
+  const GymGate({
+    required this.index,
+    required this.x,
+    required this.y,
+    required this.lockedGround,
+    required this.lockedCollision,
+    required this.openGround,
+    required this.openCollision,
+  });
+}
+
+/// Evento oculto do Red: só dispara com A no tile à frente do jogador.///
+/// As coordenadas já estão em tiles de 16×16; [arg] carrega o item (itens
+/// ocultos), o índice da lixeira ou a direção exigida, conforme [function].
+class HiddenEvent {
+  final int x, y;
+  final String function;
+  final Object? arg;
+
+  const HiddenEvent({
+    required this.x,
+    required this.y,
+    required this.function,
+    this.arg,
+  });
+}
+
 class MapDef {
   final String id;
   final String name;
@@ -209,6 +300,233 @@ class MapDef {
   bool isTallGrass(int x, int y) => tileAt(x, y) == 1;
 
   bool isWater(int x, int y) => tileAt(x, y) == 3;
+
+  /// Direção do salto quando `(x, y)` é um barranco (ledge) do Red.
+  ///
+  /// A lista vem do gerador (`data/tilesets/ledge_tiles.asm`); só existe em
+  /// mapas `OVERWORLD`. `null` quando o tile não é barranco.
+  Dir? ledgeAt(int x, int y) {
+    final raw = properties['ledges'];
+    if (raw is! List) return null;
+    for (final entry in raw) {
+      if (entry is List &&
+          entry.length >= 3 &&
+          (entry[0] as num?)?.toInt() == x &&
+          (entry[1] as num?)?.toInt() == y) {
+        return DirX.fromName(entry[2]?.toString());
+      }
+    }
+    return null;
+  }
+
+  /// Árvore de CORTE em `(x, y)` ainda não removida, ou `null`.
+  CutTree? cutTreeAt(int x, int y) {
+    final raw = properties['cutTrees'];
+    if (raw is! List) return null;
+    for (final entry in raw) {
+      if (entry is! List ||
+          entry.length < 12 ||
+          (entry[0] as num?)?.toInt() != x ||
+          (entry[1] as num?)?.toInt() != y) {
+        continue;
+      }
+      return CutTree(
+        x: x,
+        y: y,
+        blockX: (entry[2] as num).toInt(),
+        blockY: (entry[3] as num).toInt(),
+        ground: [for (var i = 4; i < 8; i++) (entry[i] as num).toInt()],
+        collision: [for (var i = 8; i < 12; i++) (entry[i] as num).toInt()],
+      );
+    }
+    return null;
+  }
+
+  /// Substitui o bloco 2×2 da árvore por chão e a remove do mapa.
+  void cutTree(CutTree tree) {
+    for (var i = 0; i < 4; i++) {
+      final x = tree.blockX + (i % 2);
+      final y = tree.blockY + (i ~/ 2);
+      if (!inBounds(x, y)) continue;
+      ground[_idx(x, y)] = tree.ground[i];
+      collision[_idx(x, y)] = tree.collision[i];
+    }
+    final raw = properties['cutTrees'];
+    if (raw is List) {
+      raw.removeWhere((entry) =>
+          entry is List &&
+          entry.length >= 4 &&
+          (entry[2] as num?)?.toInt() == tree.blockX &&
+          (entry[3] as num?)?.toInt() == tree.blockY);
+    }
+  }
+
+  /// Porta trocável do mapa, ou `null`.
+  DoorBlock? get door {
+    final raw = properties['door'];
+    if (raw is! List || raw.length < 18) return null;
+    int at(int i) => (raw[i] as num).toInt();
+    return DoorBlock(
+      x: at(0),
+      y: at(1),
+      closedGround: [for (var i = 2; i < 6; i++) at(i)],
+      closedCollision: [for (var i = 6; i < 10; i++) at(i)],
+      openGround: [for (var i = 10; i < 14; i++) at(i)],
+      openCollision: [for (var i = 14; i < 18; i++) at(i)],
+    );
+  }
+
+  /// Aplica o estado da porta (fechada/aberta) ao chão e à colisão.
+  void setDoor({required bool closed}) {
+    final d = door;
+    if (d == null) return;
+    final groundTiles = closed ? d.closedGround : d.openGround;
+    final collisionTiles = closed ? d.closedCollision : d.openCollision;
+    for (var i = 0; i < 4; i++) {
+      final x = d.x + (i % 2);
+      final y = d.y + (i ~/ 2);
+      if (!inBounds(x, y)) continue;
+      ground[_idx(x, y)] = groundTiles[i];
+      collision[_idx(x, y)] = collisionTiles[i];
+    }
+  }
+
+  /// Interruptores da Mansão Pokémon: bloco 2×2 trocado conforme a flag.
+  List<SwitchDoor> get switchDoors {
+    final raw = properties['switchDoors'];
+    if (raw is! List) return const [];
+    int at(List e, int i) => (e[i] as num).toInt();
+    return [
+      for (final e in raw)
+        if (e is List && e.length >= 18)
+          SwitchDoor(
+            x: at(e, 0),
+            y: at(e, 1),
+            offGround: [for (var i = 2; i < 6; i++) at(e, i)],
+            offCollision: [for (var i = 6; i < 10; i++) at(e, i)],
+            onGround: [for (var i = 10; i < 14; i++) at(e, i)],
+            onCollision: [for (var i = 14; i < 18; i++) at(e, i)],
+          ),
+    ];
+  }
+
+  /// Aplica os blocos dos interruptores da Mansão (flag
+  /// `EVENT_MANSION_SWITCH_ON`).
+  void applySwitchDoors({required bool on}) {
+    for (final d in switchDoors) {
+      _patchBlock(
+        d.x,
+        d.y,
+        on ? d.onGround : d.offGround,
+        on ? d.onCollision : d.offCollision,
+      );
+    }
+  }
+
+  /// Portões do quiz do Ginásio de Cinnabar.
+  List<GymGate> get gymGates {
+    final raw = properties['gymGates'];
+    if (raw is! List) return const [];
+    int at(List e, int i) => (e[i] as num).toInt();
+    return [
+      for (final e in raw)
+        if (e is List && e.length >= 19)
+          GymGate(
+            x: at(e, 0),
+            y: at(e, 1),
+            index: at(e, 2),
+            lockedGround: [for (var i = 3; i < 7; i++) at(e, i)],
+            lockedCollision: [for (var i = 7; i < 11; i++) at(e, i)],
+            openGround: [for (var i = 11; i < 15; i++) at(e, i)],
+            openCollision: [for (var i = 15; i < 19; i++) at(e, i)],
+          ),
+    ];
+  }
+
+  /// Aplica cada portão conforme a flag `EVENT_CINNABAR_GYM_GATE<n>_UNLOCKED`.
+  void applyGymGates(Set<String> flags) {
+    for (final gate in gymGates) {
+      final open =
+          flags.contains('EVENT_CINNABAR_GYM_GATE${gate.index}_UNLOCKED');
+      _patchBlock(
+        gate.x,
+        gate.y,
+        open ? gate.openGround : gate.lockedGround,
+        open ? gate.openCollision : gate.lockedCollision,
+      );
+    }
+  }
+
+  void _patchBlock(
+      int x, int y, List<int> groundTiles, List<int> collisionTiles) {
+    for (var i = 0; i < 4; i++) {
+      final tx = x + (i % 2);
+      final ty = y + (i ~/ 2);
+      if (!inBounds(tx, ty)) continue;
+      ground[_idx(tx, ty)] = groundTiles[i];
+      collision[_idx(tx, ty)] = collisionTiles[i];
+    }
+  }
+
+  /// Evento oculto em `(x, y)`, ou `null`.
+  HiddenEvent? hiddenEventAt(int x, int y) {
+    final raw = properties['hiddenEvents'];
+    if (raw is! List) return null;
+    for (final entry in raw) {
+      if (entry is List &&
+          entry.length >= 4 &&
+          (entry[0] as num?)?.toInt() == x &&
+          (entry[1] as num?)?.toInt() == y) {
+        return HiddenEvent(
+          x: x,
+          y: y,
+          function: entry[2].toString(),
+          arg: entry[3],
+        );
+      }
+    }
+    return null;
+  }
+
+  /// Caminho forçado ao pisar num tile de seta (spinner), ou `null`.
+  ///
+  /// A sequência vem do gerador já na ordem de execução; cada caractere é
+  /// U/D/L/R (cima/baixo/esquerda/direita).
+  List<Dir>? spinnerAt(int x, int y) {
+    final raw = properties['spinners'];
+    if (raw is! List) return null;
+    for (final entry in raw) {
+      if (entry is! List ||
+          entry.length < 3 ||
+          (entry[0] as num?)?.toInt() != x ||
+          (entry[1] as num?)?.toInt() != y) {
+        continue;
+      }
+      final path = <Dir>[];
+      for (final ch in entry[2].toString().split('')) {
+        final d = switch (ch) {
+          'U' => Dir.up,
+          'D' => Dir.down,
+          'L' => Dir.left,
+          'R' => Dir.right,
+          _ => null,
+        };
+        if (d != null) path.add(d);
+      }
+      return path.isEmpty ? null : path;
+    }
+    return null;
+  }
+
+  /// Cavernas com a paleta escura do Red até o jogador usar FLASH.
+  ///
+  /// Só a Caverna de Pedra usa `wMapPalOffset` no pokered
+  /// (`home/overworld.asm`), então 1F/B1F ficam escuras e o Centro Pokémon
+  /// interno continua iluminado.
+  bool get isDark => switch (properties['mapConst']?.toString()) {
+        'ROCK_TUNNEL_1F' || 'ROCK_TUNNEL_B1F' => true,
+        _ => false,
+      };
 
   Warp? warpAt(int x, int y) {
     for (final w in warps) {

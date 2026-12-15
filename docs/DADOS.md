@@ -35,7 +35,7 @@ virar a chave e remover a v1 faz parte de **P2-T2b**.
 
 `tools/build_maps_from_pokered.py --pokered /tmp/pokered` recria **222 mapas**
 em `assets/maps/gen1/` (+ `index.json`) e o atlas
-`assets/images/tilesets/gen1.png` (866 tiles, 64 colunas, 16 px), além de
+`assets/images/tilesets/gen1.png` (868 tiles, 64 colunas, 16 px), além de
 `map_tileset.json`. O schema é o mesmo do loader Tiled (`ground`, `collision`,
 `above`, `shadow`, `objects`) e cada mapa carrega `tilesetImage`,
 `tilesetColumns` e `tilesetTileSize`. Warps/conexões, placas, NPCs, itens,

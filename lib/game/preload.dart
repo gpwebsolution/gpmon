@@ -24,6 +24,7 @@ class GamePreloader {
     'chars/nurse.png',
     'chars/prof.png',
     'chars/trainer.png',
+    'chars/boulder.png',
   ];
 
   /// Lista explícita de imagens de UI aquecidas no boot.

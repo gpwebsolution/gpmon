@@ -38,6 +38,23 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     0,
+     1,
+     "OpenRedsPC",
+     "up"
+    ],
+    [
+     3,
+     5,
+     "PrintRedSNESText",
+     "any_facing"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +66,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

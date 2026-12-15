@@ -38,6 +38,150 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     3,
+     14,
+     "GymStatues",
+     "up"
+    ],
+    [
+     6,
+     14,
+     "GymStatues",
+     "up"
+    ],
+    [
+     6,
+     1,
+     "PrintTrashText",
+     "down"
+    ],
+    [
+     1,
+     7,
+     "GymTrashScript",
+     0
+    ],
+    [
+     1,
+     9,
+     "GymTrashScript",
+     1
+    ],
+    [
+     1,
+     11,
+     "GymTrashScript",
+     2
+    ],
+    [
+     3,
+     7,
+     "GymTrashScript",
+     3
+    ],
+    [
+     3,
+     9,
+     "GymTrashScript",
+     4
+    ],
+    [
+     3,
+     11,
+     "GymTrashScript",
+     5
+    ],
+    [
+     5,
+     7,
+     "GymTrashScript",
+     6
+    ],
+    [
+     5,
+     9,
+     "GymTrashScript",
+     7
+    ],
+    [
+     5,
+     11,
+     "GymTrashScript",
+     8
+    ],
+    [
+     7,
+     7,
+     "GymTrashScript",
+     9
+    ],
+    [
+     7,
+     9,
+     "GymTrashScript",
+     10
+    ],
+    [
+     7,
+     11,
+     "GymTrashScript",
+     11
+    ],
+    [
+     9,
+     7,
+     "GymTrashScript",
+     12
+    ],
+    [
+     9,
+     9,
+     "GymTrashScript",
+     13
+    ],
+    [
+     9,
+     11,
+     "GymTrashScript",
+     14
+    ]
+   ]
+  },
+  {
+   "name": "gym",
+   "value": {
+    "city": "VERMILION CITY",
+    "leader": "LT.SURGE",
+    "badge": 2
+   }
+  },
+  {
+   "name": "door",
+   "value": [
+    4,
+    4,
+    569,
+    569,
+    219,
+    219,
+    1,
+    1,
+    0,
+    0,
+    219,
+    219,
+    219,
+    219,
+    0,
+    0,
+    0,
+    0
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +193,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

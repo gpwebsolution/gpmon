@@ -38,6 +38,96 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "spinners",
+   "value": [
+    [
+     19,
+     11,
+     "UUUUUUUUU"
+    ],
+    [
+     19,
+     1,
+     "LLLLLLLL"
+    ],
+    [
+     18,
+     2,
+     "DDDDDDDDD"
+    ],
+    [
+     11,
+     2,
+     "RRRRRR"
+    ],
+    [
+     16,
+     10,
+     "DD"
+    ],
+    [
+     4,
+     6,
+     "DDDDDDD"
+    ],
+    [
+     5,
+     13,
+     "RRRRRRRR"
+    ],
+    [
+     4,
+     14,
+     "RRRRRRRRR"
+    ],
+    [
+     0,
+     15,
+     "UUUUUUUU"
+    ],
+    [
+     1,
+     15,
+     "UUUUUU"
+    ],
+    [
+     13,
+     16,
+     "LLLLLL"
+    ],
+    [
+     13,
+     17,
+     "LLLLLLLLLLLL"
+    ]
+   ]
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     15,
+     15,
+     "GymStatues",
+     "up"
+    ],
+    [
+     18,
+     15,
+     "GymStatues",
+     "up"
+    ]
+   ]
+  },
+  {
+   "name": "gym",
+   "value": {
+    "city": "VIRIDIAN CITY",
+    "leader": "GIOVANNI",
+    "badge": 7
+   }
   }
  ],
  "tilesets": [
@@ -49,7 +139,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

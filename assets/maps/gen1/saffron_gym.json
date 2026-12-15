@@ -38,6 +38,25 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     9,
+     15,
+     "GymStatues",
+     "up"
+    ]
+   ]
+  },
+  {
+   "name": "gym",
+   "value": {
+    "city": "SAFFRON CITY",
+    "leader": "SABRINA",
+    "badge": 5
+   }
   }
  ],
  "tilesets": [
@@ -49,7 +68,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

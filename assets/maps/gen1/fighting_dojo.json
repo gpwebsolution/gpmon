@@ -38,6 +38,35 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     3,
+     9,
+     "PrintFightingDojoText",
+     "up"
+    ],
+    [
+     6,
+     9,
+     "PrintFightingDojoText",
+     "up"
+    ],
+    [
+     4,
+     0,
+     "PrintFightingDojoText2",
+     "up"
+    ],
+    [
+     5,
+     0,
+     "PrintFightingDojoText3",
+     "up"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +78,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

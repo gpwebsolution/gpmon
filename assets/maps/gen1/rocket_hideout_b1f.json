@@ -38,6 +38,17 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     21,
+     15,
+     "HiddenItems",
+     "pp_up"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +60,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

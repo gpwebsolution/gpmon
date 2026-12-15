@@ -45,6 +45,23 @@
      "offset": 0
     }
    ]
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     8,
+     13,
+     "PrintIndigoPlateauHQText",
+     "ff"
+    ],
+    [
+     11,
+     13,
+     "PrintIndigoPlateauHQText",
+     "down"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -56,7 +73,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

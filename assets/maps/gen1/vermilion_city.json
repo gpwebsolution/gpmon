@@ -51,6 +51,36 @@
      "offset": 4
     }
    ]
+  },
+  {
+   "name": "cutTrees",
+   "value": [
+    [
+     15,
+     18,
+     14,
+     18,
+     39,
+     39,
+     75,
+     39,
+     0,
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     14,
+     11,
+     "HiddenItems",
+     "max_ether"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -62,7 +92,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

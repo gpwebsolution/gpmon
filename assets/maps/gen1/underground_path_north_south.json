@@ -38,6 +38,23 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     3,
+     4,
+     "HiddenItems",
+     "full_restore"
+    ],
+    [
+     4,
+     34,
+     "HiddenItems",
+     "x_special"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +66,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

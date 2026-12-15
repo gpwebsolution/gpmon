@@ -38,6 +38,35 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     4,
+     0,
+     "DisplayOakLabLeftPoster",
+     "up"
+    ],
+    [
+     5,
+     0,
+     "DisplayOakLabRightPoster",
+     "up"
+    ],
+    [
+     0,
+     1,
+     "DisplayOakLabEmailText",
+     "up"
+    ],
+    [
+     1,
+     1,
+     "DisplayOakLabEmailText",
+     "up"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +78,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],
@@ -216,10 +245,6 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    1,
     0,
     0,
     0,
@@ -229,12 +254,6 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
     0,
     0,
     0,
@@ -245,6 +264,16 @@
     1,
     1,
     1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,

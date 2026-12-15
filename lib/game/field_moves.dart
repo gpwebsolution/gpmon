@@ -6,12 +6,15 @@ import 'models.dart';
 enum FieldMove { cut, surf, strength, flash }
 
 extension FieldMoveX on FieldMove {
-  String get moveId => switch (this) {
-        FieldMove.cut => 'corte',
-        FieldMove.surf => 'surf',
-        FieldMove.strength => 'forca',
-        FieldMove.flash => 'flash',
+  /// Ids aceitos: a v1 usa nomes pt-BR e a Gen 1 usa o slug do Red.
+  Set<String> get moveIds => switch (this) {
+        FieldMove.cut => const {'corte', 'cut'},
+        FieldMove.surf => const {'surf'},
+        FieldMove.strength => const {'forca', 'strength'},
+        FieldMove.flash => const {'flash'},
       };
+
+  String get moveId => moveIds.first;
 
   /// Flag histórica de Surf mantida para saves/conteúdo antigos.
   String get storyFlag => switch (this) {
@@ -22,8 +25,8 @@ extension FieldMoveX on FieldMove {
 
 /// Regras puras de disponibilidade dos golpes/itens de campo.
 class FieldMoves {
-  static bool knows(GameState state, FieldMove move) => state.team
-      .any((c) => !c.fainted && c.moves.any((slot) => slot.id == move.moveId));
+  static bool knows(GameState state, FieldMove move) => state.team.any((c) =>
+      !c.fainted && c.moves.any((slot) => move.moveIds.contains(slot.id)));
 
   static Set<FieldMove> available(GameState state) => {
         for (final move in FieldMove.values)

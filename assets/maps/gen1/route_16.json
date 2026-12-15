@@ -55,6 +55,25 @@
   {
    "name": "encounterId",
    "value": "route_16"
+  },
+  {
+   "name": "cutTrees",
+   "value": [
+    [
+     34,
+     9,
+     34,
+     8,
+     39,
+     75,
+     39,
+     75,
+     0,
+     1,
+     0,
+     1
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -66,7 +85,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],

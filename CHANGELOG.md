@@ -115,6 +115,167 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 - `test/gen1_boot_test.dart` (7 testes) cobre início, controller, Oak e ícones.
 - Suíte em **809 verdes**.
 
+### Conexões de borda (concluído)
+
+- `world_game.dart` agora atravessa as conexões norte/sul/leste/oeste: ao tentar
+  sair por uma borda, o jogador entra no mapa conectado no tile oposto, com o
+  deslocamento em blocos do Red (`offset * 2`), e recusa a travessia quando o
+  destino é sólido sem Surf.
+- A troca usa `_crossTo` (sem o fade/SFX de warp das portas), carregando o
+  mapa na hora e mantendo a direção do passo.
+- `connectionEntry` centraliza a fórmula e é usada tanto pelo runtime quanto
+  pelos testes; conexões simétricas (offset invertido no mapa de volta) são
+  validadas sobre os 36 mapas com borda.
+- `test/gen1_maps_test.dart` ganhou 3 testes: destino/offset de Pallet→Rota 1 e
+  Cerúleo→Rota 4, simetria das 78 conexões (volta com offset invertido) e
+  varredura garantindo entrada pisável (as 8 de água/correde ficam para
+  Surf/tratamento próprio). `test/gen1_boot_test.dart` ganhou o teste de
+  travessia real Pallet→Rota 1. Suíte em **813 verdes**.
+
+### NPCs com movimento (concluído)
+
+- Objetos com `movement: WALK` voltam a andar: a cada 1,2–3 s o NPC dá um passo
+  na direção permitida pelo `range` (UP/DOWN/LEFT/RIGHT, UP_DOWN,
+  LEFT_RIGHT ou ANY_DIR), limitado a 1 tile do ponto de origem.
+- O passo respeita colisão, o jogador e outros NPCs; o movimento ambiente pausa
+  em diálogo, batalha, cura e durante a perseguição de treinador.
+- `RpgGame.wanderDirs` expõe o mapa de `range` → direções; teste em
+  `test/world_visuals_test.dart`. Suíte em **814 verdes**.
+
+### Linha de visão do treinador (concluído)
+
+- `trainerSeesPlayer` reproduz `CheckSpriteCanSeePlayer` do Red: só engaja com
+  o jogador na **mesma coluna** (cima/baixo) ou **mesma linha**
+  (esquerda/direita), à frente e dentro do alcance. Antes uma tolerância de
+  1 tile deixava treinadores verem na diagonal.
+- Teste em `test/world_visuals_test.dart`. Suíte em **815 verdes**.
+
+### Pedras de FORÇA (concluído)
+
+- Objetos `SPRITE_BOULDER` passam a usar a arte própria
+  (`assets/images/chars/boulder.png`) em vez do aldeão e não abrem diálogo
+  normal. Com FORÇA, empurrar a pedra move pedra e jogador juntos uma casa,
+  respeitando colisão, bordas e outros NPCs; sem FORÇA, a interação avisa que é
+  preciso o golpe.
+- `isBoulderNpc`, `npcSprite` e `boulderDestination` isolam a regra; o passo da
+  pedra reaproveita a interpolação dos NPCs.
+- `test/world_visuals_test.dart` cobre o reconhecimento, a arte e o destino; o
+  teste de mapas confirma as pedras reais de Victory Road/Seafoam/Warden's
+  House. Suíte em **817 verdes**.
+
+### Caverna escura / FLASH (concluído)
+
+- `MapDef.isDark` marca só `ROCK_TUNNEL_1F`/`ROCK_TUNNEL_B1F` (os únicos com
+  `wMapPalOffset` no Red). O mundo aplica a paleta escura até o jogador ter
+  FLASH; o Centro Pokémon interno da caverna continua iluminado.
+- `test/gen1_maps_test.dart` valida as duas salas escuras, o centro e mapas
+  abertos. Suíte em **819 verdes**.
+
+### Barrancos (ledges) (concluído)
+
+- O gerador lê `data/tilesets/ledge_tiles.asm`, marca cada tile 16×16 que
+  contém um tile 8×8 de barranco e grava `ledges: [x, y, direção]` nas
+  propriedades dos mapas `OVERWORLD` (26 mapas, 1688 barrancos).
+- `MapDef.ledgeAt` expõe a direção; ao empurrar a direção de um barranco, o
+  jogador pula o tile e cai duas casas à frente (os dois passos simulados do
+  Red), desde que a queda seja andável. `ledgeHopOffset` desenha o arco.
+- Testes: `world_visuals_test.dart` (arco e mapa real), `gen1_maps_test.dart`
+  (barrancos só em OVERWORLD, sólidos e com queda andável) e
+  `gen1_boot_test.dart` (salto real na Rota 1). Suíte em **823 verdes**.
+
+### Árvores de CORTE (concluído)
+
+- O gerador lê `data/tilesets/cut_tree_blocks.asm`, detecta os blocos
+  `OVERWORLD` que contêm o tile 8×8 `$3D` (32 árvores em 15 mapas) e grava
+  `cutTrees: [x, y, blocoX, blocoY, chão×4, colisão×4]`, já com o bloco
+  substituto resolvido no atlas.
+- `MapDef.cutTreeAt` encontra a árvore e `cutTree` troca o bloco 2×2 por chão,
+  atualiza a colisão e remove a entrada. Com CORTE, a tecla A corta e mostra o
+  aviso; sem o golpe, informa que é preciso CORTE.
+- Os golpes de campo passaram a aceitar os ids do Red e da v1
+  (`cut`/`corte`, `strength`/`forca`), corrigindo FORÇA/CORTE na Gen 1.
+- Testes: `gen1_maps_test.dart` (só OVERWORLD, sólidas e casa da árvore vira
+  chão), `field_moves_test.dart` (ids do Red) e `gen1_boot_test.dart` (corte
+  real em Viridian). Suíte em **826 verdes**.
+
+### Spinners (setas de movimento) (concluído)
+
+- O gerador lê os `*ArrowTilePlayerMovement` de `scripts/*.asm`, resolve o
+  mapa pelo header e grava `spinners: [x, y, "UUU..."]` com os passos forçados
+  na ordem de execução. São 12 setas no Ginásio de Viridian e 43/16 nas bases
+  da Equipe Rocket (B2F/B3F), todas validadas como andáveis.
+- Ao pisar numa seta, `RpgGame` ignora o direcional, segue o caminho forçado e
+  só volta a aceitar input no fim; cada passo respeita colisão/NPCs. O caminho
+  é limpo ao trocar de mapa.
+- Testes: `gen1_maps_test.dart` valida que só os 3 mapas do Red têm spinners e
+  que todo passo é andável; `gen1_boot_test.dart` percorre a seta real de
+  Viridian. Suíte em **828 verdes**.
+
+### Eventos ocultos / itens escondidos (concluído)
+
+- O gerador passou a ler `data/events/hidden_events.asm` e grava
+  `hiddenEvents: [x, y, função, argumento]` nas propriedades dos 78 mapas que
+  têm eventos ocultos (207 no total). Coordenadas fora do mapa (o item
+  inacessível do Safari Gate) são descartadas.
+- `MapDef.hiddenEventAt`/`HiddenEvent` expõem os eventos e a tecla A no tile à
+  frente dispara `HiddenItems`: entrega o item, toca o SFX e grava a flag
+  `hidden_item:<mapa>:<x>:<y>`, sem repetir depois. `hiddenItemFlag` centraliza
+  a chave usada pelo runtime e pelos testes.
+- O item oculto de Viridian (Potion) fica sob a árvore de CORTE, então o
+  primeiro A pega o item e o segundo corta — como no Red, onde o evento oculto
+  é checado antes da interação comum.
+- PCs, bancos, caça-níqueis, moedas escondidas, interruptores da Mansão e o
+  quiz de Cinnabar também já são tratados pelo runtime (ver seção seguinte).
+- Testes: `gen1_maps_test.dart` valida os 52 itens ocultos, as 15 lixeiras, os
+  limites e os ids em `Data.items`; `gen1_boot_test.dart` pega o Potion de
+  Viridian uma única vez.
+
+### Lixeiras, porta e estátuas do Ginásio (concluído)
+
+- `GymTrashScript` implementado: a 1ª trava sorteia uma lixeira (0–14) e a 2ª
+  usa a tabela `GymTrashCans` com o `AND`/`DEC` do Red, preservando o bug que
+  pode apontar para a lixeira 0. Acertar as duas grava
+  `EVENT_1ST_LOCK_OPENED`/`EVENT_2ND_LOCK_OPENED`; errar a 2ª reinicia tudo.
+  A lógica pura ficou em `trashSecondCan`/`trashCanTarget`/`setTrashCanTarget`.
+- O gerador resolve os blocos `$24` (fechado) e `$05` (aberto) da porta
+  motorizada de Vermilion e grava `door: [x, y, fechado, aberto]`; os dois
+  blocos entraram no atlas (866→868), sem novos tiles por mapa.
+  `MapDef.setDoor` aplica chão/colisão e `_loadMap` reaplica pela flag do save.
+- O gerador lê `data/maps/badge_maps.asm` e `LoadGymLeaderAndCityName` e grava
+  `gym: {city, leader, badge}` nos 8 ginásios; a estátua responde só encarando
+  para cima e lista o rival (e o jogador, se a insígnia já foi ganha).
+- 6 testes novos (2 de mapa, 4 de runtime) cobrem tabela/bug, 1ª trava, porta e
+  estátua. Suíte em **836 verdes**.
+
+### PCs, moedas e caça-níqueis; Mansão e quiz (concluído)
+
+- Os eventos ocultos restantes passaram a ter efeito no mundo:
+  `OpenPokemonCenterPC`/`OpenRedsPC`/`BillsHousePC` abrem a tela do PC;
+  `HiddenCoins` exige a COIN CASE, credita 10/20/100 (mantendo o bug do Red em
+  que `coin_40` vale 20) e grava `hidden_coin:<mapa>:<x>:<y>`;
+  `StartSlotMachine` gasta 1 moeda, gira as três roletas
+  (`slot_machine_wheels.asm`) e paga o prêmio, além das mensagens de máquina
+  quebrada/reservada/chaves de alguém.
+- `PrintBenchGuyText` usa a tabela `BenchGuyTextPointers` (fala por mapa e
+  direção LEFT, inclusive o caso da Silph já derrotada); `PrintCinnabarQuiz`
+  abre o portão certo só na resposta correta e libera a luta em caso de erro;
+  os interruptores da Mansão alternam os blocos 2×2 de `switchDoors` e gravam
+  `EVENT_MANSION_SWITCH_ON`.
+- O runtime cobre ainda os textos estáticos (livros, revistas, SNES, cartazes
+  do laboratório, Dojô, Platô Indigo), os fósseis, os binóculos da Rota 15 e os
+  Game Boys do Cable Club.
+- `GameState` ganhou `coins` (teto 9999), `addCoins`/`spendCoins` e
+  `hasCoinCase`; as listas puras `hiddenCoinAmount`, `slotMatchedSymbol` e
+  `slotReward` ficam em `world_game.dart`.
+- **Correção de colisão dos interiores:** o gerador passou a marcar cada tile
+  16×16 pelo subtile 8×8 inferior esquerdo (o que o Red consulta nos pés), em
+  vez de exigir os quatro subtiles passáveis. Isso destrava o piso de Centros
+  Pokémon, Lojas, Cassino, Laboratório, Museu e Portões (143 mapas tiveram a
+  colisão corrigida), sem alterar barrancos, árvores de CORTE ou spinners.
+- Testes: 11 novos em `gen1_boot_test.dart` (PCs, moedas, caça-níqueis,
+  Mansão, quiz, textos e banco) e os de mapa para portões e colisão. Suíte em
+  **847 verdes**.
+
 ### P2-T2b — dados de itens (em andamento)
 
 - `items.json` gerado ganhou `use` (rotina de `ItemUsePtrTable`), `category`,
@@ -158,7 +319,8 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
   antigos. Seis testes em `test/gen1_loader_test.dart`.
 - `tools/build_maps_from_pokered.py`: gera os **222 mapas** do Red em
   `assets/maps/gen1/` (+ `index.json`) e o atlas `assets/images/tilesets/
-  gen1.png` (866 tiles, 64 colunas, 16 px), com warps, conexões, objetos, itens
+  gen1.png` (hoje 868 tiles, 64 colunas, 16 px), com warps, conexões, objetos,
+  itens
   (TMs/HMs resolvidas para `tmNN`/`hmNN`) e áreas selvagens. Os 12 encontros
   estáticos saem como NPC com `staticSpecies`/`staticLevel`; `--check` compara
   os 223 arquivos e o atlas.

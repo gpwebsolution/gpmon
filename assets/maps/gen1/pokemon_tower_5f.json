@@ -42,6 +42,17 @@
   {
    "name": "encounterId",
    "value": "pokemon_tower_5f"
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     4,
+     12,
+     "HiddenItems",
+     "elixer"
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -53,7 +64,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 866,
+   "tilecount": 868,
    "columns": 64
   }
  ],
