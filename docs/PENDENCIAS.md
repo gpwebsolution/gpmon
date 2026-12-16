@@ -1,6 +1,6 @@
 # PENDÊNCIAS — o que só o autor pode fornecer / decisões em aberto
 
-Atualizado em 2026-12-13 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
 
 ## Recursos que só o autor pode fornecer (Fase 3+)
 
@@ -8,7 +8,7 @@ Atualizado em 2026-12-13 · Responsável: DeepSeek (opencode)
 |---|---|---|---|
 | P-01 | Sprites **frente** Red/Blue nativos (56×56, 4 tons) | `assets_src/pokemon_front/001.png … 151.png` | **Resolvido:** `tools/import_assets.py --pokered` importa os 151 originais de `gfx/pokemon/front/` (fundo externo transparente, base alinhada em 56×56). |
 | P-02 | Sprites **costas** (32×32, 4 tons) | `assets_src/pokemon_back/001.png … 151.png` | **Resolvido:** costas nativas de `gfx/pokemon/back/` (32×32), exibidas em 64×64. |
-| P-03 | Músicas do Red em OGG/MP3 | `assets_src/audio/<nome>.ogg` | Sintetizador de 4 canais do GB a partir de `audio/` do pokered. |
+| P-03 | Músicas do Red em OGG/MP3 | `assets_src/audio/<nome>.ogg` | **Parcial:** os 151 gritos já são sintetizados de `cries.asm`/`audio/sfx` por `tools/render_cries.py`; faltam músicas e SFX de `audio/music`/`audio/sfx`. |
 | P-04 | Retratos de treinador nativos (56×56) | `assets_src/trainers/` | Usar os retratos RG como referência e redesenhar. |
 
 Regra: o pipeline **precisa** que os arquivos existam no caminho acima, com o

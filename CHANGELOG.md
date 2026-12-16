@@ -347,6 +347,23 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
   1/16, 2/16…; paralisia total usa 63/256; captura usa BallFactor2 200 da
   Grande Esfera. Testes novos para os quatro casos; suíte em **731 verdes**.
 
+### Gritos fiéis do Gen 1 (F50-T1, concluído)
+
+- `tools/gb_sound.py` sintetiza as quatro vozes do APU do DMG (pulso e ruído
+  LFSR), com duty cycle fixo/rotativo, envelope de volume, modificadores de
+  pitch/tempo e `sound_loop`, seguindo `audio/engine_1.asm`.
+- `tools/render_cries.py --pokered` lê `data/pokemon/cries.asm` pelo
+  `internalIndex`, renderiza os **151** gritos em
+  `assets/audio/cry_<slug>.ogg` (16 kHz, mono, Vorbis) e mescla o
+  `audio_manifest.json` com `source: pokered`.
+- `tools/generate_audio.py --pokered` regenera os gritos; sem pokered,
+  preserva os arquivos e entradas Gen 1. Orçamento de áudio: 1,5 → **2,5 MB**
+  (~2,42 MB atuais).
+- `AudioService.cry('cry_$speciesId')` passa a encontrar os 151 ids do Gen 1
+  (batalha, GPDex e mundo).
+- `test/gen1_cries_test.dart` (2) valida entradas, unicidade, estágio e forma;
+  suíte em **857 verdes**.
+
 ### P2-T2b — scripts de interação (início)
 
 - `tools/build_scripts_from_pokered.py` traduz as rotinas de texto com efeito

@@ -1,6 +1,6 @@
 # FONTES e direitos autorais
 
-Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
 
 ## Fonte de verdade (dados e regras)
 
@@ -27,12 +27,20 @@ Tabela de tipos confirmada em `data/types/type_matchups.asm` (lida em
 
 **Commit de referência usado na importação de sprites e dados:**
 `1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7` (2026-11-24). Registrado também
-no cabeçalho de `assets/images/pokemon/manifest.json`.
+no cabeçalho de `assets/images/pokemon/manifest.json`; a renderização dos
+gritos Gen 1 usa esse mesmo commit.
 
 Sprites de frente/costas: `gfx/pokemon/front/<nome>.png` e
 `gfx/pokemon/back/<nome>b.png`, importados para
 `assets/images/pokemon/{front,back}/<dex>.png` sem reamostragem (4 tons, fundo
 externo transparente por flood fill).
+
+Gritos do Gen 1: a tabela `data/pokemon/cries.asm` fornece a base, o pitch e o
+tempo de cada espécie; os scripts de voz ficam em
+`audio/sfx/cry<XX>_1.asm` e a semântica de reprodução (tempo, modificador de
+frequência, envelope e loop) em `audio/engine_1.asm`. `tools/gb_sound.py`
+sintetiza as quatro vozes do APU do DMG e `tools/render_cries.py` gera os 151
+OGGs em `assets/audio/`; nenhum arquivo de áudio de terceiros entra no repo.
 
 ## Outras referências
 

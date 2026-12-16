@@ -1,13 +1,14 @@
 # STATUS — GPMON 2.0 (réplica do Red)
 
-Atualizado em 2026-12-14 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
 
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Versão:** 2.0.0+1 · **Fase atual:** Fase 2 — núcleo Gen 1 (em andamento)
-**PARADO EM:** sprites nativos do Red importados (`gfx/pokemon/front|back`) e
-ligados ao runtime pelas 151 espécies Gen 1 (`Species.dex`); evolução por troca
-resolvida pelo item reutilizável **Cabo Link** (D15). As decisões de
-assets/áudio/troca/conexões foram registradas (D13–D16). Antes: P2-T1 a P2-T7
+**PARADO EM:** os **151 gritos fiéis do Gen 1** renderizados a partir de
+`data/pokemon/cries.asm` + `audio/sfx/cry*.asm` e ligados ao manifesto/runtime
+(F50-T1 concluída). Antes: sprites nativos do Red nas
+151 espécies (`Species.dex`) e evolução por troca via **Cabo Link** (D15). As
+decisões de assets/áudio/troca/conexões estão registradas (D13–D16). Antes: P2-T1 a P2-T7
 concluídas e dados Gen 1 extraídos, incluindo os
 334 treinadores de mapa ligados a classe/party/evento. Bolas e medicina fora de
 batalha agora são data-driven. O motor jogável já
@@ -41,7 +42,7 @@ continuam verdes via `Data.load()`
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **855 verdes** |
+| `flutter test --concurrency=1` | **857 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
@@ -395,6 +396,23 @@ Testes correspondentes em `test/core/` (113 testes).
 - Testes: 2 em `gen1_maps_test.dart` (ginásios e porta) e 4 em
   `gen1_boot_test.dart` (tabela/bug, 1ª trava, porta, estátua). Suíte em
   **855 verdes**.
+
+### Gritos fiéis do Gen 1 (F50-T1, concluído)
+
+- `tools/gb_sound.py` sintetiza as quatro vozes do APU do DMG (pulso e ruído):
+  duty cycle fixo e rotativo, envelope de volume, modificadores de pitch/tempo,
+  loop e tabela de notas dos scripts `audio/sfx/cry*.asm`.
+- `tools/render_cries.py --pokered` lê `data/pokemon/cries.asm` pelo
+  `internalIndex` de `assets/data/gen1/species.json`, renderiza os **151**
+  gritos em `assets/audio/cry_<slug>.ogg` (16 kHz, mono, Vorbis) e mescla as
+  entradas no `audio_manifest.json` com `source: pokered`.
+- `tools/generate_audio.py --pokered` também regenera os gritos; sem o
+  parâmetro, preserva os OGGs e entradas Gen 1 em vez de apagá-los.
+- O runtime já pedia `cry_$speciesId`: os 151 ids do Gen 1 agora existem, então
+  batalha, GPDex e mundo tocam o grito correto. Orçamento de áudio ajustado de
+  1,5 MB para **2,5 MB** (total atual ~2,42 MB).
+- `test/gen1_cries_test.dart` (2) valida as 151 entradas, unicidade, estágio e
+  forma; suíte em **857 verdes**.
 
 ## Fase 2 — o que falta
 

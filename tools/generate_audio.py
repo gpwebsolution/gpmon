@@ -4,11 +4,13 @@
 Chiptune monofônico por trilhas mixadas: melodia (square), harmonia/baixo
 (triangle) e percussão (ruído). Tudo original, sem samples de terceiros.
 A síntese é feita em PCM WAV temporário e convertida para OGG/Vorbis com
-ffmpeg (BGM/ambiência em 16 kHz), reduzindo o pacote de ~7 MB para ~1,5 MB.
+ffmpeg (BGM/ambiência em 16 kHz). Com os 151 gritos fiéis do Gen 1
+(`--pokered`), o pacote fica em ~2,4 MB.
 
-Uso: python3 tools/generate_audio.py
+Uso: python3 tools/generate_audio.py [--pokered CAMINHO]
 Saída: assets/audio/*.ogg
 """
+import argparse
 import json
 import math
 import os
@@ -22,6 +24,7 @@ SR = 22050
 SFX_SR = 16000
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, '..', 'assets', 'audio')
+MANIFEST = os.path.join(BASE, '..', 'assets', 'data', 'audio_manifest.json')
 os.makedirs(OUT, exist_ok=True)
 
 # Duração (s) de cada asset sintetizado, usada no manifesto.
@@ -1333,17 +1336,56 @@ def write_manifest(cry_ids, cry_meta=None):
         }
         entry.update(cry_meta.get(id, {}))
         entries[id] = entry
-    path = os.path.join(BASE, '..', 'assets', 'data', 'audio_manifest.json')
-    with open(path, 'w', encoding='utf-8') as f:
+    with open(MANIFEST, 'w', encoding='utf-8') as f:
         json.dump({'version': 2, 'generatedBy': 'tools/generate_audio.py',
                    'entries': entries}, f, ensure_ascii=False, indent=2)
     print('manifesto:', len(entries), 'entradas')
 
 
-def main():
-    # Todo o diretório é gerado: limpa restos de execuções antigas.
+def _preserved_gen1_entries():
+    """Mantem os gritos fiéis se o pokered nao estiver disponivel."""
+    if not os.path.exists(MANIFEST):
+        return {}
+    try:
+        with open(MANIFEST, encoding='utf-8') as f:
+            data = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {
+        key: value
+        for key, value in (data.get('entries') or {}).items()
+        if value.get('source') == 'pokered'
+    }
+
+
+def _merge_manifest(entries):
+    if not entries:
+        return
+    with open(MANIFEST, encoding='utf-8') as f:
+        data = json.load(f)
+    data.setdefault('entries', {}).update(entries)
+    with open(MANIFEST, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write('\n')
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        '--pokered', default=os.environ.get('POKERED'),
+        help='clone do pokered para regerar os gritos Gen 1',
+    )
+    args = parser.parse_args(argv)
+    pokered = args.pokered
+    if pokered and not os.path.isdir(os.path.join(pokered, 'audio', 'sfx')):
+        raise SystemExit(f'pokered invalido: {pokered}')
+
+    # Todo o diretório é gerado: limpa restos de execuções antigas, exceto os
+    # gritos Gen 1 preservados quando nao ha pokered para regera-los.
+    preserved = {} if pokered else _preserved_gen1_entries()
+    keep = {entry.get('asset') for entry in preserved.values()}
     for stale in os.listdir(OUT):
-        if stale.endswith(('.wav', '.ogg')):
+        if stale.endswith(('.wav', '.ogg')) and stale not in keep:
             os.remove(os.path.join(OUT, stale))
     for name, fn in [
         ('bgm_title.wav', title),
@@ -1396,6 +1438,11 @@ def main():
     cry_ids = ['cry_%s' % sp['id'] for sp in species]
     encode_ogg()
     write_manifest(cry_ids, cry_meta)
+    if preserved:
+        _merge_manifest(preserved)
+    if pokered:
+        from render_cries import render_gen1_cries
+        render_gen1_cries(pokered, OUT, MANIFEST)
     print('Áudio gerado em', os.path.abspath(OUT))
 
 

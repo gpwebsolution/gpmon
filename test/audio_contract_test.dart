@@ -86,11 +86,12 @@ void main() {
     }
   });
 
-  test('áudio total cabe em 1,5 MB', () {
+  test('áudio total cabe em 2,5 MB', () {
     final total = files
         .map((n) => File('assets/audio/$n').lengthSync())
         .fold<int>(0, (a, b) => a + b);
-    expect(total, lessThanOrEqualTo(1500 * 1000));
+    // 151 gritos fiéis do Gen 1 (fonte pokered) somam ~0,95 MB.
+    expect(total, lessThanOrEqualTo(2500 * 1000));
   });
 
   test('cries têm estágio/forma e duração cresce por linha evolutiva', () {
