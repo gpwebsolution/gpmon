@@ -5,8 +5,8 @@ Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
 `red-replica`. O checkout atual segue em `red-replica`.
-**Versão:** 2.0.0+1 · **Fase atual:** Fase 2 — núcleo Gen 1 (em andamento)
-**PARADO EM:** **F51 concluída** e **campanha F48/F49 em andamento** — a
+**Versão:** 2.0.0+1 · **Fase atual:** auditoria de limpeza — Fases 1–3 concluídas; próxima é a Fase 4
+**PARADO EM:** **Auditoria 2026-12-17: Fases 1, 2 e 3 concluídas e commitadas** (branch `red-replica`), com **992 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo e `check_assets.py` 0 erros. APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 2026-12-17 07:04). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
 **Zona do Safari** está completa (portão com cobrança de ¥500, 30 esferas e
 502 passos, menu de batalha ESFERA/ISCA/PEDRA/FUGIR, captura e fuga fiéis,
 saída antecipada SIM/NÃO e game over pelo alto-falante), as **9 trocas dentro
@@ -31,13 +31,13 @@ Co.** abrem com a **Card Key** (`cardKeyDoors` nos mapas, flag
 exige a **Lift Key** e leva a B1F/B2F/B4F, o **elevador da Silph Co.** leva
 aos 11 andares, e a **porta do Ginásio de Cinnabar** exige a **Secret Key**
 (`requiresItem` nos warps). Itens de chão Gen 1 agora têm flag única e não
-repetem a coleta (suíte **989 verdes**, `flutter analyze` 0 issues,
+repetem a coleta (suíte **992 verdes** após a auditoria, `flutter analyze` 0 issues,
 `dart format` limpo). Silph Scope/fantasma e insígnias já estão implementados.
 **Próximo passo:** fechar a campanha F48/F49 (eventos restantes e aposentadoria
 da v1) e seguir para a F52 (QA final e release).
 APK release em
 `build/app/outputs/flutter-apk/app-release.apk` (36,4 MB, universal, assinado
-em debug para sideload). Nada commitado.
+em debug para sideload). Auditoria das Fases 1–3 commitada; alterações de código da Fase 3 e docs no commit seguinte.
 Contexto acumulado: a **F47 (interface de batalha e GPDex fiéis)** em andamento,
 agora com **HUD do Red** (nível `:L`, `HP:`, HP/EXP do jogador), menu
 `LUTAR/PKMN/MOCHILA/FUGIR`, textos de batalha centralizados em
@@ -679,3 +679,33 @@ Testes correspondentes em `test/core/` (113 testes).
 ## Pendências
 
 Ver [`PENDENCIAS.md`](PENDENCIAS.md).
+
+
+## Auditoria de limpeza em 9 fases (2026-12-17)
+
+- **Fase 1 — limpeza de assets/repositório (concluída, `2ab4de1`):**
+  `assets/store/`→`store/`, `assets/brand/`→`brand/`, remoção de duplicados
+  comprovadamente sem uso, allowlist documentada em `tools/check_assets.py`
+  (mantendo duplicados Gen 1 intencionais, retratos gêmeos do Red e criaturas
+  v1 legadas), ícones TM/HM únicos, golden `cave1_deep`, CI executando
+  auditoria de assets com Pillow.
+- **Fase 2 — paleta única, ambiente opcional e água 8-direções (concluída,
+  `afc95ea`):** `tools/palette.py` como fonte canônica Python; `build_maps`,
+  `colorize_gen1_tileset` e `import_assets` importam dele; `GbTones` alinhado
+  ao DMG. `dayNight`/`weather` passam a ser opt-in (default `false`),
+  configuráveis na página ACESSO; mundo/encontros/batalha respeitam as flags.
+  Costa de água em 8 direções via `water_coast.png` (256 tiles) e
+  `RenderCache.coastMasks/coastMask`, overlay no mundo. 18 goldens de mapa
+  regenerados e novos testes de render/day-cycle.
+- **Fase 3 — sprites nativos de NPC (concluída nesta sessão):**
+  `tools/import_assets.py` importa os 67 PNGs de `/tmp/pokered/gfx/sprites/`
+  para sheets RGBA 16×128 (8 frames) em `assets/images/chars/gen1/` +
+  `manifest.json`; `world_game.dart` resolve `originalSprite` via
+  `originalSpriteSlug` (`SPRITE_GHOST`→`monster`) e carrega o manifest no
+  boot; NPCs Gen 1 deixam de usar o `FxAtlas`. Novo
+  `test/gen1_npc_sprites_test.dart`; APK universal regerado (37,7 MB).
+- **Pendente (Fases 4–9):** auditoria dos 151 Pokémon reais (arte/dados/
+  sprites nativos e remoção de resíduos v1), animações de golpe/captura,
+  áudio fiel, sincronização/consistência de assets e save, QA em aparelho/
+  release e refazer documentação sem duplicados. Ver
+  [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).

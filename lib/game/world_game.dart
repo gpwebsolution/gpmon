@@ -2,11 +2,13 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'dart:ui';
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';
 import 'package:flame/game.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'audio.dart';
 import 'controller.dart';
 import 'data.dart';
@@ -319,8 +321,27 @@ int trashSecondCan(int first, int randomNibble) {
   return value & 0xF;
 }
 
-/// Nome do sprite de mundo; pedras usam a arte própria em vez do aldeão.
-String npcSprite(NpcDef def) => isBoulderNpc(def) ? 'boulder' : def.sprite;
+/// Converte constante `SPRITE_*` do Red no slug do sheet importado.
+String originalSpriteSlug(String sprite) {
+  const prefix = 'SPRITE_';
+  var name =
+      sprite.startsWith(prefix) ? sprite.substring(prefix.length) : sprite;
+  name = name.toLowerCase();
+  return name == 'ghost' ? 'monster' : name;
+}
+
+/// Nome do sprite de mundo; Gen 1 usa o sprite real de `originalSprite`.
+String npcSprite(NpcDef def) {
+  if (isBoulderNpc(def)) return 'boulder';
+  if (def.sprite == 'static') return def.sprite;
+  if (Data.isGen1) {
+    final original = def.properties['originalSprite'];
+    if (original is String && original.isNotEmpty) {
+      return originalSpriteSlug(original);
+    }
+  }
+  return def.sprite;
+}
 
 /// Calcula o destino de uma pedra empurrada uma casa na direção [dir].
 /// Retorna `null` quando o destino está fora do mapa.
@@ -583,6 +604,20 @@ class RpgGame extends FlameGame {
       'boulder'
     ]) {
       _sprites[n] = await images.load('chars/$n.png');
+    }
+    if (Data.isGen1) {
+      final manifest = jsonDecode(
+        await rootBundle.loadString('assets/images/chars/gen1/manifest.json'),
+      );
+      final entries = manifest is Map ? manifest['sprites'] : null;
+      if (entries is List) {
+        for (final entry in entries) {
+          if (entry is! Map) continue;
+          final id = entry['id'];
+          if (id is! String || id.isEmpty) continue;
+          _sprites[id] = await images.load('chars/gen1/$id.png');
+        }
+      }
     }
     final availableIcons = await ItemIcons.available();
     for (final item in Data.items.values) {
@@ -1974,7 +2009,8 @@ class RpgGame extends FlameGame {
           continue;
         }
       }
-      final anim = FxAtlas.maybe('world_${a.sprite}');
+      final useGen1Sprite = Data.isGen1 && a.def != null;
+      final anim = useGen1Sprite ? null : FxAtlas.maybe('world_${a.sprite}');
       final animImg = anim == null ? null : FxAtlas.decodedImage(anim.image);
       if (anim != null && animImg != null) {
         final frame = worldCharFrame(

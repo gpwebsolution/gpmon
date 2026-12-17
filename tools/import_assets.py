@@ -51,6 +51,7 @@ PALETTE = list(reversed(DMG))
 ALPHA_THRESHOLD = 128
 GALLERY_DIR = ROOT / "docs" / "galeria"
 TRAINERS_DIR = ROOT / "assets" / "images" / "trainers"
+CHARS_DIR = ROOT / "assets" / "images" / "chars" / "gen1"
 FX_DIR = ROOT / "assets" / "images" / "fx"
 # Ícones de party/PC do Red: 9 formas simétricas (metade esquerda + XFLIP) e o
 # fóssil/helix, que usa os 4 tiles sem espelhamento.
@@ -408,6 +409,79 @@ def pokered_commit(pokered: Path) -> str:
         return "unknown"
 
 
+# Cores dos sprites de overworld do Red: 255 é fundo transparente.
+SPRITE_COLORS = {
+    0: (24, 24, 24),
+    85: (136, 80, 48),
+    170: (248, 216, 168),
+}
+
+
+def native_world_sprite(path: Path) -> Image.Image:
+    """Converte um sheet 16xN do Red para 8 poses (down/up/left/right)."""
+    src = Image.open(path).convert("L")
+    frame_count = src.height // 16
+    frames = [
+        src.crop((0, i * 16, 16, i * 16 + 16))
+        for i in range(frame_count)
+    ]
+    if frame_count >= 6:
+        order = [0, 1, 2, 3, 4, 4, 5, 5]
+    elif frame_count == 3:
+        order = [0, 0, 1, 1, 2, 2, 2, 2]
+    else:
+        order = [0] * 8
+    sheet = Image.new("RGBA", (16 * len(order), 16), (0, 0, 0, 0))
+    for index, source_index in enumerate(order):
+        frame = frames[source_index]
+        if frame_count == 3 and index >= 6:
+            frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        for y in range(16):
+            for x in range(16):
+                value = frame.getpixel((x, y))
+                if value == 255:
+                    continue
+                color = SPRITE_COLORS.get(value, SPRITE_COLORS[0])
+                sheet.putpixel((index * 16 + x, y), (*color, 255))
+    return sheet
+
+
+def import_world_sprites(pokered: Path) -> int:
+    source_dir = pokered / "gfx" / "sprites"
+    if not source_dir.is_dir():
+        raise SystemExit(f"pokered: falta {source_dir}")
+    CHARS_DIR.mkdir(parents=True, exist_ok=True)
+    sprites = []
+    for path in sorted(source_dir.glob("*.png")):
+        slug = path.stem
+        sheet = native_world_sprite(path)
+        sheet.save(CHARS_DIR / f"{slug}.png")
+        sprites.append(
+            {
+                "id": slug,
+                "source": f"gfx/sprites/{path.name}",
+                "frames": 8,
+            }
+        )
+    payload = {
+        "meta": {
+            "generatedBy": "tools/import_assets.py",
+            "source": "pret/pokered:gfx/sprites",
+            "frameWidth": 16,
+            "frameHeight": 16,
+            "framesPerSprite": 8,
+            "count": len(sprites),
+        },
+        "sprites": sprites,
+    }
+    (CHARS_DIR / "manifest.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(f"world sprites: {len(sprites)} personagens em {CHARS_DIR}")
+    return len(sprites)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--src", type=Path, default=ROOT / "assets_src/pokemon_raw")
@@ -589,6 +663,8 @@ def main() -> int:
         contact_sheet(portraits).save(GALLERY_DIR / "trainers.png")
         print(f"trainers: {len(portraits)} retratos em {TRAINERS_DIR}")
         print(f"manifesto: {TRAINERS_DIR / 'manifest.json'}")
+
+        import_world_sprites(args.pokered)
 
         FX_DIR.mkdir(parents=True, exist_ok=True)
         tiles = import_move_anim_tiles(args.pokered)

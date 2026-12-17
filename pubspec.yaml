@@ -25,6 +25,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/chars/
+    - assets/images/chars/gen1/
     - assets/images/creatures/
     - assets/images/fx/
     - assets/images/items/

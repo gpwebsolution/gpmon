@@ -7,10 +7,22 @@ Este documento marca, fase a fase (F40–F52), o que **já está feito**, o que
 está **parcial** e o que **falta**, para retomar o trabalho sem reler o prompt
 inteiro. O estado detalhado do dia continua em [`STATUS.md`](STATUS.md).
 
-**Branch:** `red-replica` · **Versão:** `2.0.0+1` · **Testes:** 989 verdes
+**Branch:** `red-replica` · **Versão:** `2.0.0+1` · **Testes:** 992 verdes
 (`dart format .` limpo, `flutter analyze` 0 issues).
 
 ---
+
+## Auditoria de limpeza 2026-12-17
+
+- **Fases 1–3 concluídas e commitadas:** limpeza de assets/allowlist
+  (`2ab4de1`), paleta única + ambiente opt-in + água 8 direções (`afc95ea`) e
+  sprites nativos dos 67 NPCs Gen 1 (`assets/images/chars/gen1/`).
+- **Estado verde:** 992 testes, `flutter analyze` 0 issues, `dart format`
+  limpo, `check_assets.py` 0 erros; APK universal atualizado em
+  `build/app/outputs/flutter-apk/app-release.apk` (37,7 MB).
+- **Falta:** Fases 4–9 (auditoria dos 151 Pokémon reais, animações, som,
+  sincronização/consistência, QA em aparelho/release e documentação nova).
+  Handoff completo em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).
 
 ## Situação por fase
 
