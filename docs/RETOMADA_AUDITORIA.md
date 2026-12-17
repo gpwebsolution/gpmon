@@ -30,14 +30,16 @@
 
 ## Estado atual (fim da sessão 2026-12-17)
 
-- **Commits da auditoria:** Fase 1 `2ab4de1`; Fase 2 `afc95ea`; Fase 3 no
-  commit imediatamente seguinte a este handoff (ver `git log --oneline`).
-- **Qualidade:** **992 testes verdes**, `flutter analyze` sem issues,
+- **Commits da auditoria:** Fase 1 `2ab4de1`; Fase 2 `afc95ea`; Fase 3
+  `cd00243`; Fase 4 no commit imediatamente seguinte a este handoff (ver
+  `git log --oneline`).
+- **Qualidade:** **995 testes verdes**, `flutter analyze` sem issues,
   `dart format .` limpo, `check_assets.py` **0 erros / 42 avisos** (avisos são
   arte legada/duplicados intencionais já documentados).
 - **APK:** `build/app/outputs/flutter-apk/app-release.apk` universal release
-  **37,7 MB** (36 MB no `ls`), gerado em 2026-12-17 07:04 substituindo o
-  anterior. SHA-256 `5304a5e1049b9b668c32bf080842c3b48c1af93759a46336677b7f4d6ce66ed1`.
+  **37,7 MB** (36 MB no `ls`), regerado em 2026-12-17 20:26 após a Fase 4
+  substituindo o anterior. SHA-256
+  `ba208fb2a5df02b786da3c4f1cc0de7b04912f62250ca004870ffc1921843cfa`.
   Assinado em debug para sideload (sem `android/key.properties`).
 - **Baseline de tamanho do APK:** ainda não registrado formalmente; APK
   anterior à auditoria estava em ~36,4 MB (universal). Medir antes/depois se
@@ -92,30 +94,43 @@
 - Verificação final: **992 testes verdes**, analyze limpo, check_assets 0
   erros, APK release universal regerado.
 
-## O que ainda precisa fazer (Fases 4–9)
+### Fase 4 — concluída (151 Pokémon reais)
+
+- Auditoria independente contra o `pret/pokered` das 151 espécies: stats,
+  tipos, catch rate, EXP base, curva de crescimento, evoluções (52 por nível,
+  16 por pedra em 5 pedras, 4 por troca), learnsets, TMs/HMs, e Pokédex
+  (categoria, altura, peso e 2 páginas de texto) sem divergências.
+- Sprites: 151 frentes 56×56, 151 costas 32×32 (exibidas em 64×64) e 151
+  ícones 16×16 cruzados com `assets/data/gen1/species.json` e o manifesto;
+  tamanho da arena travado em `test/battle_layout_test.dart` (56/64).
+- `test/gen1_species_audit_test.dart` (2 testes) fixa as âncoras de dados
+  (distribuição de crescimento/métodos/pedras, limites de stats e espécies
+  conhecidas como Mewtwo, Snorlax, Magikarp, Eevee e as 4 evoluções por troca).
+- Removido o resíduo v1 órfão `assets/data/abilities.json`. Criaturas, mapas e
+  scripts v1 seguem versionados porque `Data.load()` legado e 48 testes v1
+  ainda dependem deles; a aposentadoria da v1 fica para a Fase 9.
+- Verificação final: **995 testes verdes**, analyze limpo, `check_assets.py` 0
+  erros, `verify_parity.py --pokered /tmp/pokered` OK.
+
+## O que ainda precisa fazer (Fases 5–9)
 
 > A lista abaixo é o roteiro de continuação baseado no prompt de auditoria
 > desta sessão (que não foi salvo literalmente; este resumo preserva suas
 > regras e pendências). Confirmar detalhes ao retomar, se necessário.
 
-1. **Fase 4 — 151 Pokémon reais:** auditar que as 151 espécies usam sprites
-   nativos de frente (56×56), costas (32×32→64×64) e ícones 16×16; conferir
-   dados (stats/tipos/EXP/evoluções/learnsets/dex) e remover resíduos v1
-   ainda referenciados/órfãos quando seguro (ex.: `assets/data/abilities.json`,
-   criaturas v1, mapas/scripts v1) sem quebrar testes legados.
-2. **Fase 5 — animações:** conferir animações de golpe e captura fiéis ao Red,
+1. **Fase 5 — animações:** conferir animações de golpe e captura fiéis ao Red,
    respeito a `reduceFlashes`, contratos de cobertura de todos os golpes.
-3. **Fase 6 — som:** conferir 151 gritos, músicas e 94 SFX fiéis, orçamento
+2. **Fase 6 — som:** conferir 151 gritos, músicas e 94 SFX fiéis, orçamento
    de áudio (≤12 MB), sem clipping/estouro de vozes.
-4. **Fase 7 — sincronização/consistência:** revisar save v6/checksum,
+3. **Fase 7 — sincronização/consistência:** revisar save v6/checksum,
    assets/manifestos, mapa→música, estado de opções e eventuais divergências
    entre runtime, dados e docs.
-5. **Fase 8 — QA em aparelho/release:** checklist Android real (MIUI/Xiaomi),
+4. **Fase 8 — QA em aparelho/release:** checklist Android real (MIUI/Xiaomi),
    estresse ≥600 encontros, 3 saves, pause/resume, rotação, botão Voltar,
    notch, pouca memória, crash.log vazio; desempenho 60 fps; acessibilidade
    1.5×; decidir se o APK final será universal ou split-per-ABI; medir tamanho
    por ABI e atualizar `RELEASE_ANDROID.md`.
-6. **Fase 9 — documentação:** refazer docs em PT-BR sem duplicados,
+5. **Fase 9 — documentação:** refazer docs em PT-BR sem duplicados,
    atualizar README, STATUS, ROADMAP, DECISOES, FONTES, CHANGELOG, versão
    `2.0.0+3` sincronizada (pubspec/CHANGELOG/Gradle, teste de versão),
    registrar remoções e fechar relatório das 9 fases.

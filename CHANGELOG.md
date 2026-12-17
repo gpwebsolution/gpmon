@@ -15,6 +15,21 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
 
+### Fase 4 — Auditoria dos 151 Pokémon (concluída)
+
+- Auditoria independente contra o `pret/pokered` confirmou as 151 espécies:
+  sprites de frente (56×56), costas (32×32 exibidas em 64×64) e ícones (16×16)
+  batem com o manifesto e os arquivos existem; stats, tipos, EXP, crescimento,
+  evoluções (52 por nível, 16 por pedra, 4 por troca), learnsets, TMs/HMs e
+  entradas de Pokédex (categoria, medidas e textos) estão completos e válidos.
+- Novo `test/gen1_species_audit_test.dart` (2 testes) cruza espécies ×
+  manifesto e fixa as âncoras de distribuição e espécies conhecidas (Mewtwo,
+  Snorlax, Magikarp, Eevee e as 4 evoluções por troca); `battle_layout_test`
+  ganhou a âncora de tamanho dos sprites da arena.
+- Removido o resíduo v1 órfão `assets/data/abilities.json`. Criaturas, mapas e
+  scripts v1 continuam versionados porque o `Data.load()` legado e os testes
+  v1 ainda dependem deles; a aposentadoria fica para a limpeza final.
+
 ### Fase 0 — Baseline e higiene
 
 - Baseline registrada: Flutter 3.47.7, 620 testes verdes, `flutter analyze`

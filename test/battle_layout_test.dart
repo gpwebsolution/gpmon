@@ -69,6 +69,16 @@ void main() {
     });
   }
 
+  test('sprites da arena usam o tamanho nativo do Red (56 e 64)', () {
+    expect(BattleLayout.enemySpriteSize, 56);
+    expect(BattleLayout.playerSpriteSize, 64);
+    final l = BattleLayout.forSize(160, 144);
+    expect(l.enemySpriteRect.width, 56);
+    expect(l.enemySpriteRect.height, 56);
+    expect(l.playerSpriteRect.width, 64);
+    expect(l.playerSpriteRect.height, 64);
+  });
+
   test('inimigo no topo-direito e jogador no baixo-esquerdo da arena', () {
     for (final h in heights) {
       final l = BattleLayout.forSize(160, h);

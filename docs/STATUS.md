@@ -5,8 +5,8 @@ Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
 `red-replica`. O checkout atual segue em `red-replica`.
-**Versão:** 2.0.0+1 · **Fase atual:** auditoria de limpeza — Fases 1–3 concluídas; próxima é a Fase 4
-**PARADO EM:** **Auditoria 2026-12-17: Fases 1, 2 e 3 concluídas e commitadas** (branch `red-replica`), com **992 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo e `check_assets.py` 0 erros. APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 2026-12-17 07:04). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
+**Versão:** 2.0.0+1 · **Fase atual:** auditoria de limpeza — Fases 1–4 concluídas; próxima é a Fase 5
+**PARADO EM:** **Auditoria 2026-12-17: Fases 1, 2, 3 e 4 concluídas e commitadas** (branch `red-replica`), com **995 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo e `check_assets.py` 0 erros. APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 2026-12-17 20:26). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
 **Zona do Safari** está completa (portão com cobrança de ¥500, 30 esferas e
 502 passos, menu de batalha ESFERA/ISCA/PEDRA/FUGIR, captura e fuga fiéis,
 saída antecipada SIM/NÃO e game over pelo alto-falante), as **9 trocas dentro
@@ -31,13 +31,13 @@ Co.** abrem com a **Card Key** (`cardKeyDoors` nos mapas, flag
 exige a **Lift Key** e leva a B1F/B2F/B4F, o **elevador da Silph Co.** leva
 aos 11 andares, e a **porta do Ginásio de Cinnabar** exige a **Secret Key**
 (`requiresItem` nos warps). Itens de chão Gen 1 agora têm flag única e não
-repetem a coleta (suíte **992 verdes** após a auditoria, `flutter analyze` 0 issues,
+repetem a coleta (suíte **995 verdes** após a auditoria, `flutter analyze` 0 issues,
 `dart format` limpo). Silph Scope/fantasma e insígnias já estão implementados.
 **Próximo passo:** fechar a campanha F48/F49 (eventos restantes e aposentadoria
 da v1) e seguir para a F52 (QA final e release).
 APK release em
-`build/app/outputs/flutter-apk/app-release.apk` (36,4 MB, universal, assinado
-em debug para sideload). Auditoria das Fases 1–3 commitada; alterações de código da Fase 3 e docs no commit seguinte.
+`build/app/outputs/flutter-apk/app-release.apk` (37,7 MB, universal, assinado
+em debug para sideload). Auditoria das Fases 1–4 commitada; alterações de código da Fase 4 e docs no commit seguinte.
 Contexto acumulado: a **F47 (interface de batalha e GPDex fiéis)** em andamento,
 agora com **HUD do Red** (nível `:L`, `HP:`, HP/EXP do jogador), menu
 `LUTAR/PKMN/MOCHILA/FUGIR`, textos de batalha centralizados em
@@ -165,7 +165,7 @@ continuam verdes via `Data.load()`
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **990 verdes** |
+| `flutter test --concurrency=1` | **995 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 42 avisos (arte legada) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
@@ -333,8 +333,8 @@ Testes correspondentes em `test/core/` (113 testes).
   apagados dos slots e avisados na tela inicial
   (`lastDiscardedSaveVersion`). O envelope leva `checksum` FNV-1a e saves
   adulterados são rejeitados.
-- `assets/data/abilities.json` ficou órfão; será apagado junto com a limpeza
-  final dos dados antigos.
+- `assets/data/abilities.json` ficou órfão e foi removido na Fase 4 da
+  auditoria.
 
 ### Fase 3 — sprites nativos (concluído)
 
@@ -704,8 +704,16 @@ Ver [`PENDENCIAS.md`](PENDENCIAS.md).
   `originalSpriteSlug` (`SPRITE_GHOST`→`monster`) e carrega o manifest no
   boot; NPCs Gen 1 deixam de usar o `FxAtlas`. Novo
   `test/gen1_npc_sprites_test.dart`; APK universal regerado (37,7 MB).
-- **Pendente (Fases 4–9):** auditoria dos 151 Pokémon reais (arte/dados/
-  sprites nativos e remoção de resíduos v1), animações de golpe/captura,
-  áudio fiel, sincronização/consistência de assets e save, QA em aparelho/
-  release e refazer documentação sem duplicados. Ver
+- **Fase 4 — 151 Pokémon reais (concluída nesta sessão):** auditoria
+  independente contra o `pret/pokered` confirmou sprites nativos (151 frentes
+  56×56, costas 32×32 exibidas em 64×64, ícones 16×16) e dados completos
+  (stats, tipos, EXP, crescimento, 52 evoluções por nível + 16 por pedra + 4
+  por troca, learnsets, TMs/HMs e Pokédex). Novo
+  `test/gen1_species_audit_test.dart` (2) e âncora 56/64 em
+  `battle_layout_test`; removido o órfão v1 `assets/data/abilities.json`.
+  Criaturas/mapas/scripts v1 ficam para a aposentadoria na Fase 9; suíte em
+  **995 verdes**.
+- **Pendente (Fases 5–9):** animações de golpe/captura, áudio fiel,
+  sincronização/consistência de assets e save, QA em aparelho/release e refazer
+  documentação sem duplicados. Ver
   [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).
