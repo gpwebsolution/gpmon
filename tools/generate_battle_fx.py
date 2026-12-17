@@ -1209,6 +1209,50 @@ def coast_tile(i):
     return im
 
 
+def coast_mask_tile(mask):
+    """Máscara de costa 8-direções (N,NE,E,SE,S,SW,W,NW) sobre a água."""
+    im = canvas(16, 16)
+    b = Brush(im)
+    for y in range(16):
+        for x in range(16):
+            d = 99
+            if mask & 1:
+                d = min(d, y)
+            if mask & 2:
+                d = min(d, max(15 - x, y))
+            if mask & 4:
+                d = min(d, 15 - x)
+            if mask & 8:
+                d = min(d, max(15 - x, 15 - y))
+            if mask & 16:
+                d = min(d, 15 - y)
+            if mask & 32:
+                d = min(d, max(x, 15 - y))
+            if mask & 64:
+                d = min(d, x)
+            if mask & 128:
+                d = min(d, max(x, y))
+            if d <= 1:
+                b.px(x, y, '#e8d2a2')
+            elif d == 2:
+                b.px(x, y, '#a8d8f8')
+            elif d == 3 and (x + y) % 2 == 0:
+                b.px(x, y, WHITE)
+    return im
+
+
+def gen_water_coast():
+    sheet = canvas(256, 256)
+    for mask in range(256):
+        sheet.alpha_composite(
+            coast_mask_tile(mask),
+            ((mask % 16) * 16, (mask // 16) * 16),
+        )
+    out = os.path.join(os.path.dirname(OUT), 'tilesets')
+    os.makedirs(out, exist_ok=True)
+    sheet.save(os.path.join(out, 'water_coast.png'))
+
+
 def heal_machine_tile(i):
     im = canvas(16, 16)
     b = Brush(im)
@@ -1552,6 +1596,7 @@ def main():
     gen_font()
     gen_world_anim()
     gen_world_chars()
+    gen_water_coast()
 
     with open(os.path.join(DATA, 'fx_atlas.json'), 'w', encoding='utf-8') as f:
         json.dump(ATLAS, f, ensure_ascii=False, indent=2)

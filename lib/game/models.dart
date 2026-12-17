@@ -425,6 +425,8 @@ class GameState {
       options: {
         'textSpeed': 'medium',
         'battleAnimations': true,
+        'dayNight': false,
+        'weather': false,
         'sound': true,
         'touchControls': false,
         'colorMode': 'gbc',

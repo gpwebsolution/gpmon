@@ -469,6 +469,7 @@ class RpgGame extends FlameGame {
   final List<_Actor> _actorBuffer = [];
 
   late Image _tiles;
+  late Image _waterCoast;
   final Map<String, Image> _tilesets = {};
   final Map<String, Image> _sprites = {};
   final Map<String, Image> _itemIcons = {};
@@ -569,6 +570,7 @@ class RpgGame extends FlameGame {
           : await images.load('tilesets/$image');
     }
     _tiles = _tilesets['tiles.png'] ?? await images.load('tiles.png');
+    _waterCoast = await images.load('tilesets/water_coast.png');
     await FxAtlas.load();
     for (final n in [
       'player',
@@ -1094,12 +1096,16 @@ class RpgGame extends FlameGame {
           (map.caveEncounterId != null || map.encounterId != null),
     );
     if (method != null && ctrl.state.team.any((c) => !c.fainted)) {
-      final phase = dayPhaseForSeconds(ctrl.state.playTimeSeconds);
-      final weather = weatherForMap(
-        map.id,
-        battleBg: map.battleBg,
-        properties: map.properties,
-      );
+      final phase = ctrl.dayNightEnabled
+          ? dayPhaseForSeconds(ctrl.state.playTimeSeconds)
+          : DayPhase.day;
+      final weather = ctrl.dynamicWeatherEnabled
+          ? weatherForMap(
+              map.id,
+              battleBg: map.battleBg,
+              properties: map.properties,
+            )
+          : WeatherKind.none;
       final rareId = map.rareEncounterId;
       final rare = rareId == null ? null : Data.encounters[rareId];
       final canBeRare =
@@ -1887,12 +1893,21 @@ class RpgGame extends FlameGame {
           _paint,
         );
         if (idx == 3) {
-          _drawWorldAnim(
-            canvas,
-            waterAnimFor(nearLand: _render.isCoast(x, y)),
-            x,
-            y,
-          );
+          _drawWorldAnim(canvas, 'world_water', x, y);
+          final mask = _render.coastMask(x, y);
+          if (mask != 0) {
+            canvas.drawImageRect(
+              _waterCoast,
+              Rect.fromLTWH(
+                (mask % 16) * 16.0,
+                (mask ~/ 16) * 16.0,
+                16,
+                16,
+              ),
+              _render.destination(x, y),
+              _paint,
+            );
+          }
         } else if (idx == 1) {
           _drawWorldAnim(canvas, 'world_grass', x, y);
         } else if (idx == 10) {
@@ -2048,7 +2063,7 @@ class RpgGame extends FlameGame {
     }
 
     final screen = view;
-    if (_render.weather != WeatherKind.none) {
+    if (ctrl.dynamicWeatherEnabled && _render.weather != WeatherKind.none) {
       drawWeather(canvas, screen, _render.weather, _time);
     }
 
@@ -2056,7 +2071,9 @@ class RpgGame extends FlameGame {
     if (_emoteNpc != null) _drawAlert(canvas, _emoteNpc!, _emoteText);
     if (_healing) _drawHealSequence(canvas);
 
-    final phase = dayPhaseForSeconds(ctrl.state.playTimeSeconds);
+    final phase = ctrl.dayNightEnabled
+        ? dayPhaseForSeconds(ctrl.state.playTimeSeconds)
+        : DayPhase.day;
     final tint = dayTint(phase);
     if (tint.a > 0.01) {
       _tintPaint.color = tint;

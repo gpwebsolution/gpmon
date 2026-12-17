@@ -46,8 +46,11 @@ void main() {
 
     expect(cache.isCoast(1, 0), isTrue);
     expect(cache.isCoast(0, 1), isTrue);
-    expect(cache.isCoast(0, 0), isFalse);
+    expect(cache.isCoast(0, 0), isTrue);
     expect(cache.isCoast(2, 0), isFalse);
+    expect(cache.coastMask(0, 0), 8);
+    expect(cache.coastMask(1, 0), 28);
+    expect(cache.coastMask(1, 1), 0);
 
     expect(cache.signTiles, containsAll([(1, 2), (2, 1)]));
     expect(cache.plateTriggers, hasLength(1));
@@ -63,6 +66,7 @@ void main() {
       final cache = MapRenderCache.build(m);
       expect(cache.tileDestinations.length, m.width * m.height, reason: m.id);
       expect(cache.waterCoast.length, m.width * m.height, reason: m.id);
+      expect(cache.coastMasks.length, m.width * m.height, reason: m.id);
       expect(cache.tileSources.length, greaterThanOrEqualTo(1), reason: m.id);
 
       final last = cache.destination(m.width - 1, m.height - 1);

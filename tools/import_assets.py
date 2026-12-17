@@ -44,7 +44,10 @@ FRONT_SIZE = 56
 BACK_SIZE = 32
 TRAINER_SIZE = 56
 ICON_SIZE = 16
-PALETTE = [(15, 56, 15), (48, 98, 48), (139, 172, 15), (155, 188, 15)]
+from palette import DMG  # noqa: E402
+
+# Ordem escuro -> claro usada pelo importador (tons 0..255).
+PALETTE = list(reversed(DMG))
 ALPHA_THRESHOLD = 128
 GALLERY_DIR = ROOT / "docs" / "galeria"
 TRAINERS_DIR = ROOT / "assets" / "images" / "trainers"

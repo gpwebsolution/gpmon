@@ -16,6 +16,7 @@ class MapRenderCache {
     required this.tileSources,
     required this.tileDestinations,
     required this.waterCoast,
+    required this.coastMasks,
     required this.signTiles,
     required this.plateTriggers,
     required this.weather,
@@ -32,6 +33,9 @@ class MapRenderCache {
 
   /// `true` quando a água encosta em terra firme (usa a arte de costa).
   final List<bool> waterCoast;
+
+  /// Máscara de 8 vizinhos de terra para cada tile de água (0..255).
+  final List<int> coastMasks;
 
   /// Posições `(x, y)` de placas/sinais desenhados no mapa.
   final List<(int, int)> signTiles;
@@ -71,20 +75,33 @@ class MapRenderCache {
       },
       growable: false,
     );
-    final coast = List<bool>.generate(
+    const neighbors = [
+      (0, -1),
+      (1, -1),
+      (1, 0),
+      (1, 1),
+      (0, 1),
+      (-1, 1),
+      (-1, 0),
+      (-1, -1),
+    ];
+    final masks = List<int>.generate(
       map.width * map.height,
       (i) {
         final x = i % map.width;
         final y = i ~/ map.width;
-        if (map.tileAt(x, y) != 3) return false;
-        for (final (dx, dy) in const [(-1, 0), (1, 0), (0, -1), (0, 1)]) {
+        if (map.tileAt(x, y) != 3) return 0;
+        var mask = 0;
+        for (var bit = 0; bit < neighbors.length; bit++) {
+          final (dx, dy) = neighbors[bit];
           final t = map.tileAt(x + dx, y + dy);
-          if (t >= 0 && t != 3) return true;
+          if (t >= 0 && t != 3) mask |= 1 << bit;
         }
-        return false;
+        return mask;
       },
       growable: false,
     );
+    final coast = [for (final m in masks) m != 0];
 
     final signs = <(int, int)>[];
     for (final key in {...map.signs.keys, ...map.signScripts.keys}) {
@@ -100,6 +117,7 @@ class MapRenderCache {
       tileSources: sources,
       tileDestinations: destinations,
       waterCoast: coast,
+      coastMasks: masks,
       signTiles: signs,
       plateTriggers: [
         for (final t in map.triggers)
@@ -122,6 +140,12 @@ class MapRenderCache {
     return index < tileDestinations.length
         ? tileDestinations[index]
         : _fallback;
+  }
+
+  int coastMask(int x, int y) {
+    if (x < 0 || y < 0 || x >= width) return 0;
+    final index = y * width + x;
+    return index >= 0 && index < coastMasks.length ? coastMasks[index] : 0;
   }
 
   bool isCoast(int x, int y) {

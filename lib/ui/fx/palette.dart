@@ -13,10 +13,11 @@ enum PaletteMode { gb, gbc }
 /// Os quatro tons canônicos usados pelo modo GB (do mais claro ao mais escuro).
 class GbTones {
   GbTones._();
-  static const lightest = Color(0xFFE8F8D0);
-  static const light = Color(0xFFA8D080);
-  static const dark = Color(0xFF487040);
-  static const darkest = Color(0xFF102810);
+  // Fonte única: espelha tools/palette.py (tons DMG 0..3).
+  static const lightest = Color(0xFF9BBC0F);
+  static const light = Color(0xFF8BAC0F);
+  static const dark = Color(0xFF306230);
+  static const darkest = Color(0xFF0F380F);
 
   static const list = <Color>[lightest, light, dark, darkest];
 }

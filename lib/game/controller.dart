@@ -253,6 +253,20 @@ class GameController extends ChangeNotifier implements ScriptHost {
     notifyListeners();
   }
 
+  bool get dayNightEnabled => dayNightOptionEnabled(state.options);
+
+  bool get dynamicWeatherEnabled => weatherOptionEnabled(state.options);
+
+  void toggleDayNight() {
+    state.options['dayNight'] = !dayNightEnabled;
+    notifyListeners();
+  }
+
+  void toggleWeather() {
+    state.options['weather'] = !dynamicWeatherEnabled;
+    notifyListeners();
+  }
+
   void cycleColorMode([int delta = 1]) {
     state.options['colorMode'] = nextColorMode(colorMode, delta);
     notifyListeners();
@@ -1637,11 +1651,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
       state: state,
       rareWild: rareWild,
       battleBg: m.battleBg,
-      battleWeather: weatherForMap(
-        m.id,
-        battleBg: m.battleBg,
-        properties: m.properties,
-      ).name,
+      battleWeather: _battleWeatherKey(),
       battleDayPhase: _battleDayPhaseKey(),
       ruleset: gen1Ruleset,
       rng: _rng,
@@ -1795,7 +1805,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   String _battleWeatherKey() {
-    if (!Maps.isLoaded) return 'none';
+    if (!dynamicWeatherEnabled || !Maps.isLoaded) return 'none';
     final m = Maps.all[state.mapId];
     if (m == null) return 'none';
     return weatherForMap(
@@ -1805,7 +1815,9 @@ class GameController extends ChangeNotifier implements ScriptHost {
     ).name;
   }
 
-  String _battleDayPhaseKey() => dayPhaseForSeconds(state.playTimeSeconds).name;
+  String _battleDayPhaseKey() => dayNightEnabled
+      ? dayPhaseForSeconds(state.playTimeSeconds).name
+      : DayPhase.day.name;
 
   void _registerTrainerSeen(TrainerDef trainer) {
     for (final mon in trainer.team) {

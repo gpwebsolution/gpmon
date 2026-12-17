@@ -25,9 +25,7 @@ TILE = 16
 COLUMNS = 64
 DEFAULT = "OVERWORLD"
 
-from build_maps_from_pokered import DMG, PALETTES, palette_for  # noqa: E402
-
-DEFAULT = "OVERWORLD"
+from palette import DMG, PALETTES, palette_for  # noqa: E402
 
 
 def tile_usage() -> dict[int, str]:

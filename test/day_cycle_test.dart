@@ -50,6 +50,19 @@ void main() {
     expect(dayAccent(DayPhase.night), isNot(dayAccent(DayPhase.day)));
   });
 
+  test('efeitos ambientais começam desligados e podem ser ativados', () {
+    final ctrl = GameController();
+    expect(ctrl.dayNightEnabled, isFalse);
+    expect(ctrl.dynamicWeatherEnabled, isFalse);
+    ctrl.toggleDayNight();
+    ctrl.toggleWeather();
+    expect(ctrl.dayNightEnabled, isTrue);
+    expect(ctrl.dynamicWeatherEnabled, isTrue);
+    expect(ctrl.state.options['dayNight'], isTrue);
+    expect(ctrl.state.options['weather'], isTrue);
+    ctrl.dispose();
+  });
+
   test('controller acumula playTimeSeconds a partir de dt', () {
     final ctrl = GameController();
     final before = ctrl.state.playTimeSeconds;

@@ -141,3 +141,10 @@ String nextLanguage(String? raw, int delta) {
   final next = (current + delta) % languageValues.length;
   return languageValues[(next + languageValues.length) % languageValues.length];
 }
+
+/// Efeitos ambientais (dia/noite e clima) são opcionais e começam desligados.
+bool dayNightOptionEnabled(Map<String, dynamic> options) =>
+    options['dayNight'] == true;
+
+bool weatherOptionEnabled(Map<String, dynamic> options) =>
+    options['weather'] == true;

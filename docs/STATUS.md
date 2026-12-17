@@ -4,7 +4,7 @@ Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
-`red-replica`. O checkout atual é `red-replica@f59e589`.
+`red-replica`. O checkout atual segue em `red-replica`.
 **Versão:** 2.0.0+1 · **Fase atual:** Fase 2 — núcleo Gen 1 (em andamento)
 **PARADO EM:** **F51 concluída** e **campanha F48/F49 em andamento** — a
 **Zona do Safari** está completa (portão com cobrança de ¥500, 30 esferas e
@@ -143,14 +143,30 @@ continuam verdes via `Data.load()`
   manual): `item_hm01/03/04` e os pares de TMs do mesmo tipo deixam de ser
   bytes idênticos; golden de `cave1_deep` regenerado.
 
+### Fase 2 — paleta única, ambiente opcional e água 8-direções (2026-12-17)
+
+- Paleta Python centralizada em `tools/palette.py` (`DMG`, `PALETTES`,
+  `PALETTE_GROUPS`, `palette_for`); `build_maps_from_pokered.py`,
+  `colorize_gen1_tileset.py` e `import_assets.py` importam a mesma fonte.
+  `GbTones` em `lib/ui/fx/palette.dart` espelha os tons DMG canônicos.
+- Ciclo dia/noite (`dayNight`) e clima (`weather`) agora começam **desligados**
+  no estado novo/save; a seção ACESSO das opções permite ativar ambos. Mundo,
+  encontros e batalha só aplicam tinta/clima e bônus quando a opção está ativa.
+- Água ganhou máscara de costa de **8 direções** (N/NE/E/SE/S/SW/W/NW):
+  `tools/generate_battle_fx.py` gera `assets/images/tilesets/water_coast.png`
+  (256 tiles) e `MapRenderCache` pré-computa a máscara por tile; o runtime
+  desenha a animação de água + borda de areia/espuma correta.
+- Goldens de mapa regenerados (18 mapas afetados por clima desligado/costas) e
+  novos testes para opções ambientais e máscara 8-direções.
+
 ## Última verificação
 
 | Comando | Resultado |
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **975 verdes** |
-| `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
+| `flutter test --concurrency=1` | **990 verdes** |
+| `python3 tools/check_assets.py` | 0 erros, 42 avisos (arte legada) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
 ## Fase 2 — o que já existe (`lib/core/`, Dart puro)
