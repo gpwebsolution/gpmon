@@ -63,8 +63,10 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
   bancas, COIN CASE, níveis do Red), e os **guardas de Saffron** liberam os
   quatro portões após receberem uma bebida; as máquinas do Terraço de Celadon
   vendem as bebidas e a menina troca cada uma por TM13/TM48/TM49. Os **ajudantes do Prof. Carvalho** entregam HM05 com 10 espécies, LOCALIZADOR
-  com 30 e PARTILHA EXP. com 50, em `test/oaks_aide_test.dart`. Faltam demais
-  eventos de história e chamadas customizadas.
+  com 30 e PARTILHA EXP. com 50, em `test/oaks_aide_test.dart`. Os **portões da
+  Ciclovia** (bicicleta), da **Rota 22** (Insígnia Rocha) e da **Rota 23** (7
+  insígnias) bloqueiam a passagem, em `test/route_gates_test.dart`. Faltam
+  demais eventos de história e chamadas customizadas.
   **P2-T2c:** o app já sobe na Gen 1 (`main.dart`),
   começa em `reds_house_2f` e o Oak entrega o inicial; falta aposentar a v1
   (testes e dados legados) e regenerar a arte de itens.

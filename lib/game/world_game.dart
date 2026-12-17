@@ -428,6 +428,12 @@ class _WorldView extends Component {
 }
 
 class RpgGame extends FlameGame {
+  static const Map<String, Set<String>> _bicycleGateBlocks = {
+    'route_16_gate_1f': {'4,7', '4,8', '4,9', '4,10'},
+    'route_18_gate_1f': {'4,3', '4,4', '4,5', '4,6'},
+  };
+  static const Set<String> _route22GateCells = {'4,2', '5,2'};
+
   static const Map<String, Set<String>> _saffronGateBlocks = {
     'route_5_gate': {'3,3', '4,3'},
     'route_6_gate': {'3,2', '4,2'},
@@ -963,6 +969,56 @@ class RpgGame extends FlameGame {
     return true;
   }
 
+  void _revertPlayer() {
+    _player
+      ..x = _prevX
+      ..y = _prevY
+      ..toX = _prevX
+      ..toY = _prevY
+      ..dir = _player.dir.opposite;
+  }
+
+  /// Portões da Ciclovia (bicicleta), Rota 22 (Rocha) e Rota 23 (insígnias).
+  bool _blockRouteGates() {
+    final cell = '${_player.x},${_player.y}';
+    final bikeCells = _bicycleGateBlocks[map.id];
+    if (bikeCells != null &&
+        bikeCells.contains(cell) &&
+        !FieldMoves.hasBicycle(ctrl.state)) {
+      _revertPlayer();
+      AudioService.instance.sfx('sfx_menu_error');
+      ctrl.showDialog(map.id == 'route_16_gate_1f'
+          ? ['Espere um pouco!', 'Não são permitidos\npedestres na\nCICLOVIA!']
+          : [
+              'Com licença!',
+              'Você precisa de uma\nBICICLETA para a\nCICLOVIA!'
+            ]);
+      return true;
+    }
+
+    if (map.id == 'route_22_gate' &&
+        _route22GateCells.contains(cell) &&
+        !ctrl.state.hasBadge(0)) {
+      _revertPlayer();
+      ctrl.route22GateCheck();
+      return true;
+    }
+
+    if (map.id == 'route_23') {
+      final badge = route23BadgeRows[_player.y];
+      if (badge != null && (_player.y != 35 || _player.x < 14)) {
+        final flag = route23PassedBadgeFlags[badge]!;
+        if (!ctrl.state.flags.contains(flag)) {
+          final ok = ctrl.state.hasBadge(badge);
+          if (!ok) _revertPlayer();
+          ctrl.route23CheckBadge(badge);
+          if (!ok) return true;
+        }
+      }
+    }
+    return false;
+  }
+
   void _arrived() {
     ctrl.state.tickRepel();
     if (ctrl.tickSafariStep()) return;
@@ -997,6 +1053,7 @@ class RpgGame extends FlameGame {
     }
 
     if (_blockSaffronGate()) return;
+    if (_blockRouteGates()) return;
 
     final trigger = map.triggerAt(_player.x, _player.y);
     if (trigger != null &&

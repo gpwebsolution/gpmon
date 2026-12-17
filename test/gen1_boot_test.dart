@@ -738,6 +738,106 @@ void main() {
     expect(ctrl.state.y, 4);
   });
 
+  testWidgets('portão da Rota 22 bloqueia sem a Insígnia Rocha',
+      (tester) async {
+    final ctrl = GameController()..newGame();
+    addTearDown(ctrl.dispose);
+    ctrl.state
+      ..mapId = 'route_22_gate'
+      ..x = 4
+      ..y = 1
+      ..dir = Dir.down.index
+      ..flags.add('intro');
+    final game = await _bootAndPaint(tester, ctrl);
+    game.overlays.addEntry('dialog', (_, __) => const SizedBox.shrink());
+
+    Future<void> stepDown() async {
+      ctrl.input.down(Btn.down);
+      game.update(0.016);
+      ctrl.input.up(Btn.down);
+      for (var i = 0; i < 40; i++) {
+        game.update(0.016);
+      }
+      game.syncState();
+    }
+
+    await stepDown();
+    expect(ctrl.state.y, 1);
+    expect(ctrl.dialog!.pages.join('\n'), contains('ROCHA'));
+    ctrl.closeDialog(0);
+
+    ctrl.state.setBadge(0);
+    await stepDown();
+    expect(ctrl.state.y, 2);
+  });
+
+  testWidgets('Rota 23 bloqueia sem a insígnia e marca a faixa ao passar',
+      (tester) async {
+    final ctrl = GameController()..newGame();
+    addTearDown(ctrl.dispose);
+    ctrl.state
+      ..mapId = 'route_23'
+      ..x = 7
+      ..y = 137
+      ..dir = Dir.up.index
+      ..flags.add('intro');
+    final game = await _bootAndPaint(tester, ctrl);
+    game.overlays.addEntry('dialog', (_, __) => const SizedBox.shrink());
+
+    Future<void> stepUp() async {
+      ctrl.input.down(Btn.up);
+      game.update(0.016);
+      ctrl.input.up(Btn.up);
+      for (var i = 0; i < 40; i++) {
+        game.update(0.016);
+      }
+      game.syncState();
+    }
+
+    await stepUp();
+    expect(ctrl.state.y, 137);
+    expect(ctrl.dialog!.pages.join('\n'), contains('ONDA'));
+    ctrl.closeDialog(0);
+
+    ctrl.state.setBadge(1);
+    await stepUp();
+    expect(ctrl.state.y, 136);
+    expect(ctrl.state.flags, contains('event_passed_cascadebadge_check'));
+    ctrl.closeDialog(0);
+  });
+
+  testWidgets('portão da Rota 16 bloqueia sem bicicleta', (tester) async {
+    final ctrl = GameController()..newGame();
+    addTearDown(ctrl.dispose);
+    ctrl.state
+      ..mapId = 'route_16_gate_1f'
+      ..x = 3
+      ..y = 8
+      ..dir = Dir.right.index
+      ..flags.add('intro');
+    final game = await _bootAndPaint(tester, ctrl);
+    game.overlays.addEntry('dialog', (_, __) => const SizedBox.shrink());
+
+    Future<void> stepRight() async {
+      ctrl.input.down(Btn.right);
+      game.update(0.016);
+      ctrl.input.up(Btn.right);
+      for (var i = 0; i < 40; i++) {
+        game.update(0.016);
+      }
+      game.syncState();
+    }
+
+    await stepRight();
+    expect(ctrl.state.x, 3);
+    expect(ctrl.dialog!.pages.join('\n'), contains('CICLOVIA'));
+    ctrl.closeDialog(0);
+
+    ctrl.state.addItem('bicycle', 1);
+    await stepRight();
+    expect(ctrl.state.x, 4);
+  });
+
   testWidgets('mapas com encontros estáticos desenham sem quebrar',
       (tester) async {
     for (final id in ['power_plant', 'cerulean_cave_b1f']) {

@@ -7,7 +7,7 @@ Este documento marca, fase a fase (F40–F52), o que **já está feito**, o que
 está **parcial** e o que **falta**, para retomar o trabalho sem reler o prompt
 inteiro. O estado detalhado do dia continua em [`STATUS.md`](STATUS.md).
 
-**Branch:** `red-replica` · **Versão:** `2.0.0+1` · **Testes:** 982 verdes
+**Branch:** `red-replica` · **Versão:** `2.0.0+1` · **Testes:** 989 verdes
 (`dart format .` limpo, `flutter analyze` 0 issues).
 
 ---
@@ -24,7 +24,7 @@ inteiro. O estado detalhado do dia continua em [`STATUS.md`](STATUS.md).
 | F45 | Itens, TMs/HMs, lojas | **Feito** | Itens/medicina/bolas data-driven; `link_cable` novo; 83 itens + 55 máquinas + 16 lojas validados. TMs/HMs checam `tmhm` da espécie; varas do Red pescam na tabela de água; golpes de campo exigem a insígnia do Red; Fly voa de mapa externo para cidades visitadas (flags `visited:<mapa>` + menu VOAR). |
 | F46 | Treinadores e encontros selvagens | **Parcial** | 334 treinadores de mapa ligados a classe/party/evento; encontros Gen 1. **Retratos nativos de treinador prontos (P-04)**; falta revisar falas/eventos especiais. |
 | F47 | Interface de batalha e GPDex fiéis | **Parcial** | Layout 56/64 e goldens regenerados; **tela de VS por classe** (rival/líder/Elite/Campeão); **HUD Red** (nível com sprite `:L`, rótulo `HP:`, barra flexível, HP/EXP do jogador); menu `LUTAR/PKMN/MOCHILA/FUGIR`; textos de batalha centralizados em `strings_pt.json`/`strings_en.json`; **GPDex** em ordem nacional, ícones 16×16 e ficha sem corte; **telas auxiliares** (time/resumo com status, OT/ID e especial; PC e enfermeira fiéis); **transições de batalha** com os 8 estilos do Red. Falta alinhamento fino das animações de golpe/captura. |
-| F48/F49 | Mundo: Kanto do Red | **Em andamento** | 222 mapas em `assets/maps/gen1/`, conexões contínuas (D16), campo (Corte/Força/Surf/Flash/barrancos/spinners), 38 scripts Gen 1. **Pacote do Carvalho → Pokédex**, **Vale-Bicicleta → Bicycle**, **Snorlax + Poké Flute**, **Eevee da Mansão**, **fósseis do Monte Lua**, **revival em Cinnabar**, **Dojô de Luta**, **Lapras da Silph Co**, **Magikarp do Monte Lua**, **Card Key nas 20 portas do Silph Co.**, **Lift Key no elevador Rocket**, **elevador da Silph Co.** e **Secret Key no Ginásio de Cinnabar**, **Zona do Safari** (portão, menu de batalha, isca/pedra, captura, passos e game over), as **9 trocas dentro do jogo** (trades.json com SIM/NÃO, nível preservado, apelido e flag) e os **prêmios do Cassino** (prizes.json, 3 bancas com COIN CASE, moedas e níveis do Red) os **guardas de Saffron** (4 portões bloqueados até receberem Fresh Water/Soda Pop/Lemonade), as **máquinas de bebidas do Terraço de Celadon** e a **troca de bebidas por TM13/TM48/TM49** com a menina implementadas, os **ajudantes do Prof. Carvalho** (HM05 com 10 espécies, LOCALIZADOR com 30 e PARTILHA EXP. com 50, flags únicas e SIM/NÃO); itens de chão têm flag única. Campanha ponta a ponta e aposentadoria da v1 ainda em curso. |
+| F48/F49 | Mundo: Kanto do Red | **Em andamento** | 222 mapas em `assets/maps/gen1/`, conexões contínuas (D16), campo (Corte/Força/Surf/Flash/barrancos/spinners), 38 scripts Gen 1. **Pacote do Carvalho → Pokédex**, **Vale-Bicicleta → Bicycle**, **Snorlax + Poké Flute**, **Eevee da Mansão**, **fósseis do Monte Lua**, **revival em Cinnabar**, **Dojô de Luta**, **Lapras da Silph Co**, **Magikarp do Monte Lua**, **Card Key nas 20 portas do Silph Co.**, **Lift Key no elevador Rocket**, **elevador da Silph Co.** e **Secret Key no Ginásio de Cinnabar**, **Zona do Safari** (portão, menu de batalha, isca/pedra, captura, passos e game over), as **9 trocas dentro do jogo** (trades.json com SIM/NÃO, nível preservado, apelido e flag) e os **prêmios do Cassino** (prizes.json, 3 bancas com COIN CASE, moedas e níveis do Red) os **guardas de Saffron** (4 portões bloqueados até receberem Fresh Water/Soda Pop/Lemonade), as **máquinas de bebidas do Terraço de Celadon** e a **troca de bebidas por TM13/TM48/TM49** com a menina implementadas, os **ajudantes do Prof. Carvalho** (HM05 com 10 espécies, LOCALIZADOR com 30 e PARTILHA EXP. com 50, flags únicas e SIM/NÃO), os **portões da Ciclovia** (Rota 16/18 exigem bicicleta), da **Rota 22** (Insígnia Rocha) e da **Rota 23** (7 faixas com as insígnias Onda→Liga); itens de chão têm flag única. Campanha ponta a ponta e aposentadoria da v1 ainda em curso. |
 | F50 | Áudio (gritos/efeitos/músicas) | **Parcial** | **151 gritos (F50-T1) + 46 músicas fiéis (F50-T2/T4/T5) + 94 SFX fiéis (F50-T3/T6)** e jingles de evento fiéis via `tools/gb_sound.py`, `tools/gb_music.py`, `tools/gb_sfx.py`, `tools/render_cries.py`, `tools/render_music.py` e `tools/render_sfx.py`; mapa → música exato de `songs.asm` (222 mapas); falta avaliar stems sincronizados (D14). |
 | F51 | Animações de golpe e captura | **Feito** | Motor `Timeline/FxLayer` existe; **165 animações de golpe fiéis ao Red** (`battle_anims.json` + tilesets `move_anim_0/1` gerados do pokered e compilador de `DrawFrameBlock`), com fallback por tipo/subfamílias de status e SFX correto desde o frame 0; **efeitos especiais de mon** (slide/hide/show/blink, investida, squish, minimizar, quicar, transformar, substituir, tremor de HUD) com alvo correto e animação contínua; **partículas de tela** (gotas de Surf/Mist/Toxic, pétalas de Petal Dance, folhas de Razor Leaf, bolas espirais e pilares ascendentes) nos tilesets do Red; **captura fiel** com as animações auxiliares; **distorção por scanline** de `SE_WAVY_SCREEN` (Psychic/Psywave/Night Shade) com a tabela do Red por 255 quadros. Contratos `test/gen1_move_anims_test.dart` e `test/gen1_battle_anims_test.dart`. |
 | F52 | Docs, QA final e release | **Pendente** | Versão ainda `2.0.0+1` (alvo `2.0.0+3`); QA em aparelho e release por ABI a fazer. |
@@ -43,6 +43,23 @@ inteiro. O estado detalhado do dia continua em [`STATUS.md`](STATUS.md).
   implementado em `world_game.dart`).
 
 ---
+
+## Entregue nesta sessão (F48/F49 — portões da Ciclovia, Rota 22 e Rota 23)
+
+- **Portões da Ciclovia** (`Route16Gate1F`/`Route18Gate1F`): as faixas
+  verticais (`4,7..10` e `4,3..6`) bloqueiam sem a **BICICLETA** na mochila e
+  mostram o aviso do guarda; os guardas também respondem no diálogo direto
+  (`No pedestrians`/`You need a BICYCLE` ou a explicação da ciclovia).
+- **Portão da Rota 22**: as casas `(4,2)`/`(5,2)` exigem a **Insígnia Rocha**
+  (Boulder Badge); sem ela o guarda manda o jogador de volta e explica as
+  regras, com ela libera a passagem para a Rota 23.
+- **Rota 23**: as 7 faixas (`y=35,56,85,96,105,119,136`) exigem, de sul para
+  norte, as insígnias **Onda, Brasa, Folha, Faísca, Vento, Gelo e Liga**; os
+  guardas e nadadores fazem a mesma checagem ao conversar, marcam as flags
+  `event_passed_*badge_check` e a faixa `y=35,x>=14` fica livre como no Red.
+- **Testes:** 4 em `test/route_gates_test.dart` e 3 de mundo em
+  `test/gen1_boot_test.dart` (Rota 22, Rota 23 e Ciclovia). Suíte em
+  **989 verdes**.
 
 ## Entregue nesta sessão (F48/F49 — ajudantes do Carvalho)
 

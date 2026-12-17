@@ -41,6 +41,45 @@ class DialogRequest {
       {this.choices = const [], this.iconAsset, this.onChoice, this.onDone});
 }
 
+/// Faixas de latitude da Rota 23 e a insígnia exigida pelo guarda (índice
+/// do bitmask; 1 = Onda ... 7 = Liga). A linha 35 libera o lado direito.
+const Map<int, int> route23BadgeRows = {
+  35: 7,
+  56: 6,
+  85: 5,
+  96: 4,
+  105: 3,
+  119: 2,
+  136: 1,
+};
+
+/// Flags de "já mostrou a insígnia" usadas pelos guardas da Rota 23.
+const Map<int, String> route23PassedBadgeFlags = {
+  1: 'event_passed_cascadebadge_check',
+  2: 'event_passed_thunderbadge_check',
+  3: 'event_passed_rainbowbadge_check',
+  4: 'event_passed_soulbadge_check',
+  5: 'event_passed_marshbadge_check',
+  6: 'event_passed_volcanobadge_check',
+  7: 'event_passed_earthbadge_check',
+};
+
+const Map<String, int> _route23GuardBadges = {
+  'TEXT_ROUTE23_GUARD1': 7,
+  'TEXT_ROUTE23_GUARD2': 6,
+  'TEXT_ROUTE23_SWIMMER1': 5,
+  'TEXT_ROUTE23_SWIMMER2': 4,
+  'TEXT_ROUTE23_GUARD3': 3,
+  'TEXT_ROUTE23_GUARD4': 2,
+  'TEXT_ROUTE23_GUARD5': 1,
+};
+
+const Set<String> _routeGateGuardTextIds = {
+  'TEXT_ROUTE16GATE1F_GUARD',
+  'TEXT_ROUTE18GATE1F_GUARD',
+  'TEXT_ROUTE22GATE_GUARD',
+};
+
 class GameController extends ChangeNotifier implements ScriptHost {
   GameController({PlatformInfo? platform})
       : platform = platform ?? const IoPlatformInfo() {
@@ -1206,6 +1245,79 @@ class GameController extends ChangeNotifier implements ScriptHost {
     );
   }
 
+  /// Guardas dos portões da Ciclovia e da Rota 22.
+  void _interactRouteGateGuard(String textId) {
+    switch (textId) {
+      case 'TEXT_ROUTE16GATE1F_GUARD':
+        if (FieldMoves.hasBicycle(state)) {
+          showDialog([
+            'A CICLOVIA é uma\ndescida à beira-mar.\nÉ um ótimo passeio.',
+          ]);
+        } else {
+          AudioService.instance.sfx('sfx_menu_error');
+          showDialog([
+            'Não são permitidos\npedestres na\nCICLOVIA!',
+          ]);
+        }
+      case 'TEXT_ROUTE18GATE1F_GUARD':
+        if (FieldMoves.hasBicycle(state)) {
+          showDialog([
+            'A CICLOVIA é toda\nsubida daqui.',
+          ]);
+        } else {
+          AudioService.instance.sfx('sfx_menu_error');
+          showDialog([
+            'Você precisa de uma\nBICICLETA para a\nCICLOVIA!',
+          ]);
+        }
+      case 'TEXT_ROUTE22GATE_GUARD':
+        route22GateCheck();
+    }
+  }
+
+  /// Portão da Rota 22: exige a Insígnia Rocha (Boulder Badge).
+  bool route22GateCheck() {
+    if (state.hasBadge(0)) {
+      showDialog([
+        'Ah! Essa é a\nINSÍGNIA ROCHA!',
+        'Pode passar!',
+      ]);
+      return true;
+    }
+    AudioService.instance.sfx('sfx_menu_error');
+    showDialog([
+      'Só treinadores\nrealmente hábeis\npodem passar.',
+      'Você ainda não tem\na INSÍGNIA ROCHA!',
+      'As regras são regras.\nNão posso deixar\nvocê passar.',
+    ]);
+    return false;
+  }
+
+  /// Guardas e nadadores da Rota 23: cada faixa exige uma insígnia em ordem.
+  bool route23CheckBadge(int badge) {
+    final name = badgeNames[badge].toUpperCase();
+    if (!state.hasBadge(badge)) {
+      AudioService.instance.sfx('sfx_menu_error');
+      showDialog([
+        'Você só pode passar\naqui se tiver a\nINSÍGNIA $name!',
+        'Você ainda não tem\na INSÍGNIA $name!',
+        'Precisa dela para\nchegar à LIGA\nPOKéMON!',
+      ]);
+      return false;
+    }
+    state.flags.add(route23PassedBadgeFlags[badge]!);
+    showDialog([
+      'Você só pode passar\naqui se tiver a\nINSÍGNIA $name!',
+      'Ah! Essa é a\nINSÍGNIA $name!',
+      'Certo! Por favor,\npode passar!',
+    ]);
+    return true;
+  }
+
+  void _interactRoute23Guard(String textId) {
+    route23CheckBadge(_route23GuardBadges[textId]!);
+  }
+
   void interactNpc(NpcDef npc) {
     if (Data.isGen1 &&
         state.mapId == 'safari_zone_gate' &&
@@ -1230,6 +1342,14 @@ class GameController extends ChangeNotifier implements ScriptHost {
       }
       if (_oaksAideTextIds.contains(textId)) {
         _interactOaksAide(textId!);
+        return;
+      }
+      if (_routeGateGuardTextIds.contains(textId)) {
+        _interactRouteGateGuard(textId!);
+        return;
+      }
+      if (_route23GuardBadges.containsKey(textId)) {
+        _interactRoute23Guard(textId!);
         return;
       }
       final trade = Data.tradeForTextId(textId);

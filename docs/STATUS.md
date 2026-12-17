@@ -14,7 +14,7 @@ flag única, as **3 bancas de prêmios do Cassino** já trocam moedas por
 Pokémon (nível do Red) ou TMs exigindo a COIN CASE, e os **guardas de Saffron**
 bloqueiam os quatro portões até receberem uma bebida, as **máquinas de bebidas
 do Terraço de Celadon** vendem Fresh Water/Soda Pop/Lemonade e a menina troca
-cada bebida por TM13/TM48/TM49, os **ajudantes do Prof. Carvalho** entregam HM05 (10 espécies), LOCALIZADOR (30) e PARTILHA EXP. (50), além de a campanha cobrir: o
+cada bebida por TM13/TM48/TM49, os **ajudantes do Prof. Carvalho** entregam HM05 (10 espécies), LOCALIZADOR (30) e PARTILHA EXP. (50), os **portões da Ciclovia** exigem bicicleta, o da **Rota 22** exige a Insígnia Rocha e a **Rota 23** cobra as 7 insígnias, além de a campanha cobrir: o
 balcão de Viridian entrega o **Pacote do Carvalho** e só abre a loja depois
 que o Oak entrega a **Pokédex**; o presidente do Fã Clube entrega o
 **Vale-Bicicleta**, a loja de Cerulean troca pelo **Bicycle**, e o **Snorlax**
@@ -29,7 +29,7 @@ Co.** abrem com a **Card Key** (`cardKeyDoors` nos mapas, flag
 exige a **Lift Key** e leva a B1F/B2F/B4F, o **elevador da Silph Co.** leva
 aos 11 andares, e a **porta do Ginásio de Cinnabar** exige a **Secret Key**
 (`requiresItem` nos warps). Itens de chão Gen 1 agora têm flag única e não
-repetem a coleta (suíte **982 verdes**, `flutter analyze` 0 issues,
+repetem a coleta (suíte **989 verdes**, `flutter analyze` 0 issues,
 `dart format` limpo). Silph Scope/fantasma e insígnias já estão implementados.
 **Próximo passo:** fechar a campanha F48/F49 (eventos restantes e aposentadoria
 da v1) e seguir para a F52 (QA final e release).

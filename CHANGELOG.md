@@ -30,6 +30,12 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 
 ### Fase 2 — Núcleo Gen 1 (em andamento)
 
+- **F48/F49 — portões da Ciclovia, Rota 22 e Rota 23:** os portões das Rotas
+  16/18 bloqueiam a faixa central sem **BICICLETA**, o portão da Rota 22 exige a
+  **Insígnia Rocha** e a Rota 23 aplica as 7 faixas de insígnias (Onda→Liga)
+  tanto ao atravessar quanto ao conversar com guardas/nadadores, gravando as
+  flags `event_passed_*badge_check`. Testes em `test/route_gates_test.dart` (4)
+  e no mundo (`gen1_boot_test.dart`, 3); suíte em **989 verdes**.
 - **F48/F49 — ajudantes do Prof. Carvalho:** os três cientistas dos portões
   (`TEXT_ROUTE2GATE_OAKS_AIDE`, `TEXT_ROUTE11GATE2F_OAKS_AIDE`,
   `TEXT_ROUTE15GATE2F_OAKS_AIDE`) agora usam o fluxo `OaksAideScript`: oferecem
