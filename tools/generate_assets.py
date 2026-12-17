@@ -19,7 +19,7 @@ for _arg in sys.argv[1:]:
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, '..', 'assets', 'images')
-BRAND = os.path.join(BASE, '..', 'assets', 'brand')
+BRAND = os.path.join(BASE, '..', 'brand')
 FONT_BOLD = os.path.join(BASE, '..', 'assets', 'fonts', 'PixelifySans-Bold.ttf')
 os.makedirs(os.path.join(OUT, 'creatures'), exist_ok=True)
 os.makedirs(os.path.join(OUT, 'chars'), exist_ok=True)
@@ -3380,7 +3380,9 @@ TYPE_COLORS = {
 }
 
 
-def tm_card_icon(type_id, hm=False):
+def tm_card_icon(variant, hm=False):
+    type_id, _, number_raw = variant.partition('#')
+    number = int(number_raw) if number_raw.isdigit() else 0
     im = canvas(16, 16)
     b = Brush(im)
     frame = '#d8b040' if hm else '#7a8496'
@@ -3401,8 +3403,9 @@ def tm_card_icon(type_id, hm=False):
     else:
         b.rect(6, 2, 9, 3, OUTLINE)
         b.rect(6, 2, 9, 2, '#20242c')
-    for x in (4, 6, 8, 10):
-        b.rect(x, 13, x + 1, 14, '#c8c8c8')
+    for i, x in enumerate((4, 6, 8, 10)):
+        contact = '#f8f8f8' if (number >> i) & 1 else '#707880'
+        b.rect(x, 13, x + 1, 14, contact)
     return im
 
 
@@ -3668,10 +3671,10 @@ ITEM_ICONS = {
     'repel': ('spray', '#8040b0', None),
     'super_repel': ('spray', '#4060c0', None),
     'max_repel': ('spray', '#c04060', None),
-    'item_hm01': ('hm', '#508040', 'normal'),
-    'item_hm02': ('hm', '#3070e0', 'water'),
-    'item_hm03': ('hm', '#a06030', 'normal'),
-    'item_hm04': ('hm', '#e0c020', 'normal'),
+    'item_hm01': ('hm', '#508040', 'normal#1'),
+    'item_hm02': ('hm', '#3070e0', 'water#2'),
+    'item_hm03': ('hm', '#a06030', 'normal#3'),
+    'item_hm04': ('hm', '#e0c020', 'normal#4'),
     'bicycle': ('bicycle', '#c0c0c8', None),
     'rod': ('rod', '#b07040', None),
     'escape_rope': ('rope', '#d8b040', None),
@@ -3712,7 +3715,8 @@ TM_TYPES = {
     'item_tm19': 'rock', 'item_tm20': 'flying',
 }
 for item_id, type_id in TM_TYPES.items():
-    ITEM_ICONS[item_id] = ('tm', TYPE_COLORS[type_id], type_id)
+    number = int(item_id.removeprefix('item_tm'))
+    ITEM_ICONS[item_id] = ('tm', TYPE_COLORS[type_id], f'{type_id}#{number}')
 
 for item_id, (kind, color, variant) in ITEM_ICONS.items():
     item_icon(kind, color, variant).save(
@@ -4081,7 +4085,7 @@ def write_android_splash(logo):
 
 
 def write_store_assets(icon, logo):
-    store = os.path.join(BASE, '..', 'assets', 'store')
+    store = os.path.join(BASE, '..', 'store')
     os.makedirs(store, exist_ok=True)
     icon.resize((512, 512), Image.LANCZOS).save(os.path.join(store, 'icon_512.png'))
     im = canvas(1024, 500)
@@ -4121,7 +4125,6 @@ for theme in ('grass', 'water', 'cave', 'gym'):
         os.path.join(OUT, f'battle_bg_{theme}_tall.png'))
     battle_platform(theme).save(
         os.path.join(OUT, f'battle_platform_{theme}.png'))
-battle_bg('grass', height=144).save(os.path.join(OUT, 'battle_bg.png'))
 for theme in ('rival', 'leader', 'elite', 'champion', 'default'):
     vs_background(theme).save(os.path.join(OUT, f'vs_bg_{theme}.png'))
 title_bg().save(os.path.join(OUT, 'title_bg.png'))

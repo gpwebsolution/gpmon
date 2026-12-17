@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(BASE, '..'))
 GOLDENS = os.path.join(ROOT, 'test', 'goldens')
-OUT = os.path.join(ROOT, 'assets', 'store', 'screenshots')
+OUT = os.path.join(ROOT, 'store', 'screenshots')
 T = (0, 0, 0, 0)
 
 

@@ -24,9 +24,9 @@ com tela lógica fixa de **160×144**, texto em **pt-BR**, alvo principal
 
 ## Identidade e marca
 
-- Marca **GPMON** fornecida pelo autor em `assets/brand/gpmon.png`
+- Marca **GPMON** fornecida pelo autor em `brand/gpmon.png`
   (1536×1024). A logo do jogo é `assets/images/logo.png` (1024×683) e o ícone
-  `assets/brand/icon.png`. Derivados só via `tools/generate_brand.py`
+  `brand/icon.png`. Derivados só via `tools/generate_brand.py`
   (LANCZOS, alpha preservado), sempre a partir do original. **Proibido**
   reamostrar, recomprimir com perda ou rebaixar a logo.
 - A tela de espera usa uma **Pokébola** estilo Red, gerada por

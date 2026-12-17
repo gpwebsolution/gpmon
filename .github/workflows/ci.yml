@@ -20,6 +20,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 tools/check_assets.py
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test --coverage --concurrency=1

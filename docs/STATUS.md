@@ -1,8 +1,10 @@
 # STATUS — GPMON 2.0 (réplica do Red)
 
-Atualizado em 2026-12-16 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
+**Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
+`red-replica`. O checkout atual é `red-replica@f59e589`.
 **Versão:** 2.0.0+1 · **Fase atual:** Fase 2 — núcleo Gen 1 (em andamento)
 **PARADO EM:** **F51 concluída** e **campanha F48/F49 em andamento** — a
 **Zona do Safari** está completa (portão com cobrança de ¥500, 30 esferas e
@@ -125,6 +127,21 @@ PCs, **moedas e caça-níqueis**, bancos, interruptores da Mansão e o **quiz de
 Cinnabar** já respondem no mundo. Os testes legados de conteúdo v1
 continuam verdes via `Data.load()`
 (padrão v1) até a aposentadoria da v1.
+
+### Fase 1 — limpeza de assets e auditoria (2026-12-17)
+
+- `store/` e `brand/` saíram de `assets/` (não entravam no APK); ferramentas e
+  testes atualizados para os novos caminhos.
+- Removido `assets/images/battle_bg.png`, cópia MD5 exata de
+  `battle_bg_grass.png`; `generate_assets.py` não gera mais o duplicado e o
+  preload deixou de citá-lo.
+- `tools/check_assets.py` agora também falha para arquivo fora do `pubspec` e
+  para mídia duplicada fora da allowlist documentada (ícones Gen 1
+  compartilhados, retratos gêmeos do Red e criaturas v1 legadas), e roda no CI
+  antes de format/analyze/test.
+- Ícones de TM/HM ganharam contatos únicos via `tm_card_icon` (sem edição
+  manual): `item_hm01/03/04` e os pares de TMs do mesmo tipo deixam de ser
+  bytes idênticos; golden de `cave1_deep` regenerado.
 
 ## Última verificação
 

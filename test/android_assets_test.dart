@@ -13,8 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('ícones da Play Store têm os tamanhos exigidos', () {
-    expect(_pngSize('assets/store/icon_512.png'), (512, 512));
-    expect(_pngSize('assets/store/feature_1024x500.png'), (1024, 500));
+    expect(_pngSize('store/icon_512.png'), (512, 512));
+    expect(_pngSize('store/feature_1024x500.png'), (1024, 500));
   });
 
   test('splash Android existe em todas as densidades', () {

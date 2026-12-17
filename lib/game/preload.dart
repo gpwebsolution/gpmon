@@ -31,7 +31,6 @@ class GamePreloader {
   ///
   /// Sprites de criaturas, treinadores, mapas de Kanto e afins NÃO entram aqui.
   static const uiImages = <String>[
-    'battle_bg.png',
     'battle_bg_cave.png',
     'battle_bg_cave_tall.png',
     'battle_bg_grass.png',

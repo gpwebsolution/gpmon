@@ -58,7 +58,7 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
 
 ## Logo GPMON
 
-`assets/brand/gpmon.png` (1536×1024) é intocável. Derivados (ícone) só via
+`brand/gpmon.png` (1536×1024) é intocável. Derivados (ícone) só via
 `tools/generate_brand.py` (LANCZOS, alpha preservado), sempre do original.
 
 ## Splash (espera)

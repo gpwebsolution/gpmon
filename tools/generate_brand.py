@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Gera os assets de marca do GPMON a partir de assets/brand/gpmon.png.
+"""Gera os assets de marca do GPMON a partir de brand/gpmon.png.
 
-A logo oficial é a arte fornecida em `assets/brand/gpmon.png` (GPMON com letras
+A logo oficial é a arte fornecida em `brand/gpmon.png` (GPMON com letras
 amarelas, contorno azul, esfera vermelha/branca e energia azul). O script só
 redimensiona com LANCZOS, preserva a proporção e nunca apaga a fonte.
 
@@ -14,8 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(BASE, '..'))
 IMAGES = os.path.join(ROOT, 'assets', 'images')
-BRAND = os.path.join(ROOT, 'assets', 'brand')
-STORE = os.path.join(ROOT, 'assets', 'store')
+BRAND = os.path.join(ROOT, 'brand')
+STORE = os.path.join(ROOT, 'store')
 RES = os.path.join(ROOT, 'android', 'app', 'src', 'main', 'res')
 WINDOWS = os.path.join(ROOT, 'windows', 'runner', 'resources')
 SRC = os.path.join(BRAND, 'gpmon.png')
@@ -167,7 +167,7 @@ def main():
     save_splash(logo)
     save_store(icon, logo)
     save_windows(icon)
-    print('Marca GPMON gerada a partir de assets/brand/gpmon.png.')
+    print('Marca GPMON gerada a partir de brand/gpmon.png.')
 
 
 if __name__ == '__main__':

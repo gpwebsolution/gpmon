@@ -16,6 +16,7 @@ Dependência: Pillow (já usada pelos geradores em tools/).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -69,6 +70,17 @@ STRICT_4COLOR_DIRS = {"pokemon"}
 # Fase 3. Por enquanto gera AVISO em vez de erro (dívida rastreada em PENDENCIAS).
 PENDING_REART_DIRS = {"items", "fx"}
 
+# Repetição intencional (documentada em docs/STATUS.md):
+#  * ícones Gen 1 compartilham as 10 formas do Red (gfx/icons);
+#  * retratos 013/021 e 027/028 apontam para o mesmo bitmap no Red;
+#  * criaturas v1 são arte legada ainda necessária ao fallback Data.load().
+DUPLICATE_ALLOWED_PREFIXES = (
+    "assets/images/pokemon/icons/",
+    "assets/images/creatures/",
+    "assets/images/trainers/",
+)
+MEDIA_EXT = IMAGE_EXT | {".ogg", ".mp3", ".wav"}
+
 REF_RE = re.compile(r"assets/[A-Za-z0-9_./\-]+\.(?:png|webp|jpg|jpeg|ogg|mp3|wav|json|ttf|otf)")
 
 
@@ -99,7 +111,14 @@ def load_declared_assets() -> list[Path]:
             else:
                 # diretório vazio/de futuro: conta como ausência, mas não quebra
                 pass
-    return declared
+    for raw in PUBSPEC.read_text(encoding="utf-8").splitlines():
+        m = re.match(r'\s*-\s*asset:\s*(\S+)', raw)
+        if not m:
+            continue
+        p = ROOT / m.group(1).strip().strip("'\"")
+        if p.is_file():
+            declared.append(p)
+    return sorted(set(declared))
 
 
 def collect_refs() -> set[str]:
@@ -146,6 +165,40 @@ def check_unreferenced(declared: list[Path], refs: set[str]) -> list[str]:
             continue
         errors.append(f"asset de UI não referenciado: {rel}")
     return errors
+
+
+def check_undeclared(declared: list[Path]) -> list[str]:
+    """Todo arquivo em assets/ precisa estar coberto pelo pubspec."""
+    declared_set = {p.resolve() for p in declared}
+    errors: list[str] = []
+    for f in sorted((ROOT / "assets").rglob("*")):
+        if not f.is_file() or f.name.startswith(".") or f.suffix.lower() in {".md", ".txt"}:
+            continue
+        if f.resolve() not in declared_set:
+            errors.append(f"arquivo fora do pubspec: {f.relative_to(ROOT).as_posix()}")
+    return errors
+
+
+def check_duplicates(declared: list[Path]) -> tuple[list[str], list[str]]:
+    """Agrupa mídias por hash MD5 e aponta cópias não intencionais."""
+    groups: dict[str, list[Path]] = {}
+    for f in declared:
+        if f.suffix.lower() not in MEDIA_EXT:
+            continue
+        digest = hashlib.md5(f.read_bytes()).hexdigest()
+        groups.setdefault(digest, []).append(f)
+    errors: list[str] = []
+    warnings: list[str] = []
+    for files in groups.values():
+        if len(files) < 2:
+            continue
+        rels = [f.relative_to(ROOT).as_posix() for f in sorted(files)]
+        if all(any(r.startswith(prefix) for prefix in DUPLICATE_ALLOWED_PREFIXES)
+               for r in rels):
+            warnings.append("duplicado intencional: " + ", ".join(rels))
+        else:
+            errors.append("conteúdo duplicado: " + ", ".join(rels))
+    return errors, warnings
 
 
 def check_pixel_art(declared: list[Path]) -> tuple[list[str], list[str]]:
@@ -205,8 +258,12 @@ def main() -> int:
     errors: list[str] = []
     errors += check_broken_refs(refs)
     errors += check_unreferenced(declared, refs)
+    errors += check_undeclared(declared)
+    dup_errors, dup_warnings = check_duplicates(declared)
+    errors += dup_errors
     pixel_errors, warnings = check_pixel_art(declared)
     errors += pixel_errors
+    warnings = dup_warnings + warnings
 
     print(f"Assets declarados: {len(declared)} | referências analisadas: {len(refs)}")
     if warnings:
