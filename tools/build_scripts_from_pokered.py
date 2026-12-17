@@ -795,6 +795,1074 @@ def hooked_text_ids(pokered: Path) -> set[str]:
     return hooked
 
 
+CAMPAIGN_BINDINGS = {
+    "TEXT_BIKESHOP_CLERK": "gen1_bikeshopclerk",
+    "TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL":
+        "gen1_celadonmansion_roof_house_eevee_pokeballtext",
+    "TEXT_CINNABARLABFOSSILROOM_SCIENTIST1":
+        "gen1_cinnabarlabfossilroomscientist1text",
+    "TEXT_FIGHTINGDOJO_HITMONCHAN_POKE_BALL":
+        "gen1_fightingdojo_hitmonchan_pokeballtext",
+    "TEXT_FIGHTINGDOJO_HITMONLEE_POKE_BALL":
+        "gen1_fightingdojo_hitmonlee_pokeballtext",
+    "TEXT_MTMOONB2F_DOME_FOSSIL": "gen1_mtmoonb2f_dome_fossil",
+    "TEXT_MTMOONPOKECENTER_MAGIKARP_SALESMAN":
+        "gen1_mtmoonpokecenter_magikarpsalesmantext",
+    "TEXT_MTMOONB2F_HELIX_FOSSIL": "gen1_mtmoonb2f_helix_fossil",
+    "TEXT_POKEMONFANCLUB_CHAIRMAN": "gen1_pokemonfanclubchairmantext",
+    "TEXT_ROCKETHIDEOUTELEVATOR": "gen1_rockethideoutelevator",
+    "TEXT_SILPHCO7F_SILPH_WORKER_M1": "gen1_silphco7fsilphworker_m1text",
+    "TEXT_SILPHCOELEVATOR_ELEVATOR": "gen1_silphcoelevator",
+    "TEXT_VIRIDIANMART_CLERK": "gen1_viridianmartclerk",
+}
+
+
+def campaign_scripts() -> dict[str, dict]:
+    """Eventos de progressão que o tradutor conservador não cobre.
+
+    São rotinas com escolha dinâmica/loja ou texto próprio já localizado. O
+    foco inicial é o Pacote do Carvalho: o balcão de Viridian entrega o item
+    uma vez e só abre a loja depois que o professor registra a Pokédex.
+    """
+    return {
+        "gen1_viridianmartclerk": {
+            "id": "gen1_viridianmartclerk",
+            "commands": [
+                {
+                    "cmd": "ifItem",
+                    "item": "oaks_parcel",
+                    "count": 1,
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "ATENDENTE: O pacote do\n"
+                                "PROF. CARVALHO?\n"
+                                "Entregue-o logo!",
+                            ],
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "ifFlag",
+                            "flag": "event_got_pokedex",
+                            "then": [
+                                {
+                                    "cmd": "shop",
+                                    "id": "viridian_mart_clerk",
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "cmd": "ifFlag",
+                                    "flag": "event_got_oaks_parcel",
+                                    "then": [
+                                        {
+                                            "cmd": "text",
+                                            "text": [
+                                                "ATENDENTE: O PROF.\n"
+                                                "CARVALHO está\n"
+                                                "esperando por você!",
+                                            ],
+                                        }
+                                    ],
+                                    "else": [
+                                        {
+                                            "cmd": "text",
+                                            "text": [
+                                                "ATENDENTE: Oi! Você é o\n"
+                                                "ajudante do PROF.\n"
+                                                "CARVALHO?",
+                                                "Ele pediu para eu\n"
+                                                "entregar este pacote\n"
+                                                "a você.",
+                                            ],
+                                        },
+                                        {
+                                            "cmd": "giveItem",
+                                            "item": "oaks_parcel",
+                                            "count": 1,
+                                        },
+                                        {
+                                            "cmd": "setFlag",
+                                            "flag": "event_got_oaks_parcel",
+                                        },
+                                        {
+                                            "cmd": "text",
+                                            "text": [
+                                                "<PLAYER> recebeu o\n"
+                                                "PACOTE DO CARVALHO!",
+                                            ],
+                                        },
+                                    ],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+        },
+        "gen1_bikeshopclerk": {
+            "id": "gen1_bikeshopclerk",
+            "commands": [
+                {
+                    "cmd": "ifItem",
+                    "item": "bicycle",
+                    "count": 1,
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "É uma BICICLETA\nmuito boa! Você\n"
+                                "pode ir aonde\nquiser!",
+                            ],
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "ifItem",
+                            "item": "bike_voucher",
+                            "count": 1,
+                            "then": [
+                                {
+                                    "cmd": "takeItem",
+                                    "item": "bike_voucher",
+                                    "count": 1,
+                                },
+                                {
+                                    "cmd": "giveItem",
+                                    "item": "bicycle",
+                                    "count": 1,
+                                },
+                                {
+                                    "cmd": "setFlag",
+                                    "flag": "event_got_bicycle",
+                                },
+                                {
+                                    "cmd": "text",
+                                    "text": [
+                                        "Ah, um VALE-\nBICICLETA!\n"
+                                        "Perfeito! Troque por\numa BICICLETA!",
+                                        "<PLAYER> trocou o\n"
+                                        "VALE-BICICLETA pela\nBICICLETA!",
+                                    ],
+                                },
+                            ],
+                            "else": [
+                                {
+                                    "cmd": "text",
+                                    "text": [
+                                        "Bem-vindo à LOJA DE\nBICICLETAS!",
+                                        "Temos uma BICICLETA\nmaravilhosa por\n"
+                                        "apenas 1.000.000!",
+                                        "Ah, é mesmo...\n"
+                                        "Você não tem um\nVALE-BICICLETA?",
+                                    ],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+        },
+        "gen1_pokemonfanclubchairmantext": {
+            "id": "gen1_pokemonfanclubchairmantext",
+            "commands": [
+                {
+                    "cmd": "ifFlag",
+                    "flag": "event_got_bike_voucher",
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "O VALE-BICICLETA\n"
+                                "pode ser trocado\n"
+                                "na LOJA DE\nBICICLETAS de\n"
+                                "CERULEAN!",
+                            ],
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Olá! Eu sou o\n"
+                                "presidente do\nFã Clube Pokémon!",
+                                "Já capturei mais\nde 100 Pokémon!",
+                                "Fico bem animado\n"
+                                "quando o assunto\né Pokémon!",
+                                "Então... Você veio\n"
+                                "nos visitar e ouvir\num pouco sobre\n"
+                                "meus Pokémon?",
+                            ],
+                        },
+                        {
+                            "cmd": "giveItem",
+                            "item": "bike_voucher",
+                            "count": 1,
+                        },
+                        {
+                            "cmd": "setFlag",
+                            "flag": "event_got_bike_voucher",
+                        },
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Que tal um\n"
+                                "VALE-BICICLETA?\n"
+                                "Experimente na\nLOJA DE BICICLETAS!",
+                                "<PLAYER> recebeu o\nVALE-BICICLETA!",
+                            ],
+                        },
+                    ],
+                }
+            ],
+        },
+        "gen1_celadonmansion_roof_house_eevee_pokeballtext": {
+            "id": "gen1_celadonmansion_roof_house_eevee_pokeballtext",
+            "commands": [
+                {
+                    "cmd": "ifFlag",
+                    "flag": "event_got_eevee",
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Essa Poké Bola está\nvazia!",
+                            ],
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Essa Poké Bola parece\nter algo dentro...",
+                                "Uau! É um EEVEE!",
+                            ],
+                        },
+                        {
+                            "cmd": "giveCreature",
+                            "species": "eevee",
+                            "level": 25,
+                        },
+                        {
+                            "cmd": "setFlag",
+                            "flag": "event_got_eevee",
+                        },
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "EEVEE entrou para\na sua equipe!",
+                            ],
+                        },
+                    ],
+                }
+            ],
+        },
+        "gen1_mtmoonb2f_dome_fossil": {
+            "id": "gen1_mtmoonb2f_dome_fossil",
+            "commands": [
+                {
+                    "cmd": "ifFlag",
+                    "flag": "event_got_fossil",
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Você já escolheu\num fóssil!",
+                            ],
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Você quer o\nFÓSSIL CUPULAR?",
+                            ],
+                        },
+                        {
+                            "cmd": "choice",
+                            "options": [
+                                {
+                                    "label": "SIM",
+                                    "commands": [
+                                        {
+                                            "cmd": "giveItem",
+                                            "item": "dome_fossil",
+                                            "count": 1,
+                                        },
+                                        {
+                                            "cmd": "setFlag",
+                                            "flag": "event_got_fossil",
+                                        },
+                                        {
+                                            "cmd": "text",
+                                            "text": [
+                                                "<PLAYER> recebeu o\nFÓSSIL CUPULAR!",
+                                            ],
+                                        },
+                                    ],
+                                },
+                                {
+                                    "label": "NÃO",
+                                    "commands": [
+                                        {
+                                            "cmd": "text",
+                                            "text": [
+                                                "Tudo bem, ele\nvai ficar aqui!",
+                                            ],
+                                        }
+                                    ],
+                                },
+                            ],
+                        },
+                    ],
+                }
+            ],
+        },
+        "gen1_mtmoonb2f_helix_fossil": {
+            "id": "gen1_mtmoonb2f_helix_fossil",
+            "commands": [
+                {
+                    "cmd": "ifFlag",
+                    "flag": "event_got_fossil",
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Você já escolheu\num fóssil!",
+                            ],
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Você quer o\nFÓSSIL ESPIRAL?",
+                            ],
+                        },
+                        {
+                            "cmd": "choice",
+                            "options": [
+                                {
+                                    "label": "SIM",
+                                    "commands": [
+                                        {
+                                            "cmd": "giveItem",
+                                            "item": "helix_fossil",
+                                            "count": 1,
+                                        },
+                                        {
+                                            "cmd": "setFlag",
+                                            "flag": "event_got_fossil",
+                                        },
+                                        {
+                                            "cmd": "text",
+                                            "text": [
+                                                "<PLAYER> recebeu o\nFÓSSIL ESPIRAL!",
+                                            ],
+                                        },
+                                    ],
+                                },
+                                {
+                                    "label": "NÃO",
+                                    "commands": [
+                                        {
+                                            "cmd": "text",
+                                            "text": [
+                                                "Tudo bem, ele\nvai ficar aqui!",
+                                            ],
+                                        }
+                                    ],
+                                },
+                            ],
+                        },
+                    ],
+                }
+            ],
+        },
+        "gen1_cinnabarlabfossilroomscientist1text": {
+            "id": "gen1_cinnabarlabfossilroomscientist1text",
+            "commands": [
+                {
+                    "cmd": "ifFlag",
+                    "flag": "event_gave_helix_fossil",
+                    "then": [
+                        {
+                            "cmd": "giveCreature",
+                            "species": "omanyte",
+                            "level": 30,
+                        },
+                        {
+                            "cmd": "clearFlag",
+                            "flag": "event_gave_helix_fossil",
+                        },
+                        {
+                            "cmd": "setFlag",
+                            "flag": "event_got_omanyte",
+                        },
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "O FÓSSIL ESPIRAL\nvoltou à vida!",
+                                "OMANYTE nasceu!\nCuide bem dele!",
+                            ],
+                        },
+                    ],
+                    "else": [
+                        {
+                            "cmd": "ifFlag",
+                            "flag": "event_gave_dome_fossil",
+                            "then": [
+                                {
+                                    "cmd": "giveCreature",
+                                    "species": "kabuto",
+                                    "level": 30,
+                                },
+                                {
+                                    "cmd": "clearFlag",
+                                    "flag": "event_gave_dome_fossil",
+                                },
+                                {
+                                    "cmd": "setFlag",
+                                    "flag": "event_got_kabuto",
+                                },
+                                {
+                                    "cmd": "text",
+                                    "text": [
+                                        "O FÓSSIL CUPULAR\nvoltou à vida!",
+                                        "KABUTO nasceu!\nCuide bem dele!",
+                                    ],
+                                },
+                            ],
+                            "else": [
+                                {
+                                    "cmd": "ifFlag",
+                                    "flag": "event_gave_amber",
+                                    "then": [
+                                        {
+                                            "cmd": "giveCreature",
+                                            "species": "aerodactyl",
+                                            "level": 30,
+                                        },
+                                        {
+                                            "cmd": "clearFlag",
+                                            "flag": "event_gave_amber",
+                                        },
+                                        {
+                                            "cmd": "setFlag",
+                                            "flag": "event_got_aerodactyl",
+                                        },
+                                        {
+                                            "cmd": "text",
+                                            "text": [
+                                                "O ÂMBAR ANTIGO\n"
+                                                "voltou à vida!",
+                                                "AERODACTYL nasceu!\n"
+                                                "Cuide bem dele!",
+                                            ],
+                                        },
+                                    ],
+                                    "else": [
+                                        {
+                                            "cmd": "ifItem",
+                                            "item": "helix_fossil",
+                                            "count": 1,
+                                            "then": [
+                                                {
+                                                    "cmd": "takeItem",
+                                                    "item": "helix_fossil",
+                                                    "count": 1,
+                                                },
+                                                {
+                                                    "cmd": "setFlag",
+                                                    "flag": "event_gave_helix_fossil",
+                                                },
+                                                {
+                                                    "cmd": "text",
+                                                    "text": [
+                                                        "FÓSSIL ESPIRAL!\n"
+                                                        "Vou estudá-lo!",
+                                                        "Volte daqui a\n"
+                                                        "pouco para ver\n"
+                                                        "o resultado!",
+                                                    ],
+                                                },
+                                            ],
+                                            "else": [
+                                                {
+                                                    "cmd": "ifItem",
+                                                    "item": "dome_fossil",
+                                                    "count": 1,
+                                                    "then": [
+                                                        {
+                                                            "cmd": "takeItem",
+                                                            "item": "dome_fossil",
+                                                            "count": 1,
+                                                        },
+                                                        {
+                                                            "cmd": "setFlag",
+                                                            "flag": "event_gave_dome_fossil",
+                                                        },
+                                                        {
+                                                            "cmd": "text",
+                                                            "text": [
+                                                                "FÓSSIL CUPULAR!\n"
+                                                                "Vou estudá-lo!",
+                                                                "Volte daqui a\n"
+                                                                "pouco para ver\n"
+                                                                "o resultado!",
+                                                            ],
+                                                        },
+                                                    ],
+                                                    "else": [
+                                                        {
+                                                            "cmd": "ifItem",
+                                                            "item": "old_amber",
+                                                            "count": 1,
+                                                            "then": [
+                                                                {
+                                                                    "cmd": "takeItem",
+                                                                    "item": "old_amber",
+                                                                    "count": 1,
+                                                                },
+                                                                {
+                                                                    "cmd": "setFlag",
+                                                                    "flag": "event_gave_amber",
+                                                                },
+                                                                {
+                                                                    "cmd": "text",
+                                                                    "text": [
+                                                                        "ÂMBAR ANTIGO!\n"
+                                                                        "Vou estudá-lo!",
+                                                                        "Volte daqui a\n"
+                                                                        "pouco para ver\n"
+                                                                        "o resultado!",
+                                                                    ],
+                                                                },
+                                                            ],
+                                                            "else": [
+                                                                {
+                                                                    "cmd": "text",
+                                                                    "text": [
+                                                                        "Olá! Eu sou um\n"
+                                                                        "doutor muito\n"
+                                                                        "importante!",
+                                                                        "Aqui eu estudo\n"
+                                                                        "os raros fósseis\n"
+                                                                        "de Pokémon!",
+                                                                        "Ei! Você tem\n"
+                                                                        "algum fóssil\n"
+                                                                        "para mim?",
+                                                                    ],
+                                                                }
+                                                            ],
+                                                        }
+                                                    ],
+                                                }
+                                            ],
+                                        }
+                                    ],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+        },
+        "gen1_fightingdojo_hitmonchan_pokeballtext": {
+            "id": "gen1_fightingdojo_hitmonchan_pokeballtext",
+            "commands": [
+                {
+                    "cmd": "ifFlag",
+                    "flag": "event_got_hitmon",
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Você já escolheu\num Pokémon de luta!"
+                            ]
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "ifFlag",
+                            "flag": "beat:trainer_fighting_dojo_5_3",
+                            "then": [
+                                {
+                                    "cmd": "text",
+                                    "text": [
+                                        "Você quer o punho\nde pistão HITMONCHAN?"
+                                    ]
+                                },
+                                {
+                                    "cmd": "choice",
+                                    "options": [
+                                        {
+                                            "label": "SIM",
+                                            "commands": [
+                                                {
+                                                    "cmd": "giveCreature",
+                                                    "species": "hitmonchan",
+                                                    "level": 30
+                                                },
+                                                {
+                                                    "cmd": "setFlag",
+                                                    "flag": "event_got_hitmon"
+                                                },
+                                                {
+                                                    "cmd": "text",
+                                                    "text": [
+                                                        "<PLAYER> recebeu\nHITMONCHAN!"
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "NÃO",
+                                            "commands": [
+                                                {
+                                                    "cmd": "text",
+                                                    "text": [
+                                                        "Tudo bem,\nescolha quando\nquiser!"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "cmd": "text",
+                                    "text": [
+                                        "Você precisa derrotar\no MESTRE DE KARATÊ\nprimeiro!"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "gen1_fightingdojo_hitmonlee_pokeballtext": {
+            "id": "gen1_fightingdojo_hitmonlee_pokeballtext",
+            "commands": [
+                {
+                    "cmd": "ifFlag",
+                    "flag": "event_got_hitmon",
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Você já escolheu\num Pokémon de luta!"
+                            ]
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "ifFlag",
+                            "flag": "beat:trainer_fighting_dojo_5_3",
+                            "then": [
+                                {
+                                    "cmd": "text",
+                                    "text": [
+                                        "Você quer o grande\nchutador HITMONLEE?"
+                                    ]
+                                },
+                                {
+                                    "cmd": "choice",
+                                    "options": [
+                                        {
+                                            "label": "SIM",
+                                            "commands": [
+                                                {
+                                                    "cmd": "giveCreature",
+                                                    "species": "hitmonlee",
+                                                    "level": 30
+                                                },
+                                                {
+                                                    "cmd": "setFlag",
+                                                    "flag": "event_got_hitmon"
+                                                },
+                                                {
+                                                    "cmd": "text",
+                                                    "text": [
+                                                        "<PLAYER> recebeu\nHITMONLEE!"
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "NÃO",
+                                            "commands": [
+                                                {
+                                                    "cmd": "text",
+                                                    "text": [
+                                                        "Tudo bem,\nescolha quando\nquiser!"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "cmd": "text",
+                                    "text": [
+                                        "Você precisa derrotar\no MESTRE DE KARATÊ\nprimeiro!"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "gen1_silphco7fsilphworker_m1text": {
+            "id": "gen1_silphco7fsilphworker_m1text",
+            "commands": [
+                {
+                    "cmd": "ifFlag",
+                    "flag": "event_got_lapras",
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Obrigado por me\nsalvar da EQUIPE\nROCKET!",
+                                "Cuide bem do\nLAPRAS!"
+                            ]
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Ah! Oi! Você não é\nda EQUIPE ROCKET!",
+                                "Você veio para\nme salvar?",
+                                "Puxa, obrigado!",
+                                "Quero que você\nfique com este\nPokémon por me\nsalvar!"
+                            ]
+                        },
+                        {
+                            "cmd": "giveCreature",
+                            "species": "lapras",
+                            "level": 25
+                        },
+                        {
+                            "cmd": "setFlag",
+                            "flag": "event_got_lapras"
+                        },
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "<PLAYER> recebeu\nLAPRAS!"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "gen1_mtmoonpokecenter_magikarpsalesmantext": {
+            "id": "gen1_mtmoonpokecenter_magikarpsalesmantext",
+            "commands": [
+                {
+                    "cmd": "ifFlag",
+                    "flag": "event_bought_magikarp",
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Como vai o seu\nMAGIKARP?",
+                                "Ele é bem\nfraquinho, né?"
+                            ]
+                        }
+                    ],
+                    "else": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "HOMEM: Olá, você!\nEu tenho uma\noferta especial\nsó para você!",
+                                "Vou deixar você\nficar com esse\nincrível MAGIKARP\npor míseros ¥500!\nO que me diz?"
+                            ]
+                        },
+                        {
+                            "cmd": "choice",
+                            "options": [
+                                {
+                                    "label": "SIM",
+                                    "commands": [
+                                        {
+                                            "cmd": "ifMoney",
+                                            "amount": 500,
+                                            "then": [
+                                                {
+                                                    "cmd": "takeMoney",
+                                                    "amount": 500
+                                                },
+                                                {
+                                                    "cmd": "giveCreature",
+                                                    "species": "magikarp",
+                                                    "level": 5
+                                                },
+                                                {
+                                                    "cmd": "setFlag",
+                                                    "flag": "event_bought_magikarp"
+                                                },
+                                                {
+                                                    "cmd": "text",
+                                                    "text": [
+                                                        "<PLAYER> comprou\nMAGIKARP por ¥500!"
+                                                    ]
+                                                }
+                                            ],
+                                            "else": [
+                                                {
+                                                    "cmd": "text",
+                                                    "text": [
+                                                        "Você não tem\ndinheiro suficiente!"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "label": "NÃO",
+                                    "commands": [
+                                        {
+                                            "cmd": "text",
+                                            "text": [
+                                                "Tudo bem,\nfica para a\npróxima!"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "gen1_rockethideoutelevator": {
+            "id": "gen1_rockethideoutelevator",
+            "commands": [
+                {
+                    "cmd": "ifItem",
+                    "item": "lift_key",
+                    "count": 1,
+                    "then": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Para qual andar?",
+                            ],
+                        },
+                        {
+                            "cmd": "choice",
+                            "options": [
+                                {
+                                    "label": "B1F",
+                                    "commands": [
+                                        {
+                                            "cmd": "warp",
+                                            "map": "rocket_hideout_b1f",
+                                            "x": 25,
+                                            "y": 19,
+                                            "dir": "down",
+                                        }
+                                    ],
+                                },
+                                {
+                                    "label": "B2F",
+                                    "commands": [
+                                        {
+                                            "cmd": "warp",
+                                            "map": "rocket_hideout_b2f",
+                                            "x": 25,
+                                            "y": 19,
+                                            "dir": "down",
+                                        }
+                                    ],
+                                },
+                                {
+                                    "label": "B4F",
+                                    "commands": [
+                                        {
+                                            "cmd": "warp",
+                                            "map": "rocket_hideout_b4f",
+                                            "x": 25,
+                                            "y": 15,
+                                            "dir": "down",
+                                        }
+                                    ],
+                                },
+                            ],
+                        },
+                    ],
+                    "else": [
+                        {
+                            "cmd": "text",
+                            "text": [
+                                "Parece precisar de\num tipo de chave.",
+                            ],
+                        }
+                    ],
+                }
+            ],
+        },
+        "gen1_silphcoelevator": {
+            "id": "gen1_silphcoelevator",
+            "commands": [
+                {
+                    "cmd": "text",
+                    "text": [
+                        "Para qual andar?",
+                    ],
+                },
+                {
+                    "cmd": "choice",
+                    "options": [
+                        {
+                            "label": "1F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_1f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "2F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_2f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "3F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_3f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "4F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_4f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "5F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_5f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "6F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_6f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "7F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_7f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "8F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_8f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "9F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_9f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "10F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_10f",
+                                    "x": 20,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                        {
+                            "label": "11F",
+                            "commands": [
+                                {
+                                    "cmd": "warp",
+                                    "map": "silph_co_11f",
+                                    "x": 13,
+                                    "y": 0,
+                                    "dir": "down",
+                                }
+                            ],
+                        },
+                    ],
+                },
+            ],
+        },
+    }
+
+
 def build(
     pokered: Path, ptbr: Path | None
 ) -> tuple[dict[str, bytes], dict[str, dict]]:
@@ -848,6 +1916,9 @@ def build(
                 "commands": commands,
             }
             bindings[text_id] = script_id
+
+    scripts.update(campaign_scripts())
+    bindings.update(CAMPAIGN_BINDINGS)
 
     rendered: dict[str, bytes] = {}
     index = sorted(scripts)

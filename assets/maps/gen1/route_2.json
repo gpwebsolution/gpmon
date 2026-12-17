@@ -470,7 +470,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -6503,6 +6503,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROUTE2_MOON_STONE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:route_2:13:54"
       }
      ]
     },
@@ -6525,6 +6529,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROUTE2_HP_UP"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:route_2:13:45"
       }
      ]
     }

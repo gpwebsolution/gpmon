@@ -61,6 +61,8 @@ class Data {
   static Map<String, EncounterTable> get encounters => _g.encounters;
   static Map<String, ShopDef> get shops => _g.shops;
   static Map<String, TmDef> get tms => _g.tms;
+  static Map<String, TradeDef> get trades => _g.trades;
+  static Map<String, PrizeVendorDef> get prizes => _g.prizes;
   static Map<String, String> get strings => _g.strings;
   static List<String> get starters => _g.starters;
   static Move get struggle => _g.struggle;
@@ -73,6 +75,24 @@ class Data {
       return g.stringsEn[key] ?? g.strings[key] ?? fallback;
     }
     return g.strings[key] ?? fallback;
+  }
+
+  /// Trocas dentro do jogo oferecidas por um NPC (`textId` do mapa).
+  static TradeDef? tradeForTextId(String? textId) {
+    if (textId == null || textId.isEmpty) return null;
+    for (final trade in _g.trades.values) {
+      if (trade.textId == textId) return trade;
+    }
+    return null;
+  }
+
+  /// Banca de prêmios do Cassino ligada ao `textId` da placa/balcão.
+  static PrizeVendorDef? prizeVendorForTextId(String? textId) {
+    if (textId == null || textId.isEmpty) return null;
+    for (final vendor in _g.prizes.values) {
+      if (vendor.textId == textId) return vendor;
+    }
+    return null;
   }
 
   /// Substitui `{nome}` em uma string localizada.

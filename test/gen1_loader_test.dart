@@ -32,6 +32,8 @@ void main() {
       dexes.add(species.dex);
       expect(File(species.frontAsset).existsSync(), isTrue, reason: species.id);
       expect(File(species.backAsset).existsSync(), isTrue, reason: species.id);
+      expect(species.iconAsset, contains('/pokemon/icons/'));
+      expect(File(species.iconAsset).existsSync(), isTrue, reason: species.id);
     }
     expect(dexes.length, 151);
   });
@@ -91,6 +93,9 @@ void main() {
     expect(special.team, isNotEmpty);
 
     for (final trainer in data.trainers.values) {
+      expect(trainer.portrait, isNotEmpty, reason: trainer.id);
+      expect(File(trainer.portrait).existsSync(), isTrue,
+          reason: trainer.portrait);
       for (final mon in trainer.team) {
         expect(data.species.containsKey(mon.species), isTrue,
             reason: '${trainer.id}: ${mon.species}');

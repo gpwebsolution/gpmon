@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_dungeon1"
   },
   {
    "name": "battleBg",
@@ -145,7 +145,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -3770,6 +3770,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROCKETHIDEOUTB3F_TM_DOUBLE_EDGE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:rocket_hideout_b3f:26:17"
       }
      ]
     },
@@ -3792,6 +3796,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROCKETHIDEOUTB3F_RARE_CANDY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:rocket_hideout_b3f:20:14"
       }
      ]
     }

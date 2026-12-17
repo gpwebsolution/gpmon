@@ -16,6 +16,8 @@ class TrainerVsBar extends StatelessWidget {
     super.key,
     required this.name,
     required this.sprite,
+    this.portrait = '',
+    this.trainerClass = '',
     this.reveal = 1,
     this.dx = 0,
     this.dy = 0,
@@ -27,6 +29,13 @@ class TrainerVsBar extends StatelessWidget {
 
   /// Sprite do atlas de FX (ex.: `trainer_champion`).
   final String sprite;
+
+  /// Retrato nativo 56×56 (tem prioridade sobre [sprite] quando não vazio).
+  final String portrait;
+
+  /// Classe do treinador (`brock`, `lorelei`, `rival1`… no Gen 1); define o
+  /// fundo e o rótulo quando o sprite não traz a categoria.
+  final String trainerClass;
 
   /// Revelação do painel, de 0 (escondido) a 1 (visível).
   final double reveal;
@@ -44,10 +53,30 @@ class TrainerVsBar extends StatelessWidget {
   /// treinador na cena, mantendo o pixel nítido.
   static const double spriteSize = 96;
 
+  Widget _portrait() {
+    if (portrait.isNotEmpty) {
+      return Image.asset(
+        portrait,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.none,
+        errorBuilder: (_, __, ___) => FxSpriteView(
+          name: sprite,
+          width: spriteSize,
+          height: spriteSize,
+        ),
+      );
+    }
+    return FxSpriteView(
+      name: sprite,
+      width: spriteSize,
+      height: spriteSize,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final backdrop = trainerVsBackdrop(sprite);
-    final label = trainerVsLabel(sprite);
+    final backdrop = trainerVsBackdrop(sprite, trainerClass: trainerClass);
+    final label = trainerVsLabel(sprite, trainerClass: trainerClass);
     final r = reveal.clamp(0.0, 1.0);
     return IgnorePointer(
       child: Stack(
@@ -82,11 +111,7 @@ class TrainerVsBar extends StatelessWidget {
             height: spriteSize,
             child: Opacity(
               opacity: spriteOpacity.clamp(0.0, 1.0),
-              child: FxSpriteView(
-                name: sprite,
-                width: spriteSize,
-                height: spriteSize,
-              ),
+              child: _portrait(),
             ),
           ),
           Positioned(

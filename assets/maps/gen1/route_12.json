@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_routes4"
   },
   {
    "name": "battleBg",
@@ -231,7 +231,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -9606,6 +9606,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROUTE12_TM_PAY_DAY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:route_12:14:35"
       }
      ]
     },
@@ -9628,6 +9632,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROUTE12_IRON"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:route_12:5:89"
       }
      ]
     }

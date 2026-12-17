@@ -65,6 +65,7 @@ void main() {
     expect(meta['count'], 151);
     expect(meta['frontSize'], 56);
     expect(meta['backSize'], 32);
+    expect(meta['iconSize'], 16);
     expect(meta['source'], 'pret/pokered');
     expect((meta['pokeredCommit'] as String).length, 40);
 
@@ -76,13 +77,18 @@ void main() {
     for (final entry in pokemon) {
       final front = File(entry['front'] as String);
       final back = File(entry['back'] as String);
+      final icon = File(entry['icon'] as String);
       expect(front.existsSync(), isTrue, reason: front.path);
       expect(back.existsSync(), isTrue, reason: back.path);
+      expect(icon.existsSync(), isTrue, reason: icon.path);
       expect(_pngSize(front), (56, 56), reason: front.path);
       expect(_pngSize(back), (32, 32), reason: back.path);
+      expect(_pngSize(icon), (16, 16), reason: icon.path);
       expect(entry['frontPlaceholder'], isFalse);
       expect(entry['backPlaceholder'], isFalse);
       expect(entry['source'] as String, startsWith('pret/pokered@'));
+      expect(entry['iconSource'] as String, startsWith('pret/pokered@'));
+      expect(entry['iconShape'], isA<String>());
     }
   });
 
@@ -90,7 +96,7 @@ void main() {
     final doc = _manifest();
     final pokemon = (doc['pokemon'] as List).cast<Map<String, dynamic>>();
     for (final entry in pokemon) {
-      for (final key in ['front', 'back']) {
+      for (final key in ['front', 'back', 'icon']) {
         final file = File(entry[key] as String);
         final tones = await _opaqueTones(file);
         expect(tones.length, lessThanOrEqualTo(4), reason: file.path);
@@ -99,5 +105,35 @@ void main() {
         expect(corners, contains(0), reason: file.path);
       }
     }
+  });
+
+  test('ícones usam as formas nativas do Red por espécie', () {
+    final pokemon =
+        (_manifest()['pokemon'] as List).cast<Map<String, dynamic>>();
+    final shapeByDex = {
+      for (final entry in pokemon) entry['dex'] as int: entry['iconShape'],
+    };
+    expect(shapeByDex[1], 'grass'); // Bulbasaur
+    expect(shapeByDex[4], 'mon'); // Charmander
+    expect(shapeByDex[7], 'water'); // Squirtle
+    expect(shapeByDex[10], 'bug'); // Caterpie
+    expect(shapeByDex[16], 'bird'); // Pidgey
+    expect(shapeByDex[19], 'quadruped'); // Rattata
+    expect(shapeByDex[23], 'snake'); // Ekans
+    expect(shapeByDex[25], 'fairy'); // Pikachu
+    expect(shapeByDex[81], 'ball'); // Magnemite
+    expect(shapeByDex[90], 'helix'); // Shellder
+    expect(shapeByDex.values.toSet(), {
+      'mon',
+      'ball',
+      'helix',
+      'fairy',
+      'bird',
+      'water',
+      'bug',
+      'grass',
+      'snake',
+      'quadruped',
+    });
   });
 }

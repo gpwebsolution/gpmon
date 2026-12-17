@@ -31,8 +31,8 @@ extension _BattleScene on _BattleOverlayState {
 
   BattleWipeStyle _styleFor(Battle battle) => wipeStyleFor(
         isTrainer: battle.isTrainer,
-        trainerSprite: battle.trainerSprite,
         enemyStronger: battle.enemy.level > battle.player.level,
+        dungeon: isDungeonMap(battle.state.mapId),
       );
 
   Future<void> _introTransition() async {
@@ -40,8 +40,8 @@ extension _BattleScene on _BattleOverlayState {
       if (mounted) _setState(() => _transition = 0);
       return;
     }
-    // A cena começa coberta e é revelada por uma varredura em faixas.
-    final strong = _wipeStyle.strong;
+    // A cena começa coberta e é revelada pela varredura escolhida no Red.
+    final strong = b.enemy.level > b.player.level;
     if (mounted) _setState(() => _transition = 1);
     await _wait(6);
     await _animateFrames(
@@ -59,9 +59,12 @@ extension _BattleScene on _BattleOverlayState {
   }
 
   Future<void> _trainerEnter(String sprite) async {
-    if (sprite.isEmpty || FxAtlas.maybe(sprite) == null) return;
+    final portrait = b.trainerPortrait;
+    final hasFx = sprite.isNotEmpty && FxAtlas.maybe(sprite) != null;
+    if (!hasFx && portrait.isEmpty) return;
     _setState(() {
       _trainerSprite = sprite;
+      _trainerPortrait = portrait;
       _trainerVisible = true;
       _trainerDx = 90;
       _trainerDy = 0;
@@ -94,6 +97,8 @@ extension _BattleScene on _BattleOverlayState {
     if (!mounted) return;
     _setState(() {
       _trainerVisible = false;
+      _trainerSprite = '';
+      _trainerPortrait = '';
       _trainerDx = 0;
       _trainerOpacity = 1;
       _trainerReveal = 0;
@@ -276,14 +281,19 @@ extension _BattleScene on _BattleOverlayState {
     }
     final rot = enemy ? _enemyRot : _playerRot;
     final scale = enemy ? _enemyScale : _playerScale;
+    final fxScale = enemy ? _enemyFxScale : _playerFxScale;
+    final squishX = enemy ? _enemySquishX : _playerSquishX;
+    final combined = scale * fxScale;
     var opacity = enemy ? _enemyOpacity : _playerOpacity;
     final hidden = enemy ? _enemyHidden : _playerHidden;
-    if (hidden) opacity = 0;
+    final fxHidden = enemy ? _enemyFxHidden : _playerFxHidden;
+    if (hidden || fxHidden) opacity = 0;
     final sink = enemy ? _enemySink : _playerSink;
     Widget out = Transform.rotate(
       angle: rot,
       child: Transform.scale(
-        scale: scale,
+        scaleX: combined * squishX,
+        scaleY: combined,
         child: Opacity(opacity: opacity.clamp(0.0, 1.0), child: img),
       ),
     );

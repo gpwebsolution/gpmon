@@ -1,8 +1,9 @@
 /// Sistema de scripts de eventos (assets/scripts/*.json).
 ///
 /// Comandos suportados: text, choice, setFlag, clearFlag, ifFlag, ifBadge,
-/// ifItem, ifSpecies, giveItem, takeItem, takeSpecies, giveCreature,
-/// giveMoney, battle, warp, heal, playBgm, playSfx, emote, wait, shop, pc,
+/// ifItem, ifSpecies, ifMoney, giveItem, takeItem, takeSpecies,
+/// giveCreature, giveMoney, takeMoney, battle, warp, heal, playBgm, playSfx,
+/// emote, wait, shop, pc,
 /// dex, fadeOut, fadeIn, end.
 library;
 
@@ -53,6 +54,8 @@ abstract class ScriptHost {
   bool takeSpecies(String speciesId);
   void giveCreature(String species, int level);
   void giveMoney(int amount);
+  int get moneyCount;
+  void takeMoney(int amount);
   void healParty();
   Future<void> warp(String mapId, int x, int y, String dir);
   void playSfx(String asset);
@@ -123,6 +126,12 @@ class ScriptEngine {
         final branch =
             host.hasSpecies(species) ? c.thenCommands : c.elseCommands;
         return _run(branch, host);
+      case 'ifMoney':
+        final amount = _int(c.args['amount']);
+        if (amount < 0) throw DataException('ifMoney sem amount');
+        final branch =
+            host.moneyCount >= amount ? c.thenCommands : c.elseCommands;
+        return _run(branch, host);
       case 'takeItem':
         final item = c.args['item']?.toString() ?? '';
         if (item.isEmpty) throw DataException('takeItem sem item');
@@ -151,6 +160,11 @@ class ScriptEngine {
         return true;
       case 'giveMoney':
         host.giveMoney(_int(c.args['amount']));
+        return true;
+      case 'takeMoney':
+        final amount = _int(c.args['amount']);
+        if (amount < 0) throw DataException('takeMoney sem amount');
+        host.takeMoney(amount);
         return true;
       case 'battle':
         final trainer = c.args['trainer']?.toString() ?? '';
@@ -234,11 +248,13 @@ class ScriptLoader {
     'ifBadge',
     'ifItem',
     'ifSpecies',
+    'ifMoney',
     'giveItem',
     'takeItem',
     'takeSpecies',
     'giveCreature',
     'giveMoney',
+    'takeMoney',
     'battle',
     'warp',
     'heal',

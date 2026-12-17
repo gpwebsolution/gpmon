@@ -82,7 +82,8 @@ extension _BattleBag on _BattleOverlayState {
     }
     if (entry.medicineId != null) {
       final id = entry.medicineId!;
-      final name = Data.items[id]?.name ?? 'Item';
+      final name =
+          Data.items[id]?.name ?? Data.string('battle_default_item', 'Item');
       if (b.state.itemCount(id) <= 0) {
         _setState(() => _text.value = Data.format(
               'battle_no_item',

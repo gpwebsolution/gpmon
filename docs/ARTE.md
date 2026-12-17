@@ -1,6 +1,6 @@
 # ARTE — pipeline e inventário
 
-Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
 
 ## Regra de ouro
 
@@ -24,11 +24,15 @@ inventadas) será **removida**.
 6. Gera `docs/galeria/front.png` e `back.png` com os 151 frente/costas para
    conferência humana e `assets/images/pokemon/manifest.json` com a origem.
 
-Implementado em 2026-12-12: 151 frentes e costas placeholder já geradas; o
-manifesto e o teste `test/pokemon_assets_test.dart` garantem os tamanhos.
+Implementado em 2026-12-12: 151 frentes e costas nativas geradas pelo modo
+`--pokered`; o manifesto e o teste `test/pokemon_assets_test.dart` garantem os
+tamanhos.
 
-Assets marcados `placeholder=true` (costas derivadas da frente) ficam listados
-em `PENDENCIAS.md` até o autor fornecer os originais.
+Na F41 (2026-12-15) o importador passou a gerar também **151 ícones 16×16** em
+`assets/images/pokemon/icons/` a partir de `data/icon_pointers.asm` e
+`data/pokemon/menu_icons.asm`: 10 formas compartilhadas do Red (9 simétricas
+com metade esquerda + XFLIP e o fóssil/helix assimétrico), com transparência,
+paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
 
 ## Cores e paletas
 

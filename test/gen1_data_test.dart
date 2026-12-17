@@ -72,6 +72,8 @@ void main() {
         'trainer_dialogue.json',
         'trainer_instances.json',
         'wild.json',
+        'trades.json',
+        'prizes.json',
       ]) {
         expect(File('assets/data/gen1/$name').existsSync(), isTrue,
             reason: name);

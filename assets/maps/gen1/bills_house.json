@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_cities2"
   },
   {
    "name": "battleBg",
@@ -60,7 +60,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -473,10 +473,7 @@
       {
        "name": "lines",
        "value": [
-        "E aí! Eu sou um\nPokémon...\n...Não, não sou!",
-        "Me chamo BILL!\nSou um verdadeiro\nPokémaníaco! Ei!\nPor que está me\nolhando assim\ntão desconfiado?",
-        "Não estou tentando\nte enrolar, eu\ncometi um deslize\nnum experimento e\nacabei misturando\nmeu DNA com o de\num Pokémon!",
-        "E então? Me dê uma\nmãozinha aqui!"
+        "BILL: Ei, amigão,\ndê uma olhada em\nalguns dos meus\nPokémon raros ali\nno meu PC!"
        ]
       },
       {

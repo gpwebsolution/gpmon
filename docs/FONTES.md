@@ -28,12 +28,23 @@ Tabela de tipos confirmada em `data/types/type_matchups.asm` (lida em
 **Commit de referência usado na importação de sprites e dados:**
 `1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7` (2026-11-24). Registrado também
 no cabeçalho de `assets/images/pokemon/manifest.json`; a renderização dos
-gritos Gen 1 usa esse mesmo commit.
+gritos e das músicas Gen 1 usa esse mesmo commit.
+
+Músicas: `audio/music/*.asm` (notas, tempo, loops), `audio/notes.asm`
+(tabela `Audio1_Pitches`), `audio/wave_samples.asm` (ondas 0–4) e
+`audio/engine_1.asm` (execução, `sound_call`/`sound_loop`, envelope e
+vibrato). Os instrumentos de bateria vêm de `audio/sfx/noise_instrument*_1.asm`.
 
 Sprites de frente/costas: `gfx/pokemon/front/<nome>.png` e
 `gfx/pokemon/back/<nome>b.png`, importados para
 `assets/images/pokemon/{front,back}/<dex>.png` sem reamostragem (4 tons, fundo
 externo transparente por flood fill).
+
+Retratos de treinador: `gfx/trainers/<classe>.png` (56×56), importados para
+`assets/images/trainers/<número>.png` na ordem de
+`data/trainers/pic_pointers_money.asm`; o manifesto fica em
+`assets/images/trainers/manifest.json`. `CHIEF` herda o retrato de `SCIENTIST`
+e `UNUSED_JUGGLER` repete `JUGGLER`, como no Red.
 
 Gritos do Gen 1: a tabela `data/pokemon/cries.asm` fornece a base, o pitch e o
 tempo de cada espécie; os scripts de voz ficam em

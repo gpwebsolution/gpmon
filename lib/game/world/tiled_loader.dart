@@ -193,6 +193,7 @@ class TiledMapLoader {
             (props['toY'] as num?)?.toInt() ?? 0,
             DirX.fromName(props['toDir']?.toString()),
             requires: props['requires']?.toString(),
+            requiresItem: props['requiresItem']?.toString(),
             blockedText: props['blockedText']?.toString(),
           ));
         case 'npc':

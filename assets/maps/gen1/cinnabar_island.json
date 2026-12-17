@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_city"
+   "value": "bgm_cinnabar"
   },
   {
    "name": "battleBg",
@@ -62,7 +62,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -1613,6 +1613,14 @@
       {
        "name": "toDir",
        "value": "up"
+      },
+      {
+       "name": "requiresItem",
+       "value": "secret_key"
+      },
+      {
+       "name": "blockedText",
+       "value": "A porta está\ntrancada..."
       }
      ]
     },

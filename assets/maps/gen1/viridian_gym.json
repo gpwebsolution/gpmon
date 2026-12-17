@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_city"
+   "value": "bgm_gym"
   },
   {
    "name": "battleBg",
@@ -139,7 +139,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -2361,6 +2361,10 @@
       {
        "name": "textId",
        "value": "TEXT_VIRIDIANGYM_REVIVE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:viridian_gym:16:9"
       }
      ]
     }

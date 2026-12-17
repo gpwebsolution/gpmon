@@ -190,6 +190,13 @@ class BattleEvent {
       BattleEvent._(EvKind.end, result: r);
 }
 
+String _t(String key, String fallback, [Map<String, String> args = const {}]) =>
+    Data.format(key, args, fallback);
+
+BattleEvent _bmsg(String key, String fallback,
+        [Map<String, String> args = const {}]) =>
+    BattleEvent.msg(_t(key, fallback, args));
+
 /// Adapta o [Random] legado do jogo para o [GameRng] de `lib/core`.
 class _BattleGameRng implements GameRng {
   _BattleGameRng(this._random);
@@ -292,7 +299,14 @@ class Battle {
   final bool isTrainer;
   final String trainerName;
   final String trainerSprite;
+
+  /// Classe do treinador (ex.: `brock`, `lorelei`, `rival1` no Gen 1).
+  final String trainerClass;
+
+  /// Retrato nativo 56×56 da classe (vazio = usar o sprite do atlas FX).
+  final String trainerPortrait;
   final bool rareWild;
+  final bool isSafari;
   final String battleBg;
 
   /// Clima no início da batalha (`none`, `rain`, `snow`).
@@ -314,6 +328,14 @@ class Battle {
 
   /// Última esfera usada (para a UI escolher a arte certa).
   String ballUsed = 'ball';
+
+  /// Fatores do Jogo do Safari (isca/pedra) e taxa de captura ajustada.
+  int safariBaitFactor = 0;
+  int safariEscapeFactor = 0;
+  int? _safariCatchRate;
+
+  /// Taxa de captura efetiva durante o Safari (isca/pedra alteram).
+  int get safariCatchRate => _safariCatchRate ?? enemy.captureRate;
 
   final Map<Side, Map<StatKind, int>> _stages = {
     Side.player: {for (final k in StatKind.values) k: 0},
@@ -386,11 +408,15 @@ class Battle {
     final c = pending.creature;
     final m = Data.moves[pending.moveId]!;
     if (index < 0 || c.moves.isEmpty) {
-      return '${c.name} não aprendeu ${m.name}.';
+      return _t('battle_msg_forget_discarded', '{name} não aprendeu {move}.',
+          {'name': c.name, 'move': m.name});
     }
     final old = c.moves.removeAt(index.clamp(0, c.moves.length - 1));
     c.moves.add(MoveSlot(pending.moveId, m.pp));
-    return '${c.name} esqueceu ${old.move.name} e aprendeu ${m.name}!';
+    return _t(
+        'battle_msg_forgot_move',
+        '{name} esqueceu {old} e aprendeu {new}!',
+        {'name': c.name, 'old': old.move.name, 'new': m.name});
   }
 
   Battle({
@@ -400,7 +426,10 @@ class Battle {
     this.isTrainer = false,
     this.trainerName = '',
     this.trainerSprite = '',
+    this.trainerClass = '',
+    this.trainerPortrait = '',
     this.rareWild = false,
+    this.isSafari = false,
     this.battleBg = 'grass',
     this.battleWeather = 'none',
     this.battleDayPhase = 'day',
@@ -427,7 +456,11 @@ class Battle {
 
   String _label(Side s) {
     final name = _volatile[s]!.transformName ?? _creature(s).name;
-    return s == Side.player ? name : (isTrainer ? name : '$name selvagem');
+    return s == Side.player
+        ? name
+        : (isTrainer
+            ? name
+            : _t('battle_wild_name', '{name} selvagem', {'name': name}));
   }
 
   /// Tipos efetivos do lado (Conversão/Transform podem sobrescrever).
@@ -556,16 +589,20 @@ class Battle {
     final ev = <BattleEvent>[];
     if (isTrainer) {
       ev.add(BattleEvent.trainerIn(trainerSprite));
-      ev.add(BattleEvent.msg('$trainerName quer lutar!'));
-      ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
+      ev.add(_bmsg('battle_msg_trainer_wants_fight', '{name} quer lutar!',
+          {'name': trainerName}));
+      ev.add(_bmsg('battle_msg_trainer_sends', '{name} enviou {creature}!',
+          {'name': trainerName, 'creature': enemy.name}));
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
     } else {
       // No Red, o selvagem aparece (com cry) antes do texto de entrada.
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
-      if (rareWild) ev.add(BattleEvent.msg('CRIATURA RARA!'));
-      ev.add(BattleEvent.msg('Um ${enemy.name} selvagem apareceu!'));
+      if (rareWild) ev.add(_bmsg('battle_msg_rare_wild', 'CRIATURA RARA!'));
+      ev.add(_bmsg('battle_msg_wild_appeared', 'Um {name} selvagem apareceu!',
+          {'name': enemy.name}));
+      if (isSafari) return ev;
     }
-    ev.add(BattleEvent.msg('Vai, ${player.name}!'));
+    ev.add(_bmsg('battle_msg_go', 'Vai, {name}!', {'name': player.name}));
     ev.add(BattleEvent.sendOut(Side.player, player));
     return ev;
   }
@@ -573,13 +610,19 @@ class Battle {
   // ------------------------------------------------------------ ações
   /// [moveIdx] == -1 usa "Esforço" (sem PP).
   List<BattleEvent> fight(int moveIdx) {
-    if (over) return [BattleEvent.msg('A batalha já terminou.')];
+    if (over) {
+      return [_bmsg('battle_msg_battle_over', 'A batalha já terminou.')];
+    }
     // Wrap/Bind/Fire Spin/Clamp: nem o usuário nem o alvo escolhem golpe.
     if (_wrap != null) {
       final ev = <BattleEvent>[
-        BattleEvent.msg(_wrap!.attacker == Side.player
-            ? '${player.name} continua atacando!'
-            : '${player.name} está preso e não pode se mover!'),
+        _wrap!.attacker == Side.player
+            ? _bmsg('battle_msg_continues_attacking',
+                '{name} continua atacando!', {'name': player.name})
+            : _bmsg(
+                'battle_msg_trapped_cant_move',
+                '{name} está preso e não pode se mover!',
+                {'name': player.name}),
       ];
       _round(ev, null);
       return ev;
@@ -588,7 +631,8 @@ class Battle {
     if (_recharge[Side.player]!) {
       _recharge[Side.player] = false;
       final ev = <BattleEvent>[
-        BattleEvent.msg('${player.name} precisa recarregar!'),
+        _bmsg('battle_msg_recharge', '{name} precisa recarregar!',
+            {'name': player.name}),
       ];
       _round(ev, null);
       return ev;
@@ -609,7 +653,10 @@ class Battle {
       // Rage trava o usuário no golpe até a troca.
       move = _moveById('rage') ?? Data.struggle;
     } else if (isMoveDisabled(moveIdx)) {
-      return [BattleEvent.msg('${player.name} não pode usar esse golpe!')];
+      return [
+        _bmsg('battle_msg_cant_use_move', '{name} não pode usar esse golpe!',
+            {'name': player.name})
+      ];
     } else if (moveIdx < 0 || moveIdx >= playerMoves.length) {
       move = Data.struggle;
     } else {
@@ -635,9 +682,11 @@ class Battle {
   /// Usa um item de medicina (cura, status ou revive) em [idx].
   List<BattleEvent> useMedicine(int idx, String itemId) {
     final item = Data.items[itemId];
-    final name = item?.name ?? 'Item';
+    final name = item?.name ?? _t('battle_default_item', 'Item');
     if (state.itemCount(itemId) <= 0) {
-      return [BattleEvent.msg('Você não tem $name!')];
+      return [
+        _bmsg('battle_msg_no_item', 'Você não tem {item}!', {'item': name})
+      ];
     }
     final c = playerTeam[idx];
     final kind = item?.effect['kind'] as String? ?? 'heal';
@@ -647,7 +696,8 @@ class Battle {
     switch (kind) {
       case 'heal':
         {
-          final cure = item?.effect['cureStatus'] == true;
+          final cure = item?.effect['cureStatus'] == true ||
+              item?.effect['curesAll'] == true;
           if (!c.fainted &&
               (c.hp < c.maxHp || (cure && c.status != Status.none))) {
             final amount = item?.effectInt('amount', 20) ?? 20;
@@ -658,7 +708,8 @@ class Battle {
               c.sleepTurns = 0;
               if (idx == playerIdx) _toxic[Side.player] = 0;
             }
-            ev.add(BattleEvent.msg('Você usou $name em ${c.name}!'));
+            ev.add(_bmsg('battle_msg_used_item_on',
+                'Você usou {item} em {name}!', {'item': name, 'name': c.name}));
             if (idx == playerIdx) {
               ev.add(BattleEvent.hp(Side.player, c.hp, c.maxHp));
               if (cured) {
@@ -680,8 +731,10 @@ class Battle {
             c.status = Status.none;
             c.sleepTurns = 0;
             if (idx == playerIdx) _toxic[Side.player] = 0;
-            ev.add(BattleEvent.msg('Você usou $name em ${c.name}!'));
-            ev.add(BattleEvent.msg('${c.name} ficou curado!'));
+            ev.add(_bmsg('battle_msg_used_item_on',
+                'Você usou {item} em {name}!', {'item': name, 'name': c.name}));
+            ev.add(_bmsg(
+                'battle_msg_cured', '{name} ficou curado!', {'name': c.name}));
             if (idx == playerIdx) {
               ev.add(BattleEvent.statusChange(Side.player, Status.none));
             }
@@ -696,8 +749,10 @@ class Battle {
             c.status = Status.none;
             c.sleepTurns = 0;
             if (idx == playerIdx) _toxic[Side.player] = 0;
-            ev.add(BattleEvent.msg('Você usou $name em ${c.name}!'));
-            ev.add(BattleEvent.msg('${c.name} foi revivido!'));
+            ev.add(_bmsg('battle_msg_used_item_on',
+                'Você usou {item} em {name}!', {'item': name, 'name': c.name}));
+            ev.add(_bmsg('battle_msg_revived', '{name} foi revivido!',
+                {'name': c.name}));
             if (idx == playerIdx) {
               ev.add(BattleEvent.hp(Side.player, c.hp, c.maxHp));
             }
@@ -706,17 +761,131 @@ class Battle {
         }
     }
 
-    if (!used) return [BattleEvent.msg('Não terá efeito.')];
+    if (!used) {
+      return [_bmsg('battle_msg_no_effect_period', 'Não terá efeito.')];
+    }
     state.useItem(itemId);
     _round(ev, null);
     return ev;
   }
 
+  List<BattleEvent> useSafariBall() {
+    if (over) {
+      return [_bmsg('battle_msg_battle_over', 'A batalha já terminou.')];
+    }
+    if (state.safariBalls <= 0) {
+      return [
+        _bmsg('battle_msg_safari_no_balls', 'Você está sem ESFERAS DE SAFARI!')
+      ];
+    }
+    ballUsed = 'safari_ball';
+    state.safariBalls--;
+    final ev = <BattleEvent>[
+      _bmsg(
+          'battle_msg_safari_threw_ball', 'Você lançou uma ESFERA DE SAFARI!'),
+      BattleEvent.ballThrow(),
+    ];
+    final e = enemy;
+    final result = CaptureGen1.attempt(
+      ball: BallType.ultra,
+      currentHp: e.hp,
+      maxHp: e.maxHp,
+      catchRate: _safariCatchRate ?? e.captureRate,
+      status: _captureStatus(e.status),
+      rng: _BattleGameRng(rng),
+    );
+    final caught = result.captured;
+    final shakes = result.shakes;
+    ev.add(BattleEvent.shake(shakes, caught));
+    if (caught) {
+      ev.add(BattleEvent.caught());
+      ev.add(_bmsg(
+          'battle_msg_caught', '{name} foi capturado!', {'name': e.name}));
+      captured = e;
+      over = true;
+      ev.add(BattleEvent.end(BattleResult.caught));
+      return ev;
+    }
+    ev.add(BattleEvent.ballBreak());
+    ev.add(_bmsg(
+        'battle_msg_escaped', 'Ah não! {name} escapou!', {'name': e.name}));
+    if (state.safariBalls <= 0) {
+      ev.add(_bmsg('battle_msg_safari_out_of_balls',
+          'PA: Ding-dong! Você está sem ESFERAS DE SAFARI!'));
+      over = true;
+      ev.add(BattleEvent.end(BattleResult.run));
+      return ev;
+    }
+    _safariPostAction(ev);
+    return ev;
+  }
+
+  List<BattleEvent> throwSafariBait() {
+    if (over) {
+      return [_bmsg('battle_msg_battle_over', 'A batalha já terminou.')];
+    }
+    final ev = <BattleEvent>[
+      _bmsg('battle_msg_safari_threw_bait', 'Você jogou uma ISCA!'),
+    ];
+    _safariCatchRate = (_safariCatchRate ?? enemy.captureRate) >> 1;
+    safariEscapeFactor = 0;
+    safariBaitFactor = min(255, safariBaitFactor + 1 + rng.nextInt(5));
+    _safariPostAction(ev);
+    return ev;
+  }
+
+  List<BattleEvent> throwSafariRock() {
+    if (over) {
+      return [_bmsg('battle_msg_battle_over', 'A batalha já terminou.')];
+    }
+    final ev = <BattleEvent>[
+      _bmsg('battle_msg_safari_threw_rock', 'Você jogou uma PEDRA!'),
+    ];
+    final doubled = (_safariCatchRate ?? enemy.captureRate) * 2;
+    _safariCatchRate = min(255, doubled);
+    safariBaitFactor = 0;
+    safariEscapeFactor = min(255, safariEscapeFactor + 1 + rng.nextInt(5));
+    _safariPostAction(ev);
+    return ev;
+  }
+
+  void _safariPostAction(List<BattleEvent> ev) {
+    _safariCatchRate ??= enemy.captureRate;
+    if (safariBaitFactor != 0) {
+      safariBaitFactor--;
+      ev.add(_bmsg('battle_msg_safari_eating',
+          'O {name} selvagem está comendo!', {'name': enemy.name}));
+    } else if (safariEscapeFactor != 0) {
+      safariEscapeFactor--;
+      if (safariEscapeFactor == 0) _safariCatchRate = enemy.captureRate;
+      ev.add(_bmsg('battle_msg_safari_angry', 'O {name} selvagem está furioso!',
+          {'name': enemy.name}));
+    }
+    // O selvagem pode fugir após cada ação no Safari (engine/battle/core.asm).
+    final low = _effectiveSpeed(Side.enemy) & 0xFF;
+    var escapes = low >= 128;
+    if (!escapes) {
+      var b = low * 2;
+      if (safariBaitFactor != 0) b >>= 2;
+      if (safariEscapeFactor != 0) b = min(255, b * 2);
+      escapes = rng.nextInt(256) < b;
+    }
+    if (escapes) {
+      ev.add(_bmsg('battle_msg_safari_wild_ran', 'O {name} selvagem fugiu!',
+          {'name': enemy.name}));
+      over = true;
+      ev.add(BattleEvent.end(BattleResult.run));
+    }
+  }
+
   List<BattleEvent> useBall([String ballId = 'ball']) {
+    if (isSafari) return useSafariBall();
     final item = Data.items[ballId];
-    final name = item?.name ?? 'Esfera';
+    final name = item?.name ?? _t('battle_default_ball', 'Esfera');
     if (state.itemCount(ballId) <= 0) {
-      return [BattleEvent.msg('Você não tem $name!')];
+      return [
+        _bmsg('battle_msg_no_item', 'Você não tem {item}!', {'item': name})
+      ];
     }
     ballUsed = ballId;
     if (isTrainer) {
@@ -725,15 +894,16 @@ class Battle {
       final ev = <BattleEvent>[
         BattleEvent.ballThrow(),
         BattleEvent.ballBlocked(),
-        BattleEvent.msg('O treinador bloqueou a $name!'),
-        BattleEvent.msg('Não seja um ladrão!'),
+        _bmsg('battle_msg_trainer_blocked_ball',
+            'O treinador bloqueou a {ball}!', {'ball': name}),
+        _bmsg('battle_msg_no_thief', 'Não seja um ladrão!'),
       ];
       _round(ev, null);
       return ev;
     }
     state.useItem(ballId);
     final ev = <BattleEvent>[
-      BattleEvent.msg('Você lançou uma $name!'),
+      _bmsg('battle_msg_threw_ball', 'Você lançou uma {ball}!', {'ball': name}),
       BattleEvent.ballThrow(),
     ];
     final e = enemy;
@@ -750,13 +920,15 @@ class Battle {
     ev.add(BattleEvent.shake(shakes, caught));
     if (caught) {
       ev.add(BattleEvent.caught());
-      ev.add(BattleEvent.msg('${e.name} foi capturado!'));
+      ev.add(_bmsg(
+          'battle_msg_caught', '{name} foi capturado!', {'name': e.name}));
       captured = e;
       over = true;
       ev.add(BattleEvent.end(BattleResult.caught));
     } else {
       ev.add(BattleEvent.ballBreak());
-      ev.add(BattleEvent.msg('Ah não! ${e.name} escapou!'));
+      ev.add(_bmsg(
+          'battle_msg_escaped', 'Ah não! {name} escapou!', {'name': e.name}));
       _round(ev, null);
     }
     return ev;
@@ -765,7 +937,7 @@ class Battle {
   BallType _ballType(String ballId) =>
       switch (Data.items[ballId]?.ballKind ?? 'poke') {
         'master' => BallType.master,
-        'ultra' => BallType.ultra,
+        'ultra' || 'safari' => BallType.ultra,
         'great' => BallType.great,
         _ => BallType.poke,
       };
@@ -782,12 +954,12 @@ class Battle {
   List<BattleEvent> switchTo(int idx) {
     final ev = <BattleEvent>[
       BattleEvent.recall(Side.player),
-      BattleEvent.msg('Volta, ${player.name}!'),
+      _bmsg('battle_msg_recall', 'Volta, {name}!', {'name': player.name}),
     ];
     _clearVolatile(Side.player);
     playerIdx = idx;
     _participants.add(player);
-    ev.add(BattleEvent.msg('Vai, ${player.name}!'));
+    ev.add(_bmsg('battle_msg_go', 'Vai, {name}!', {'name': player.name}));
     ev.add(BattleEvent.sendOut(Side.player, player));
     _round(ev, null);
     return ev;
@@ -799,15 +971,25 @@ class Battle {
     playerIdx = idx;
     _participants.add(player);
     final ev = [
-      BattleEvent.msg('Vai, ${player.name}!'),
+      _bmsg('battle_msg_go', 'Vai, {name}!', {'name': player.name}),
       BattleEvent.sendOut(Side.player, player),
     ];
     return ev;
   }
 
   List<BattleEvent> run() {
+    if (isSafari) {
+      over = true;
+      return [
+        _bmsg('battle_msg_ran_away', 'Você fugiu em segurança!'),
+        BattleEvent.end(BattleResult.run),
+      ];
+    }
     if (isTrainer) {
-      return [BattleEvent.msg('Não dá para fugir de um treinador!')];
+      return [
+        _bmsg(
+            'battle_msg_cant_run_trainer', 'Não dá para fugir de um treinador!')
+      ];
     }
     _runAttempts++;
     final ps = _effectiveSpeed(Side.player);
@@ -822,11 +1004,13 @@ class Battle {
     if (escaped) {
       over = true;
       return [
-        BattleEvent.msg('Você fugiu em segurança!'),
+        _bmsg('battle_msg_ran_away', 'Você fugiu em segurança!'),
         BattleEvent.end(BattleResult.run),
       ];
     }
-    final ev = <BattleEvent>[BattleEvent.msg('Não conseguiu fugir!')];
+    final ev = <BattleEvent>[
+      _bmsg('battle_msg_run_failed', 'Não conseguiu fugir!')
+    ];
     _round(ev, null);
     return ev;
   }
@@ -985,11 +1169,13 @@ class Battle {
 
   void _enemySwitch(int idx, List<BattleEvent> ev) {
     ev.add(BattleEvent.recall(Side.enemy));
-    ev.add(BattleEvent.msg('$trainerName recolheu ${enemy.name}!'));
+    ev.add(_bmsg('battle_msg_trainer_recalled', '{name} recolheu {creature}!',
+        {'name': trainerName, 'creature': enemy.name}));
     enemyIdx = idx;
     _clearVolatile(Side.enemy);
     _resetParticipants();
-    ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
+    ev.add(_bmsg('battle_msg_trainer_sends', '{name} enviou {creature}!',
+        {'name': trainerName, 'creature': enemy.name}));
     ev.add(BattleEvent.sendOut(Side.enemy, enemy));
   }
 
@@ -1002,18 +1188,20 @@ class Battle {
     if (atk.fainted || def.fainted) return;
     // O alvo de uma prisão recém-aplicada não age neste turno.
     if (_wrap != null && _wrap!.defender == side && _wrap!.attacker != side) {
-      ev.add(
-          BattleEvent.msg('${_label(side)} está preso e não pode se mover!'));
+      ev.add(_bmsg('battle_msg_trapped_cant_move',
+          '{name} está preso e não pode se mover!', {'name': _label(side)}));
       return;
     }
     if (_flinch[side]!) {
       _flinch[side] = false;
-      ev.add(BattleEvent.msg('${_label(side)} recuou!'));
+      ev.add(
+          _bmsg('battle_msg_flinch', '{name} recuou!', {'name': _label(side)}));
       return;
     }
     if (_recharge[side]!) {
       _recharge[side] = false;
-      ev.add(BattleEvent.msg('${_label(side)} precisa recarregar!'));
+      ev.add(_bmsg('battle_msg_recharge', '{name} precisa recarregar!',
+          {'name': _label(side)}));
       return;
     }
     if (!_canAct(side, ev)) return;
@@ -1030,7 +1218,8 @@ class Battle {
     if (over || atk.fainted || def.fainted) return;
 
     // Ordem do Red: texto "usou o golpe", depois animação/som do golpe.
-    ev.add(BattleEvent.msg('${_label(side)} usou ${move.name}!'));
+    ev.add(_bmsg('battle_msg_used_move', '{name} usou {move}!',
+        {'name': _label(side), 'move': move.name}));
     ev.add(BattleEvent.useMove(side, move));
     _lastMove[side] = move.id;
 
@@ -1052,7 +1241,7 @@ class Battle {
         targetCharge.invulnerable &&
         move.effectId != 'SWIFT_EFFECT') {
       ev.add(BattleEvent.miss(side));
-      ev.add(BattleEvent.msg('Mas errou!'));
+      ev.add(_bmsg('battle_msg_missed', 'Mas errou!'));
       _jumpKickCrash(side, move, ev);
       return;
     }
@@ -1061,7 +1250,7 @@ class Battle {
     final checksAccuracy = (move.damaging || !move.targetSelf) && !neverMiss;
     if (checksAccuracy && !_hits(move, side, defSide)) {
       ev.add(BattleEvent.miss(side));
-      ev.add(BattleEvent.msg('Mas errou!'));
+      ev.add(_bmsg('battle_msg_missed', 'Mas errou!'));
       _jumpKickCrash(side, move, ev);
       return;
     }
@@ -1075,13 +1264,14 @@ class Battle {
     var totalDealt = 0;
     if (move.damaging) {
       if (move.effectId == 'DREAM_EATER_EFFECT' && def.status != Status.sleep) {
-        ev.add(BattleEvent.msg('Mas falhou!'));
+        ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
         return;
       }
       final eff = typeMultiplierAgainst(move.type, typesOf(defSide));
       if (eff <= 0) {
         ev.add(BattleEvent.effectiveness(defSide, 0));
-        ev.add(BattleEvent.msg('Não afeta ${_label(defSide)}!'));
+        ev.add(_bmsg('battle_msg_no_effect_on', 'Não afeta {name}!',
+            {'name': _label(defSide)}));
         return;
       }
       final hits = move.multiHit
@@ -1099,7 +1289,7 @@ class Battle {
             attackerSpeed: _effectiveSpeed(side),
             defenderSpeed: _effectiveSpeed(defSide),
           )) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
             return;
           }
           dealt = def.hp;
@@ -1118,7 +1308,7 @@ class Battle {
         // Se o tipo zerou o dano, o Red trata o golpe como errado.
         if (dealt <= 0) {
           ev.add(BattleEvent.miss(side));
-          ev.add(BattleEvent.msg('Mas errou!'));
+          ev.add(_bmsg('battle_msg_missed', 'Mas errou!'));
           return;
         }
         totalDealt += dealt;
@@ -1126,11 +1316,13 @@ class Battle {
           // O substituto absorve o dano até quebrar.
           final absorbed = min(dealt, defVolatile.substituteHp);
           defVolatile.substituteHp -= absorbed;
-          ev.add(BattleEvent.msg(
-              'O substituto de ${_label(defSide)} sofreu $absorbed de dano!'));
+          ev.add(_bmsg(
+              'battle_msg_substitute_took_damage',
+              'O substituto de {name} sofreu {damage} de dano!',
+              {'name': _label(defSide), 'damage': '$absorbed'}));
           if (defVolatile.substituteHp <= 0) {
-            ev.add(
-                BattleEvent.msg('O substituto de ${_label(defSide)} quebrou!'));
+            ev.add(_bmsg('battle_msg_substitute_broke',
+                'O substituto de {name} quebrou!', {'name': _label(defSide)}));
           }
         } else {
           final before = def.hp;
@@ -1157,7 +1349,8 @@ class Battle {
           damage: totalDealt,
         );
         _wrapJustApplied = true;
-        ev.add(BattleEvent.msg('${_label(defSide)} foi preso!'));
+        ev.add(_bmsg('battle_msg_trapped', '{name} foi preso!',
+            {'name': _label(defSide)}));
       }
       // Um golpe de Fogo descongela o alvo na Geração 1 (o substituto protege).
       if (!hadSub &&
@@ -1166,12 +1359,14 @@ class Battle {
           move.type == ElementType.fire) {
         def.status = Status.none;
         ev.add(BattleEvent.statusChange(defSide, Status.none));
-        ev.add(BattleEvent.msg('${_label(defSide)} descongelou!'));
+        ev.add(_bmsg('battle_msg_thawed', '{name} descongelou!',
+            {'name': _label(defSide)}));
       }
       // Crítico e efetividade vêm depois da barra de HP, como no Red.
       if (crit) {
         ev.add(BattleEvent.crit(side));
-        ev.add(BattleEvent.msg('Golpe crítico!'));
+        ev.add(BattleEvent.msg(
+            Data.string('battle_critical', 'Acertou em cheio!')));
       }
       ev.add(BattleEvent.effectiveness(defSide, eff));
 
@@ -1183,7 +1378,8 @@ class Battle {
       if (_hasEffect(move, 'payDay') && totalDealt > 0) {
         final coins = MoveEffectFlags.payDayMoney(atk.level);
         state.addMoney(coins);
-        ev.add(BattleEvent.msg('Moedas espalhadas! ¥$coins'));
+        ev.add(_bmsg('battle_msg_payday', 'Moedas espalhadas! ¥{coins}',
+            {'coins': '$coins'}));
       }
 
       if (!def.fainted) {
@@ -1225,7 +1421,8 @@ class Battle {
       if (gained > 0) {
         ev.add(BattleEvent.hp(side, atk.hp, atk.maxHp, amount: -gained));
         ev.add(BattleEvent.drain(side, gained));
-        ev.add(BattleEvent.msg('${_label(side)} recuperou energia!'));
+        ev.add(_bmsg('battle_msg_recovered_energy', '{name} recuperou energia!',
+            {'name': _label(side)}));
       }
     }
     if (move.recoil > 0 && totalDealt > 0 && !atk.fainted) {
@@ -1234,7 +1431,8 @@ class Battle {
       atk.hp = max(0, atk.hp - rec);
       _emitHp(ev, side, atk, before, rec);
       ev.add(BattleEvent.recoil(side, rec));
-      ev.add(BattleEvent.msg('${_label(side)} sofreu dano de recuo!'));
+      ev.add(_bmsg('battle_msg_recoil_damage', '{name} sofreu dano de recuo!',
+          {'name': _label(side)}));
     }
     // Explosion/Selfdestruct derrubam o usuário depois do dano.
     if (MoveEffectFlags.selfFaints(move.effectId ?? '') && !atk.fainted) {
@@ -1256,7 +1454,8 @@ class Battle {
     c.hp = max(0, c.hp - RecoilGen1.jumpKickCrashDamage);
     _emitHp(ev, side, c, before, RecoilGen1.jumpKickCrashDamage);
     ev.add(BattleEvent.recoil(side, RecoilGen1.jumpKickCrashDamage));
-    ev.add(BattleEvent.msg('${_label(side)} caiu e sofreu dano!'));
+    ev.add(_bmsg('battle_msg_jump_kick_crash', '{name} caiu e sofreu dano!',
+        {'name': _label(side)}));
   }
 
   bool _rollCrit(Side side, Move move) {
@@ -1277,8 +1476,8 @@ class Battle {
     if (cur >= 6) return;
     _stages[side]![StatKind.attack] = cur + 1;
     ev.add(BattleEvent.statChange(side, StatKind.attack, 1));
-    ev.add(BattleEvent.msg(
-        '${StatKind.attack.label} de ${_label(side)} aumentou!'));
+    ev.add(_bmsg('battle_msg_stat_up', '{stat} de {name} aumentou!',
+        {'stat': StatKind.attack.label, 'name': _label(side)}));
   }
 
   /// Aplica os efeitos voláteis conhecidos. Devolve `true` quando o golpe é
@@ -1290,34 +1489,38 @@ class Battle {
     switch (move.effectId) {
       case 'REFLECT_EFFECT':
         if (self.reflect) {
-          ev.add(BattleEvent.msg('Mas falhou!'));
+          ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
         } else {
           self.reflect = true;
-          ev.add(BattleEvent.msg('${_label(side)} ganhou uma barreira!'));
+          ev.add(_bmsg('battle_msg_gained_barrier',
+              '{name} ganhou uma barreira!', {'name': _label(side)}));
         }
         return true;
       case 'LIGHT_SCREEN_EFFECT':
         if (self.lightScreen) {
-          ev.add(BattleEvent.msg('Mas falhou!'));
+          ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
         } else {
           self.lightScreen = true;
-          ev.add(BattleEvent.msg('${_label(side)} ganhou uma barreira!'));
+          ev.add(_bmsg('battle_msg_gained_barrier',
+              '{name} ganhou uma barreira!', {'name': _label(side)}));
         }
         return true;
       case 'MIST_EFFECT':
         if (self.mist) {
-          ev.add(BattleEvent.msg('Mas falhou!'));
+          ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
         } else {
           self.mist = true;
-          ev.add(BattleEvent.msg('${_label(side)} ficou envolto em névoa!'));
+          ev.add(_bmsg('battle_msg_mist', '{name} ficou envolto em névoa!',
+              {'name': _label(side)}));
         }
         return true;
       case 'FOCUS_ENERGY_EFFECT':
         if (self.focusEnergy) {
-          ev.add(BattleEvent.msg('Mas falhou!'));
+          ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
         } else {
           self.focusEnergy = true;
-          ev.add(BattleEvent.msg('${_label(side)} está ficando tenso!'));
+          ev.add(_bmsg('battle_msg_focus_energy', '{name} está ficando tenso!',
+              {'name': _label(side)}));
         }
         return true;
       case 'HAZE_EFFECT':
@@ -1330,23 +1533,27 @@ class Battle {
           v.focusEnergy = false;
           v.leechSeed = false;
         }
-        ev.add(BattleEvent.msg('Todas as mudanças desapareceram!'));
+        ev.add(_bmsg('battle_msg_haze', 'Todas as mudanças desapareceram!'));
         return true;
       case 'LEECH_SEED_EFFECT':
         if (target.hasSubstitute) {
-          ev.add(BattleEvent.msg('Mas não afetou o substituto!'));
+          ev.add(_bmsg('battle_msg_no_effect_substitute',
+              'Mas não afetou o substituto!'));
         } else if (target.leechSeed) {
-          ev.add(BattleEvent.msg('Mas falhou!'));
+          ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
         } else if (typesOf(defSide).contains(ElementType.grass)) {
-          ev.add(BattleEvent.msg('Não afeta ${_label(defSide)}!'));
+          ev.add(_bmsg('battle_msg_no_effect_on', 'Não afeta {name}!',
+              {'name': _label(defSide)}));
         } else {
           target.leechSeed = true;
-          ev.add(BattleEvent.msg('${_label(defSide)} foi semeado!'));
+          ev.add(_bmsg('battle_msg_seeded', '{name} foi semeado!',
+              {'name': _label(defSide)}));
         }
         return true;
       case 'DISABLE_EFFECT':
         if (target.hasSubstitute) {
-          ev.add(BattleEvent.msg('Mas não afetou o substituto!'));
+          ev.add(_bmsg('battle_msg_no_effect_substitute',
+              'Mas não afetou o substituto!'));
         } else {
           final moves = movesOf(defSide);
           final usable = [
@@ -1358,21 +1565,24 @@ class Battle {
             roll: rng.nextInt(0x10000),
           );
           if (picked == null) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
           } else {
             target.disabledMoveId = moves[picked].move.id;
             target.disableTurns = VolatileGen1.disableTurns(rng.nextInt(7));
-            ev.add(BattleEvent.msg(
-                '${moves[picked].move.name} de ${_label(defSide)} foi desabilitado!'));
+            ev.add(_bmsg(
+                'battle_msg_move_disabled',
+                '{move} de {name} foi desabilitado!',
+                {'move': moves[picked].move.name, 'name': _label(defSide)}));
           }
         }
         return true;
       case 'SUBSTITUTE_EFFECT':
         if (self.hasSubstitute) {
-          ev.add(BattleEvent.msg('${_label(side)} já tem um substituto!'));
+          ev.add(_bmsg('battle_msg_already_substitute',
+              '{name} já tem um substituto!', {'name': _label(side)}));
         } else if (!VolatileGen1.canSubstitute(
             hp: _creature(side).hp, maxHp: _creature(side).maxHp)) {
-          ev.add(BattleEvent.msg('Não tem HP suficiente!'));
+          ev.add(_bmsg('battle_msg_not_enough_hp', 'Não tem HP suficiente!'));
         } else {
           final c = _creature(side);
           final cost = VolatileGen1.substituteCost(c.maxHp);
@@ -1380,7 +1590,8 @@ class Battle {
           c.hp = max(1, c.hp - cost);
           self.substituteHp = cost;
           _emitHp(ev, side, c, before, cost);
-          ev.add(BattleEvent.msg('${_label(side)} criou um substituto!'));
+          ev.add(_bmsg('battle_msg_created_substitute',
+              '{name} criou um substituto!', {'name': _label(side)}));
         }
         return true;
       case 'RAGE_EFFECT':
@@ -1399,32 +1610,39 @@ class Battle {
           if (waiting == 0) {
             _bideTurns[side] = 2 + rng.nextInt(2);
             _bideStored[side] = 0;
-            ev.add(BattleEvent.msg('${_label(side)} está se concentrando!'));
+            ev.add(_bmsg('battle_msg_concentrating',
+                '{name} está se concentrando!', {'name': _label(side)}));
             return true;
           }
           final left = waiting - 1;
           _bideTurns[side] = left;
           if (left > 0) {
-            ev.add(BattleEvent.msg('${_label(side)} está se concentrando!'));
+            ev.add(_bmsg('battle_msg_concentrating',
+                '{name} está se concentrando!', {'name': _label(side)}));
             return true;
           }
           final dmg = _bideStored[side]! * 2;
           _bideStored[side] = 0;
           if (dmg <= 0) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
             return true;
           }
           final target = _creature(defSide);
           final targetVol = _volatile[defSide]!;
-          ev.add(BattleEvent.msg('${_label(side)} liberou a energia!'));
+          ev.add(_bmsg('battle_msg_released_energy',
+              '{name} liberou a energia!', {'name': _label(side)}));
           if (targetVol.hasSubstitute) {
             final absorbed = min(dmg, targetVol.substituteHp);
             targetVol.substituteHp -= absorbed;
-            ev.add(BattleEvent.msg(
-                'O substituto de ${_label(defSide)} sofreu $absorbed de dano!'));
+            ev.add(_bmsg(
+                'battle_msg_substitute_took_damage',
+                'O substituto de {name} sofreu {damage} de dano!',
+                {'name': _label(defSide), 'damage': '$absorbed'}));
             if (targetVol.substituteHp <= 0) {
-              ev.add(BattleEvent.msg(
-                  'O substituto de ${_label(defSide)} quebrou!'));
+              ev.add(_bmsg(
+                  'battle_msg_substitute_broke',
+                  'O substituto de {name} quebrou!',
+                  {'name': _label(defSide)}));
             }
           } else {
             final before = target.hp;
@@ -1440,7 +1658,7 @@ class Battle {
               if (m.id != 'metronome' && m.id != 'struggle') m,
           ];
           if (pool.isEmpty) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
             return true;
           }
           final chosen = pool[rng.nextInt(pool.length)];
@@ -1453,13 +1671,13 @@ class Battle {
           final slotIdx = userMoves.indexWhere((s) => s.id == 'mimic');
           final targetMoves = movesOf(defSide);
           if (slotIdx < 0 || targetMoves.isEmpty) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
             return true;
           }
           final copied = targetMoves[rng.nextInt(targetMoves.length)].id;
           userMoves[slotIdx] = MoveSlot(copied, Data.moves[copied]!.pp);
-          ev.add(BattleEvent.msg(
-              '${_label(side)} copiou ${Data.moves[copied]!.name}!'));
+          ev.add(_bmsg('battle_msg_copied_move', '{name} copiou {move}!',
+              {'name': _label(side), 'move': Data.moves[copied]!.name}));
           return true;
         }
       case 'MIRROR_MOVE_EFFECT':
@@ -1467,7 +1685,7 @@ class Battle {
           final last = _lastMove[defSide];
           final copied = last == null ? null : Data.moves[last];
           if (copied == null || copied.id == move.id) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
             return true;
           }
           _useMove(side, copied, ev);
@@ -1477,24 +1695,26 @@ class Battle {
         {
           final moves = movesOf(side);
           if (moves.isEmpty) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
             return true;
           }
           final chosen = moves[rng.nextInt(moves.length)].move.type;
           final current = typesOf(side);
           if (current.length == 1 && current.first == chosen) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
             return true;
           }
           self.convertedType = chosen;
-          ev.add(BattleEvent.msg(
-              '${_label(side)} se tornou do tipo ${chosen.label}!'));
+          ev.add(_bmsg(
+              'battle_msg_became_type',
+              '{name} se tornou do tipo {type}!',
+              {'name': _label(side), 'type': chosen.label}));
           return true;
         }
       case 'TRANSFORM_EFFECT':
         {
           if (self.transformed) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
             return true;
           }
           final original = _label(side);
@@ -1503,7 +1723,7 @@ class Battle {
             for (final slot in movesOf(defSide)) MoveSlot(slot.move.id, 5),
           ];
           if (targetMoves.isEmpty) {
-            ev.add(BattleEvent.msg('Mas falhou!'));
+            ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
             return true;
           }
           final targetName =
@@ -1520,7 +1740,10 @@ class Battle {
           for (final k in StatKind.values) {
             _stages[side]![k] = stage(defSide, k);
           }
-          ev.add(BattleEvent.msg('$original se transformou em $targetName!'));
+          ev.add(_bmsg(
+              'battle_msg_transformed',
+              '{name} se transformou em {target}!',
+              {'name': original, 'target': targetName}));
           return true;
         }
       case 'HEAL_EFFECT':
@@ -1532,39 +1755,43 @@ class Battle {
             currentHp: c.hp,
           );
           if (amount <= 0) {
-            ev.add(BattleEvent.msg('Não terá efeito!'));
+            ev.add(_bmsg('battle_msg_no_effect_ex', 'Não terá efeito!'));
             return true;
           }
           final before = c.hp;
           c.hp += amount;
           _emitHp(ev, side, c, before, -amount);
-          ev.add(BattleEvent.msg('${_label(side)} recuperou energia!'));
+          ev.add(_bmsg('battle_msg_recovered_energy',
+              '{name} recuperou energia!', {'name': _label(side)}));
           if (move.id == 'rest') {
             c.status = Status.sleep;
             c.sleepTurns = HealGen1.restSleepTurns;
             _toxic[side] = 0;
             ev.add(BattleEvent.statusChange(side, Status.sleep));
-            ev.add(BattleEvent.msg('${_label(side)} dormiu!'));
+            ev.add(_bmsg(
+                'battle_msg_slept', '{name} dormiu!', {'name': _label(side)}));
           }
           return true;
         }
       case 'SPLASH_EFFECT':
-        ev.add(BattleEvent.msg('Mas nada aconteceu!'));
+        ev.add(_bmsg('battle_msg_nothing_happened', 'Mas nada aconteceu!'));
         return true;
       case 'TRAPPING_EFFECT':
         // O dano e a prisão são aplicados depois do cálculo normal do golpe.
         return false;
       case 'SWITCH_AND_TELEPORT_EFFECT':
         if (isTrainer) {
-          ev.add(BattleEvent.msg('Mas falhou!'));
+          ev.add(_bmsg('battle_msg_failed', 'Mas falhou!'));
           return true;
         }
         over = true;
-        ev.add(BattleEvent.msg(switch (move.id) {
-          'teleport' => '${_label(side)} desapareceu!',
-          'roar' || 'whirlwind' => '${_label(defSide)} foi soprado para longe!',
-          _ => 'A batalha terminou!',
-        }));
+        ev.add(switch (move.id) {
+          'teleport' => _bmsg('battle_msg_teleport', '{name} desapareceu!',
+              {'name': _label(side)}),
+          'roar' || 'whirlwind' => _bmsg('battle_msg_blown_away',
+              '{name} foi soprado para longe!', {'name': _label(defSide)}),
+          _ => _bmsg('battle_msg_battle_ended', 'A batalha terminou!'),
+        });
         ev.add(BattleEvent.end(BattleResult.run));
         return true;
       default:
@@ -1575,14 +1802,19 @@ class Battle {
   /// Texto do turno de carga de cada golpe de dois turnos.
   String _chargeMessage(Side side, Move move) {
     final name = _label(side);
+    final args = {'name': name};
     return switch (move.id) {
-      'fly' => '$name voou para o alto!',
-      'dig' => '$name cavou um buraco!',
-      'solarbeam' => '$name está absorvendo luz!',
-      'skull_bash' => '$name baixou a cabeça!',
-      'sky_attack' => '$name está ficando tenso!',
-      'razor_wind' => '$name fez um vendaval!',
-      _ => '$name está carregando!',
+      'fly' => _t('battle_msg_fly', '{name} voou para o alto!', args),
+      'dig' => _t('battle_msg_dig', '{name} cavou um buraco!', args),
+      'solarbeam' =>
+        _t('battle_msg_solarbeam', '{name} está absorvendo luz!', args),
+      'skull_bash' =>
+        _t('battle_msg_skull_bash', '{name} baixou a cabeça!', args),
+      'sky_attack' =>
+        _t('battle_msg_focus_energy', '{name} está ficando tenso!', args),
+      'razor_wind' =>
+        _t('battle_msg_razor_wind', '{name} fez um vendaval!', args),
+      _ => _t('battle_msg_charging', '{name} está carregando!', args),
     };
   }
 
@@ -1603,10 +1835,12 @@ class Battle {
         if (c.sleepTurns > 0) c.sleepTurns--;
         if (c.sleepTurns > 0) {
           ev.add(BattleEvent.statusBlock(side, Status.sleep));
-          ev.add(BattleEvent.msg('${_label(side)} está dormindo...'));
+          ev.add(_bmsg('battle_msg_sleeping', '{name} está dormindo...',
+              {'name': _label(side)}));
           return false;
         }
-        ev.add(BattleEvent.msg('${_label(side)} acordou!'));
+        ev.add(_bmsg(
+            'battle_msg_woke_up', '{name} acordou!', {'name': _label(side)}));
         c.status = Status.none;
         ev.add(BattleEvent.statusChange(side, Status.none));
         // Na Geração 1, acordar consome o turno.
@@ -1614,14 +1848,17 @@ class Battle {
       case Status.freeze:
         // Na Geração 1 o congelamento não termina sozinho.
         ev.add(BattleEvent.statusBlock(side, Status.freeze));
-        ev.add(BattleEvent.msg('${_label(side)} está congelado!'));
+        ev.add(_bmsg('battle_msg_frozen', '{name} está congelado!',
+            {'name': _label(side)}));
         return false;
       case Status.paralysis:
         // Red: paralisia total quando BattleRandom < 25% (63/256).
         if (rng.nextInt(256) < 63) {
           ev.add(BattleEvent.statusBlock(side, Status.paralysis));
-          ev.add(BattleEvent.msg(
-              '${_label(side)} está paralisado e não conseguiu agir!'));
+          ev.add(_bmsg(
+              'battle_msg_paralyzed',
+              '{name} está paralisado e não conseguiu agir!',
+              {'name': _label(side)}));
           return false;
         }
         return true;
@@ -1639,17 +1876,20 @@ class Battle {
     turns--;
     _confusion[side] = turns;
     if (turns <= 0) {
-      ev.add(BattleEvent.msg('${_label(side)} ficou lúcido!'));
+      ev.add(_bmsg('battle_msg_snapped_out', '{name} ficou lúcido!',
+          {'name': _label(side)}));
       return false;
     }
-    ev.add(BattleEvent.msg('${_label(side)} está confuso!'));
+    ev.add(_bmsg(
+        'battle_msg_confused', '{name} está confuso!', {'name': _label(side)}));
     if (rng.nextDouble() >= 0.5) return false;
     final c = _creature(side);
     final before = c.hp;
     final dmg = _confusionDamage(side);
     c.hp = max(0, c.hp - dmg);
     _emitHp(ev, side, c, before, dmg);
-    ev.add(BattleEvent.msg('${_label(side)} bateu em si mesmo!'));
+    ev.add(_bmsg('battle_msg_hurt_self', '{name} bateu em si mesmo!',
+        {'name': _label(side)}));
     return true;
   }
 
@@ -1765,16 +2005,17 @@ class Battle {
     if (move.damaging && types.contains(move.type)) return;
     switch (status) {
       case Status.burn when types.contains(ElementType.fire):
-        ev.add(BattleEvent.msg('${_label(targetSide)} não pode ser queimado!'));
+        ev.add(_bmsg('battle_msg_cant_burn', '{name} não pode ser queimado!',
+            {'name': _label(targetSide)}));
         return;
       case Status.freeze when types.contains(ElementType.ice):
-        ev.add(
-            BattleEvent.msg('${_label(targetSide)} não pode ser congelado!'));
+        ev.add(_bmsg('battle_msg_cant_freeze', '{name} não pode ser congelado!',
+            {'name': _label(targetSide)}));
         return;
       case Status.poison || Status.toxic
           when types.contains(ElementType.poison):
-        ev.add(
-            BattleEvent.msg('${_label(targetSide)} não pode ser envenenado!'));
+        ev.add(_bmsg('battle_msg_cant_poison',
+            '{name} não pode ser envenenado!', {'name': _label(targetSide)}));
         return;
       default:
         break;
@@ -1784,7 +2025,8 @@ class Battle {
     if (status == Status.sleep) c.sleepTurns = _rollSleep();
     if (status == Status.toxic) _toxic[targetSide] = 0;
     ev.add(BattleEvent.statusChange(targetSide, status));
-    ev.add(BattleEvent.msg('${_label(targetSide)} ficou ${status.label}!'));
+    ev.add(_bmsg('battle_msg_became_status', '{name} ficou {status}!',
+        {'name': _label(targetSide), 'status': status.label}));
   }
 
   void _tryConfuse(Side targetSide, Move move, List<BattleEvent> ev) {
@@ -1795,7 +2037,8 @@ class Battle {
       final chance = e.intParam('chance', 100);
       if (chance <= 0 || rng.nextInt(100) >= chance) return;
       _confusion[targetSide] = 2 + rng.nextInt(4);
-      ev.add(BattleEvent.msg('${_label(targetSide)} ficou confuso!'));
+      ev.add(_bmsg('battle_msg_became_confused', '{name} ficou confuso!',
+          {'name': _label(targetSide)}));
       return;
     }
   }
@@ -1819,22 +2062,27 @@ class Battle {
     if (c.fainted) return;
     // Mist protege contra quedas de atributo (Gen 1).
     if (move.statDelta < 0 && hasMist(targetSide)) {
-      ev.add(
-          BattleEvent.msg('${_label(targetSide)} está protegido pela névoa!'));
+      ev.add(_bmsg('battle_msg_mist_protected',
+          '{name} está protegido pela névoa!', {'name': _label(targetSide)}));
       return;
     }
     final cur = stage(targetSide, stat);
     final next = (cur + move.statDelta).clamp(-6, 6);
     if (next == cur) {
-      ev.add(BattleEvent.msg(
-          '${stat.label} de ${_label(targetSide)} não pode mudar mais!'));
+      ev.add(_bmsg(
+          'battle_msg_stat_cant_change',
+          '{stat} de {name} não pode mudar mais!',
+          {'stat': stat.label, 'name': _label(targetSide)}));
       return;
     }
     _stages[targetSide]![stat] = next;
     ev.add(BattleEvent.statChange(targetSide, stat, move.statDelta));
     final up = move.statDelta > 0;
-    ev.add(BattleEvent.msg(
-        '${stat.label} de ${_label(targetSide)} ${up ? 'aumentou' : 'diminuiu'}!'));
+    ev.add(up
+        ? _bmsg('battle_msg_stat_up', '{stat} de {name} aumentou!',
+            {'stat': stat.label, 'name': _label(targetSide)})
+        : _bmsg('battle_msg_stat_down', '{stat} de {name} diminuiu!',
+            {'stat': stat.label, 'name': _label(targetSide)}));
   }
 
   // ------------------------------------------------------------ fim de turno
@@ -1855,7 +2103,8 @@ class Battle {
           _thrash[side] = null;
           if (_confusion[side]! <= 0) {
             _confusion[side] = 2 + rng.nextInt(4);
-            ev.add(BattleEvent.msg('${_label(side)} ficou confuso!'));
+            ev.add(_bmsg('battle_msg_became_confused', '{name} ficou confuso!',
+                {'name': _label(side)}));
           }
         }
       }
@@ -1864,8 +2113,8 @@ class Battle {
         v.disableTurns--;
         if (v.disableTurns == 0) {
           v.disabledMoveId = null;
-          ev.add(
-              BattleEvent.msg('${_label(side)} não está mais desabilitado!'));
+          ev.add(_bmsg('battle_msg_no_longer_disabled',
+              '{name} não está mais desabilitado!', {'name': _label(side)}));
         }
       }
       // Leech Seed drena 1/8 e cura o oponente (Gen 1).
@@ -1876,7 +2125,8 @@ class Battle {
         final before = c.hp;
         c.hp = max(0, c.hp - dmg);
         ev.add(BattleEvent.statusTick(side, Status.none, dmg));
-        ev.add(BattleEvent.msg('${_label(side)} teve a energia drenada!'));
+        ev.add(_bmsg('battle_msg_energy_drained',
+            '{name} teve a energia drenada!', {'name': _label(side)}));
         _emitHp(ev, side, c, before, dmg);
         // B-08: o Red usa o mesmo contador de Toxic para o Leech Seed.
         _toxic[side] = _toxic[side]! + 1;
@@ -1907,8 +2157,11 @@ class Battle {
         final before = c.hp;
         c.hp = max(0, c.hp - dmg);
         ev.add(BattleEvent.statusTick(side, c.status, dmg));
-        ev.add(BattleEvent.msg(
-            '${_label(side)} sofre com ${c.status == Status.burn ? 'a queimadura' : 'o veneno'}!'));
+        ev.add(c.status == Status.burn
+            ? _bmsg('battle_msg_burn_hurt', '{name} sofre com a queimadura!',
+                {'name': _label(side)})
+            : _bmsg('battle_msg_poison_hurt', '{name} sofre com o veneno!',
+                {'name': _label(side)}));
         _emitHp(ev, side, c, before, dmg);
         if (c.fainted) {
           _resolveFaints(ev);
@@ -1934,19 +2187,25 @@ class Battle {
           if (vol.hasSubstitute) {
             final absorbed = min(wrap.damage, vol.substituteHp);
             vol.substituteHp -= absorbed;
-            ev.add(BattleEvent.msg(
-                'O substituto de ${_label(wrap.defender)} sofreu $absorbed de dano!'));
+            ev.add(_bmsg(
+                'battle_msg_substitute_took_damage',
+                'O substituto de {name} sofreu {damage} de dano!',
+                {'name': _label(wrap.defender), 'damage': '$absorbed'}));
             if (vol.substituteHp <= 0) {
-              ev.add(BattleEvent.msg(
-                  'O substituto de ${_label(wrap.defender)} quebrou!'));
+              ev.add(_bmsg(
+                  'battle_msg_substitute_broke',
+                  'O substituto de {name} quebrou!',
+                  {'name': _label(wrap.defender)}));
             }
           } else {
             final before = target.hp;
             target.hp = max(0, target.hp - wrap.damage);
             ev.add(BattleEvent.statusTick(
                 wrap.defender, Status.none, wrap.damage));
-            ev.add(BattleEvent.msg(
-                '${_label(wrap.defender)} sofre com o ataque contínuo!'));
+            ev.add(_bmsg(
+                'battle_msg_trapped_hurt',
+                '{name} sofre com o ataque contínuo!',
+                {'name': _label(wrap.defender)}));
             _emitHp(ev, wrap.defender, target, before, wrap.damage);
           }
         }
@@ -1958,7 +2217,8 @@ class Battle {
       if (wrap.turns <= 0 && identical(_wrap, wrap)) {
         _wrap = null;
         if (!_creature(wrap.defender).fainted) {
-          ev.add(BattleEvent.msg('${_label(wrap.defender)} foi libertado!'));
+          ev.add(_bmsg('battle_msg_freed', '{name} foi libertado!',
+              {'name': _label(wrap.defender)}));
         }
       }
     }
@@ -1985,7 +2245,8 @@ class Battle {
 
   void _checkEnemyFaint(List<BattleEvent> ev) {
     ev.add(BattleEvent.faint(Side.enemy, enemy.speciesId));
-    ev.add(BattleEvent.msg('${_label(Side.enemy)} foi derrotado!'));
+    ev.add(_bmsg('battle_msg_enemy_defeated', '{name} foi derrotado!',
+        {'name': _label(Side.enemy)}));
     final gain = max(
         1,
         (enemy.species.xpYield * enemy.level * (isTrainer ? 1.5 : 1.0) / 7)
@@ -1997,7 +2258,8 @@ class Battle {
       enemyIdx = next;
       _clearVolatile(Side.enemy);
       _resetParticipants();
-      ev.add(BattleEvent.msg('$trainerName enviou ${enemy.name}!'));
+      ev.add(_bmsg('battle_msg_trainer_sends', '{name} enviou {creature}!',
+          {'name': trainerName, 'creature': enemy.name}));
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
       return;
     }
@@ -2007,13 +2269,14 @@ class Battle {
 
   void _checkPlayerFaint(List<BattleEvent> ev) {
     ev.add(BattleEvent.faint(Side.player, player.speciesId));
-    ev.add(BattleEvent.msg('${player.name} desmaiou!'));
+    ev.add(_bmsg('battle_msg_player_fainted', '{name} desmaiou!',
+        {'name': player.name}));
     if (playerTeam.any((c) => !c.fainted)) {
       ev.add(BattleEvent.needSwitch());
       return;
     }
     over = true;
-    ev.add(BattleEvent.msg('Você não tem mais criaturas aptas!'));
+    ev.add(_bmsg('battle_msg_no_usable', 'Você não tem mais criaturas aptas!'));
     ev.add(BattleEvent.end(BattleResult.lose));
   }
 
@@ -2046,17 +2309,20 @@ class Battle {
 
   void _giveXp(Creature c, int gain, List<BattleEvent> ev,
       {required bool active}) {
-    ev.add(BattleEvent.msg('${c.name} ganhou $gain XP!'));
+    ev.add(_bmsg('battle_msg_gained_xp', '{name} ganhou {xp} XP!',
+        {'name': c.name, 'xp': '$gain'}));
     c.xp += gain;
     while (c.level < 100 && c.xp >= Data.xpForLevel(c.level + 1, c.growth)) {
       final oldMax = c.maxHp;
       c.level++;
       c.hp += c.maxHp - oldMax;
-      ev.add(BattleEvent.msg('${c.name} subiu para o nível ${c.level}!'));
+      ev.add(_bmsg('battle_msg_level_up', '{name} subiu para o nível {level}!',
+          {'name': c.name, 'level': '${c.level}'}));
       // Ordem do Red: o jingle/atributos do nível vem antes do prompt de golpe.
       if (active) ev.add(BattleEvent.levelUp(c));
       if (c.level >= 100) {
-        ev.add(BattleEvent.msg('${c.name} chegou ao nível máximo!'));
+        ev.add(_bmsg('battle_msg_max_level', '{name} chegou ao nível máximo!',
+            {'name': c.name}));
       }
       for (final l in c.species.learnset) {
         if (l.level == c.level) _learn(c, l.move, ev, interactive: active);
@@ -2067,10 +2333,12 @@ class Battle {
           c.level >= c.species.evolveLevel) {
         final before = c.name;
         final oldMax2 = c.maxHp;
-        ev.add(BattleEvent.msg('O que? $before está evoluindo!'));
+        ev.add(_bmsg('battle_msg_evolving', 'O que? {name} está evoluindo!',
+            {'name': before}));
         c.speciesId = evo;
         c.hp += c.maxHp - oldMax2;
-        ev.add(BattleEvent.msg('$before evoluiu para ${c.name}!'));
+        ev.add(_bmsg('battle_msg_evolved', '{name} evoluiu para {target}!',
+            {'name': before, 'target': c.name}));
         for (final l in c.species.learnset) {
           if (l.level == c.level) {
             _learn(c, l.move, ev, interactive: active);
@@ -2093,7 +2361,8 @@ class Battle {
     final m = Data.moves[id]!;
     if (c.moves.length < 4) {
       c.moves.add(MoveSlot(id, m.pp));
-      ev.add(BattleEvent.msg('${c.name} aprendeu ${m.name}!'));
+      ev.add(_bmsg('battle_msg_learned_move', '{name} aprendeu {move}!',
+          {'name': c.name, 'move': m.name}));
       return;
     }
     if (interactive) {
@@ -2117,7 +2386,9 @@ class Battle {
     }
     final old = c.moves.removeAt(worst);
     c.moves.add(MoveSlot(id, m.pp));
-    ev.add(BattleEvent.msg(
-        '${c.name} esqueceu ${old.move.name} e aprendeu ${m.name}!'));
+    ev.add(_bmsg(
+        'battle_msg_forgot_move',
+        '{name} esqueceu {old} e aprendeu {new}!',
+        {'name': c.name, 'old': old.move.name, 'new': m.name}));
   }
 }

@@ -17,12 +17,24 @@ void main() {
     await Maps.loadGen1();
   });
 
-  test('carrega os 222 mapas reais com tileset de 868 tiles', () {
+  test('carrega os 222 mapas reais com tileset de 869 tiles', () {
     expect(Maps.all.length, 222);
     final pallet = Maps.get('pallet_town');
+    expect(pallet.bgm, 'bgm_pallettown');
+    expect(Maps.get('route_1').bgm, 'bgm_world');
+    expect(Maps.get('cerulean_city').bgm, 'bgm_cities2');
+    expect(Maps.get('cerulean_cave_1f').bgm, 'bgm_dungeon1');
+    expect(Maps.get('vermilion_gym').bgm, 'bgm_gym');
+    expect(Maps.get('game_corner').bgm, 'bgm_gamecorner');
+    expect(Maps.get('oaks_lab').bgm, 'bgm_oakslab');
+    expect(Maps.get('pokemon_tower_1f').bgm, 'bgm_pokemontower');
+    expect(Maps.get('silph_co_1f').bgm, 'bgm_silphco');
+    expect(Maps.get('ss_anne_1f').bgm, 'bgm_ssanne');
+    expect(Maps.get('safari_zone_center').bgm, 'bgm_safarizone');
+    expect(Maps.get('pokemon_mansion_1f').bgm, 'bgm_cinnabarmansion');
     expect(pallet.width, 20);
     expect(pallet.height, 18);
-    expect(pallet.tileCount, 868);
+    expect(pallet.tileCount, 869);
     expect(pallet.tilesetImage, 'gen1.png');
     expect(pallet.tilesetColumns, 64);
     expect(pallet.ground.length, pallet.width * pallet.height);
@@ -338,7 +350,7 @@ void main() {
         }
       }
     }
-    expect(staticEncounters, 12);
+    expect(staticEncounters, 13);
 
     var shops = 0;
     var nurses = 0;
@@ -521,6 +533,89 @@ void main() {
     }
 
     map.applyGymGates(const <String>{});
+  });
+
+  test('portas do Silph Co. abrem com a CARD KEY', () {
+    const counts = {
+      'silph_co_2f': 2,
+      'silph_co_3f': 2,
+      'silph_co_4f': 2,
+      'silph_co_5f': 3,
+      'silph_co_6f': 1,
+      'silph_co_7f': 3,
+      'silph_co_8f': 1,
+      'silph_co_9f': 4,
+      'silph_co_10f': 1,
+      'silph_co_11f': 1,
+    };
+    var total = 0;
+    for (final entry in counts.entries) {
+      final map = Maps.get(entry.key);
+      expect(map.cardKeyDoors, hasLength(entry.value), reason: entry.key);
+      total += entry.value;
+      for (final door in map.cardKeyDoors) {
+        expect(door.closedGround, hasLength(4), reason: entry.key);
+        expect(door.closedCollision, hasLength(4), reason: entry.key);
+        expect(door.openGround, hasLength(4), reason: entry.key);
+        expect(door.openCollision, hasLength(4), reason: entry.key);
+        expect(door.closedGround, isNot(door.openGround), reason: entry.key);
+        expect(door.closedCollision, contains(1), reason: entry.key);
+        expect(door.openCollision, everyElement(0), reason: entry.key);
+        expect(door.flag, startsWith('EVENT_SILPH_CO_'), reason: entry.key);
+      }
+    }
+    expect(total, 20);
+    expect(Maps.get('silph_co_1f').cardKeyDoors, isEmpty);
+    expect(Maps.get('silph_co_elevator').cardKeyDoors, isEmpty);
+
+    final map = Maps.get('silph_co_11f');
+    final door = map.cardKeyDoors.single;
+    expect((door.x, door.y), (6, 12));
+    expect(door.flag, 'EVENT_SILPH_CO_11_UNLOCKED_DOOR');
+    expect(map.cardKeyDoorAt(door.x + 1, door.y + 1)?.flag, door.flag);
+    expect(map.cardKeyDoorAt(0, 0), isNull);
+
+    map.applyCardKeyDoors(const <String>{});
+    for (var i = 0; i < 4; i++) {
+      final tx = door.x + (i % 2), ty = door.y + (i ~/ 2);
+      expect(map.ground[ty * map.width + tx], door.closedGround[i]);
+      expect(map.collision[ty * map.width + tx], door.closedCollision[i]);
+    }
+    expect(map.isSolid(door.x, door.y + 1), isTrue);
+
+    map.applyCardKeyDoors({door.flag});
+    for (var i = 0; i < 4; i++) {
+      final tx = door.x + (i % 2), ty = door.y + (i ~/ 2);
+      expect(map.ground[ty * map.width + tx], door.openGround[i]);
+      expect(map.collision[ty * map.width + tx], 0);
+    }
+    expect(map.isSolid(door.x, door.y + 1), isFalse);
+  });
+
+  test('porta do Ginásio de Cinnabar exige a Chave Secreta', () {
+    final map = Maps.get('cinnabar_island');
+    final warp = map.warpAt(18, 3);
+    expect(warp, isNotNull);
+    expect(warp!.toMap, 'cinnabar_gym');
+    expect(warp.requires, isNull);
+    expect(warp.requiresItem, 'secret_key');
+    expect(warp.blockedText, contains('trancada'));
+    expect(Maps.get('cinnabar_gym').warpAt(16, 17)?.requiresItem, isNull);
+  });
+
+  test('itens de chão Gen 1 têm flag única e não podem ser pegos duas vezes',
+      () {
+    final flags = <String>{};
+    var count = 0;
+    for (final map in Maps.all.values) {
+      for (final item in map.items) {
+        count++;
+        expect(item.flag, isNotNull, reason: '${map.id}/${item.itemId}');
+        expect(flags.add(item.flag!), isTrue,
+            reason: 'flag repetida: ${item.flag}');
+      }
+    }
+    expect(count, greaterThan(100));
   });
 
   test('cache de render usa colunas do atlas', () {

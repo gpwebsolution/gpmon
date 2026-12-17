@@ -53,6 +53,23 @@ void main() {
     expect(ev.where((e) => e.kind == EvKind.sendOut).length, 2);
   });
 
+  test('mensagens de batalha são localizadas em PT e EN', () {
+    Data.language = 'en';
+    addTearDown(() => Data.language = 'pt');
+    final en = _battle().start();
+    expect(
+      en.any((e) => e.kind == EvKind.msg && e.text.startsWith('A wild ')),
+      isTrue,
+    );
+    Data.language = 'pt';
+    final pt = _battle().start();
+    expect(
+      pt.any(
+          (e) => e.kind == EvKind.msg && e.text.contains('selvagem apareceu')),
+      isTrue,
+    );
+  });
+
   test('encontro raro anuncia CRIATURA RARA', () {
     final ev = _battle(rare: true).start();
     final texts = [

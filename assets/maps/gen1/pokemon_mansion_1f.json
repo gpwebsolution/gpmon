@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_cinnabarmansion"
   },
   {
    "name": "battleBg",
@@ -155,7 +155,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -3870,6 +3870,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSION1F_ESCAPE_ROPE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_1f:14:3"
       }
      ]
     },
@@ -3892,6 +3896,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSION1F_CARBOS"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_1f:18:21"
       }
      ]
     }

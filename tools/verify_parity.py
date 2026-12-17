@@ -75,8 +75,11 @@ def main() -> int:
     marts = json.loads(rendered["marts.json"])["marts"]
     dialogue = json.loads(rendered["trainer_dialogue.json"])["trainers"]
     instances = json.loads(rendered["trainer_instances.json"])["trainers"]
+    trades = json.loads(rendered["trades.json"])["trades"]
+    prizes = json.loads(rendered["prizes.json"])["vendors"]
 
     species_keys = {s["key"] for s in species}
+    species_slugs = {s["slug"] for s in species}
     move_keys = {m["key"] for m in moves}
     item_keys = {i["key"] for i in items_doc["items"]} | {
         m["key"] for m in items_doc["machines"]
@@ -86,7 +89,47 @@ def main() -> int:
     item_ids = {i["id"] for i in items_doc["items"]} | {
         m["id"] for m in items_doc["machines"]
     }
+    machine_runtime_ids = {f"tm{m['number']}" for m in items_doc["machines"]}
 
+    trade_ids = {t["id"] for t in trades}
+    if len(trades) != 10 or len(trade_ids) != 10:
+        fail(problems, "trocas não cobrem 10 entradas únicas")
+    if sum(1 for t in trades if t["textId"]) != 9:
+        fail(problems, "trocas usadas deveriam ser 9")
+    for t in trades:
+        prefix = f"troca {t['id']}"
+        if t["giveSpecies"] not in species_slugs:
+            fail(problems, f"{prefix}: dá espécie inexistente {t['giveSpecies']}")
+        if t["receiveSpecies"] not in species_slugs:
+            fail(
+                problems,
+                f"{prefix}: recebe espécie inexistente {t['receiveSpecies']}",
+            )
+        if t["dialogSet"] not in {"casual", "happy", "evolution"}:
+            fail(problems, f"{prefix}: dialogSet inválido {t['dialogSet']}")
+        if not t["nickname"]:
+            fail(problems, f"{prefix}: sem apelido")
+    prize_ids = {v["id"] for v in prizes}
+    prize_text_ids = {v["textId"] for v in prizes}
+    if len(prizes) != 3 or len(prize_ids) != 3 or len(prize_text_ids) != 3:
+        fail(problems, "bancas de prêmios devem ser 3 entradas únicas")
+    for v in prizes:
+        prefix = f"banca {v['id']}"
+        if len(v["prizes"]) != 3:
+            fail(problems, f"{prefix}: esperava 3 prêmios")
+        for prize in v["prizes"]:
+            if prize["price"] <= 0:
+                fail(problems, f"{prefix}: preço inválido")
+            if prize["kind"] == "mon":
+                if prize["species"] not in species_slugs:
+                    fail(problems, f"{prefix}: espécie inválida {prize['species']}")
+                if not (1 <= prize["level"] <= 100):
+                    fail(problems, f"{prefix}: nível inválido {prize['level']}")
+            elif prize["kind"] == "tm":
+                if prize["item"] not in machine_runtime_ids:
+                    fail(problems, f"{prefix}: TM inválida {prize['item']}")
+            else:
+                fail(problems, f"{prefix}: tipo de prêmio inválido")
     if [s["dexNumber"] for s in species] != list(range(1, 152)):
         fail(problems, "espécies não cobrem 1..151")
     if len({s["internalIndex"] for s in species}) != 151:
@@ -450,6 +493,7 @@ def main() -> int:
         f"{len(trainers)} treinadores, {len(wild)} áreas selvagens, "
         f"{len(marts)} lojas, {len(dialogue)} falas de treinador, "
         f"{len(instances)} treinadores de mapa, "
+        f"{len(trades)} trocas, {len(prizes)} bancas de prêmios, "
         f"{len(script_files) - 1} scripts)"
     )
     return 0

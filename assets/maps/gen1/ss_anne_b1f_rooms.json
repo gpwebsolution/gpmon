@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_league"
+   "value": "bgm_ssanne"
   },
   {
    "name": "battleBg",
@@ -60,7 +60,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -2438,6 +2438,10 @@
       {
        "name": "textId",
        "value": "TEXT_SSANNEB1FROOMS_ETHER"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:ss_anne_b1f_rooms:20:2"
       }
      ]
     },
@@ -2460,6 +2464,10 @@
       {
        "name": "textId",
        "value": "TEXT_SSANNEB1FROOMS_TM_REST"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:ss_anne_b1f_rooms:10:2"
       }
      ]
     },
@@ -2482,6 +2490,10 @@
       {
        "name": "textId",
        "value": "TEXT_SSANNEB1FROOMS_MAX_POTION"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:ss_anne_b1f_rooms:12:11"
       }
      ]
     }

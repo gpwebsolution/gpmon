@@ -1,0 +1,172 @@
+{
+ "id": "gen1_cinnabarlabfossilroomscientist1text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_gave_helix_fossil",
+   "then": [
+    {
+     "cmd": "giveCreature",
+     "species": "omanyte",
+     "level": 30
+    },
+    {
+     "cmd": "clearFlag",
+     "flag": "event_gave_helix_fossil"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_omanyte"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "O FÓSSIL ESPIRAL\nvoltou à vida!",
+      "OMANYTE nasceu!\nCuide bem dele!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_gave_dome_fossil",
+     "then": [
+      {
+       "cmd": "giveCreature",
+       "species": "kabuto",
+       "level": 30
+      },
+      {
+       "cmd": "clearFlag",
+       "flag": "event_gave_dome_fossil"
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_kabuto"
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "O FÓSSIL CUPULAR\nvoltou à vida!",
+        "KABUTO nasceu!\nCuide bem dele!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifFlag",
+       "flag": "event_gave_amber",
+       "then": [
+        {
+         "cmd": "giveCreature",
+         "species": "aerodactyl",
+         "level": 30
+        },
+        {
+         "cmd": "clearFlag",
+         "flag": "event_gave_amber"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_got_aerodactyl"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "O ÂMBAR ANTIGO\nvoltou à vida!",
+          "AERODACTYL nasceu!\nCuide bem dele!"
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "ifItem",
+         "item": "helix_fossil",
+         "count": 1,
+         "then": [
+          {
+           "cmd": "takeItem",
+           "item": "helix_fossil",
+           "count": 1
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_gave_helix_fossil"
+          },
+          {
+           "cmd": "text",
+           "text": [
+            "FÓSSIL ESPIRAL!\nVou estudá-lo!",
+            "Volte daqui a\npouco para ver\no resultado!"
+           ]
+          }
+         ],
+         "else": [
+          {
+           "cmd": "ifItem",
+           "item": "dome_fossil",
+           "count": 1,
+           "then": [
+            {
+             "cmd": "takeItem",
+             "item": "dome_fossil",
+             "count": 1
+            },
+            {
+             "cmd": "setFlag",
+             "flag": "event_gave_dome_fossil"
+            },
+            {
+             "cmd": "text",
+             "text": [
+              "FÓSSIL CUPULAR!\nVou estudá-lo!",
+              "Volte daqui a\npouco para ver\no resultado!"
+             ]
+            }
+           ],
+           "else": [
+            {
+             "cmd": "ifItem",
+             "item": "old_amber",
+             "count": 1,
+             "then": [
+              {
+               "cmd": "takeItem",
+               "item": "old_amber",
+               "count": 1
+              },
+              {
+               "cmd": "setFlag",
+               "flag": "event_gave_amber"
+              },
+              {
+               "cmd": "text",
+               "text": [
+                "ÂMBAR ANTIGO!\nVou estudá-lo!",
+                "Volte daqui a\npouco para ver\no resultado!"
+               ]
+              }
+             ],
+             "else": [
+              {
+               "cmd": "text",
+               "text": [
+                "Olá! Eu sou um\ndoutor muito\nimportante!",
+                "Aqui eu estudo\nos raros fósseis\nde Pokémon!",
+                "Ei! Você tem\nalgum fóssil\npara mim?"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

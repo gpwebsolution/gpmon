@@ -73,9 +73,10 @@ class Warp {
   final int toX, toY;
   final Dir toDir;
   final String? requires; // flag exigida
+  final String? requiresItem; // item exigido
   final String? blockedText;
   const Warp(this.x, this.y, this.toMap, this.toX, this.toY, this.toDir,
-      {this.requires, this.blockedText});
+      {this.requires, this.requiresItem, this.blockedText});
 }
 
 class MapItemDef {
@@ -171,6 +172,24 @@ class SwitchDoor {
     required this.offCollision,
     required this.onGround,
     required this.onCollision,
+  });
+}
+
+/// Porta do Silph Co. aberta com a CARD KEY (bloco 2×2).
+class CardKeyDoor {
+  final int x, y;
+  final String flag;
+  final List<int> closedGround, closedCollision;
+  final List<int> openGround, openCollision;
+
+  const CardKeyDoor({
+    required this.x,
+    required this.y,
+    required this.flag,
+    required this.closedGround,
+    required this.closedCollision,
+    required this.openGround,
+    required this.openCollision,
   });
 }
 
@@ -455,6 +474,54 @@ class MapDef {
         open ? gate.openCollision : gate.lockedCollision,
       );
     }
+  }
+
+  /// Portas do Silph Co. destrancadas com a CARD KEY.
+  List<CardKeyDoor> get cardKeyDoors {
+    final raw = properties['cardKeyDoors'];
+    if (raw is! List) return const [];
+    int at(List e, int i) => (e[i] as num).toInt();
+    return [
+      for (final e in raw)
+        if (e is List && e.length >= 19)
+          CardKeyDoor(
+            x: at(e, 0),
+            y: at(e, 1),
+            flag: e[2].toString(),
+            closedGround: [for (var i = 3; i < 7; i++) at(e, i)],
+            closedCollision: [for (var i = 7; i < 11; i++) at(e, i)],
+            openGround: [for (var i = 11; i < 15; i++) at(e, i)],
+            openCollision: [for (var i = 15; i < 19; i++) at(e, i)],
+          ),
+    ];
+  }
+
+  /// Aplica cada porta do Silph Co. conforme sua flag de destrancada.
+  void applyCardKeyDoors(Set<String> flags) {
+    for (final door in cardKeyDoors) {
+      final open = flags.contains(door.flag);
+      _patchBlock(
+        door.x,
+        door.y,
+        open ? door.openGround : door.closedGround,
+        open ? door.openCollision : door.closedCollision,
+      );
+    }
+  }
+
+  /// Porta do Silph Co. que contém o tile `(x, y)`, ou `null`.
+  CardKeyDoor? cardKeyDoorAt(int x, int y) {
+    for (final door in cardKeyDoors) {
+      if (x >= door.x && x < door.x + 2 && y >= door.y && y < door.y + 2) {
+        return door;
+      }
+    }
+    return null;
+  }
+
+  /// Troca o bloco da porta para a versão aberta.
+  void openCardKeyDoor(CardKeyDoor door) {
+    _patchBlock(door.x, door.y, door.openGround, door.openCollision);
   }
 
   void _patchBlock(

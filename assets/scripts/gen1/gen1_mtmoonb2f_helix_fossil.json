@@ -1,0 +1,61 @@
+{
+ "id": "gen1_mtmoonb2f_helix_fossil",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_fossil",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Você já escolheu\num fóssil!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Você quer o\nFÓSSIL ESPIRAL?"
+     ]
+    },
+    {
+     "cmd": "choice",
+     "options": [
+      {
+       "label": "SIM",
+       "commands": [
+        {
+         "cmd": "giveItem",
+         "item": "helix_fossil",
+         "count": 1
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_got_fossil"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "<PLAYER> recebeu o\nFÓSSIL ESPIRAL!"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "NÃO",
+       "commands": [
+        {
+         "cmd": "text",
+         "text": [
+          "Tudo bem, ele\nvai ficar aqui!"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

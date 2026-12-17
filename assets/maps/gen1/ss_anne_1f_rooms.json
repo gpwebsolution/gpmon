@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_league"
+   "value": "bgm_ssanne"
   },
   {
    "name": "battleBg",
@@ -49,7 +49,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -2346,6 +2346,10 @@
       {
        "name": "textId",
        "value": "TEXT_SSANNE1FROOMS_TM_BODY_SLAM"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:ss_anne_1f_rooms:12:15"
       }
      ]
     },

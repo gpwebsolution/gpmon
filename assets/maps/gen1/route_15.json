@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_routes4"
   },
   {
    "name": "battleBg",
@@ -291,7 +291,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -5474,6 +5474,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROUTE15_TM_RAGE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:route_15:18:5"
       }
      ]
     }

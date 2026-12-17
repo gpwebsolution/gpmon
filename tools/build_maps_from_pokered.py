@@ -19,6 +19,7 @@ import json
 import math
 import re
 import sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from PIL import Image
@@ -33,6 +34,7 @@ from build_data_from_pokered import (
     split_args,
     strip_comment,
 )
+from render_music import MUSIC_CONST_TARGETS
 
 META = {"source": "pret/pokered", "formatVersion": 1}
 
@@ -57,6 +59,37 @@ DMG = [
     (48, 98, 48),
     (15, 56, 15),
 ]
+
+# Tons 0..3 do atlas colorido (mais claro -> mais escuro), por tileset.
+PALETTES = {
+    "OVERWORLD": [(248, 240, 216), (184, 216, 120), (176, 112, 64), (48, 32, 24)],
+    "FOREST": [(232, 244, 200), (152, 200, 96), (64, 112, 48), (24, 48, 24)],
+    "PLATEAU": [(248, 240, 224), (200, 184, 160), (120, 104, 80), (40, 32, 24)],
+    "CAVERN": [(232, 224, 208), (176, 160, 144), (104, 88, 72), (40, 32, 24)],
+    "UNDERGROUND": [(224, 216, 200), (160, 144, 128), (88, 72, 64), (32, 24, 24)],
+    "CEMETERY": [(240, 232, 248), (176, 152, 200), (96, 72, 128), (32, 24, 48)],
+    "HOUSE": [(255, 240, 216), (224, 168, 120), (152, 88, 56), (48, 24, 16)],
+    "POKECENTER": [(255, 240, 240), (224, 160, 176), (176, 80, 104), (56, 24, 32)],
+    "GYM": [(240, 232, 216), (200, 184, 136), (120, 96, 72), (40, 24, 16)],
+    "LAB": [(240, 244, 248), (168, 184, 200), (96, 112, 136), (32, 40, 56)],
+    "MANSION": [(248, 240, 232), (192, 160, 152), (120, 88, 88), (40, 24, 32)],
+    "SHIP": [(232, 244, 248), (144, 192, 216), (64, 112, 144), (24, 40, 56)],
+    "GATE": [(248, 240, 224), (208, 184, 152), (128, 104, 80), (40, 32, 24)],
+    "INTERIOR": [(248, 240, 232), (208, 176, 152), (128, 96, 80), (40, 24, 24)],
+}
+DEFAULT_PALETTE = "OVERWORLD"
+PALETTE_GROUPS = {
+    "REDS_HOUSE_1": "HOUSE",
+    "REDS_HOUSE_2": "HOUSE",
+    "MART": "POKECENTER",
+    "DOJO": "GYM",
+    "FOREST_GATE": "GATE",
+    "MUSEUM": "GATE",
+    "SHIP_PORT": "SHIP",
+    "FACILITY": "LAB",
+    "LOBBY": "INTERIOR",
+    "CLUB": "INTERIOR",
+}
 
 WATER_8PX_TILE = 0x14
 
@@ -573,13 +606,21 @@ def compose_quadrant(
     return tuple(out)
 
 
-def tile_png(pixels: tuple[int, ...]) -> Image.Image:
+def palette_for(tileset: str) -> list[tuple[int, int, int]]:
+    key = PALETTE_GROUPS.get(tileset, tileset)
+    return PALETTES.get(key, PALETTES[DEFAULT_PALETTE])
+
+
+def tile_png(
+    pixels: tuple[int, ...],
+    palette: list[tuple[int, int, int]] = DMG,
+) -> Image.Image:
     im = Image.new("RGBA", (TILE, TILE))
     dst = im.load()
     for y in range(TILE):
         for x in range(TILE):
             value = pixels[y * TILE + x]
-            dst[x, y] = (*DMG[value], 255)
+            dst[x, y] = (*palette[value], 255)
     return im
 
 
@@ -669,6 +710,26 @@ def battle_bg(tileset: str) -> str:
     return "grass"
 
 
+def map_songs(pokered: Path) -> dict[str, str]:
+    """Le data/maps/songs.asm: constante do mapa -> asset de musica do Red."""
+    path = pokered / "data/maps/songs.asm"
+    out: dict[str, str] = {}
+    if not path.exists():
+        return out
+    for raw in read(path).splitlines():
+        match = re.search(
+            r"db\s+(MUSIC_\w+)\s*,\s*BANK\([^)]*\)\s*;\s*(\w+)",
+            raw,
+        )
+        if not match:
+            continue
+        music, const = match.groups()
+        asset = MUSIC_CONST_TARGETS.get(music)
+        if asset:
+            out[const] = asset
+    return out
+
+
 def bgm_for(const: str, tileset: str) -> str:
     if "POKECENTER" in const:
         return "bgm_center"
@@ -723,6 +784,7 @@ def build(
     consts = map_consts(pokered)
     const_size = {name: (w, h) for name, w, h in consts}
     names = map_names(pokered)
+    songs = map_songs(pokered)
     headers = parse_headers(pokered)
     objects = parse_objects(pokered)
     map_blocks = parse_map_blocks(pokered)
@@ -1074,6 +1136,73 @@ def build(
             )
         cinnabar["gymGates"] = gates
 
+    # Portas do Silph Co. destrancadas com a CARD KEY (`card_key.asm`): cada
+    # linha guarda [tileX, tileY, flag, *fechada, *aberta] resolvidos no atlas.
+    # O bloco aberto é $0E (ou $03 no 11º andar).
+    card_key_doors = {
+        "SILPH_CO_2F": [
+            (2, 2, 0x54, "EVENT_SILPH_CO_2_UNLOCKED_DOOR1"),
+            (2, 5, 0x54, "EVENT_SILPH_CO_2_UNLOCKED_DOOR2"),
+        ],
+        "SILPH_CO_3F": [
+            (4, 4, 0x5F, "EVENT_SILPH_CO_3_UNLOCKED_DOOR1"),
+            (8, 4, 0x5F, "EVENT_SILPH_CO_3_UNLOCKED_DOOR2"),
+        ],
+        "SILPH_CO_4F": [
+            (2, 6, 0x54, "EVENT_SILPH_CO_4_UNLOCKED_DOOR1"),
+            (6, 4, 0x54, "EVENT_SILPH_CO_4_UNLOCKED_DOOR2"),
+        ],
+        "SILPH_CO_5F": [
+            (3, 2, 0x5F, "EVENT_SILPH_CO_5_UNLOCKED_DOOR1"),
+            (3, 6, 0x5F, "EVENT_SILPH_CO_5_UNLOCKED_DOOR2"),
+            (7, 5, 0x5F, "EVENT_SILPH_CO_5_UNLOCKED_DOOR3"),
+        ],
+        "SILPH_CO_6F": [
+            (2, 6, 0x5F, "EVENT_SILPH_CO_6_UNLOCKED_DOOR"),
+        ],
+        "SILPH_CO_7F": [
+            (5, 3, 0x54, "EVENT_SILPH_CO_7_UNLOCKED_DOOR1"),
+            (10, 2, 0x54, "EVENT_SILPH_CO_7_UNLOCKED_DOOR2"),
+            (10, 6, 0x54, "EVENT_SILPH_CO_7_UNLOCKED_DOOR3"),
+        ],
+        "SILPH_CO_8F": [
+            (3, 4, 0x5F, "EVENT_SILPH_CO_8_UNLOCKED_DOOR"),
+        ],
+        "SILPH_CO_9F": [
+            (1, 4, 0x5F, "EVENT_SILPH_CO_9_UNLOCKED_DOOR1"),
+            (9, 2, 0x54, "EVENT_SILPH_CO_9_UNLOCKED_DOOR2"),
+            (9, 5, 0x54, "EVENT_SILPH_CO_9_UNLOCKED_DOOR3"),
+            (5, 6, 0x5F, "EVENT_SILPH_CO_9_UNLOCKED_DOOR4"),
+        ],
+        "SILPH_CO_10F": [
+            (5, 4, 0x54, "EVENT_SILPH_CO_10_UNLOCKED_DOOR"),
+        ],
+        "SILPH_CO_11F": [
+            (3, 6, 0x20, "EVENT_SILPH_CO_11_UNLOCKED_DOOR"),
+        ],
+    }
+    for const, entries in card_key_doors.items():
+        silph = maps_out.get(const)
+        if silph is None:
+            continue
+        key = silph["tilesetKey"]
+        open_block = 0x03 if const == "SILPH_CO_11F" else 0x0E
+        rows: list[list] = []
+        for bx, by, closed_block, flag in entries:
+            closed_ground, closed_collision = resolve_block(key, closed_block)
+            open_ground, open_collision = resolve_block(key, open_block)
+            rows.append(
+                [
+                    bx * 2,
+                    by * 2,
+                    flag,
+                    *closed_ground,
+                    *closed_collision,
+                    *open_ground,
+                    *open_collision,
+                ]
+            )
+        silph["cardKeyDoors"] = rows
 
     # Resolve warps (inclusive LAST_MAP) depois de ler todos os mapas.
     warp_targets: dict[str, list[dict]] = {}
@@ -1120,15 +1249,18 @@ def build(
                         f"{dest_const}"
                     )
                 target = map_warps[dest_const][index]
-            rows.append(
-                {
-                    "x": warp["x"],
-                    "y": warp["y"],
-                    "to": dest_const,
-                    "toX": target["x"],
-                    "toY": target["y"],
-                }
-            )
+            row = {
+                "x": warp["x"],
+                "y": warp["y"],
+                "to": dest_const,
+                "toX": target["x"],
+                "toY": target["y"],
+            }
+            # Porta do Ginásio de Cinnabar trancada sem a SECRET_KEY.
+            if const == "CINNABAR_ISLAND" and dest_const == "CINNABAR_GYM":
+                row["requiresItem"] = "secret_key"
+                row["blockedText"] = "A porta está\ntrancada..."
+            rows.append(row)
         warp_targets[const] = rows
 
     rendered: dict[str, bytes] = {}
@@ -1150,6 +1282,16 @@ def build(
                 0 <= warp["x"] < data["width"] and 0 <= warp["y"] < data["height"]
             ):
                 continue
+            warp_props = {
+                "toMap": slug(warp["to"]),
+                "toX": warp["toX"],
+                "toY": warp["toY"],
+                "toDir": "down" if tileset not in OUTDOOR_TILESETS else "up",
+            }
+            if warp.get("requiresItem"):
+                warp_props["requiresItem"] = warp["requiresItem"]
+            if warp.get("blockedText"):
+                warp_props["blockedText"] = warp["blockedText"]
             out_objects.append(
                 {
                     "name": f"warp_{map_slug}_{warp['x']}_{warp['y']}",
@@ -1158,16 +1300,7 @@ def build(
                     "y": warp["y"],
                     "width": 1,
                     "height": 1,
-                    "properties": property_list(
-                        {
-                            "toMap": slug(warp["to"]),
-                            "toX": warp["toX"],
-                            "toY": warp["toY"],
-                            "toDir": "down"
-                            if tileset not in OUTDOOR_TILESETS
-                            else "up",
-                        }
-                    ),
+                    "properties": property_list(warp_props),
                 }
             )
 
@@ -1207,6 +1340,7 @@ def build(
                                 "itemId": runtime_item(obj["item"]),
                                 "count": 1,
                                 "textId": obj["text"],
+                                "flag": f"floor_item:{map_slug}:{ox}:{oy}",
                             }
                         ),
                     }
@@ -1307,6 +1441,34 @@ def build(
                 }
             )
 
+        if map_slug == "pokemon_tower_7f":
+            out_objects.append(
+                {
+                    "name": "npc_pokemon_tower_7f_10_4",
+                    "type": "npc",
+                    "x": 10,
+                    "y": 4,
+                    "width": 1,
+                    "height": 1,
+                    "properties": property_list(
+                        {
+                            "id": "pokemon_tower_7f_text_pokemontower7f_ghost",
+                            "sprite": "static",
+                            "role": "talk",
+                            "dir": "down",
+                            "movement": "STAY",
+                            "range": "DOWN",
+                            "originalSprite": "SPRITE_GHOST",
+                            "textId": "TEXT_POKEMONTOWER7F_GHOST",
+                            "staticSpecies": "marowak",
+                            "staticLevel": 30,
+                            "lines": [],
+                            "sight": 0,
+                        }
+                    ),
+                }
+            )
+
         # Garante que tiles de warp sejam pisáveis.
         for warp in warp_targets[const]:
             if not (
@@ -1333,7 +1495,7 @@ def build(
             "displayName": names.get(name, const.replace("_", " ").title()),
             "tileset": tileset,
             "border": data["border"],
-            "bgm": bgm_for(const, tileset),
+            "bgm": songs.get(const) or bgm_for(const, tileset),
             "battleBg": battle_bg(tileset),
             "connections": data["connections"],
             **wild_props,
@@ -1365,6 +1527,8 @@ def build(
             props["switchDoors"] = data["switchDoors"]
         if "gymGates" in data:
             props["gymGates"] = data["gymGates"]
+        if "cardKeyDoors" in data:
+            props["cardKeyDoors"] = data["cardKeyDoors"]
         map_json = {
             "type": "map",
             "version": 1,
@@ -1457,11 +1621,23 @@ def build(
     ).encode("utf-8")
 
     images = atlas.finalize()
+    usage: dict[int, Counter[str]] = defaultdict(Counter)
+    for const in ordered:
+        data = maps_out[const]
+        palette = palette_for(data["tileset"])
+        key = next(k for k, v in PALETTES.items() if v == palette)
+        for index in data["ground"]:
+            if index >= 0:
+                usage[index][key] += 1
     columns = ATLAS_COLUMNS
     rows = max(1, math.ceil(len(images) / columns))
     sheet = Image.new("RGBA", (columns * TILE, rows * TILE), (0, 0, 0, 0))
     for i, pixels in enumerate(images):
-        sheet.paste(tile_png(pixels), ((i % columns) * TILE, (i // columns) * TILE))
+        key = usage[i].most_common(1)[0][0] if usage[i] else DEFAULT_PALETTE
+        sheet.paste(
+            tile_png(pixels, PALETTES[key]),
+            ((i % columns) * TILE, (i // columns) * TILE),
+        )
     import io
 
     buffer = io.BytesIO()

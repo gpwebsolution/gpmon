@@ -70,7 +70,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -7194,6 +7194,10 @@
       {
        "name": "textId",
        "value": "TEXT_VIRIDIANFOREST_ANTIDOTE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:viridian_forest:25:11"
       }
      ]
     },
@@ -7216,6 +7220,10 @@
       {
        "name": "textId",
        "value": "TEXT_VIRIDIANFOREST_POTION"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:viridian_forest:12:29"
       }
      ]
     },
@@ -7238,6 +7246,10 @@
       {
        "name": "textId",
        "value": "TEXT_VIRIDIANFOREST_POKE_BALL"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:viridian_forest:1:31"
       }
      ]
     },

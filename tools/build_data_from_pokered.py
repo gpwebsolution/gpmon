@@ -158,6 +158,29 @@ def parse_pointer_list(path: Path, table: str) -> list[str]:
     return out
 
 
+def parse_pointer_list_after_assert(path: Path, table: str) -> list[str]:
+    """Lê os ponteiros que vêm depois do primeiro `assert_table_length`."""
+    text = read(path)
+    start = text.index(table + ":")
+    out: list[str] = []
+    seen_assert = False
+    for line in text[start:].splitlines()[1:]:
+        code = strip_comment(line).strip()
+        if not code:
+            continue
+        if code.startswith("assert_table_length"):
+            if seen_assert:
+                break
+            seen_assert = True
+            continue
+        if not seen_assert:
+            continue
+        m = re.match(r"dw\s+(\w+)", code)
+        if m:
+            out.append(m.group(1))
+    return out
+
+
 def parse_labelled_blocks(path: Path, suffix: str) -> dict[str, str]:
     text = read(path)
     blocks: dict[str, str] = {}
@@ -645,6 +668,52 @@ def move_declarative_effects(effect: str) -> list[dict]:
     return [{"kind": "deferred", "effect": effect}]
 
 
+_EXPLICIT_ANIMS = {"fire", "water", "grass", "poison", "ice"}
+
+
+def status_anim_category(effect: str) -> str:
+    """Subfamília visual dos golpes de status, a partir do efeito do Red.
+
+    Separa cura, sono, veneno, paralisia, confusão e variações de atributo;
+    efeitos de tela/estado sem partícula própria ficam na família genérica.
+    """
+    if effect == "HEAL_EFFECT":
+        return "status_heal"
+    if effect == "SLEEP_EFFECT":
+        return "status_sleep"
+    if effect == "POISON_EFFECT":
+        return "status_poison"
+    if effect == "PARALYZE_EFFECT":
+        return "status_paralyze"
+    if effect == "CONFUSION_EFFECT":
+        return "status_confuse"
+    if "_UP" in effect:
+        return "status_up"
+    if "_DOWN" in effect:
+        return "status_down"
+    return "status"
+
+
+def move_anim_category(
+    power: int, move_type: str, category: str, effect: str = ""
+) -> str:
+    """Categoria de animação usada por `lib/ui/fx/move_fx.dart`.
+
+    O Red escolhe a animação em `data/moves/animations.asm`; aqui derivamos a
+    família visual a partir do tipo/categoria/efeito para não deixar todo golpe
+    da Gen 1 cair em `contact`. Tipos sem família dedicada devolvem o próprio
+    nome (o motor já tem reserva por tipo).
+    """
+    if power == 0 or category == "status":
+        return status_anim_category(effect)
+    t = move_type.lower()
+    if t in _EXPLICIT_ANIMS:
+        return t
+    if t == "normal":
+        return "contact"
+    return t
+
+
 def build_moves(pokered: Path) -> dict:
     names = parse_quoted_list(pokered / "data/moves/names.asm", r'li\s+"([^"]+)"')
     effect_ids, _ = parse_const_table(pokered / "constants/move_effect_constants.asm")
@@ -683,6 +752,9 @@ def build_moves(pokered: Path) -> dict:
                 "pp": asm_int(pp),
                 "priority": priority,
                 "highCrit": key in high_crit,
+                "anim": move_anim_category(
+                    power_value, move_type, category, effect
+                ),
                 "effects": move_declarative_effects(effect),
             }
         )
@@ -691,6 +763,269 @@ def build_moves(pokered: Path) -> dict:
     if {m["key"] for m in moves if m["highCrit"]} != high_crit:
         raise ValueError("HighCriticalMoves fora do moves.asm")
     return {"meta": {**META, "count": len(moves)}, "moves": moves}
+
+
+# --------------------------------------------------------------------------
+# Animações de batalha (F51)
+# --------------------------------------------------------------------------
+def parse_named_blocks(path: Path) -> dict[str, list[str]]:
+    """Mapeia cada rótulo de nível 0 para as linhas de código seguintes.
+
+    Lidar com rótulos consecutivos (`PoundAnim:`/`StruggleAnim:`) é essencial
+    em `animations.asm`: o corpo pertence a todos eles.
+    """
+    blocks: dict[str, list[str]] = {}
+    labels: list[str] = []
+    body: list[str] | None = None
+    for raw in read(path).splitlines():
+        line = strip_comment(raw).strip()
+        if not line:
+            continue
+        label = re.match(r"^(\w+):$", line)
+        if label:
+            if body is not None:
+                for name in labels:
+                    blocks[name] = body
+                body = None
+                labels = []
+            labels.append(label.group(1))
+            continue
+        if not labels:
+            continue
+        if body is None:
+            body = []
+        body.append(line)
+    if body is not None:
+        for name in labels:
+            blocks[name] = body
+    return blocks
+
+
+def parse_anim_steps(lines: list[str]) -> list[dict]:
+    steps: list[dict] = []
+    for line in lines:
+        if not line.startswith("battle_anim "):
+            continue
+        args = split_args(line[len("battle_anim ") :])
+        if len(args) == 4:
+            steps.append(
+                {
+                    "kind": "subanim",
+                    "sound": args[0],
+                    "subanim": args[1],
+                    "tileset": asm_int(args[2]),
+                    "delay": asm_int(args[3]),
+                }
+            )
+        elif len(args) == 2:
+            steps.append(
+                {"kind": "effect", "sound": args[0], "effect": args[1]}
+            )
+        else:
+            raise ValueError(f"battle_anim inválido: {line}")
+    return steps
+
+
+def parse_frame_blocks(pokered: Path) -> list[list[list[int]]]:
+    path = pokered / "data/battle_anims/frame_blocks.asm"
+    labels = parse_pointer_list(path, "FrameBlockPointers")
+    blocks = parse_named_blocks(path)
+    frames: list[list[list[int]]] = []
+    for name in labels:
+        lines = blocks[name]
+        count = asm_int(split_args(lines[0][len("db ") :])[0])
+        sprites: list[list[int]] = []
+        for line in lines[1:]:
+            if not line.startswith("dbsprite "):
+                continue
+            xt, yt, xp, yp, tile, attrs = split_args(line[len("dbsprite ") :])
+            x = asm_int(xt) * 8 + asm_int(xp)
+            y = asm_int(yt) * 8 + asm_int(yp)
+            flags = 0
+            if "OAM_XFLIP" in attrs:
+                flags |= 1
+            if "OAM_YFLIP" in attrs:
+                flags |= 2
+            sprites.append([x, y, asm_int(tile), flags])
+        # O Red declara a contagem e desenha só os primeiros `count` sprites;
+        # alguns blocos (ex.: FrameBlock62) trazem um sprite extra ignorado.
+        if len(sprites) < count:
+            raise ValueError(f"{name}: {len(sprites)} sprites, esperava {count}")
+        frames.append(sprites[:count])
+    return frames
+
+
+def parse_base_coords(pokered: Path) -> list[list[int]]:
+    path = pokered / "data/battle_anims/base_coords.asm"
+    coords: list[list[int]] = []
+    inside = False
+    for raw in read(path).splitlines():
+        line = strip_comment(raw).strip()
+        if line.startswith("FrameBlockBaseCoords:"):
+            inside = True
+            continue
+        if not inside or not line.startswith("db "):
+            if line.startswith("assert_table_length"):
+                break
+            continue
+        y, x = split_args(line[len("db ") :])
+        coords.append([asm_int(y), asm_int(x)])
+    return coords
+
+
+def parse_subanims(pokered: Path, consts: dict[str, int]) -> list[dict]:
+    path = pokered / "data/battle_anims/subanimations.asm"
+    labels = parse_pointer_list(path, "SubanimationPointers")
+    blocks = parse_named_blocks(path)
+    subanims: list[dict] = []
+    for name in labels:
+        lines = blocks[name]
+        header = re.match(r"subanim\s+(\w+),\s*(\d+)", lines[0])
+        if header is None:
+            raise ValueError(f"{name}: cabeçalho subanim inválido")
+        kind = consts[header.group(1)]
+        count = int(header.group(2))
+        entries: list[list[int]] = []
+        for line in lines[1:]:
+            if not line.startswith("db "):
+                continue
+            parts = split_args(line[len("db ") :])
+            if len(parts) != 3:
+                continue
+            entries.append(
+                [consts[parts[0]], consts[parts[1]], consts[parts[2]]]
+            )
+        if len(entries) != count:
+            raise ValueError(f"{name}: {len(entries)} quadros, esperava {count}")
+        subanims.append({"type": kind, "frames": entries})
+    return subanims
+
+
+def build_battle_anims(pokered: Path) -> dict:
+    consts, _ = parse_const_table(
+        pokered / "constants/move_animation_constants.asm"
+    )
+    frame_blocks = parse_frame_blocks(pokered)
+    base_coords = parse_base_coords(pokered)
+    subanims = parse_subanims(pokered, consts)
+    anim_blocks = parse_named_blocks(pokered / "data/moves/animations.asm")
+    anim_labels = parse_pointer_list(
+        pokered / "data/moves/animations.asm", "AttackAnimationPointers"
+    )[:165]
+    aux_labels = parse_pointer_list_after_assert(
+        pokered / "data/moves/animations.asm", "AttackAnimationPointers"
+    )
+    all_labels = anim_labels + aux_labels
+
+    moves = build_moves(pokered)["moves"]
+    if len(moves) != len(anim_labels):
+        raise ValueError("moves.asm e animations.asm divergem em tamanho")
+
+    special_effects: dict[str, int] = {}
+    tile_counts = {0: 79, 1: 79, 2: 64}
+
+    def prepare(label: str, steps: list[dict]) -> list[dict]:
+        if not steps:
+            raise ValueError(f"{label}: animação vazia")
+        for step in steps:
+            if step["kind"] == "subanim":
+                sub_name = step["subanim"]
+                if sub_name not in consts:
+                    raise ValueError(f"{label}: subanim {sub_name} desconhecida")
+                index = consts[sub_name]
+                if index >= len(subanims):
+                    raise ValueError(f"{label}: subanim {sub_name} fora da tabela")
+                step["subanimName"] = sub_name
+                step["subanim"] = index
+                tileset = step["tileset"]
+                if tileset not in tile_counts:
+                    raise ValueError(f"{label}: tileset {tileset} inválido")
+                for fb, _coord, _mode in subanims[index]["frames"]:
+                    if fb >= len(frame_blocks):
+                        raise ValueError(f"{label}: frame block {fb} inexistente")
+                    for _x, _y, tile, _flags in frame_blocks[fb]:
+                        if tile >= tile_counts[tileset]:
+                            raise ValueError(
+                                f"{label}: tile {tile} fora do tileset {tileset}"
+                            )
+            else:
+                effect = step["effect"]
+                if effect not in consts:
+                    raise ValueError(f"{label}: efeito {effect} desconhecido")
+                special_effects[effect] = consts[effect]
+        return steps
+
+    move_anims: dict[str, list[dict]] = {}
+    for move, label in zip(moves, anim_labels):
+        move_anims[move["key"]] = prepare(
+            label, parse_anim_steps(anim_blocks.get(label, []))
+        )
+
+    # Animações auxiliares de item/captura usadas em batalha (Pokébola).
+    move_consts, _ = parse_const_table(
+        pokered / "constants/move_constants.asm"
+    )
+    aux_names = (
+        "TOSS_ANIM",
+        "GREATTOSS_ANIM",
+        "ULTRATOSS_ANIM",
+        "SHAKE_ANIM",
+        "POOF_ANIM",
+        "BLOCKBALL_ANIM",
+        "HIDEPIC_ANIM",
+        "SHOWPIC_ANIM",
+    )
+    aux_anims: dict[str, list[dict]] = {}
+    for name in aux_names:
+        if name not in move_consts:
+            raise ValueError(f"constante {name} desconhecida")
+        index = move_consts[name] - 1
+        if index < 0 or index >= len(all_labels):
+            raise ValueError(f"{name}: índice {index} fora de AttackAnimationPointers")
+        label = all_labels[index]
+        aux_anims[name] = prepare(
+            label, parse_anim_steps(anim_blocks.get(label, []))
+        )
+
+    for sub in subanims:
+        for fb, coord, mode in sub["frames"]:
+            if fb >= len(frame_blocks):
+                raise ValueError(f"subanim usa frame block {fb} inexistente")
+            if coord >= len(base_coords):
+                raise ValueError(f"subanim usa base coord {coord} inexistente")
+            if mode not in (0, 1, 2, 3, 4):
+                raise ValueError(f"modo de frame block {mode} inválido")
+
+    return {
+        "meta": {
+            **META,
+            "moveCount": len(move_anims),
+            "subanimCount": len(subanims),
+            "frameBlockCount": len(frame_blocks),
+            "baseCoordCount": len(base_coords),
+            "tileSize": 8,
+            "tilesets": [
+                {
+                    "image": "assets/images/fx/gen1_move_anim_0.png",
+                    "tiles": 79,
+                },
+                {
+                    "image": "assets/images/fx/gen1_move_anim_1.png",
+                    "tiles": 79,
+                },
+                {
+                    "image": "assets/images/fx/gen1_move_anim_0.png",
+                    "tiles": 64,
+                },
+            ],
+        },
+        "baseCoords": base_coords,
+        "frameBlocks": frame_blocks,
+        "subanims": subanims,
+        "specialEffects": special_effects,
+        "moves": move_anims,
+        "auxAnims": aux_anims,
+    }
 
 
 # --------------------------------------------------------------------------
@@ -1567,6 +1902,173 @@ def build_starters(pokered: Path) -> dict:
 
 
 # --------------------------------------------------------------------------
+# Prêmios do Cassino (moedas)
+# --------------------------------------------------------------------------
+def build_prizes(pokered: Path, species_doc: dict, items_doc: dict) -> dict:
+    """Banca de prêmios do Cassino (`data/events/prizes.asm`, variante Red)."""
+    def red_only(text: str) -> str:
+        stack: list[bool] = []
+        active = True
+        out = []
+        for raw in text.splitlines():
+            code = strip_comment(raw).strip()
+            if re.match(r"IF\s+DEF\(_RED\)", code):
+                stack.append(active)
+                continue
+            if re.match(r"IF\s+DEF\(_BLUE\)", code):
+                stack.append(active)
+                active = False
+                continue
+            if code.startswith("ELSE"):
+                active = not active
+                continue
+            if code.startswith("ENDC"):
+                active = stack.pop() if stack else True
+                continue
+            if active:
+                out.append(raw)
+        return "\n".join(out)
+
+    def block(text: str, label: str) -> str:
+        match = re.search(
+            rf"^{label}:(.*?)(?=^[A-Za-z_]\w*:|\Z)", text, re.M | re.S
+        )
+        if match is None:
+            raise ValueError(f"{label} ausente em prizes.asm")
+        return match.group(1)
+
+    species_by_key = {s["key"]: s for s in species_doc["species"]}
+    machines = {m["move"]: f"tm{m['number']}" for m in items_doc["machines"]}
+    prizes_text = red_only(read(pokered / "data/events/prizes.asm"))
+    levels_text = red_only(read(pokered / "data/events/prize_mon_levels.asm"))
+
+    levels: dict[str, int] = {}
+    for symbol, level in re.findall(
+        r"db\s+(\w+)\s*,\s*(\d+)", block(levels_text, "PrizeMonLevelDictionary")
+    ):
+        levels[symbol] = int(level)
+
+    def entries(label: str) -> list[str]:
+        return re.findall(r"db\s+(\w+)", block(prizes_text, label))
+
+    def costs(label: str) -> list[int]:
+        return [int(c) for c in re.findall(r"bcd2\s+(\d+)", block(prizes_text, label))]
+
+    def mon_vendor(vid: str, text_id: str, entries_label: str, cost_label: str) -> dict:
+        species = entries(entries_label)
+        prices = costs(cost_label)
+        if len(species) != 3 or len(prices) != 3:
+            raise ValueError(f"{entries_label}: esperava 3 prêmios")
+        out = []
+        for symbol, price in zip(species, prices):
+            if symbol not in species_by_key or symbol not in levels:
+                raise ValueError(f"prêmio: espécie {symbol} desconhecida")
+            out.append(
+                {
+                    "kind": "mon",
+                    "species": species_by_key[symbol]["slug"],
+                    "level": levels[symbol],
+                    "price": price,
+                }
+            )
+        return {"id": vid, "kind": "mon", "textId": text_id, "prizes": out}
+
+    tm_symbols = entries("PrizeMenuTMsEntries")
+    tm_prices = costs("PrizeMenuTMsCost")
+    if len(tm_symbols) != 3 or len(tm_prices) != 3:
+        raise ValueError("PrizeMenuTMs: esperava 3 prêmios")
+    tm_prizes = []
+    for symbol, price in zip(tm_symbols, tm_prices):
+        move = symbol[len("TM_"):] if symbol.startswith("TM_") else symbol
+        if move not in machines:
+            raise ValueError(f"prêmio: TM {symbol} desconhecida")
+        tm_prizes.append({"kind": "tm", "item": machines[move], "price": price})
+
+    vendors = [
+        mon_vendor(
+            "mon1",
+            "TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_1",
+            "PrizeMenuMon1Entries",
+            "PrizeMenuMon1Cost",
+        ),
+        mon_vendor(
+            "mon2",
+            "TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_2",
+            "PrizeMenuMon2Entries",
+            "PrizeMenuMon2Cost",
+        ),
+        {
+            "id": "tms",
+            "kind": "tm",
+            "textId": "TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_3",
+            "prizes": tm_prizes,
+        },
+    ]
+    return {"meta": {**META, "count": len(vendors)}, "vendors": vendors}
+
+
+# --------------------------------------------------------------------------
+# Trocas dentro do jogo
+# --------------------------------------------------------------------------
+def build_trades(pokered: Path, species_doc: dict) -> dict:
+    """Tabela de trocas NPC (`data/events/trades.asm`) com o `textId` do NPC.
+
+    `TRADE_FOR_*` segue a ordem de `constants/script_constants.asm`; cada
+    script que chama `DoInGameTradeDialogue` liga a constante ao texto do NPC
+    via `dw_const <Label>, TEXT_...`.
+    """
+    species_by_key = {s["key"]: s for s in species_doc["species"]}
+    order_text = read(pokered / "constants/script_constants.asm")
+    order = re.findall(r"^\s*const\s+(TRADE_FOR_\w+)", order_text, re.M)
+    rows = []
+    pattern = re.compile(
+        r'^\s*npctrade\s+(\w+)\s*,\s*(\w+)\s*,\s*(\w+)\s*,\s*"([^"]+)"'
+    )
+    for raw in read(pokered / "data/events/trades.asm").splitlines():
+        match = pattern.match(raw)
+        if match is None:
+            continue
+        give, receive, dialog, nickname = match.groups()
+        rows.append((give, receive, dialog, nickname))
+    if len(rows) != len(order):
+        raise ValueError(f"trades.asm tem {len(rows)} trocas; esperava {len(order)}")
+
+    text_ids: dict[str, str] = {}
+    pointer_re = re.compile(r"dw_const\s+(\w+)\s*,\s*(TEXT_\w+)")
+    trade_re = re.compile(r"TRADE_FOR_(\w+)")
+    label_re = re.compile(r"^([A-Za-z0-9_]+):")
+    for path in sorted((pokered / "scripts").glob("*.asm")):
+        text = read(path)
+        pointers = dict(pointer_re.findall(text))
+        current = None
+        for raw in text.splitlines():
+            label = label_re.match(raw)
+            if label:
+                current = label.group(1)
+            trade = trade_re.search(raw)
+            if trade and current in pointers:
+                text_ids[trade.group(1)] = pointers[current]
+
+    trades = []
+    for const, (give, receive, dialog, nickname) in zip(order, rows):
+        short = const[len("TRADE_FOR_"):]
+        for key in (give, receive):
+            if key not in species_by_key:
+                raise ValueError(f"trades.asm: espécie {key} desconhecida")
+        trades.append(
+            {
+                "id": short.lower(),
+                "giveSpecies": species_by_key[give]["slug"],
+                "receiveSpecies": species_by_key[receive]["slug"],
+                "nickname": nickname,
+                "dialogSet": dialog[len("TRADE_DIALOGSET_"):].lower(),
+                "textId": text_ids.get(short),
+            }
+        )
+    return {"meta": {**META, "count": len(trades)}, "trades": trades}
+
+
+# --------------------------------------------------------------------------
 # Tradução pt-BR (pokeazul-ptbr)
 # --------------------------------------------------------------------------
 def _decode_pages(pages: list[list[str]]) -> list[list[str]]:
@@ -1654,6 +2156,7 @@ def build_all(pokered: Path, ptbr: Path | None = None) -> dict[str, str]:
     payloads = {
         "species.json": build_species(pokered, maps, text_index),
         "moves.json": build_moves(pokered),
+        "battle_anims.json": build_battle_anims(pokered),
         "types.json": build_types(pokered),
         "items.json": build_items(pokered),
         "marts.json": build_marts(pokered),
@@ -1665,6 +2168,10 @@ def build_all(pokered: Path, ptbr: Path | None = None) -> dict[str, str]:
         "wild.json": build_wild(pokered, maps),
         "starters.json": build_starters(pokered),
     }
+    payloads["trades.json"] = build_trades(pokered, payloads["species.json"])
+    payloads["prizes.json"] = build_prizes(
+        pokered, payloads["species.json"], payloads["items.json"]
+    )
     if ptbr is not None:
         payloads["text_pt.json"] = build_ptbr_text(pokered, ptbr, payloads)
     return {

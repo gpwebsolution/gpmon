@@ -1,0 +1,58 @@
+{
+ "id": "gen1_bikeshopclerk",
+ "commands": [
+  {
+   "cmd": "ifItem",
+   "item": "bicycle",
+   "count": 1,
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "É uma BICICLETA\nmuito boa! Você\npode ir aonde\nquiser!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifItem",
+     "item": "bike_voucher",
+     "count": 1,
+     "then": [
+      {
+       "cmd": "takeItem",
+       "item": "bike_voucher",
+       "count": 1
+      },
+      {
+       "cmd": "giveItem",
+       "item": "bicycle",
+       "count": 1
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_bicycle"
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "Ah, um VALE-\nBICICLETA!\nPerfeito! Troque por\numa BICICLETA!",
+        "<PLAYER> trocou o\nVALE-BICICLETA pela\nBICICLETA!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Bem-vindo à LOJA DE\nBICICLETAS!",
+        "Temos uma BICICLETA\nmaravilhosa por\napenas 1.000.000!",
+        "Ah, é mesmo...\nVocê não tem um\nVALE-BICICLETA?"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

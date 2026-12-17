@@ -254,6 +254,10 @@ void main() {
     expect(brock.aiRoutine, 'BrockAI');
     expect(brock.aiUses, 5);
     for (final trainer in data.trainerClasses.values) {
+      expect(trainer.portraitAsset,
+          'assets/images/trainers/${trainer.number.toString().padLeft(3, '0')}.png');
+      expect(File(trainer.portraitAsset).existsSync(), isTrue,
+          reason: trainer.portraitAsset);
       for (final party in trainer.parties) {
         for (final mon in party) {
           expect(data.species.containsKey(mon.species), isTrue,

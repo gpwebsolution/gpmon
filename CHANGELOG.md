@@ -30,6 +30,220 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 
 ### Fase 2 — Núcleo Gen 1 (em andamento)
 
+- **F48/F49 — ajudantes do Prof. Carvalho:** os três cientistas dos portões
+  (`TEXT_ROUTE2GATE_OAKS_AIDE`, `TEXT_ROUTE11GATE2F_OAKS_AIDE`,
+  `TEXT_ROUTE15GATE2F_OAKS_AIDE`) agora usam o fluxo `OaksAideScript`: oferecem
+  com SIM/NÃO e entregam uma vez **HM05 (FLASH)** com **10** espécies
+  registradas, **ITEMFINDER** com **30** e **EXP.ALL** com **50**, recusando com
+  a contagem atual e mostrando a explicação do item depois de recebido (flags
+  `event_got_hm05`, `event_got_itemfinder`, `event_got_exp_all`). Testes em
+  `test/oaks_aide_test.dart` (6) e no mundo (`gen1_boot_test.dart`); suíte em
+  **982 verdes**.
+- **F48/F49 — máquinas de bebidas e menina do Terraço de Celadon:** as três
+  máquinas do Terraço (`TEXT_CELADONMARTROOF_VENDING_MACHINE1..3`) agora vendem
+  **Fresh Water ¥200**, **Soda Pop ¥300** e **Lemonade ¥350**, debitando o
+  dinheiro e tocando o som de item. A menina troca uma bebida por **TM13**
+  (Fresh Water), **TM48** (Soda Pop) ou **TM49** (Lemonade), uma vez cada
+  (`event_got_tm13/48/49`), listando só as bebidas que o jogador tem na ordem
+  do Red e recusando sem consumir quando a TM já foi recebida. Testes em
+  `test/celadon_mart_roof_test.dart` (10) e no mundo
+  (`gen1_boot_test.dart`); suíte em **975 verdes**.
+- **F48/F49 — guardas de Saffron (bebidas):** os quatro portões
+  (`route_5_gate`..`route_8_gate`) agora bloqueiam a passagem até o jogador
+  entregar **Fresh Water**, **Soda Pop** ou **Lemonade** (nessa ordem, como em
+  `guard_drink_items.asm`). O guarda consome uma bebida, toca `jingle_key` e
+  liga a flag global `BIT_GAVE_SAFFRON_GUARDS_DRINK`; depois disso agradece e
+  libera todas as portas. Interagir com o guarda também entrega a bebida.
+  Testes em `test/saffron_guards_test.dart` (5) e no mundo
+  (`gen1_boot_test.dart`); suíte em **964 verdes**.
+- **F48/F49 — prêmios do Cassino (moedas):** novo `assets/data/gen1/prizes.json`
+  gerado por `build_data_from_pokered.py` a partir de `prizes.asm` e
+  `prize_mon_levels.asm` (variante Red): as 3 placas do Cassino trocam moedas
+  por Abra 180/nv 9, Clefairy 500/nv 8 e Nidorina 1200/nv 17; Dratini
+  2800/nv 18, Scyther 5500/nv 25 e Porygon 9999/nv 26; TM23 Dragon Rage 3300,
+  TM15 Hyper Beam 5500 e TM50 Substitute 7700. A troca exige a **COIN CASE**,
+  confere saldo, debita moedas, dá o Pokémon/TM e bloqueia sem espaço na
+  equipe/caixas. Testes em `test/game_corner_prizes_test.dart` (9); suíte em
+  **958 verdes**.
+- **F48/F49 — trocas dentro do jogo:** `assets/data/gen1/trades.json` (gerado
+  por `build_data_from_pokered.py` de `data/events/trades.asm`) traz as 10
+  trocas do Red, 9 ligadas ao `textId` do NPC pelos scripts
+  (`DoInGameTradeDialogue`): Terry, Marcel, Sailor, Dux, Marc, Lola, Doris,
+  Crinkles e Spot (ChikuChiku é a entrada não usada). O NPC oferece a troca com
+  SIM/NÃO, exige a espécie na **equipe** (não aceita caixa), recusa sem a
+  criatura certa, preserva o nível, aplica o apelido do NPC, registra a
+  Pokédex, toca `sfx_trade`, repete falas por conjunto de diálogo
+  (casual/feliz/evolução) e grava `event_traded_<id>` para não repetir. Textos
+  localizados em `strings_pt.json`/`strings_en.json`. Testes em
+  `test/in_game_trades_test.dart` (7); suíte em **949 verdes**.
+- **F48/F49 — Zona do Safari (concluída):** o portão de Fuchsia cobra ¥500 e
+  entrega **30 ESFERAS DE SAFARI** e **502 passos** (HUD `/500`, como no Red);
+  a saída antecipada pergunta SIM/NÃO (devolvendo as esferas) e o fim do tempo
+  ou das esferas toca `sfx_safari_pa`, marca `event_safari_game_over` e leva de
+  volta ao portão. A batalha do Safari usa o menu
+  `ESFERA×N / ISCA / PEDRA / FUGIR`, captura com a regra Ultra/Safari Ball,
+  isca reduz a taxa pela metade, pedra dobra (limitada a 255), os fatores de
+  isca/fuga decrescem por turno, o selvagem pode fugir pela fórmula de
+  velocidade do Red, FUGIR sempre funciona e a batalha não envia criatura do
+  jogador (sem sprite/HUD do jogador). Save ganhou `safariBalls`/
+  `safariSteps`. Testes em `test/safari_zone_test.dart` (20); suíte em **942
+  verdes**.
+- **F48/F49 — eventos de campanha (Pacote do Carvalho, bicicleta, Snorlax, Eevee, fósseis e presentes):**
+  novos scripts em `assets/scripts/gen1/` (36 no total, gerados por
+  `tools/build_scripts_from_pokered.py`): `gen1_viridianmartclerk` entrega
+  `oaks_parcel` uma vez e só abre a loja após `event_got_pokedex` (Oak consome
+  o pacote e entrega `pokedex`); `gen1_pokemonfanclubchairmantext` entrega
+  `bike_voucher` uma vez e `gen1_bikeshopclerk` troca pelo `bicycle`. O
+  `SPRITE_SNORLAX` das Rotas 12/16 exige `poke_flute`, toca
+  `sfx_pokeflute`, inicia batalha estática nível 30 e é removido do mapa ao
+  vencer/capturar. Também entraram a Poké Bola de Eevee (nível 25) na Mansão
+  de Celadon e a escolha exclusiva dos fósseis Cupular/Espiral do Monte Lua.
+  Também entraram o revival dos três fósseis no laboratório de Cinnabar
+  (nível 30), Hitmonlee/Hitmonchan no Dojô de Luta após vencer o mestre
+  (nível 30), Lapras nível 25 na Silph Co 7F e o vendedor de Magikarp por
+  ¥500 no Centro do Monte Lua, com os comandos `ifMoney`/`takeMoney` no motor
+  de scripts. São 36 scripts no total, além de flags únicas
+  `floor_item:<mapa>:<x>:<y>` para todos os itens de chão Gen 1. Testes em
+  `test/gen1_scripts_test.dart`, `test/gen1_boot_test.dart`,
+  `test/gen1_static_test.dart` e `test/gen1_maps_test.dart`; suíte em **915
+  verdes**.
+- **F51 — distorção por scanline (`SE_WAVY_SCREEN`) concluída:** `SE_WAVY_SCREEN`
+  agora emite o átomo `wavy` (255 quadros, `ld c, $ff`) e o novo
+  `lib/ui/fx/gen1_wavy_screen.dart` reproduz `AnimationWavyScreen` do Red com
+  `WavyScreenLineOffsets` (32 linhas, -2..+2 px) descendo uma scanline por
+  quadro. A cena é capturada uma vez (`RepaintBoundary` com chave no
+  `BattleViewport`) e repintada em faixas horizontais por
+  `Gen1WavyScreenPainter` sobre a arena; Psychic, Psywave e Night Shade usam o
+  caminho fiel. Contrato em `test/gen1_battle_anims_test.dart` (tabela,
+  duração, pintor e ativação em batalha); suíte em **904 verdes**.
+- **F51 — partículas de tela fiéis:** novo `lib/ui/fx/gen1_particles.dart`
+  (`Gen1ParticlePainter`) reproduz os OAMs de
+  `engine/battle/animations.asm` nos tilesets `move_anim_0` (tile base `$31`):
+  gotas de água (Surf/Mist/Toxic), pétalas (Petal Dance), folhas (Razor Leaf),
+  bolas espirais (Focus Energy/Growth/Recover) e pilares de bolas subindo
+  (Teleport/Sky Attack, inclusive vários pilares). `Gen1Atom.isParticleEffect`
+  (`fx*`) alimenta o runtime, que anima `t` ao longo do quadro e escolhe o lado
+  por `playerAttacking`; golpes só com partículas também usam o caminho fiel.
+  Contrato em `test/gen1_battle_anims_test.dart` (catálogo + pintor de todos os
+  tipos); suíte em **902 verdes**.
+- **F51 — efeitos especiais de mon e captura fiéis:** `Gen1Atom` passou a
+  carregar `Gen1MonTarget` (`attacker`/`defender`); os `SE_*_MON_PIC` seguem
+  `hWhoseTurn` e os `SE_*_ENEMY_MON_*` usam `CallWithTurnFlipped`, como em
+  `engine/battle/animations.asm`. O runtime anima
+  `monSlideOff/HalfOff/Up/Down/DownAndHide`, investida (`monMoveHorizontally`/
+  `monResetPosition`, usada por TACKLE/BODY_SLAM), `monSquish`, `monMinimize`,
+  `monBounce` (SPLASH), `monTransform`, `monSubstitute`, `monBlink`,
+  `monFlash`, `monShow`/`monHide` e `monShakeEnemyHud` no sprite do lado certo,
+  mantendo o estado entre quadros e zerando com `_resetMonFx()` ao fim. A
+  captura usa as animações auxiliares do Red (`TOSS`/`GREATTOSS`/`ULTRATOSS`,
+  `POOF`, `HIDEPIC`, `SHAKE`, `SHOWPIC`, `BLOCKBALL`); golpes só com efeitos de
+  mon também usam o caminho fiel. Contrato em
+  `test/gen1_battle_anims_test.dart`; suíte em **900 verdes**.
+- **F47 — HUD, menus, textos e GPDex (parcial):** HUD do Red com nível via
+  sprite `hud_level` (`:L`), rótulo `HP:` localizado, barras flexíveis e
+  HP atual/máx + EXP no jogador; menu `LUTAR/PKMN/MOCHILA/FUGIR`; textos de
+  batalha centralizados em `battle_msg_*`/`strings_pt.json`/`strings_en.json`
+  (eficácia, crítico, esquecimento de golpe e fallbacks de item/bola); GPDex
+  em ordem da Pokédex nacional, ícones 16×16 de vistas/capturadas, `?` para
+  desconhecidas e ficha sem corte (`AutoFitText`/`FittedBox`). Goldens de
+  batalha regenerados em Linux nos 3 tamanhos (`test/goldens/battle/*.png`);
+  `test/ui_matrix_test.dart` verde; suíte em **886 verdes**.
+- **F47 — telas auxiliares ao Red:** a lista do time exibe o status
+  (`OK/PSN/TOX/BRN/PAR/SLP/FRZ`) junto de HP/máx; o resumo ganhou status,
+  `OT`/`IDNo.` e o atributo especial (`stat_special`); o PC segue a ordem do
+  Red (`RETIRAR`, `DEPOSITAR`, `SOLTAR`, `TROCAR CAIXA`, `SAIR`); as falas da
+  enfermeira passaram a usar `nurse_*` localizados em PT/EN. Testes em
+  `test/party_summary_test.dart` e golden `goldens/party.png` regenerado.
+- **F47 — transições de batalha do Red:** a varredura de entrada deixou de ser
+  escolhida pela classe do treinador e passou a reproduzir
+  `engine/battle/battle_transitions.asm`: três bits (treinador, inimigo ≥ 3
+  níveis acima, mapa de masmorra) selecionam os 8 estilos originais
+  (`DoubleCircle`, `Spiral` para dentro/fora, `Circle`, `HorizontalStripes`,
+  `Shrink`, `VerticalStripes`, `Split`); a espiral abre para fora quando o
+  inimigo é mais forte. Novo `dungeonMapIds`/`isDungeonMap` espelha
+  `dungeon_maps.asm` (incluindo os mapas que o Red não reconhece). Testes em
+  `test/hud_transition_test.dart`; suíte em **887 verdes**.
+- **F51 — animações de golpe fiéis ao Red (165 golpes):** novo
+  `assets/data/gen1/battle_anims.json` gerado de `animations.asm` +
+  `data/battle_anims/*` (subanimações, frame blocks, base coords e tilesets) e
+  tilesets `assets/images/fx/gen1_move_anim_0/1.png` importados de
+  `gfx/battle/move_anim_0/1.png`. `lib/ui/fx/gen1_battle_anim.dart` reproduz
+  `DrawFrameBlock` (transformações NORMAL/HFLIP/HVFLIP/COORDFLIP/REVERSE/ENEMY,
+  modos 0–4, acúmulo de OAM e atrasos) e pinta com o offset de hardware do GB;
+  a batalha usa o caminho fiel por golpe e mantém o fallback por tipo. Contrato
+  em `test/gen1_battle_anims_test.dart`; suíte em **898 verdes**.
+- **F51 — animação por golpe na Gen 1 (base):** o gerador passou a gravar `anim`
+  em `assets/data/gen1/moves.json` a partir de tipo/categoria
+  (`move_anim_category`). Antes os 165 golpes caíam todos em `contact`; agora
+  fogo/água/grama/veneno/gelo e os tipos com reserva própria usam a família
+  correta de `moveFxFor`; os 57 golpes de status passaram a ter subfamílias por
+  efeito (`status_heal`, `status_sleep`, `status_poison`, `status_paralyze`,
+  `status_confuse`, `status_up`, `status_down` e `status` genérico), usando
+  `heal_shine`, `zzz_mid`, `poison_bubble`, `spark`, `confuse_star` e as setas
+  do atlas. Todo golpe agora também toca o SFX correto desde o frame 0
+  (`MoveFxSpec.sfx` + `MoveAnim.fromSpec`, incluindo `sfx_stat_up/down`,
+  `sfx_heal` e `sfx_status*`), inclusive no modo sem animações. Novo contrato
+  `test/gen1_move_anims_test.dart` valida os 165 golpes, SFX no manifesto,
+  limites de frames/impacto e sprites do atlas; paridade do pokered continua
+  OK. Suíte em **889 verdes**.
+- **F47 — tela de VS por classe (parcial):** `TrainerKind`/`trainerKindFor`
+  classificam por id, sprite e **classe** (`brock`, `lorelei`, `rival1`,
+  `chief`, além de `Líder`/`Rival`/`Elite`/`Campeão` da v1);
+  `TrainerVsBar` recebe `trainerClass` e escolhe fundo e rótulo localizados
+  (`battle_vs_*` em PT/EN), inclusive com sprite genérico; `Battle.trainerClass`
+  alimenta a tela de VS e a transição de encontro. Testes em
+  `trainer_vs_test`, `encounter_transition_test` e `hud_transition_test`.
+  Suíte em **876 verdes**.
+- **F45 — itens, TMs/HMs e lojas (concluída):** ensino de TM/HM valida a
+  compatibilidade da espécie por `tmhm` (`TmTeachStatus.incompatible`, sem
+  consumir o item, inclusive espécies sem TMs); Full Restore (`curesAll`) cura
+  status no `Battle` e na mochila; varas do Red (`old_rod`/`good_rod`/
+  `super_rod`) habilitam a pesca e usam a tabela de água do mapa
+  (`surfEncounterId`); golpes de campo exigem a insígnia certa do Red
+  (Cut=Cascade, Fly=Thunder, Strength=Rainbow, Surf=Soul, Flash=Boulder);
+  **Fly** só sai de mapa externo e leva às 11 cidades já visitadas, com flag
+  `visited:<mapa>`, menu VOAR na pausa, `flyWarps` de `special_warps.asm` e
+  strings PT/EN; testes de TM, loja, medicina e golpes de campo migrados para
+  `Data.loadGen1()` (16 lojas e preços de TM de `tm_prices.asm`). Suíte em
+  **873 verdes**.
+- **F41 — ícones nativos 16×16 de party/PC:** `tools/import_assets.py --pokered`
+  lê `data/pokemon/menu_icons.asm` e `data/icon_pointers.asm` e gera os 151
+  ícones em `assets/images/pokemon/icons/` usando as 10 formas do Red (`mon`,
+  `ball`, `helix`, `fairy`, `bird`, `water`, `bug`, `grass`, `snake`,
+  `quadruped`), com transparência e paleta DMG; manifesto/`iconShape`/galeria
+  atualizados. `Species.iconAsset`, lista do time, PC, troca em batalha e Hall
+  da Fama usam os ícones nativos; golden `party` regenerado. Testes: **868
+  verdes**.
+- **F50-T6 — SFX expandidos e jingles de evento fiéis:** `tools/render_sfx.py`
+  amplia para **94 SFX fiéis** (mundo, itens, insígnias, PC, cura de status,
+  teleporte/voo, troca, Pokéflute, Safari, SS Anne, Pokédex, slots, fuga) e
+  converte `jingle_badge`, `jingle_key`, `jingle_capture` e `jingle_levelup`
+  nos SFX originais do Red (16 kHz); `tools/gb_sfx.py` aceita o canal 3 do
+  Pokéflute. Runtime liga colisão/barranco/Força/Corte, itens, PC, ações de
+  caixa e fuga. Áudio total **~11,73 MB** (404 entradas); contrato valida
+  também todo literal `sfx_*`/`jingle_*` usado em `lib/`. Suíte em
+  **867 verdes**.
+- **F50-T5 — catálogo completo das músicas do Red:** `tools/render_music.py --all`
+  passa a gerar as **46 faixas** de `audio/music/*.asm` — adicionadas bike, surf,
+  Hall da Fama, encontros, `introbattle`, `unusedsong`, cura (`pkmnhealed`),
+  `jigglypuffsong` e `credits` — com loops em par intro/loop, one-shots
+  `loop: false` e jingles fiéis em 16 kHz. Runtime: Bicicleta toca
+  `bgm_bikeriding` (e restaura o mapa), Hall da Fama usa `bgm_hall_of_fame`,
+  créditos usam `jingle_credits`, cura usa `jingle_heal`. Áudio total
+  **~11,42 MB** (orçamento de 12 MB). Testes: contrato de áudio valida o
+  catálogo e a taxa dos jingles; suíte em **865 verdes**.
+- **F50-T4 — músicas fiéis do Gen 1 por mapa:** `tools/render_music.py --all`
+  agora gera **32 trilhas** de `audio/music/*.asm` — as 24 músicas de mapa de
+  `data/maps/songs.asm`, título/batalhas e os 3 temas de vitória one-shot
+  (`defeatedwildmon`/`defeatedtrainer`/`defeatedgymleader`) — reaproveitando a
+  correção de `note_type` e `pitch_sweep` da F50-T3. `tools/build_maps_from_pokered.py`
+  lê `data/maps/songs.asm` e atribui a música exata aos 222 mapas (Pallet,
+  Cidades 1/2, Celadon, Cinnabar, Vermilion, Lavender, SS Anne, Safari Zone,
+  Rotas 1–4, Ginásios, Game Corner, Oak's Lab, Torre Pokémon, Silph Co.,
+  Masmorras etc.). Orçamento de áudio: 6 → **12 MB** (~9,72 MB atuais).
+  Testes: contrato de áudio e `gen1_maps_test` cobrem as novas trilhas/bgm
+  exato; suíte em **864 verdes**.
+
 - `lib/core/`: RNG determinístico, tabela de tipos (82 entradas do pokered),
   estágios, stats/DVs/Stat Exp, dano, captura e as 6 curvas de experiência.
 - 39 testes novos em `test/core/`.
@@ -347,6 +561,50 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
   1/16, 2/16…; paralisia total usa 63/256; captura usa BallFactor2 200 da
   Grande Esfera. Testes novos para os quatro casos; suíte em **731 verdes**.
 
+### Retratos nativos de treinador (P-04, concluído)
+
+- `tools/import_assets.py --pokered` importa os 45 PNGs de `gfx/trainers/` e
+  grava os 47 retratos de classe em `assets/images/trainers/<número>.png`
+  (56×56, 4 tons, fundo externo transparente), na ordem de
+  `data/trainers/pic_pointers_money.asm`; `CHIEF` herda `SCIENTIST` e
+  `UNUSED_JUGGLER` repete `JUGGLER`, como no Red.
+- `assets/images/trainers/manifest.json` registra commit, classe e origem;
+  `docs/galeria/trainers.png` serve de conferência.
+- Runtime: `Gen1TrainerClass.portraitAsset`, `TrainerDef.portrait`,
+  `Battle.trainerPortrait` e `TrainerVsBar.portrait`; a tela de VS prefere o
+  retrato nativo (nearest neighbor) e cai no atlas FX quando ausente.
+- `test/trainer_assets_test.dart` valida manifesto, tamanho, tons e
+  transparência; suíte em **858 verdes**.
+
+### SFX fiéis do Gen 1 (F50-T3, concluído)
+
+- `tools/gb_music.py` ganha `square_note`/`noise_note`, `pitch_sweep` e
+  leitura correta de `note_type speed, volume, fade` (incluindo onda).
+- `tools/gb_sfx.py` + `tools/render_sfx.py --pokered --all` renderizam os
+  **61** SFX do Red (UI, mundo, batalha, status, captura e categorias de golpe)
+  em `assets/audio/sfx_*.ogg` (16 kHz, mono, Vorbis) com `source: pokered`.
+- `tools/generate_audio.py --pokered` integra os SFX; sem pokered, preserva o
+  áudio Gen 1. Áudio total: **~5,70 MB** (orçamento de 6 MB).
+- Testes: contrato de áudio valida os 61 SFX fiéis; suíte em **862 verdes**.
+
+### Músicas fiéis do Gen 1 (F50-T2, concluído)
+
+- `tools/gb_music.py` lê `audio/music/*.asm` e sintetiza as quatro vozes do
+  APU (pulso, onda e ruído), com `sound_call`/`sound_ret`/`sound_loop`,
+  tempo, duty, envelope, vibrato e instrumentos de bateria; frequências de
+  `audio/notes.asm` e semântica de `audio/engine_1.asm`.
+- `tools/render_music.py --pokered --all` renderiza 11 trilhas representativas
+  em pares `bgm_*_intro.ogg`/`bgm_*_loop.ogg` e substitui as faixas genéricas
+  da v1: título, Rotas 1, Cidades 1, Floresta, Caverna, Planalto Índigo,
+  batalha final, Pokécenter e batalhas selvagem/treinador/líder.
+- `tools/generate_audio.py --pokered` integra músicas e gritos; sem pokered,
+  preserva o áudio Gen 1. Orçamento de áudio: 2,5 → **6 MB** (~5,53 MB atuais).
+- Limitação registrada: loop independente por canal no Red; o mix único pode
+  ter emenda de fase. Quatro stems sincronizados ficam para a próxima
+  iteração.
+- Testes: contrato de áudio atualizado (intro/loop, órfãos, fonte `pokered` e
+  ≤ 6 MB); suíte em **861 verdes**.
+
 ### Gritos fiéis do Gen 1 (F50-T1, concluído)
 
 - `tools/gb_sound.py` sintetiza as quatro vozes do APU do DMG (pulso e ruído
@@ -358,11 +616,11 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
   `audio_manifest.json` com `source: pokered`.
 - `tools/generate_audio.py --pokered` regenera os gritos; sem pokered,
   preserva os arquivos e entradas Gen 1. Orçamento de áudio: 1,5 → **2,5 MB**
-  (~2,42 MB atuais).
+  (~2,42 MB atuais; a F50-T2 elevou para 6 MB).
 - `AudioService.cry('cry_$speciesId')` passa a encontrar os 151 ids do Gen 1
   (batalha, GPDex e mundo).
 - `test/gen1_cries_test.dart` (2) valida entradas, unicidade, estágio e forma;
-  suíte em **857 verdes**.
+  suíte em **860 verdes**.
 
 ### P2-T2b — scripts de interação (início)
 

@@ -3,169 +3,180 @@
   "generatedBy": "tools/generate_audio.py",
   "entries": {
     "bgm_title": {
-      "loop": true,
-      "volume": 1.0,
-      "priority": 0,
-      "channel": "bgm",
       "asset": "bgm_title_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 19.0,
-      "intro": "bgm_title_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_world": {
+      "duration": 76.8,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_title_intro.ogg",
+      "introDuration": 7.2
+    },
+    "bgm_world": {
       "asset": "bgm_world_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 19.0,
-      "intro": "bgm_world_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_city": {
+      "duration": 38.4,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_world_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_city": {
       "asset": "bgm_city_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 9.643,
-      "intro": "bgm_city_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_forest": {
+      "duration": 102.4,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_city_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_forest": {
       "asset": "bgm_forest_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 7.619,
-      "intro": "bgm_forest_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_cave": {
+      "duration": 179.2,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_forest_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_cave": {
       "asset": "bgm_cave_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 10.0,
-      "intro": "bgm_cave_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_league": {
+      "duration": 130.0,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_cave_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_league": {
       "asset": "bgm_league_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 7.273,
-      "intro": "bgm_league_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_legendary": {
+      "duration": 51.2,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_league_intro.ogg",
+      "introDuration": 6.4
+    },
+    "bgm_legendary": {
       "asset": "bgm_legendary_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 8.333,
-      "intro": "bgm_legendary_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_center": {
+      "duration": 137.6,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_legendary_intro.ogg",
+      "introDuration": 32.0
+    },
+    "bgm_center": {
       "asset": "bgm_center_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 19.0,
-      "intro": "bgm_center_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_battle_wild": {
+      "duration": 51.2,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_center_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_battle_wild": {
       "asset": "bgm_battle_wild_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 19.0,
-      "intro": "bgm_battle_wild_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_battle_trainer": {
+      "duration": 76.8,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_battle_wild_intro.ogg",
+      "introDuration": 32.0
+    },
+    "bgm_battle_trainer": {
       "asset": "bgm_battle_trainer_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 19.0,
-      "intro": "bgm_battle_trainer_intro.ogg",
-      "introDuration": 0.8
-    },
-    "bgm_battle_leader": {
+      "duration": 188.8,
       "loop": true,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_battle_trainer_intro.ogg",
+      "introDuration": 32.0
+    },
+    "bgm_battle_leader": {
       "asset": "bgm_battle_leader_loop.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 19.0,
+      "duration": 108.8,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
       "intro": "bgm_battle_leader_intro.ogg",
-      "introDuration": 0.8
+      "introDuration": 32.0
     },
     "bgm_victory": {
       "loop": true,
@@ -181,43 +192,46 @@
       "duration": 6.4
     },
     "bgm_victory_wild": {
-      "loop": true,
-      "volume": 1.0,
-      "priority": 0,
-      "channel": "bgm",
       "asset": "bgm_victory_wild.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 9.231
-    },
-    "bgm_victory_trainer": {
-      "loop": true,
+      "duration": 28.8,
+      "loop": false,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered"
+    },
+    "bgm_victory_trainer": {
       "asset": "bgm_victory_trainer.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 9.6
-    },
-    "bgm_victory_leader": {
-      "loop": true,
+      "duration": 14.4,
+      "loop": false,
       "volume": 1.0,
       "priority": 0,
       "channel": "bgm",
+      "source": "pokered"
+    },
+    "bgm_victory_leader": {
       "asset": "bgm_victory_leader.ogg",
       "kind": "bgm",
       "format": "ogg",
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 10.0
+      "duration": 83.2,
+      "loop": false,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered"
     },
     "amb_battle_grass": {
       "loop": true,
@@ -276,13 +290,14 @@
       "kind": "jingle",
       "format": "ogg",
       "codec": "vorbis",
-      "sampleRate": 22050,
+      "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.75,
+      "duration": 2.2,
       "loop": false,
       "volume": 1.0,
       "priority": 70,
-      "channel": "jingle"
+      "channel": "jingle",
+      "source": "pokered"
     },
     "jingle_evolution": {
       "asset": "jingle_evolution.ogg",
@@ -302,13 +317,14 @@
       "kind": "jingle",
       "format": "ogg",
       "codec": "vorbis",
-      "sampleRate": 22050,
+      "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.7,
+      "duration": 2.4,
       "loop": false,
       "volume": 1.0,
       "priority": 70,
-      "channel": "jingle"
+      "channel": "jingle",
+      "source": "pokered"
     },
     "jingle_defeat": {
       "asset": "jingle_defeat.ogg",
@@ -328,13 +344,14 @@
       "kind": "jingle",
       "format": "ogg",
       "codec": "vorbis",
-      "sampleRate": 22050,
+      "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.98,
+      "duration": 4.0,
       "loop": false,
       "volume": 1.0,
       "priority": 70,
-      "channel": "jingle"
+      "channel": "jingle",
+      "source": "pokered"
     },
     "jingle_encounter": {
       "asset": "jingle_encounter.ogg",
@@ -367,26 +384,28 @@
       "kind": "jingle",
       "format": "ogg",
       "codec": "vorbis",
-      "sampleRate": 22050,
+      "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.9,
+      "duration": 1.2,
       "loop": false,
       "volume": 1.0,
       "priority": 70,
-      "channel": "jingle"
+      "channel": "jingle",
+      "source": "pokered"
     },
     "jingle_key": {
       "asset": "jingle_key.ogg",
       "kind": "jingle",
       "format": "ogg",
       "codec": "vorbis",
-      "sampleRate": 22050,
+      "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.52,
+      "duration": 2.0,
       "loop": false,
       "volume": 1.0,
       "priority": 70,
-      "channel": "jingle"
+      "channel": "jingle",
+      "source": "pokered"
     },
     "sfx_select": {
       "asset": "sfx_select.ogg",
@@ -395,11 +414,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.1,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move": {
       "asset": "sfx_move.ogg",
@@ -408,11 +428,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.035,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_cursor": {
       "asset": "sfx_cursor.ogg",
@@ -421,11 +442,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.025,
+      "duration": 0.183,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_cancel": {
       "asset": "sfx_cancel.ogg",
@@ -434,11 +456,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.11,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_menu_error": {
       "asset": "sfx_menu_error.ogg",
@@ -447,11 +470,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.21,
+      "duration": 0.467,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_save": {
       "asset": "sfx_save.ogg",
@@ -460,11 +484,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.24,
+      "duration": 0.65,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_encounter": {
       "asset": "sfx_encounter.ogg",
@@ -473,11 +498,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.51,
+      "duration": 0.283,
       "loop": false,
       "volume": 1.0,
       "priority": 75,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_attack": {
       "asset": "sfx_attack.ogg",
@@ -486,11 +512,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.16,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_hit": {
       "asset": "sfx_hit.ogg",
@@ -499,11 +526,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.12,
+      "duration": 0.367,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_crit": {
       "asset": "sfx_crit.ogg",
@@ -512,11 +540,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.26,
+      "duration": 0.35,
       "loop": false,
       "volume": 1.0,
       "priority": 85,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_faint": {
       "asset": "sfx_faint.ogg",
@@ -525,11 +554,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.635,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 84,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_warp": {
       "asset": "sfx_warp.ogg",
@@ -538,11 +568,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.255,
+      "duration": 1.333,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_alert": {
       "asset": "sfx_alert.ogg",
@@ -551,11 +582,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.16,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 70,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_buy": {
       "asset": "sfx_buy.ogg",
@@ -564,11 +596,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.14,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_coin": {
       "asset": "sfx_coin.ogg",
@@ -577,11 +610,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.125,
+      "duration": 0.233,
       "loop": false,
       "volume": 1.0,
       "priority": 45,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_switch": {
       "asset": "sfx_switch.ogg",
@@ -590,11 +624,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.18,
+      "duration": 0.333,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_hit_normal": {
       "asset": "sfx_hit_normal.ogg",
@@ -603,11 +638,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.13,
+      "duration": 0.367,
       "loop": false,
       "volume": 1.0,
       "priority": 80,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_hit_super": {
       "asset": "sfx_hit_super.ogg",
@@ -616,11 +652,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.13,
+      "duration": 0.35,
       "loop": false,
       "volume": 1.0,
       "priority": 82,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_hit_weak": {
       "asset": "sfx_hit_weak.ogg",
@@ -629,11 +666,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.13,
+      "duration": 0.55,
       "loop": false,
       "volume": 1.0,
       "priority": 78,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_miss": {
       "asset": "sfx_miss.ogg",
@@ -642,11 +680,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.2,
+      "duration": 0.15,
       "loop": false,
       "volume": 1.0,
       "priority": 50,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_stat_up": {
       "asset": "sfx_stat_up.ogg",
@@ -655,11 +694,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.21,
+      "duration": 0.15,
       "loop": false,
       "volume": 1.0,
       "priority": 52,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_stat_down": {
       "asset": "sfx_stat_down.ogg",
@@ -668,11 +708,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.21,
+      "duration": 1.333,
       "loop": false,
       "volume": 1.0,
       "priority": 52,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_shiny": {
       "asset": "sfx_shiny.ogg",
@@ -681,11 +722,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.6,
+      "duration": 0.233,
       "loop": false,
       "volume": 1.0,
       "priority": 88,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_status": {
       "asset": "sfx_status.ogg",
@@ -694,11 +736,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.19,
+      "duration": 0.567,
       "loop": false,
       "volume": 1.0,
       "priority": 55,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_status_poison": {
       "asset": "sfx_status_poison.ogg",
@@ -707,11 +750,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.18,
+      "duration": 0.6,
       "loop": false,
       "volume": 1.0,
       "priority": 55,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_status_burn": {
       "asset": "sfx_status_burn.ogg",
@@ -720,11 +764,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.22,
+      "duration": 0.25,
       "loop": false,
       "volume": 1.0,
       "priority": 55,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_status_paralysis": {
       "asset": "sfx_status_paralysis.ogg",
@@ -733,11 +778,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.175,
+      "duration": 1.5,
       "loop": false,
       "volume": 1.0,
       "priority": 55,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_status_sleep": {
       "asset": "sfx_status_sleep.ogg",
@@ -746,11 +792,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.53,
+      "duration": 0.583,
       "loop": false,
       "volume": 1.0,
       "priority": 55,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_status_freeze": {
       "asset": "sfx_status_freeze.ogg",
@@ -759,11 +806,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.29,
+      "duration": 0.4,
       "loop": false,
       "volume": 1.0,
       "priority": 55,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_low_hp": {
       "asset": "sfx_low_hp.ogg",
@@ -772,11 +820,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.16,
+      "duration": 0.6,
       "loop": false,
       "volume": 1.0,
       "priority": 65,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_heal": {
       "asset": "sfx_heal.ogg",
@@ -785,11 +834,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.24,
+      "duration": 0.533,
       "loop": false,
       "volume": 1.0,
       "priority": 60,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_levelup": {
       "asset": "sfx_levelup.ogg",
@@ -798,11 +848,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.34,
+      "duration": 2.2,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_evolve": {
       "asset": "sfx_evolve.ogg",
@@ -811,11 +862,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.825,
+      "duration": 3.0,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_capture": {
       "asset": "sfx_capture.ogg",
@@ -824,11 +876,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.77,
+      "duration": 2.4,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_throw": {
       "asset": "sfx_throw.ogg",
@@ -837,11 +890,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.28,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_shake": {
       "asset": "sfx_shake.ogg",
@@ -850,11 +904,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.07,
+      "duration": 0.533,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_fail": {
       "asset": "sfx_fail.ogg",
@@ -863,11 +918,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.37,
+      "duration": 0.467,
       "loop": false,
       "volume": 1.0,
       "priority": 30,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_ball_throw": {
       "asset": "sfx_ball_throw.ogg",
@@ -876,11 +932,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.26,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 60,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_ball_open": {
       "asset": "sfx_ball_open.ogg",
@@ -889,11 +946,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.18,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 62,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_ball_shake": {
       "asset": "sfx_ball_shake.ogg",
@@ -902,11 +960,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.07,
+      "duration": 0.15,
       "loop": false,
       "volume": 1.0,
       "priority": 60,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_ball_click": {
       "asset": "sfx_ball_click.ogg",
@@ -915,11 +974,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.08,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 66,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_ball_break": {
       "asset": "sfx_ball_break.ogg",
@@ -928,11 +988,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.3,
+      "duration": 0.533,
       "loop": false,
       "volume": 1.0,
       "priority": 64,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_ball_success": {
       "asset": "sfx_ball_success.ogg",
@@ -941,11 +1002,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.37,
+      "duration": 0.233,
       "loop": false,
       "volume": 1.0,
       "priority": 68,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_contact": {
       "asset": "sfx_move_contact.ogg",
@@ -954,11 +1016,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.14,
+      "duration": 0.35,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_fire": {
       "asset": "sfx_move_fire.ogg",
@@ -967,11 +1030,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.22,
+      "duration": 0.25,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_water": {
       "asset": "sfx_move_water.ogg",
@@ -980,11 +1044,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.2,
+      "duration": 0.533,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_grass": {
       "asset": "sfx_move_grass.ogg",
@@ -993,11 +1058,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.18,
+      "duration": 0.583,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_poison": {
       "asset": "sfx_move_poison.ogg",
@@ -1006,11 +1072,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.22,
+      "duration": 0.4,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_ice": {
       "asset": "sfx_move_ice.ogg",
@@ -1019,11 +1086,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.18,
+      "duration": 0.4,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_status": {
       "asset": "sfx_move_status.ogg",
@@ -1032,11 +1100,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.18,
+      "duration": 0.567,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_quick": {
       "asset": "sfx_move_quick.ogg",
@@ -1045,11 +1114,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.1,
+      "duration": 0.983,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_multi": {
       "asset": "sfx_move_multi.ogg",
@@ -1058,11 +1128,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.09,
+      "duration": 0.3,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_electric": {
       "asset": "sfx_move_electric.ogg",
@@ -1071,11 +1142,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.12,
+      "duration": 1.5,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_rock": {
       "asset": "sfx_move_rock.ogg",
@@ -1084,11 +1156,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.2,
+      "duration": 0.6,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_ground": {
       "asset": "sfx_move_ground.ogg",
@@ -1097,11 +1170,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.28,
+      "duration": 2.433,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_flying": {
       "asset": "sfx_move_flying.ogg",
@@ -1110,11 +1184,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.16,
+      "duration": 1.4,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_psychic": {
       "asset": "sfx_move_psychic.ogg",
@@ -1123,11 +1198,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.26,
+      "duration": 1.6,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_bug": {
       "asset": "sfx_move_bug.ogg",
@@ -1136,11 +1212,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.16,
+      "duration": 0.317,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_ghost": {
       "asset": "sfx_move_ghost.ogg",
@@ -1149,11 +1226,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.3,
+      "duration": 0.267,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_dragon": {
       "asset": "sfx_move_dragon.ogg",
@@ -1162,11 +1240,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.3,
+      "duration": 2.433,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "sfx_move_fighting": {
       "asset": "sfx_move_fighting.ogg",
@@ -1175,11 +1254,12 @@
       "codec": "vorbis",
       "sampleRate": 16000,
       "channels": 1,
-      "duration": 0.12,
+      "duration": 0.7,
       "loop": false,
       "volume": 1.0,
       "priority": 40,
-      "channel": "sfx"
+      "channel": "sfx",
+      "source": "pokered"
     },
     "cry_brasito": {
       "asset": "cry_brasito.ogg",
@@ -5095,6 +5175,892 @@
       "channel": "cry",
       "stage": 0,
       "form": "psychic",
+      "source": "pokered"
+    },
+    "bgm_pallettown": {
+      "asset": "bgm_pallettown_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 51.2,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_pallettown_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_cities2": {
+      "asset": "bgm_cities2_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 51.2,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_cities2_intro.ogg",
+      "introDuration": 6.4
+    },
+    "bgm_celadon": {
+      "asset": "bgm_celadon_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 51.2,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_celadon_intro.ogg",
+      "introDuration": 3.2
+    },
+    "bgm_cinnabar": {
+      "asset": "bgm_cinnabar_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 38.4,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_cinnabar_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_cinnabarmansion": {
+      "asset": "bgm_cinnabarmansion_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 89.6,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_cinnabarmansion_intro.ogg",
+      "introDuration": 25.6
+    },
+    "bgm_dungeon1": {
+      "asset": "bgm_dungeon1_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 118.4,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_dungeon1_intro.ogg",
+      "introDuration": 3.2
+    },
+    "bgm_gamecorner": {
+      "asset": "bgm_gamecorner_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 76.8,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_gamecorner_intro.ogg",
+      "introDuration": 6.4
+    },
+    "bgm_gym": {
+      "asset": "bgm_gym_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 51.2,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_gym_intro.ogg",
+      "introDuration": 6.4
+    },
+    "bgm_lavender": {
+      "asset": "bgm_lavender_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 102.4,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_lavender_intro.ogg",
+      "introDuration": 12.8
+    },
+    "bgm_oakslab": {
+      "asset": "bgm_oakslab_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 51.2,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_oakslab_intro.ogg",
+      "introDuration": 1.6
+    },
+    "bgm_pokemontower": {
+      "asset": "bgm_pokemontower_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 102.4,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_pokemontower_intro.ogg",
+      "introDuration": 3.2
+    },
+    "bgm_routes2": {
+      "asset": "bgm_routes2_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 32.0,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_routes2_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_routes3": {
+      "asset": "bgm_routes3_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 38.4,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_routes3_intro.ogg",
+      "introDuration": 8.4
+    },
+    "bgm_routes4": {
+      "asset": "bgm_routes4_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 51.2,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_routes4_intro.ogg",
+      "introDuration": 6.4
+    },
+    "bgm_safarizone": {
+      "asset": "bgm_safarizone_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 12.8,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_safarizone_intro.ogg",
+      "introDuration": 1.6
+    },
+    "bgm_silphco": {
+      "asset": "bgm_silphco_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 105.6,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_silphco_intro.ogg",
+      "introDuration": 5.6
+    },
+    "bgm_ssanne": {
+      "asset": "bgm_ssanne_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 64.0,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_ssanne_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_vermilion": {
+      "asset": "bgm_vermilion_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 38.4,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_vermilion_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_bikeriding": {
+      "asset": "bgm_bikeriding_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 60.8,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_bikeriding_intro.ogg",
+      "introDuration": 0.4
+    },
+    "bgm_surfing": {
+      "asset": "bgm_surfing_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 38.4,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_surfing_intro.ogg",
+      "introDuration": 4.8
+    },
+    "bgm_hall_of_fame": {
+      "asset": "bgm_hall_of_fame_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 45.6,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_hall_of_fame_intro.ogg",
+      "introDuration": 5.6
+    },
+    "bgm_meeteviltrainer": {
+      "asset": "bgm_meeteviltrainer_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 12.8,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_meeteviltrainer_intro.ogg",
+      "introDuration": 2.4
+    },
+    "bgm_meetfemaletrainer": {
+      "asset": "bgm_meetfemaletrainer_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 12.8,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_meetfemaletrainer_intro.ogg",
+      "introDuration": 2.8
+    },
+    "bgm_meetmaletrainer": {
+      "asset": "bgm_meetmaletrainer_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 12.8,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_meetmaletrainer_intro.ogg",
+      "introDuration": 6.4
+    },
+    "bgm_meetprofoak": {
+      "asset": "bgm_meetprofoak_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 25.6,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_meetprofoak_intro.ogg",
+      "introDuration": 28.8
+    },
+    "bgm_meetrival": {
+      "asset": "bgm_meetrival_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 32.0,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_meetrival_intro.ogg",
+      "introDuration": 6.4
+    },
+    "bgm_museumguy": {
+      "asset": "bgm_museumguy_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 12.8,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_museumguy_intro.ogg",
+      "introDuration": 19.2
+    },
+    "bgm_unusedsong": {
+      "asset": "bgm_unusedsong_loop.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 28.117,
+      "loop": true,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered",
+      "intro": "bgm_unusedsong_intro.ogg",
+      "introDuration": 0.8
+    },
+    "bgm_intro_battle": {
+      "asset": "bgm_intro_battle.ogg",
+      "kind": "bgm",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 30.4,
+      "loop": false,
+      "volume": 1.0,
+      "priority": 0,
+      "channel": "bgm",
+      "source": "pokered"
+    },
+    "jingle_credits": {
+      "asset": "jingle_credits.ogg",
+      "kind": "jingle",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 179.2,
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "jingle",
+      "source": "pokered"
+    },
+    "jingle_jigglypuff": {
+      "asset": "jingle_jigglypuff.ogg",
+      "kind": "jingle",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 11.6,
+      "loop": false,
+      "volume": 1.0,
+      "priority": 70,
+      "channel": "jingle",
+      "source": "pokered"
+    },
+    "sfx_collision": {
+      "asset": "sfx_collision.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.267,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_ledge": {
+      "asset": "sfx_ledge.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.267,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_strength": {
+      "asset": "sfx_strength.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.983,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_cut": {
+      "asset": "sfx_cut.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.483,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_door_enter": {
+      "asset": "sfx_door_enter.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.317,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_door_exit": {
+      "asset": "sfx_door_exit.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.65,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_run": {
+      "asset": "sfx_run.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.65,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_item": {
+      "asset": "sfx_item.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 1.2,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_item_2": {
+      "asset": "sfx_item_2.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 3.0,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_key_item": {
+      "asset": "sfx_key_item.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 2.0,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_badge": {
+      "asset": "sfx_badge.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 1.2,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_dex_added": {
+      "asset": "sfx_dex_added.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.533,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_pc_on": {
+      "asset": "sfx_pc_on.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 1.15,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_pc_off": {
+      "asset": "sfx_pc_off.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.283,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_pc_enter": {
+      "asset": "sfx_pc_enter.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.35,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_pc_exchange": {
+      "asset": "sfx_pc_exchange.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.517,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_swap": {
+      "asset": "sfx_swap.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.2,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_heal_ailment": {
+      "asset": "sfx_heal_ailment.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.433,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_healing_machine": {
+      "asset": "sfx_healing_machine.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.167,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_teleport_exit": {
+      "asset": "sfx_teleport_exit.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 1.333,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_teleport_enter": {
+      "asset": "sfx_teleport_enter.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.183,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_fly": {
+      "asset": "sfx_fly.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.8,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_trade": {
+      "asset": "sfx_trade.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.533,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_shrink": {
+      "asset": "sfx_shrink.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 1.333,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_faint_thud": {
+      "asset": "sfx_faint_thud.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.5,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_pokeflute": {
+      "asset": "sfx_pokeflute.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 7.2,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_safari_pa": {
+      "asset": "sfx_safari_pa.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 1.483,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_ss_anne_horn": {
+      "asset": "sfx_ss_anne_horn.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 1.683,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_pokedex_rating": {
+      "asset": "sfx_pokedex_rating.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 2.333,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_slots_spin": {
+      "asset": "sfx_slots_spin.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.417,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_slots_stop": {
+      "asset": "sfx_slots_stop.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.217,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_slots_reward": {
+      "asset": "sfx_slots_reward.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 0.2,
+      "loop": false,
+      "channel": "sfx",
+      "source": "pokered"
+    },
+    "sfx_shooting_star": {
+      "asset": "sfx_shooting_star.ogg",
+      "kind": "sfx",
+      "format": "ogg",
+      "codec": "vorbis",
+      "sampleRate": 16000,
+      "channels": 1,
+      "duration": 1.267,
+      "loop": false,
+      "channel": "sfx",
       "source": "pokered"
     }
   }

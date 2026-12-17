@@ -30,8 +30,11 @@ enum _Ph {
   ppSlot,
   stoneTarget,
   rareTarget,
+  fly,
   card,
 }
+
+enum _MenuItem { team, bag, dex, fly, save, options, title, card, close }
 
 class PauseOverlay extends StatefulWidget {
   final GameController ctrl;
@@ -105,16 +108,34 @@ class _PauseOverlayState extends State<PauseOverlay> {
     super.dispose();
   }
 
-  List<String> get _menu => [
-        Data.string('team', 'CRIATURAS'),
-        Data.string('bag', 'MOCHILA'),
-        Data.string('dex', 'GPDEX'),
-        Data.string('save', 'SALVAR'),
-        Data.string('options', 'OPÇÕES'),
-        Data.string('title', 'TÍTULO'),
-        Data.string('card', 'FICHA'),
-        Data.string('close', 'FECHAR'),
+  List<_MenuItem> get _menuItems => [
+        _MenuItem.team,
+        _MenuItem.bag,
+        _MenuItem.dex,
+        if (FieldMoves.canFly(s)) _MenuItem.fly,
+        _MenuItem.save,
+        _MenuItem.options,
+        _MenuItem.title,
+        _MenuItem.card,
+        _MenuItem.close,
       ];
+
+  List<String> get _menu => [
+        for (final item in _menuItems)
+          switch (item) {
+            _MenuItem.team => Data.string('team', 'CRIATURAS'),
+            _MenuItem.bag => Data.string('bag', 'MOCHILA'),
+            _MenuItem.dex => Data.string('dex', 'GPDEX'),
+            _MenuItem.fly => Data.string('pause_fly', 'VOAR'),
+            _MenuItem.save => Data.string('save', 'SALVAR'),
+            _MenuItem.options => Data.string('options', 'OPÇÕES'),
+            _MenuItem.title => Data.string('title', 'TÍTULO'),
+            _MenuItem.card => Data.string('card', 'FICHA'),
+            _MenuItem.close => Data.string('close', 'FECHAR'),
+          },
+      ];
+
+  List<FlyWarp> get _flyTargets => FieldMoves.visitedTowns(s);
 
   int get _count => switch (_ph) {
         _Ph.menu => _menu.length,
@@ -132,6 +153,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         _Ph.tmSlot => s.team.isEmpty ? 0 : s.team[_tmTarget].moves.length,
         _Ph.ppSlot => s.team.isEmpty ? 0 : s.team[_ppTarget].moves.length,
         _Ph.tm => _ownedTms.length,
+        _Ph.fly => _flyTargets.length,
       };
 
   void _onBtn(Btn b) {
@@ -201,6 +223,9 @@ class _PauseOverlayState extends State<PauseOverlay> {
         case _Ph.rareTarget:
           _ph = _Ph.bag;
           _cursor = 0;
+        case _Ph.fly:
+          _ph = _Ph.menu;
+          _cursor = 0;
       }
     });
   }
@@ -209,8 +234,10 @@ class _PauseOverlayState extends State<PauseOverlay> {
     AudioService.instance.sfx('sfx_select');
     switch (_ph) {
       case _Ph.menu:
-        switch (i) {
-          case 0:
+        final items = _menuItems;
+        if (i >= items.length) return;
+        switch (items[i]) {
+          case _MenuItem.team:
             setState(() {
               _ph = _Ph.team;
               _cursor = 0;
@@ -218,16 +245,22 @@ class _PauseOverlayState extends State<PauseOverlay> {
                   ? Data.string('team_empty', 'Você ainda não tem criaturas.')
                   : '';
             });
-          case 1:
+          case _MenuItem.bag:
             setState(() {
               _ph = _Ph.bag;
               _cursor = 0;
               _pocket = _firstPocketWithItems;
             });
-          case 2:
+          case _MenuItem.dex:
             c.closePause();
             c.openDex();
-          case 3:
+          case _MenuItem.fly:
+            setState(() {
+              _ph = _Ph.fly;
+              _cursor = 0;
+              _msg = Data.string('pause_fly_where', 'Voar para onde?');
+            });
+          case _MenuItem.save:
             setState(() => _msg = Data.string('saving', 'Salvando...'));
             final ok = await c.saveGame();
             if (mounted) {
@@ -236,24 +269,24 @@ class _PauseOverlayState extends State<PauseOverlay> {
                   ? Data.string('saved', 'Jogo salvo!')
                   : Data.string('save_failed', 'Falha ao salvar.'));
             }
-          case 4:
+          case _MenuItem.options:
             setState(() {
               _optionsOpen = true;
               _msg = '';
             });
-          case 5:
+          case _MenuItem.title:
             setState(() {
               _ph = _Ph.confirm;
               _cursor = 1;
               _msg = Data.string('exit_without_save', 'Sair sem salvar?');
             });
-          case 6:
+          case _MenuItem.card:
             setState(() {
               _ph = _Ph.card;
               _cursor = 0;
               _msg = '';
             });
-          case 7:
+          case _MenuItem.close:
             c.closePause();
         }
       case _Ph.team:
@@ -349,6 +382,13 @@ class _PauseOverlayState extends State<PauseOverlay> {
               'pause_use_medicine', 'Use este item durante a batalha.'));
         } else if (item.isBicycle) {
           final changed = FieldMoves.toggleBike(s);
+          if (changed) {
+            if (FieldMoves.canRideBike(s)) {
+              AudioService.instance.playBgm('bgm_bikeriding', force: true);
+            } else {
+              AudioService.instance.playMap(s.mapId);
+            }
+          }
           setState(() => _msg = !changed
               ? Data.string('pause_no_bike', 'Você não tem Bicicleta!')
               : FieldMoves.canRideBike(s)
@@ -486,6 +526,16 @@ class _PauseOverlayState extends State<PauseOverlay> {
         } else {
           _back();
         }
+      case _Ph.fly:
+        final targets = _flyTargets;
+        if (i < targets.length) {
+          if (c.flyTo(targets[i].mapId)) {
+            c.closePause();
+            return;
+          }
+          setState(() =>
+              _msg = Data.string('pause_fly_here', 'Não dá para voar daqui.'));
+        }
       case _Ph.summary:
         _back();
       case _Ph.card:
@@ -509,6 +559,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         if (_ph == _Ph.tm) _tmScreen(),
         if (_ph == _Ph.tmSlot) _tmSlotScreen(),
         if (_ph == _Ph.ppSlot) _ppSlotScreen(),
+        if (_ph == _Ph.fly) _flyScreen(),
         if (_ph == _Ph.summary) _summaryScreen(),
         if (_ph == _Ph.card) _cardScreen(),
         if (_optionsOpen)
@@ -594,7 +645,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         color: sel ? Gb.shade : null,
         child: Row(children: [
           SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
-          PixelImage(cr.species.frontAsset, size: 19),
+          PixelImage(cr.species.iconAsset, size: 16),
           const SizedBox(width: 3),
           Expanded(
             child: Column(
@@ -609,7 +660,26 @@ class _PauseOverlayState extends State<PauseOverlay> {
                   HpBar(fraction: cr.hp / cr.maxHp, width: 50),
                 ]),
           ),
-          Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 7)),
+          SizedBox(
+            width: 34,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 7)),
+                  Text(
+                    statusLabel(cr.status),
+                    style: Gb.text(
+                      size: 6,
+                      color: cr.status == Status.none ? Gb.mid : Gb.ink,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ]),
       ),
     );
@@ -680,6 +750,31 @@ class _PauseOverlayState extends State<PauseOverlay> {
               style: Gb.text(size: 7.5),
             ),
           ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _flyScreen() {
+    final targets = _flyTargets;
+    return Positioned.fill(
+      bottom: _msg.isNotEmpty ? 24 : 0,
+      child: GbBox(
+        padding: const EdgeInsets.all(3),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(Data.string('pause_fly_title', 'VOAR PARA'),
+              style: Gb.text(size: 8)),
+          const SizedBox(height: 2),
+          for (var i = 0; i < targets.length; i++)
+            MenuRow(
+              label: Maps.get(targets[i].mapId).name.toUpperCase(),
+              selected: i == _cursor,
+              height: 15,
+              onTap: () {
+                setState(() => _cursor = i);
+                _select(i);
+              },
+            ),
         ]),
       ),
     );
@@ -906,15 +1001,40 @@ class _PauseOverlayState extends State<PauseOverlay> {
           Expanded(
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              AutoFitText(creatureLine(cr), style: Gb.text(size: 9)),
+              Row(children: [
+                Expanded(
+                  child: AutoFitText(creatureLine(cr), style: Gb.text(size: 9)),
+                ),
+                Text(
+                  statusLabel(cr.status),
+                  style: Gb.text(
+                    size: 7,
+                    color: cr.status == Status.none ? Gb.mid : Gb.ink,
+                  ),
+                ),
+              ]),
               HpBar(fraction: cr.hp / cr.maxHp, width: 50),
               Text('${cr.hp}/${cr.maxHp}', style: Gb.text(size: 7)),
+              AutoFitText(
+                Data.format(
+                  'summary_ot_id',
+                  {
+                    'ot': s.playerName.toUpperCase(),
+                    'id': s.trainerId.toString().padLeft(5, '0'),
+                  },
+                  'OT: ${s.playerName.toUpperCase()}  '
+                      'IDNo.${s.trainerId.toString().padLeft(5, '0')}',
+                ),
+                style: Gb.text(size: 6.5),
+              ),
               const SizedBox(height: 2),
               Text(
                   '${Data.string('stat_attack', 'ATQ')} ${cr.attack}  '
                   '${Data.string('stat_defense', 'DEF')} ${cr.defense}',
                   style: Gb.text(size: 7.5)),
-              Text('${Data.string('stat_speed', 'VEL')} ${cr.speed}',
+              Text(
+                  '${Data.string('stat_speed', 'VEL')} ${cr.speed}  '
+                  '${Data.string('stat_special', 'ESP')} ${cr.special}',
                   style: Gb.text(size: 7.5)),
               const SizedBox(height: 3),
               for (final m in cr.moves)

@@ -351,6 +351,10 @@ class GameState {
   /// Passos restantes de Repelente (0 = inativo).
   int repelSteps;
 
+  /// Estado do Jogo do Safari (0 fora da caçada).
+  int safariBalls;
+  int safariSteps;
+
   String lastCenterMap;
   int lastCenterX;
   int lastCenterY;
@@ -380,6 +384,8 @@ class GameState {
     required this.playTimeSeconds,
     required this.options,
     this.repelSteps = 0,
+    this.safariBalls = 0,
+    this.safariSteps = 0,
     required this.lastCenterMap,
     required this.lastCenterX,
     required this.lastCenterY,
@@ -471,6 +477,8 @@ class GameState {
         'flags': flags.toList(),
         'options': options,
         'repelSteps': repelSteps,
+        'safariBalls': safariBalls,
+        'safariSteps': safariSteps,
         'lastCenter': {
           'map': lastCenterMap,
           'x': lastCenterX,
@@ -576,6 +584,8 @@ class GameState {
       flags: _asStringList(j['flags']).toSet(),
       options: mergedOptions,
       repelSteps: max(0, _asInt(j['repelSteps'])),
+      safariBalls: max(0, _asInt(j['safariBalls'])),
+      safariSteps: max(0, _asInt(j['safariSteps'])),
       lastCenterMap: lastMap,
       lastCenterX: lastX,
       lastCenterY: lastY,

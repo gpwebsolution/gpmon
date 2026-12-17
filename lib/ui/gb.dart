@@ -334,6 +334,10 @@ class VolumeRow extends StatelessWidget {
 
 String creatureLine(Creature c) =>
     '${c.name.toUpperCase()} ${Data.string('stat_level', 'Nv')}${c.level}';
+
+/// Status curto do Red (`OK` quando saudável), usado no time e no resumo.
+String statusLabel(Status status) =>
+    status == Status.none ? Data.string('status_ok', 'OK') : status.short;
 String moveLabel(MoveSlot s) => s.move.name;
 
 String typeLabel(ElementType t) => t.label;

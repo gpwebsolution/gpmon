@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_cave"
+   "value": "bgm_pokemontower"
   },
   {
    "name": "battleBg",
@@ -53,7 +53,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -1824,6 +1824,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONTOWER6F_RARE_CANDY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_tower_6f:6:8"
       }
      ]
     },
@@ -1846,6 +1850,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONTOWER6F_X_ACCURACY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_tower_6f:14:14"
       }
      ]
     }

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/battle.dart';
 import 'package:gpmon/game/controller.dart';
 import 'package:gpmon/game/data.dart';
+import 'package:gpmon/game/encounter_transition.dart';
 import 'package:gpmon/game/models.dart';
 import 'package:gpmon/ui/battle_overlay.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
@@ -38,49 +39,39 @@ void main() {
     await PixelFont.load();
   });
 
-  test('estilo da transição segue o contexto da batalha', () {
-    expect(
-        wipeStyleFor(isTrainer: false, trainerSprite: '', enemyStronger: false),
-        BattleWipeStyle.wild);
-    expect(
+  test('transição segue os 3 bits do Red (treinador, força, masmorra)', () {
+    BattleWipeStyle style(bool trainer, bool strong, bool dungeon) =>
         wipeStyleFor(
-            isTrainer: true,
-            trainerSprite: 'trainer_youngster',
-            enemyStronger: false),
-        BattleWipeStyle.trainer);
+            isTrainer: trainer, enemyStronger: strong, dungeon: dungeon);
+
+    expect(style(false, false, false), BattleWipeStyle.doubleCircle);
+    expect(style(true, false, false), BattleWipeStyle.spiralInward);
+    expect(style(false, true, false), BattleWipeStyle.circle);
+    expect(style(true, true, false), BattleWipeStyle.spiralOutward);
+    expect(style(false, false, true), BattleWipeStyle.horizontalStripes);
+    expect(style(true, false, true), BattleWipeStyle.shrink);
+    expect(style(false, true, true), BattleWipeStyle.verticalStripes);
+    expect(style(true, true, true), BattleWipeStyle.split);
+  });
+
+  test('bits são independentes e a tabela tem 8 estilos', () {
+    expect(BattleWipeStyle.values.length, 8);
+    // Sprite/classe antigos não mudam a escolha (o Red só olha os 3 bits).
     expect(
         wipeStyleFor(
             isTrainer: true,
             trainerSprite: 'trainer_rival',
+            trainerClass: 'rival1',
             enemyStronger: false),
-        BattleWipeStyle.rival);
+        BattleWipeStyle.spiralInward);
     expect(
         wipeStyleFor(
             isTrainer: true,
-            trainerSprite: 'trainer_leader_rock',
-            enemyStronger: false),
-        BattleWipeStyle.leader);
-  });
-
-  test('matriz contexto × força da criatura inimiga', () {
-    BattleWipeStyle style(bool trainer, String sprite, bool strong) =>
-        wipeStyleFor(
-            isTrainer: trainer, trainerSprite: sprite, enemyStronger: strong);
-
-    expect(style(false, '', false), BattleWipeStyle.wild);
-    expect(style(false, '', true), BattleWipeStyle.wildStrong);
-    expect(style(true, 'trainer_youngster', false), BattleWipeStyle.trainer);
-    expect(
-        style(true, 'trainer_youngster', true), BattleWipeStyle.trainerStrong);
-    expect(style(true, 'trainer_rival', true), BattleWipeStyle.rival);
-    expect(style(true, 'trainer_leader_rock', true), BattleWipeStyle.leader);
-
-    expect(BattleWipeStyle.wild.strong, isFalse);
-    expect(BattleWipeStyle.wildStrong.strong, isTrue);
-    expect(BattleWipeStyle.trainer.strong, isFalse);
-    expect(BattleWipeStyle.trainerStrong.strong, isTrue);
-    expect(BattleWipeStyle.rival.strong, isFalse);
-    expect(BattleWipeStyle.leader.strong, isFalse);
+            trainerSprite: 'sprite_super_nerd',
+            trainerClass: 'brock',
+            enemyStronger: true,
+            dungeon: true),
+        BattleWipeStyle.split);
 
     expect(FxTimings.introWipeStrong, greaterThan(FxTimings.introWipe));
     expect(FxTimings.introFlashStrong, greaterThan(FxTimings.introFlash));
@@ -88,6 +79,20 @@ void main() {
     expect(FxTimings.introWipeFrames(false), FxTimings.introWipe);
     expect(FxTimings.introFlashFrames(true), FxTimings.introFlashStrong);
     expect(FxTimings.introFlashFrames(false), FxTimings.introFlash);
+  });
+
+  test('mapas de masmorra do Red', () {
+    expect(isDungeonMap('viridian_forest'), isTrue);
+    expect(isDungeonMap('mt_moon_b2f'), isTrue);
+    expect(isDungeonMap('ss_anne_captains_room'), isTrue);
+    expect(isDungeonMap('silph_co_8f'), isTrue);
+    expect(isDungeonMap('cerulean_cave_1f'), isTrue);
+    // Buracos documentados no Red: não entram.
+    expect(isDungeonMap('victory_road_2f'), isFalse);
+    expect(isDungeonMap('seafoam_islands_b1f'), isFalse);
+    expect(isDungeonMap('silph_co_9f'), isFalse);
+    expect(isDungeonMap('pokemon_mansion_1f'), isFalse);
+    expect(isDungeonMap('route_1'), isFalse);
   });
 
   test('fonte bitmap carrega e mede texto', () {

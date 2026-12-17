@@ -4,7 +4,14 @@ library;
 import 'data.dart';
 import 'models.dart';
 
-enum TmTeachStatus { taught, replaced, alreadyKnown, needsSlot, invalid }
+enum TmTeachStatus {
+  taught,
+  replaced,
+  alreadyKnown,
+  needsSlot,
+  incompatible,
+  invalid,
+}
 
 class TmTeachResult {
   final TmTeachStatus status;
@@ -26,6 +33,11 @@ class TmLogic {
     final move = Data.moves[moveId];
     if (move == null) {
       return const TmTeachResult(TmTeachStatus.invalid, 'Golpe desconhecido.');
+    }
+    final allowed = Data.species[creature.speciesId]?.tmhm;
+    if (allowed != null && !allowed.contains(moveId)) {
+      return TmTeachResult(TmTeachStatus.incompatible,
+          '${creature.name} não pode aprender ${move.name}.', moveId);
     }
     if (creature.moves.any((slot) => slot.id == moveId)) {
       return TmTeachResult(TmTeachStatus.alreadyKnown,

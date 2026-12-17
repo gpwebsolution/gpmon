@@ -32,10 +32,10 @@ class _PcOverlayState extends State<PcOverlay> {
   GameState get s => c.state;
 
   List<String> get _menu => [
-        Data.string('pc_deposit', 'DEPOSITAR'),
         Data.string('pc_withdraw', 'RETIRAR'),
-        Data.string('pc_move_box', 'TROCAR CAIXA'),
+        Data.string('pc_deposit', 'DEPOSITAR'),
         Data.string('pc_release', 'SOLTAR'),
+        Data.string('pc_move_box', 'TROCAR CAIXA'),
         Data.string('exit', 'SAIR'),
       ];
 
@@ -94,12 +94,6 @@ class _PcOverlayState extends State<PcOverlay> {
     AudioService.instance.sfx('sfx_select');
     switch (_cursor) {
       case 0:
-        setState(() {
-          _phase = _PcPhase.team;
-          _cursor = 0;
-          _message = '';
-        });
-      case 1:
         if (!_logic.hasAnyBoxItem) {
           _error('As caixas estão vazias.');
           return;
@@ -110,12 +104,13 @@ class _PcOverlayState extends State<PcOverlay> {
           _cursor = 0;
           _message = '';
         });
-      case 2:
+      case 1:
         setState(() {
-          _phase = _PcPhase.browse;
+          _phase = _PcPhase.team;
+          _cursor = 0;
           _message = '';
         });
-      case 3:
+      case 2:
         if (!_logic.hasAnyBoxItem) {
           _error('Não há criaturas para soltar.');
           return;
@@ -124,6 +119,11 @@ class _PcOverlayState extends State<PcOverlay> {
           _releaseMode = true;
           _phase = _PcPhase.box;
           _cursor = 0;
+          _message = '';
+        });
+      case 3:
+        setState(() {
+          _phase = _PcPhase.browse;
           _message = '';
         });
       case 4:
@@ -178,7 +178,7 @@ class _PcOverlayState extends State<PcOverlay> {
   }
 
   void _changeBox(int delta) {
-    AudioService.instance.sfx('sfx_cursor');
+    AudioService.instance.sfx('sfx_swap');
     final r = _logic.switchBox(delta);
     setState(() {
       _message = r.message;
@@ -188,7 +188,7 @@ class _PcOverlayState extends State<PcOverlay> {
 
   void _deposit(int index) {
     final r = _logic.deposit(index);
-    AudioService.instance.sfx(r.ok ? 'sfx_buy' : 'sfx_menu_error');
+    AudioService.instance.sfx(r.ok ? 'sfx_pc_exchange' : 'sfx_menu_error');
     setState(() {
       _message = r.message;
       _phase = r.ok ? _PcPhase.menu : _PcPhase.team;
@@ -206,7 +206,7 @@ class _PcOverlayState extends State<PcOverlay> {
       return;
     }
     final r = _logic.withdraw(index);
-    AudioService.instance.sfx(r.ok ? 'sfx_buy' : 'sfx_menu_error');
+    AudioService.instance.sfx(r.ok ? 'sfx_pc_exchange' : 'sfx_menu_error');
     setState(() {
       _message = r.message;
       _phase = r.ok ? _PcPhase.menu : _PcPhase.box;
@@ -229,7 +229,7 @@ class _PcOverlayState extends State<PcOverlay> {
       return;
     }
     final r = _logic.release(_cursor);
-    AudioService.instance.sfx(r.ok ? 'sfx_cancel' : 'sfx_menu_error');
+    AudioService.instance.sfx(r.ok ? 'sfx_shrink' : 'sfx_menu_error');
     setState(() {
       _phase = r.ok ? _PcPhase.done : _PcPhase.box;
       _message = r.message;
@@ -436,7 +436,7 @@ class _PcOverlayState extends State<PcOverlay> {
         color: sel ? Gb.shade : null,
         child: Row(children: [
           SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
-          PixelImage(cr.species.frontAsset, size: 14),
+          PixelImage(cr.species.iconAsset, size: 16),
           const SizedBox(width: 3),
           Expanded(
             child: AutoFitText(

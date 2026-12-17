@@ -6,7 +6,7 @@ Atualizado em 2026-12-12 · Responsável: DeepSeek (opencode)
 
 Os **222 mapas** do Red já são gerados em `assets/maps/gen1/` (+ `index.json`)
 e carregados por `Maps.loadGen1()`, com o atlas `assets/images/tilesets/
-gen1.png` (868 tiles, 64 colunas, 16 px). `MapDef` leva `tilesetImage`,
+gen1.png` (869 tiles, 64 colunas, 16 px). `MapDef` leva `tilesetImage`,
 `tilesetColumns` e `tilesetTileSize`; `MapRenderCache` corta o tile na coluna
 certa e `world_game.dart` pré-carrega/seleciona o tileset por mapa. O runtime
 padrão segue na v1 até scripts e fluxo de início migrarem.

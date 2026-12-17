@@ -2,10 +2,10 @@
  "meta": {
   "source": "pret/pokered",
   "formatVersion": 1,
-  "count": 868
+  "count": 869
  },
  "atlas": "gen1.png",
- "tileCount": 868,
+ "tileCount": 869,
  "columns": 64,
  "tileSize": 16,
  "special": {

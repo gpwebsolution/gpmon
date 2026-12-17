@@ -73,19 +73,24 @@ extension _BattleHud on _BattleOverlayState {
                   ),
               ]),
               Row(children: [
+                const FxSpriteView(
+                  name: 'hud_level',
+                  width: 16,
+                  height: 8,
+                ),
+                PixelText('${d.level}'),
+                const SizedBox(width: 1),
+                PixelText('${Data.string('stat_hp', 'HP')}:'),
+                const SizedBox(width: 1),
                 Expanded(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: PixelText(
-                        '${Data.string('stat_level', 'Nv')}${d.level}'),
+                  child: LayoutBuilder(
+                    builder: (_, constraints) => HudBar(
+                      fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp,
+                      width: constraints.maxWidth,
+                      height: 6,
+                    ),
                   ),
                 ),
-                const SizedBox(width: 2),
-                HudBar(
-                    fraction: d.maxHp == 0 ? 0 : d.hp / d.maxHp,
-                    width: 52.0,
-                    height: 6),
               ]),
               if (player)
                 Row(children: [

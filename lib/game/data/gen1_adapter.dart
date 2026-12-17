@@ -33,7 +33,14 @@ class Gen1TrainerClass {
     required this.aiRoutine,
     required this.aiUses,
   });
+
+  /// Retrato nativo de `gfx/trainers/` (56×56) pela ordem da classe.
+  String get portraitAsset => trainerPortraitAsset(number);
 }
+
+/// Caminho do retrato nativo da classe de treinador [number] (1…47).
+String trainerPortraitAsset(int number) =>
+    'assets/images/trainers/${number.toString().padLeft(3, '0')}.png';
 
 /// Evento de treinador de `trainer_dialogue.json`.
 ///
@@ -397,6 +404,11 @@ class Gen1DataAdapter {
       final heightMeters = (feet * 12 + inches) * 0.0254;
       final weightKg = (tenthsLb / 10) * 0.45359237;
 
+      final rawTmhm = entry['tmhm'];
+      final tmhm = rawTmhm is List
+          ? [for (final m in rawTmhm) m.toString().toLowerCase()]
+          : null;
+
       final ptDex = dexText is Map ? dexText['${entry['dexNumber']}'] : null;
       final description = _description(ptDex);
       out[slug] = Species(
@@ -415,6 +427,7 @@ class Gen1DataAdapter {
         ),
         learnset: learnset,
         evolutions: evolutions,
+        tmhm: tmhm,
         dex: (entry['dexNumber'] as num?)?.toInt() ?? 0,
         height: _round(heightMeters),
         weight: _round(weightKg),

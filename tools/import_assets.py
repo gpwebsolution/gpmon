@@ -12,7 +12,12 @@ Pipeline nativo:
   3. centraliza a frente na horizontal e alinha pela base em 56×56;
      as costas (32×32) entram direto;
   4. mapeia os 4 tons de cinza para a paleta DMG canônica;
-  5. grava `manifest.json` com o commit do pokered e as folhas de conferência.
+  5. grava `manifest.json` com o commit do pokered e as folhas de conferência;
+  6. importa os 47 retratos de treinador de `gfx/trainers/` (56×56) para
+     `assets/images/trainers/<classe>.png`, na ordem de
+     `data/trainers/pic_pointers_money.asm`;
+  7. importa os ícones 16×16 de party/PC a partir de `data/icon_pointers.asm`
+     e `data/pokemon/menu_icons.asm` para `assets/images/pokemon/icons/`.
 
 Uso:
     python3 tools/import_assets.py --pokered /tmp/pokered
@@ -37,14 +42,95 @@ ROOT = Path(__file__).resolve().parent.parent
 DEX_RE = re.compile(r"^(?:(\d+)px-)?0*(\d{1,3})(?!px-)([A-Za-z_].*)\.png$")
 FRONT_SIZE = 56
 BACK_SIZE = 32
+TRAINER_SIZE = 56
+ICON_SIZE = 16
 PALETTE = [(15, 56, 15), (48, 98, 48), (139, 172, 15), (155, 188, 15)]
 ALPHA_THRESHOLD = 128
 GALLERY_DIR = ROOT / "docs" / "galeria"
+TRAINERS_DIR = ROOT / "assets" / "images" / "trainers"
+FX_DIR = ROOT / "assets" / "images" / "fx"
+# Ícones de party/PC do Red: 9 formas simétricas (metade esquerda + XFLIP) e o
+# fóssil/helix, que usa os 4 tiles sem espelhamento.
+ICON_SHAPES = {
+    "mon": ("sprites/monster.png", 48, True),
+    "ball": ("sprites/poke_ball.png", 0, True),
+    "helix": ("sprites/fossil.png", 0, False),
+    "fairy": ("sprites/fairy.png", 48, True),
+    "bird": ("sprites/bird.png", 48, True),
+    "water": ("sprites/seel.png", 0, True),
+    "bug": ("icons/bug.png", 16, True),
+    "grass": ("icons/plant.png", 16, True),
+    "snake": ("icons/snake.png", 0, True),
+    "quadruped": ("icons/quadruped.png", 0, True),
+}
+ICON_NAMES = {
+    "ICON_MON": "mon",
+    "ICON_BALL": "ball",
+    "ICON_HELIX": "helix",
+    "ICON_FAIRY": "fairy",
+    "ICON_BIRD": "bird",
+    "ICON_WATER": "water",
+    "ICON_BUG": "bug",
+    "ICON_GRASS": "grass",
+    "ICON_SNAKE": "snake",
+    "ICON_QUADRUPED": "quadruped",
+}
 # Tons de cinza usados pelo pokered (4 cores) → paleta DMG (escuro → claro).
 GRAY_TO_DMG = {0: PALETTE[0], 85: PALETTE[1], 170: PALETTE[2], 255: PALETTE[3]}
 # Nomes de arquivo do pokered que não seguem o slug.
 POKERED_NAME_OVERRIDES = {
     "mrmime": "mr.mime",
+}
+# Retrato de `gfx/trainers/` por classe, na ordem de `pic_pointers_money.asm`.
+# `CHIEF` não tem INCBIN próprio e herda o retrato do cientista no Red.
+TRAINER_PIC_FILES = {
+    "YOUNGSTER": "youngster",
+    "BUG_CATCHER": "bugcatcher",
+    "LASS": "lass",
+    "SAILOR": "sailor",
+    "JR_TRAINER_M": "jr.trainerm",
+    "JR_TRAINER_F": "jr.trainerf",
+    "POKEMANIAC": "pokemaniac",
+    "SUPER_NERD": "supernerd",
+    "HIKER": "hiker",
+    "BIKER": "biker",
+    "BURGLAR": "burglar",
+    "ENGINEER": "engineer",
+    "UNUSED_JUGGLER": "juggler",
+    "FISHER": "fisher",
+    "SWIMMER": "swimmer",
+    "CUE_BALL": "cueball",
+    "GAMBLER": "gambler",
+    "BEAUTY": "beauty",
+    "PSYCHIC_TR": "psychic",
+    "ROCKER": "rocker",
+    "JUGGLER": "juggler",
+    "TAMER": "tamer",
+    "BIRD_KEEPER": "birdkeeper",
+    "BLACKBELT": "blackbelt",
+    "RIVAL1": "rival1",
+    "PROF_OAK": "prof.oak",
+    "CHIEF": "scientist",
+    "SCIENTIST": "scientist",
+    "GIOVANNI": "giovanni",
+    "ROCKET": "rocket",
+    "COOLTRAINER_M": "cooltrainerm",
+    "COOLTRAINER_F": "cooltrainerf",
+    "BRUNO": "bruno",
+    "BROCK": "brock",
+    "MISTY": "misty",
+    "LT_SURGE": "lt.surge",
+    "ERIKA": "erika",
+    "KOGA": "koga",
+    "BLAINE": "blaine",
+    "SABRINA": "sabrina",
+    "GENTLEMAN": "gentleman",
+    "RIVAL2": "rival2",
+    "RIVAL3": "rival3",
+    "LORELEI": "lorelei",
+    "CHANNELER": "channeler",
+    "AGATHA": "agatha",
+    "LANCE": "lance",
 }
 
 
@@ -60,6 +146,13 @@ def load_dex_by_slug() -> dict[str, dict]:
         (ROOT / "assets/data/gen1/species.json").read_text(encoding="utf-8")
     )
     return {s["slug"]: s for s in data["species"]}
+
+
+def load_trainer_classes() -> list[dict]:
+    data = json.loads(
+        (ROOT / "assets/data/gen1/trainers.json").read_text(encoding="utf-8")
+    )
+    return data["classes"]
 
 
 def pick_sources(src: Path) -> dict[int, Path]:
@@ -157,6 +250,39 @@ def pokered_name(slug: str) -> str:
     return POKERED_NAME_OVERRIDES.get(slug, slug)
 
 
+def load_icon_shapes(pokered: Path) -> list[str]:
+    """Lê os 151 nybbles de `menu_icons.asm` na ordem da Pokédex."""
+    source = pokered / "data/pokemon/menu_icons.asm"
+    if not source.is_file():
+        raise SystemExit(f"pokered: falta {source}")
+    constants = re.findall(r"\bnybble\s+(ICON_[A-Z_]+)", source.read_text())
+    if len(constants) != 151:
+        raise SystemExit(
+            f"pokered: menu_icons.asm tem {len(constants)} ícones, esperado 151"
+        )
+    shapes = []
+    for constant in constants:
+        shape = ICON_NAMES.get(constant)
+        if shape is None:
+            raise SystemExit(f"pokered: ícone desconhecido em menu_icons: {constant}")
+        shapes.append(shape)
+    return shapes
+
+
+def native_icon(pokered: Path, shape: str) -> Image.Image:
+    relative, offset_y, symmetric = ICON_SHAPES[shape]
+    source = Image.open(pokered / "gfx" / relative)
+    if symmetric:
+        frame = source.crop((0, offset_y, 8, offset_y + ICON_SIZE))
+        left = _transparent_background(frame).crop((0, 0, 8, ICON_SIZE))
+        icon = Image.new("RGBA", (ICON_SIZE, ICON_SIZE), (0, 0, 0, 0))
+        icon.paste(left, (0, 0))
+        icon.paste(left.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (8, 0))
+        return icon
+    frame = source.crop((0, offset_y, ICON_SIZE, offset_y + ICON_SIZE))
+    return _transparent_background(frame)
+
+
 def _transparent_background(im: Image.Image) -> Image.Image:
     """Torna transparente apenas o branco conectado às bordas.
 
@@ -221,6 +347,42 @@ def native_back(source: Path) -> Image.Image:
     return canvas
 
 
+def native_trainer(source: Path) -> Image.Image:
+    """Retrato de treinador (56×56) já no tamanho do Red."""
+    sprite = _transparent_background(Image.open(source))
+    if sprite.size == (TRAINER_SIZE, TRAINER_SIZE):
+        return sprite
+    canvas = Image.new("RGBA", (TRAINER_SIZE, TRAINER_SIZE), (0, 0, 0, 0))
+    canvas.paste(
+        sprite,
+        ((TRAINER_SIZE - sprite.width) // 2, TRAINER_SIZE - sprite.height),
+    )
+    return canvas
+
+
+def import_move_anim_tiles(pokered: Path) -> list[Image.Image]:
+    """Converte `gfx/battle/move_anim_{0,1}.png` em atlas 8×8 RGBA.
+
+    As animações do Red desenham os tiles como sprites OAM: o tom mais claro
+    (índice 0) é transparente; os demais entram na paleta DMG canônica.
+    """
+    out = []
+    for index in (0, 1):
+        source = pokered / f"gfx/battle/move_anim_{index}.png"
+        gray = Image.open(source).convert("L")
+        rgba = Image.new("RGBA", gray.size, (0, 0, 0, 0))
+        pixels = rgba.load()
+        for y in range(gray.height):
+            for x in range(gray.width):
+                tone = gray.getpixel((x, y))
+                if tone >= 255:
+                    continue
+                pixels[x, y] = (*GRAY_TO_DMG[tone], 255)
+        rgba.save(FX_DIR / f"gen1_move_anim_{index}.png")
+        out.append(rgba)
+    return out
+
+
 def contact_sheet(images: list[Image.Image], cell: int = 64, columns: int = 10) -> Image.Image:
     rows = (len(images) + columns - 1) // columns
     sheet = Image.new("RGBA", (columns * cell, rows * cell), (240, 240, 240, 255))
@@ -273,13 +435,17 @@ def main() -> int:
 
     fronts_dir = args.out / "front"
     backs_dir = args.out / "back"
+    icons_dir = args.out / "icons"
     fronts_dir.mkdir(parents=True, exist_ok=True)
     backs_dir.mkdir(parents=True, exist_ok=True)
+    icons_dir.mkdir(parents=True, exist_ok=True)
 
     manifest = []
     fronts: list[Image.Image] = []
     backs: list[Image.Image] = []
+    icons: list[Image.Image] = []
     if native:
+        icon_shapes = load_icon_shapes(args.pokered)
         order = sorted(dex.values(), key=lambda entry: entry["dexNumber"])
         for entry in order:
             number = entry["dexNumber"]
@@ -298,6 +464,10 @@ def main() -> int:
             back.save(backs_dir / name)
             fronts.append(front)
             backs.append(back)
+            shape = icon_shapes[number - 1]
+            icon = native_icon(args.pokered, shape)
+            icon.save(icons_dir / name)
+            icons.append(icon)
             manifest.append(
                 {
                     "dex": number,
@@ -305,8 +475,12 @@ def main() -> int:
                     "name": entry["name"],
                     "front": f"assets/images/pokemon/front/{name}",
                     "back": f"assets/images/pokemon/back/{name}",
+                    "icon": f"assets/images/pokemon/icons/{name}",
                     "source": f"pret/pokered@{commit}:gfx/pokemon/front/"
                     f"{front_src.name}",
+                    "iconShape": shape,
+                    "iconSource": f"pret/pokered@{commit}:gfx/"
+                    f"{ICON_SHAPES[shape][0]}",
                     "frontPlaceholder": False,
                     "backPlaceholder": False,
                 }
@@ -341,6 +515,7 @@ def main() -> int:
             **({"pokeredCommit": commit} if commit else {}),
             "frontSize": FRONT_SIZE,
             "backSize": BACK_SIZE,
+            "iconSize": ICON_SIZE,
             "palette": ["#%02X%02X%02X" % color for color in PALETTE],
             "count": len(manifest),
         },
@@ -354,10 +529,72 @@ def main() -> int:
     GALLERY_DIR.mkdir(parents=True, exist_ok=True)
     contact_sheet(fronts).save(GALLERY_DIR / "front.png")
     contact_sheet(backs).save(GALLERY_DIR / "back.png")
+    if icons:
+        contact_sheet(icons).save(GALLERY_DIR / "icons.png")
 
     print(f"front: {len(fronts)} sprites em {fronts_dir}")
     print(f"back: {len(backs)} sprites em {backs_dir}")
+    if icons:
+        print(f"icons: {len(icons)} ícones em {icons_dir}")
     print(f"manifesto: {args.out / 'manifest.json'}")
+
+    if native:
+        trainer_root = args.pokered / "gfx/trainers"
+        if not trainer_root.is_dir():
+            print(f"pokered ausente: {trainer_root}", file=sys.stderr)
+            return 2
+        TRAINERS_DIR.mkdir(parents=True, exist_ok=True)
+        trainer_manifest = []
+        portraits: list[Image.Image] = []
+        for entry in load_trainer_classes():
+            number = int(entry["id"])
+            key = entry["key"]
+            pic = TRAINER_PIC_FILES.get(key)
+            if pic is None:
+                raise SystemExit(f"retrato de treinador sem mapa: {key}")
+            source = trainer_root / f"{pic}.png"
+            if not source.is_file():
+                raise SystemExit(f"pokered: falta retrato de {key} ({pic}.png)")
+            portrait = native_trainer(source)
+            name = f"{number:03d}.png"
+            portrait.save(TRAINERS_DIR / name)
+            portraits.append(portrait)
+            trainer_manifest.append(
+                {
+                    "number": number,
+                    "key": key,
+                    "name": entry["name"],
+                    "portrait": f"assets/images/trainers/{name}",
+                    "source": f"pret/pokered@{commit}:gfx/trainers/{pic}.png",
+                }
+            )
+        trainer_payload = {
+            "meta": {
+                "generatedBy": "tools/import_assets.py",
+                "source": source_label,
+                **({"pokeredCommit": commit} if commit else {}),
+                "portraitSize": TRAINER_SIZE,
+                "palette": ["#%02X%02X%02X" % color for color in PALETTE],
+                "count": len(trainer_manifest),
+            },
+            "trainers": trainer_manifest,
+        }
+        (TRAINERS_DIR / "manifest.json").write_text(
+            json.dumps(trainer_payload, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        contact_sheet(portraits).save(GALLERY_DIR / "trainers.png")
+        print(f"trainers: {len(portraits)} retratos em {TRAINERS_DIR}")
+        print(f"manifesto: {TRAINERS_DIR / 'manifest.json'}")
+
+        FX_DIR.mkdir(parents=True, exist_ok=True)
+        tiles = import_move_anim_tiles(args.pokered)
+        for index, image in enumerate(tiles):
+            print(
+                f"move tiles: {image.width}×{image.height} em "
+                f"{FX_DIR / f'gen1_move_anim_{index}.png'}"
+            )
+
     print(f"galeria: {GALLERY_DIR}")
     return 0
 

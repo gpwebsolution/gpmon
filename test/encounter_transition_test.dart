@@ -25,6 +25,66 @@ void main() {
         EncounterKind.champion);
   });
 
+  test('contexto de treinador usa a classe Gen 1 quando o sprite é genérico',
+      () {
+    expect(
+      encounterKindForTrainer(
+        'trainer_pewter_gym_4_1',
+        'sprite_super_nerd',
+        trainerClass: 'brock',
+      ),
+      EncounterKind.leader,
+    );
+    expect(
+      encounterKindForTrainer(
+        'trainer_oaks_lab_4_3',
+        'sprite_blue',
+        trainerClass: 'rival1',
+      ),
+      EncounterKind.rival,
+    );
+    expect(
+      encounterKindForTrainer(
+        'trainer_loreleis_room_5_2',
+        'sprite_lorelei',
+        trainerClass: 'lorelei',
+      ),
+      EncounterKind.elite,
+    );
+    expect(
+      encounterKindForTrainer(
+        'trainer_agathas_room_5_2',
+        'sprite_agatha',
+        trainerClass: 'agatha',
+      ),
+      EncounterKind.elite,
+    );
+    expect(
+      encounterKindForTrainer(
+        'trainer_champion_room',
+        'sprite_blue',
+        trainerClass: 'chief',
+      ),
+      EncounterKind.champion,
+    );
+    expect(
+      encounterKindForTrainer(
+        'trainer_viridian_gym_2_1',
+        'sprite_giovanni',
+        trainerClass: 'giovanni',
+      ),
+      EncounterKind.leader,
+    );
+    expect(
+      encounterKindForTrainer(
+        'trainer_route_3_10_5',
+        'sprite_youngster',
+        trainerClass: 'youngster',
+      ),
+      EncounterKind.trainer,
+    );
+  });
+
   test('encontro raro/lendário usa fanfarra e flash próprios', () {
     expect(encounterKindForWild('grass', rare: true), EncounterKind.rare);
     expect(encounterKindForWild('water', rare: true), EncounterKind.rare);

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../../game/data.dart';
+import '../../game/encounter_transition.dart';
 import '../../game/world/day_cycle.dart';
 import '../../game/world/weather.dart';
 import '../fx/frame_clock.dart';
@@ -52,24 +54,26 @@ const Map<String, String> _vsBackdropAssets = {
   'default': 'assets/images/vs_bg_default.png',
 };
 
-/// Fundo da tela de VS conforme o sprite do treinador.
-String trainerVsBackdrop(String sprite) {
-  final s = sprite.toLowerCase();
-  if (s.contains('champion')) return _vsBackdropAssets['champion']!;
-  if (s.contains('elite')) return _vsBackdropAssets['elite']!;
-  if (s.contains('leader')) return _vsBackdropAssets['leader']!;
-  if (s.contains('rival')) return _vsBackdropAssets['rival']!;
-  return _vsBackdropAssets['default']!;
+/// Fundo da tela de VS conforme o sprite e/ou a classe do treinador.
+String trainerVsBackdrop(String sprite, {String trainerClass = ''}) {
+  return switch (trainerKindFor(null, sprite, trainerClass: trainerClass)) {
+    TrainerKind.champion => _vsBackdropAssets['champion']!,
+    TrainerKind.elite => _vsBackdropAssets['elite']!,
+    TrainerKind.leader => _vsBackdropAssets['leader']!,
+    TrainerKind.rival => _vsBackdropAssets['rival']!,
+    TrainerKind.trainer => _vsBackdropAssets['default']!,
+  };
 }
 
-/// Rótulo de classe exibido na tela de VS.
-String trainerVsLabel(String sprite) {
-  final s = sprite.toLowerCase();
-  if (s.contains('champion')) return 'CAMPEÃO';
-  if (s.contains('elite')) return 'ELITE DOS QUATRO';
-  if (s.contains('leader')) return 'LÍDER DE GINÁSIO';
-  if (s.contains('rival')) return 'RIVAL';
-  return 'TREINADOR';
+/// Rótulo de classe exibido na tela de VS, localizado em strings_pt/en.
+String trainerVsLabel(String sprite, {String trainerClass = ''}) {
+  return switch (trainerKindFor(null, sprite, trainerClass: trainerClass)) {
+    TrainerKind.champion => Data.string('battle_vs_champion', 'CAMPEÃO'),
+    TrainerKind.elite => Data.string('battle_vs_elite', 'ELITE DOS QUATRO'),
+    TrainerKind.leader => Data.string('battle_vs_leader', 'LÍDER DE GINÁSIO'),
+    TrainerKind.rival => Data.string('battle_vs_rival', 'RIVAL'),
+    TrainerKind.trainer => Data.string('battle_vs_trainer', 'TREINADOR'),
+  };
 }
 
 /// Desenha a batalha num quadro lógico que preenche toda a área disponível.
@@ -83,12 +87,16 @@ class BattleViewport extends StatelessWidget {
   final WeatherKind weather;
   final DayPhase dayPhase;
 
+  /// Chave da camada capturável (fundo + cena) para efeitos de tela.
+  final GlobalKey? captureKey;
+
   const BattleViewport({
     super.key,
     required this.builder,
     this.background = 'grass',
     this.weather = WeatherKind.none,
     this.dayPhase = DayPhase.day,
+    this.captureKey,
   });
 
   @override
@@ -156,24 +164,27 @@ class BattleViewport extends StatelessWidget {
       key: const Key('battle-frame'),
       child: ColoredBox(
         color: const Color(0xFF071120),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            // Fundo em tela cheia, atrás das barras/câmera do sistema.
-            _background(backdrop),
-            Positioned.fromRect(
-              rect: Rect.fromLTWH(
-                padding.left,
-                padding.top,
-                layout.width * layout.scale,
-                layout.height * layout.scale,
+        child: RepaintBoundary(
+          key: captureKey,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Fundo em tela cheia, atrás das barras/câmera do sistema.
+              _background(backdrop),
+              Positioned.fromRect(
+                rect: Rect.fromLTWH(
+                  padding.left,
+                  padding.top,
+                  layout.width * layout.scale,
+                  layout.height * layout.scale,
+                ),
+                child: FittedBox(
+                  fit: BoxFit.contain,
+                  child: scene,
+                ),
               ),
-              child: FittedBox(
-                fit: BoxFit.contain,
-                child: scene,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

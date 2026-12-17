@@ -53,7 +53,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -6504,6 +6504,10 @@
       {
        "name": "textId",
        "value": "TEXT_MTMOON1F_POTION1"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:mt_moon_1f:2:20"
       }
      ]
     },
@@ -6526,6 +6530,10 @@
       {
        "name": "textId",
        "value": "TEXT_MTMOON1F_MOON_STONE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:mt_moon_1f:2:2"
       }
      ]
     },
@@ -6548,6 +6556,10 @@
       {
        "name": "textId",
        "value": "TEXT_MTMOON1F_RARE_CANDY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:mt_moon_1f:35:31"
       }
      ]
     },
@@ -6570,6 +6582,10 @@
       {
        "name": "textId",
        "value": "TEXT_MTMOON1F_ESCAPE_ROPE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:mt_moon_1f:36:23"
       }
      ]
     },
@@ -6592,6 +6608,10 @@
       {
        "name": "textId",
        "value": "TEXT_MTMOON1F_POTION2"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:mt_moon_1f:20:33"
       }
      ]
     },
@@ -6614,6 +6634,10 @@
       {
        "name": "textId",
        "value": "TEXT_MTMOON1F_TM_WATER_GUN"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:mt_moon_1f:5:32"
       }
      ]
     }

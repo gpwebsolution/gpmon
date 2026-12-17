@@ -7,16 +7,42 @@ Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
 Reproduzir o áudio do Red: ~50 faixas, 151 gritos distintos, ~80 SFX e os
 jingles, com mixer que separa música e efeitos.
 
-## Música
+## Música (F50-T2/F50-T4/F50-T5, catálogo completo)
 
-- **Preferido:** o autor fornece OGG/MP3 em `assets_src/audio/`;
-  `tools/build_audio.py` normaliza loudness (−16 LUFS), corta silêncio e cria
-  loop sem emenda (intro + loop), gerando `audio_manifest.json`.
-- **Fallback:** sintetizador de 4 canais do Game Boy (2 pulsos, onda, ruído) a
-  partir de `audio/music/*.asm` do pokered.
-- Mapa → música conforme `data/maps/songs.asm` (Pallet, Rotas, Cidades,
-  Floresta, Cavernas, S.S. Anne, Ginásio, Batalhas selvagem/treinador/líder/
-  rival/campeão, Silph, Vitória, Hall da Fama, Créditos…).
+`tools/gb_music.py` lê `audio/music/*.asm` (tempo, notas, duty, envelope,
+vibrato, ondas, ruído/bateria, `sound_call`/`sound_ret`/`sound_loop`) e
+sintetiza as quatro vozes do APU do DMG. `tools/render_music.py --pokered
+--all` gera o **catálogo completo de 46 faixas de `audio/music/*.asm`**
+(F50-T2/F50-T4/F50-T5): as 24 músicas de mapa de `data/maps/songs.asm` (Pallet,
+Cities1/2, Celadon, Cinnabar + Mansão, Vermilion, Lavender, SS Anne, Safari
+Zone, Routes 1–4, Indigo Plateau, Gym, Pokécenter, Oak's Lab, Game Corner,
+Dungeon 1–3, Pokémon Tower, Silph Co.), título, batalha final, batalhas
+selvagem/treinador/líder, os três temas de vitória de `defeated*.asm`, bike
+(`bikeriding`), surf (`surfing`), Hall da Fama, encontros (`meet*`/`museumguy`),
+`introbattle`, `unusedsong`, o jingle de cura (`pkmnhealed`), `jigglypuffsong`
+e `credits`. Cada loop vira um par `bgm_*_intro.ogg` + `bgm_*_loop.ogg`; as
+faixas de uma passada (`bgm_victory_*`, `bgm_intro_battle`, `jingle_heal`,
+`jingle_jigglypuff`, `jingle_credits`) têm `loop: false`. Tudo entra no
+manifesto com `source: pokered`; `tools/generate_audio.py --pokered` integra a
+regeração e, sem pokered, preserva as trilhas fiéis já commitadas.
+
+Integrações de runtime (F50-T5): tocar/desmontar a Bicicleta troca a trilha
+para `bgm_bikeriding` e restaura a música do mapa; o Hall da Fama toca
+`bgm_hall_of_fame`; a página de créditos toca `jingle_credits`; a máquina de
+cura usa o jingle fiel `jingle_heal` (`Music_PkmnHealed`).
+
+`tools/build_maps_from_pokered.py` lê `data/maps/songs.asm` e associa cada uma
+das 222 constantes de mapa ao asset exato (`MUSIC_PALLET_TOWN` →
+`bgm_pallettown`, `MUSIC_CITIES1` → `bgm_city`, `MUSIC_GAME_CORNER` →
+`bgm_gamecorner`, etc.), substituindo as categorias genéricas por música real
+por mapa (F50-T4). A correção de `note_type speed, volume, fade` (três
+argumentos, incluindo o volume/instrumento do canal de onda) também foi
+aplicada na regeração das 46 faixas.
+
+Limitação conhecida: o Red faz loop **independente por canal** (polimetria).
+O asset único usa o maior ponto de loop e pode apresentar emenda de fase nas
+faixas cujos canais têm comprimentos diferentes; a alternativa fiel seria
+renderizar quatro stems e sincronizá-los no runtime.
 
 ## Gritos (151) — concluído
 
@@ -26,15 +52,35 @@ pitch/tempo) seguindo `audio/engine_1.asm`. `tools/render_cries.py --pokered`
 lê `data/pokemon/cries.asm` pelo `internalIndex` de `species.json`, gera
 `assets/audio/cry_<slug>.ogg` (16 kHz, mono, Vorbis) e mescla o manifesto com
 `source: pokered`. `tools/generate_audio.py --pokered` integra a regeração;
-sem pokered, preserva os gritos Gen 1 existentes. Orçamento atual: **2,5 MB**
-(~2,42 MB ocupados). Testes: `test/gen1_cries_test.dart` (151 entradas,
-unicidade, estágio e forma) e o contrato de áudio.
+sem pokered, preserva os gritos Gen 1 existentes. Testes:
+`test/gen1_cries_test.dart` (151 entradas, unicidade, estágio e forma) e o
+contrato de áudio. Orçamento atual: **12 MB** (~11,73 MB ocupados com gritos,
+46 músicas fiéis, 94 SFX fiéis e jingles/ambiências restantes).
 
-## SFX
+## SFX (F50-T3/F50-T6, concluído)
 
-Lista do Red: passo, bump, porta, menu, seleção, HP baixo, super/pouco eficaz,
-level up, cura, obter item, evolução, pokébola (arremesso/balanço/estalo),
-troca, salvar, PC liga/desliga, Game Corner, Safári, etc.
+`tools/gb_music.py` ganhou suporte a `square_note`/`noise_note`, `pitch_sweep`
+(sweep do DMG) e os canais 5–8; `tools/gb_sfx.py` aceita também o canal 3
+usado pelo Pokéflute. Ele lê os cabeçalhos `audio/headers/sfxheaders*.asm` e
+os scripts `audio/sfx/*.asm`; `tools/render_sfx.py --pokered --all` gera os
+**94** SFX fiéis usados pelo runtime em `assets/audio/sfx_*.ogg` (16 kHz, mono,
+Vorbis), com `source: pokered` no manifesto. A F50-T3 cobriu UI/menu, batalha,
+status, captura e categorias de golpe; a F50-T6 ampliou para mundo (colisão,
+barranco, Força, Corte), itens/insígnias, PC, cura de status, teleporte/voo,
+troca, Pokéflute, Safari, SS Anne, Pokédex, slots e fuga. O mapa por golpe usa
+`data/moves/sfx.asm` como referência de timbre por categoria.
+
+`JINGLE_SFX_TARGETS` no mesmo script converte os jingles de evento
+`jingle_levelup`, `jingle_capture`, `jingle_key` e `jingle_badge` em SFX
+originais do Red, no canal de jingle e 16 kHz. `jingle_heal`, `jingle_credits`
+e `jingle_jigglypuff` vêm de `audio/music`. `tools/generate_audio.py --pokered`
+integra a regeração; sem pokered, preserva todos os SFX e jingles Gen 1
+existentes.
+
+Hooks de runtime (F50-T6): colisão/barranco (`world_game.dart`), Força/Corte,
+itens comuns (`sfx_item`) e itens-chave (`jingle_key`), abrir/fechar PC
+(`controller.dart`), trocas/depósito/retirada/soltura no PC (`pc_overlay.dart`)
+e tentativa de fuga em batalha (`battle_menu.dart`).
 
 ## Mixer
 
@@ -48,6 +94,10 @@ troca, salvar, PC liga/desliga, Game Corner, Safári, etc.
 ## Critério de aceite
 
 `test/audio_contract_test.dart`: todo asset do manifesto existe, sem órfãos;
-todo grito da v1 e os 151 do Gen 1 têm entrada; nenhum SFX de golpe ausente.
+todo grito da v1 e os 151 do Gen 1 têm entrada; as 24 músicas de mapa fiéis
+usam par intro/loop, os 3 temas de vitória e `bgm_intro_battle` são one-shot,
+o catálogo completo de 46 músicas, os 94 SFX e os jingles de evento fiéis usam
+`source: pokered`; todo literal `sfx_*`/`jingle_*` de `lib/` existe no
+manifesto; nenhum SFX de golpe ausente; áudio total ≤ 12 MB.
 `test/gen1_cries_test.dart`: as 151 espécies têm grito único com estágio e
 forma coerentes.

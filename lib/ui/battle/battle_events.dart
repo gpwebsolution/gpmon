@@ -34,11 +34,13 @@ extension _BattleEvents on _BattleOverlayState {
     _setState(() {
       _phase = _Phase.main;
       _cursor = 0;
-      _text.value = Data.format(
-        'battle_what_do',
-        {'name': b.player.name},
-        'O que ${b.player.name} vai fazer?',
-      );
+      _text.value = b.isSafari
+          ? Data.string('battle_safari_prompt', 'O que fazer?')
+          : Data.format(
+              'battle_what_do',
+              {'name': b.player.name},
+              'O que ${b.player.name} vai fazer?',
+            );
     });
   }
 

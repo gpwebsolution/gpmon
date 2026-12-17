@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_forest"
+   "value": "bgm_safarizone"
   },
   {
    "name": "battleBg",
@@ -53,7 +53,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -6218,6 +6218,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONENORTH_PROTEIN"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_north:25:1"
       }
      ]
     },
@@ -6240,6 +6244,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONENORTH_TM_SKULL_BASH"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_north:19:7"
       }
      ]
     }

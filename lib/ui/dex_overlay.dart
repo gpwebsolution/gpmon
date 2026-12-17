@@ -147,13 +147,25 @@ class _DexOverlayState extends State<DexOverlay> {
         AudioService.instance.cry(e.species.id);
       },
       child: Container(
-        height: 15,
+        height: 16,
         color: sel ? Gb.shade : null,
         child: Row(children: [
           SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
-          SizedBox(width: 26, child: Text(e.label, style: Gb.text(size: 7.5))),
-          Text(mark, style: Gb.text(size: 9, color: color)),
-          const SizedBox(width: 4),
+          SizedBox(width: 24, child: Text(e.label, style: Gb.text(size: 7.5))),
+          SizedBox(
+            width: 16,
+            height: 16,
+            child: e.seen
+                ? PixelImage(e.species.iconAsset, size: 16)
+                : Center(
+                    child: Text('?', style: Gb.text(size: 9, color: Gb.mid)),
+                  ),
+          ),
+          SizedBox(
+            width: 10,
+            child: Text(mark, style: Gb.text(size: 9, color: color)),
+          ),
+          const SizedBox(width: 2),
           Expanded(
             child: AutoFitText(name, style: Gb.text(size: 7.5), color: color),
           ),
@@ -204,7 +216,8 @@ class _DexOverlayState extends State<DexOverlay> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (final t in sp.types)
-                  Text(t.label, style: Gb.text(size: 7.5, color: t.color)),
+                  AutoFitText(t.label,
+                      style: Gb.text(size: 7.5), color: t.color),
                 const SizedBox(height: 2),
                 AutoFitText(
                     Data.format(
@@ -213,14 +226,14 @@ class _DexOverlayState extends State<DexOverlay> {
                       'Categoria: ${sp.category}',
                     ),
                     style: Gb.text(size: 7)),
-                Text(
+                AutoFitText(
                     Data.format(
                       'dex_height',
                       {'value': sp.height.toStringAsFixed(1)},
                       'Altura: ${sp.height.toStringAsFixed(1)} m',
                     ),
                     style: Gb.text(size: 7)),
-                Text(
+                AutoFitText(
                     Data.format(
                       'dex_weight',
                       {'value': sp.weight.toStringAsFixed(1)},
@@ -233,16 +246,23 @@ class _DexOverlayState extends State<DexOverlay> {
         ]),
         const SizedBox(height: 2),
         Expanded(
-          child: Text(
-            e.seen
-                ? sp.description
-                : Data.string(
-                    'dex_unknown',
-                    'Ainda não há dados sobre esta criatura.',
-                  ),
-            maxLines: 4,
-            overflow: TextOverflow.clip,
-            style: Gb.text(size: 7),
+          child: LayoutBuilder(
+            builder: (context, constraints) => FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: constraints.maxWidth,
+                child: Text(
+                  e.seen
+                      ? sp.description
+                      : Data.string(
+                          'dex_unknown',
+                          'Ainda não há dados sobre esta criatura.',
+                        ),
+                  style: Gb.text(size: 7),
+                ),
+              ),
+            ),
           ),
         ),
         Text(Data.string('dex_cry_hint', 'A: cry   B: voltar'),

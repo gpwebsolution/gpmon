@@ -1,24 +1,114 @@
 # STATUS — GPMON 2.0 (réplica do Red)
 
-Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-16 · Responsável: DeepSeek (opencode)
 
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Versão:** 2.0.0+1 · **Fase atual:** Fase 2 — núcleo Gen 1 (em andamento)
-**PARADO EM:** os **151 gritos fiéis do Gen 1** renderizados a partir de
-`data/pokemon/cries.asm` + `audio/sfx/cry*.asm` e ligados ao manifesto/runtime
-(F50-T1 concluída). Antes: sprites nativos do Red nas
-151 espécies (`Species.dex`) e evolução por troca via **Cabo Link** (D15). As
-decisões de assets/áudio/troca/conexões estão registradas (D13–D16). Antes: P2-T1 a P2-T7
-concluídas e dados Gen 1 extraídos, incluindo os
+**PARADO EM:** **F51 concluída** e **campanha F48/F49 em andamento** — a
+**Zona do Safari** está completa (portão com cobrança de ¥500, 30 esferas e
+502 passos, menu de batalha ESFERA/ISCA/PEDRA/FUGIR, captura e fuga fiéis,
+saída antecipada SIM/NÃO e game over pelo alto-falante), as **9 trocas dentro
+do jogo** (Terry, Marcel, Sailor, Dux, Marc, Lola, Doris, Crinkles e Spot)
+estão ligadas aos NPCs com oferta SIM/NÃO, preservação de nível, apelido e
+flag única, as **3 bancas de prêmios do Cassino** já trocam moedas por
+Pokémon (nível do Red) ou TMs exigindo a COIN CASE, e os **guardas de Saffron**
+bloqueiam os quatro portões até receberem uma bebida, as **máquinas de bebidas
+do Terraço de Celadon** vendem Fresh Water/Soda Pop/Lemonade e a menina troca
+cada bebida por TM13/TM48/TM49, os **ajudantes do Prof. Carvalho** entregam HM05 (10 espécies), LOCALIZADOR (30) e PARTILHA EXP. (50), além de a campanha cobrir: o
+balcão de Viridian entrega o **Pacote do Carvalho** e só abre a loja depois
+que o Oak entrega a **Pokédex**; o presidente do Fã Clube entrega o
+**Vale-Bicicleta**, a loja de Cerulean troca pelo **Bicycle**, e o **Snorlax**
+das Rotas 12/16 exige a **Poké Flute**, acorda e luta no nível 30; a Poké Bola
+da Mansão de Celadon entrega **Eevee** nível 25 e os fósseis do Monte Lua
+oferecem escolha única entre **Dome** e **Helix**; o laboratório de Cinnabar
+revive os três fósseis, o Dojô de Luta entrega Hitmonlee/Hitmonchan após vencer
+o mestre, a Silph Co dá Lapras e o vendedor do Centro do Monte Lua vende
+Magikarp por ¥500. As chaves de campanha entraram: as **20 portas do Silph
+Co.** abrem com a **Card Key** (`cardKeyDoors` nos mapas, flag
+`EVENT_SILPH_CO_<N>_UNLOCKED_DOOR*`), o **elevador do Esconderijo Rocket**
+exige a **Lift Key** e leva a B1F/B2F/B4F, o **elevador da Silph Co.** leva
+aos 11 andares, e a **porta do Ginásio de Cinnabar** exige a **Secret Key**
+(`requiresItem` nos warps). Itens de chão Gen 1 agora têm flag única e não
+repetem a coleta (suíte **982 verdes**, `flutter analyze` 0 issues,
+`dart format` limpo). Silph Scope/fantasma e insígnias já estão implementados.
+**Próximo passo:** fechar a campanha F48/F49 (eventos restantes e aposentadoria
+da v1) e seguir para a F52 (QA final e release).
+APK release em
+`build/app/outputs/flutter-apk/app-release.apk` (36,4 MB, universal, assinado
+em debug para sideload). Nada commitado.
+Contexto acumulado: a **F47 (interface de batalha e GPDex fiéis)** em andamento,
+agora com **HUD do Red** (nível `:L`, `HP:`, HP/EXP do jogador), menu
+`LUTAR/PKMN/MOCHILA/FUGIR`, textos de batalha centralizados em
+`strings_pt.json`/`strings_en.json`, **GPDex** em ordem nacional com ícones
+16×16 e ficha sem corte, **tela de VS por classe**, **telas auxiliares
+alinhadas ao Red** (time com status `OK/PSN/…`, resumo com status/OT/ID e
+atributo especial, PC na ordem `RETIRAR/DEPOSITAR/SOLTAR/TROCAR CAIXA` e falas
+da enfermeira localizadas) e **transições de batalha fiéis ao Red** (8 estilos
+escolhidos pelos bits treinador/inimigo mais forte/masmorra, com espiral para
+fora quando o inimigo é mais forte). Na **F51**, os golpes de status ganharam
+subfamílias visuais por efeito (cura, sono, veneno, paralisia, confusão e
+atributos ↑/↓), além da categoria por tipo, e todo golpe passou a tocar o SFX
+certo desde o primeiro frame (também no modo sem animações). Agora as **165
+animações de golpe são fiéis ao Red**: `battle_anims.json` (subanimações, frame
+blocks, base coords e tilesets) e os tilesets `move_anim_0/1` são gerados do
+pokered, o compilador reproduz transformações/modos/atrasos de
+`DrawFrameBlock` e o `Gen1AnimPainter` desenha os OAMs com o offset de hardware
+do GB, mantendo o fallback por tipo. Os **efeitos especiais de mon** agora são
+fiéis: deslize para fora/meio/baixo/cima, investida horizontal (`TACKLE`,
+`BODY_SLAM`), squish (`TELEPORT`/`SKY_ATTACK`), minimizar, quicar (`SPLASH`),
+transformar, substituir, piscar/ocultar/mostrar e tremor do HUD inimigo, com
+alvo correto (`hWhoseTurn` para o atacante e `CallWithTurnFlipped` para o
+defensor) e animação contínua ao longo do quadro; as **partículas de tela**
+(gotas de Surf/Mist/Toxic, pétalas, folhas, bolas espirais e pilares
+ascendentes) saem do tileset do Red via `Gen1ParticlePainter`; a **captura**
+usa as animações auxiliares do Red (`TOSS`/`SHAKE`/`POOF`/`HIDEPIC`/`SHOWPIC`);
+e `SE_WAVY_SCREEN` distorce a arena por scanline com `WavyScreenLineOffsets`
+do Red (255 quadros, tabela descendo uma linha por quadro) em
+`Gen1WavyScreenPainter`. Goldens de batalha e do time regenerados em Linux e
+`test/ui_matrix_test.dart` verde; suíte em **904 verdes**. Próximo: revisão da
+campanha F48/F49. Na campanha, o **Pacote do Carvalho** e a **Pokédex** já
+fecham o primeiro evento obrigatório: o atendente do Viridian Mart entrega o
+pacote uma vez e só vende após a entrega ao Oak, que registra a Pokédex e a
+flag `event_got_pokedex`. Completando o ciclo, o presidente do Fã Clube dá o
+Vale-Bicicleta, a Loja de Bicicletas troca pelo Bicycle e o Snorlax das Rotas
+12/16 toca a Poké Flauta, acorda e inicia batalha estática no nível 30. A
+Poké Bola do terraço da Mansão de Celadon dá Eevee nível 25, e os fósseis do
+Monte Lua permitem escolher uma única vez entre Fóssil Cupular e Espiral
+(ambos somem do mapa depois). O cientista de Cinnabar revive Helix, Dome e
+Old Amber no nível 30 após a entrega, e os Poké Balls do Dojô dão Hitmonlee ou
+Hitmonchan (nível 30) após derrotar o mestre; a Silph Co dá Lapras nível 25 e o
+vendedor do Centro do Monte Lua cobra ¥500 por Magikarp nível 5. Itens de chão
+Gen 1 recebem flag `floor_item:<mapa>:<x>:<y>`, impedindo coleta repetida;
+suíte em **915 verdes**.
+Antes: a F45 ficou concluída (insígnias nos golpes de campo + Fly para cidades
+visitadas), com testes de TM, loja, medicina, golpes de campo e widget VOAR.
+Antes: os **151 ícones 16×16 nativos de party/PC** (F41 concluída): as 10
+formas compartilhadas do Red (`mon`, `ball`, `helix`, `fairy`, `bird`, `water`,
+`bug`, `grass`, `snake`, `quadruped`) extraídas de
+`data/icon_pointers.asm`/`menu_icons.asm`, gravadas em
+`assets/images/pokemon/icons/` e ligadas em `Species.iconAsset`, lista do time,
+PC, troca em batalha e Hall da Fama. Antes: os **94 SFX fiéis do Gen 1** (61
+da F50-T3 + 33 de mundo, itens, PC, batalha e slots), mais os jingles de evento
+`jingle_badge`, `jingle_key`, `jingle_capture` e `jingle_levelup` sintetizados
+dos SFX originais do Red em 16 kHz, com hooks de runtime para colisão,
+barrancos, Força, Corte, itens, PC e fuga (F50-T6 concluída). Antes: o
+**catálogo completo das 46 músicas fiéis do Gen 1** e as integrações de bike,
+Hall da Fama, créditos e cura (F50-T5). Antes: as 32 trilhas e o bgm exato dos
+**222 mapas** (F50-T4), os 61 SFX (F50-T3), as 11 trilhas representativas
+(F50-T2) e os 151 gritos fiéis (F50-T1). Antes: retratos nativos dos
+treinadores importados de `gfx/trainers/` (47 classes, 56×56) e ligados à tela
+de VS pela ordem de `pic_pointers_money.asm` (P-04 concluída). Antes: sprites
+nativos do Red nas 151 espécies (`Species.dex`) e evolução por troca via **Cabo
+Link** (D15). As decisões de assets/áudio/troca/conexões estão registradas
+(D13–D16). Antes: P2-T1 a P2-T7 concluídas e dados Gen 1 extraídos, incluindo os
 334 treinadores de mapa ligados a classe/party/evento. Bolas e medicina fora de
-batalha agora são data-driven. O motor jogável já
-delega dano, estágios, Velocidade e precisão a `lib/core`. Iniciado o pipeline
-de sprites da Fase 3. A tradução pt-BR foi gerada (`text_pt.json`,
-`items_pt.json`) e o `Gen1DataLoader` monta um `GameData` completo de
-`assets/data/gen1/`. Os 222 mapas do Red também já são gerados em
-`assets/maps/gen1/` com atlas próprio (`gen1.png`, 868 tiles) e o
-`Maps.loadGen1()` os carrega. Os 20 efeitos adiados já estão ligados ao
-motor de batalha (`deferredEffects` → `Battle`).
+batalha agora são data-driven. O motor jogável já delega dano, estágios,
+Velocidade e precisão a `lib/core`. Iniciado o pipeline de sprites da Fase 3. A
+tradução pt-BR foi gerada (`text_pt.json`, `items_pt.json`) e o
+`Gen1DataLoader` monta um `GameData` completo de `assets/data/gen1/`. Os 222
+mapas do Red também já são gerados em `assets/maps/gen1/` com atlas próprio
+(`gen1.png`, 869 tiles) e o `Maps.loadGen1()` os carrega. Os 20 efeitos adiados
+já estão ligados ao motor de batalha (`deferredEffects` → `Battle`).
 **Novo:** o app (`main.dart`) passou a **subir na fonte Gen 1** (dados, mapas e
 scripts), começa no quarto do Red (`reds_house_2f`) e o Oak do laboratório
 entrega o inicial; itens sem ícone caem num fallback em vez de derrubar o boot.
@@ -26,8 +116,8 @@ O save v6 descarta os v5 antigos (conteúdo v1) para não carregar mapas que nã
 existem mais. O mundo agora **atravessa as conexões de borda** dos mapas com o
 deslocamento em blocos do Red, entrando no tile oposto do mapa conectado, e
 **pedras de FORÇA** se movem com o jogador; a Caverna de Pedra fica escura até
-FLASH, os **barrancos** são pulados duas casas à frente, as **árvores de
-CORTE** viram chão com o golpe e as **setas de movimento (spinners)** dos
+FLASH, os **barrancos** são pulados duas casas à frente, as **árvores de CORTE**
+viram chão com o golpe e as **setas de movimento (spinners)** dos
 ginásios/base Rocket forçam o caminho; os **itens ocultos** do Red são pegos
 com A no tile certo e ficam gravados no save, as **lixeiras do Surge** abrem a
 porta motorizada do ginásio e as **estátuas** mostram cidade/líder/insígnia;
@@ -42,7 +132,7 @@ continuam verdes via `Data.load()`
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **857 verdes** |
+| `flutter test --concurrency=1` | **975 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 14 avisos (arte legada) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
@@ -151,7 +241,7 @@ Testes correspondentes em `test/core/` (113 testes).
   6 testes em `test/gen1_loader_test.dart`.
 - `tools/build_maps_from_pokered.py` gera **222 mapas** em `assets/maps/gen1/`
   (+ `index.json`), no mesmo schema do loader Tiled, com `assets/images/
-  tilesets/gen1.png` (868 tiles, 64 colunas, 16 px). Warps, conexões, objetos,
+  tilesets/gen1.png` (869 tiles, 64 colunas, 16 px). Warps, conexões, objetos,
   itens (TMs resolvidas para `tmNN`) e áreas selvagens são extraídos do Red;
   os 12 encontros estáticos (Voltorb/Electrode/Zapdos, Mewtwo, Articuno,
   Moltres) saem como NPC com `staticSpecies`/`staticLevel` em vez de treinador.
@@ -163,13 +253,19 @@ Testes correspondentes em `test/core/` (113 testes).
   fala). 8 testes em `test/gen1_maps_test.dart` + 1 em
   `test/gen1_static_test.dart`.
 - `tools/verify_parity.py` regenera, compara e valida referências cruzadas.
-- `tools/build_scripts_from_pokered.py` gera 25 scripts de efeito em
+- `tools/build_scripts_from_pokered.py` gera 36 scripts de efeito em
   `assets/scripts/gen1/` (+ `script_bindings.json`, `textId` → script) para
-  itens, TMs/HMs e flags (Poção da Rota 1, TM18/TM31/TM36, HM02, Master Ball,
-  SS Ticket, Mr. Fuji etc.), com `--check` e validação no `verify_parity.py`.
+  itens, TMs/HMs, flags (Poção da Rota 1, TM18/TM31/TM36, HM02, Master Ball,
+  SS Ticket, Mr. Fuji etc.) e eventos de campanha (Pacote do Carvalho no
+  balcão de Viridian, presidente do Fã Clube com o Vale-Bicicleta e a troca
+  pelo Bicycle na Loja de Bicicletas, Eevee na Mansão de Celadon, escolha dos
+  fósseis do Monte Lua, revival em Cinnabar, Dojô de Luta, Lapras da Silph Co
+  e vendedor de Magikarp), com `--check` e validação no `verify_parity.py`.
   `Scripts.loadGen1()` carrega scripts + vínculos e o `Controller` executa o
   script quando o `textId` do NPC ou da placa tem efeito; escolhas SIM/NÃO já
-  são traduzidas para `choice`, enquanto trocas e coins ainda são descartados.
+  são traduzidas para `choice`; as trocas de NPC vivem em `trades.json` e os
+  scripts com coins continuam fora do tradutor, mas os prêmios do Cassino já
+  são modelados em `prizes.json` + `GameController.openPrizeVendor`.
 - `trainer_instances.json` liga cada `object_event` com `OPP_*` dos mapas à
   classe/party do `wTrainerNo` e ao evento de treinador (310 regulares com
   header; 24 especiais como líderes e rivais sem `TrainerHeader`).
@@ -219,8 +315,9 @@ Testes correspondentes em `test/core/` (113 testes).
   (`1982c0c…`), a fonte de cada arquivo e `frontPlaceholder`/`backPlaceholder`
   = false. O modo fallback RG do script continua disponível.
 - `Species` ganhou `dex` (1..151) e `frontAsset`/`backAsset`/`iconAsset`
-  passam a apontar para `assets/images/pokemon/{front,back}/<dex>.png`; o
-  conteúdo v1 (`dex = 0`) continua usando `assets/images/creatures/`.
+  apontam para `assets/images/pokemon/{front,back}/<dex>.png` (ícones nativos
+  em `icons/` desde a F41); o conteúdo v1 (`dex = 0`) continua usando
+  `assets/images/creatures/`.
 - `Gen1Adapter.parseSpecies` preenche `dex` com `dexNumber`; batalha, GPDex,
   PC, time e final usam os sprites novos sem mudança de layout.
 - `test/pokemon_assets_test.dart` valida os 151 pares, dimensões, ≤4 tons
@@ -395,7 +492,41 @@ Testes correspondentes em `test/core/` (113 testes).
   responde encarando para cima e mostra o rival (e o jogador, se já venceu).
 - Testes: 2 em `gen1_maps_test.dart` (ginásios e porta) e 4 em
   `gen1_boot_test.dart` (tabela/bug, 1ª trava, porta, estátua). Suíte em
-  **855 verdes**.
+  **858 verdes**.
+
+### Retratos nativos de treinador (P-04, concluído)
+
+- `tools/import_assets.py --pokered` importa os 45 PNGs de `gfx/trainers/` e
+  grava os **47 retratos** em `assets/images/trainers/<classe>.png` (56×56,
+  4 tons, fundo externo transparente), na ordem de
+  `data/trainers/pic_pointers_money.asm`; `CHIEF` herda o retrato de
+  `SCIENTIST` e `UNUSED_JUGGLER` repete `JUGGLER`, como no Red.
+- O manifesto `assets/images/trainers/manifest.json` registra o commit do
+  pokered, a classe e a origem de cada retrato; a galeria vai para
+  `docs/galeria/trainers.png`.
+- Runtime: `Gen1TrainerClass.portraitAsset` (por `number`),
+  `TrainerDef.portrait`, `Battle.trainerPortrait` e `TrainerVsBar.portrait`; a
+  tela de VS usa `Image.asset` com `FilterQuality.none` e cai no atlas FX se o
+  retrato não existir. `test/trainer_assets_test.dart` (2) valida manifesto,
+  tamanho, tons e transparência.
+
+### Ícones nativos 16×16 de party/PC (F41, concluído)
+
+- `tools/import_assets.py --pokered` lê `data/pokemon/menu_icons.asm` (151
+  nybbles na ordem da Pokédex) e `data/icon_pointers.asm` para gerar **151
+  ícones 16×16** em `assets/images/pokemon/icons/<dex>.png`, com fundo externo
+  transparente e 4 tons da paleta DMG.
+- São as 10 formas do Red: `mon` (MonsterSprite), `ball` (PokeBallSprite),
+  `helix` (FossilSprite), `fairy`, `bird`, `water` (Seel), `bug`, `grass`
+  (plant), `snake` e `quadruped`. As 9 simétricas usam metade esquerda +
+  espelhamento horizontal (como o OAM com XFLIP); `helix` usa o fóssil 16×16.
+- Manifesto ganhou `iconSize: 16`, `icon`, `iconShape` e `iconSource`; galeria
+  em `docs/galeria/icons.png`. `Species.iconAsset` aponta para os novos ícones
+  (conteúdo v1 com `dex = 0` cai em `frontAsset`). Lista do time, PC, troca em
+  batalha e Hall da Fama usam os ícones; golden `party` regenerado.
+- `test/pokemon_assets_test.dart` valida os 151 ícones, dimensões, tons,
+  transparência e o mapa das formas; `test/gen1_loader_test.dart` valida os
+  caminhos das 151 espécies. Suíte em **868 verdes**.
 
 ### Gritos fiéis do Gen 1 (F50-T1, concluído)
 
@@ -409,15 +540,101 @@ Testes correspondentes em `test/core/` (113 testes).
 - `tools/generate_audio.py --pokered` também regenera os gritos; sem o
   parâmetro, preserva os OGGs e entradas Gen 1 em vez de apagá-los.
 - O runtime já pedia `cry_$speciesId`: os 151 ids do Gen 1 agora existem, então
-  batalha, GPDex e mundo tocam o grito correto. Orçamento de áudio ajustado de
-  1,5 MB para **2,5 MB** (total atual ~2,42 MB).
+  batalha, GPDex e mundo tocam o grito correto. Orçamento de áudio elevado de
+  1,5 MB para 2,5 MB na F50-T1 e para **6 MB** na F50-T2 (total ~5,53 MB).
 - `test/gen1_cries_test.dart` (2) valida as 151 entradas, unicidade, estágio e
-  forma; suíte em **857 verdes**.
+  forma; suíte em **860 verdes**.
+
+### SFX expandidos e jingles de evento fiéis (F50-T6, concluído)
+
+- `tools/render_sfx.py`: `SFX_TARGETS` sobe de 61 para **94** SFX fiéis
+  (`sfx_collision`, `sfx_ledge`, `sfx_strength`, `sfx_cut`, `sfx_item`,
+  `sfx_key_item`, `sfx_badge`, `sfx_dex_added`, `sfx_pc_on/off/enter/exchange`,
+  `sfx_swap`, `sfx_heal_ailment`, `sfx_healing_machine`, teleporte/voo, troca,
+  Pokéflute, Safari, SS Anne, Pokédex, slots e `sfx_run`). Novo
+  `JINGLE_SFX_TARGETS` converte `jingle_levelup`, `jingle_capture`,
+  `jingle_key` e `jingle_badge` nos SFX originais do Red (16 kHz, canal de
+  jingle). `tools/gb_sfx.py` passou a aceitar o canal 3 do Pokéflute.
+- Runtime: colisão e barranco tocam `sfx_collision`/`sfx_ledge`; Força e Corte
+  usam `sfx_strength`/`sfx_cut`; itens comuns usam `sfx_item` (itens-chave
+  mantêm `jingle_key`); abrir/fechar o PC usa `sfx_pc_on`/`sfx_pc_off`, e o
+  PC usa `sfx_pc_exchange`, `sfx_swap` e `sfx_shrink` para depositar/retirar,
+  trocar caixa e soltar; fuga em batalha usa `sfx_run`.
+- Áudio total: **~11,73 MB** de 12 MB (404 entradas; sem órfãos ou entradas
+  faltando). Manifesto ganhou testes que garantem que todo literal
+  `sfx_*`/`jingle_*` usado em `lib/` existe no manifesto. Suíte em
+  **867 verdes**.
+
+### SFX fiéis do Gen 1 (F50-T3, concluído)
+
+- `tools/gb_music.py` agora suporta `square_note`/`noise_note`, `pitch_sweep`
+  e `note_type speed, volume, fade` com os três argumentos (canal de onda
+  incluído).
+- `tools/gb_sfx.py` lê os cabeçalhos e scripts de `audio/sfx`; `tools/render_sfx.py
+  --pokered --all` gera os **61** SFX do runtime em `assets/audio/sfx_*.ogg`
+  (16 kHz, mono, Vorbis), com `source: pokered` no manifesto (UI, mundo,
+  batalha, status, captura e categorias de golpe do `move_anims.json`).
+- `tools/generate_audio.py --pokered` integra os SFX; sem pokered, preserva os
+  OGGs/entradas Gen 1. Áudio total da época: **~5,70 MB** de 6 MB.
+- `test/audio_contract_test.dart` valida os 61 SFX com fonte `pokered`;
+  suíte em **862 verdes**.
+
+### Músicas fiéis do Gen 1 — catálogo completo (F50-T5, concluído)
+
+- `tools/render_music.py --pokered --all` completa as **46 faixas** de
+  `audio/music/*.asm`: bike, surf, Hall da Fama, encontros (`meet*`/
+  `museumguy`), `introbattle`, `unusedsong`, jingle de cura (`pkmnhealed`),
+  `jigglypuffsong` e `credits`. Loops usam par intro/loop; one-shots e jingles
+  `pokered` usam `loop: false` (16 kHz mono Vorbis).
+- Runtime: Bicicleta toca `bgm_bikeriding` e restaura a trilha do mapa; Hall
+  da Fama toca `bgm_hall_of_fame`; créditos tocam `jingle_credits`; cura usa
+  `jingle_heal` fiel.
+- Áudio total: **~11,42 MB** de 12 MB (8,95 MB BGM, 0,60 MB jingles, 0,42 MB
+  SFX, 1,44 MB gritos). Sem órfãos ou entradas faltando no manifesto.
+- `test/audio_contract_test.dart` valida o catálogo completo de 46 músicas,
+  jingles fiéis em 16 kHz e o teto de 12 MB. Suíte em **865 verdes**.
+
+### Músicas fiéis do Gen 1 — mapa exato e vitórias (F50-T4, concluído)
+
+- `tools/render_music.py --pokered --all` gera **32 trilhas fiéis**: as 24
+  músicas de mapa de `data/maps/songs.asm`, título/batalha final/batalhas
+  selvagem-treinador-líder (F50-T2) e os 3 temas de vitória (`defeated*.asm`,
+  one-shot com `loop: false`). As faixas antigas foram regeradas com a correção
+  de `note_type speed, volume, fade`.
+- `tools/build_maps_from_pokered.py` lê `data/maps/songs.asm` e mapeia as 222
+  constantes de mapa para o asset exato (`bgm_pallettown`, `bgm_gamecorner`,
+  `bgm_silphco`, `bgm_cinnabarmansion`, etc.).
+- `tools/generate_audio.py` preserva/integra os novos alvos. Orçamento de áudio
+  elevado de 6 MB para **12 MB**; total atual **~9,72 MB** (7,79 MB de BGM +
+  ambiências, 1,38 MB de gritos, 0,41 MB de SFX e 0,06 MB de jingles).
+- `test/audio_contract_test.dart` valida as 24 músicas de mapa, os 3 temas de
+  vitória e o teto de 12 MB; `test/gen1_maps_test.dart` valida o bgm exato de
+  mapas representativos. Suíte em **864 verdes**.
+
+### Músicas fiéis do Gen 1 (F50-T2, concluído)
+
+- `tools/gb_music.py` parseia `audio/music/*.asm` (labels, `sound_call`,
+  `sound_ret`, `sound_loop`, tempo, notas, duty, envelope, vibrato, ondas e
+  bateria) e sintetiza as quatro vozes do APU. Frequências seguem
+  `audio/notes.asm`; semântica de tempo/loop segue `audio/engine_1.asm`.
+- `tools/render_music.py --pokered --all` renderiza **11** trilhas
+  representativas (Title, Routes1, Cities1, Dungeon2, Dungeon3,
+  IndigoPlateau, FinalBattle, Pokecenter, Wild/Trainer/GymLeader battle) em
+  pares `bgm_*_intro.ogg` + `bgm_*_loop.ogg` e atualiza o manifesto com
+  `source: pokered`. As faixas genéricas da v1 foram substituídas; as músicas
+  restantes continuam da v1 (os SFX foram substituídos na F50-T3).
+- `tools/generate_audio.py --pokered` integra a regeração de gritos e músicas;
+  sem pokered, preserva os OGGs/entradas Gen 1 já existentes.
+- Limitação: o Red faz loop independente por canal; o asset único usa o maior
+  ponto de loop e pode ter emenda de fase. A alternativa fiel (quatro stems
+  sincronizados) fica para uma iteração futura.
+- `test/audio_contract_test.dart` valida par intro/loop, ausência de órfãos e
+  orçamento ≤ 6 MB. Suíte em **861 verdes**.
 
 ## Fase 2 — o que falta
 
 - **P2-T2b** tradução pt-BR, loader Gen 1 e mapas (`assets/maps/gen1/`) prontos;
-  scripts de efeito já gerados (25) com vínculos `textId` → script; o app já
+  scripts de efeito já gerados (31) com vínculos `textId` → script; o app já
   sobe na Gen 1 (P2-T2c). Falta **aposentar a v1**: migrar os 57 arquivos de
   teste legados e `assets/maps/`/`assets/scripts/` para os ids do Red, completar
   os scripts (trocas/coins/chamadas customizadas) e gerar a arte de itens.

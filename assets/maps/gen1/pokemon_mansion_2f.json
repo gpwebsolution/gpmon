@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_cinnabarmansion"
   },
   {
    "name": "battleBg",
@@ -129,7 +129,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -3740,6 +3740,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSION2F_CALCIUM"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_2f:28:7"
       }
      ]
     },

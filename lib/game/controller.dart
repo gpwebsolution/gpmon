@@ -431,6 +431,16 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   /// Exibe uma dica contextual uma única vez ao entrar em um mapa.
   void onMapEntered(String mapId) {
+    FieldMoves.markTownVisited(state, mapId);
+    if (Data.isGen1 && mapId == 'safari_zone_gate') {
+      if (safariActive) {
+        _safariLeaveEarly();
+      } else if (state.flags.contains('event_safari_game_over')) {
+        state.flags.remove('event_safari_game_over');
+        showDialog(['Conseguiu uma boa colheita?\nVolte sempre!']);
+      }
+    }
+    _syncSafariHud();
     final next = nextTutorialHint(state, mapId);
     if (next == null) return;
     state.flags.add('hint:${next.id}');
@@ -605,6 +615,8 @@ class GameController extends ChangeNotifier implements ScriptHost {
         isTrainer: true,
         trainerName: trainer.name,
         trainerSprite: trainer.sprite,
+        trainerClass: trainer.trainerClass,
+        trainerPortrait: trainer.portrait,
         battleBg: _battleBgKey(),
         battleWeather: _battleWeatherKey(),
         battleDayPhase: _battleDayPhaseKey(),
@@ -636,7 +648,11 @@ class GameController extends ChangeNotifier implements ScriptHost {
         _beginBattle(battle);
         if (!done.isCompleted) done.complete();
       },
-      kind: encounterKindForTrainer(trainerId, trainer.sprite),
+      kind: encounterKindForTrainer(
+        trainerId,
+        trainer.sprite,
+        trainerClass: trainer.trainerClass,
+      ),
     );
     await done.future;
   }
@@ -715,6 +731,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   @override
+  int get moneyCount => state.money;
+
+  @override
+  void takeMoney(int amount) => state.addMoney(-amount);
+
+  @override
   void healParty() {
     state.healAll();
     AudioService.instance.sfx('sfx_heal');
@@ -760,6 +782,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   @override
   void openPc() {
+    AudioService.instance.sfx('sfx_pc_on');
     pcOpen = true;
     screens.push(AppScreen.pc);
     game?.overlays.add('pc');
@@ -767,6 +790,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   void closePc() {
+    AudioService.instance.sfx('sfx_pc_off');
     pcOpen = false;
     game?.overlays.remove('pc');
     if (screens.top == AppScreen.pc) screens.pop();
@@ -795,6 +819,150 @@ class GameController extends ChangeNotifier implements ScriptHost {
     await g.scriptFade(out);
   }
 
+  // ------------------------------------------------------------ Safari
+  bool get safariActive =>
+      Data.isGen1 && state.flags.contains('event_in_safari_zone');
+
+  bool get safariHudVisible =>
+      safariActive &&
+      state.mapId.startsWith('safari_zone_') &&
+      state.mapId != 'safari_zone_gate' &&
+      !modal;
+
+  void _syncSafariHud() {
+    final g = game;
+    if (g == null) return;
+    final show = Data.isGen1 &&
+        safariActive &&
+        state.mapId.startsWith('safari_zone_') &&
+        state.mapId != 'safari_zone_gate';
+    if (show) {
+      g.overlays.add('safari_hud');
+    } else {
+      g.overlays.remove('safari_hud');
+    }
+  }
+
+  /// Worker do portão também é acionado ao tentar entrar sem pagar.
+  void promptSafariGate() => _safariJoinPrompt();
+
+  void _safariJoinPrompt() {
+    if (safariActive) {
+      showDialog(['Boa sorte na caçada!']);
+      return;
+    }
+    showDialog(
+      [
+        'Bem-vindo à\nZONA DO SAFARI!',
+        'Por apenas ¥500, você\npode capturar todos os\nGPMON que quiser no\nparque!',
+        'Quer participar da\ncaçada?',
+      ],
+      choices: [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')],
+      onChoice: (i) {
+        if (i != 0) {
+          showDialog(['OK! Volte sempre!']);
+          return;
+        }
+        if (state.money < 500) {
+          showDialog(['Ah! Dinheiro\ninsuficiente!']);
+          return;
+        }
+        state.spendMoney(500);
+        state.safariBalls = 30;
+        state.safariSteps = 502;
+        state.flags
+          ..add('event_in_safari_zone')
+          ..remove('event_safari_game_over');
+        _syncSafariHud();
+        showDialog(
+          [
+            'Serão ¥500, por favor!',
+            'Só usamos uma ESFERA\nespecial aqui.',
+            'Você recebeu 30\nESFERAS DE SAFARI!',
+            'Avisaremos pelo\nalto-falante quando o\ntempo ou as ESFERAS\nacabarem!',
+          ],
+          onDone: () {
+            game?.warpToNamed('safari_zone_center', 14, 25, 'down');
+          },
+        );
+      },
+    );
+  }
+
+  void _interactSafariWorker2() {
+    showDialog(
+      ['Olá! É a primeira\nvez que vem aqui?'],
+      choices: [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')],
+      onChoice: (i) {
+        if (i != 0) {
+          showDialog(['Desculpe, você já\né de casa!']);
+          return;
+        }
+        showDialog([
+          'A ZONA DO SAFARI tem\n4 áreas.',
+          'Cada área tem tipos\ndiferentes de GPMON.\nUse ESFERAS DE SAFARI\npara capturá-los!',
+          'Quando o tempo ou as\nESFERAS DE SAFARI\nacabarem, o jogo\ntermina para você!',
+          'Antes de ir, abra uma\nCAIXA de GPMON vazia\npara ter espaço!',
+        ]);
+      },
+    );
+  }
+
+  /// Consome um passo do Jogo do Safari; dispara o game over ao zerar.
+  bool tickSafariStep() {
+    if (!safariActive) return false;
+    if (state.safariSteps > 0) state.safariSteps--;
+    notifyListeners();
+    if (state.safariSteps <= 0) {
+      _safariGameOver();
+      return true;
+    }
+    return false;
+  }
+
+  void _safariLeaveEarly() {
+    if (!safariActive) return;
+    showDialog(
+      ['Está indo embora\nmais cedo?'],
+      choices: [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')],
+      onChoice: (i) {
+        if (i != 0) {
+          showDialog(['Boa sorte na caçada!']);
+          game?.warpToNamed('safari_zone_center', 14, 25, 'down');
+          return;
+        }
+        state.flags
+          ..remove('event_in_safari_zone')
+          ..remove('event_safari_game_over');
+        state.safariBalls = 0;
+        state.safariSteps = 0;
+        _syncSafariHud();
+        showDialog(['Devolva as ESFERAS\nDE SAFARI que sobraram.']);
+      },
+    );
+  }
+
+  void _safariGameOver() {
+    if (!safariActive) return;
+    final timeUp = state.safariBalls > 0;
+    state.flags
+      ..remove('event_in_safari_zone')
+      ..add('event_safari_game_over');
+    state.safariBalls = 0;
+    state.safariSteps = 0;
+    _syncSafariHud();
+    AudioService.instance.sfx('sfx_safari_pa');
+    showDialog(
+      [
+        if (timeUp) 'PA: Ding-dong!\n\nO tempo acabou!',
+        'PA: Seu JOGO DE\nSAFARI acabou!',
+      ],
+      onDone: () {
+        game?.warpToNamed('safari_zone_gate', 4, 1, 'down');
+      },
+    );
+  }
+
   // ------------------------------------------------------------ NPCs
   /// Script explícito do NPC ou o vinculado ao `textId` (scripts Gen 1).
   String? _npcScript(NpcDef npc) {
@@ -803,14 +971,288 @@ class GameController extends ChangeNotifier implements ScriptHost {
     return Scripts.scriptForTextId(npc.properties['textId']?.toString());
   }
 
+  static const _vendingTextIds = {
+    'TEXT_CELADONMARTROOF_VENDING_MACHINE1',
+    'TEXT_CELADONMARTROOF_VENDING_MACHINE2',
+    'TEXT_CELADONMARTROOF_VENDING_MACHINE3',
+  };
+  static const _vendingDrinks = [
+    ('fresh_water', 'FRESH WATER', 200),
+    ('soda_pop', 'SODA POP', 300),
+    ('lemonade', 'LEMONADE', 350),
+  ];
+  static const _girlDrinkOrder = ['fresh_water', 'soda_pop', 'lemonade'];
+
+  bool isVendingMachineTextId(String? textId) =>
+      Data.isGen1 && _vendingTextIds.contains(textId);
+
+  /// Máquina de bebidas do Terraço do Centro Comercial de Celadon
+  /// (`vending_machine.asm`): vende as três bebidas do Red.
+  void openVendingMachine() {
+    showDialog(
+      [
+        'É uma máquina de\nbebidas!',
+        'Aqui está o menu!',
+        'Dinheiro: ¥${state.money}',
+      ],
+      choices: [
+        for (final d in _vendingDrinks) '${d.$2}  ¥${d.$3}',
+        'CANCELAR',
+      ],
+      onChoice: (i) {
+        if (i < 0 || i >= _vendingDrinks.length) {
+          showDialog(['Não está com sede!']);
+          return;
+        }
+        final d = _vendingDrinks[i];
+        if (!state.spendMoney(d.$3)) {
+          showDialog(['Ops! Você não tem\ndinheiro suficiente!']);
+          return;
+        }
+        giveItem(d.$1, 1);
+        AudioService.instance.sfx('sfx_item');
+        showDialog(['${d.$2} saiu!']);
+      },
+    );
+  }
+
+  String _drinkLabel(String id) {
+    for (final d in _vendingDrinks) {
+      if (d.$1 == id) return d.$2;
+    }
+    return id;
+  }
+
+  String? _girlTmForDrink(String drink) => switch (drink) {
+        'fresh_water' => 'tm13',
+        'soda_pop' => 'tm48',
+        'lemonade' => 'tm49',
+        _ => null,
+      };
+
+  void _interactCeladonMartGirl() {
+    final drinks = [
+      for (final id in _girlDrinkOrder)
+        if (state.itemCount(id) > 0) id,
+    ];
+    if (drinks.isEmpty) {
+      showDialog([
+        'Estou com sede!\nQuero algo para beber!',
+      ]);
+      return;
+    }
+    showDialog(
+      [
+        'Estou com sede!\nQuero algo para beber!',
+        'Dar uma bebida a ela?',
+      ],
+      choices: [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')],
+      onChoice: (i) {
+        if (i != 0) return;
+        showDialog(
+          ['Qual bebida você quer dar?'],
+          choices: [for (final id in drinks) _drinkLabel(id)],
+          onChoice: (j) {
+            if (j < 0 || j >= drinks.length) return;
+            final drink = drinks[j];
+            final tm = _girlTmForDrink(drink)!;
+            final flagName = switch (tm) {
+              'tm13' => 'event_got_tm13',
+              'tm48' => 'event_got_tm48',
+              _ => 'event_got_tm49',
+            };
+            if (state.flags.contains(flagName)) {
+              showDialog(['Não, obrigada!\nNem estou com sede\nagora!']);
+              return;
+            }
+            state.useItem(drink);
+            giveItem(tm, 1);
+            state.flags.add(flagName);
+            AudioService.instance.sfx('sfx_item');
+            showDialog([
+              'Ah, que delícia!\nMuito obrigada!',
+              'Você recebeu a\n${Data.items[tm]?.name ?? tm.toUpperCase()}!',
+            ]);
+          },
+        );
+      },
+    );
+  }
+
+  static const saffronGuardFlag =
+      'status:wstatusflags1:bit_gave_saffron_guards_drink';
+  static const _saffronDrinkIds = ['fresh_water', 'soda_pop', 'lemonade'];
+  static const _saffronGuardTextIds = {
+    'TEXT_ROUTE5GATE_GUARD',
+    'TEXT_ROUTE6GATE_GUARD',
+    'TEXT_ROUTE7GATE_GUARD',
+    'TEXT_ROUTE8GATE_GUARD',
+  };
+
+  bool get saffronGuardDrinkGiven => state.flags.contains(saffronGuardFlag);
+
+  /// Consome a primeira bebida da lista do Red (Fresh Water > Soda Pop >
+  /// Lemonade), marca a flag global dos guardas e mostra a fala de agradecimento.
+  bool tryGiveSaffronGuardDrink() {
+    for (final id in _saffronDrinkIds) {
+      if (state.itemCount(id) <= 0) continue;
+      state.useItem(id);
+      state.flags.add(saffronGuardFlag);
+      AudioService.instance.playJingle('jingle_key');
+      showDialog([
+        'Uau, que sede!',
+        'Posso ficar com esta\nbebida? Muito obrigado!',
+        'Glub, glub...\nSe quiser ir para\nSAFFRON CITY, pode\npassar! Vou dividir\ncom os outros guardas.',
+      ]);
+      return true;
+    }
+    return false;
+  }
+
+  void _interactSaffronGuard() {
+    if (saffronGuardDrinkGiven) {
+      showDialog(['Oi! Obrigado pelas\nbebidas geladas!']);
+      return;
+    }
+    if (tryGiveSaffronGuardDrink()) return;
+    showDialog([
+      'Estou de guarda aqui\nhoje. Nossa, como\nestou com sede!',
+      'Ah, espere aí!\nEssa passagem está\nbloqueada.',
+    ]);
+  }
+
+  static const _oaksAideTextIds = {
+    'TEXT_ROUTE2GATE_OAKS_AIDE',
+    'TEXT_ROUTE11GATE2F_OAKS_AIDE',
+    'TEXT_ROUTE15GATE2F_OAKS_AIDE',
+  };
+
+  ({int require, String item, String flag, List<String> explanation})?
+      _oaksAideFor(String? textId) => switch (textId) {
+            'TEXT_ROUTE2GATE_OAKS_AIDE' => (
+                require: 10,
+                item: 'hm05',
+                flag: 'event_got_hm05',
+                explanation: [
+                  'A MO CLARÃO ilumina\naté mesmo a mais\nescura das cavernas.',
+                ],
+              ),
+            'TEXT_ROUTE11GATE2F_OAKS_AIDE' => (
+                require: 30,
+                item: 'itemfinder',
+                flag: 'event_got_itemfinder',
+                explanation: [
+                  'Existem itens no chão\nque não podem ser vistos.',
+                  'O LOCALIZADOR detecta\num item perto de você.',
+                  'Ele não é muito\npreciso, então você\nainda vai ter que\nprocurar um pouco!',
+                ],
+              ),
+            'TEXT_ROUTE15GATE2F_OAKS_AIDE' => (
+                require: 50,
+                item: 'exp_all',
+                flag: 'event_got_exp_all',
+                explanation: [
+                  'Com o PARTILHA EXP., os\npontos de EXP. serão\ndivididos entre todos\nos POKéMON com você,\nmesmo se não batalharem.',
+                  'Entretanto, ele reduz\na quantia de EXP. que\ncada POKéMON receberá.',
+                  'Se você não precisar\ndisso, guarde-o no PC.',
+                ],
+              ),
+            _ => null,
+          };
+
+  /// Ajudantes do Prof. Carvalho (`OaksAideScript`): oferecem HM05 (10),
+  /// LOCALIZADOR (30) e PARTILHA EXP. (50) conforme as espécies registradas
+  /// como capturadas na Pokédex.
+  void _interactOaksAide(String textId) {
+    final spec = _oaksAideFor(textId)!;
+    final itemName = Data.items[spec.item]?.name ?? spec.item.toUpperCase();
+    if (state.flags.contains(spec.flag)) {
+      showDialog(spec.explanation);
+      return;
+    }
+    showDialog(
+      [
+        'Oi! Lembra de mim?\nSou AJUDANTE do\nPROF. CARVALHO!',
+        'Se você capturar\n${spec.require} espécies\nde POKéMON, eu te\ndou um $itemName!',
+        'Então! Você já\ncapturou pelo menos\n${spec.require} espécies\nde POKéMON?',
+      ],
+      choices: [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')],
+      onChoice: (i) {
+        if (i != 0) {
+          showDialog([
+            'Ah, entendi.',
+            'Quando tiver ${spec.require}\nespécies, volte\npara pegar o $itemName.',
+          ]);
+          return;
+        }
+        final owned = state.dexOwned.length;
+        if (owned < spec.require) {
+          showDialog([
+            'Vamos ver...',
+            'Opa! Você só tem\n$owned espécies de\nPOKéMON!',
+            'Precisa de ${spec.require}\nespécies para ganhar\no $itemName.',
+          ]);
+          return;
+        }
+        giveItem(spec.item, 1);
+        state.flags.add(spec.flag);
+        showDialog([
+          'Ótimo! Você tem\n$owned espécies de\nPOKéMON!',
+          'Parabéns!',
+          'Aqui está o seu\n$itemName!',
+          '<PLAYER> recebeu o\n$itemName!',
+        ]);
+      },
+    );
+  }
+
   void interactNpc(NpcDef npc) {
+    if (Data.isGen1 &&
+        state.mapId == 'safari_zone_gate' &&
+        npc.properties['originalSprite'] == 'SPRITE_SAFARI_ZONE_WORKER') {
+      if (npc.properties['textId'] ==
+          'TEXT_SAFARIZONEGATE_SAFARI_ZONE_WORKER2') {
+        _interactSafariWorker2();
+      } else {
+        _safariJoinPrompt();
+      }
+      return;
+    }
+    if (Data.isGen1) {
+      final textId = npc.properties['textId']?.toString();
+      if (_saffronGuardTextIds.contains(textId)) {
+        _interactSaffronGuard();
+        return;
+      }
+      if (textId == 'TEXT_CELADONMARTROOF_LITTLE_GIRL') {
+        _interactCeladonMartGirl();
+        return;
+      }
+      if (_oaksAideTextIds.contains(textId)) {
+        _interactOaksAide(textId!);
+        return;
+      }
+      final trade = Data.tradeForTextId(textId);
+      if (trade != null) {
+        _interactTrade(trade);
+        return;
+      }
+    }
     final script = _npcScript(npc);
     if (script != null && script.isNotEmpty && Scripts.isLoaded) {
       runScript(script);
       return;
     }
+    if (Data.isGen1 && npc.properties['originalSprite'] == 'SPRITE_GHOST') {
+      _interactGhostMarowak(npc);
+      return;
+    }
     if (npc.properties['staticSpecies'] is String) {
       startStatic(npc);
+      return;
+    }
+    if (Data.isGen1 && npc.properties['originalSprite'] == 'SPRITE_SNORLAX') {
+      _interactSnorlax(npc);
       return;
     }
     // No Red o Oak entrega o inicial no laboratório; o NPC carrega o sprite
@@ -821,21 +1263,43 @@ class GameController extends ChangeNotifier implements ScriptHost {
     switch (isOak ? NpcRole.prof : npc.role) {
       case NpcRole.nurse:
         showDialog(
-          ['Bem-vindo ao Centro de Cura!', 'Deseja curar suas criaturas?'],
-          choices: ['SIM', 'NÃO'],
+          [
+            Data.string('nurse_welcome', 'Bem-vindo ao Centro de Cura!'),
+            Data.string('nurse_heal_q', 'Deseja curar suas criaturas?'),
+          ],
+          choices: [
+            Data.string('yes', 'SIM'),
+            Data.string('no', 'NÃO'),
+          ],
           onChoice: (i) {
             if (i == 0) {
               state.healAll();
               AudioService.instance.sfx('sfx_heal');
-              showDialog(
-                  ['Pronto! Suas criaturas estão saudáveis!', 'Volte sempre!']);
+              showDialog([
+                Data.string(
+                    'nurse_healing', 'OK, vamos precisar delas um instante.'),
+                Data.string(
+                    'nurse_done', 'Suas criaturas estão em ótima forma!'),
+                Data.string('nurse_bye', 'Esperamos ver você de novo!'),
+              ]);
             } else {
-              showDialog(['Até logo!']);
+              showDialog([Data.string('nurse_decline', 'Até logo!')]);
             }
           },
         );
       case NpcRole.prof:
-        if (state.flags.contains('starter')) {
+        if (state.flags.contains('starter') &&
+            state.itemCount('oaks_parcel') > 0) {
+          state.useItem('oaks_parcel');
+          state.flags.add('event_got_pokedex');
+          giveItem('pokedex', 1);
+          showDialog([
+            'CARVALHO: Ah, o PACOTE! Muito obrigado!',
+            'Você foi até a CIDADE VERMILION? Ótimo!',
+            'Preciso te pedir um favor. Aqui está a POKéDEX!',
+            'Registre todos os POKéMON deste mundo!',
+          ]);
+        } else if (state.flags.contains('starter')) {
           showDialog([
             'Cuide bem da sua criatura!',
             'Dica: o Líder Rocha guarda o fim da Rota 1. Derrote-o!',
@@ -883,6 +1347,124 @@ class GameController extends ChangeNotifier implements ScriptHost {
       case NpcRole.trigger:
         break;
     }
+  }
+
+  // ------------------------------------------------------------ trocas
+  String _tradeText(String key, TradeDef trade) {
+    final give = Data.species[trade.giveSpecies]?.name ??
+        trade.giveSpecies.toUpperCase();
+    final receive = Data.species[trade.receiveSpecies]?.name ??
+        trade.receiveSpecies.toUpperCase();
+    return Data.format(key, {'give': give, 'receive': receive});
+  }
+
+  /// Troca dentro do jogo (`DoInGameTradeDialogue`): oferece a troca, confere
+  /// a espécie na equipe, preserva o nível, aplica o apelido do NPC e grava
+  /// a flag `event_traded_<id>` para não repetir.
+  void _interactTrade(TradeDef trade) {
+    final flag = 'event_traded_${trade.id}';
+    if (state.flags.contains(flag)) {
+      showDialog([_tradeText('trade_${trade.dialogSet}_after', trade)]);
+      return;
+    }
+    showDialog(
+      [_tradeText('trade_${trade.dialogSet}_want', trade)],
+      choices: [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')],
+      onChoice: (i) {
+        if (i != 0) {
+          showDialog([_tradeText('trade_${trade.dialogSet}_no', trade)]);
+          return;
+        }
+        final index =
+            state.team.indexWhere((c) => c.speciesId == trade.giveSpecies);
+        if (index < 0) {
+          showDialog([_tradeText('trade_${trade.dialogSet}_wrong', trade)]);
+          return;
+        }
+        final given = state.team.removeAt(index);
+        final received = Creature.create(
+          trade.receiveSpecies,
+          given.level,
+          rng: _rng,
+        )..nickname = trade.nickname;
+        state.addCreature(received);
+        state.flags.add(flag);
+        AudioService.instance.sfx('sfx_trade');
+        showDialog([
+          _tradeText('trade_connect', trade),
+          _tradeText('trade_done', trade),
+          _tradeText('trade_${trade.dialogSet}_thanks', trade),
+        ]);
+      },
+    );
+  }
+
+  // ------------------------------------------------------------ prêmios
+  String _prizeName(PrizeDef prize) => prize.kind == 'tm'
+      ? (Data.items[prize.item]?.name ?? prize.item ?? 'PRÊMIO')
+      : (Data.species[prize.species]?.name ??
+          prize.species?.toUpperCase() ??
+          'POKéMON');
+
+  /// Banca de prêmios do Cassino: exige COIN CASE, troca moedas por Pokémon
+  /// (nível do Red) ou TMs, como em `prize_menu.asm`.
+  void openPrizeVendor(PrizeVendorDef vendor) {
+    if (state.itemCount('coin_case') <= 0) {
+      showDialog(['É preciso uma COIN CASE!']);
+      return;
+    }
+    final labels = [
+      for (final prize in vendor.prizes) '${_prizeName(prize)}  ${prize.price}',
+      'NÃO, OBRIGADO',
+    ];
+    showDialog(
+      [
+        'Trocamos suas moedas\npor prêmios.',
+        'Moedas: ${state.coins}',
+        'Qual prêmio você quer?',
+      ],
+      choices: labels,
+      onChoice: (i) {
+        if (i < 0 || i >= vendor.prizes.length) return;
+        final prize = vendor.prizes[i];
+        showDialog(
+          ['Então você quer\n${_prizeName(prize)}?'],
+          choices: [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')],
+          onChoice: (j) {
+            if (j != 0) {
+              showDialog(['Ah, tudo bem.']);
+              return;
+            }
+            if (state.coins < prize.price) {
+              showDialog(['Desculpe, você precisa\nde mais moedas.']);
+              return;
+            }
+            if (prize.kind == 'tm') {
+              state.spendCoins(prize.price);
+              giveItem(prize.item!, 1);
+              AudioService.instance.sfx('sfx_item');
+              showDialog(['Você recebeu\n${_prizeName(prize)}!']);
+              return;
+            }
+            final full = state.team.length >= 6 &&
+                state.boxes.every((b) => b.length >= GameState.boxSize);
+            if (full) {
+              showDialog(['Oops! Você não tem\nespaço suficiente.']);
+              return;
+            }
+            state.spendCoins(prize.price);
+            final creature = Creature.create(
+              prize.species!,
+              prize.level,
+              rng: _rng,
+            );
+            state.addCreature(creature);
+            AudioService.instance.sfx('sfx_item');
+            showDialog(['Você recebeu\n${_prizeName(prize)}!']);
+          },
+        );
+      },
+    );
   }
 
   // ------------------------------------------------------------ batalha
@@ -943,6 +1525,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
       battleDayPhase: _battleDayPhaseKey(),
       ruleset: gen1Ruleset,
       rng: _rng,
+      isSafari: Data.isGen1 && safariActive && m.id.startsWith('safari_zone_'),
     );
     final legendary = Data.species[species]?.rarity == Rarity.legendary;
     final g = game;
@@ -992,6 +1575,65 @@ class GameController extends ChangeNotifier implements ScriptHost {
     showDialog(npc.lines, onDone: () {
       unawaited(_startTrainerTransition(trainerId, trainer));
     });
+  }
+
+  /// Snorlax adormecido: sem a Poké Flauta bloqueia a passagem; com ela,
+  /// toca a flauta, acorda e inicia a batalha estática de nível 30.
+  void _interactSnorlax(NpcDef npc) {
+    final flag = 'static:${npc.id}';
+    if (state.flags.contains(flag)) {
+      showDialog(['O caminho está livre!']);
+      return;
+    }
+    if (state.itemCount('poke_flute') <= 0) {
+      showDialog(
+        npc.lines.isEmpty
+            ? ['Esse POKéMON dorminhoco está bloqueando a passagem!']
+            : npc.lines,
+      );
+      return;
+    }
+    AudioService.instance.sfx('sfx_pokeflute');
+    showDialog(
+      ['Você tocou a POKé FLAUTA!', 'SNORLAX acordou!'],
+      onDone: () {
+        final m = Maps.isLoaded ? Maps.all[state.mapId] : null;
+        state.registerSeen('snorlax');
+        _battleNpc = npc;
+        _battleTrainerId = null;
+        _battleStaticFlag = flag;
+        _scriptBattle = false;
+        _beginBattle(Battle(
+          playerTeam: state.team,
+          enemyTeam: [Creature.create('snorlax', 30, rng: _rng)],
+          state: state,
+          battleBg: m?.battleBg ?? _battleBgKey(),
+          battleWeather: _battleWeatherKey(),
+          battleDayPhase: _battleDayPhaseKey(),
+          ruleset: gen1Ruleset,
+          rng: _rng,
+        ));
+      },
+    );
+  }
+
+  void _interactGhostMarowak(NpcDef npc) {
+    final flag = 'static:${npc.id}';
+    if (state.flags.contains(flag)) {
+      showDialog(['O espírito da MAROWAK\njá partiu em paz.']);
+      return;
+    }
+    if (state.itemCount('silph_scope') <= 0) {
+      showDialog([
+        'O FANTASMA está\nbloqueando o caminho!',
+        'É preciso o SILFOSCÓPIO\npara identificá-lo!',
+      ]);
+      return;
+    }
+    showDialog(
+      ['O SILFOSCÓPIO revelou\no FANTASMA!', 'É MAROWAK!'],
+      onDone: () => startStatic(npc),
+    );
   }
 
   /// Encontro estático (ex.: lendários e Voltorb disfarçados do Red).
@@ -1110,13 +1752,22 @@ class GameController extends ChangeNotifier implements ScriptHost {
     switch (r) {
       case BattleResult.caught:
         final c = b.captured;
+        if (staticFlag != null) {
+          state.flags.add(staticFlag);
+          if (npc != null) game?.hideNpc(npc.id);
+        }
         if (c != null) {
           final box = state.addCreature(c);
-          showDialog([
+          final pages = [
             box < 0
                 ? '${c.name} entrou para a sua equipe!'
                 : '${c.name} foi enviado para a caixa ${box + 1}!'
-          ]);
+          ];
+          if (b.isSafari && state.safariBalls <= 0) {
+            showDialog(pages, onDone: _safariGameOver);
+          } else {
+            showDialog(pages);
+          }
         }
         AudioService.instance.playMap(state.mapId);
       case BattleResult.win:
@@ -1157,7 +1808,11 @@ class GameController extends ChangeNotifier implements ScriptHost {
         }
         if (staticFlag != null) {
           state.flags.add(staticFlag);
-          if (npc != null && npc.afterLines.isNotEmpty) {
+          if (npc != null) game?.hideNpc(npc.id);
+          if (npc != null &&
+              npc.properties['originalSprite'] == 'SPRITE_SNORLAX') {
+            showDialog(['SNORLAX acordou e foi embora!']);
+          } else if (npc != null && npc.afterLines.isNotEmpty) {
             showDialog(npc.afterLines);
           }
         }
@@ -1176,6 +1831,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
         ]);
       case BattleResult.run:
         AudioService.instance.playMap(state.mapId);
+        if (b.isSafari && state.safariBalls <= 0) _safariGameOver();
     }
 
     if (completer != null && !completer.isCompleted) completer.complete(r);
@@ -1218,9 +1874,20 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   /// Usa um golpe de campo disponível (Surf também aceita a flag da história).
-  bool canUseFieldMove(FieldMove move) => move == FieldMove.surf
-      ? FieldMoves.canSurf(state)
-      : FieldMoves.knows(state, move);
+  bool canUseFieldMove(FieldMove move) => FieldMoves.canUse(state, move);
+
+  /// VOAR: vai para o ponto de pouso de uma cidade já visitada.
+  bool flyTo(String mapId) {
+    final dest = flyWarps[mapId];
+    if (dest == null ||
+        !state.flags.contains(FieldMoves.visitedFlag(mapId)) ||
+        !FieldMoves.canFly(state)) {
+      return false;
+    }
+    AudioService.instance.sfx('sfx_fly');
+    game?.teleport(dest.mapId, dest.x, dest.y);
+    return true;
+  }
 
   /// Encerra a jornada após a vitória sobre o Campeão da Liga.
   ///
@@ -1265,17 +1932,19 @@ class GameController extends ChangeNotifier implements ScriptHost {
     endingOpen = true;
     screens.push(AppScreen.hallOfFame);
     game?.overlays.add('ending');
-    AudioService.instance.playJingle('bgm_victory_leader');
+    AudioService.instance.playBgm('bgm_hall_of_fame', force: true);
     notifyListeners();
   }
 
   void showCredits() {
     if (screens.top == AppScreen.hallOfFame) screens.push(AppScreen.credits);
+    AudioService.instance.playJingle('jingle_credits');
     notifyListeners();
   }
 
   void showHall() {
     if (screens.top == AppScreen.credits) screens.pop();
+    AudioService.instance.playBgm('bgm_hall_of_fame', force: true);
     notifyListeners();
   }
 
@@ -1320,7 +1989,8 @@ class GameController extends ChangeNotifier implements ScriptHost {
     switch (kind) {
       case 'heal':
         final amount = item.effectInt('amount', 20);
-        final cures = item.effect['cureStatus'] == true;
+        final cures = item.effect['cureStatus'] == true ||
+            item.effect['curesAll'] == true;
         if (c.fainted) return '${c.name} está sem energia!';
         if (c.hp >= c.maxHp && !(cures && c.status != Status.none)) {
           return 'Não terá efeito.';

@@ -108,10 +108,10 @@ extension _BattleAnimations on _BattleOverlayState {
     var sfx = 'sfx_hit_normal';
     if (mult > 1) {
       sfx = 'sfx_hit_super';
-      text = Data.string('battle_super', 'É super efetivo!');
+      text = Data.string('battle_super', 'Foi super eficaz!');
     } else if (mult > 0 && mult < 1) {
       sfx = 'sfx_hit_weak';
-      text = Data.string('battle_not_very', 'Não é muito efetivo...');
+      text = Data.string('battle_not_very', 'Não foi muito eficaz...');
     } else if (mult <= 0) {
       sfx = 'sfx_hit_weak';
     }

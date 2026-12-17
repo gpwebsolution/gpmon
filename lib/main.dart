@@ -30,12 +30,14 @@ import 'ui/pc_overlay.dart';
 import 'ui/shop_overlay.dart';
 import 'ui/fx/atlas.dart';
 import 'ui/fx/fx_layer.dart';
+import 'ui/fx/gen1_battle_anim.dart';
 import 'ui/fx/hud.dart';
 import 'ui/fx/move_anims.dart';
 import 'ui/fx/palette.dart';
 import 'ui/new_game_intro.dart';
 import 'ui/title_screen.dart';
 import 'ui/tutorial_hint.dart';
+import 'ui/safari_hud.dart';
 import 'ui/touch_controls.dart';
 
 Future<void> main() async {
@@ -73,6 +75,7 @@ Future<void> _boot() async {
     await PixelFont.load();
     final audioManifest = await AudioManifest.load();
     await MoveAnims.load(knownSfx: audioManifest.entries.keys.toSet());
+    await Gen1BattleAnims.load();
     try {
       SaveService.storage = await FileSaveStorage.create();
     } catch (_) {
@@ -220,6 +223,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           'pc': (context, g) => overlay(PcOverlay(ctrl: ctrl)),
           'ending': (context, g) => overlay(EndingOverlay(ctrl: ctrl)),
           'hint': (context, g) => overlay(TutorialHintOverlay(ctrl: ctrl)),
+          'safari_hud': (context, g) => overlay(SafariHudOverlay(ctrl: ctrl)),
         },
       ),
     );

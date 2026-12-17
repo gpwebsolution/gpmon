@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_league"
+   "value": "bgm_ssanne"
   },
   {
    "name": "battleBg",
@@ -49,7 +49,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -2295,6 +2295,10 @@
       {
        "name": "textId",
        "value": "TEXT_SSANNE2FROOMS_MAX_ETHER"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:ss_anne_2f_rooms:12:1"
       }
      ]
     },
@@ -2421,6 +2425,10 @@
       {
        "name": "textId",
        "value": "TEXT_SSANNE2FROOMS_RARE_CANDY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:ss_anne_2f_rooms:0:12"
       }
      ]
     },

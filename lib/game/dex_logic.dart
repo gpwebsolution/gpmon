@@ -17,14 +17,22 @@ class DexEntry {
   String get label => number.toString().padLeft(3, '0');
 }
 
-/// Monta a lista completa do GPDex em ordem estável (id da espécie).
+int _dexOrder(Species s) => s.dex > 0 ? s.dex : 1 << 20;
+
+/// Monta a lista completa do GPDex na ordem da Pokédex nacional.
+///
+/// Na fonte Gen 1 usa `Species.dex` (1..151); no conteúdo v1, sem número
+/// nacional, mantém a ordem estável pelo id para os testes legados.
 List<DexEntry> buildDex(GameState state) {
   final species = Data.species.values.toList()
-    ..sort((a, b) => a.id.compareTo(b.id));
+    ..sort((a, b) {
+      final order = _dexOrder(a).compareTo(_dexOrder(b));
+      return order != 0 ? order : a.id.compareTo(b.id);
+    });
   return [
     for (var i = 0; i < species.length; i++)
       DexEntry(
-        i + 1,
+        species[i].dex > 0 ? species[i].dex : i + 1,
         species[i],
         state.dexCaught.contains(species[i].id)
             ? DexStatus.caught

@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_forest"
+   "value": "bgm_safarizone"
   },
   {
    "name": "battleBg",
@@ -64,7 +64,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -3545,6 +3545,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONEWEST_MAX_POTION"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_west:8:20"
       }
      ]
     },
@@ -3567,6 +3571,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONEWEST_TM_DOUBLE_TEAM"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_west:9:7"
       }
      ]
     },
@@ -3589,6 +3597,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONEWEST_MAX_REVIVE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_west:18:18"
       }
      ]
     },
@@ -3611,6 +3623,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONEWEST_GOLD_TEETH"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_west:19:7"
       }
      ]
     }

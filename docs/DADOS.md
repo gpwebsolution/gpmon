@@ -19,7 +19,7 @@ virar a chave e remover a v1 faz parte de **P2-T2b**.
 | Arquivo | Conteúdo | Origem no pokered |
 |---|---|---|
 | `species.json` | 151 espécies: nº da Pokédex, índice interno, tipos, base stats, catch rate, base exp, curva, learnset, TM/HM, evoluções, altura/peso/categoria e `dex.textPages` (texto original da Pokédex) | `data/pokemon/base_stats/*.asm`, `evos_moves.asm`, `dex_entries.asm`, `dex_text.asm`, `names.asm`, `dex_order.asm` |
-| `moves.json` | 165 golpes: tipo, poder, precisão, PP, efeito (nome + `effectId`), categoria, prioridade, `highCrit` e `effects` declarativos | `data/moves/moves.asm`, `data/moves/names.asm`, `constants/move_effect_constants.asm`, `data/battle/critical_hit_moves.asm` |
+| `moves.json` | 165 golpes: tipo, poder, precisão, PP, efeito (nome + `effectId`), categoria, prioridade, `highCrit`, `anim` (família visual derivada de tipo/categoria; nos golpes de status, subfamília derivada do efeito) e `effects` declarativos | `data/moves/moves.asm`, `data/moves/names.asm`, `constants/move_effect_constants.asm`, `data/battle/critical_hit_moves.asm` |
 | `types.json` | 15 tipos + 82 matchups e categoria físico/especial | `constants/type_constants.asm`, `data/types/type_matchups.asm` |
 | `items.json` | 83 itens (id, nome, preço, rotina `use`, categoria, bolso e efeito — esferas trazem `effect.ball`: poke/great/ultra/master/safari) + 55 máquinas (HM01–HM05, TM01–TM50, com `teach`) | `constants/item_constants.asm`, `data/items/names.asm`, `prices.asm`, `tm_prices.asm`, `engine/items/item_effects.asm` |
 | `marts.json` | 16 lojas com estoque resolvido para item/máquina | `data/items/marts.asm` |
@@ -35,7 +35,7 @@ virar a chave e remover a v1 faz parte de **P2-T2b**.
 
 `tools/build_maps_from_pokered.py --pokered /tmp/pokered` recria **222 mapas**
 em `assets/maps/gen1/` (+ `index.json`) e o atlas
-`assets/images/tilesets/gen1.png` (868 tiles, 64 colunas, 16 px), além de
+`assets/images/tilesets/gen1.png` (869 tiles, 64 colunas, 16 px), além de
 `map_tileset.json`. O schema é o mesmo do loader Tiled (`ground`, `collision`,
 `above`, `shadow`, `objects`) e cada mapa carrega `tilesetImage`,
 `tilesetColumns` e `tilesetTileSize`. Warps/conexões, placas, NPCs, itens,
@@ -63,6 +63,8 @@ tipos do runtime:
   `data/wild/probabilities.asm` e níveis fixos por slot;
 - lojas de `marts.json` com preços de `items.json` (TMs do asm resolvidas pelo
   id numérico) e as 55 máquinas como `TmDef`;
+- trocas de NPC em `trades.json` e as 3 bancas de prêmios do Cassino em
+  `prizes.json` (espécies/níveis e TMs do Red, ligados aos `textId` das placas);
 - classes de `trainers.json` (`Gen1TrainerClass`: parties em slug ordenadas pelo
   `wTrainerNo`, `moveChoiceMods` e IA) e os 322 eventos de
   `trainer_dialogue.json` (`Gen1TrainerEvent`, páginas unidas por `\n`);
@@ -92,7 +94,7 @@ gera 25 rotinas (itens, TMs/HMs, flags, escolhas SIM/NÃO) em
 
 | Arquivo | Conteúdo | Fase |
 |---|---|---|
-| scripts Gen 1 (completo) | `build_scripts_from_pokered.py` já gera 25 rotinas de efeito em `assets/scripts/gen1/` e `script_bindings.json`; faltam trocas, coins, `CheckEitherEventSet`, `GivePokemon` e chamadas customizadas | P3 |
+| scripts Gen 1 (completo) | `build_scripts_from_pokered.py` já gera 38 vínculos de efeito em `assets/scripts/gen1/` e `script_bindings.json`; as trocas de NPC estão em `trades.json` e os prêmios do Cassino em `prizes.json`; faltam demais eventos de história, `CheckEitherEventSet`, `GivePokemon` e chamadas customizadas | P3 |
 | sprites | caminho/recorte dos sprites por espécie | P3 |
 
 A tradução pt-BR já está em `text_pt.json` (322 falas, 151 textos de Pokédex,

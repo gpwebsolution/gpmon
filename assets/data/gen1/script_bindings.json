@@ -2,23 +2,33 @@
  "meta": {
   "source": "pret/pokered",
   "formatVersion": 1,
-  "count": 25
+  "count": 38
  },
  "bindings": {
+  "TEXT_BIKESHOP_CLERK": "gen1_bikeshopclerk",
   "TEXT_BILLSHOUSE_BILL_SS_TICKET": "gen1_billshousebillsstickettext",
   "TEXT_BLUESHOUSE_DAISY_SITTING": "gen1_blueshousedaisysittingtext",
   "TEXT_CELADONCITY_GRAMPS3": "gen1_celadoncitygramps3text",
   "TEXT_CELADONDINER_GYM_GUIDE": "gen1_celadondinergymguidetext",
+  "TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL": "gen1_celadonmansion_roof_house_eevee_pokeballtext",
   "TEXT_CELADONMART3F_CLERK": "gen1_celadonmart3fclerktext",
+  "TEXT_CINNABARLABFOSSILROOM_SCIENTIST1": "gen1_cinnabarlabfossilroomscientist1text",
   "TEXT_CINNABARLABMETRONOMEROOM_SCIENTIST1": "gen1_cinnabarlabmetronomeroomscientist1text",
   "TEXT_COPYCATSHOUSE2F_COPYCAT": "gen1_copycatshouse2fcopycattext",
+  "TEXT_FIGHTINGDOJO_HITMONCHAN_POKE_BALL": "gen1_fightingdojo_hitmonchan_pokeballtext",
+  "TEXT_FIGHTINGDOJO_HITMONLEE_POKE_BALL": "gen1_fightingdojo_hitmonlee_pokeballtext",
   "TEXT_FUCHSIAGOODRODHOUSE_FISHING_GURU": "gen1_fuchsiagoodrodhousefishinggurutext",
   "TEXT_MRFUJISHOUSE_MR_FUJI": "gen1_mrfujishousemrfujitext",
   "TEXT_MRPSYCHICSHOUSE_MR_PSYCHIC": "gen1_mrpsychicshousemrpsychictext",
+  "TEXT_MTMOONB2F_DOME_FOSSIL": "gen1_mtmoonb2f_dome_fossil",
+  "TEXT_MTMOONB2F_HELIX_FOSSIL": "gen1_mtmoonb2f_helix_fossil",
+  "TEXT_MTMOONPOKECENTER_MAGIKARP_SALESMAN": "gen1_mtmoonpokecenter_magikarpsalesmantext",
   "TEXT_MUSEUM1F_SCIENTIST2": "gen1_museum1fscientist2text",
+  "TEXT_POKEMONFANCLUB_CHAIRMAN": "gen1_pokemonfanclubchairmantext",
   "TEXT_POKEMONFANCLUB_PIKACHU_FAN": "gen1_pokemonfanclubpikachufantext",
   "TEXT_POKEMONFANCLUB_SEEL_FAN": "gen1_pokemonfanclubseelfantext",
   "TEXT_POKEMONTOWER7F_MR_FUJI": "gen1_pokemontower7fmrfujitext",
+  "TEXT_ROCKETHIDEOUTELEVATOR": "gen1_rockethideoutelevator",
   "TEXT_ROUTE12GATE2F_BRUNETTE_GIRL": "gen1_route12gate2fbrunettegirltext",
   "TEXT_ROUTE12SUPERRODHOUSE_FISHING_GURU": "gen1_route12superrodhousefishinggurutext",
   "TEXT_ROUTE16FLYHOUSE_BRUNETTE_GIRL": "gen1_route16flyhousebrunettegirltext",
@@ -26,9 +36,12 @@
   "TEXT_SAFARIZONESECRETHOUSE_FISHING_GURU": "gen1_safarizonesecrethousefishinggurutext",
   "TEXT_SILPHCO11F_SILPH_PRESIDENT": "gen1_silphco11fsilphpresidenttext",
   "TEXT_SILPHCO2F_SILPH_WORKER_F": "gen1_silphco2fsilphworkerftext",
+  "TEXT_SILPHCO7F_SILPH_WORKER_M1": "gen1_silphco7fsilphworker_m1text",
+  "TEXT_SILPHCOELEVATOR_ELEVATOR": "gen1_silphcoelevator",
   "TEXT_SSANNECAPTAINSROOM_CAPTAIN": "gen1_ssannecaptainsroomcaptaintext",
   "TEXT_VERMILIONOLDRODHOUSE_FISHING_GURU": "gen1_vermilionoldrodhousefishinggurutext",
   "TEXT_VIRIDIANCITY_FISHER": "gen1_viridiancityfishertext",
+  "TEXT_VIRIDIANMART_CLERK": "gen1_viridianmartclerk",
   "TEXT_WARDENSHOUSE_WARDEN": "gen1_wardenshousewardentext"
  }
 }

@@ -89,4 +89,64 @@ void main() {
     expect(c.battle, isNull);
     c.dispose();
   });
+
+  test('Snorlax exige a Poké Flauta, acorda e luta no nível 30', () {
+    final npc = Maps.get('route_12')
+        .npcs
+        .firstWhere((n) => n.properties['originalSprite'] == 'SPRITE_SNORLAX');
+
+    final c = GameController();
+    addTearDown(c.dispose);
+    c.state.mapId = 'route_12';
+    c.state.team.add(Creature.create('bulbasaur', 20));
+
+    c.interactNpc(npc);
+    expect(c.battle, isNull);
+    expect(c.dialog!.pages.first, contains('dorminhoco'));
+    c.closeDialog(0);
+
+    c.state.addItem('poke_flute', 1);
+    c.interactNpc(npc);
+    expect(c.dialog!.pages.first, contains('POKé FLAUTA'));
+    c.closeDialog(0);
+
+    expect(c.battle, isNotNull);
+    expect(c.battle!.enemyTeam.first.speciesId, 'snorlax');
+    expect(c.battle!.enemyTeam.first.level, 30);
+
+    c.finishBattle(BattleResult.win);
+    expect(c.state.flags, contains('static:${npc.id}'));
+    expect(c.dialog!.pages.first, contains('foi embora'));
+  });
+
+  test('fantasma da Torre Pokémon exige Silph Scope e revela Marowak', () {
+    final npc = Maps.get('pokemon_tower_7f')
+        .npcs
+        .firstWhere((n) => n.properties['originalSprite'] == 'SPRITE_GHOST');
+
+    final c = GameController();
+    addTearDown(c.dispose);
+    c.state.mapId = 'pokemon_tower_7f';
+    c.state.team.add(Creature.create('bulbasaur', 20));
+
+    c.interactNpc(npc);
+    expect(c.battle, isNull);
+    expect(c.dialog!.pages.first, contains('FANTASMA'));
+    c.closeDialog(0);
+
+    c.state.addItem('silph_scope', 1);
+    c.interactNpc(npc);
+    expect(c.battle, isNull);
+    expect(c.dialog!.pages.first, contains('SILFOSCÓPIO'));
+    c.closeDialog(0);
+
+    expect(c.battle, isNotNull);
+    expect(c.battle!.enemyTeam.first.speciesId, 'marowak');
+    expect(c.battle!.enemyTeam.first.level, 30);
+
+    c.finishBattle(BattleResult.win);
+    expect(c.state.flags, contains('static:${npc.id}'));
+    c.interactNpc(npc);
+    expect(c.dialog!.pages.first, contains('partiu em paz'));
+  });
 }

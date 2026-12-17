@@ -428,6 +428,13 @@ class _WorldView extends Component {
 }
 
 class RpgGame extends FlameGame {
+  static const Map<String, Set<String>> _saffronGateBlocks = {
+    'route_5_gate': {'3,3', '4,3'},
+    'route_6_gate': {'3,2', '4,2'},
+    'route_7_gate': {'3,3', '3,4'},
+    'route_8_gate': {'2,3', '2,4'},
+  };
+
   RpgGame(this.ctrl) : super(camera: CameraComponent());
 
   static const double stepTime = 0.2;
@@ -459,6 +466,7 @@ class RpgGame extends FlameGame {
   final Map<String, Image> _tilesets = {};
   final Map<String, Image> _sprites = {};
   final Map<String, Image> _itemIcons = {};
+  final Map<String, Image> _speciesSprites = {};
   late MapDef map;
   late MapRenderCache _render;
   late _Actor _player;
@@ -574,6 +582,19 @@ class RpgGame extends FlameGame {
       _itemIcons[item.id] =
           await images.load(ItemIcons.resolve(availableIcons, item.iconFile));
     }
+    final staticSpecies = {
+      for (final m in Maps.all.values)
+        for (final n in m.npcs)
+          if (n.properties['staticSpecies'] is String)
+            n.properties['staticSpecies'] as String,
+    };
+    for (final id in staticSpecies) {
+      final sp = Data.species[id];
+      if (sp == null) continue;
+      _speciesSprites[id] = await images.load(
+        sp.frontAsset.replaceFirst('assets/images/', ''),
+      );
+    }
     camera.viewfinder.anchor = Anchor.center;
     final s = ctrl.state;
     _loadMap(s.mapId);
@@ -600,15 +621,39 @@ class RpgGame extends FlameGame {
     map.setDoor(closed: !ctrl.state.flags.contains(trashSecondOpenedFlag));
     map.applySwitchDoors(on: ctrl.state.flags.contains(mansionSwitchFlag));
     map.applyGymGates(ctrl.state.flags);
+    map.applyCardKeyDoors(ctrl.state.flags);
     _tiles = _tilesets[map.tilesetImage] ?? _tiles;
     _render = MapRenderCache.build(map);
     ctrl.state.mapId = id;
     AudioService.instance.playMap(id);
     _npcs = [
       for (final d in map.npcs)
-        _Actor(d.x, d.y, d.dir, npcSprite(d), def: d)
-          ..wanderT = _rng.nextDouble() * 2.0,
+        if (!_npcHidden(d))
+          _Actor(d.x, d.y, d.dir, npcSprite(d), def: d)
+            ..wanderT = _rng.nextDouble() * 2.0,
     ];
+  }
+
+  bool _npcHidden(NpcDef d) {
+    final flags = ctrl.state.flags;
+    if (flags.contains('static:${d.id}')) return true;
+    final textId = d.properties['textId'];
+    if (flags.contains('event_got_eevee') &&
+        textId == 'TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL') {
+      return true;
+    }
+    if (flags.contains('event_got_fossil') &&
+        (textId == 'TEXT_MTMOONB2F_DOME_FOSSIL' ||
+            textId == 'TEXT_MTMOONB2F_HELIX_FOSSIL')) {
+      return true;
+    }
+    return flags.contains('event_got_hitmon') &&
+        (textId == 'TEXT_FIGHTINGDOJO_HITMONLEE_POKE_BALL' ||
+            textId == 'TEXT_FIGHTINGDOJO_HITMONCHAN_POKE_BALL');
+  }
+
+  void hideNpc(String npcId) {
+    _npcs.removeWhere((a) => a.def?.id == npcId);
   }
 
   // ------------------------------------------------------------ lógica
@@ -622,6 +667,9 @@ class RpgGame extends FlameGame {
 
     _fxClock.tick(dt);
     _updateHealSequence(dt);
+    if (_npcs.any((a) => a.def != null && _npcHidden(a.def!))) {
+      _npcs.removeWhere((a) => a.def != null && _npcHidden(a.def!));
+    }
     for (final n in _npcs) {
       _advanceNpcStep(n, dt);
     }
@@ -749,6 +797,7 @@ class RpgGame extends FlameGame {
         } else if (_bumpDir != d) {
           // Bateu na parede/NPC: um toque por direção, sem vibrar sem parar.
           _bumpDir = d;
+          AudioService.instance.sfx('sfx_collision');
           unawaited(Haptics.light());
         }
       } else {
@@ -891,11 +940,39 @@ class RpgGame extends FlameGame {
     ctrl.onMapEntered(id);
   }
 
+  /// Os guardas de Saffron bloqueiam a passagem até receberem uma bebida.
+  /// A flag é global (`BIT_GAVE_SAFFRON_GUARDS_DRINK`): uma bebida libera as
+  /// quatro portas.
+  bool _blockSaffronGate() {
+    final cells = _saffronGateBlocks[map.id];
+    if (cells == null || !cells.contains('${_player.x},${_player.y}')) {
+      return false;
+    }
+    if (ctrl.saffronGuardDrinkGiven) return false;
+    if (ctrl.tryGiveSaffronGuardDrink()) return true;
+    _player
+      ..x = _prevX
+      ..y = _prevY
+      ..toX = _prevX
+      ..toY = _prevY
+      ..dir = _player.dir.opposite;
+    ctrl.showDialog([
+      'Estou de guarda aqui\nhoje. Nossa, como\nestou com sede!',
+      'Ah, espere aí!\nEssa passagem está\nbloqueada.',
+    ]);
+    return true;
+  }
+
   void _arrived() {
     ctrl.state.tickRepel();
+    if (ctrl.tickSafariStep()) return;
     final w = map.warpAt(_player.x, _player.y);
     if (w != null) {
-      if (w.requires != null && !ctrl.state.flags.contains(w.requires)) {
+      final missingFlag =
+          w.requires != null && !ctrl.state.flags.contains(w.requires);
+      final missingItem =
+          w.requiresItem != null && ctrl.state.itemCount(w.requiresItem!) <= 0;
+      if (missingFlag || missingItem) {
         _player.x = _prevX;
         _player.y = _prevY;
         _player.toX = _prevX;
@@ -904,9 +981,22 @@ class RpgGame extends FlameGame {
         ctrl.showDialog([w.blockedText ?? '...']);
         return;
       }
+      if (map.id == 'safari_zone_gate' &&
+          w.toMap == 'safari_zone_center' &&
+          !ctrl.safariActive) {
+        _player.x = _prevX;
+        _player.y = _prevY;
+        _player.toX = _prevX;
+        _player.toY = _prevY;
+        _player.dir = _player.dir.opposite;
+        ctrl.promptSafariGate();
+        return;
+      }
       _warpTo(w.toMap, w.toX, w.toY, w.toDir);
       return;
     }
+
+    if (_blockSaffronGate()) return;
 
     final trigger = map.triggerAt(_player.x, _player.y);
     if (trigger != null &&
@@ -1084,6 +1174,7 @@ class RpgGame extends FlameGame {
       ..toY = ty
       ..moving = true
       ..t = 0;
+    AudioService.instance.sfx('sfx_ledge');
     return true;
   }
 
@@ -1128,7 +1219,7 @@ class RpgGame extends FlameGame {
       ..toY = ty
       ..moving = true
       ..t = 0;
-    AudioService.instance.sfx('sfx_hit_normal');
+    AudioService.instance.sfx('sfx_strength');
     return true;
   }
 
@@ -1205,6 +1296,23 @@ class RpgGame extends FlameGame {
     final hidden = map.hiddenEventAt(tx, ty);
     if (hidden != null && _dispatchHiddenEvent(hidden)) return;
 
+    final cardDoor = map.cardKeyDoorAt(tx, ty);
+    if (cardDoor != null && !ctrl.state.flags.contains(cardDoor.flag)) {
+      if (ctrl.state.itemCount('card_key') <= 0) {
+        AudioService.instance.sfx('sfx_menu_error');
+        ctrl.showDialog(['Droga! Precisa de um\nCARTÃO-CHAVE!']);
+      } else {
+        ctrl.state.flags.add(cardDoor.flag);
+        map.openCardKeyDoor(cardDoor);
+        AudioService.instance.sfx('sfx_item');
+        ctrl.showDialog([
+          'Bingo!',
+          'O CARTÃO-CHAVE\nabriu a porta!',
+        ]);
+      }
+      return;
+    }
+
     final item = map.itemAt(tx, ty);
     if (item != null) {
       if (item.flag == null || !ctrl.state.flags.contains(item.flag)) {
@@ -1216,7 +1324,9 @@ class RpgGame extends FlameGame {
         ctrl.giveItem(item.itemId, item.count);
         final itemDef = Data.items[item.itemId];
         final name = itemDef?.name ?? item.itemId;
-        AudioService.instance.sfx('sfx_buy');
+        if (!(itemDef?.isKey ?? false)) {
+          AudioService.instance.sfx('sfx_item');
+        }
         ctrl.showDialog(['Você achou $name!'], iconAsset: itemDef?.iconAsset);
         return;
       }
@@ -1242,7 +1352,7 @@ class RpgGame extends FlameGame {
         return;
       }
       map.cutTree(tree);
-      AudioService.instance.sfx('sfx_hit_normal');
+      AudioService.instance.sfx('sfx_cut');
       ctrl.showDialog(['Usou CORTE!']);
       return;
     }
@@ -1258,6 +1368,16 @@ class RpgGame extends FlameGame {
       return;
     }
     final signTextId = map.signTextIds['$tx,$ty'];
+    if (ctrl.isVendingMachineTextId(signTextId)) {
+      ctrl.openVendingMachine();
+      return;
+    }
+    final prizeVendor =
+        Data.isGen1 ? Data.prizeVendorForTextId(signTextId) : null;
+    if (prizeVendor != null) {
+      ctrl.openPrizeVendor(prizeVendor);
+      return;
+    }
     final boundScript = Scripts.scriptForTextId(signTextId);
     if (boundScript != null) {
       ctrl.runScript(boundScript);
@@ -1283,7 +1403,9 @@ class RpgGame extends FlameGame {
         ctrl.giveItem(itemId, 1);
         final itemDef = Data.items[itemId];
         final name = itemDef?.name ?? itemId;
-        AudioService.instance.sfx('sfx_buy');
+        if (!(itemDef?.isKey ?? false)) {
+          AudioService.instance.sfx('sfx_item');
+        }
         ctrl.showDialog(['Você achou $name!'], iconAsset: itemDef?.iconAsset);
         return true;
       case 'HiddenCoins':
@@ -1814,6 +1936,17 @@ class RpgGame extends FlameGame {
               );
               continue;
             }
+          }
+          final species = a.def?.properties['staticSpecies'];
+          final mon = species is String ? _speciesSprites[species] : null;
+          if (mon != null) {
+            canvas.drawImageRect(
+              mon,
+              Rect.fromLTWH(0, 0, mon.width.toDouble(), mon.height.toDouble()),
+              Rect.fromLTWH(a.drawX, a.drawY + hop, 16, 16),
+              _paint,
+            );
+            continue;
           }
           final fallback = _sprites['villager'];
           if (fallback != null) {

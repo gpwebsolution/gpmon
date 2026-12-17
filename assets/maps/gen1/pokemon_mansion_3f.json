@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_cinnabarmansion"
   },
   {
    "name": "battleBg",
@@ -115,7 +115,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -2566,6 +2566,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSION3F_MAX_POTION"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_3f:1:16"
       }
      ]
     },
@@ -2588,6 +2592,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSION3F_IRON"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_3f:25:5"
       }
      ]
     },

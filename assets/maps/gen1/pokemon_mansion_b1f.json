@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_cinnabarmansion"
   },
   {
    "name": "battleBg",
@@ -161,7 +161,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -3760,6 +3760,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSIONB1F_RARE_CANDY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_b1f:10:2"
       }
      ]
     },
@@ -3782,6 +3786,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSIONB1F_FULL_RESTORE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_b1f:1:22"
       }
      ]
     },
@@ -3804,6 +3812,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSIONB1F_TM_BLIZZARD"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_b1f:19:25"
       }
      ]
     },
@@ -3826,6 +3838,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSIONB1F_TM_SOLARBEAM"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_b1f:5:4"
       }
      ]
     },
@@ -3901,6 +3917,10 @@
       {
        "name": "textId",
        "value": "TEXT_POKEMONMANSIONB1F_SECRET_KEY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:pokemon_mansion_b1f:5:13"
       }
      ]
     }

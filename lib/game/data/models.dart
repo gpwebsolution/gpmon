@@ -287,6 +287,12 @@ class Species {
   final List<Learn> learnset;
   final List<Evolution> evolutions;
 
+  /// Golpes que a espécie pode aprender por TM/HM (Gen 1).
+  ///
+  /// `null` no conteúdo v1 (sem restrição); no Red, lista vazia significa
+  /// que a espécie não aprende nenhuma máquina.
+  final List<String>? tmhm;
+
   /// Número da Pokédex nacional (1..151) na fonte do Red; `0` no conteúdo v1.
   final int dex;
 
@@ -311,6 +317,7 @@ class Species {
     this.rarity = Rarity.common,
     required this.learnset,
     this.evolutions = const [],
+    this.tmhm,
     this.dex = 0,
     this.height = 0,
     this.weight = 0,
@@ -331,9 +338,8 @@ class Species {
   String get backAsset => dex > 0
       ? 'assets/images/pokemon/back/$dexName.png'
       : 'assets/images/creatures/${id}_back.png';
-  String get iconAsset => dex > 0
-      ? 'assets/images/pokemon/front/$dexName.png'
-      : 'assets/images/creatures/${id}_icon.png';
+  String get iconAsset =>
+      dex > 0 ? 'assets/images/pokemon/icons/$dexName.png' : frontAsset;
 
   /// Primeira evolução por nível (compatibilidade com o motor atual).
   Evolution? get levelEvolution {
@@ -479,6 +485,9 @@ class TrainerDef {
   final String name;
   final String trainerClass;
   final String sprite;
+
+  /// Retrato nativo de batalha (56×56); vazio quando não há arte da classe.
+  final String portrait;
   final int sight;
   final int moneyBonus;
   final int? badge;
@@ -490,6 +499,7 @@ class TrainerDef {
     required this.name,
     this.trainerClass = '',
     this.sprite = '',
+    this.portrait = '',
     this.sight = 0,
     this.moneyBonus = 20,
     this.badge,
@@ -500,6 +510,53 @@ class TrainerDef {
 
   int get strongestLevel =>
       team.fold(0, (best, mon) => mon.level > best ? mon.level : best);
+}
+
+class PrizeDef {
+  final String kind;
+  final String? species;
+  final String? item;
+  final int level;
+  final int price;
+  const PrizeDef({
+    required this.kind,
+    this.species,
+    this.item,
+    this.level = 0,
+    required this.price,
+  });
+}
+
+class PrizeVendorDef {
+  final String id;
+  final String kind;
+  final String textId;
+  final List<PrizeDef> prizes;
+  const PrizeVendorDef({
+    required this.id,
+    required this.kind,
+    required this.textId,
+    required this.prizes,
+  });
+}
+
+class TradeDef {
+  final String id;
+  final String giveSpecies;
+  final String receiveSpecies;
+  final String nickname;
+  final String dialogSet;
+
+  /// `textId` do NPC que oferece a troca; `null` em entradas não usadas.
+  final String? textId;
+  const TradeDef({
+    required this.id,
+    required this.giveSpecies,
+    required this.receiveSpecies,
+    required this.nickname,
+    required this.dialogSet,
+    this.textId,
+  });
 }
 
 class EncounterSlot {
@@ -595,6 +652,8 @@ class GameData {
   final Map<String, EncounterTable> encounters;
   final Map<String, ShopDef> shops;
   final Map<String, TmDef> tms;
+  final Map<String, TradeDef> trades;
+  final Map<String, PrizeVendorDef> prizes;
   final Map<String, String> strings;
   final Map<String, String> stringsEn;
   final List<String> starters;
@@ -610,6 +669,8 @@ class GameData {
     required this.encounters,
     required this.shops,
     required this.tms,
+    this.trades = const {},
+    this.prizes = const {},
     required this.strings,
     this.stringsEn = const {},
     required this.starters,

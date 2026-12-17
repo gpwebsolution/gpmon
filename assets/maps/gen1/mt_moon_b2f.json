@@ -70,7 +70,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -6449,6 +6449,10 @@
       {
        "name": "textId",
        "value": "TEXT_MTMOONB2F_HP_UP"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:mt_moon_b2f:25:21"
       }
      ]
     },
@@ -6471,6 +6475,10 @@
       {
        "name": "textId",
        "value": "TEXT_MTMOONB2F_TM_MEGA_PUNCH"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:mt_moon_b2f:29:5"
       }
      ]
     }

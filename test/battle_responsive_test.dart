@@ -139,7 +139,7 @@ Future<void> _exerciseMenus(
   ctrl.input.down(Btn.b);
   await _pumps(tester, 20);
 
-  // CRIATURA (troca).
+  // PKMN (troca).
   ctrl.input.down(Btn.right);
   ctrl.input.down(Btn.a);
   await _pumps(tester, 20);
@@ -234,6 +234,19 @@ void main() {
       );
       expect(find.text(label), findsNothing, reason: '$label é bitmap');
     }
+    expect(Data.string('battle_creature'), 'PKMN');
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is FxSpriteView && w.name == 'hud_level',
+      ),
+      findsNWidgets(2),
+    );
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is PixelText && w.text.endsWith('HP:'),
+      ),
+      findsNWidgets(2),
+    );
   });
 
   for (final size in _sizes) {

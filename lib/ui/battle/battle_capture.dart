@@ -1,6 +1,47 @@
 part of '../battle_overlay.dart';
 
 extension _BattleCapture on _BattleOverlayState {
+  bool get _faithfulCapture =>
+      _animations && Gen1BattleAnims.isLoaded && Gen1BattleAnims.hasAux;
+
+  String get _tossAux {
+    final kind = Data.items[b.ballUsed]?.ballKind;
+    if (kind == 'great') return 'GREATTOSS_ANIM';
+    if (kind == 'ultra' || kind == 'safari' || kind == 'master') {
+      return 'ULTRATOSS_ANIM';
+    }
+    return 'TOSS_ANIM';
+  }
+
+  /// Centro do OAM da Pokébola em `SUBANIM_0_BALL_SHAKE_ENEMY`.
+  Offset get _captureBallPos => Offset(
+        (120 - 8) * _layout.width / 160,
+        (56 - 16) * _layout.arenaHeight / 98,
+      );
+
+  /// Toca uma animação auxiliar do Red (Pokébola/captura).
+  Future<void> _playAux(String name, {bool keep = false}) async {
+    if (!_faithfulCapture) return;
+    final frames = Gen1BattleAnims.compileAux(name);
+    if (frames == null) return;
+    for (final frame in frames) {
+      if (!mounted) return;
+      _setState(() => _gen1Frame = frame);
+      final monAtoms =
+          frame.atoms.where((atom) => atom.isMonEffect).toList(growable: false);
+      if (monAtoms.isNotEmpty) {
+        _setState(() {
+          for (final atom in monAtoms) {
+            _applyMonAtom(atom, true, 1);
+          }
+        });
+      }
+      await _animateFrames(frame.hold, (_) {});
+    }
+    if (!mounted) return;
+    if (!keep) _setState(() => _gen1Frame = null);
+  }
+
   String _typedSphere(Side side) {
     final sp = Data.species[_disp(side).species];
     final type = sp?.type ?? ElementType.normal;
@@ -17,12 +58,26 @@ extension _BattleCapture on _BattleOverlayState {
   String _ballSprite(String ballId) =>
       switch (Data.items[ballId]?.ballKind ?? 'poke') {
         'great' => 'sphere_great',
-        'ultra' => 'sphere_ultra',
+        'ultra' || 'safari' => 'sphere_ultra',
         'master' => 'sphere_master',
         _ => _typedSphere(Side.enemy),
       };
 
   Future<void> _throwBall() async {
+    if (_faithfulCapture) {
+      _setState(() {
+        _ballVisible = false;
+        _ballOpen = false;
+        _ballRot = 0;
+        _ballScale = 1;
+        _ballSwing = 0;
+        _gen1Frame = null;
+        _resetMonFx();
+      });
+      AudioService.instance.sfx('sfx_ball_throw');
+      await _playAux(_tossAux);
+      return;
+    }
     final from = _layout.playerEntry;
     final to = _layout.enemyCenter;
     final arc = 46 * _layout.arenaScale;
@@ -57,6 +112,25 @@ extension _BattleCapture on _BattleOverlayState {
   }
 
   Future<void> _shakeBall(BattleEvent e) async {
+    if (_faithfulCapture) {
+      _setState(() => _pe.visible = true);
+      AudioService.instance.sfx('sfx_ball_open');
+      await _playAux('POOF_ANIM');
+      await _playAux('HIDEPIC_ANIM');
+      for (var i = 0; i < e.value; i++) {
+        await _wait(FxTimings.ballPause);
+        await _playAux('SHAKE_ANIM', keep: true);
+        AudioService.instance.sfx('sfx_ball_click');
+        unawaited(Haptics.light());
+        await _burst(
+          _captureBallPos,
+          Colors.white,
+          count: 5,
+          frames: 9,
+        );
+      }
+      return;
+    }
     _setState(() => _ballOpen = false);
     for (var i = 0; i < e.value; i++) {
       await _animateFrames(FxTimings.shakeBall, (t) {
@@ -79,6 +153,24 @@ extension _BattleCapture on _BattleOverlayState {
   }
 
   Future<void> _ballBlocked() async {
+    if (_faithfulCapture) {
+      _setState(() {
+        _pe.visible = true;
+        _ballVisible = false;
+        _gen1Frame = null;
+      });
+      AudioService.instance.sfx('sfx_ball_break');
+      await _playAux('BLOCKBALL_ANIM');
+      if (!mounted) return;
+      _setState(() => _gen1Frame = null);
+      await _burst(
+        _layout.captureBurst,
+        const Color(0xFFE8C020),
+        count: 6,
+        frames: 12,
+      );
+      return;
+    }
     // O treinador desvia a Esfera antes dela tocar a criatura.
     _setState(() {
       _pe.visible = true;
@@ -106,6 +198,23 @@ extension _BattleCapture on _BattleOverlayState {
   }
 
   Future<void> _ballBreak() async {
+    if (_faithfulCapture) {
+      _setState(() {
+        _ballVisible = false;
+        _ballOpen = false;
+        _gen1Frame = null;
+      });
+      await _playAux('POOF_ANIM');
+      await _playAux('SHOWPIC_ANIM');
+      if (!mounted) return;
+      _setState(() {
+        _gen1Frame = null;
+        _pe.visible = true;
+        _enemyDx = 0;
+        _enemyOpacity = 1;
+      });
+      return;
+    }
     _setState(() {
       _ballVisible = false;
       _ballOpen = false;

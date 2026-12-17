@@ -44,6 +44,7 @@ class MoveFxSpec {
     this.status = false,
     this.flashAlpha = 0,
     this.tintAmount = 0,
+    this.sfx,
   });
 
   final int frames;
@@ -61,6 +62,9 @@ class MoveFxSpec {
   final Color color;
   final double flashAlpha;
   final double tintAmount;
+
+  /// SFX de abertura do golpe (frame 0), quando conhecido.
+  final String? sfx;
 }
 
 /// Mapeia `anim`/tipo para uma animação concreta. Mantém os golpes existentes
@@ -82,6 +86,7 @@ MoveFxSpec moveFxFor(
         impactCount: power >= 60 ? 10 : 7,
         color: color,
         flashAlpha: 0.35,
+        sfx: 'sfx_move_contact',
       );
     case 'fire':
       return const MoveFxSpec(
@@ -97,6 +102,7 @@ MoveFxSpec moveFxFor(
         color: Color(0xFFF08030),
         flashAlpha: 0.55,
         tintAmount: 0.18,
+        sfx: 'sfx_move_fire',
       ).withColor(color);
     case 'water':
       return const MoveFxSpec(
@@ -112,6 +118,7 @@ MoveFxSpec moveFxFor(
         color: Color(0xFF6890F0),
         flashAlpha: 0.40,
         tintAmount: 0.16,
+        sfx: 'sfx_move_water',
       ).withColor(color);
     case 'grass':
       return MoveFxSpec(
@@ -128,6 +135,7 @@ MoveFxSpec moveFxFor(
         color: color,
         flashAlpha: 0.35,
         tintAmount: 0.14,
+        sfx: 'sfx_move_grass',
       );
     case 'poison':
       return MoveFxSpec(
@@ -142,6 +150,7 @@ MoveFxSpec moveFxFor(
         color: color,
         flashAlpha: 0.35,
         tintAmount: 0.20,
+        sfx: 'sfx_move_poison',
       );
     case 'ice':
       return MoveFxSpec(
@@ -156,6 +165,93 @@ MoveFxSpec moveFxFor(
         color: color,
         flashAlpha: 0.45,
         tintAmount: 0.16,
+        sfx: 'sfx_move_ice',
+      );
+    case 'status_up':
+      return MoveFxSpec(
+        frames: 34,
+        impactAt: 0.35,
+        impactSprite: 'arrow_up_l',
+        impactCount: 5,
+        color: color,
+        flashAlpha: 0.25,
+        tintAmount: 0.10,
+        sfx: 'sfx_stat_up',
+      );
+    case 'status_down':
+      return MoveFxSpec(
+        frames: 34,
+        impactAt: 0.40,
+        impactSprite: 'arrow_down_l',
+        impactCount: 5,
+        color: color,
+        flashAlpha: 0.25,
+        tintAmount: 0.10,
+        sfx: 'sfx_stat_down',
+      );
+    case 'status_heal':
+      return MoveFxSpec(
+        frames: 36,
+        impactAt: 0.35,
+        impactSprite: 'heal_shine',
+        impactCount: 8,
+        color: color,
+        flashAlpha: 0.30,
+        tintAmount: 0.14,
+        sfx: 'sfx_heal',
+      );
+    case 'status_sleep':
+      return MoveFxSpec(
+        frames: 36,
+        impactAt: 0.30,
+        impactSprite: 'zzz_mid',
+        impactCount: 5,
+        color: color,
+        flashAlpha: 0.15,
+        tintAmount: 0.10,
+        sfx: 'sfx_status_sleep',
+      );
+    case 'status_poison':
+      return MoveFxSpec(
+        frames: 34,
+        impactAt: 0.55,
+        projectile: 'poison_bubble',
+        projectiles: 3,
+        path: MoveFxPath.rain,
+        trail: 1,
+        impactSprite: 'poison_bubble',
+        impactCount: 7,
+        color: color,
+        flashAlpha: 0.30,
+        tintAmount: 0.18,
+        sfx: 'sfx_status_poison',
+      );
+    case 'status_paralyze':
+      return MoveFxSpec(
+        frames: 32,
+        impactAt: 0.55,
+        projectile: 'bolt_a',
+        projectiles: 2,
+        path: MoveFxPath.linear,
+        trail: 1,
+        impactSprite: 'spark',
+        impactCount: 7,
+        color: color,
+        flashAlpha: 0.60,
+        tintAmount: 0.10,
+        sfx: 'sfx_status_paralysis',
+      );
+    case 'status_confuse':
+      return MoveFxSpec(
+        frames: 34,
+        impactAt: 0.40,
+        impactSprite: 'confuse_star',
+        impactCount: 6,
+        color: color,
+        ring: true,
+        flashAlpha: 0.20,
+        tintAmount: 0.12,
+        sfx: 'sfx_status',
       );
     case 'status':
       return MoveFxSpec(
@@ -168,7 +264,14 @@ MoveFxSpec moveFxFor(
         status: true,
         flashAlpha: 0.20,
         tintAmount: 0.10,
+        sfx: 'sfx_status',
       );
+    case 'bug':
+      return moveFxFor('grass', type, power: power, drain: drain)
+          .withSfx('sfx_move_bug');
+    case 'fighting':
+      return moveFxFor('contact', type, power: power)
+          .withSfx('sfx_move_fighting');
   }
   // Reserva por tipo (golpes novos sem `anim` dedicado).
   return switch (type) {
@@ -191,6 +294,7 @@ MoveFxSpec moveFxFor(
         color: color,
         flashAlpha: 0.65,
         tintAmount: 0.10,
+        sfx: 'sfx_move_electric',
       ),
     ElementType.psychic || ElementType.ghost => MoveFxSpec(
         frames: 34,
@@ -201,6 +305,7 @@ MoveFxSpec moveFxFor(
         ring: true,
         flashAlpha: 0.25,
         tintAmount: 0.16,
+        sfx: type == ElementType.ghost ? 'sfx_move_ghost' : 'sfx_move_psychic',
       ),
     ElementType.ground || ElementType.rock => MoveFxSpec(
         frames: 30,
@@ -213,6 +318,7 @@ MoveFxSpec moveFxFor(
         impactCount: 7,
         color: color,
         flashAlpha: 0.25,
+        sfx: type == ElementType.rock ? 'sfx_move_rock' : 'sfx_move_ground',
       ),
     ElementType.flying => MoveFxSpec(
         frames: 28,
@@ -225,6 +331,7 @@ MoveFxSpec moveFxFor(
         impactCount: 6,
         color: color,
         flashAlpha: 0.30,
+        sfx: 'sfx_move_flying',
       ),
     ElementType.dragon => MoveFxSpec(
         frames: 36,
@@ -238,6 +345,7 @@ MoveFxSpec moveFxFor(
         impactCount: 8,
         color: color,
         flashAlpha: 0.45,
+        sfx: 'sfx_move_dragon',
       ),
     _ => moveFxFor('contact', type, power: power),
   };
@@ -260,6 +368,26 @@ extension on MoveFxSpec {
         color: c,
         flashAlpha: flashAlpha,
         tintAmount: tintAmount,
+        sfx: sfx,
+      );
+
+  MoveFxSpec withSfx(String value) => MoveFxSpec(
+        frames: frames,
+        impactAt: impactAt,
+        projectile: projectile,
+        projectiles: projectiles,
+        path: path,
+        arc: arc,
+        trail: trail,
+        spin: spin,
+        ring: ring,
+        status: status,
+        impactSprite: impactSprite,
+        impactCount: impactCount,
+        color: color,
+        flashAlpha: flashAlpha,
+        tintAmount: tintAmount,
+        sfx: value,
       );
 }
 

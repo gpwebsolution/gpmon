@@ -8,6 +8,7 @@ import 'package:gpmon/game/data.dart';
 import 'package:gpmon/game/input.dart';
 import 'package:gpmon/game/models.dart';
 import 'package:gpmon/ui/battle_overlay.dart';
+import 'package:gpmon/ui/battle/trainer_vs.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
 import 'package:gpmon/ui/fx/hud.dart';
 import 'package:gpmon/ui/fx/move_anims.dart';
@@ -82,5 +83,27 @@ void main() {
     await _pumpBattle(tester, _battle(_ctrl!));
     expect(tester.takeException(), isNull);
     expect(find.byType(BattleOverlay), findsOneWidget);
+  });
+
+  testWidgets('tela de VS usa o retrato nativo quando disponível',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: TrainerVsBar(
+            name: 'BROCK',
+            sprite: '',
+            portrait: 'assets/images/trainers/034.png',
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final images = tester.widgetList<Image>(find.byType(Image));
+    final assetNames = [
+      for (final image in images)
+        if (image.image is AssetImage) (image.image as AssetImage).assetName,
+    ];
+    expect(assetNames, contains('assets/images/trainers/034.png'));
   });
 }

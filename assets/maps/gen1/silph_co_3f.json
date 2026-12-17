@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_silphco"
   },
   {
    "name": "battleBg",
@@ -38,6 +38,53 @@
   {
    "name": "connections",
    "value": []
+  },
+  {
+   "name": "cardKeyDoors",
+   "value": [
+    [
+     8,
+     8,
+     "EVENT_SILPH_CO_3_UNLOCKED_DOOR1",
+     410,
+     867,
+     410,
+     867,
+     0,
+     1,
+     0,
+     1,
+     410,
+     410,
+     410,
+     410,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     16,
+     8,
+     "EVENT_SILPH_CO_3_UNLOCKED_DOOR2",
+     410,
+     867,
+     410,
+     867,
+     0,
+     1,
+     0,
+     1,
+     410,
+     410,
+     410,
+     410,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
   }
  ],
  "tilesets": [
@@ -49,7 +96,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -2734,6 +2781,10 @@
       {
        "name": "textId",
        "value": "TEXT_SILPHCO3F_HYPER_POTION"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:silph_co_3f:8:5"
       }
      ]
     }

@@ -123,7 +123,7 @@ class _EndingOverlayState extends State<EndingOverlay> {
         for (var i = 0; i < team.length && i < 6; i++)
           if (Data.species[team[i].species] != null)
             Row(children: [
-              PixelImage(Data.species[team[i].species]!.frontAsset, size: 20),
+              PixelImage(Data.species[team[i].species]!.iconAsset, size: 16),
               const SizedBox(width: 4),
               Text(
                 team[i].level > 0

@@ -1,0 +1,67 @@
+{
+ "id": "gen1_rockethideoutelevator",
+ "commands": [
+  {
+   "cmd": "ifItem",
+   "item": "lift_key",
+   "count": 1,
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Para qual andar?"
+     ]
+    },
+    {
+     "cmd": "choice",
+     "options": [
+      {
+       "label": "B1F",
+       "commands": [
+        {
+         "cmd": "warp",
+         "map": "rocket_hideout_b1f",
+         "x": 25,
+         "y": 19,
+         "dir": "down"
+        }
+       ]
+      },
+      {
+       "label": "B2F",
+       "commands": [
+        {
+         "cmd": "warp",
+         "map": "rocket_hideout_b2f",
+         "x": 25,
+         "y": 19,
+         "dir": "down"
+        }
+       ]
+      },
+      {
+       "label": "B4F",
+       "commands": [
+        {
+         "cmd": "warp",
+         "map": "rocket_hideout_b4f",
+         "x": 25,
+         "y": 15,
+         "dir": "down"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Parece precisar de\num tipo de chave."
+     ]
+    }
+   ]
+  }
+ ]
+}

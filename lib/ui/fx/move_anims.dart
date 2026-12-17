@@ -103,8 +103,15 @@ class MoveAnim {
   static MoveAnim fallback(Move m) {
     final spec = moveFxFor(m.anim, m.type,
         power: m.power, self: m.targetSelf, drain: m.drain > 0);
+    return MoveAnim.fromSpec(m.id, spec);
+  }
+
+  /// Converte uma [MoveFxSpec] em animação declarativa com os átomos padrão
+  /// (SFX de abertura + tremor/flash no impacto).
+  factory MoveAnim.fromSpec(String id, MoveFxSpec spec) {
+    final impact = (spec.frames * spec.impactAt).round().clamp(0, spec.frames);
     return MoveAnim(
-      id: m.id,
+      id: id,
       frames: spec.frames,
       impactAt: spec.impactAt,
       color: 'type',
@@ -119,15 +126,17 @@ class MoveAnim {
       impactSprite: spec.impactSprite,
       impactCount: spec.impactCount,
       atoms: [
+        if (spec.sfx != null)
+          MoveAnimAtom(kind: 'sfx', frame: 0, sfx: spec.sfx),
         MoveAnimAtom(
           kind: 'shake',
-          frame: (spec.frames * spec.impactAt).round(),
-          amount: m.power >= 60 ? 2 : 1,
+          frame: impact,
+          amount: spec.impactCount >= 8 ? 2 : 1,
           frames: 8,
         ),
         MoveAnimAtom(
           kind: 'flash',
-          frame: (spec.frames * spec.impactAt).round(),
+          frame: impact,
           amount: spec.flashAlpha > 0 ? spec.flashAlpha : 0.3,
           frames: 7,
         ),

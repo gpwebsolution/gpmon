@@ -31,7 +31,9 @@ flutter:
     - assets/images/badges/
     - assets/images/pokemon/front/
     - assets/images/pokemon/back/
+    - assets/images/pokemon/icons/
     - assets/images/pokemon/manifest.json
+    - assets/images/trainers/
     - assets/images/tilesets/
     - assets/audio/
     - assets/data/

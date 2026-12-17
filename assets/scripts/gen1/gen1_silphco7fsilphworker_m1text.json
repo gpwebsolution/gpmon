@@ -1,0 +1,44 @@
+{
+ "id": "gen1_silphco7fsilphworker_m1text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_lapras",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Obrigado por me\nsalvar da EQUIPE\nROCKET!",
+      "Cuide bem do\nLAPRAS!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ah! Oi! Você não é\nda EQUIPE ROCKET!",
+      "Você veio para\nme salvar?",
+      "Puxa, obrigado!",
+      "Quero que você\nfique com este\nPokémon por me\nsalvar!"
+     ]
+    },
+    {
+     "cmd": "giveCreature",
+     "species": "lapras",
+     "level": 25
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_lapras"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\nLAPRAS!"
+     ]
+    }
+   ]
+  }
+ ]
+}

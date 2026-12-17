@@ -1,0 +1,61 @@
+{
+ "id": "gen1_mtmoonb2f_dome_fossil",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_fossil",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Você já escolheu\num fóssil!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Você quer o\nFÓSSIL CUPULAR?"
+     ]
+    },
+    {
+     "cmd": "choice",
+     "options": [
+      {
+       "label": "SIM",
+       "commands": [
+        {
+         "cmd": "giveItem",
+         "item": "dome_fossil",
+         "count": 1
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_got_fossil"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "<PLAYER> recebeu o\nFÓSSIL CUPULAR!"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "NÃO",
+       "commands": [
+        {
+         "cmd": "text",
+         "text": [
+          "Tudo bem, ele\nvai ficar aqui!"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

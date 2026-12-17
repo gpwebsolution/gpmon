@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_forest"
+   "value": "bgm_safarizone"
   },
   {
    "name": "battleBg",
@@ -53,7 +53,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -3438,6 +3438,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONEEAST_FULL_RESTORE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_east:21:10"
       }
      ]
     },
@@ -3460,6 +3464,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONEEAST_MAX_RESTORE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_east:3:7"
       }
      ]
     },
@@ -3482,6 +3490,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONEEAST_CARBOS"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_east:20:13"
       }
      ]
     },
@@ -3504,6 +3516,10 @@
       {
        "name": "textId",
        "value": "TEXT_SAFARIZONEEAST_TM_EGG_BOMB"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:safari_zone_east:15:12"
       }
      ]
     }

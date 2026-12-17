@@ -53,7 +53,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -1784,6 +1784,10 @@
       {
        "name": "textId",
        "value": "TEXT_VICTORYROAD1F_TM_SKY_ATTACK"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:victory_road_1f:11:0"
       }
      ]
     },
@@ -1806,6 +1810,10 @@
       {
        "name": "textId",
        "value": "TEXT_VICTORYROAD1F_RARE_CANDY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:victory_road_1f:9:2"
       }
      ]
     },

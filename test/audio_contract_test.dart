@@ -78,7 +78,9 @@ void main() {
           reason: '$name sem duração');
       if (name.startsWith('bgm_') || name.startsWith('amb_')) {
         expect(e['sampleRate'], 16000, reason: '$name deve ser 16 kHz');
-      } else if (name.startsWith('sfx_') || name.startsWith('cry_')) {
+      } else if (name.startsWith('sfx_') ||
+          name.startsWith('cry_') ||
+          e['source'] == 'pokered') {
         expect(e['sampleRate'], 16000, reason: '$name deve ser 16 kHz');
       } else {
         expect(e['sampleRate'], 22050, reason: '$name deve ser 22050 Hz');
@@ -86,12 +88,12 @@ void main() {
     }
   });
 
-  test('áudio total cabe em 2,5 MB', () {
+  test('áudio total cabe em 12 MB', () {
     final total = files
         .map((n) => File('assets/audio/$n').lengthSync())
         .fold<int>(0, (a, b) => a + b);
-    // 151 gritos fiéis do Gen 1 (fonte pokered) somam ~0,95 MB.
-    expect(total, lessThanOrEqualTo(2500 * 1000));
+    // 151 gritos fiéis + 46 músicas fiéis + 94 SFX/jingles fiéis (~11,7 MB).
+    expect(total, lessThanOrEqualTo(12000 * 1000));
   });
 
   test('cries têm estágio/forma e duração cresce por linha evolutiva', () {
@@ -224,6 +226,198 @@ void main() {
     }
     expect(entries['jingle_rare']['asset'],
         isNot(entries['jingle_encounter']['asset']));
+    for (final id in [
+      'jingle_badge',
+      'jingle_key',
+      'jingle_capture',
+      'jingle_levelup'
+    ]) {
+      final entry = entries[id] as Map<String, dynamic>;
+      expect(entry['source'], 'pokered', reason: id);
+      expect(entry['sampleRate'], 16000, reason: id);
+    }
+  });
+
+  test('11 trilhas fiéis do Red têm fonte pokered', () {
+    const ids = [
+      'bgm_title',
+      'bgm_world',
+      'bgm_city',
+      'bgm_forest',
+      'bgm_cave',
+      'bgm_league',
+      'bgm_legendary',
+      'bgm_center',
+      'bgm_battle_wild',
+      'bgm_battle_trainer',
+      'bgm_battle_leader',
+    ];
+    for (final id in ids) {
+      final entry = entries[id] as Map<String, dynamic>;
+      expect(entry['source'], 'pokered', reason: id);
+      expect(entry['intro'], isNotNull, reason: id);
+      expect((entry['duration'] as num).toDouble(), greaterThan(30),
+          reason: '$id deveria ter loop longo');
+    }
+  });
+
+  test('trilhas de mapa fiéis do Red cobrem as 24 músicas de songs.asm', () {
+    const ids = [
+      'bgm_pallettown',
+      'bgm_city',
+      'bgm_cities2',
+      'bgm_celadon',
+      'bgm_cinnabar',
+      'bgm_cinnabarmansion',
+      'bgm_vermilion',
+      'bgm_lavender',
+      'bgm_ssanne',
+      'bgm_safarizone',
+      'bgm_world',
+      'bgm_routes2',
+      'bgm_routes3',
+      'bgm_routes4',
+      'bgm_league',
+      'bgm_gym',
+      'bgm_center',
+      'bgm_oakslab',
+      'bgm_gamecorner',
+      'bgm_dungeon1',
+      'bgm_forest',
+      'bgm_cave',
+      'bgm_pokemontower',
+      'bgm_silphco',
+    ];
+    for (final id in ids) {
+      final entry = entries[id] as Map<String, dynamic>;
+      expect(entry['kind'], 'bgm', reason: id);
+      expect(entry['source'], 'pokered', reason: id);
+      expect(entry['loop'], isTrue, reason: id);
+      expect(entry['intro'], isNotNull, reason: id);
+    }
+  });
+
+  test('temas de vitória fiéis do Red são one-shot pokered', () {
+    for (final id in [
+      'bgm_victory_wild',
+      'bgm_victory_trainer',
+      'bgm_victory_leader',
+    ]) {
+      final entry = entries[id] as Map<String, dynamic>;
+      expect(entry['kind'], 'bgm', reason: id);
+      expect(entry['source'], 'pokered', reason: id);
+      expect(entry['loop'], isFalse, reason: id);
+      expect(entry['intro'], isNull, reason: id);
+      expect((entry['duration'] as num).toDouble(), greaterThan(10),
+          reason: id);
+    }
+  });
+
+  test('catálogo completo das 46 músicas do Red tem fonte pokered', () {
+    const loops = [
+      'bgm_bikeriding',
+      'bgm_surfing',
+      'bgm_hall_of_fame',
+      'bgm_meeteviltrainer',
+      'bgm_meetfemaletrainer',
+      'bgm_meetmaletrainer',
+      'bgm_meetprofoak',
+      'bgm_meetrival',
+      'bgm_museumguy',
+      'bgm_unusedsong',
+    ];
+    for (final id in loops) {
+      final entry = entries[id] as Map<String, dynamic>;
+      expect(entry['kind'], 'bgm', reason: id);
+      expect(entry['source'], 'pokered', reason: id);
+      expect(entry['loop'], isTrue, reason: id);
+      expect(entry['intro'], isNotNull, reason: id);
+    }
+    final introBattle = entries['bgm_intro_battle'] as Map<String, dynamic>;
+    expect(introBattle['kind'], 'bgm');
+    expect(introBattle['source'], 'pokered');
+    expect(introBattle['loop'], isFalse);
+    expect(introBattle['intro'], isNull);
+    for (final id in ['jingle_heal', 'jingle_credits', 'jingle_jigglypuff']) {
+      final entry = entries[id] as Map<String, dynamic>;
+      expect(entry['kind'], 'jingle', reason: id);
+      expect(entry['source'], 'pokered', reason: id);
+      expect(entry['loop'], isFalse, reason: id);
+    }
+  });
+
+  test('SFX fiéis do Red têm fonte pokered', () {
+    final sfx =
+        entries.entries.where((entry) => entry.key.startsWith('sfx_')).toList();
+    expect(sfx, hasLength(94));
+    for (final entry in sfx) {
+      final value = entry.value as Map<String, dynamic>;
+      expect(value['kind'], 'sfx', reason: entry.key);
+      expect(value['source'], 'pokered', reason: entry.key);
+      expect(value['loop'], isFalse, reason: entry.key);
+      expect((value['duration'] as num).toDouble(), greaterThan(0),
+          reason: entry.key);
+    }
+  });
+
+  test('SFX expandidos cobrem mundo, itens, PC e slots', () {
+    const ids = [
+      'sfx_collision',
+      'sfx_ledge',
+      'sfx_strength',
+      'sfx_cut',
+      'sfx_door_enter',
+      'sfx_door_exit',
+      'sfx_item',
+      'sfx_key_item',
+      'sfx_badge',
+      'sfx_dex_added',
+      'sfx_pc_on',
+      'sfx_pc_off',
+      'sfx_pc_enter',
+      'sfx_pc_exchange',
+      'sfx_swap',
+      'sfx_heal_ailment',
+      'sfx_healing_machine',
+      'sfx_teleport_exit',
+      'sfx_teleport_enter',
+      'sfx_fly',
+      'sfx_trade',
+      'sfx_shrink',
+      'sfx_faint_thud',
+      'sfx_pokeflute',
+      'sfx_safari_pa',
+      'sfx_ss_anne_horn',
+      'sfx_pokedex_rating',
+      'sfx_slots_spin',
+      'sfx_slots_stop',
+      'sfx_slots_reward',
+      'sfx_shooting_star',
+      'sfx_run',
+    ];
+    for (final id in ids) {
+      final entry = entries[id] as Map<String, dynamic>;
+      expect(entry['source'], 'pokered', reason: id);
+      expect(entry['kind'], 'sfx', reason: id);
+    }
+  });
+
+  test('todo sfx/jingle literal em lib existe no manifesto', () {
+    final source = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'))
+        .map((f) => f.readAsStringSync())
+        .join('\n');
+    final ids = RegExp(r"'(sfx_[a-z0-9_]+|jingle_[a-z0-9_]+)'")
+        .allMatches(source)
+        .map((m) => m.group(1)!)
+        .toSet();
+    expect(ids, isNotEmpty);
+    for (final id in ids) {
+      expect(entries.containsKey(id), isTrue,
+          reason: 'runtime usa id ausente no manifesto: $id');
+    }
   });
 
   test('ids de BGM esperados existem no manifesto', () {

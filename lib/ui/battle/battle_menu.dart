@@ -168,14 +168,30 @@ extension _BattleMenu on _BattleOverlayState {
   void _toMain() => _setState(() {
         _phase = _Phase.main;
         _cursor = 0;
-        _text.value = Data.format(
-          'battle_what_do',
-          {'name': b.player.name},
-          'O que ${b.player.name} vai fazer?',
-        );
+        _text.value = b.isSafari
+            ? Data.string('battle_safari_prompt', 'O que fazer?')
+            : Data.format(
+                'battle_what_do',
+                {'name': b.player.name},
+                'O que ${b.player.name} vai fazer?',
+              );
       });
 
   void _selectMain() {
+    if (b.isSafari) {
+      switch (_cursor) {
+        case 0:
+          _play(b.useSafariBall());
+        case 1:
+          _play(b.throwSafariBait());
+        case 2:
+          _play(b.throwSafariRock());
+        case 3:
+          AudioService.instance.sfx('sfx_run');
+          _play(b.run());
+      }
+      return;
+    }
     switch (_cursor) {
       case 0:
         _setState(() {
@@ -198,6 +214,7 @@ extension _BattleMenu on _BattleOverlayState {
           _text.value = '';
         });
       case 3:
+        AudioService.instance.sfx('sfx_run');
         _play(b.run());
     }
   }
@@ -246,42 +263,86 @@ extension _BattleMenu on _BattleOverlayState {
             children: [
               _dialogue(text, cols: 28),
               const SizedBox(height: 1),
-              Row(children: [
-                Expanded(
-                  child: _BattleMenuRow(
-                    label: Data.string('battle_fight', 'LUTAR'),
-                    selected: _cursor == 0,
-                    height: 11,
-                    onTap: () => _tap(0),
-                  ),
-                ),
-                Expanded(
-                  child: _BattleMenuRow(
-                    label: Data.string('battle_creature', 'CRIATURA'),
-                    selected: _cursor == 1,
-                    height: 11,
-                    onTap: () => _tap(1),
-                  ),
-                ),
-              ]),
-              Row(children: [
-                Expanded(
-                  child: _BattleMenuRow(
-                    label: Data.string('battle_bag', 'MOCHILA'),
-                    selected: _cursor == 2,
-                    height: 11,
-                    onTap: () => _tap(2),
-                  ),
-                ),
-                Expanded(
-                  child: _BattleMenuRow(
-                    label: Data.string('battle_run', 'FUGIR'),
-                    selected: _cursor == 3,
-                    height: 11,
-                    onTap: () => _tap(3),
-                  ),
-                ),
-              ]),
+              Row(
+                  children: b.isSafari
+                      ? [
+                          Expanded(
+                            child: _BattleMenuRow(
+                              label: Data.format(
+                                'battle_safari_ball',
+                                {'count': '${b.state.safariBalls}'},
+                                'BALL×{count}',
+                              ),
+                              selected: _cursor == 0,
+                              height: 11,
+                              onTap: () => _tap(0),
+                            ),
+                          ),
+                          Expanded(
+                            child: _BattleMenuRow(
+                              label: Data.string('battle_safari_bait', 'ISCA'),
+                              selected: _cursor == 1,
+                              height: 11,
+                              onTap: () => _tap(1),
+                            ),
+                          ),
+                        ]
+                      : [
+                          Expanded(
+                            child: _BattleMenuRow(
+                              label: Data.string('battle_fight', 'LUTAR'),
+                              selected: _cursor == 0,
+                              height: 11,
+                              onTap: () => _tap(0),
+                            ),
+                          ),
+                          Expanded(
+                            child: _BattleMenuRow(
+                              label: Data.string('battle_creature', 'PKMN'),
+                              selected: _cursor == 1,
+                              height: 11,
+                              onTap: () => _tap(1),
+                            ),
+                          ),
+                        ]),
+              Row(
+                  children: b.isSafari
+                      ? [
+                          Expanded(
+                            child: _BattleMenuRow(
+                              label: Data.string('battle_safari_rock', 'PEDRA'),
+                              selected: _cursor == 2,
+                              height: 11,
+                              onTap: () => _tap(2),
+                            ),
+                          ),
+                          Expanded(
+                            child: _BattleMenuRow(
+                              label: Data.string('battle_run', 'FUGIR'),
+                              selected: _cursor == 3,
+                              height: 11,
+                              onTap: () => _tap(3),
+                            ),
+                          ),
+                        ]
+                      : [
+                          Expanded(
+                            child: _BattleMenuRow(
+                              label: Data.string('battle_bag', 'MOCHILA'),
+                              selected: _cursor == 2,
+                              height: 11,
+                              onTap: () => _tap(2),
+                            ),
+                          ),
+                          Expanded(
+                            child: _BattleMenuRow(
+                              label: Data.string('battle_run', 'FUGIR'),
+                              selected: _cursor == 3,
+                              height: 11,
+                              onTap: () => _tap(3),
+                            ),
+                          ),
+                        ]),
             ],
           ),
         _Phase.moves => Row(children: [

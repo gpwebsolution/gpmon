@@ -58,6 +58,54 @@ void main() {
     expect(trainerVsLabel('trainer_class_hiker'), 'TREINADOR');
   });
 
+  test('classe Gen 1 define fundo e rótulo mesmo com sprite genérico', () {
+    expect(trainerVsBackdrop('sprite_super_nerd', trainerClass: 'brock'),
+        'assets/images/vs_bg_leader.png');
+    expect(trainerVsBackdrop('sprite_blue', trainerClass: 'rival1'),
+        'assets/images/vs_bg_rival.png');
+    expect(trainerVsBackdrop('sprite_lorelei', trainerClass: 'lorelei'),
+        'assets/images/vs_bg_elite.png');
+    expect(trainerVsBackdrop('sprite_blue', trainerClass: 'chief'),
+        'assets/images/vs_bg_champion.png');
+    expect(trainerVsLabel('sprite_super_nerd', trainerClass: 'brock'),
+        'LÍDER DE GINÁSIO');
+    expect(trainerVsLabel('sprite_rocket', trainerClass: 'rival2'), 'RIVAL');
+    expect(trainerVsLabel('sprite_lance', trainerClass: 'lance'),
+        'ELITE DOS QUATRO');
+    expect(trainerVsLabel('sprite_blue', trainerClass: 'chief'), 'CAMPEÃO');
+    expect(trainerVsLabel('sprite_girl', trainerClass: 'sabrina'),
+        'LÍDER DE GINÁSIO');
+    expect(trainerVsLabel('sprite_youngster', trainerClass: 'youngster'),
+        'TREINADOR');
+  });
+
+  testWidgets('barra VS usa a classe recebida', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 160,
+              height: 144,
+              child: TrainerVsBar(
+                name: 'Brock',
+                sprite: 'sprite_super_nerd',
+                trainerClass: 'brock',
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final texts = [
+      for (final text in tester.widgetList<PixelText>(find.byType(PixelText)))
+        text.text,
+    ];
+    expect(texts, contains('LÍDER DE GINÁSIO'));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('barra VS aceita revelação zero sem estourar', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(

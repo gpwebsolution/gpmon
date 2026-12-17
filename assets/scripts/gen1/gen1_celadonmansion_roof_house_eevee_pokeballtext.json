@@ -1,0 +1,41 @@
+{
+ "id": "gen1_celadonmansion_roof_house_eevee_pokeballtext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_eevee",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Essa Poké Bola está\nvazia!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Essa Poké Bola parece\nter algo dentro...",
+      "Uau! É um EEVEE!"
+     ]
+    },
+    {
+     "cmd": "giveCreature",
+     "species": "eevee",
+     "level": 25
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_eevee"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "EEVEE entrou para\na sua equipe!"
+     ]
+    }
+   ]
+  }
+ ]
+}

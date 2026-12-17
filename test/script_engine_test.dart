@@ -80,6 +80,12 @@ class _Host implements ScriptHost {
   void giveMoney(int amount) => money += amount;
 
   @override
+  int get moneyCount => money;
+
+  @override
+  void takeMoney(int amount) => money -= amount;
+
+  @override
   void healParty() => heals++;
 
   @override

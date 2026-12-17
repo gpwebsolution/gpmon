@@ -53,7 +53,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -2662,6 +2662,10 @@
       {
        "name": "textId",
        "value": "TEXT_VICTORYROAD3F_MAX_REVIVE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:victory_road_3f:26:5"
       }
      ]
     },
@@ -2684,6 +2688,10 @@
       {
        "name": "textId",
        "value": "TEXT_VICTORYROAD3F_TM_EXPLOSION"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:victory_road_3f:7:7"
       }
      ]
     },

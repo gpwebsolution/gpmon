@@ -1,6 +1,6 @@
 # PENDÊNCIAS — o que só o autor pode fornecer / decisões em aberto
 
-Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-16 · Responsável: DeepSeek (opencode)
 
 ## Recursos que só o autor pode fornecer (Fase 3+)
 
@@ -8,8 +8,9 @@ Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
 |---|---|---|---|
 | P-01 | Sprites **frente** Red/Blue nativos (56×56, 4 tons) | `assets_src/pokemon_front/001.png … 151.png` | **Resolvido:** `tools/import_assets.py --pokered` importa os 151 originais de `gfx/pokemon/front/` (fundo externo transparente, base alinhada em 56×56). |
 | P-02 | Sprites **costas** (32×32, 4 tons) | `assets_src/pokemon_back/001.png … 151.png` | **Resolvido:** costas nativas de `gfx/pokemon/back/` (32×32), exibidas em 64×64. |
-| P-03 | Músicas do Red em OGG/MP3 | `assets_src/audio/<nome>.ogg` | **Parcial:** os 151 gritos já são sintetizados de `cries.asm`/`audio/sfx` por `tools/render_cries.py`; faltam músicas e SFX de `audio/music`/`audio/sfx`. |
-| P-04 | Retratos de treinador nativos (56×56) | `assets_src/trainers/` | Usar os retratos RG como referência e redesenhar. |
+| P-03 | Músicas do Red em OGG/MP3 | `assets_src/audio/<nome>.ogg` | **Resolvido:** **46/46** faixas de `audio/music/*.asm` sintetizadas (F50-T2/F50-T4/F50-T5: 24 músicas de mapa exatas, batalhas/título, vitórias, bike, surf, Hall da Fama, encontros, créditos, jigglypuff e `introbattle`), além de 151 gritos (F50-T1) e **94 SFX** (F50-T3/F50-T6) de `cries.asm`/`audio/sfx`/`audio/music`. |
+| P-04 | Retratos de treinador nativos (56×56) | `assets_src/trainers/` | **Resolvido:** `tools/import_assets.py --pokered` importa os 47 retratos de `gfx/trainers/` (ordem de `pic_pointers_money.asm`) para `assets/images/trainers/`. |
+| P-05 | Ícones 16×16 de party/PC | `assets_src/pokemon_icons/` | **Resolvido:** `tools/import_assets.py --pokered` gera os 151 ícones nativos de `gfx/sprites/` + `gfx/icons/` (10 formas do Red, ordem de `menu_icons.asm`) em `assets/images/pokemon/icons/`. |
 
 Regra: o pipeline **precisa** que os arquivos existam no caminho acima, com o
 nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
@@ -19,6 +20,15 @@ nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
 Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
 
 ## Dívida técnica rastreada
+
+- **D-18 — F47 parcial:** HUD do Red, menu `LUTAR/PKMN/MOCHILA/FUGIR`, textos
+  de batalha centralizados e GPDex (ordem nacional, ícones 16×16, ficha sem
+  corte) já refinados com goldens de batalha regenerados em Linux; as telas
+  auxiliares (time/resumo com status, OT/ID e especial; PC na ordem do Red;
+  falas da enfermeira localizadas) também foram alinhadas, e as transições de
+  batalha seguem os 8 estilos do Red. Falta o alinhamento fino das animações de
+  golpe/captura e das demais telas auxiliares ao Red. A F51 refina as animações
+  de golpe/captura.
 
 - **D-01** — `assets/images/items/` e `assets/images/fx/` têm 14 PNGs com alpha
   parcial. Serão refeitos na Fase 3; `tools/check_assets.py` emite aviso.
@@ -36,15 +46,51 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
   `pokeazul-ptbr` quando o gerador roda com `--ptbr` (393 NPCs com fala).
 - **D-14 — resolvido em parte:** lojas (14) e enfermeiras (13) já têm papel e
   os 12 encontros estáticos (`staticSpecies`) já iniciam batalha. Os scripts de
-  efeito ganharam fonte real (25 rotinas em `assets/scripts/gen1/` com
-  `script_bindings.json`), incluindo escolhas SIM/NÃO e placas; faltam trocas,
-  coins e chamadas customizadas. **P2-T2c:** o app já sobe na Gen 1
-  (`main.dart`), começa em `reds_house_2f` e o Oak entrega o inicial; falta
-  aposentar a v1 (testes e dados legados) e regenerar a arte de itens.
+  efeito ganharam fonte real (**36** rotinas em `assets/scripts/gen1/` com
+  `script_bindings.json`), incluindo escolhas SIM/NÃO, placas e eventos de
+  campanha (Pacote do Carvalho → Pokédex, com a loja de Viridian bloqueada até
+  a entrega; Vale-Bicicleta → Bicycle; Snorlax/Poké Flute no runtime; Eevee da
+  Mansão; fósseis do Monte Lua; revival em Cinnabar, Dojô de Luta, Lapras da
+  Silph Co e vendedor de Magikarp); itens de chão Gen 1 agora têm flag
+  `floor_item:<mapa>:<x>:<y>` e não repetem a coleta. A **Zona do Safari**
+  está completa (portão, menu de batalha, isca/pedra, captura, passos e game
+  over) e as chaves **Card Key**, **Secret Key** e **Lift Key** também foram
+  ligadas ao mundo; Silph Scope/fantasma e insígnias já estavam implementados.
+  As **9 trocas dentro do jogo** (Terry, Marcel, Sailor, Dux, Marc, Lola,
+  Doris, Crinkles e Spot) estão em `assets/data/gen1/trades.json` e ligadas aos
+  NPCs com SIM/NÃO, nível preservado, apelido e flag única. Os **prêmios do
+  Cassino** também estão modelados em `prizes.json` + `openPrizeVendor` (3
+  bancas, COIN CASE, níveis do Red), e os **guardas de Saffron** liberam os
+  quatro portões após receberem uma bebida; as máquinas do Terraço de Celadon
+  vendem as bebidas e a menina troca cada uma por TM13/TM48/TM49. Os **ajudantes do Prof. Carvalho** entregam HM05 com 10 espécies, LOCALIZADOR
+  com 30 e PARTILHA EXP. com 50, em `test/oaks_aide_test.dart`. Faltam demais
+  eventos de história e chamadas customizadas.
+  **P2-T2c:** o app já sobe na Gen 1 (`main.dart`),
+  começa em `reds_house_2f` e o Oak entrega o inicial; falta aposentar a v1
+  (testes e dados legados) e regenerar a arte de itens.
 - **D-15** — Scripts com trocas de itens/Pokémon, coins, `CheckEitherEventSet`,
   `GivePokemon` dinâmico, leitura de coordenadas ou chamadas customizadas são
   descartados de propósito (o tradutor é conservador) até serem modelados no
-  runtime.
+  runtime. As trocas de NPC do Red já são modeladas fora do tradutor em
+  `trades.json` + `GameController._interactTrade`, e os prêmios do Cassino em
+  `prizes.json` + `GameController.openPrizeVendor`.
+- **D-17 — F45 concluída; legado v1 pendente:** Cut/Surf/Strength/Flash/Fly
+  exigem a insígnia correspondente do Red (Fly=Thunder, etc.) além do golpe
+  conhecido; Fly só funciona em mapa externo e leva às cidades já visitadas
+  (flags `visited:<mapa>`, menu VOAR na pausa, `flyWarps` de
+  `special_warps.asm`, `sfx_fly`). O conteúdo v1 (com bagas e itens de Gen 2/3)
+  continua versionado só para os testes legados até a aposentadoria da v1; o
+  boot já usa `assets/data/gen1/`.
+- **D-19 — F51 concluída:** os 165 golpes têm animação fiel compilada de
+  `data/moves/animations.asm` + tilesets `move_anim_0/1`, SFX desde o frame 0,
+  **efeitos especiais de mon** (slide/hide/show/blink, investida, squish,
+  minimizar, quicar, transformar, substituir, tremor de HUD) com alvo correto
+  (atacante `hWhoseTurn` x defensor `CallWithTurnFlipped`), **partículas de
+  tela** (gotas, pétalas, folhas, bolas espirais/ascendentes), **captura** com
+  as animações auxiliares do Red e **distorção por scanline** de
+  `SE_WAVY_SCREEN` (Psychic/Psywave/Night Shade) com a tabela
+  `WavyScreenLineOffsets` em 255 quadros. Contratos em
+  `test/gen1_move_anims_test.dart` e `test/gen1_battle_anims_test.dart`.
 - **D-12 — resolvido:** os 20 efeitos de golpe que dependiam de estado de
   batalha estão ligados ao `Battle`: Charge (dois turnos), Disable, Fly (fora
   de alcance), Focus Energy, Haze, Leech Seed, Light Screen, Mist, Rage,

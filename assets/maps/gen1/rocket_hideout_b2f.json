@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_dungeon1"
   },
   {
    "name": "battleBg",
@@ -269,7 +269,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -3906,6 +3906,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROCKETHIDEOUTB2F_MOON_STONE"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:rocket_hideout_b2f:1:11"
       }
      ]
     },
@@ -3928,6 +3932,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROCKETHIDEOUTB2F_NUGGET"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:rocket_hideout_b2f:16:8"
       }
      ]
     },
@@ -3950,6 +3958,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROCKETHIDEOUTB2F_TM_HORN_DRILL"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:rocket_hideout_b2f:6:12"
       }
      ]
     },
@@ -3972,6 +3984,10 @@
       {
        "name": "textId",
        "value": "TEXT_ROCKETHIDEOUTB2F_SUPER_POTION"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:rocket_hideout_b2f:3:21"
       }
      ]
     }

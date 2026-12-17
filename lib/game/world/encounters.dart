@@ -42,5 +42,6 @@ String? encounterTableIdFor(MapDef map, EncounterMethod method) =>
       EncounterMethod.grass => map.encounterId,
       EncounterMethod.cave => map.caveEncounterId ?? map.encounterId,
       EncounterMethod.surf => map.surfEncounterId ?? map.encounterId,
-      EncounterMethod.fishing => map.fishingEncounterId ?? map.encounterId,
+      EncounterMethod.fishing =>
+        map.fishingEncounterId ?? map.surfEncounterId ?? map.encounterId,
     };

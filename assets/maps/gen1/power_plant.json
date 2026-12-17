@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_world"
+   "value": "bgm_dungeon1"
   },
   {
    "name": "battleBg",
@@ -70,7 +70,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],
@@ -6439,6 +6439,10 @@
       {
        "name": "textId",
        "value": "TEXT_POWERPLANT_CARBOS"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:power_plant:7:25"
       }
      ]
     },
@@ -6461,6 +6465,10 @@
       {
        "name": "textId",
        "value": "TEXT_POWERPLANT_HP_UP"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:power_plant:28:3"
       }
      ]
     },
@@ -6483,6 +6491,10 @@
       {
        "name": "textId",
        "value": "TEXT_POWERPLANT_RARE_CANDY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:power_plant:34:3"
       }
      ]
     },
@@ -6505,6 +6517,10 @@
       {
        "name": "textId",
        "value": "TEXT_POWERPLANT_TM_THUNDER"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:power_plant:26:32"
       }
      ]
     },
@@ -6527,6 +6543,10 @@
       {
        "name": "textId",
        "value": "TEXT_POWERPLANT_TM_REFLECT"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:power_plant:20:32"
       }
      ]
     }

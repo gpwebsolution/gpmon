@@ -5,18 +5,24 @@ library;
 
 import 'dart:async';
 import 'dart:math';
+import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show ValueListenable, ValueNotifier;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import '../game/audio.dart';
 import '../game/battle.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
+import '../game/encounter_transition.dart';
 import '../game/haptics.dart';
 import '../game/input.dart';
 import 'fx/atlas.dart';
 import 'fx/creature_sprite.dart';
 import 'fx/frame_clock.dart';
 import 'fx/fx_layer.dart';
+import 'fx/gen1_battle_anim.dart';
+import 'fx/gen1_particles.dart';
+import 'fx/gen1_wavy_screen.dart';
 import 'fx/hud.dart';
 import 'fx/move_anims.dart';
 import 'fx/move_fx.dart';
@@ -81,6 +87,16 @@ class _BattleOverlayState extends State<BattleOverlay> {
   bool _enemyHidden = false, _playerHidden = false;
   double _enemySink = 0, _playerSink = 0;
 
+  // Efeitos especiais de mon fiéis (F51): deslocamento, escala, squish,
+  // visibilidade e tremor do HUD inimigo. Persistem entre quadros da animação
+  // e são zerados ao fim do golpe.
+  double _enemyFxDx = 0, _enemyFxDy = 0;
+  double _playerFxDx = 0, _playerFxDy = 0;
+  double _enemyFxScale = 1, _playerFxScale = 1;
+  double _enemySquishX = 1, _playerSquishX = 1;
+  bool _enemyFxHidden = false, _playerFxHidden = false;
+  double _enemyHudDx = 0;
+
   // Setas de atributo (StatFxPainter).
   bool _statActive = false, _statUp = true;
   double _statT = 0;
@@ -113,7 +129,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
 
   // Transição de entrada (1 = tela preta, 0 = cena visível).
   double _transition = 1;
-  BattleWipeStyle _wipeStyle = BattleWipeStyle.wild;
+  BattleWipeStyle _wipeStyle = BattleWipeStyle.doubleCircle;
 
   /// Seta piscante isolada: muda sem reconstruir o overlay inteiro.
   final ValueNotifier<bool> _arrowOn = ValueNotifier<bool>(true);
@@ -122,6 +138,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   // Treinador adversário (entra antes de enviar a criatura).
   bool _trainerVisible = false;
   String _trainerSprite = '';
+  String _trainerPortrait = '';
   double _trainerDx = 0, _trainerDy = 0, _trainerOpacity = 1;
   double _trainerReveal = 0;
 
@@ -144,6 +161,19 @@ class _BattleOverlayState extends State<BattleOverlay> {
   double _moveT = 0;
   Offset _moveFrom = Offset.zero;
   Offset _moveTo = Offset.zero;
+
+  // Animação fiel do Red (tilesets de move_anim_0/1), quando disponível.
+  Gen1AnimFrame? _gen1Frame;
+
+  // Partículas de tela fiéis (gotas/pétalas/folhas/bolas).
+  Gen1ParticleKind? _particleKind;
+  bool _particlePlayer = true;
+  double _particleT = 0;
+
+  // Distorção por scanline (`SE_WAVY_SCREEN`) sobre a captura da arena.
+  final GlobalKey _captureKey = GlobalKey();
+  ui.Image? _wavyImage;
+  int _wavyFrame = 0;
 
   @override
   void initState() {
@@ -173,6 +203,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
     _animFrame.dispose();
     _text.dispose();
     _fx.dispose();
+    _wavyImage?.dispose();
     unawaited(AudioService.instance.stopAmbient());
     super.dispose();
   }
@@ -188,10 +219,12 @@ class _BattleOverlayState extends State<BattleOverlay> {
         _phase == _Phase.bagTarget;
     final weather = battleWeatherKind(b.battleWeather);
     final dayPhase = battleDayPhaseKind(b.battleDayPhase);
+    final padding = MediaQuery.paddingOf(context);
     return BattleViewport(
       background: b.battleBg,
       weather: weather,
       dayPhase: dayPhase,
+      captureKey: _captureKey,
       builder: (context, layout) {
         _layout = layout;
         final bottom = Positioned(
@@ -230,21 +263,23 @@ class _BattleOverlayState extends State<BattleOverlay> {
                       fit: StackFit.expand,
                       children: [
                         _platform(layout, enemy: true),
-                        _platform(layout, enemy: false),
+                        if (!b.isSafari) _platform(layout, enemy: false),
                         // inimigo
                         Positioned(
                             key: const Key('battle-enemy-info'),
-                            left: layout.enemyInfoRect.left,
+                            left: layout.enemyInfoRect.left + _enemyHudDx,
                             top: layout.enemyInfoRect.top,
                             width: layout.enemyInfoRect.width,
                             child: _infoBox(_pe, player: false)),
                         Positioned(
                           left: layout.enemyCenter.dx -
                               BattleLayout.enemySpriteSize / 2 +
-                              _enemyDx,
+                              _enemyDx +
+                              _enemyFxDx,
                           top: layout.enemyCenter.dy -
                               BattleLayout.enemySpriteSize / 2 +
-                              _enemyDy,
+                              _enemyDy +
+                              _enemyFxDy,
                           width: BattleLayout.enemySpriteSize,
                           height: BattleLayout.enemySpriteSize,
                           child: _creatureSprite(_pe, enemy: true),
@@ -254,20 +289,29 @@ class _BattleOverlayState extends State<BattleOverlay> {
                             child: TrainerVsBar(
                               name: b.trainerName,
                               sprite: _trainerSprite,
+                              portrait: _trainerPortrait,
+                              trainerClass: b.trainerClass,
                               reveal: _trainerReveal,
                               dx: _trainerDx,
                               dy: _trainerDy,
                               spriteOpacity: _trainerOpacity,
                             ),
                           ),
-                        // jogador
-                        Positioned(
-                          left: layout.playerCenter.dx - 32 + _playerDx,
-                          top: layout.playerCenter.dy - 32 + _playerDy,
-                          width: 64,
-                          height: 64,
-                          child: _creatureSprite(_pp, enemy: false),
-                        ),
+                        // jogador (no Safari não há criatura enviada)
+                        if (!b.isSafari)
+                          Positioned(
+                            left: layout.playerCenter.dx -
+                                32 +
+                                _playerDx +
+                                _playerFxDx,
+                            top: layout.playerCenter.dy -
+                                32 +
+                                _playerDy +
+                                _playerFxDy,
+                            width: 64,
+                            height: 64,
+                            child: _creatureSprite(_pp, enemy: false),
+                          ),
                         if (_evolving)
                           Positioned(
                             left: layout.playerCenter.dx - 32,
@@ -292,12 +336,13 @@ class _BattleOverlayState extends State<BattleOverlay> {
                               height: 56,
                             ),
                           ),
-                        Positioned(
-                            key: const Key('battle-player-info'),
-                            left: layout.playerInfoRect.left,
-                            top: layout.playerInfoRect.top,
-                            width: layout.playerInfoRect.width,
-                            child: _infoBox(_pp, player: true)),
+                        if (!b.isSafari)
+                          Positioned(
+                              key: const Key('battle-player-info'),
+                              left: layout.playerInfoRect.left,
+                              top: layout.playerInfoRect.top,
+                              width: layout.playerInfoRect.width,
+                              child: _infoBox(_pp, player: true)),
                         // efeitos
                         if (_fxActive)
                           Positioned(
@@ -383,6 +428,35 @@ class _BattleOverlayState extends State<BattleOverlay> {
                               ),
                             ),
                           ),
+                        // animação fiel do Red (tilesets de move_anim_0/1)
+                        if (_gen1Frame != null)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: Gen1AnimPainter(
+                                  frame: _gen1Frame!,
+                                  width: layout.width,
+                                  arenaHeight: layout.arenaHeight,
+                                ),
+                              ),
+                            ),
+                          ),
+                        // partículas de tela fiéis do Red
+                        if (_particleKind != null)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: Gen1ParticlePainter(
+                                  kind: _particleKind!,
+                                  t: _particleT,
+                                  playerAttacking: _particlePlayer,
+                                  width: layout.width,
+                                  arenaHeight: layout.arenaHeight,
+                                  image: Gen1BattleAnims.tilesetImage(0),
+                                ),
+                              ),
+                            ),
+                          ),
                         // esfera
                         if (_ballVisible)
                           Positioned(
@@ -414,6 +488,25 @@ class _BattleOverlayState extends State<BattleOverlay> {
                   ),
                 ),
               ),
+              if (_wavyImage != null)
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  width: layout.width,
+                  height: layout.arenaHeight,
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: Gen1WavyScreenPainter(
+                        image: _wavyImage!,
+                        frame: _wavyFrame,
+                        width: layout.width,
+                        arenaHeight: layout.arenaHeight,
+                        scale: layout.scale,
+                        padding: padding,
+                      ),
+                    ),
+                  ),
+                ),
               bottom,
               if (team != null) team,
               if (_transition > 0)

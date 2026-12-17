@@ -41,6 +41,8 @@ class Gen1DataLoader {
     final textPtJson = await _readMap('$_base/text_pt.json');
     final itemsPtJson = await _readMap('$_base/items_pt.json');
     final startersJson = await _readMap('$_base/starters.json');
+    final tradesJson = await _readMap('$_base/trades.json');
+    final prizesJson = await _readMap('$_base/prizes.json');
     final stringsJson = await _readMap('$_shared/strings_pt.json');
     final stringsEnJson = await _readMap('$_shared/strings_en.json');
 
@@ -80,11 +82,150 @@ class Gen1DataLoader {
       encounters: gen1.encounters,
       shops: gen1.shops,
       tms: gen1.tms,
+      trades: _buildTrades(tradesJson, gen1.species),
+      prizes: _buildPrizes(prizesJson, gen1.species, gen1.items),
       strings: _parseStrings(stringsJson['strings']),
       stringsEn: _parseStrings(stringsEnJson['strings']),
       starters: starters,
       struggle: struggle,
     );
+  }
+
+  /// Lê `trades.json` (tabela `data/events/trades.asm`) validando espécies,
+  /// conjuntos de diálogo e unicidade dos `textId`.
+  static Map<String, TradeDef> _buildTrades(
+    Map<String, dynamic> doc,
+    Map<String, Species> species,
+  ) {
+    final raw = doc['trades'];
+    if (raw is! List) {
+      throw DataException('trades.json: "trades" deve ser uma lista');
+    }
+    const dialogSets = {'casual', 'happy', 'evolution'};
+    final out = <String, TradeDef>{};
+    final textIds = <String>{};
+    for (final entry in raw) {
+      if (entry is! Map) {
+        throw DataException('trades.json: troca deve ser um objeto');
+      }
+      final id = entry['id']?.toString() ?? '';
+      final give = entry['giveSpecies']?.toString() ?? '';
+      final receive = entry['receiveSpecies']?.toString() ?? '';
+      final nickname = entry['nickname']?.toString() ?? '';
+      final dialogSet = entry['dialogSet']?.toString() ?? '';
+      final textIdRaw = entry['textId'];
+      final textId =
+          textIdRaw is String && textIdRaw.isNotEmpty ? textIdRaw : null;
+      if (id.isEmpty) throw DataException('trades.json: troca sem id');
+      if (out.containsKey(id)) {
+        throw DataException('trades.json: troca duplicada "$id"');
+      }
+      if (!species.containsKey(give)) {
+        throw DataException(
+            'trades.json: "$id" dá espécie "$give" inexistente');
+      }
+      if (!species.containsKey(receive)) {
+        throw DataException(
+            'trades.json: "$id" recebe espécie "$receive" inexistente');
+      }
+      if (nickname.isEmpty) {
+        throw DataException('trades.json: "$id" sem apelido');
+      }
+      if (!dialogSets.contains(dialogSet)) {
+        throw DataException(
+            'trades.json: "$id" tem dialogSet "$dialogSet" inválido');
+      }
+      if (textId != null && !textIds.add(textId)) {
+        throw DataException('trades.json: textId duplicado "$textId"');
+      }
+      out[id] = TradeDef(
+        id: id,
+        giveSpecies: give,
+        receiveSpecies: receive,
+        nickname: nickname,
+        dialogSet: dialogSet,
+        textId: textId,
+      );
+    }
+    return out;
+  }
+
+  /// Lê `prizes.json` (bancas de moedas do Cassino do Red).
+  static Map<String, PrizeVendorDef> _buildPrizes(
+    Map<String, dynamic> doc,
+    Map<String, Species> species,
+    Map<String, Item> items,
+  ) {
+    final raw = doc['vendors'];
+    if (raw is! List) {
+      throw DataException('prizes.json: "vendors" deve ser uma lista');
+    }
+    final out = <String, PrizeVendorDef>{};
+    final textIds = <String>{};
+    for (final entry in raw) {
+      if (entry is! Map) {
+        throw DataException('prizes.json: banca deve ser um objeto');
+      }
+      final id = entry['id']?.toString() ?? '';
+      final kind = entry['kind']?.toString() ?? '';
+      final textId = entry['textId']?.toString() ?? '';
+      final prizesRaw = entry['prizes'];
+      if (id.isEmpty) throw DataException('prizes.json: banca sem id');
+      if (out.containsKey(id)) {
+        throw DataException('prizes.json: banca duplicada "$id"');
+      }
+      if (kind != 'mon' && kind != 'tm') {
+        throw DataException('prizes.json: "$id" tem kind "$kind" inválido');
+      }
+      if (textId.isEmpty || !textIds.add(textId)) {
+        throw DataException('prizes.json: textId inválido/duplicado em "$id"');
+      }
+      if (prizesRaw is! List || prizesRaw.isEmpty) {
+        throw DataException('prizes.json: "$id" sem prêmios');
+      }
+      final prizes = <PrizeDef>[];
+      for (final rawPrize in prizesRaw) {
+        if (rawPrize is! Map) {
+          throw DataException('prizes.json: prêmio inválido em "$id"');
+        }
+        final prizeKind = rawPrize['kind']?.toString() ?? '';
+        final price = (rawPrize['price'] as num?)?.toInt() ?? 0;
+        if (prizeKind != 'mon' && prizeKind != 'tm') {
+          throw DataException(
+              'prizes.json: prêmio "$id" com kind "$prizeKind" inválido');
+        }
+        if (price <= 0) {
+          throw DataException('prizes.json: prêmio "$id" com preço inválido');
+        }
+        if (prizeKind == 'mon') {
+          final sp = rawPrize['species']?.toString() ?? '';
+          final level = (rawPrize['level'] as num?)?.toInt() ?? 0;
+          if (!species.containsKey(sp)) {
+            throw DataException(
+                'prizes.json: "$id" oferece espécie "$sp" inexistente');
+          }
+          if (level < 1 || level > 100) {
+            throw DataException('prizes.json: "$id" com nível $level inválido');
+          }
+          prizes.add(
+              PrizeDef(kind: 'mon', species: sp, level: level, price: price));
+        } else {
+          final item = rawPrize['item']?.toString() ?? '';
+          if (!items.containsKey(item)) {
+            throw DataException(
+                'prizes.json: "$id" oferece item "$item" inexistente');
+          }
+          prizes.add(PrizeDef(kind: 'tm', item: item, price: price));
+        }
+      }
+      out[id] = PrizeVendorDef(
+        id: id,
+        kind: kind,
+        textId: textId,
+        prizes: prizes,
+      );
+    }
+    return out;
   }
 
   /// Converte as instâncias de mapa em [TrainerDef] com a chave usada pelo
@@ -131,6 +272,7 @@ class Gen1DataLoader {
         name: trainerClass.name,
         trainerClass: trainerClass.id,
         sprite: instance.sprite.toLowerCase(),
+        portrait: trainerClass.portraitAsset,
         sight: event?.sight ?? instance.sight ?? 0,
         moneyBonus: trainerClass.baseMoney,
         lines: before,

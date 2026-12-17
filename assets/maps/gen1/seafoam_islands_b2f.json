@@ -29,7 +29,7 @@
   },
   {
    "name": "bgm",
-   "value": "bgm_cave"
+   "value": "bgm_forest"
   },
   {
    "name": "battleBg",
@@ -64,7 +64,7 @@
    "imageheight": 224,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 868,
+   "tilecount": 869,
    "columns": 64
   }
  ],

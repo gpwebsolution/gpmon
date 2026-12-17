@@ -160,6 +160,26 @@ void main() {
     expect(c.state.team.first.speciesId, Data.starters.first);
   });
 
+  test('Oak entrega a Pokédex ao receber o Parcel do Carvalho', () {
+    final c = GameController();
+    addTearDown(c.dispose);
+    c.state
+      ..mapId = 'oaks_lab'
+      ..flags.addAll(['starter', 'starter:${Data.starters.first}'])
+      ..addItem('oaks_parcel', 1);
+    final oak = Maps.get('oaks_lab')
+        .npcs
+        .firstWhere((n) => n.properties['originalSprite'] == 'SPRITE_OAK');
+
+    c.interactNpc(oak);
+
+    expect(c.state.itemCount('oaks_parcel'), 0);
+    expect(c.state.itemCount('pokedex'), 1);
+    expect(c.state.flags, contains('event_got_pokedex'));
+    expect(c.dialog, isNotNull);
+    expect(c.dialog!.pages.first, contains('PACOTE'));
+  });
+
   testWidgets('o mundo Gen 1 carrega e desenha o quarto do Red',
       (tester) async {
     final ctrl = GameController()..newGame();
@@ -229,6 +249,7 @@ void main() {
       ..dir = Dir.right.index
       ..flags.add('intro');
     ctrl.state.team = [mon];
+    ctrl.state.setBadge(1);
     final game = await _bootAndPaint(tester, ctrl);
     game.overlays.addEntry('dialog', (_, __) => const SizedBox.shrink());
     final map = Maps.get('viridian_city');
@@ -531,6 +552,36 @@ void main() {
     expect(map.isSolid(gate.x, gate.y), isFalse);
   });
 
+  testWidgets('porta do Silph Co. abre com a CARD KEY', (tester) async {
+    final map = Maps.get('silph_co_2f');
+    final door = map.cardKeyDoors.first;
+    final ctrl = GameController()..newGame();
+    addTearDown(ctrl.dispose);
+    ctrl.state
+      ..mapId = 'silph_co_2f'
+      ..x = 4
+      ..y = 6
+      ..dir = Dir.up.index
+      ..flags.add('intro');
+    final game = await _bootAndPaint(tester, ctrl);
+    game.overlays.addEntry('dialog', (_, __) => const SizedBox.shrink());
+    expect(map.isSolid(door.x, door.y), isTrue);
+
+    game.interact();
+    expect(ctrl.dialog!.pages.single, contains('CARTÃO-CHAVE'));
+    expect(ctrl.state.flags, isNot(contains(door.flag)));
+    expect(map.isSolid(door.x, door.y), isTrue);
+    ctrl.closeDialog(0);
+
+    ctrl.state.addItem('card_key', 1);
+    game.interact();
+    expect(ctrl.dialog!.pages.first, 'Bingo!');
+    expect(ctrl.dialog!.pages.last, contains('CARTÃO-CHAVE'));
+    expect(ctrl.state.flags, contains(door.flag));
+    expect(map.isSolid(door.x, door.y), isFalse);
+    expect(map.ground[door.y * map.width + door.x], door.openGround[0]);
+  });
+
   testWidgets('eventos de texto restantes funcionam', (tester) async {
     final ctrl = GameController()..newGame();
     addTearDown(ctrl.dispose);
@@ -597,6 +648,94 @@ void main() {
     expect(ctrl.state.mapId, 'viridian_gym');
     expect(ctrl.state.x, 19);
     expect(ctrl.state.y, 2);
+  });
+
+  testWidgets('máquina de bebidas do terraço abre pelo mundo', (tester) async {
+    final ctrl = GameController()..newGame();
+    addTearDown(ctrl.dispose);
+    ctrl.state
+      ..mapId = 'celadon_mart_roof'
+      ..x = 10
+      ..y = 2
+      ..dir = Dir.up.index
+      ..money = 1000
+      ..flags.add('intro');
+    final game = await _bootAndPaint(tester, ctrl);
+    game.overlays.addEntry('dialog', (_, __) => const SizedBox.shrink());
+
+    game.interact();
+    expect(ctrl.dialog!.choices, contains('FRESH WATER  ¥200'));
+    ctrl.closeDialog(0);
+    ctrl.closeDialog(0);
+
+    expect(ctrl.state.money, 800);
+    expect(ctrl.state.itemCount('fresh_water'), 1);
+  });
+
+  testWidgets('ajudante do Carvalho na Rota 2 entrega HM05 pelo mundo',
+      (tester) async {
+    final ctrl = GameController()..newGame();
+    addTearDown(ctrl.dispose);
+    ctrl.state
+      ..mapId = 'route_2_gate'
+      ..x = 2
+      ..y = 4
+      ..dir = Dir.left.index
+      ..flags.add('intro');
+    for (final id in Data.species.keys.take(10)) {
+      ctrl.state.registerOwned(id);
+    }
+    final game = await _bootAndPaint(tester, ctrl);
+    game.overlays.addEntry('dialog', (_, __) => const SizedBox.shrink());
+
+    game.interact();
+    expect(ctrl.dialog!.choices, ['SIM', 'NÃO']);
+    ctrl.closeDialog(0);
+
+    expect(ctrl.state.itemCount('hm05'), 1);
+    expect(ctrl.state.flags, contains('event_got_hm05'));
+  });
+
+  testWidgets('guarda de Saffron bloqueia a passagem até receber bebida',
+      (tester) async {
+    final ctrl = GameController()..newGame();
+    addTearDown(ctrl.dispose);
+    ctrl.state
+      ..mapId = 'route_5_gate'
+      ..x = 3
+      ..y = 2
+      ..dir = Dir.down.index
+      ..flags.add('intro');
+    final game = await _bootAndPaint(tester, ctrl);
+    game.overlays.addEntry('dialog', (_, __) => const SizedBox.shrink());
+
+    Future<void> stepDown() async {
+      ctrl.input.down(Btn.down);
+      game.update(0.016);
+      ctrl.input.up(Btn.down);
+      for (var i = 0; i < 40; i++) {
+        game.update(0.016);
+      }
+      game.syncState();
+    }
+
+    await stepDown();
+    expect(ctrl.state.x, 3);
+    expect(ctrl.state.y, 2);
+    expect(ctrl.saffronGuardDrinkGiven, isFalse);
+    expect(ctrl.dialog!.pages.join('\n'), contains('bloqueada'));
+    ctrl.closeDialog(0);
+
+    ctrl.state.addItem('fresh_water', 1);
+    await stepDown();
+    expect(ctrl.state.x, 3);
+    expect(ctrl.state.y, 3);
+    expect(ctrl.state.itemCount('fresh_water'), 0);
+    expect(ctrl.saffronGuardDrinkGiven, isTrue);
+    ctrl.closeDialog(0);
+
+    await stepDown();
+    expect(ctrl.state.y, 4);
   });
 
   testWidgets('mapas com encontros estáticos desenham sem quebrar',

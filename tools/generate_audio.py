@@ -4,8 +4,8 @@
 Chiptune monofônico por trilhas mixadas: melodia (square), harmonia/baixo
 (triangle) e percussão (ruído). Tudo original, sem samples de terceiros.
 A síntese é feita em PCM WAV temporário e convertida para OGG/Vorbis com
-ffmpeg (BGM/ambiência em 16 kHz). Com os 151 gritos fiéis do Gen 1
-(`--pokered`), o pacote fica em ~2,4 MB.
+ffmpeg (BGM/ambiência em 16 kHz). Com os 151 gritos, as trilhas e os SFX
+fiéis do Gen 1 (`--pokered`), o pacote fica em ~11,7 MB com o áudio do Red.
 
 Uso: python3 tools/generate_audio.py [--pokered CAMINHO]
 Saída: assets/audio/*.ogg
@@ -836,7 +836,12 @@ def ambient_gym():
 
 
 # ------------------------------------------------------------------ efeitos
+SKIP_SFX: set[str] = set()
+
+
 def sfx(name, buf):
+    if name[:-4] in SKIP_SFX:
+        return
     save(name, buf, fade=0.002)
 
 
@@ -1255,6 +1260,11 @@ BGM_IDS = [
     'bgm_title', 'bgm_world', 'bgm_city', 'bgm_forest', 'bgm_cave',
     'bgm_league', 'bgm_legendary', 'bgm_center',
     'bgm_battle_wild', 'bgm_battle_trainer', 'bgm_battle_leader',
+    'bgm_pallettown', 'bgm_cities2', 'bgm_celadon', 'bgm_cinnabar',
+    'bgm_cinnabarmansion', 'bgm_dungeon1', 'bgm_gamecorner', 'bgm_gym',
+    'bgm_lavender', 'bgm_oakslab', 'bgm_pokemontower', 'bgm_routes2',
+    'bgm_routes3', 'bgm_routes4', 'bgm_safarizone', 'bgm_silphco',
+    'bgm_ssanne', 'bgm_vermilion',
     'bgm_victory', 'bgm_victory_wild', 'bgm_victory_trainer',
     'bgm_victory_leader',
     'amb_battle_grass', 'amb_battle_water', 'amb_battle_cave', 'amb_battle_gym',
@@ -1265,6 +1275,11 @@ INTRO_BGM_IDS = {
     'bgm_title', 'bgm_world', 'bgm_city', 'bgm_forest', 'bgm_cave',
     'bgm_league', 'bgm_legendary', 'bgm_center',
     'bgm_battle_wild', 'bgm_battle_trainer', 'bgm_battle_leader',
+    'bgm_pallettown', 'bgm_cities2', 'bgm_celadon', 'bgm_cinnabar',
+    'bgm_cinnabarmansion', 'bgm_dungeon1', 'bgm_gamecorner', 'bgm_gym',
+    'bgm_lavender', 'bgm_oakslab', 'bgm_pokemontower', 'bgm_routes2',
+    'bgm_routes3', 'bgm_routes4', 'bgm_safarizone', 'bgm_silphco',
+    'bgm_ssanne', 'bgm_vermilion',
 }
 
 JINGLE_IDS = [
@@ -1380,13 +1395,26 @@ def main(argv=None):
     if pokered and not os.path.isdir(os.path.join(pokered, 'audio', 'sfx')):
         raise SystemExit(f'pokered invalido: {pokered}')
 
-    # Todo o diretório é gerado: limpa restos de execuções antigas, exceto os
-    # gritos Gen 1 preservados quando nao ha pokered para regera-los.
-    preserved = {} if pokered else _preserved_gen1_entries()
-    keep = {entry.get('asset') for entry in preserved.values()}
+    # Todo o diretório é gerado: limpa restos de execuções antigas, exceto o
+    # áudio Gen 1 preservado quando nao ha pokered para regera-lo.
+    preserved = _preserved_gen1_entries() if not pokered else {}
+    keep = set()
+    for entry in preserved.values():
+        keep.add(entry.get('asset'))
+        if entry.get('intro'):
+            keep.add(entry['intro'])
     for stale in os.listdir(OUT):
         if stale.endswith(('.wav', '.ogg')) and stale not in keep:
             os.remove(os.path.join(OUT, stale))
+    from render_music import ALL_TARGETS, JINGLE_TARGETS
+    from render_sfx import JINGLE_SFX_TARGETS, SFX_TARGETS
+    faithful = set(ALL_TARGETS)
+    faithful_jingles = set(JINGLE_TARGETS) | set(JINGLE_SFX_TARGETS)
+    skip_sfx = set(SFX_TARGETS)
+    if not pokered:
+        skip_sfx &= set(preserved)
+    SKIP_SFX.clear()
+    SKIP_SFX.update(skip_sfx)
     for name, fn in [
         ('bgm_title.wav', title),
         ('bgm_world.wav', world),
@@ -1408,9 +1436,11 @@ def main(argv=None):
         ('amb_battle_cave.wav', ambient_cave),
         ('amb_battle_gym.wav', ambient_gym),
     ]:
+        base = name[:-4]
+        if base in faithful and (pokered or base in preserved):
+            continue
         buf = fn()
         normalize(buf)
-        base = name[:-4]
         if base in INTRO_BGM_IDS:
             save_bgm_split(base, buf)
         else:
@@ -1426,6 +1456,9 @@ def main(argv=None):
         ('jingle_badge.wav', jingle_badge),
         ('jingle_key.wav', jingle_key),
     ]:
+        base = name[:-4]
+        if base in faithful_jingles and (pokered or base in preserved):
+            continue
         buf = fn()
         normalize(buf, 0.85)
         save(name, buf, fade=0.01)
@@ -1442,7 +1475,11 @@ def main(argv=None):
         _merge_manifest(preserved)
     if pokered:
         from render_cries import render_gen1_cries
+        from render_music import render_targets as render_music_targets
+        from render_sfx import render_sfx_targets
         render_gen1_cries(pokered, OUT, MANIFEST)
+        render_music_targets(pokered, OUT, MANIFEST)
+        render_sfx_targets(pokered, OUT, MANIFEST)
     print('Áudio gerado em', os.path.abspath(OUT))
 
 
