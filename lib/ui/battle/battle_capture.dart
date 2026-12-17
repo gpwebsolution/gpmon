@@ -74,7 +74,6 @@ extension _BattleCapture on _BattleOverlayState {
         _gen1Frame = null;
         _resetMonFx();
       });
-      AudioService.instance.sfx('sfx_ball_throw');
       await _playAux(_tossAux);
       return;
     }
@@ -116,6 +115,9 @@ extension _BattleCapture on _BattleOverlayState {
       _setState(() => _pe.visible = true);
       AudioService.instance.sfx('sfx_ball_open');
       await _playAux('POOF_ANIM');
+      // Zero balanços (wPokeBallAnimData = $20): o Red toca só TOSS + POOF;
+      // o mon nunca é escondido e não há sequência de quebra.
+      if (e.value <= 0) return;
       await _playAux('HIDEPIC_ANIM');
       for (var i = 0; i < e.value; i++) {
         await _wait(FxTimings.ballPause);
@@ -159,7 +161,6 @@ extension _BattleCapture on _BattleOverlayState {
         _ballVisible = false;
         _gen1Frame = null;
       });
-      AudioService.instance.sfx('sfx_ball_break');
       await _playAux('BLOCKBALL_ANIM');
       if (!mounted) return;
       _setState(() => _gen1Frame = null);
@@ -204,12 +205,15 @@ extension _BattleCapture on _BattleOverlayState {
         _ballOpen = false;
         _gen1Frame = null;
       });
-      await _playAux('POOF_ANIM');
-      await _playAux('SHOWPIC_ANIM');
+      if (_enemyFxHidden) {
+        await _playAux('POOF_ANIM');
+        await _playAux('SHOWPIC_ANIM');
+      }
       if (!mounted) return;
       _setState(() {
         _gen1Frame = null;
         _pe.visible = true;
+        _enemyFxHidden = false;
         _enemyDx = 0;
         _enemyOpacity = 1;
       });
@@ -241,14 +245,15 @@ extension _BattleCapture on _BattleOverlayState {
         decorative: true);
     if (!mounted) return;
     _setState(() => _ballScale = 1);
+    final center = _faithfulCapture ? _captureBallPos : Offset(_ballX, _ballY);
     await _burst(
-      Offset(_ballX, _ballY),
+      center,
       const Color(0xFFFFD838),
       count: 12,
       frames: 31,
     );
     await _burst(
-      Offset(_ballX, _ballY),
+      center,
       Colors.white,
       count: 8,
       frames: 20,

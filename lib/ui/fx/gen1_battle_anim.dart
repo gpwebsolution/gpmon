@@ -125,6 +125,9 @@ class Gen1AnimFrame {
   final List<Gen1Oam> sprites;
   final int hold;
   final List<Gen1Atom> atoms;
+
+  /// Quadro com sprites de tileset ou qualquer efeito de tela/mon.
+  bool get hasVisuals => sprites.isNotEmpty || atoms.isNotEmpty;
 }
 
 class Gen1BattleAnim {

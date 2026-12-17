@@ -423,14 +423,9 @@ extension _BattleEffects on _BattleOverlayState {
         Gen1BattleAnims.isLoaded ? Gen1BattleAnims.forMove(e.moveId) : null;
     if (faithful != null) {
       final frames = faithful.compile(playerAttacking: side == Side.player);
-      // Golpes com sprites de tileset OU só com efeitos de mon (ex.: TACKLE,
-      // TRANSFORM, SPLASH) usam o caminho fiel do Red.
-      final hasVisuals = frames.any(
-        (frame) =>
-            frame.sprites.isNotEmpty ||
-            frame.atoms.any(
-                (a) => a.isMonEffect || a.isParticleEffect || a.isWavyEffect),
-      );
+      // Golpes com sprites de tileset OU com qualquer efeito de tela/mon
+      // (ex.: TACKLE, TRANSFORM, CONFUSION, SPLASH) usam o caminho fiel do Red.
+      final hasVisuals = frames.any((frame) => frame.hasVisuals);
       if (hasVisuals) {
         await _gen1AttackFx(e, frames, spec);
         return;
@@ -610,7 +605,8 @@ extension _BattleEffects on _BattleOverlayState {
           }
         });
       }
-      if (particleKind != null && mounted) {
+      if (!mounted) return;
+      if (particleKind != null) {
         _setState(() => _particleKind = null);
       }
       elapsed += frame.hold;

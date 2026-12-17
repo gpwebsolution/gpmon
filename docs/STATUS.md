@@ -5,8 +5,8 @@ Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
 `red-replica`. O checkout atual segue em `red-replica`.
-**Versão:** 2.0.0+1 · **Fase atual:** auditoria de limpeza — Fases 1–4 concluídas; próxima é a Fase 5
-**PARADO EM:** **Auditoria 2026-12-17: Fases 1, 2, 3 e 4 concluídas e commitadas** (branch `red-replica`), com **995 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo e `check_assets.py` 0 erros. APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 2026-12-17 20:26). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
+**Versão:** 2.0.0+1 · **Fase atual:** auditoria de limpeza — Fases 1–5 concluídas; próxima é a Fase 6
+**PARADO EM:** **Auditoria 2026-12-17: Fases 1, 2, 3, 4 e 5 concluídas e commitadas** (branch `red-replica`), com **1001 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo e `check_assets.py` 0 erros. APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 2026-12-17 20:48). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
 **Zona do Safari** está completa (portão com cobrança de ¥500, 30 esferas e
 502 passos, menu de batalha ESFERA/ISCA/PEDRA/FUGIR, captura e fuga fiéis,
 saída antecipada SIM/NÃO e game over pelo alto-falante), as **9 trocas dentro
@@ -31,13 +31,13 @@ Co.** abrem com a **Card Key** (`cardKeyDoors` nos mapas, flag
 exige a **Lift Key** e leva a B1F/B2F/B4F, o **elevador da Silph Co.** leva
 aos 11 andares, e a **porta do Ginásio de Cinnabar** exige a **Secret Key**
 (`requiresItem` nos warps). Itens de chão Gen 1 agora têm flag única e não
-repetem a coleta (suíte **995 verdes** após a auditoria, `flutter analyze` 0 issues,
+repetem a coleta (suíte **1001 verdes** após a auditoria, `flutter analyze` 0 issues,
 `dart format` limpo). Silph Scope/fantasma e insígnias já estão implementados.
 **Próximo passo:** fechar a campanha F48/F49 (eventos restantes e aposentadoria
 da v1) e seguir para a F52 (QA final e release).
 APK release em
 `build/app/outputs/flutter-apk/app-release.apk` (37,7 MB, universal, assinado
-em debug para sideload). Auditoria das Fases 1–4 commitada; alterações de código da Fase 4 e docs no commit seguinte.
+em debug para sideload). Auditoria das Fases 1–5 commitada; alterações de código da Fase 5 e docs no commit seguinte.
 Contexto acumulado: a **F47 (interface de batalha e GPDex fiéis)** em andamento,
 agora com **HUD do Red** (nível `:L`, `HP:`, HP/EXP do jogador), menu
 `LUTAR/PKMN/MOCHILA/FUGIR`, textos de batalha centralizados em
@@ -165,7 +165,7 @@ continuam verdes via `Data.load()`
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **995 verdes** |
+| `flutter test --concurrency=1` | **1001 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 42 avisos (arte legada) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
@@ -713,7 +713,16 @@ Ver [`PENDENCIAS.md`](PENDENCIAS.md).
   `battle_layout_test`; removido o órfão v1 `assets/data/abilities.json`.
   Criaturas/mapas/scripts v1 ficam para a aposentadoria na Fase 9; suíte em
   **995 verdes**.
-- **Pendente (Fases 5–9):** animações de golpe/captura, áudio fiel,
-  sincronização/consistência de assets e save, QA em aparelho/release e refazer
-  documentação sem duplicados. Ver
+- **Fase 5 — animações de golpe e captura (concluída nesta sessão):** os 165
+  golpes compilam com estímulo visual e usam o caminho fiel do Red, inclusive
+  os só de efeito de tela (`CONFUSION`, `LEER` etc.) via
+  `Gen1AnimFrame.hasVisuals`; contrato cobre os 38 `SE_*` do compilador;
+  `reduceFlashes` limita também sprites e o flash de encontro no mundo com
+  teto comum de 0,18; captura fiel com 0 balanços toca só TOSS+POOF, fuga com
+  balanços esconde/mostra o mon, sons duplicados removidos e estouros
+  centrados na esfera; guarda de `mounted` em `_gen1AttackFx`. Novos testes em
+  `accessibility_test`, `encounter_transition_test` e
+  `gen1_battle_anims_test`; suíte em **1001 verdes**, APK release regerado.
+- **Pendente (Fases 6–9):** áudio fiel, sincronização/consistência de assets e
+  save, QA em aparelho/release e refazer documentação sem duplicados. Ver
   [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).

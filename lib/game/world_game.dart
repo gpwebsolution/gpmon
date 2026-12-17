@@ -2161,7 +2161,10 @@ class RpgGame extends FlameGame {
   }
 
   void _drawEncounterFlash(Canvas canvas, Rect view) {
-    _flashPaint.color = _encounterTransition.flashColor(_encounterT);
+    _flashPaint.color = _encounterTransition.flashColor(
+      _encounterT,
+      reduced: ctrl.reduceFlashes,
+    );
     canvas.drawRect(view, _flashPaint);
   }
 

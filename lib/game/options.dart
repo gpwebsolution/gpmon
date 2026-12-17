@@ -106,6 +106,12 @@ String contrastLabel(bool high) => high ? 'ALTO' : 'NORMAL';
 
 String reduceFlashesLabel(bool reduced) => reduced ? 'REDUZIDOS' : 'NORMAIS';
 
+/// Opacidade máxima de clarões de tela com `reduceFlashes` ativo.
+const double reducedFlashCap = 0.18;
+
+double limitFlashAlpha(double alpha, {required bool reduceFlashes}) =>
+    reduceFlashes && alpha > reducedFlashCap ? reducedFlashCap : alpha;
+
 const String screenModeDefault = 'default';
 const String screenModeWide = 'wide';
 

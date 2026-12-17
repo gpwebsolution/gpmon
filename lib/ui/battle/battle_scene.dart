@@ -259,11 +259,13 @@ extension _BattleScene on _BattleOverlayState {
       size:
           enemy ? BattleLayout.enemySpriteSize : BattleLayout.playerSpriteSize,
     );
-    final flash = enemy ? _enemyFlash : _playerFlash;
+    final flash = FxLayerController.limitFlash(
+      (enemy ? _enemyFlash : _playerFlash).clamp(0.0, 1.0),
+    );
     if (flash > 0.01) {
       img = ColorFiltered(
         colorFilter: ColorFilter.mode(
-          Colors.white.withValues(alpha: flash.clamp(0.0, 1.0)),
+          Colors.white.withValues(alpha: flash),
           BlendMode.srcATop,
         ),
         child: img,

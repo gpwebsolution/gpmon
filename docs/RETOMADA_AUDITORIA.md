@@ -31,15 +31,16 @@
 ## Estado atual (fim da sessão 2026-12-17)
 
 - **Commits da auditoria:** Fase 1 `2ab4de1`; Fase 2 `afc95ea`; Fase 3
-  `cd00243`; Fase 4 no commit imediatamente seguinte a este handoff (ver
-  `git log --oneline`).
-- **Qualidade:** **995 testes verdes**, `flutter analyze` sem issues,
+  `cd00243`; Fase 4 `9c0e428`; Fase 5 no commit imediatamente seguinte a este
+  handoff (ver `git log --oneline`).
+- **Qualidade:** **1001 testes verdes**, `flutter analyze` sem issues,
   `dart format .` limpo, `check_assets.py` **0 erros / 42 avisos** (avisos são
-  arte legada/duplicados intencionais já documentados).
+  arte legada/duplicados intencionais já documentados);
+  `verify_parity.py --pokered /tmp/pokered` OK.
 - **APK:** `build/app/outputs/flutter-apk/app-release.apk` universal release
-  **37,7 MB** (36 MB no `ls`), regerado em 2026-12-17 20:26 após a Fase 4
+  **37,7 MB** (36 MB no `ls`), regerado em 2026-12-17 20:48 após a Fase 5
   substituindo o anterior. SHA-256
-  `ba208fb2a5df02b786da3c4f1cc0de7b04912f62250ca004870ffc1921843cfa`.
+  `ead8ca6746201630f7b7aa4f9777b9eab553515199ae06f7734f2f595ee15e2a`.
   Assinado em debug para sideload (sem `android/key.properties`).
 - **Baseline de tamanho do APK:** ainda não registrado formalmente; APK
   anterior à auditoria estava em ~36,4 MB (universal). Medir antes/depois se
@@ -112,25 +113,51 @@
 - Verificação final: **995 testes verdes**, analyze limpo, `check_assets.py` 0
   erros, `verify_parity.py --pokered /tmp/pokered` OK.
 
-## O que ainda precisa fazer (Fases 5–9)
+### Fase 5 — concluída (animações de golpe e captura)
+
+- Os 165 golpes compilam com estímulo visual (`sprites` ou `atoms`) para
+  jogador e inimigo; `_attackFx` passou a usar `Gen1AnimFrame.hasVisuals`, então
+  golpes só de efeito de tela (`CONFUSION`, `LEER`, `AGILITY` etc.) seguem o
+  caminho fiel do Red em vez do fallback declarativo.
+- Teste de contrato cobre os 38 `SE_*` suportados no compilador (os 33 do JSON
+  mais efeitos extras), validando duração e átomos; `SE_WAVY_SCREEN` segue com
+  255 quadros.
+- `reduceFlashes` unificado: `reducedFlashCap = 0.18` em
+  `lib/game/options.dart`, `FxLayerController.limitFlash` aplicado ao flash dos
+  sprites (`_creatureSprite`), `_FlashEffect` usando o mesmo cap e
+  `EncounterTransition.flashColor(..., reduced: true)` usado por
+  `world_game._drawEncounterFlash` (`ctrl.reduceFlashes`). Inversão de tela já
+  era removida.
+- Captura fiel: `shake(0, false)` reproduz só `TOSS_ANIM` + `POOF_ANIM` (sem
+  `HIDEPIC`/`SHOWPIC`); `ballBreak` só toca `POOF_ANIM` + `SHOWPIC_ANIM` quando
+  o mon estava escondido (`_enemyFxHidden`); `sfx_ball_throw` e
+  `sfx_ball_break` duplicados saíram do caminho fiel e o bloqueio de treinador
+  usa `sfx_faint_thud`; estouros de sucesso usam `_captureBallPos` no modo fiel.
+- `_gen1AttackFx` verifica `mounted` entre quadros (evita usar `FxLayer`
+  descartado). Testes novos: `accessibility_test` (cap de flash),
+  `encounter_transition_test` (flash reduzido) e `gen1_battle_anims_test`
+  (golpe só de efeito de tela, captura fiel com 0 e 1 balanço, contrato dos
+  `SE_*`).
+- Verificação final: **1001 testes verdes**, analyze limpo, `check_assets.py` 0
+  erros, `verify_parity.py --pokered /tmp/pokered` OK; APK release regerado.
+
+## O que ainda precisa fazer (Fases 6–9)
 
 > A lista abaixo é o roteiro de continuação baseado no prompt de auditoria
 > desta sessão (que não foi salvo literalmente; este resumo preserva suas
 > regras e pendências). Confirmar detalhes ao retomar, se necessário.
 
-1. **Fase 5 — animações:** conferir animações de golpe e captura fiéis ao Red,
-   respeito a `reduceFlashes`, contratos de cobertura de todos os golpes.
-2. **Fase 6 — som:** conferir 151 gritos, músicas e 94 SFX fiéis, orçamento
+1. **Fase 6 — som:** conferir 151 gritos, músicas e 94 SFX fiéis, orçamento
    de áudio (≤12 MB), sem clipping/estouro de vozes.
-3. **Fase 7 — sincronização/consistência:** revisar save v6/checksum,
+2. **Fase 7 — sincronização/consistência:** revisar save v6/checksum,
    assets/manifestos, mapa→música, estado de opções e eventuais divergências
    entre runtime, dados e docs.
-4. **Fase 8 — QA em aparelho/release:** checklist Android real (MIUI/Xiaomi),
+3. **Fase 8 — QA em aparelho/release:** checklist Android real (MIUI/Xiaomi),
    estresse ≥600 encontros, 3 saves, pause/resume, rotação, botão Voltar,
    notch, pouca memória, crash.log vazio; desempenho 60 fps; acessibilidade
    1.5×; decidir se o APK final será universal ou split-per-ABI; medir tamanho
    por ABI e atualizar `RELEASE_ANDROID.md`.
-5. **Fase 9 — documentação:** refazer docs em PT-BR sem duplicados,
+4. **Fase 9 — documentação:** refazer docs em PT-BR sem duplicados,
    atualizar README, STATUS, ROADMAP, DECISOES, FONTES, CHANGELOG, versão
    `2.0.0+3` sincronizada (pubspec/CHANGELOG/Gradle, teste de versão),
    registrar remoções e fechar relatório das 9 fases.
@@ -143,4 +170,5 @@ git status --short --branch
 git log --oneline -5
 dart format . && flutter analyze && flutter test --concurrency=1
 python3 tools/check_assets.py
+python3 tools/verify_parity.py --pokered /tmp/pokered
 ```

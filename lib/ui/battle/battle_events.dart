@@ -148,7 +148,7 @@ extension _BattleEvents on _BattleOverlayState {
         AudioService.instance.sfx('sfx_ball_throw');
         await _throwBall();
       case EvKind.ballBlocked:
-        AudioService.instance.sfx('sfx_ball_break', priority: 72);
+        AudioService.instance.sfx('sfx_faint_thud', priority: 72);
         await _ballBlocked();
       case EvKind.ballBreak:
         AudioService.instance.sfx('sfx_ball_break');

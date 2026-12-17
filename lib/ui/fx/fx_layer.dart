@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import '../../game/options.dart';
 import 'frame_clock.dart';
 import 'palette.dart';
 import 'timings.dart';
@@ -214,7 +215,7 @@ class _FlashEffect extends FxEffect {
 
   @override
   void paint(Canvas canvas, Size size, int frame) {
-    final cap = FxLayerController.reduceFlashes ? 0.18 : maxAlpha;
+    final cap = FxLayerController.reduceFlashes ? reducedFlashCap : maxAlpha;
     final a = (min(maxAlpha, cap) * (1 - progress(frame))).clamp(0.0, 1.0);
     if (a <= 0) return;
     canvas.drawRect(
@@ -431,6 +432,10 @@ class _TintEffect extends FxEffect {
 class FxLayerController extends ChangeNotifier {
   /// Acessibilidade: limita flashes fortes e remove inversões de tela.
   static bool reduceFlashes = false;
+
+  /// Limita a opacidade de clarões de sprites conforme a acessibilidade.
+  static double limitFlash(double alpha) =>
+      limitFlashAlpha(alpha, reduceFlashes: reduceFlashes);
 
   final List<FxEffect> _effects = [];
   int _frame = 0;

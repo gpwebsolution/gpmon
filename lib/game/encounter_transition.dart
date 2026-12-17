@@ -1,5 +1,7 @@
 import 'dart:ui' show Color;
 
+import 'options.dart';
+
 /// Contexto de um encontro, usado para escolher a transição de batalha.
 ///
 /// Selvagens variam pelo bioma (`battleBg` do mapa); treinadores variam pelo
@@ -274,11 +276,23 @@ class EncounterTransition {
 
   /// Cor do flash em [elapsed] segundos, com quatro fases proporcionais à
   /// duração total.
-  Color flashColor(double elapsed) {
+  ///
+  /// Com [reduced] o flash forte fica limitado a [reducedFlashCap] de opacidade.
+  Color flashColor(double elapsed, {bool reduced = false}) {
     final t = elapsed / seconds;
-    if (t < 0.12) return flash[0];
-    if (t < 0.22) return flash[1];
-    if (t < 0.32) return flash[2];
-    return flash[3];
+    final Color raw;
+    if (t < 0.12) {
+      raw = flash[0];
+    } else if (t < 0.22) {
+      raw = flash[1];
+    } else if (t < 0.32) {
+      raw = flash[2];
+    } else {
+      raw = flash[3];
+    }
+    if (!reduced) return raw;
+    return raw.withValues(
+      alpha: limitFlashAlpha(raw.a, reduceFlashes: true),
+    );
   }
 }

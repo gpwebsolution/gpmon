@@ -15,6 +15,28 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
 
+### Fase 5 — Animações de golpe e captura (concluída)
+
+- Todos os 165 golpes com animação do Red usam o caminho fiel, inclusive os
+  que têm só efeitos de tela (ex.: `CONFUSION`, `LEER`), via
+  `Gen1AnimFrame.hasVisuals`; o contrato de compilação garante estímulo visual
+  para jogador e inimigo em todos os golpes.
+- Teste de contrato cobre os 38 códigos `SE_*` do compilador (33 presentes no
+  JSON), com duração e átomos esperados; `_gen1AttackFx` ganhou guarda de
+  `mounted` entre quadros.
+- `reduceFlashes` agora limita também os clarões dos sprites (materialização,
+  envio e transformação) e o flash de encontro no mundo: teto único
+  `reducedFlashCap = 0.18` em `options.dart`, `FxLayerController.limitFlash` e
+  `EncounterTransition.flashColor(..., reduced: true)`.
+- Captura fiel corrigida: zero balanços toca apenas `TOSS_ANIM` + `POOF_ANIM`
+  (sem esconder/mostrar o mon); fuga com balanços esconde (`HIDEPIC`) e mostra
+  (`SHOWPIC`) ao quebrar; removidos os SFX duplicados de arremesso e bloqueio
+  (treinador usa `sfx_faint_thud`, como no Red); os estouros da captura ficam
+  centrados na esfera.
+- Novos testes em `test/accessibility_test.dart`,
+  `test/encounter_transition_test.dart` e `test/gen1_battle_anims_test.dart`
+  (incluindo captura fiel com 0 e 1 balanço); suíte em **1001 verdes**.
+
 ### Fase 4 — Auditoria dos 151 Pokémon (concluída)
 
 - Auditoria independente contra o `pret/pokered` confirmou as 151 espécies:

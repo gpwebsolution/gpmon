@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/encounter_transition.dart';
+import 'package:gpmon/game/options.dart';
 
 void main() {
   test('contexto selvagem segue o bioma do mapa', () {
@@ -129,5 +130,20 @@ void main() {
     expect(champion.flashColor(champion.seconds * 0.25), champion.flash[2]);
     expect(champion.flashColor(champion.seconds * 0.90), champion.flash[3]);
     expect(wild.flashColor(wild.seconds * 0.90), wild.flash[3]);
+  });
+
+  test('flash de encontro respeita reduceFlashes', () {
+    final wild = EncounterTransition.of(EncounterKind.wild);
+    for (final t in [
+      0.0,
+      wild.seconds * 0.15,
+      wild.seconds * 0.25,
+      wild.seconds
+    ]) {
+      final full = wild.flashColor(t);
+      final reduced = wild.flashColor(t, reduced: true);
+      expect(full.a, 1);
+      expect(reduced.a, closeTo(reducedFlashCap, 1e-9));
+    }
   });
 }

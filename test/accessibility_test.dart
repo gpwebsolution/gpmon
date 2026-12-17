@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/controller.dart';
+import 'package:gpmon/game/options.dart';
 import 'package:gpmon/ui/fx/fx_layer.dart';
 import 'package:gpmon/ui/fx/palette.dart';
 import 'package:gpmon/ui/title_screen.dart';
@@ -43,5 +44,18 @@ void main() {
     FxLayerController.reduceFlashes = true;
     expect(fx.activeFilters, isEmpty);
     fx.dispose();
+  });
+
+  test('reduzir flashes limita clarões a 18%', () {
+    addTearDown(() => FxLayerController.reduceFlashes = false);
+    FxLayerController.reduceFlashes = false;
+    expect(FxLayerController.limitFlash(1), 1);
+    expect(limitFlashAlpha(1, reduceFlashes: false), 1);
+    expect(limitFlashAlpha(0.1, reduceFlashes: true), 0.1);
+
+    FxLayerController.reduceFlashes = true;
+    expect(FxLayerController.limitFlash(1), reducedFlashCap);
+    expect(FxLayerController.limitFlash(0.5), reducedFlashCap);
+    expect(limitFlashAlpha(1, reduceFlashes: true), reducedFlashCap);
   });
 }

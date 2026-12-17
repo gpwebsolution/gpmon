@@ -25,6 +25,62 @@ import 'package:gpmon/ui/fx/gen1_wavy_screen.dart';
 import 'package:gpmon/ui/fx/hud.dart';
 import 'package:gpmon/ui/fx/move_anims.dart';
 
+class _ScriptedBattle extends Battle {
+  _ScriptedBattle({
+    required super.playerTeam,
+    required super.enemyTeam,
+    required super.state,
+    required this.script,
+  });
+
+  final List<BattleEvent> script;
+
+  @override
+  List<BattleEvent> start() => script;
+}
+
+Future<Set<String>> _playScript(
+  WidgetTester tester,
+  List<BattleEvent> script, {
+  required Creature player,
+  required Creature enemy,
+  int frames = 1200,
+}) async {
+  final ctrl = GameController();
+  addTearDown(ctrl.dispose);
+  ctrl.state.options['battleAnimations'] = true;
+  ctrl.state.options['textSpeed'] = 'fast';
+  ctrl.state.team
+    ..clear()
+    ..add(player);
+  final battle = _ScriptedBattle(
+    playerTeam: ctrl.state.team,
+    enemyTeam: [enemy],
+    state: ctrl.state,
+    script: script,
+  );
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(body: BattleOverlay(ctrl: ctrl, battle: battle)),
+    ),
+  );
+  final seen = <String>{};
+  for (var i = 0; i < frames; i++) {
+    await tester.pump(const Duration(milliseconds: 16));
+    for (final paint
+        in tester.widgetList<CustomPaint>(find.byType(CustomPaint))) {
+      final painter = paint.painter;
+      if (painter is Gen1AnimPainter) {
+        for (final atom in painter.frame.atoms) {
+          seen.add(atom.kind);
+        }
+      }
+    }
+  }
+  expect(tester.takeException(), isNull);
+  return seen;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -111,6 +167,8 @@ void main() {
         final anim = Gen1BattleAnims.forMove(move)!;
         final frames = anim.compile(playerAttacking: playerAttacking);
         expect(frames, isNotEmpty, reason: '$move/$playerAttacking');
+        expect(frames.any((frame) => frame.hasVisuals), isTrue,
+            reason: '$move/$playerAttacking sem estímulo visual');
         expect(
           anim.durationFrames(playerAttacking: playerAttacking),
           inInclusiveRange(1, 400),
@@ -239,11 +297,152 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('golpes só com efeitos de mon caem no fallback declarativo', () {
+  testWidgets('golpe só com efeito de tela usa o caminho fiel do Red', (
+    tester,
+  ) async {
+    final ctrl = GameController();
+    ctrl.state.options['battleAnimations'] = true;
+    ctrl.state.options['textSpeed'] = 'fast';
+    final mon = Creature.create('abra', 20, rng: Random(1));
+    mon.moves = [MoveSlot('confusion', Data.moves['confusion']!.pp)];
+    ctrl.state.team.add(mon);
+    final battle = Battle(
+      playerTeam: ctrl.state.team,
+      enemyTeam: [Creature.create('bulbasaur', 10, rng: Random(2))],
+      state: ctrl.state,
+      rng: Random(7),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: BattleOverlay(ctrl: ctrl, battle: battle)),
+      ),
+    );
+    for (var i = 0; i < 1000; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    ctrl.input.down(Btn.a);
+    await tester.pump(const Duration(milliseconds: 64));
+    ctrl.input.down(Btn.a);
+
+    var faithful = false;
+    for (var i = 0; i < 600 && !faithful; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      faithful = tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .any((paint) => paint.painter is Gen1AnimPainter);
+    }
+    expect(faithful, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('captura fiel com zero balanços não esconde o mon', (
+    tester,
+  ) async {
+    final player = Creature.create('abra', 20, rng: Random(1));
+    final enemy = Creature.create('bulbasaur', 10, rng: Random(2));
+    final seen = await _playScript(
+      tester,
+      [
+        BattleEvent.sendOut(Side.enemy, enemy),
+        BattleEvent.sendOut(Side.player, player),
+        BattleEvent.ballThrow(),
+        BattleEvent.shake(0, false),
+        BattleEvent.ballBreak(),
+      ],
+      player: player,
+      enemy: enemy,
+    );
+    expect(seen, isNot(contains('monHide')));
+    expect(seen, isNot(contains('monShow')));
+  });
+
+  testWidgets('captura fiel com fuga mostra o mon ao quebrar a esfera', (
+    tester,
+  ) async {
+    final player = Creature.create('abra', 20, rng: Random(1));
+    final enemy = Creature.create('bulbasaur', 10, rng: Random(2));
+    final seen = await _playScript(
+      tester,
+      [
+        BattleEvent.sendOut(Side.enemy, enemy),
+        BattleEvent.sendOut(Side.player, player),
+        BattleEvent.ballThrow(),
+        BattleEvent.shake(1, false),
+        BattleEvent.ballBreak(),
+      ],
+      player: player,
+      enemy: enemy,
+    );
+    expect(seen, contains('monHide'));
+    expect(seen, contains('monShow'));
+  });
+
+  test('golpes só com efeitos de mon usam sprites vazios e átomos', () {
     final frames = Gen1BattleAnims.forMove('TACKLE')!.compile(
       playerAttacking: true,
     );
     expect(frames.every((frame) => frame.sprites.isEmpty), isTrue);
+    expect(frames.any((frame) => frame.atoms.isNotEmpty), isTrue);
+  });
+
+  test('todos os efeitos especiais do Red têm mapeamento no compilador', () {
+    const expected = <String, (int, List<String>)>{
+      'SE_DELAY_ANIMATION_10': (10, []),
+      'SE_SHAKE_SCREEN': (14, ['shake']),
+      'SE_DARK_SCREEN_FLASH': (8, ['flash']),
+      'SE_FLASH_SCREEN_LONG': (16, ['flash']),
+      'SE_DARK_SCREEN_PALETTE': (6, ['darken']),
+      'SE_LIGHT_SCREEN_PALETTE': (6, ['flash']),
+      'SE_DARKEN_MON_PALETTE': (8, ['tint']),
+      'SE_RESET_SCREEN_PALETTE': (1, []),
+      'SE_SHOW_MON_PIC': (2, ['monShow']),
+      'SE_HIDE_MON_PIC': (2, ['monHide']),
+      'SE_SHOW_ENEMY_MON_PIC': (2, ['monShow']),
+      'SE_HIDE_ENEMY_MON_PIC': (2, ['monHide']),
+      'SE_BLINK_MON': (12, ['monBlink']),
+      'SE_BLINK_ENEMY_MON': (12, ['monBlink']),
+      'SE_FLASH_MON_PIC': (8, ['monFlash']),
+      'SE_FLASH_ENEMY_MON_PIC': (8, ['monFlash']),
+      'SE_SHAKE_BACK_AND_FORTH': (12, ['shake']),
+      'SE_SLIDE_MON_OFF': (24, ['monSlideOff']),
+      'SE_SLIDE_ENEMY_MON_OFF': (24, ['monSlideOff']),
+      'SE_SLIDE_MON_UP': (16, ['monSlideUp']),
+      'SE_SLIDE_MON_DOWN': (16, ['monSlideDown']),
+      'SE_SLIDE_MON_HALF_OFF': (12, ['monSlideHalfOff']),
+      'SE_SLIDE_MON_DOWN_AND_HIDE': (18, ['monSlideDownAndHide']),
+      'SE_MOVE_MON_HORIZONTALLY': (8, ['monMoveHorizontally']),
+      'SE_RESET_MON_POSITION': (8, ['monResetPosition']),
+      'SE_SQUISH_MON_PIC': (12, ['monSquish']),
+      'SE_MINIMIZE_MON': (12, ['monMinimize']),
+      'SE_BOUNCE_UP_AND_DOWN': (20, ['monBounce']),
+      'SE_TRANSFORM_MON': (16, ['monTransform']),
+      'SE_SUBSTITUTE_MON': (12, ['monSubstitute']),
+      'SE_SHAKE_ENEMY_HUD': (12, ['monShakeEnemyHud']),
+      'SE_SHOOT_BALLS_UPWARD': (40, ['fxShootBalls']),
+      'SE_SHOOT_MANY_BALLS_UPWARD': (40, ['fxShootManyBalls']),
+      'SE_SPIRAL_BALLS_INWARD': (30, ['fxSpiralBalls']),
+      'SE_WATER_DROPLETS_EVERYWHERE': (40, ['fxWaterDroplets']),
+      'SE_PETALS_FALLING': (72, ['fxPetals']),
+      'SE_LEAVES_FALLING': (48, ['fxLeaves']),
+      'SE_WAVY_SCREEN': (255, ['wavy']),
+    };
+    final special = (animsJson['specialEffects'] as Map).keys.cast<String>();
+    expect(special.every(expected.containsKey), isTrue,
+        reason: 'efeito do JSON sem mapeamento: '
+            '${special.where((e) => !expected.containsKey(e))}');
+    for (final entry in expected.entries) {
+      final anim = Gen1BattleAnim('test', [
+        Gen1Step(isEffect: true, sound: 'NO_MOVE', effect: entry.key),
+      ]);
+      final frames = anim.compile(playerAttacking: true);
+      expect(frames, hasLength(1), reason: entry.key);
+      expect(frames.single.hold, entry.value.$1, reason: entry.key);
+      expect(
+        frames.single.atoms.map((a) => a.kind).toList(),
+        entry.value.$2,
+        reason: entry.key,
+      );
+    }
   });
 
   test('modo 2 acumula sprites no mesmo quadro', () {
