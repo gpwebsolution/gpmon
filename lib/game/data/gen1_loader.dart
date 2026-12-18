@@ -33,7 +33,8 @@ class Gen1DataLoader {
     final movesJson = await _readMap('$_base/moves.json');
     final itemsJson = await _readMap('$_base/items.json');
     final speciesJson = await _readMap('$_base/species.json');
-    final wildJson = await _readMap('$_base/wild.json');
+    final wildRedJson = await _readMap('$_base/wild_red.json');
+    final wildBlueJson = await _readMap('$_base/wild_blue.json');
     final fishingJson = await _readMap('$_base/fishing.json');
     final martsJson = await _readMap('$_base/marts.json');
     final trainersJson = await _readMap('$_base/trainers.json');
@@ -45,7 +46,8 @@ class Gen1DataLoader {
     final trainerColorsJson = await _readMap('$_base/trainer_colors.json');
     final startersJson = await _readMap('$_base/starters.json');
     final tradesJson = await _readMap('$_base/trades.json');
-    final prizesJson = await _readMap('$_base/prizes.json');
+    final prizesRedJson = await _readMap('$_base/prizes_red.json');
+    final prizesBlueJson = await _readMap('$_base/prizes_blue.json');
     final stringsJson = await _readMap('$_shared/strings_pt.json');
     final stringsEnJson = await _readMap('$_shared/strings_en.json');
 
@@ -54,7 +56,8 @@ class Gen1DataLoader {
       moves: movesJson,
       items: itemsJson,
       species: speciesJson,
-      wild: wildJson,
+      wild: wildRedJson,
+      wildBlue: wildBlueJson,
       fishing: fishingJson,
       marts: martsJson,
       trainers: trainersJson,
@@ -86,11 +89,13 @@ class Gen1DataLoader {
       items: {...gen1.items, linkCable.id: linkCable},
       trainers: _buildTrainers(gen1),
       encounters: gen1.encounters,
+      encountersBlue: gen1.encountersBlue,
       fishing: gen1.fishing,
       shops: gen1.shops,
       tms: gen1.tms,
       trades: _buildTrades(tradesJson, gen1.species),
-      prizes: _buildPrizes(prizesJson, gen1.species, gen1.items),
+      prizes: _buildPrizes(prizesRedJson, gen1.species, gen1.items),
+      prizesBlue: _buildPrizes(prizesBlueJson, gen1.species, gen1.items),
       strings: _parseStrings(stringsJson['strings']),
       stringsEn: _parseStrings(stringsEnJson['strings']),
       starters: starters,

@@ -45,11 +45,15 @@ class Data {
   static Map<String, Item> get items => _g.items;
   static Map<String, TrainerDef> get trainers => _g.trainers;
   static Map<String, EncounterTable> get encounters => _g.encounters;
+  static Map<String, EncounterTable> encountersFor(String gameVersion) =>
+      _g.encountersFor(gameVersion);
   static Map<String, FishingRodDef> get fishing => _g.fishing;
   static Map<String, ShopDef> get shops => _g.shops;
   static Map<String, TmDef> get tms => _g.tms;
   static Map<String, TradeDef> get trades => _g.trades;
   static Map<String, PrizeVendorDef> get prizes => _g.prizes;
+  static Map<String, PrizeVendorDef> prizesFor(String gameVersion) =>
+      _g.prizesFor(gameVersion);
   static Map<String, String> get strings => _g.strings;
   static List<String> get starters => _g.starters;
   static Move get struggle => _g.struggle;
@@ -74,9 +78,12 @@ class Data {
   }
 
   /// Banca de prêmios do Cassino ligada ao `textId` da placa/balcão.
-  static PrizeVendorDef? prizeVendorForTextId(String? textId) {
+  static PrizeVendorDef? prizeVendorForTextId(
+    String? textId, {
+    String version = 'red',
+  }) {
     if (textId == null || textId.isEmpty) return null;
-    for (final vendor in _g.prizes.values) {
+    for (final vendor in _g.prizesFor(version).values) {
       if (vendor.textId == textId) return vendor;
     }
     return null;

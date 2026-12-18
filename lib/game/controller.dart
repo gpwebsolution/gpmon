@@ -380,6 +380,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     required String playerName,
     required String rivalName,
     required String gender,
+    String gameVersion = 'red',
   }) {
     final options = Map<String, dynamic>.from(state.options);
     final name = playerName.trim();
@@ -387,7 +388,8 @@ class GameController extends ChangeNotifier implements ScriptHost {
     state = _freshState()
       ..playerName = name.isEmpty ? 'JOGADOR' : name
       ..rivalName = rival.isEmpty ? 'DAVI' : rival
-      ..gender = gender == 'girl' ? 'girl' : 'boy';
+      ..gender = gender == 'girl' ? 'girl' : 'boy'
+      ..gameVersion = gameVersion == 'blue' ? 'blue' : 'red';
     state.options.addAll(options);
     _enter();
   }
@@ -1604,9 +1606,10 @@ class GameController extends ChangeNotifier implements ScriptHost {
     EncounterMethod method = EncounterMethod.grass,
   }) {
     if (encounterPending) return;
-    final forced = tableId == null ? null : Data.encounters[tableId];
+    final encounters = Data.encountersFor(state.gameVersion);
+    final forced = tableId == null ? null : encounters[tableId];
     final methodId = encounterTableIdFor(m, method);
-    final table = forced ?? Data.encounters[methodId ?? m.encounterId ?? m.id];
+    final table = forced ?? encounters[methodId ?? m.encounterId ?? m.id];
     final rareWild = forced != null &&
         (forced.requiresFlag != null || forced.requiresBadges > 0);
     String? species;

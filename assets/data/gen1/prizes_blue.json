@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "version": "BLUE",
+    "count": 3
+  },
+  "vendors": [
+    {
+      "id": "mon1",
+      "kind": "mon",
+      "textId": "TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_1",
+      "prizes": [
+        {
+          "kind": "mon",
+          "species": "abra",
+          "level": 6,
+          "price": 120
+        },
+        {
+          "kind": "mon",
+          "species": "clefairy",
+          "level": 12,
+          "price": 750
+        },
+        {
+          "kind": "mon",
+          "species": "nidorino",
+          "level": 17,
+          "price": 1200
+        }
+      ]
+    },
+    {
+      "id": "mon2",
+      "kind": "mon",
+      "textId": "TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_2",
+      "prizes": [
+        {
+          "kind": "mon",
+          "species": "pinsir",
+          "level": 20,
+          "price": 2500
+        },
+        {
+          "kind": "mon",
+          "species": "dratini",
+          "level": 24,
+          "price": 4600
+        },
+        {
+          "kind": "mon",
+          "species": "porygon",
+          "level": 18,
+          "price": 6500
+        }
+      ]
+    },
+    {
+      "id": "tms",
+      "kind": "tm",
+      "textId": "TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_3",
+      "prizes": [
+        {
+          "kind": "tm",
+          "item": "tm23",
+          "price": 3300
+        },
+        {
+          "kind": "tm",
+          "item": "tm15",
+          "price": 5500
+        },
+        {
+          "kind": "tm",
+          "item": "tm50",
+          "price": 7700
+        }
+      ]
+    }
+  ]
+}

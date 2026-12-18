@@ -313,7 +313,10 @@ String badgeIconAsset(int index) => 'assets/images/badges/badge_$index.png';
 String playerSpriteFor(String gender) => gender == 'girl' ? 'girl' : 'red';
 
 class GameState {
-  static const currentSaveVersion = 6;
+  static const currentSaveVersion = 7;
+
+  /// Menor save ainda aceito (v6 é migrado adicionando `gameVersion` red).
+  static const minReadableSaveVersion = 6;
   static const boxCount = 12;
   static const boxSize = 20;
 
@@ -332,6 +335,9 @@ class GameState {
   String playerName;
   String rivalName;
   String gender; // 'boy' | 'girl' (intro do professor)
+
+  /// Versão escolhida no Novo Jogo: `red` ou `blue`.
+  String gameVersion;
   int trainerId;
   int money;
   int coins; // moedas do Cassino (COIN CASE)
@@ -375,6 +381,7 @@ class GameState {
     required this.playerName,
     required this.rivalName,
     this.gender = 'boy',
+    this.gameVersion = 'red',
     required this.trainerId,
     required this.money,
     this.coins = 0,
@@ -393,7 +400,7 @@ class GameState {
   });
 
   /// Estado inicial do Pokémon Red: quarto do protagonista em Pallet Town.
-  factory GameState.newGame() {
+  factory GameState.newGame({String gameVersion = 'red'}) {
     final boxes = [
       for (var i = 0; i < boxCount; i++) <Creature>[],
     ];
@@ -415,6 +422,7 @@ class GameState {
       playerName: 'JOGADOR',
       rivalName: 'DAVI',
       gender: 'boy',
+      gameVersion: gameVersion == 'blue' ? 'blue' : 'red',
       trainerId: Random().nextInt(99999),
       money: 3000,
       badges: 0,
@@ -449,6 +457,7 @@ class GameState {
         'playerName': playerName,
         'rivalName': rivalName,
         'gender': gender,
+        'gameVersion': gameVersion,
         'trainerId': trainerId,
         'money': money,
         'coins': coins,
@@ -543,6 +552,8 @@ class GameState {
       playerName: _asString(j['playerName'], 'JOGADOR'),
       rivalName: _asString(j['rivalName'], 'DAVI'),
       gender: _asString(j['gender'], 'boy') == 'girl' ? 'girl' : 'boy',
+      gameVersion:
+          _asString(j['gameVersion'], 'red') == 'blue' ? 'blue' : 'red',
       trainerId: _asInt(j['trainerId']),
       money: max(0, min(maxMoney, _asInt(j['money'], 3000))),
       coins: max(0, min(maxCoins, _asInt(j['coins']))),
@@ -848,12 +859,12 @@ class SaveService {
     final stateJson = map['state'];
     final state = stateJson is Map ? Map<String, dynamic>.from(stateJson) : map;
     final version = _asInt(state['saveVersion'], 1);
-    if (version < GameState.currentSaveVersion) {
+    if (version < GameState.minReadableSaveVersion) {
       lastDiscardedSaveVersion = version;
       return null;
     }
     if (version > GameState.currentSaveVersion) return null;
-    // O save v6 exige envelope + checksum FNV-1a válido; remover o campo ou
+    // O save v6/v7 exige envelope + checksum FNV-1a válido; remover o campo ou
     // gravar o estado solto não pode contornar a verificação.
     final checksum = map['checksum'];
     if (stateJson is! Map ||

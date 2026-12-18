@@ -118,16 +118,17 @@ def audit() -> tuple[list[dict], int, set[str]]:
     # Pesca (Old/Good/Super Rod) por grupo de mapa.
     fishing = load_optional("fishing.json")
     if fishing is not None:
-        old = fishing.get("old_rod", {}).get("slots", [])
+        rods = fishing.get("rods", fishing)
+        old = rods.get("old_rod", {}).get("slots", [])
         for slot in old:
             slug = dex_to_slug.get(slot.get("species"))
             if slug:
                 add(src, slug, "pesca:old_rod (Magikarp nv5)")
-        for slot in fishing.get("good_rod", {}).get("slots", []):
+        for slot in rods.get("good_rod", {}).get("slots", []):
             slug = dex_to_slug.get(slot.get("species"))
             if slug:
                 add(src, slug, "pesca:good_rod")
-        super_doc = fishing.get("super_rod", {})
+        super_doc = rods.get("super_rod", {})
         groups = super_doc.get("groups", {})
         maps = super_doc.get("maps", {})
         by_group: dict[str, list[str]] = {}

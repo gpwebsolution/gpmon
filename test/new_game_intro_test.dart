@@ -16,12 +16,17 @@ void main() {
   }
 
   Future<void> toPlayerName(WidgetTester tester, GameController ctrl,
-      {bool girl = false}) async {
+      {bool girl = false, bool blue = false}) async {
     for (var i = 0; i < 3; i++) {
       await press(tester, ctrl, Btn.a);
     }
     expect(find.text(Data.string('newgame_intro_3')), findsOneWidget);
     if (girl) await press(tester, ctrl, Btn.down);
+    await press(tester, ctrl, Btn.a);
+    expect(find.text(Data.string('newgame_version')), findsOneWidget);
+    expect(find.text(Data.string('newgame_red')), findsOneWidget);
+    expect(find.text(Data.string('newgame_blue')), findsOneWidget);
+    if (blue) await press(tester, ctrl, Btn.right);
     await press(tester, ctrl, Btn.a);
     expect(find.text(Data.string('newgame_your_name')), findsOneWidget);
   }
@@ -63,6 +68,53 @@ void main() {
     expect(ctrl.state.playerName, 'A');
     expect(ctrl.state.rivalName, 'B');
     expect(ctrl.state.gender, 'girl');
+    expect(ctrl.state.gameVersion, 'red');
+  });
+
+  testWidgets('escolher a versão Azul inicia o jogo com gameVersion blue',
+      (tester) async {
+    final ctrl = GameController();
+    addTearDown(ctrl.dispose);
+    ctrl.startNewGame();
+
+    await tester.pumpWidget(MaterialApp(home: NewGameIntro(ctrl: ctrl)));
+    await tester.pump();
+    await toPlayerName(tester, ctrl, blue: true);
+
+    await press(tester, ctrl, Btn.a);
+    for (var i = 0; i < 5; i++) {
+      await press(tester, ctrl, Btn.down);
+    }
+    await press(tester, ctrl, Btn.a);
+
+    await press(tester, ctrl, Btn.a);
+    for (var i = 0; i < 5; i++) {
+      await press(tester, ctrl, Btn.down);
+    }
+    await press(tester, ctrl, Btn.a);
+    await press(tester, ctrl, Btn.a);
+
+    expect(ctrl.inGame, isTrue);
+    expect(ctrl.state.gameVersion, 'blue');
+  });
+
+  testWidgets('versão volta para o gênero e gênero aceita depois voltar',
+      (tester) async {
+    final ctrl = GameController();
+    addTearDown(ctrl.dispose);
+    ctrl.startNewGame();
+    await tester.pumpWidget(MaterialApp(home: NewGameIntro(ctrl: ctrl)));
+    await tester.pump();
+    for (var i = 0; i < 3; i++) {
+      await press(tester, ctrl, Btn.a);
+    }
+    await press(tester, ctrl, Btn.a);
+    expect(find.text(Data.string('newgame_version')), findsOneWidget);
+    await press(tester, ctrl, Btn.b);
+    expect(find.text(Data.string('newgame_girl')), findsOneWidget);
+    await press(tester, ctrl, Btn.a);
+    await press(tester, ctrl, Btn.b);
+    expect(find.text(Data.string('newgame_girl')), findsOneWidget);
   });
 
   testWidgets('B apaga o último caractere e volta quando o nome está vazio',
@@ -81,6 +133,8 @@ void main() {
     await press(tester, ctrl, Btn.b);
     expect(find.text('0/7'), findsOneWidget);
 
+    await press(tester, ctrl, Btn.b);
+    expect(find.text(Data.string('newgame_version')), findsOneWidget);
     await press(tester, ctrl, Btn.b);
     expect(find.text(Data.string('newgame_boy')), findsOneWidget);
     expect(find.text(Data.string('newgame_girl')), findsOneWidget);

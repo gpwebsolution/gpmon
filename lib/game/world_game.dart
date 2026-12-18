@@ -1125,8 +1125,9 @@ class RpgGame extends FlameGame {
               properties: map.properties,
             )
           : WeatherKind.none;
+      final encounters = Data.encountersFor(ctrl.state.gameVersion);
       final rareId = map.rareEncounterId;
-      final rare = rareId == null ? null : Data.encounters[rareId];
+      final rare = rareId == null ? null : encounters[rareId];
       final canBeRare =
           method == EncounterMethod.grass || method == EncounterMethod.cave;
       if (canBeRare &&
@@ -1140,7 +1141,7 @@ class RpgGame extends FlameGame {
         return;
       }
       final tableId = encounterTableIdFor(map, method);
-      final table = Data.encounters[tableId ?? map.encounterId ?? map.id];
+      final table = encounters[tableId ?? map.encounterId ?? map.id];
       final baseRate = table?.rate ?? map.encounterRate;
       final rate = encounterRateFor(baseRate, phase: phase, weather: weather);
       final hasPool =
@@ -1456,7 +1457,10 @@ class RpgGame extends FlameGame {
       ctrl.openVendingMachine();
       return;
     }
-    final prizeVendor = Data.prizeVendorForTextId(signTextId);
+    final prizeVendor = Data.prizeVendorForTextId(
+      signTextId,
+      version: ctrl.state.gameVersion,
+    );
     if (prizeVendor != null) {
       ctrl.openPrizeVendor(prizeVendor);
       return;

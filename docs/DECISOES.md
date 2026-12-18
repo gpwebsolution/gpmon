@@ -11,7 +11,7 @@ houver divergência, ela é registrada aqui antes de implementar.
 | D2 | Viewport | **160×144 fixo**, escala inteira + letterbox; nada de esticar o quadro lógico. | Preencher com escala fracionária (opção). |
 | D3 | Arte | **Sprites reais** do Red, 4 tons, alpha binário, `FilterQuality.none`. | Arte gerada por script (rejeitado). |
 | D4 | Paleta | **COR (GBC)** por padrão; **VERDE (DMG)** selecionável. No modo COR, 4 tons exatos por paleta de espécie/treinador (`species_colors.json`/`trainer_colors.json`); no VERDE, PNG DMG original. | Só verde GB; filtro de cor aproximado. |
-| D5 | Save | **Save v6** versionado, 3 slots, atômico (.tmp→rename), `.bak`, checksum FNV-1a obrigatório no envelope. Saves v≤5 (GPMON antigo/v1) são descartados com aviso. | Migrar saves antigos (inviável). |
+| D5 | Save | **Save v7** versionado, 3 slots, atômico (.tmp→rename), `.bak`, checksum FNV-1a obrigatório no envelope. Save v6 é migrado (ganha `gameVersion: red`); saves v≤5 (GPMON antigo/v1) são descartados com aviso. | Migrar saves antigos (inviável). |
 | D6 | Bugs da Gen 1 | **Manter** (`keepOriginalBugs = true`), listados em `BUGS_ORIGINAIS.md`. | Corrigir (não fiel). |
 | D7 | Mew | **Não obtível** no fluxo normal. | Evento opcional (aguardando autor). |
 | D8 | Nomes | Pokémon em inglês; UI/diálogos em **pt-BR**. Jogador/rival com sugestões traduzidas. | Nomes personalizados. |
@@ -26,6 +26,7 @@ houver divergência, ela é registrada aqui antes de implementar.
 | D17 | Cor do mundo (Fase B) | **Classe semântica por tile** com paleta de 4 tons em ordem de luminância; atlas único colorido no GERADOR (31 classes, 122 cores), classes determinísticas por índice e fallback por tileset/pixels. Modo GB usa o mesmo atlas com mapeamento verde em runtime; sprites/retratos seguem o PNG DMG no VERDE. | Paleta única por tileset (rejeitado: ficava tudo marrom/verde DMG). |
 | D18 | UI, itens e efeitos (Fase C) | **Itens 16×16** e Pokébolas redesenhadas (Poké/Great/Ultra/Master/Safari) em 4 tons com alpha binário; HUD/HP/menu/partículas/esferas de golpe e `world_anim` coloridos no modo COR; título destaca Pikachu (dex 25) com `PaletteImage`; GPDex/time/resumo exibem `TypeBadge`; no VERDE, PNG DMG preservado. | Manter a arte/UI anterior (rejeitado). |
 | D19 | Aposentadoria da v1 (Fase D) | **Runtime Gen 1-only**: `Data`/`Maps`/`Scripts` leem apenas `assets/*/gen1/`; áudio v1 e arte/dados legados removidos; `move_anims.json` mantém chaves legadas com fallback validado para os 165 golpes. | Manter loader v1 em paralelo (rejeitado: dívida e bundle inflado). |
+| D20 | Versões Red/Blue (Fase 3) | **Red por padrão**; o Novo Jogo permite escolher **Vermelho** ou **Azul**, gravando `gameVersion` no save. Azul usa `wild_blue.json` (34 mapas com tabelas próprias) e `prizes_blue.json` (Abra 6/120, Clefairy 12/750, Nidorino 17/1200; Pinsir 20/2500, Dratini 24/4600, Porygon 18/6500; TMs iguais). Demais dados (sprites, mapas, treinadores, pesca) permanecem os do Red. | Só Red (não atende ao pedido de versões). |
 
 ## Dívida técnica conhecida (A7/B6)
 

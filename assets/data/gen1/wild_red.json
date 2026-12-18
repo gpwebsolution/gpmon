@@ -1,0 +1,3043 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "version": "RED",
+    "count": 58
+  },
+  "maps": [
+    {
+      "key": "ROUTE_1",
+      "name": "Route 1",
+      "grass": {
+        "rate": 25,
+        "slots": [
+          {
+            "level": 3,
+            "species": 16
+          },
+          {
+            "level": 3,
+            "species": 19
+          },
+          {
+            "level": 3,
+            "species": 19
+          },
+          {
+            "level": 2,
+            "species": 19
+          },
+          {
+            "level": 2,
+            "species": 16
+          },
+          {
+            "level": 3,
+            "species": 16
+          },
+          {
+            "level": 3,
+            "species": 16
+          },
+          {
+            "level": 4,
+            "species": 19
+          },
+          {
+            "level": 4,
+            "species": 16
+          },
+          {
+            "level": 5,
+            "species": 16
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_2",
+      "name": "Route 2",
+      "grass": {
+        "rate": 25,
+        "slots": [
+          {
+            "level": 3,
+            "species": 19
+          },
+          {
+            "level": 3,
+            "species": 16
+          },
+          {
+            "level": 4,
+            "species": 16
+          },
+          {
+            "level": 4,
+            "species": 19
+          },
+          {
+            "level": 5,
+            "species": 16
+          },
+          {
+            "level": 3,
+            "species": 13
+          },
+          {
+            "level": 2,
+            "species": 19
+          },
+          {
+            "level": 5,
+            "species": 19
+          },
+          {
+            "level": 4,
+            "species": 13
+          },
+          {
+            "level": 5,
+            "species": 13
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_22",
+      "name": "Route 22",
+      "grass": {
+        "rate": 25,
+        "slots": [
+          {
+            "level": 3,
+            "species": 19
+          },
+          {
+            "level": 3,
+            "species": 32
+          },
+          {
+            "level": 4,
+            "species": 19
+          },
+          {
+            "level": 4,
+            "species": 32
+          },
+          {
+            "level": 2,
+            "species": 19
+          },
+          {
+            "level": 2,
+            "species": 32
+          },
+          {
+            "level": 3,
+            "species": 21
+          },
+          {
+            "level": 5,
+            "species": 21
+          },
+          {
+            "level": 3,
+            "species": 29
+          },
+          {
+            "level": 4,
+            "species": 29
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "VIRIDIAN_FOREST",
+      "name": "Viridian Forest",
+      "grass": {
+        "rate": 8,
+        "slots": [
+          {
+            "level": 4,
+            "species": 13
+          },
+          {
+            "level": 5,
+            "species": 14
+          },
+          {
+            "level": 3,
+            "species": 13
+          },
+          {
+            "level": 5,
+            "species": 13
+          },
+          {
+            "level": 4,
+            "species": 14
+          },
+          {
+            "level": 6,
+            "species": 14
+          },
+          {
+            "level": 4,
+            "species": 11
+          },
+          {
+            "level": 3,
+            "species": 10
+          },
+          {
+            "level": 3,
+            "species": 25
+          },
+          {
+            "level": 5,
+            "species": 25
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_3",
+      "name": "Route 3",
+      "grass": {
+        "rate": 20,
+        "slots": [
+          {
+            "level": 6,
+            "species": 16
+          },
+          {
+            "level": 5,
+            "species": 21
+          },
+          {
+            "level": 7,
+            "species": 16
+          },
+          {
+            "level": 6,
+            "species": 21
+          },
+          {
+            "level": 7,
+            "species": 21
+          },
+          {
+            "level": 8,
+            "species": 16
+          },
+          {
+            "level": 8,
+            "species": 21
+          },
+          {
+            "level": 3,
+            "species": 39
+          },
+          {
+            "level": 5,
+            "species": 39
+          },
+          {
+            "level": 7,
+            "species": 39
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "MT_MOON_1F",
+      "name": "Mt Moon 1F",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 8,
+            "species": 41
+          },
+          {
+            "level": 7,
+            "species": 41
+          },
+          {
+            "level": 9,
+            "species": 41
+          },
+          {
+            "level": 8,
+            "species": 74
+          },
+          {
+            "level": 6,
+            "species": 41
+          },
+          {
+            "level": 10,
+            "species": 41
+          },
+          {
+            "level": 10,
+            "species": 74
+          },
+          {
+            "level": 8,
+            "species": 46
+          },
+          {
+            "level": 11,
+            "species": 41
+          },
+          {
+            "level": 8,
+            "species": 35
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "MT_MOON_B1F",
+      "name": "Mt Moon B1f",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 8,
+            "species": 41
+          },
+          {
+            "level": 7,
+            "species": 41
+          },
+          {
+            "level": 7,
+            "species": 74
+          },
+          {
+            "level": 8,
+            "species": 74
+          },
+          {
+            "level": 9,
+            "species": 41
+          },
+          {
+            "level": 10,
+            "species": 46
+          },
+          {
+            "level": 10,
+            "species": 41
+          },
+          {
+            "level": 11,
+            "species": 41
+          },
+          {
+            "level": 9,
+            "species": 35
+          },
+          {
+            "level": 9,
+            "species": 74
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "MT_MOON_B2F",
+      "name": "Mt Moon B2f",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 9,
+            "species": 41
+          },
+          {
+            "level": 9,
+            "species": 74
+          },
+          {
+            "level": 10,
+            "species": 41
+          },
+          {
+            "level": 10,
+            "species": 74
+          },
+          {
+            "level": 11,
+            "species": 41
+          },
+          {
+            "level": 10,
+            "species": 46
+          },
+          {
+            "level": 12,
+            "species": 46
+          },
+          {
+            "level": 10,
+            "species": 35
+          },
+          {
+            "level": 12,
+            "species": 41
+          },
+          {
+            "level": 12,
+            "species": 35
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_4",
+      "name": "Route 4",
+      "grass": {
+        "rate": 20,
+        "slots": [
+          {
+            "level": 10,
+            "species": 19
+          },
+          {
+            "level": 10,
+            "species": 21
+          },
+          {
+            "level": 8,
+            "species": 19
+          },
+          {
+            "level": 6,
+            "species": 23
+          },
+          {
+            "level": 8,
+            "species": 21
+          },
+          {
+            "level": 10,
+            "species": 23
+          },
+          {
+            "level": 12,
+            "species": 19
+          },
+          {
+            "level": 12,
+            "species": 21
+          },
+          {
+            "level": 8,
+            "species": 23
+          },
+          {
+            "level": 12,
+            "species": 23
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_24",
+      "name": "Route 24",
+      "grass": {
+        "rate": 25,
+        "slots": [
+          {
+            "level": 7,
+            "species": 13
+          },
+          {
+            "level": 8,
+            "species": 14
+          },
+          {
+            "level": 12,
+            "species": 16
+          },
+          {
+            "level": 12,
+            "species": 43
+          },
+          {
+            "level": 13,
+            "species": 43
+          },
+          {
+            "level": 10,
+            "species": 63
+          },
+          {
+            "level": 14,
+            "species": 43
+          },
+          {
+            "level": 13,
+            "species": 16
+          },
+          {
+            "level": 8,
+            "species": 63
+          },
+          {
+            "level": 12,
+            "species": 63
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_25",
+      "name": "Route 25",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 8,
+            "species": 13
+          },
+          {
+            "level": 9,
+            "species": 14
+          },
+          {
+            "level": 13,
+            "species": 16
+          },
+          {
+            "level": 12,
+            "species": 43
+          },
+          {
+            "level": 13,
+            "species": 43
+          },
+          {
+            "level": 12,
+            "species": 63
+          },
+          {
+            "level": 14,
+            "species": 43
+          },
+          {
+            "level": 10,
+            "species": 63
+          },
+          {
+            "level": 7,
+            "species": 11
+          },
+          {
+            "level": 8,
+            "species": 10
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_9",
+      "name": "Route 9",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 16,
+            "species": 19
+          },
+          {
+            "level": 16,
+            "species": 21
+          },
+          {
+            "level": 14,
+            "species": 19
+          },
+          {
+            "level": 11,
+            "species": 23
+          },
+          {
+            "level": 13,
+            "species": 21
+          },
+          {
+            "level": 15,
+            "species": 23
+          },
+          {
+            "level": 17,
+            "species": 19
+          },
+          {
+            "level": 17,
+            "species": 21
+          },
+          {
+            "level": 13,
+            "species": 23
+          },
+          {
+            "level": 17,
+            "species": 23
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_5",
+      "name": "Route 5",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 13,
+            "species": 43
+          },
+          {
+            "level": 13,
+            "species": 16
+          },
+          {
+            "level": 15,
+            "species": 16
+          },
+          {
+            "level": 10,
+            "species": 56
+          },
+          {
+            "level": 12,
+            "species": 56
+          },
+          {
+            "level": 15,
+            "species": 43
+          },
+          {
+            "level": 16,
+            "species": 43
+          },
+          {
+            "level": 16,
+            "species": 16
+          },
+          {
+            "level": 14,
+            "species": 56
+          },
+          {
+            "level": 16,
+            "species": 56
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_6",
+      "name": "Route 6",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 13,
+            "species": 43
+          },
+          {
+            "level": 13,
+            "species": 16
+          },
+          {
+            "level": 15,
+            "species": 16
+          },
+          {
+            "level": 10,
+            "species": 56
+          },
+          {
+            "level": 12,
+            "species": 56
+          },
+          {
+            "level": 15,
+            "species": 43
+          },
+          {
+            "level": 16,
+            "species": 43
+          },
+          {
+            "level": 16,
+            "species": 16
+          },
+          {
+            "level": 14,
+            "species": 56
+          },
+          {
+            "level": 16,
+            "species": 56
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_11",
+      "name": "Route 11",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 14,
+            "species": 23
+          },
+          {
+            "level": 15,
+            "species": 21
+          },
+          {
+            "level": 12,
+            "species": 23
+          },
+          {
+            "level": 9,
+            "species": 96
+          },
+          {
+            "level": 13,
+            "species": 21
+          },
+          {
+            "level": 13,
+            "species": 96
+          },
+          {
+            "level": 15,
+            "species": 23
+          },
+          {
+            "level": 17,
+            "species": 21
+          },
+          {
+            "level": 11,
+            "species": 96
+          },
+          {
+            "level": 15,
+            "species": 96
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROCK_TUNNEL_1F",
+      "name": "Rock Tunnel 1F",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 16,
+            "species": 41
+          },
+          {
+            "level": 17,
+            "species": 41
+          },
+          {
+            "level": 17,
+            "species": 74
+          },
+          {
+            "level": 15,
+            "species": 66
+          },
+          {
+            "level": 16,
+            "species": 74
+          },
+          {
+            "level": 18,
+            "species": 41
+          },
+          {
+            "level": 15,
+            "species": 41
+          },
+          {
+            "level": 17,
+            "species": 66
+          },
+          {
+            "level": 13,
+            "species": 95
+          },
+          {
+            "level": 15,
+            "species": 95
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROCK_TUNNEL_B1F",
+      "name": "Rock Tunnel B1f",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 16,
+            "species": 41
+          },
+          {
+            "level": 17,
+            "species": 41
+          },
+          {
+            "level": 17,
+            "species": 74
+          },
+          {
+            "level": 15,
+            "species": 66
+          },
+          {
+            "level": 16,
+            "species": 74
+          },
+          {
+            "level": 18,
+            "species": 41
+          },
+          {
+            "level": 17,
+            "species": 66
+          },
+          {
+            "level": 17,
+            "species": 95
+          },
+          {
+            "level": 13,
+            "species": 95
+          },
+          {
+            "level": 18,
+            "species": 74
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_10",
+      "name": "Route 10",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 16,
+            "species": 100
+          },
+          {
+            "level": 16,
+            "species": 21
+          },
+          {
+            "level": 14,
+            "species": 100
+          },
+          {
+            "level": 11,
+            "species": 23
+          },
+          {
+            "level": 13,
+            "species": 21
+          },
+          {
+            "level": 15,
+            "species": 23
+          },
+          {
+            "level": 17,
+            "species": 100
+          },
+          {
+            "level": 17,
+            "species": 21
+          },
+          {
+            "level": 13,
+            "species": 23
+          },
+          {
+            "level": 17,
+            "species": 23
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_12",
+      "name": "Route 12",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 24,
+            "species": 43
+          },
+          {
+            "level": 25,
+            "species": 16
+          },
+          {
+            "level": 23,
+            "species": 16
+          },
+          {
+            "level": 24,
+            "species": 48
+          },
+          {
+            "level": 22,
+            "species": 43
+          },
+          {
+            "level": 26,
+            "species": 48
+          },
+          {
+            "level": 26,
+            "species": 43
+          },
+          {
+            "level": 27,
+            "species": 16
+          },
+          {
+            "level": 28,
+            "species": 44
+          },
+          {
+            "level": 30,
+            "species": 44
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_8",
+      "name": "Route 8",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 18,
+            "species": 16
+          },
+          {
+            "level": 18,
+            "species": 56
+          },
+          {
+            "level": 17,
+            "species": 23
+          },
+          {
+            "level": 16,
+            "species": 58
+          },
+          {
+            "level": 20,
+            "species": 16
+          },
+          {
+            "level": 20,
+            "species": 56
+          },
+          {
+            "level": 19,
+            "species": 23
+          },
+          {
+            "level": 17,
+            "species": 58
+          },
+          {
+            "level": 15,
+            "species": 58
+          },
+          {
+            "level": 18,
+            "species": 58
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_7",
+      "name": "Route 7",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 19,
+            "species": 16
+          },
+          {
+            "level": 19,
+            "species": 43
+          },
+          {
+            "level": 17,
+            "species": 56
+          },
+          {
+            "level": 22,
+            "species": 43
+          },
+          {
+            "level": 22,
+            "species": 16
+          },
+          {
+            "level": 18,
+            "species": 56
+          },
+          {
+            "level": 18,
+            "species": 58
+          },
+          {
+            "level": 20,
+            "species": 58
+          },
+          {
+            "level": 19,
+            "species": 56
+          },
+          {
+            "level": 20,
+            "species": 56
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_TOWER_1F",
+      "name": "Pokemon Tower 1F",
+      "grass": {
+        "rate": 0,
+        "slots": []
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_TOWER_2F",
+      "name": "Pokemon Tower 2F",
+      "grass": {
+        "rate": 0,
+        "slots": []
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_TOWER_3F",
+      "name": "Pokemon Tower 3F",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 20,
+            "species": 92
+          },
+          {
+            "level": 21,
+            "species": 92
+          },
+          {
+            "level": 22,
+            "species": 92
+          },
+          {
+            "level": 23,
+            "species": 92
+          },
+          {
+            "level": 19,
+            "species": 92
+          },
+          {
+            "level": 18,
+            "species": 92
+          },
+          {
+            "level": 24,
+            "species": 92
+          },
+          {
+            "level": 20,
+            "species": 104
+          },
+          {
+            "level": 22,
+            "species": 104
+          },
+          {
+            "level": 25,
+            "species": 93
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_TOWER_4F",
+      "name": "Pokemon Tower 4F",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 20,
+            "species": 92
+          },
+          {
+            "level": 21,
+            "species": 92
+          },
+          {
+            "level": 22,
+            "species": 92
+          },
+          {
+            "level": 23,
+            "species": 92
+          },
+          {
+            "level": 19,
+            "species": 92
+          },
+          {
+            "level": 18,
+            "species": 92
+          },
+          {
+            "level": 25,
+            "species": 93
+          },
+          {
+            "level": 20,
+            "species": 104
+          },
+          {
+            "level": 22,
+            "species": 104
+          },
+          {
+            "level": 24,
+            "species": 92
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_TOWER_5F",
+      "name": "Pokemon Tower 5F",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 20,
+            "species": 92
+          },
+          {
+            "level": 21,
+            "species": 92
+          },
+          {
+            "level": 22,
+            "species": 92
+          },
+          {
+            "level": 23,
+            "species": 92
+          },
+          {
+            "level": 19,
+            "species": 92
+          },
+          {
+            "level": 18,
+            "species": 92
+          },
+          {
+            "level": 25,
+            "species": 93
+          },
+          {
+            "level": 20,
+            "species": 104
+          },
+          {
+            "level": 22,
+            "species": 104
+          },
+          {
+            "level": 24,
+            "species": 92
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_TOWER_6F",
+      "name": "Pokemon Tower 6F",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 21,
+            "species": 92
+          },
+          {
+            "level": 22,
+            "species": 92
+          },
+          {
+            "level": 23,
+            "species": 92
+          },
+          {
+            "level": 24,
+            "species": 92
+          },
+          {
+            "level": 20,
+            "species": 92
+          },
+          {
+            "level": 19,
+            "species": 92
+          },
+          {
+            "level": 26,
+            "species": 93
+          },
+          {
+            "level": 22,
+            "species": 104
+          },
+          {
+            "level": 24,
+            "species": 104
+          },
+          {
+            "level": 28,
+            "species": 93
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_TOWER_7F",
+      "name": "Pokemon Tower 7F",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 21,
+            "species": 92
+          },
+          {
+            "level": 22,
+            "species": 92
+          },
+          {
+            "level": 23,
+            "species": 92
+          },
+          {
+            "level": 24,
+            "species": 92
+          },
+          {
+            "level": 20,
+            "species": 92
+          },
+          {
+            "level": 28,
+            "species": 93
+          },
+          {
+            "level": 22,
+            "species": 104
+          },
+          {
+            "level": 24,
+            "species": 104
+          },
+          {
+            "level": 28,
+            "species": 93
+          },
+          {
+            "level": 30,
+            "species": 93
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_13",
+      "name": "Route 13",
+      "grass": {
+        "rate": 20,
+        "slots": [
+          {
+            "level": 24,
+            "species": 43
+          },
+          {
+            "level": 25,
+            "species": 16
+          },
+          {
+            "level": 27,
+            "species": 16
+          },
+          {
+            "level": 24,
+            "species": 48
+          },
+          {
+            "level": 22,
+            "species": 43
+          },
+          {
+            "level": 26,
+            "species": 48
+          },
+          {
+            "level": 26,
+            "species": 43
+          },
+          {
+            "level": 25,
+            "species": 132
+          },
+          {
+            "level": 28,
+            "species": 44
+          },
+          {
+            "level": 30,
+            "species": 44
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_14",
+      "name": "Route 14",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 24,
+            "species": 43
+          },
+          {
+            "level": 26,
+            "species": 16
+          },
+          {
+            "level": 23,
+            "species": 132
+          },
+          {
+            "level": 24,
+            "species": 48
+          },
+          {
+            "level": 22,
+            "species": 43
+          },
+          {
+            "level": 26,
+            "species": 48
+          },
+          {
+            "level": 26,
+            "species": 43
+          },
+          {
+            "level": 30,
+            "species": 44
+          },
+          {
+            "level": 28,
+            "species": 17
+          },
+          {
+            "level": 30,
+            "species": 17
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_15",
+      "name": "Route 15",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 24,
+            "species": 43
+          },
+          {
+            "level": 26,
+            "species": 132
+          },
+          {
+            "level": 23,
+            "species": 16
+          },
+          {
+            "level": 26,
+            "species": 48
+          },
+          {
+            "level": 22,
+            "species": 43
+          },
+          {
+            "level": 28,
+            "species": 48
+          },
+          {
+            "level": 26,
+            "species": 43
+          },
+          {
+            "level": 30,
+            "species": 44
+          },
+          {
+            "level": 28,
+            "species": 17
+          },
+          {
+            "level": 30,
+            "species": 17
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_16",
+      "name": "Route 16",
+      "grass": {
+        "rate": 25,
+        "slots": [
+          {
+            "level": 20,
+            "species": 21
+          },
+          {
+            "level": 22,
+            "species": 21
+          },
+          {
+            "level": 18,
+            "species": 19
+          },
+          {
+            "level": 20,
+            "species": 84
+          },
+          {
+            "level": 20,
+            "species": 19
+          },
+          {
+            "level": 18,
+            "species": 84
+          },
+          {
+            "level": 22,
+            "species": 84
+          },
+          {
+            "level": 22,
+            "species": 19
+          },
+          {
+            "level": 23,
+            "species": 20
+          },
+          {
+            "level": 25,
+            "species": 20
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_17",
+      "name": "Route 17",
+      "grass": {
+        "rate": 25,
+        "slots": [
+          {
+            "level": 20,
+            "species": 21
+          },
+          {
+            "level": 22,
+            "species": 21
+          },
+          {
+            "level": 25,
+            "species": 20
+          },
+          {
+            "level": 24,
+            "species": 84
+          },
+          {
+            "level": 27,
+            "species": 20
+          },
+          {
+            "level": 26,
+            "species": 84
+          },
+          {
+            "level": 28,
+            "species": 84
+          },
+          {
+            "level": 29,
+            "species": 20
+          },
+          {
+            "level": 25,
+            "species": 22
+          },
+          {
+            "level": 27,
+            "species": 22
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_18",
+      "name": "Route 18",
+      "grass": {
+        "rate": 25,
+        "slots": [
+          {
+            "level": 20,
+            "species": 21
+          },
+          {
+            "level": 22,
+            "species": 21
+          },
+          {
+            "level": 25,
+            "species": 20
+          },
+          {
+            "level": 24,
+            "species": 84
+          },
+          {
+            "level": 25,
+            "species": 22
+          },
+          {
+            "level": 26,
+            "species": 84
+          },
+          {
+            "level": 28,
+            "species": 84
+          },
+          {
+            "level": 29,
+            "species": 20
+          },
+          {
+            "level": 27,
+            "species": 22
+          },
+          {
+            "level": 29,
+            "species": 22
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "SAFARI_ZONE_CENTER",
+      "name": "Safari Zone Center",
+      "grass": {
+        "rate": 30,
+        "slots": [
+          {
+            "level": 22,
+            "species": 32
+          },
+          {
+            "level": 25,
+            "species": 111
+          },
+          {
+            "level": 22,
+            "species": 48
+          },
+          {
+            "level": 24,
+            "species": 102
+          },
+          {
+            "level": 31,
+            "species": 33
+          },
+          {
+            "level": 25,
+            "species": 102
+          },
+          {
+            "level": 31,
+            "species": 30
+          },
+          {
+            "level": 30,
+            "species": 47
+          },
+          {
+            "level": 23,
+            "species": 123
+          },
+          {
+            "level": 23,
+            "species": 113
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "SAFARI_ZONE_EAST",
+      "name": "Safari Zone East",
+      "grass": {
+        "rate": 30,
+        "slots": [
+          {
+            "level": 24,
+            "species": 32
+          },
+          {
+            "level": 26,
+            "species": 84
+          },
+          {
+            "level": 22,
+            "species": 46
+          },
+          {
+            "level": 25,
+            "species": 102
+          },
+          {
+            "level": 33,
+            "species": 33
+          },
+          {
+            "level": 23,
+            "species": 102
+          },
+          {
+            "level": 24,
+            "species": 29
+          },
+          {
+            "level": 25,
+            "species": 47
+          },
+          {
+            "level": 25,
+            "species": 115
+          },
+          {
+            "level": 28,
+            "species": 123
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "SAFARI_ZONE_NORTH",
+      "name": "Safari Zone North",
+      "grass": {
+        "rate": 30,
+        "slots": [
+          {
+            "level": 22,
+            "species": 32
+          },
+          {
+            "level": 26,
+            "species": 111
+          },
+          {
+            "level": 23,
+            "species": 46
+          },
+          {
+            "level": 25,
+            "species": 102
+          },
+          {
+            "level": 30,
+            "species": 33
+          },
+          {
+            "level": 27,
+            "species": 102
+          },
+          {
+            "level": 30,
+            "species": 30
+          },
+          {
+            "level": 32,
+            "species": 49
+          },
+          {
+            "level": 26,
+            "species": 113
+          },
+          {
+            "level": 28,
+            "species": 128
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "SAFARI_ZONE_WEST",
+      "name": "Safari Zone West",
+      "grass": {
+        "rate": 30,
+        "slots": [
+          {
+            "level": 25,
+            "species": 32
+          },
+          {
+            "level": 26,
+            "species": 84
+          },
+          {
+            "level": 23,
+            "species": 48
+          },
+          {
+            "level": 24,
+            "species": 102
+          },
+          {
+            "level": 33,
+            "species": 33
+          },
+          {
+            "level": 26,
+            "species": 102
+          },
+          {
+            "level": 25,
+            "species": 29
+          },
+          {
+            "level": 31,
+            "species": 49
+          },
+          {
+            "level": 26,
+            "species": 128
+          },
+          {
+            "level": 28,
+            "species": 115
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "SEA_ROUTES",
+      "name": "Sea Routes",
+      "grass": {
+        "rate": 0,
+        "slots": []
+      },
+      "water": {
+        "rate": 5,
+        "slots": [
+          {
+            "level": 5,
+            "species": 72
+          },
+          {
+            "level": 10,
+            "species": 72
+          },
+          {
+            "level": 15,
+            "species": 72
+          },
+          {
+            "level": 5,
+            "species": 72
+          },
+          {
+            "level": 10,
+            "species": 72
+          },
+          {
+            "level": 15,
+            "species": 72
+          },
+          {
+            "level": 20,
+            "species": 72
+          },
+          {
+            "level": 30,
+            "species": 72
+          },
+          {
+            "level": 35,
+            "species": 72
+          },
+          {
+            "level": 40,
+            "species": 72
+          }
+        ]
+      }
+    },
+    {
+      "key": "SEAFOAM_ISLANDS_1F",
+      "name": "Seafoam Islands 1F",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 30,
+            "species": 86
+          },
+          {
+            "level": 30,
+            "species": 79
+          },
+          {
+            "level": 30,
+            "species": 90
+          },
+          {
+            "level": 30,
+            "species": 116
+          },
+          {
+            "level": 28,
+            "species": 116
+          },
+          {
+            "level": 21,
+            "species": 41
+          },
+          {
+            "level": 29,
+            "species": 42
+          },
+          {
+            "level": 28,
+            "species": 54
+          },
+          {
+            "level": 28,
+            "species": 90
+          },
+          {
+            "level": 38,
+            "species": 55
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "SEAFOAM_ISLANDS_B1F",
+      "name": "Seafoam Islands B1f",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 30,
+            "species": 120
+          },
+          {
+            "level": 30,
+            "species": 116
+          },
+          {
+            "level": 32,
+            "species": 90
+          },
+          {
+            "level": 32,
+            "species": 116
+          },
+          {
+            "level": 28,
+            "species": 79
+          },
+          {
+            "level": 30,
+            "species": 86
+          },
+          {
+            "level": 30,
+            "species": 79
+          },
+          {
+            "level": 28,
+            "species": 86
+          },
+          {
+            "level": 38,
+            "species": 87
+          },
+          {
+            "level": 37,
+            "species": 117
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "SEAFOAM_ISLANDS_B2F",
+      "name": "Seafoam Islands B2f",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 30,
+            "species": 86
+          },
+          {
+            "level": 30,
+            "species": 79
+          },
+          {
+            "level": 32,
+            "species": 86
+          },
+          {
+            "level": 32,
+            "species": 79
+          },
+          {
+            "level": 28,
+            "species": 116
+          },
+          {
+            "level": 30,
+            "species": 120
+          },
+          {
+            "level": 30,
+            "species": 116
+          },
+          {
+            "level": 28,
+            "species": 90
+          },
+          {
+            "level": 30,
+            "species": 42
+          },
+          {
+            "level": 37,
+            "species": 80
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "SEAFOAM_ISLANDS_B3F",
+      "name": "Seafoam Islands B3f",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 31,
+            "species": 79
+          },
+          {
+            "level": 31,
+            "species": 86
+          },
+          {
+            "level": 33,
+            "species": 79
+          },
+          {
+            "level": 33,
+            "species": 86
+          },
+          {
+            "level": 29,
+            "species": 116
+          },
+          {
+            "level": 31,
+            "species": 90
+          },
+          {
+            "level": 31,
+            "species": 116
+          },
+          {
+            "level": 29,
+            "species": 90
+          },
+          {
+            "level": 39,
+            "species": 117
+          },
+          {
+            "level": 37,
+            "species": 87
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "SEAFOAM_ISLANDS_B4F",
+      "name": "Seafoam Islands B4f",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 31,
+            "species": 116
+          },
+          {
+            "level": 31,
+            "species": 90
+          },
+          {
+            "level": 33,
+            "species": 116
+          },
+          {
+            "level": 33,
+            "species": 90
+          },
+          {
+            "level": 29,
+            "species": 79
+          },
+          {
+            "level": 31,
+            "species": 86
+          },
+          {
+            "level": 31,
+            "species": 79
+          },
+          {
+            "level": 29,
+            "species": 86
+          },
+          {
+            "level": 39,
+            "species": 80
+          },
+          {
+            "level": 32,
+            "species": 42
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_MANSION_1F",
+      "name": "Pokemon Mansion 1F",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 32,
+            "species": 109
+          },
+          {
+            "level": 30,
+            "species": 109
+          },
+          {
+            "level": 34,
+            "species": 77
+          },
+          {
+            "level": 30,
+            "species": 77
+          },
+          {
+            "level": 34,
+            "species": 58
+          },
+          {
+            "level": 32,
+            "species": 77
+          },
+          {
+            "level": 30,
+            "species": 88
+          },
+          {
+            "level": 28,
+            "species": 77
+          },
+          {
+            "level": 37,
+            "species": 110
+          },
+          {
+            "level": 39,
+            "species": 89
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_MANSION_2F",
+      "name": "Pokemon Mansion 2F",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 32,
+            "species": 58
+          },
+          {
+            "level": 34,
+            "species": 109
+          },
+          {
+            "level": 34,
+            "species": 109
+          },
+          {
+            "level": 30,
+            "species": 77
+          },
+          {
+            "level": 30,
+            "species": 109
+          },
+          {
+            "level": 32,
+            "species": 77
+          },
+          {
+            "level": 30,
+            "species": 88
+          },
+          {
+            "level": 28,
+            "species": 77
+          },
+          {
+            "level": 39,
+            "species": 110
+          },
+          {
+            "level": 37,
+            "species": 89
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_MANSION_3F",
+      "name": "Pokemon Mansion 3F",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 31,
+            "species": 109
+          },
+          {
+            "level": 33,
+            "species": 58
+          },
+          {
+            "level": 35,
+            "species": 109
+          },
+          {
+            "level": 32,
+            "species": 77
+          },
+          {
+            "level": 34,
+            "species": 77
+          },
+          {
+            "level": 40,
+            "species": 110
+          },
+          {
+            "level": 34,
+            "species": 88
+          },
+          {
+            "level": 38,
+            "species": 110
+          },
+          {
+            "level": 36,
+            "species": 77
+          },
+          {
+            "level": 42,
+            "species": 89
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POKEMON_MANSION_B1F",
+      "name": "Pokemon Mansion B1f",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 33,
+            "species": 109
+          },
+          {
+            "level": 31,
+            "species": 109
+          },
+          {
+            "level": 35,
+            "species": 58
+          },
+          {
+            "level": 32,
+            "species": 77
+          },
+          {
+            "level": 31,
+            "species": 109
+          },
+          {
+            "level": 40,
+            "species": 110
+          },
+          {
+            "level": 34,
+            "species": 77
+          },
+          {
+            "level": 35,
+            "species": 88
+          },
+          {
+            "level": 42,
+            "species": 110
+          },
+          {
+            "level": 42,
+            "species": 89
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_21",
+      "name": "Route 21",
+      "grass": {
+        "rate": 25,
+        "slots": [
+          {
+            "level": 21,
+            "species": 19
+          },
+          {
+            "level": 23,
+            "species": 16
+          },
+          {
+            "level": 30,
+            "species": 20
+          },
+          {
+            "level": 23,
+            "species": 19
+          },
+          {
+            "level": 21,
+            "species": 16
+          },
+          {
+            "level": 30,
+            "species": 17
+          },
+          {
+            "level": 32,
+            "species": 17
+          },
+          {
+            "level": 28,
+            "species": 114
+          },
+          {
+            "level": 30,
+            "species": 114
+          },
+          {
+            "level": 32,
+            "species": 114
+          }
+        ]
+      },
+      "water": {
+        "rate": 5,
+        "slots": [
+          {
+            "level": 5,
+            "species": 72
+          },
+          {
+            "level": 10,
+            "species": 72
+          },
+          {
+            "level": 15,
+            "species": 72
+          },
+          {
+            "level": 5,
+            "species": 72
+          },
+          {
+            "level": 10,
+            "species": 72
+          },
+          {
+            "level": 15,
+            "species": 72
+          },
+          {
+            "level": 20,
+            "species": 72
+          },
+          {
+            "level": 30,
+            "species": 72
+          },
+          {
+            "level": 35,
+            "species": 72
+          },
+          {
+            "level": 40,
+            "species": 72
+          }
+        ]
+      }
+    },
+    {
+      "key": "CERULEAN_CAVE_1F",
+      "name": "Cerulean Cave 1F",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 46,
+            "species": 42
+          },
+          {
+            "level": 46,
+            "species": 97
+          },
+          {
+            "level": 46,
+            "species": 82
+          },
+          {
+            "level": 49,
+            "species": 85
+          },
+          {
+            "level": 49,
+            "species": 49
+          },
+          {
+            "level": 52,
+            "species": 24
+          },
+          {
+            "level": 49,
+            "species": 64
+          },
+          {
+            "level": 52,
+            "species": 47
+          },
+          {
+            "level": 53,
+            "species": 26
+          },
+          {
+            "level": 53,
+            "species": 132
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "CERULEAN_CAVE_2F",
+      "name": "Cerulean Cave 2F",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 51,
+            "species": 85
+          },
+          {
+            "level": 51,
+            "species": 49
+          },
+          {
+            "level": 51,
+            "species": 64
+          },
+          {
+            "level": 52,
+            "species": 112
+          },
+          {
+            "level": 52,
+            "species": 105
+          },
+          {
+            "level": 52,
+            "species": 101
+          },
+          {
+            "level": 56,
+            "species": 113
+          },
+          {
+            "level": 54,
+            "species": 40
+          },
+          {
+            "level": 55,
+            "species": 132
+          },
+          {
+            "level": 60,
+            "species": 132
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "CERULEAN_CAVE_B1F",
+      "name": "Cerulean Cave B1f",
+      "grass": {
+        "rate": 25,
+        "slots": [
+          {
+            "level": 55,
+            "species": 112
+          },
+          {
+            "level": 55,
+            "species": 105
+          },
+          {
+            "level": 55,
+            "species": 101
+          },
+          {
+            "level": 64,
+            "species": 113
+          },
+          {
+            "level": 64,
+            "species": 47
+          },
+          {
+            "level": 64,
+            "species": 26
+          },
+          {
+            "level": 57,
+            "species": 24
+          },
+          {
+            "level": 65,
+            "species": 132
+          },
+          {
+            "level": 63,
+            "species": 132
+          },
+          {
+            "level": 67,
+            "species": 132
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "POWER_PLANT",
+      "name": "Power Plant",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 21,
+            "species": 100
+          },
+          {
+            "level": 21,
+            "species": 81
+          },
+          {
+            "level": 20,
+            "species": 25
+          },
+          {
+            "level": 24,
+            "species": 25
+          },
+          {
+            "level": 23,
+            "species": 81
+          },
+          {
+            "level": 23,
+            "species": 100
+          },
+          {
+            "level": 32,
+            "species": 82
+          },
+          {
+            "level": 35,
+            "species": 82
+          },
+          {
+            "level": 33,
+            "species": 125
+          },
+          {
+            "level": 36,
+            "species": 125
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "ROUTE_23",
+      "name": "Route 23",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 26,
+            "species": 23
+          },
+          {
+            "level": 33,
+            "species": 132
+          },
+          {
+            "level": 26,
+            "species": 21
+          },
+          {
+            "level": 38,
+            "species": 22
+          },
+          {
+            "level": 38,
+            "species": 132
+          },
+          {
+            "level": 38,
+            "species": 22
+          },
+          {
+            "level": 41,
+            "species": 24
+          },
+          {
+            "level": 43,
+            "species": 132
+          },
+          {
+            "level": 41,
+            "species": 22
+          },
+          {
+            "level": 43,
+            "species": 22
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "VICTORY_ROAD_2F",
+      "name": "Victory Road 2F",
+      "grass": {
+        "rate": 10,
+        "slots": [
+          {
+            "level": 22,
+            "species": 66
+          },
+          {
+            "level": 24,
+            "species": 74
+          },
+          {
+            "level": 26,
+            "species": 41
+          },
+          {
+            "level": 36,
+            "species": 95
+          },
+          {
+            "level": 39,
+            "species": 95
+          },
+          {
+            "level": 42,
+            "species": 95
+          },
+          {
+            "level": 41,
+            "species": 67
+          },
+          {
+            "level": 40,
+            "species": 42
+          },
+          {
+            "level": 40,
+            "species": 105
+          },
+          {
+            "level": 43,
+            "species": 75
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "VICTORY_ROAD_3F",
+      "name": "Victory Road 3F",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 24,
+            "species": 66
+          },
+          {
+            "level": 26,
+            "species": 74
+          },
+          {
+            "level": 22,
+            "species": 41
+          },
+          {
+            "level": 42,
+            "species": 95
+          },
+          {
+            "level": 40,
+            "species": 49
+          },
+          {
+            "level": 45,
+            "species": 95
+          },
+          {
+            "level": 43,
+            "species": 75
+          },
+          {
+            "level": 41,
+            "species": 42
+          },
+          {
+            "level": 42,
+            "species": 67
+          },
+          {
+            "level": 45,
+            "species": 67
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "VICTORY_ROAD_1F",
+      "name": "Victory Road 1F",
+      "grass": {
+        "rate": 15,
+        "slots": [
+          {
+            "level": 24,
+            "species": 66
+          },
+          {
+            "level": 26,
+            "species": 74
+          },
+          {
+            "level": 22,
+            "species": 41
+          },
+          {
+            "level": 36,
+            "species": 95
+          },
+          {
+            "level": 39,
+            "species": 95
+          },
+          {
+            "level": 42,
+            "species": 95
+          },
+          {
+            "level": 41,
+            "species": 75
+          },
+          {
+            "level": 41,
+            "species": 42
+          },
+          {
+            "level": 42,
+            "species": 67
+          },
+          {
+            "level": 43,
+            "species": 105
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    },
+    {
+      "key": "DIGLETTS_CAVE",
+      "name": "Digletts Cave",
+      "grass": {
+        "rate": 20,
+        "slots": [
+          {
+            "level": 18,
+            "species": 50
+          },
+          {
+            "level": 19,
+            "species": 50
+          },
+          {
+            "level": 17,
+            "species": 50
+          },
+          {
+            "level": 20,
+            "species": 50
+          },
+          {
+            "level": 16,
+            "species": 50
+          },
+          {
+            "level": 15,
+            "species": 50
+          },
+          {
+            "level": 21,
+            "species": 50
+          },
+          {
+            "level": 22,
+            "species": 50
+          },
+          {
+            "level": 29,
+            "species": 51
+          },
+          {
+            "level": 31,
+            "species": 51
+          }
+        ]
+      },
+      "water": {
+        "rate": 0,
+        "slots": []
+      }
+    }
+  ]
+}

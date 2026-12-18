@@ -57,9 +57,13 @@ void main() {
         'trainer_instances.json': 334,
         'trainers.json': 47,
         'wild.json': 58,
+        'wild_red.json': 58,
+        'wild_blue.json': 58,
         'fishing.json': 3,
         'trades.json': 10,
         'prizes.json': 3,
+        'prizes_red.json': 3,
+        'prizes_blue.json': 3,
       };
       for (final entry in counts.entries) {
         final doc = _load(entry.key);

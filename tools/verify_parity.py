@@ -71,12 +71,20 @@ def main() -> int:
     types = json.loads(rendered["types.json"])
     items_doc = json.loads(rendered["items.json"])
     trainers = json.loads(rendered["trainers.json"])["classes"]
-    wild = json.loads(rendered["wild.json"])["maps"]
+    wild_red = json.loads(rendered["wild_red.json"])["maps"]
+    wild_blue = json.loads(rendered["wild_blue.json"])["maps"]
+    if rendered["wild.json"] != rendered["wild_red.json"]:
+        fail(problems, "wild.json deve ser alias de wild_red.json")
+    wild = wild_red
     marts = json.loads(rendered["marts.json"])["marts"]
     dialogue = json.loads(rendered["trainer_dialogue.json"])["trainers"]
     instances = json.loads(rendered["trainer_instances.json"])["trainers"]
     trades = json.loads(rendered["trades.json"])["trades"]
-    prizes = json.loads(rendered["prizes.json"])["vendors"]
+    prizes_red = json.loads(rendered["prizes_red.json"])["vendors"]
+    prizes_blue = json.loads(rendered["prizes_blue.json"])["vendors"]
+    if rendered["prizes.json"] != rendered["prizes_red.json"]:
+        fail(problems, "prizes.json deve ser alias de prizes_red.json")
+    prizes = prizes_red
     fishing = json.loads(rendered["fishing.json"])
 
     species_keys = {s["key"] for s in species}
@@ -110,27 +118,64 @@ def main() -> int:
             fail(problems, f"{prefix}: dialogSet inválido {t['dialogSet']}")
         if not t["nickname"]:
             fail(problems, f"{prefix}: sem apelido")
-    prize_ids = {v["id"] for v in prizes}
-    prize_text_ids = {v["textId"] for v in prizes}
-    if len(prizes) != 3 or len(prize_ids) != 3 or len(prize_text_ids) != 3:
-        fail(problems, "bancas de prêmios devem ser 3 entradas únicas")
-    for v in prizes:
-        prefix = f"banca {v['id']}"
-        if len(v["prizes"]) != 3:
-            fail(problems, f"{prefix}: esperava 3 prêmios")
-        for prize in v["prizes"]:
-            if prize["price"] <= 0:
-                fail(problems, f"{prefix}: preço inválido")
-            if prize["kind"] == "mon":
-                if prize["species"] not in species_slugs:
-                    fail(problems, f"{prefix}: espécie inválida {prize['species']}")
-                if not (1 <= prize["level"] <= 100):
-                    fail(problems, f"{prefix}: nível inválido {prize['level']}")
-            elif prize["kind"] == "tm":
-                if prize["item"] not in machine_runtime_ids:
-                    fail(problems, f"{prefix}: TM inválida {prize['item']}")
-            else:
-                fail(problems, f"{prefix}: tipo de prêmio inválido")
+    if prizes_red != prizes:
+        fail(problems, "prizes_red.json divergente de prizes.json")
+    for label_ver, vendors in (("red", prizes_red), ("blue", prizes_blue)):
+        prize_ids = {v["id"] for v in vendors}
+        prize_text_ids = {v["textId"] for v in vendors}
+        if len(vendors) != 3 or len(prize_ids) != 3 or len(prize_text_ids) != 3:
+            fail(problems, f"{label_ver}: bancas de prêmios devem ser 3 entradas únicas")
+        for v in vendors:
+            prefix = f"{label_ver}/banca {v['id']}"
+            if len(v["prizes"]) != 3:
+                fail(problems, f"{prefix}: esperava 3 prêmios")
+            for prize in v["prizes"]:
+                if prize["price"] <= 0:
+                    fail(problems, f"{prefix}: preço inválido")
+                if prize["kind"] == "mon":
+                    if prize["species"] not in species_slugs:
+                        fail(problems, f"{prefix}: espécie inválida {prize['species']}")
+                    if not (1 <= prize["level"] <= 100):
+                        fail(problems, f"{prefix}: nível inválido {prize['level']}")
+                elif prize["kind"] == "tm":
+                    if prize["item"] not in machine_runtime_ids:
+                        fail(problems, f"{prefix}: TM inválida {prize['item']}")
+                else:
+                    fail(problems, f"{prefix}: tipo de prêmio inválido")
+
+    def prize_signature(vendors):
+        return {
+            v["id"]: [
+                (p.get("species") or p.get("item"), p.get("level"), p["price"])
+                for p in v["prizes"]
+            ]
+            for v in vendors
+        }
+
+    if prize_signature(prizes_red)["mon1"] != [
+        ("abra", 9, 180),
+        ("clefairy", 8, 500),
+        ("nidorina", 17, 1200),
+    ]:
+        fail(problems, "prêmios Red mon1 divergentes do prizes.asm")
+    if prize_signature(prizes_blue)["mon1"] != [
+        ("abra", 6, 120),
+        ("clefairy", 12, 750),
+        ("nidorino", 17, 1200),
+    ]:
+        fail(problems, "prêmios Blue mon1 divergentes do prizes.asm")
+    if prize_signature(prizes_red)["mon2"] != [
+        ("dratini", 18, 2800),
+        ("scyther", 25, 5500),
+        ("porygon", 26, 9999),
+    ]:
+        fail(problems, "prêmios Red mon2 divergentes do prizes.asm")
+    if prize_signature(prizes_blue)["mon2"] != [
+        ("pinsir", 20, 2500),
+        ("dratini", 24, 4600),
+        ("porygon", 18, 6500),
+    ]:
+        fail(problems, "prêmios Blue mon2 divergentes do prizes.asm")
     if [s["dexNumber"] for s in species] != list(range(1, 152)):
         fail(problems, "espécies não cobrem 1..151")
     if len({s["internalIndex"] for s in species}) != 151:
@@ -147,6 +192,33 @@ def main() -> int:
         fail(problems, "treinadores não cobrem 1..47")
     if len({m["key"] for m in wild}) != len(wild):
         fail(problems, "chave de mapa selvagem duplicada")
+    if len(wild_blue) != 58 or len({m["key"] for m in wild_blue}) != 58:
+        fail(problems, "wild_blue.json deve ter 58 áreas únicas")
+    if [m["key"] for m in wild_red] != [m["key"] for m in wild_blue]:
+        fail(problems, "wild_blue.json deve ter as mesmas áreas do Red")
+    diff_maps = [
+        r["key"]
+        for r, b in zip(wild_red, wild_blue)
+        if r["grass"] != b["grass"] or r["water"] != b["water"]
+    ]
+    if len(diff_maps) != 34:
+        fail(problems, f"esperava 34 mapas diferentes entre Red e Blue, achei {len(diff_maps)}")
+    red_by_key = {m["key"]: m for m in wild_red}
+    blue_by_key = {m["key"]: m for m in wild_blue}
+
+    def grass_species(dex_to_species, area):
+        return [
+            dex_to_species[s["species"]]
+            for s in ((area.get("grass") or {}).get("slots", []))
+        ]
+
+    dex_to_species = {s["dexNumber"]: s["slug"] for s in species}
+    route22_red = grass_species(dex_to_species, red_by_key["ROUTE_22"])
+    route22_blue = grass_species(dex_to_species, blue_by_key["ROUTE_22"])
+    if (route22_red.count("nidoranm"), route22_red.count("nidoranf")) != (3, 2):
+        fail(problems, "Route 22 Red deveria ter 3 Nidoran♂ e 2 Nidoran♀")
+    if (route22_blue.count("nidoranm"), route22_blue.count("nidoranf")) != (2, 3):
+        fail(problems, "Route 22 Blue deveria ter 2 Nidoran♂ e 3 Nidoran♀")
     if len(marts) != 16 or len({m["key"] for m in marts}) != len(marts):
         fail(problems, "lojas não cobrem 16 entradas únicas")
     if sum(1 for m in marts if m["unreferenced"]) != 2:
@@ -501,20 +573,30 @@ def main() -> int:
     if super_rod.get("maps", {}).get("route_12") != 7:
         fail(problems, "pesca: route_12 deveria usar o grupo 7")
 
-    for area in wild:
-        for kind in ("grass", "water"):
-            data = area[kind]
-            if data is None:
-                continue
-            if not (0 <= data["rate"] <= 255):
-                fail(problems, f"selvagem {area['key']}/{kind}: rate inválido")
-            if data["rate"] > 0 and len(data["slots"]) != 10:
-                fail(problems, f"selvagem {area['key']}/{kind}: {len(data['slots'])} slots")
-            for slot in data["slots"]:
-                if slot["species"] not in dex_numbers:
-                    fail(problems, f"selvagem {area['key']}/{kind}: espécie inválida")
-                if not (1 <= slot["level"] <= 100):
-                    fail(problems, f"selvagem {area['key']}/{kind}: nível inválido")
+    for label_ver, areas in (("red", wild_red), ("blue", wild_blue)):
+        for area in areas:
+            for kind in ("grass", "water"):
+                data = area[kind]
+                if data is None:
+                    continue
+                if not (0 <= data["rate"] <= 255):
+                    fail(problems, f"{label_ver}/{area['key']}/{kind}: rate inválido")
+                if data["rate"] > 0 and len(data["slots"]) != 10:
+                    fail(
+                        problems,
+                        f"{label_ver}/{area['key']}/{kind}: {len(data['slots'])} slots",
+                    )
+                for slot in data["slots"]:
+                    if slot["species"] not in dex_numbers:
+                        fail(
+                            problems,
+                            f"{label_ver}/{area['key']}/{kind}: espécie inválida",
+                        )
+                    if not (1 <= slot["level"] <= 100):
+                        fail(
+                            problems,
+                            f"{label_ver}/{area['key']}/{kind}: nível inválido",
+                        )
 
     if problems:
         for p in problems:
@@ -526,10 +608,12 @@ def main() -> int:
         "Paridade: OK "
         f"({len(species)} espécies, {len(moves)} golpes, {len(types['matchups'])} matchups, "
         f"{len(items_doc['items'])}+{len(items_doc['machines'])} itens, "
-        f"{len(trainers)} treinadores, {len(wild)} áreas selvagens, "
+        f"{len(trainers)} treinadores, {len(wild)} áreas selvagens Red/"
+        f"{len(wild_blue)} Blue, "
         f"{len(marts)} lojas, {len(dialogue)} falas de treinador, "
         f"{len(instances)} treinadores de mapa, "
-        f"{len(trades)} trocas, {len(prizes)} bancas de prêmios, "
+        f"{len(trades)} trocas, {len(prizes)} bancas de prêmios Red/"
+        f"{len(prizes_blue)} Blue, "
         f"{len(maps)} mapas de pesca, "
         f"{len(script_files) - 1} scripts)"
     )

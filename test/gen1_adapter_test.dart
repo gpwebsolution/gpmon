@@ -22,7 +22,8 @@ void main() {
       moves: _load('moves.json'),
       items: _load('items.json'),
       species: _load('species.json'),
-      wild: _load('wild.json'),
+      wild: _load('wild_red.json'),
+      wildBlue: _load('wild_blue.json'),
       marts: _load('marts.json'),
       trainers: _load('trainers.json'),
       dialogue: _load('trainer_dialogue.json'),
@@ -36,6 +37,15 @@ void main() {
     expect(data.items, hasLength(138));
     expect(data.species.keys.toSet(), hasLength(151));
     expect(data.moves.keys.toSet(), hasLength(165));
+  });
+
+  test('tabelas selvagens Red e Blue são distintas', () {
+    expect(data.encounters, hasLength(57));
+    expect(data.encountersBlue, hasLength(57));
+    expect(
+      data.encounters['route_22']!.slots.map((s) => s.species).toList(),
+      isNot(data.encountersBlue['route_22']!.slots.map((s) => s.species)),
+    );
   });
 
   test('tabela de tipos usa fatores 2/1/0.5/0', () {

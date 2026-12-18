@@ -1882,7 +1882,10 @@ def build_wild(pokered: Path, maps: dict, version: str = "RED") -> dict:
                 "water": data.get("water"),
             }
         )
-    return {"meta": {**META, "count": len(out)}, "maps": out}
+    return {
+        "meta": {**META, "version": version.upper(), "count": len(out)},
+        "maps": out,
+    }
 
 
 # --------------------------------------------------------------------------
@@ -2087,7 +2090,10 @@ def build_prizes(
             "prizes": tm_prizes,
         },
     ]
-    return {"meta": {**META, "count": len(vendors)}, "vendors": vendors}
+    return {
+        "meta": {**META, "version": version.upper(), "count": len(vendors)},
+        "vendors": vendors,
+    }
 
 
 # --------------------------------------------------------------------------
@@ -2248,13 +2254,22 @@ def build_all(pokered: Path, ptbr: Path | None = None) -> dict[str, str]:
         "trainer_instances.json": build_trainer_instances(
             pokered, trainers_doc, dialogue_doc
         ),
-        "wild.json": build_wild(pokered, maps),
         "fishing.json": build_fishing(pokered, maps),
         "starters.json": build_starters(pokered),
     }
+    wild_red = build_wild(pokered, maps, "RED")
+    payloads["wild_red.json"] = wild_red
+    payloads["wild_blue.json"] = build_wild(pokered, maps, "BLUE")
+    # Alias legado: `wild.json` continua sendo a tabela do Vermelho.
+    payloads["wild.json"] = wild_red
     payloads["trades.json"] = build_trades(pokered, payloads["species.json"])
-    payloads["prizes.json"] = build_prizes(
-        pokered, payloads["species.json"], payloads["items.json"]
+    prizes_red = build_prizes(
+        pokered, payloads["species.json"], payloads["items.json"], "RED"
+    )
+    payloads["prizes.json"] = prizes_red
+    payloads["prizes_red.json"] = prizes_red
+    payloads["prizes_blue.json"] = build_prizes(
+        pokered, payloads["species.json"], payloads["items.json"], "BLUE"
     )
     if ptbr is not None:
         payloads["text_pt.json"] = build_ptbr_text(pokered, ptbr, payloads)

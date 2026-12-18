@@ -687,11 +687,13 @@ class GameData {
   final Map<String, Item> items;
   final Map<String, TrainerDef> trainers;
   final Map<String, EncounterTable> encounters;
+  final Map<String, EncounterTable> encountersBlue;
   final Map<String, FishingRodDef> fishing;
   final Map<String, ShopDef> shops;
   final Map<String, TmDef> tms;
   final Map<String, TradeDef> trades;
   final Map<String, PrizeVendorDef> prizes;
+  final Map<String, PrizeVendorDef> prizesBlue;
   final Map<String, String> strings;
   final Map<String, String> stringsEn;
   final List<String> starters;
@@ -705,17 +707,27 @@ class GameData {
     required this.items,
     required this.trainers,
     required this.encounters,
+    this.encountersBlue = const {},
     this.fishing = const {},
     required this.shops,
     required this.tms,
     this.trades = const {},
     this.prizes = const {},
+    this.prizesBlue = const {},
     required this.strings,
     this.stringsEn = const {},
     required this.starters,
     required this.struggle,
     this.saveVersion = 2,
   });
+
+  /// Tabelas selvagens da versão escolhida no Novo Jogo (`red`/`blue`).
+  Map<String, EncounterTable> encountersFor(String gameVersion) =>
+      gameVersion == 'blue' ? encountersBlue : encounters;
+
+  /// Prêmios do Cassino da versão escolhida (`red`/`blue`).
+  Map<String, PrizeVendorDef> prizesFor(String gameVersion) =>
+      gameVersion == 'blue' ? prizesBlue : prizes;
 }
 
 class DataException implements Exception {

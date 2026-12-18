@@ -158,6 +158,39 @@ void main() {
         expect(GrowthX.fromId(entry.key.id), entry.key);
       }
     });
+
+    test('versões Red e Blue têm encontros e prêmios distintos', () {
+      final red = Data.encountersFor('red');
+      final blue = Data.encountersFor('blue');
+      expect(red, hasLength(57));
+      expect(blue, hasLength(57));
+      final redRoute22 = red['route_22']!.slots.map((s) => s.species).toList();
+      final blueRoute22 =
+          blue['route_22']!.slots.map((s) => s.species).toList();
+      expect(redRoute22.where((s) => s == 'nidoranm').length, 3);
+      expect(redRoute22.where((s) => s == 'nidoranf').length, 2);
+      expect(blueRoute22.where((s) => s == 'nidoranm').length, 2);
+      expect(blueRoute22.where((s) => s == 'nidoranf').length, 3);
+
+      expect(Data.prizesFor('red').keys.toSet(), {'mon1', 'mon2', 'tms'});
+      expect(Data.prizesFor('blue').keys.toSet(), {'mon1', 'mon2', 'tms'});
+      final blueV1 = Data.prizeVendorForTextId(
+        'TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_1',
+        version: 'blue',
+      )!;
+      expect(
+        blueV1.prizes.map((p) => '${p.species}:${p.level}:${p.price}'),
+        ['abra:6:120', 'clefairy:12:750', 'nidorino:17:1200'],
+      );
+      final blueV2 = Data.prizeVendorForTextId(
+        'TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_2',
+        version: 'blue',
+      )!;
+      expect(
+        blueV2.prizes.map((p) => '${p.species}:${p.level}:${p.price}'),
+        ['pinsir:20:2500', 'dratini:24:4600', 'porygon:18:6500'],
+      );
+    });
   });
 
   group('estado e save v2', () {
@@ -365,6 +398,38 @@ void main() {
       expect(await SaveService.load(slot: 0), isNull);
     });
 
+    test('save v6 é migrado para v7 e assume a versão Red', () async {
+      await SaveService.save(
+        GameState.newGame()..playerName = 'V6',
+        slot: 0,
+      );
+      final key = 'gpmon_save_v2_slot0';
+      final raw = await SaveService.storage.read(key);
+      final envelope = jsonDecode(raw!) as Map<String, dynamic>;
+      final state = Map<String, dynamic>.from(envelope['state'] as Map);
+      state['saveVersion'] = 6;
+      state.remove('gameVersion');
+      envelope['state'] = state;
+      envelope['checksum'] = _fnv(jsonEncode(state));
+      await SaveService.storage.write(key, jsonEncode(envelope));
+
+      SaveService.lastDiscardedSaveVersion = null;
+      final loaded = await SaveService.load(slot: 0);
+      expect(loaded, isNotNull);
+      expect(loaded!.saveVersion, 7);
+      expect(loaded.gameVersion, 'red');
+      expect(loaded.playerName, 'V6');
+      expect(SaveService.lastDiscardedSaveVersion, isNull);
+    });
+
+    test('save v7 da versão Azul preserva a versão', () async {
+      await SaveService.save(GameState.newGame(gameVersion: 'blue'), slot: 0);
+      final loaded = await SaveService.load(slot: 0);
+      expect(loaded, isNotNull);
+      expect(loaded!.saveVersion, 7);
+      expect(loaded.gameVersion, 'blue');
+    });
+
     test('save v6 sem checksum ou sem envelope é rejeitado', () async {
       final dir = Directory.systemTemp.createTempSync('gpmon_checksum_');
       addTearDown(() => dir.deleteSync(recursive: true));
@@ -410,4 +475,13 @@ void main() {
       expect(await idle.autosave(), isFalse);
     });
   });
+}
+
+int _fnv(String text) {
+  var hash = 0x811c9dc5;
+  for (final unit in text.codeUnits) {
+    hash ^= unit;
+    hash = (hash * 0x01000193) & 0xFFFFFFFF;
+  }
+  return hash;
 }

@@ -14,7 +14,7 @@ import '../game/models.dart';
 import '../game/name_entry.dart';
 import 'gb.dart';
 
-enum _Step { intro, gender, playerName, rivalName, ready }
+enum _Step { intro, gender, version, playerName, rivalName, ready }
 
 class NewGameIntro extends StatefulWidget {
   final GameController ctrl;
@@ -28,6 +28,7 @@ class _NewGameIntroState extends State<NewGameIntro> {
   _Step _step = _Step.intro;
   int _introPage = 0;
   int _gender = 0;
+  int _version = 0; // 0 = Vermelho, 1 = Azul
   NameEntry _entry = NameEntry();
   String _playerName = '';
   String _rivalName = '';
@@ -55,6 +56,8 @@ class _NewGameIntroState extends State<NewGameIntro> {
         _introBtn(b);
       case _Step.gender:
         _genderBtn(b);
+      case _Step.version:
+        _versionBtn(b);
       case _Step.playerName:
         _nameBtn(b, rival: false);
       case _Step.rivalName:
@@ -100,6 +103,23 @@ class _NewGameIntroState extends State<NewGameIntro> {
     }
     if (b == Btn.a) {
       AudioService.instance.sfx('sfx_select');
+      setState(() => _step = _Step.version);
+    }
+  }
+
+  void _versionBtn(Btn b) {
+    if (b == Btn.up || b == Btn.down || b == Btn.left || b == Btn.right) {
+      AudioService.instance.sfx('sfx_cursor');
+      setState(() => _version = 1 - _version);
+      return;
+    }
+    if (b == Btn.b) {
+      AudioService.instance.sfx('sfx_cancel');
+      setState(() => _step = _Step.gender);
+      return;
+    }
+    if (b == Btn.a) {
+      AudioService.instance.sfx('sfx_select');
       setState(() {
         _entry = NameEntry();
         _step = _Step.playerName;
@@ -136,7 +156,7 @@ class _NewGameIntroState extends State<NewGameIntro> {
             _entry = NameEntry(text: _playerName);
             _step = _Step.playerName;
           } else {
-            _step = _Step.gender;
+            _step = _Step.version;
           }
         });
         return;
@@ -183,6 +203,7 @@ class _NewGameIntroState extends State<NewGameIntro> {
       playerName: _playerName,
       rivalName: _rivalName,
       gender: _gender == 1 ? 'girl' : 'boy',
+      gameVersion: _version == 1 ? 'blue' : 'red',
     );
   }
 
@@ -194,6 +215,7 @@ class _NewGameIntroState extends State<NewGameIntro> {
         child: switch (_step) {
           _Step.intro => _introScreen(),
           _Step.gender => _genderScreen(),
+          _Step.version => _versionScreen(),
           _Step.playerName => _nameScreen(rival: false),
           _Step.rivalName => _nameScreen(rival: true),
           _Step.ready => _readyScreen(),
@@ -275,6 +297,62 @@ class _NewGameIntroState extends State<NewGameIntro> {
               'assets/images/chars/gen1/red.png'),
           option(1, Data.string('newgame_girl', 'MENINA'),
               'assets/images/chars/gen1/girl.png'),
+        ]),
+        const Spacer(),
+        Text(
+          'A CONFIRMA   B VOLTA',
+          style: Gb.text(size: 6, color: Gb.mid),
+        ),
+      ]),
+    );
+  }
+
+  Widget _versionScreen() {
+    Widget option(int index, String label) {
+      final selected = _version == index;
+      return Expanded(
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 2),
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(
+            color: selected ? Gb.shade : Colors.transparent,
+            border: Border.all(color: selected ? Gb.ink : Gb.mid, width: 1),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              selected ? const PixelCursor(size: 7) : const SizedBox(width: 7),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.clip,
+                  style: Gb.text(size: 7),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.all(6),
+      child: Column(children: [
+        GbBox(
+          padding: const EdgeInsets.fromLTRB(6, 5, 6, 5),
+          child: SizedBox(
+            width: double.infinity,
+            child: Text(
+              Data.string('newgame_version', ''),
+              style: Gb.text(size: 7),
+            ),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(children: [
+          option(0, Data.string('newgame_red', 'VERMELHO')),
+          option(1, Data.string('newgame_blue', 'AZUL')),
         ]),
         const Spacer(),
         Text(

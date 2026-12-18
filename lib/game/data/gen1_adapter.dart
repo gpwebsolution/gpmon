@@ -118,6 +118,7 @@ class Gen1Data {
   final Map<String, Item> items;
   final Map<String, Species> species;
   final Map<String, EncounterTable> encounters;
+  final Map<String, EncounterTable> encountersBlue;
   final Map<String, FishingRodDef> fishing;
   final Map<String, ShopDef> shops;
   final Map<String, TmDef> tms;
@@ -131,6 +132,7 @@ class Gen1Data {
     required this.items,
     required this.species,
     this.encounters = const {},
+    this.encountersBlue = const {},
     this.fishing = const {},
     this.shops = const {},
     this.tms = const {},
@@ -150,6 +152,7 @@ class Gen1DataAdapter {
     required Map<String, dynamic> items,
     required Map<String, dynamic> species,
     Map<String, dynamic>? wild,
+    Map<String, dynamic>? wildBlue,
     Map<String, dynamic>? fishing,
     Map<String, dynamic>? marts,
     Map<String, dynamic>? trainers,
@@ -200,6 +203,8 @@ class Gen1DataAdapter {
       items: parsedItems,
       species: parsedSpecies,
       encounters: wild == null ? const {} : parseEncounters(wild, species),
+      encountersBlue:
+          wildBlue == null ? const {} : parseEncounters(wildBlue, species),
       fishing: fishing == null ? const {} : parseFishing(fishing, species),
       shops:
           marts == null ? const {} : parseShops(marts, parsedItems, numericIds),

@@ -2,6 +2,7 @@
   "meta": {
     "source": "pret/pokered",
     "formatVersion": 1,
+    "version": "RED",
     "count": 58
   },
   "maps": [
