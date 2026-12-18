@@ -28,6 +28,7 @@ import 'tm_logic.dart';
 import 'tutorial.dart';
 import 'world/day_cycle.dart';
 import 'world/encounters.dart';
+import 'world/fishing.dart';
 import 'world/weather.dart';
 import 'world_game.dart';
 
@@ -81,15 +82,16 @@ const Set<String> _routeGateGuardTextIds = {
 };
 
 class GameController extends ChangeNotifier implements ScriptHost {
-  GameController({PlatformInfo? platform})
-      : platform = platform ?? const IoPlatformInfo() {
+  GameController({PlatformInfo? platform, Random? rng})
+      : platform = platform ?? const IoPlatformInfo(),
+        _rng = rng ?? Random() {
     input.onButtonDown = (b) {
       if (b.isDir || b == Btn.a || b == Btn.b) Haptics.light();
     };
   }
 
   final PlatformInfo platform;
-  final Random _rng = Random();
+  final Random _rng;
 
   GameState state = GameState.newGame();
   final InputRouter input = InputRouter();
@@ -1634,6 +1636,15 @@ class GameController extends ChangeNotifier implements ScriptHost {
       }
     }
     if (species == null || level == null) return;
+    _launchWildBattle(m, species, level, rareWild: rareWild);
+  }
+
+  void _launchWildBattle(
+    MapDef m,
+    String species,
+    int level, {
+    required bool rareWild,
+  }) {
     state.registerSeen(species);
     _battleNpc = null;
     _battleTrainerId = null;
@@ -1671,9 +1682,43 @@ class GameController extends ChangeNotifier implements ScriptHost {
     );
   }
 
-  /// Pesca (T3 liga a Vara a este ponto de entrada).
-  void startFishing(MapDef m, {String? tableId}) =>
-      startWild(m, tableId: tableId, method: EncounterMethod.fishing);
+  /// Pesca fiel ao Red: melhor vara da mochila, mensagens originais e a
+  /// tabela Old/Good/Super Rod (`assets/data/gen1/fishing.json`).
+  void startFishing(MapDef m) {
+    if (encounterPending || battle != null) return;
+    final rodId = FieldMoves.bestRod(state);
+    if (rodId == null) return;
+    final rod = Data.fishing[rodId] ?? Data.fishing['old_rod'];
+    if (rod == null) return;
+    final outcome = Fishing.roll(rod, mapId: m.id, rng: _rng);
+    final itemName = Data.items[rod.id]?.name ?? rodId;
+    final pages = <String>[
+      Data.format(
+        'fishing_used',
+        {'player': state.playerName, 'item': itemName},
+        '{player} usou {item}!',
+      ),
+    ];
+    AudioService.instance.sfx('sfx_heal_ailment');
+    switch (outcome.kind) {
+      case FishingOutcomeKind.bite:
+        pages.add(Data.string('fishing_bite', 'Oh!\nÉ uma fisgada!'));
+        showDialog(pages, onDone: () {
+          final species = outcome.species;
+          final level = outcome.level;
+          if (species == null || level == null) return;
+          _launchWildBattle(m, species, level, rareWild: false);
+        });
+      case FishingOutcomeKind.noNibble:
+        pages.add(Data.string('fishing_no_nibble', 'Nem uma mordida!'));
+        showDialog(pages);
+      case FishingOutcomeKind.nothingHere:
+        pages.add(
+          Data.string('fishing_nothing', 'Parece que não há\nnada aqui.'),
+        );
+        showDialog(pages);
+    }
+  }
 
   void startTrainer(NpcDef npc) {
     final script = _npcScript(npc);

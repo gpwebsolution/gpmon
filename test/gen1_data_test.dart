@@ -72,6 +72,7 @@ void main() {
         'trainer_dialogue.json',
         'trainer_instances.json',
         'wild.json',
+        'fishing.json',
         'trades.json',
         'prizes.json',
       ]) {

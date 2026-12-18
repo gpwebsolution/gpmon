@@ -194,16 +194,20 @@ void main() {
     expect(c.state.itemCount('rare_candy'), 0);
   });
 
-  test('startFishing usa a tabela de água do mapa Gen 1', () async {
+  test('startFishing com Old Rod pesca Magikarp nv5 (fiel ao Red)', () async {
     final c = GameController();
     addTearDown(c.dispose);
     c.state.team = [mon('bulbasaur', 10)];
-    final fish = Data.encounters['route_21_water']!;
-    final allowed = {for (final slot in fish.slots) slot.species};
+    c.state.addItem('old_rod', 1);
     c.startFishing(Maps.get('route_21'));
+    expect(c.dialog, isNotNull);
+    expect(c.dialog!.pages.first, contains('Vara Velha'));
+    expect(c.dialog!.pages.last, 'Oh!\nÉ uma fisgada!');
+    c.closeDialog(0);
     await Future<void>.delayed(Duration.zero);
     expect(c.battle, isNotNull);
-    expect(allowed, contains(c.battle!.enemyTeam.first.speciesId));
+    expect(c.battle!.enemyTeam.first.speciesId, 'magikarp');
+    expect(c.battle!.enemyTeam.first.level, 5);
   });
   testWidgets('pausa oferece VOAR e escolhe cidade visitada', (tester) async {
     tester.view.devicePixelRatio = 1;

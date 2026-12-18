@@ -1787,7 +1787,37 @@ def build_trainer_instances(
 # --------------------------------------------------------------------------
 # Encontros selvagens
 # --------------------------------------------------------------------------
-def build_wild(pokered: Path, maps: dict) -> dict:
+def version_filter(text: str, version: str = "RED") -> str:
+    """Seleciona os blocos `IF DEF(_RED)` / `IF DEF(_BLUE)` para a versão."""
+    version = version.upper()
+    stack: list[tuple[bool, bool]] = []
+    active = True
+    out = []
+    for raw in text.splitlines():
+        code = strip_comment(raw).strip()
+        if re.match(r"IF\s+DEF\(_RED\)", code):
+            cond = version == "RED"
+            stack.append((active, cond))
+            active = active and cond
+            continue
+        if re.match(r"IF\s+DEF\(_BLUE\)", code):
+            cond = version == "BLUE"
+            stack.append((active, cond))
+            active = active and cond
+            continue
+        if code.startswith("ELSE"):
+            parent, cond = stack[-1] if stack else (True, not active)
+            active = parent and not cond
+            continue
+        if code.startswith("ENDC"):
+            active = stack.pop()[0] if stack else True
+            continue
+        if active:
+            out.append(raw)
+    return "\n".join(out)
+
+
+def build_wild(pokered: Path, maps: dict, version: str = "RED") -> dict:
     map_consts, order = parse_const_table(pokered / "constants/map_constants.asm")
     by_norm = {}
     for key in order:
@@ -1813,33 +1843,9 @@ def build_wild(pokered: Path, maps: dict) -> dict:
                 parts.append(part.capitalize())
         return " ".join(parts)
 
-    def red_only(text: str) -> str:
-        """Escolhe a variante do Pokémon Red quando o asm tem IF DEF(_RED/_BLUE)."""
-        stack: list[bool] = []
-        active = True
-        out = []
-        for raw in text.splitlines():
-            code = strip_comment(raw).strip()
-            if re.match(r"IF\s+DEF\(_RED\)", code):
-                stack.append(active)
-                continue
-            if re.match(r"IF\s+DEF\(_BLUE\)", code):
-                stack.append(active)
-                active = False
-                continue
-            if code.startswith("ELSE"):
-                active = not active
-                continue
-            if code.startswith("ENDC"):
-                active = stack.pop() if stack else True
-                continue
-            if active:
-                out.append(raw)
-        return "\n".join(out)
-
     def parse_file(path: Path) -> dict:
         result = {}
-        text = red_only(read(path))
+        text = version_filter(read(path), version)
         for kind in ("grass", "water"):
             m = re.search(
                 rf"def_{kind}_wildmons\s+(\d+)(.*?)end_{kind}_wildmons",
@@ -1880,6 +1886,102 @@ def build_wild(pokered: Path, maps: dict) -> dict:
 
 
 # --------------------------------------------------------------------------
+# Pesca (Old Rod / Good Rod / Super Rod)
+# --------------------------------------------------------------------------
+def build_fishing(pokered: Path, maps: dict) -> dict:
+    """Tabelas de pesca de `data/wild/good_rod.asm` e `super_rod.asm`.
+
+    O `old_rod` é fixo (Magikarp nv5). O `good_rod` sorteia Goldeen/Poliwag
+    nv10. O `super_rod` usa um grupo de 2 a 4 espécies por mapa; o motor do
+    Red faz rejeição quando o índice sorteado passa do tamanho do grupo, então
+    a chance efetiva de fisgada é B/(4+B) e a de "nem uma mordida" 4/(4+B).
+    """
+    def resolve(symbol: str) -> int:
+        if symbol not in maps["symbol_to_dex"]:
+            raise ValueError(f"Espécie de pesca desconhecida: {symbol}")
+        return maps["symbol_to_dex"][symbol]
+
+    good_text = read(pokered / "data/wild/good_rod.asm")
+    good_block = good_text.split("GoodRodMons:", 1)
+    if len(good_block) != 2:
+        raise ValueError("GoodRodMons ausente em good_rod.asm")
+    good_slots = []
+    for match in re.finditer(
+        r"^\s*db\s+(\d+)\s*,\s*(\w+)", good_block[1], re.M
+    ):
+        good_slots.append(
+            {"level": int(match.group(1)), "species": resolve(match.group(2))}
+        )
+    if len(good_slots) != 2:
+        raise ValueError(f"Good Rod: esperava 2 espécies, achei {len(good_slots)}")
+
+    super_text = read(pokered / "data/wild/super_rod.asm")
+    map_entries = re.findall(
+        r"^\s*dbw\s+(\w+)\s*,\s*\.(Group\d+)", super_text, re.M
+    )
+    if not map_entries:
+        raise ValueError("SuperRodData sem mapas em super_rod.asm")
+    groups: dict[str, list[dict]] = {}
+    group_blocks = re.split(r"^\.Group(\d+):", super_text, flags=re.M)
+    # group_blocks = [prefix, num, body, num, body, ...]
+    for i in range(1, len(group_blocks), 2):
+        number = group_blocks[i]
+        body = group_blocks[i + 1]
+        body = body.split("SuperRodData:", 1)[0]
+        count_match = re.search(r"^\s*db\s+(\d+)\s*$", body, re.M)
+        if count_match is None:
+            raise ValueError(f"grupo {number} sem contagem em super_rod.asm")
+        expected = int(count_match.group(1))
+        slots = []
+        for match in re.finditer(
+            r"^\s*db\s+(\d+)\s*,\s*(\w+)", body, re.M
+        ):
+            slots.append(
+                {"level": int(match.group(1)), "species": resolve(match.group(2))}
+            )
+        if len(slots) != expected:
+            raise ValueError(
+                f"grupo {number}: esperava {expected} espécies, achei {len(slots)}"
+            )
+        groups[number] = slots
+    if len(groups) != 10:
+        raise ValueError(f"esperava 10 grupos de Super Rod, achei {len(groups)}")
+
+    super_maps: dict[str, int] = {}
+    for map_const, group_label in map_entries:
+        group_number = group_label[len("Group"):]
+        if group_number not in groups:
+            raise ValueError(f"mapa {map_const}: grupo {group_label} inexistente")
+        super_maps[map_const.lower()] = int(group_number)
+    if len(super_maps) != len(map_entries):
+        raise ValueError("SuperRodData contém mapas duplicados")
+
+    return {
+        "meta": {
+            **META,
+            "count": 3,
+            "rodCount": 3,
+            "superRodMaps": len(super_maps),
+            "superRodGroups": len(groups),
+        },
+        "rods": {
+            "old_rod": {
+                "biteRate": 256,
+                "slots": [{"level": 5, "species": resolve("MAGIKARP")}],
+            },
+            "good_rod": {"biteRate": 128, "slots": good_slots},
+            "super_rod": {
+                "biteRate": 128,
+                "groups": {
+                    key: groups[key] for key in sorted(groups, key=int)
+                },
+                "maps": super_maps,
+            },
+        },
+    }
+
+
+# --------------------------------------------------------------------------
 # Iniciais
 # --------------------------------------------------------------------------
 def build_starters(pokered: Path) -> dict:
@@ -1904,31 +2006,10 @@ def build_starters(pokered: Path) -> dict:
 # --------------------------------------------------------------------------
 # Prêmios do Cassino (moedas)
 # --------------------------------------------------------------------------
-def build_prizes(pokered: Path, species_doc: dict, items_doc: dict) -> dict:
-    """Banca de prêmios do Cassino (`data/events/prizes.asm`, variante Red)."""
-    def red_only(text: str) -> str:
-        stack: list[bool] = []
-        active = True
-        out = []
-        for raw in text.splitlines():
-            code = strip_comment(raw).strip()
-            if re.match(r"IF\s+DEF\(_RED\)", code):
-                stack.append(active)
-                continue
-            if re.match(r"IF\s+DEF\(_BLUE\)", code):
-                stack.append(active)
-                active = False
-                continue
-            if code.startswith("ELSE"):
-                active = not active
-                continue
-            if code.startswith("ENDC"):
-                active = stack.pop() if stack else True
-                continue
-            if active:
-                out.append(raw)
-        return "\n".join(out)
-
+def build_prizes(
+    pokered: Path, species_doc: dict, items_doc: dict, version: str = "RED"
+) -> dict:
+    """Banca de prêmios do Cassino (`data/events/prizes.asm`)."""
     def block(text: str, label: str) -> str:
         match = re.search(
             rf"^{label}:(.*?)(?=^[A-Za-z_]\w*:|\Z)", text, re.M | re.S
@@ -1939,8 +2020,10 @@ def build_prizes(pokered: Path, species_doc: dict, items_doc: dict) -> dict:
 
     species_by_key = {s["key"]: s for s in species_doc["species"]}
     machines = {m["move"]: f"tm{m['number']}" for m in items_doc["machines"]}
-    prizes_text = red_only(read(pokered / "data/events/prizes.asm"))
-    levels_text = red_only(read(pokered / "data/events/prize_mon_levels.asm"))
+    prizes_text = version_filter(read(pokered / "data/events/prizes.asm"), version)
+    levels_text = version_filter(
+        read(pokered / "data/events/prize_mon_levels.asm"), version
+    )
 
     levels: dict[str, int] = {}
     for symbol, level in re.findall(
@@ -2166,6 +2249,7 @@ def build_all(pokered: Path, ptbr: Path | None = None) -> dict[str, str]:
             pokered, trainers_doc, dialogue_doc
         ),
         "wild.json": build_wild(pokered, maps),
+        "fishing.json": build_fishing(pokered, maps),
         "starters.json": build_starters(pokered),
     }
     payloads["trades.json"] = build_trades(pokered, payloads["species.json"])

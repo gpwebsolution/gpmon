@@ -34,6 +34,7 @@ class Gen1DataLoader {
     final itemsJson = await _readMap('$_base/items.json');
     final speciesJson = await _readMap('$_base/species.json');
     final wildJson = await _readMap('$_base/wild.json');
+    final fishingJson = await _readMap('$_base/fishing.json');
     final martsJson = await _readMap('$_base/marts.json');
     final trainersJson = await _readMap('$_base/trainers.json');
     final dialogueJson = await _readMap('$_base/trainer_dialogue.json');
@@ -54,6 +55,7 @@ class Gen1DataLoader {
       items: itemsJson,
       species: speciesJson,
       wild: wildJson,
+      fishing: fishingJson,
       marts: martsJson,
       trainers: trainersJson,
       dialogue: dialogueJson,
@@ -84,6 +86,7 @@ class Gen1DataLoader {
       items: {...gen1.items, linkCable.id: linkCable},
       trainers: _buildTrainers(gen1),
       encounters: gen1.encounters,
+      fishing: gen1.fishing,
       shops: gen1.shops,
       tms: gen1.tms,
       trades: _buildTrades(tradesJson, gen1.species),

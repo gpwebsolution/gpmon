@@ -77,6 +77,7 @@ def main() -> int:
     instances = json.loads(rendered["trainer_instances.json"])["trainers"]
     trades = json.loads(rendered["trades.json"])["trades"]
     prizes = json.loads(rendered["prizes.json"])["vendors"]
+    fishing = json.loads(rendered["fishing.json"])
 
     species_keys = {s["key"] for s in species}
     species_slugs = {s["slug"] for s in species}
@@ -465,6 +466,41 @@ def main() -> int:
             if any(mark in json.dumps(entry, ensure_ascii=False) for mark in ("´", "`", "^", "~")):
                 fail(problems, f"items_pt/{key}: marcador de acento não decodificado")
 
+    rods = fishing.get("rods", {})
+    if set(rods) != {"old_rod", "good_rod", "super_rod"}:
+        fail(problems, "pesca: esperava old_rod, good_rod e super_rod")
+    old_slots = rods.get("old_rod", {}).get("slots", [])
+    if old_slots != [{"level": 5, "species": 129}]:
+        fail(problems, "pesca: Old Rod deve ser Magikarp nv5")
+    good_slots = rods.get("good_rod", {}).get("slots", [])
+    if sorted((s["level"], s["species"]) for s in good_slots) != [
+        (10, 60),
+        (10, 118),
+    ]:
+        fail(problems, "pesca: Good Rod deve ser Goldeen/Poliwag nv10")
+    super_rod = rods.get("super_rod", {})
+    groups = super_rod.get("groups", {})
+    maps = super_rod.get("maps", {})
+    if len(groups) != 10:
+        fail(problems, "pesca: Super Rod deve ter 10 grupos")
+    if len(maps) != 33:
+        fail(problems, "pesca: Super Rod deve cobrir 33 mapas")
+    for group, slots in groups.items():
+        if not (2 <= len(slots) <= 4):
+            fail(problems, f"pesca: grupo {group} com {len(slots)} espécies")
+        for slot in slots:
+            if slot["species"] not in dex_numbers:
+                fail(problems, f"pesca: grupo {group} espécie inválida")
+            if not (1 <= slot["level"] <= 100):
+                fail(problems, f"pesca: grupo {group} nível inválido")
+    for map_id, group in maps.items():
+        if str(group) not in groups:
+            fail(problems, f"pesca: mapa {map_id} aponta grupo inexistente {group}")
+        if not (Path("assets/maps/gen1") / f"{map_id}.json").exists():
+            fail(problems, f"pesca: mapa {map_id} não existe em assets/maps")
+    if super_rod.get("maps", {}).get("route_12") != 7:
+        fail(problems, "pesca: route_12 deveria usar o grupo 7")
+
     for area in wild:
         for kind in ("grass", "water"):
             data = area[kind]
@@ -494,6 +530,7 @@ def main() -> int:
         f"{len(marts)} lojas, {len(dialogue)} falas de treinador, "
         f"{len(instances)} treinadores de mapa, "
         f"{len(trades)} trocas, {len(prizes)} bancas de prêmios, "
+        f"{len(maps)} mapas de pesca, "
         f"{len(script_files) - 1} scripts)"
     )
     return 0

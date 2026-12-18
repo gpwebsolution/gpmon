@@ -1439,7 +1439,9 @@ class RpgGame extends FlameGame {
       return;
     }
 
-    if (map.isWater(tx, ty) && FieldMoves.canFish(ctrl.state)) {
+    if (map.isWater(tx, ty) &&
+        !map.isWater(_player.x, _player.y) &&
+        FieldMoves.canFish(ctrl.state)) {
       ctrl.startFishing(map);
       return;
     }

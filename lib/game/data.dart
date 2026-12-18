@@ -45,6 +45,7 @@ class Data {
   static Map<String, Item> get items => _g.items;
   static Map<String, TrainerDef> get trainers => _g.trainers;
   static Map<String, EncounterTable> get encounters => _g.encounters;
+  static Map<String, FishingRodDef> get fishing => _g.fishing;
   static Map<String, ShopDef> get shops => _g.shops;
   static Map<String, TmDef> get tms => _g.tms;
   static Map<String, TradeDef> get trades => _g.trades;

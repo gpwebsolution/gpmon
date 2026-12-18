@@ -118,6 +118,7 @@ class Gen1Data {
   final Map<String, Item> items;
   final Map<String, Species> species;
   final Map<String, EncounterTable> encounters;
+  final Map<String, FishingRodDef> fishing;
   final Map<String, ShopDef> shops;
   final Map<String, TmDef> tms;
   final Map<String, Gen1TrainerClass> trainerClasses;
@@ -130,6 +131,7 @@ class Gen1Data {
     required this.items,
     required this.species,
     this.encounters = const {},
+    this.fishing = const {},
     this.shops = const {},
     this.tms = const {},
     this.trainerClasses = const {},
@@ -148,6 +150,7 @@ class Gen1DataAdapter {
     required Map<String, dynamic> items,
     required Map<String, dynamic> species,
     Map<String, dynamic>? wild,
+    Map<String, dynamic>? fishing,
     Map<String, dynamic>? marts,
     Map<String, dynamic>? trainers,
     Map<String, dynamic>? dialogue,
@@ -197,6 +200,7 @@ class Gen1DataAdapter {
       items: parsedItems,
       species: parsedSpecies,
       encounters: wild == null ? const {} : parseEncounters(wild, species),
+      fishing: fishing == null ? const {} : parseFishing(fishing, species),
       shops:
           marts == null ? const {} : parseShops(marts, parsedItems, numericIds),
       tms: parseTms(parsedItems, parsedMoves),
@@ -592,6 +596,98 @@ class Gen1DataAdapter {
         }
         final id = method == 'water' ? '${baseId}_water' : baseId;
         out[id] = EncounterTable(id: id, rate: rate, slots: slots);
+      }
+    }
+    return out;
+  }
+
+  /// Tabelas de pesca de `fishing.json` (Old/Good/Super Rod).
+  static Map<String, FishingRodDef> parseFishing(
+    Map<String, dynamic> json,
+    Map<String, dynamic> speciesJson,
+  ) {
+    final dexToSlug = _dexToSlug(speciesJson);
+    final raw = json['rods'];
+    if (raw is! Map) {
+      throw const FormatException('fishing.json: rods ausente');
+    }
+    List<FishingSlot> parseSlots(dynamic value, String where) {
+      if (value is! List || value.isEmpty) {
+        throw FormatException('fishing.json[$where]: slots ausente');
+      }
+      final out = <FishingSlot>[];
+      for (final slot in value) {
+        if (slot is! Map) {
+          throw FormatException('fishing.json[$where]: slot inválido');
+        }
+        final dex = (slot['species'] as num?)?.toInt();
+        final slug = dexToSlug[dex];
+        if (slug == null) {
+          throw FormatException(
+            'fishing.json[$where]: espécie $dex desconhecida',
+          );
+        }
+        final level = (slot['level'] as num?)?.toInt();
+        if (level == null || level < 1 || level > 100) {
+          throw FormatException('fishing.json[$where]: nível inválido');
+        }
+        out.add(FishingSlot(species: slug, level: level));
+      }
+      return out;
+    }
+
+    final out = <String, FishingRodDef>{};
+    for (final entry in raw.entries) {
+      final id = entry.key.toString();
+      final data = entry.value;
+      if (data is! Map) {
+        throw FormatException('fishing.json[$id]: inválido');
+      }
+      final groups = <int, List<FishingSlot>>{};
+      final rawGroups = data['groups'];
+      if (rawGroups is Map) {
+        for (final group in rawGroups.entries) {
+          final number = int.tryParse(group.key.toString());
+          if (number == null) {
+            throw FormatException('fishing.json[$id]: grupo inválido');
+          }
+          groups[number] = parseSlots(group.value, '$id.groups.$number');
+        }
+      }
+      final maps = <String, int>{};
+      final rawMaps = data['maps'];
+      if (rawMaps is Map) {
+        for (final map in rawMaps.entries) {
+          final group = (map.value as num?)?.toInt();
+          if (group == null || groups[group] == null) {
+            throw FormatException(
+              'fishing.json[$id]: mapa ${map.key} aponta grupo inexistente',
+            );
+          }
+          maps[map.key.toString()] = group;
+        }
+      }
+      final slots = data['slots'] == null
+          ? const <FishingSlot>[]
+          : parseSlots(data['slots'], '$id.slots');
+      if (id == 'super_rod') {
+        if (groups.isEmpty || maps.isEmpty) {
+          throw const FormatException('fishing.json[super_rod]: sem grupos');
+        }
+      } else if (slots.isEmpty) {
+        throw FormatException('fishing.json[$id]: sem slots');
+      }
+      out[id] = FishingRodDef(
+        id: id,
+        biteRate: (data['biteRate'] as num?)?.toInt() ?? 0,
+        slots: slots,
+        groups: groups,
+        mapGroups: maps,
+      );
+    }
+    for (final id in const ['old_rod', 'good_rod', 'super_rod']) {
+      if (!out.containsKey(id)) {
+        throw FormatException('fishing.json: vara $id ausente');
       }
     }
     return out;

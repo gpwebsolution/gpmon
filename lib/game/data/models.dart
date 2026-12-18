@@ -617,6 +617,33 @@ class EncounterTable {
   }
 }
 
+/// Espécie e nível de uma entrada de pesca (`fishing.json`).
+class FishingSlot {
+  final String species;
+  final int level;
+  const FishingSlot({required this.species, required this.level});
+}
+
+/// Tabela de uma vara de pesca do Red.
+///
+/// `old_rod` e `good_rod` usam [slots]; `super_rod` usa [groups] + [mapGroups]
+/// (grupo por id de mapa). A resolução fiel fica em `world/fishing.dart`.
+class FishingRodDef {
+  final String id;
+  final int biteRate;
+  final List<FishingSlot> slots;
+  final Map<int, List<FishingSlot>> groups;
+  final Map<String, int> mapGroups;
+
+  const FishingRodDef({
+    required this.id,
+    required this.biteRate,
+    this.slots = const [],
+    this.groups = const {},
+    this.mapGroups = const {},
+  });
+}
+
 class ShopEntry {
   final String item;
   final int price;
@@ -660,6 +687,7 @@ class GameData {
   final Map<String, Item> items;
   final Map<String, TrainerDef> trainers;
   final Map<String, EncounterTable> encounters;
+  final Map<String, FishingRodDef> fishing;
   final Map<String, ShopDef> shops;
   final Map<String, TmDef> tms;
   final Map<String, TradeDef> trades;
@@ -677,6 +705,7 @@ class GameData {
     required this.items,
     required this.trainers,
     required this.encounters,
+    this.fishing = const {},
     required this.shops,
     required this.tms,
     this.trades = const {},
