@@ -62,6 +62,41 @@ void main() {
     expect(reduceFlashesLabel(false), 'NORMAIS');
   });
 
+  test('opções padrão e normalização descartam tipos inválidos', () {
+    final defaults = defaultGameOptions();
+    expect(defaults['dayNight'], isFalse);
+    expect(defaults['weather'], isFalse);
+    expect(defaults['language'], languagePt);
+    expect(defaults['volumeBgm'], 0.55);
+
+    final normalized = normalizeOptions({
+      'textSpeed': 42,
+      'colorMode': false,
+      'screenMode': 'zoom',
+      'dpadSensitivity': 1,
+      'textSize': 'huge',
+      'language': 99,
+      'volumeBgm': 'alto',
+      'volumeSfx': 2.5,
+      'volumeMaster': -1,
+      'vibration': 'sim',
+      'dayNight': true,
+      'extra': 'mantido',
+    });
+    expect(normalized['textSpeed'], textSpeedMedium);
+    expect(normalized['colorMode'], colorModeGbc);
+    expect(normalized['screenMode'], screenModeDefault);
+    expect(normalized['dpadSensitivity'], dpadNormal);
+    expect(normalized['textSize'], textSizeNormal);
+    expect(normalized['language'], languagePt);
+    expect(normalized['volumeBgm'], 0.55);
+    expect(normalized['volumeSfx'], 1.0);
+    expect(normalized['volumeMaster'], 0.0);
+    expect(normalized['vibration'], isTrue);
+    expect(normalized['dayNight'], isTrue);
+    expect(normalized['extra'], 'mantido');
+  });
+
   test('controlador aplica opções no estado', () {
     final c = GameController();
     expect(c.textSpeed, textSpeedMedium);

@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:ui' show Rect;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -39,6 +41,17 @@ void main() {
     expect(pallet.tilesetColumns, 64);
     expect(pallet.ground.length, pallet.width * pallet.height);
     expect(pallet.collision.length, pallet.width * pallet.height);
+  });
+
+  test('todos os mapas apontam para BGM existente no manifesto', () {
+    final manifest = jsonDecode(
+      File('assets/data/audio_manifest.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final ids = (manifest['entries'] as Map).keys.cast<String>().toSet();
+    for (final map in Maps.all.values) {
+      expect(ids.contains(map.bgm), isTrue,
+          reason: '${map.id} usa BGM inexistente: ${map.bgm}');
+    }
   });
 
   test('warps apontam para mapas existentes', () {

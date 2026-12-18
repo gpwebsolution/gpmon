@@ -36,8 +36,8 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
 
 ## Cores e paletas
 
-- Modos em OPÇÃO → PALETA: **VERDE (DMG)**, **CINZA (Pocket)**, **COR
-  (SGB/GBC)**. O remapeamento é por índice de 4 tons, **sem tocar nos PNGs**.
+- Modos em OPÇÃO → PALETA: **COR (GBC)** e **VERDE (DMG)**. O filtro GB
+  aproxima as cores dos 4 tons canônicos **sem tocar nos PNGs**.
 - Paletas por espécie/tipo no modo COR seguem a tabela do pokered
   (`data/sgb/`, `gfx/`).
 

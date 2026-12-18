@@ -7,6 +7,7 @@ import 'package:gpmon/game/controller.dart';
 import 'package:gpmon/game/data.dart';
 import 'package:gpmon/game/maps.dart';
 import 'package:gpmon/game/models.dart';
+import 'package:gpmon/game/options.dart';
 import 'package:gpmon/game/save_storage.dart';
 import 'package:gpmon/game/script/scripts.dart';
 import 'package:gpmon/game/world_game.dart';
@@ -330,6 +331,37 @@ void main() {
       expect(await SaveService.load(slot: 2), isNull);
     });
 
+    test('save v6 normaliza opções inválidas sem perder valores válidos',
+        () async {
+      final s = GameState.newGame()
+        ..options = {
+          'textSpeed': 123,
+          'colorMode': 'gb',
+          'volumeBgm': 0.25,
+          'volumeSfx': 'alto',
+          'language': 'en',
+          'dayNight': true,
+          'extra': 'ok',
+        };
+      expect(await SaveService.save(s, slot: 0), isTrue);
+      final loaded = await SaveService.load(slot: 0);
+      expect(loaded, isNotNull);
+      expect(loaded!.options['textSpeed'], textSpeedMedium);
+      expect(loaded.options['colorMode'], colorModeGb);
+      expect(loaded.options['volumeBgm'], 0.25);
+      expect(loaded.options['volumeSfx'], 0.80);
+      expect(loaded.options['language'], languageEn);
+      expect(loaded.options['dayNight'], isTrue);
+      expect(loaded.options['weather'], isFalse);
+      expect(loaded.options['extra'], 'ok');
+
+      final ctrl = GameController()..state = loaded;
+      addTearDown(ctrl.dispose);
+      expect(ctrl.textSpeed, textSpeedMedium);
+      expect(ctrl.colorMode, colorModeGb);
+      expect(ctrl.language, languageEn);
+    });
+
     test('save v1 antigo é descartado (D5)', () async {
       await SaveService.storage.write(
         'gpmon_save_v1',
@@ -397,6 +429,26 @@ void main() {
       (envelope['state'] as Map<String, dynamic>)['playerName'] = 'HACKEADO';
       file.writeAsStringSync(jsonEncode(envelope));
 
+      expect(await SaveService.load(slot: 0), isNull);
+    });
+
+    test('save v6 sem checksum ou sem envelope é rejeitado', () async {
+      final dir = Directory.systemTemp.createTempSync('gpmon_checksum_');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final previous = SaveService.storage;
+      SaveService.storage = FileSaveStorage(dir);
+      addTearDown(() => SaveService.storage = previous);
+
+      final state = GameState.newGame()..playerName = 'ORIGINAL';
+      expect(await SaveService.save(state, slot: 0), isTrue);
+      final file = File('${dir.path}/gpmon_save_v2_slot0.json');
+      final envelope =
+          jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      envelope.remove('checksum');
+      file.writeAsStringSync(jsonEncode(envelope));
+      expect(await SaveService.load(slot: 0), isNull);
+
+      file.writeAsStringSync(jsonEncode(state.toJson()));
       expect(await SaveService.load(slot: 0), isNull);
     });
 

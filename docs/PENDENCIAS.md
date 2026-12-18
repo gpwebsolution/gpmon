@@ -1,6 +1,6 @@
 # PENDÊNCIAS — o que só o autor pode fornecer / decisões em aberto
 
-Atualizado em 2026-12-16 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 
 ## Recursos que só o autor pode fornecer (Fase 3+)
 
@@ -35,7 +35,7 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
 - **D-02** — Fantasma→Psíquico: **confirmado 0×** em
   `data/types/type_matchups.asm` (`GHOST, PSYCHIC_TYPE, NO_EFFECT`). Não é
   mais pendência; implementado em `lib/core/type_chart.dart` e testado.
-- **D-03 — resolvido:** saves ≤ v4 não são migrados; são apagados na leitura e
+- **D-03 — resolvido:** saves ≤ v5 não são migrados; são apagados na leitura e
   a tela inicial avisa, deixando o jogador começar um save novo sem crash.
 - **D-10** — O gerador usa a variante do **Pokémon Red** quando o asm tem
   `IF DEF(_RED)`/`IF DEF(_BLUE)` (Route 2/22 etc.). Blue pode virar opção depois.

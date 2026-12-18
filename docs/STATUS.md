@@ -5,8 +5,8 @@ Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
 `red-replica`. O checkout atual segue em `red-replica`.
-**Versão:** 2.0.0+1 · **Fase atual:** auditoria de limpeza — Fases 1–6 concluídas; próxima é a Fase 7
-**PARADO EM:** **Auditoria 2026-12-17: Fases 1–6 concluídas e commitadas** (branch `red-replica`), com **1004 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo, `check_assets.py` 0 erros e `check_audio.py` OK (11,73 MB, pico 0,900). APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 2026-12-17 21:25). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
+**Versão:** 2.0.0+1 · **Fase atual:** auditoria de limpeza — Fases 1–7 concluídas; próxima é a Fase 8
+**PARADO EM:** **Auditoria 2026-12-17: Fases 1–7 concluídas e commitadas** (branch `red-replica`), com **1008 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo, `check_assets.py` 0 erros e `check_audio.py` OK (11,73 MB, pico 0,900). APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
 **Zona do Safari** está completa (portão com cobrança de ¥500, 30 esferas e
 502 passos, menu de batalha ESFERA/ISCA/PEDRA/FUGIR, captura e fuga fiéis,
 saída antecipada SIM/NÃO e game over pelo alto-falante), as **9 trocas dentro
@@ -37,7 +37,7 @@ repetem a coleta (suíte **1004 verdes** após a auditoria, `flutter analyze` 0 
 da v1) e seguir para a F52 (QA final e release).
 APK release em
 `build/app/outputs/flutter-apk/app-release.apk` (37,7 MB, universal, assinado
-em debug para sideload). Auditoria das Fases 1–6 commitada.
+em debug para sideload). Auditoria das Fases 1–7 commitada.
 Contexto acumulado: a **F47 (interface de batalha e GPDex fiéis)** em andamento,
 agora com **HUD do Red** (nível `:L`, `HP:`, HP/EXP do jogador), menu
 `LUTAR/PKMN/MOCHILA/FUGIR`, textos de batalha centralizados em
@@ -159,13 +159,35 @@ continuam verdes via `Data.load()`
 - Goldens de mapa regenerados (18 mapas afetados por clima desligado/costas) e
   novos testes para opções ambientais e máscara 8-direções.
 
+### Fase 7 — consistência de save, opções, mapa→música e docs (2026-12-17)
+
+- Save v6: `_decodeState` verifica a versão antes do checksum (saves ≤ v5
+  ainda registram `lastDiscardedSaveVersion`), rejeita versões futuras e exige
+  envelope com `state` + checksum FNV-1a válido; remover o checksum ou gravar
+  o estado solto é rejeitado.
+- Opções: `options.dart` centraliza `defaultGameOptions`/`normalizeOptions`/
+  `optionString`/`normalizeVolume`; `GameState` novo e `fromJson` usam os
+  defaults completos; volumes são limitados a 0..1 e tipos inválidos caem no
+  fallback sem quebra de cast no controller. Opções válidas/desconhecidas são
+  preservadas.
+- Mapa→música: auditoria confirmou 248 entradas de `data/maps/songs.asm` e
+  zero mapas sem música; os 222 mapas usam 24 BGM presentes no manifesto.
+  Novo teste valida `map.bgm` contra `audio_manifest.json`.
+- Docs: D4 corrigido para os dois modos reais (COR/GBC padrão, VERDE/GB
+  opcional), D5 para save v6 (v≤5 descartados), `ARTE.md` e `PENDENCIAS.md`
+  D-03 sincronizados com o runtime.
+- Quatro testes novos; **1008 verdes**, analyze/format limpos,
+  `check_assets.py` 0 erros (42 avisos legados), `check_audio.py --pokered` e
+  `verify_parity.py --pokered` OK; APK release universal regerado
+  (37.696.271 bytes, SHA-256 `27c514ff…`).
+
 ## Última verificação
 
 | Comando | Resultado |
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **1004 verdes** |
+| `flutter test --concurrency=1` | **1008 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 42 avisos (arte legada) |
 | `python3 tools/check_audio.py --pokered /tmp/pokered` | OK (443 OGGs, 11,73 MB, pico 0,900) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
@@ -731,6 +753,11 @@ Ver [`PENDENCIAS.md`](PENDENCIAS.md).
   respeita `loop` de BGM one-shot/resumo e usa geração por voz contra vazamento
   e corrida de conclusão (também no backend, que mantém loops pendentes até o
   `stopSfx`); 3 testes novos; suíte em **1004 verdes**, APK release regerado.
-- **Pendente (Fases 7–9):** sincronização/consistência de assets e save, QA em
-  aparelho/release e refazer documentação sem duplicados. Ver
-  [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).
+- **Fase 7 — consistência (concluída nesta sessão):** save v6 exige envelope +
+  checksum (versão antiga ainda registra descarte; versão futura rejeitada);
+  `options.dart` centraliza defaults/normalização e evita casts inválidos no
+  controller; 222 mapas validados contra as BGM do manifesto; D4/D5/ARTE/
+  PENDENCIAS sincronizados; 4 testes novos; suíte em **1008 verdes**, APK
+  release regerado.
+- **Pendente (Fases 8–9):** QA em aparelho/release e refazer documentação sem
+  duplicados. Ver [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).

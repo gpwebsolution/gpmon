@@ -159,22 +159,22 @@ class GameController extends ChangeNotifier implements ScriptHost {
   bool get muted => AudioService.instance.muted;
 
   String get textSpeed =>
-      normalizeTextSpeed(state.options['textSpeed'] as String?);
+      normalizeTextSpeed(optionString(state.options['textSpeed']));
   bool get battleAnimations => state.options['battleAnimations'] != false;
   String get colorMode =>
-      normalizeColorMode(state.options['colorMode'] as String?);
+      normalizeColorMode(optionString(state.options['colorMode']));
   String get screenMode =>
-      normalizeScreenMode(state.options['screenMode'] as String?);
+      normalizeScreenMode(optionString(state.options['screenMode']));
   String get dpadSensitivity =>
-      normalizeDpadSensitivity(state.options['dpadSensitivity'] as String?);
+      normalizeDpadSensitivity(optionString(state.options['dpadSensitivity']));
   String get textSize =>
-      normalizeTextSize(state.options['textSize'] as String?);
+      normalizeTextSize(optionString(state.options['textSize']));
   double get textScale => textScaleFactor(textSize);
   bool get highContrast => state.options['highContrast'] == true;
   bool get reduceFlashes => state.options['reduceFlashes'] == true;
   bool get vibration => state.options['vibration'] != false;
   String get language =>
-      normalizeLanguage(state.options['language'] as String?);
+      normalizeLanguage(optionString(state.options['language']));
 
   KeyBindings get keyBindings => KeyBindings.fromOptions(state.options);
 
@@ -323,9 +323,9 @@ class GameController extends ChangeNotifier implements ScriptHost {
   Future<void> applyAudioOptions() async {
     final o = state.options;
     await AudioService.instance.setVolumes(
-      master: (o['volumeMaster'] as num?)?.toDouble(),
-      bgm: (o['volumeBgm'] as num?)?.toDouble(),
-      sfx: (o['volumeSfx'] as num?)?.toDouble(),
+      master: normalizeVolume(o['volumeMaster'], 1.0),
+      bgm: normalizeVolume(o['volumeBgm'], 0.55),
+      sfx: normalizeVolume(o['volumeSfx'], 0.80),
     );
     final sound = o['sound'] != false;
     if (sound == AudioService.instance.muted) {

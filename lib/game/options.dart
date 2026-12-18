@@ -154,3 +154,63 @@ bool dayNightOptionEnabled(Map<String, dynamic> options) =>
 
 bool weatherOptionEnabled(Map<String, dynamic> options) =>
     options['weather'] == true;
+
+Map<String, dynamic> defaultGameOptions() => <String, dynamic>{
+      'textSpeed': textSpeedMedium,
+      'battleAnimations': true,
+      'dayNight': false,
+      'weather': false,
+      'sound': true,
+      'touchControls': false,
+      'colorMode': colorModeGbc,
+      'screenMode': screenModeDefault,
+      'classicMode': false,
+      'volumeMaster': 1.0,
+      'volumeBgm': 0.55,
+      'volumeSfx': 0.80,
+      'dpadSensitivity': dpadNormal,
+      'textSize': textSizeNormal,
+      'highContrast': false,
+      'reduceFlashes': false,
+      'vibration': true,
+      'language': languagePt,
+    };
+
+/// Devolve o texto apenas quando o valor salvo é string; outros tipos caem no
+/// fallback do normalizador em vez de lançar exceção de cast.
+String? optionString(Object? raw) => raw is String ? raw : null;
+
+double normalizeVolume(Object? raw, double fallback) {
+  if (raw is num && raw.isFinite) {
+    return raw.toDouble().clamp(0.0, 1.0).toDouble();
+  }
+  return fallback;
+}
+
+/// Completa defaults e descarta tipos inválidos sem perder opções desconhecidas.
+Map<String, dynamic> normalizeOptions(Map<String, dynamic> raw) {
+  final merged = <String, dynamic>{...defaultGameOptions(), ...raw};
+  merged['textSpeed'] = normalizeTextSpeed(optionString(raw['textSpeed']));
+  merged['battleAnimations'] =
+      raw['battleAnimations'] is bool ? raw['battleAnimations'] : true;
+  merged['dayNight'] = raw['dayNight'] == true;
+  merged['weather'] = raw['weather'] == true;
+  merged['sound'] = raw['sound'] is bool ? raw['sound'] : true;
+  merged['touchControls'] =
+      raw['touchControls'] is bool ? raw['touchControls'] : false;
+  merged['colorMode'] = normalizeColorMode(optionString(raw['colorMode']));
+  merged['screenMode'] = normalizeScreenMode(optionString(raw['screenMode']));
+  merged['classicMode'] =
+      raw['classicMode'] is bool ? raw['classicMode'] : false;
+  merged['volumeMaster'] = normalizeVolume(raw['volumeMaster'], 1.0);
+  merged['volumeBgm'] = normalizeVolume(raw['volumeBgm'], 0.55);
+  merged['volumeSfx'] = normalizeVolume(raw['volumeSfx'], 0.80);
+  merged['dpadSensitivity'] =
+      normalizeDpadSensitivity(optionString(raw['dpadSensitivity']));
+  merged['textSize'] = normalizeTextSize(optionString(raw['textSize']));
+  merged['highContrast'] = raw['highContrast'] == true;
+  merged['reduceFlashes'] = raw['reduceFlashes'] == true;
+  merged['vibration'] = raw['vibration'] is bool ? raw['vibration'] : true;
+  merged['language'] = normalizeLanguage(optionString(raw['language']));
+  return merged;
+}

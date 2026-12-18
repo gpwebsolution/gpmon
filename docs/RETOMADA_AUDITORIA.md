@@ -32,17 +32,18 @@
 ## Estado atual (fim da sessão 2026-12-17)
 
 - **Commits da auditoria:** Fase 1 `2ab4de1`; Fase 2 `afc95ea`; Fase 3
-  `cd00243`; Fase 4 `9c0e428`; Fase 5 `7cef372`; Fase 6 no commit
-  imediatamente seguinte a este handoff (ver `git log --oneline`).
-- **Qualidade:** **1004 testes verdes**, `flutter analyze` sem issues,
+  `cd00243`; Fase 4 `9c0e428`; Fase 5 `7cef372`; Fase 6 `176b9db`;
+  Fase 7 no commit imediatamente seguinte a este handoff (ver
+  `git log --oneline`).
+- **Qualidade:** **1008 testes verdes**, `flutter analyze` sem issues,
   `dart format .` limpo, `check_assets.py` **0 erros / 42 avisos** (avisos são
   arte legada/duplicados intencionais já documentados);
   `check_audio.py --pokered /tmp/pokered` OK (443 OGGs, 11,73 MB, pico 0,900);
   `verify_parity.py --pokered /tmp/pokered` OK.
 - **APK:** `build/app/outputs/flutter-apk/app-release.apk` universal release
-  **37,7 MB** (37.694.551 bytes), regerado em 2026-12-17 21:25 após a Fase 6
+  **37,7 MB** (37.696.271 bytes), regerado em 2026-12-17 21:38 após a Fase 7
   substituindo o anterior. SHA-256
-  `6a4fa0000a0798e7a4861202208adc5f18357f0f6cbcf72654b6ba72cba04543`.
+  `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`.
   Assinado em debug para sideload (sem `android/key.properties`).
 - **Baseline de tamanho do APK:** ainda não registrado formalmente; APK
   anterior à auditoria estava em ~36,4 MB (universal). Medir antes/depois se
@@ -167,21 +168,39 @@
   erros, `check_audio.py --pokered` OK, `verify_parity.py --pokered` OK; APK
   release regerado.
 
-## O que ainda precisa fazer (Fases 7–9)
+### Fase 7 — concluída (consistência de save, opções, mapa→música e docs)
+
+- Save v6: `_decodeState` confere a versão antes do checksum (v≤5 continuam
+  registrando `lastDiscardedSaveVersion`), rejeita versão futura e exige
+  envelope `state` + checksum FNV-1a; estado solto ou sem checksum é rejeitado.
+- Opções: `options.dart` centraliza `defaultGameOptions()`,
+  `normalizeOptions()`, `optionString()` e `normalizeVolume()`;
+  `GameState._fresh`/`fromJson` compartilham os defaults completos (inclui
+  acessibilidade, idioma, D-pad e ambiente); volumes ficam em 0..1 e valores de
+  tipo inválido caem no fallback sem crash no controller, preservando opções
+  desconhecidas.
+- Mapa→música: 248 entradas de `songs.asm` e zero mapas sem entrada; 222 mapas
+  usam 24 BGM, todas no manifesto de 404 entradas. Novo teste de contrato em
+  `test/gen1_maps_test.dart`.
+- Docs sincronizados: D4 (COR/GBC padrão; VERDE/GB), D5 (save v6; v≤5
+  descartados), `ARTE.md`, `PENDENCIAS.md` D-03 e status/handoff.
+- Verificação final: **1008 testes verdes**, analyze/format limpos,
+  `check_assets.py` 0 erros/42 avisos, `check_audio.py --pokered` OK,
+  `verify_parity.py --pokered` OK; APK release regerado (37.696.271 bytes,
+  SHA-256 `27c514ff…`).
+
+## O que ainda precisa fazer (Fases 8–9)
 
 > A lista abaixo é o roteiro de continuação baseado no prompt de auditoria
 > desta sessão (que não foi salvo literalmente; este resumo preserva suas
 > regras e pendências). Confirmar detalhes ao retomar, se necessário.
 
-1. **Fase 7 — sincronização/consistência:** revisar save v6/checksum,
-   assets/manifestos, mapa→música, estado de opções e eventuais divergências
-   entre runtime, dados e docs.
-2. **Fase 8 — QA em aparelho/release:** checklist Android real (MIUI/Xiaomi),
+1. **Fase 8 — QA em aparelho/release:** checklist Android real (MIUI/Xiaomi),
    estresse ≥600 encontros, 3 saves, pause/resume, rotação, botão Voltar,
    notch, pouca memória, crash.log vazio; desempenho 60 fps; acessibilidade
    1.5×; decidir se o APK final será universal ou split-per-ABI; medir tamanho
    por ABI e atualizar `RELEASE_ANDROID.md`.
-3. **Fase 9 — documentação:** refazer docs em PT-BR sem duplicados,
+2. **Fase 9 — documentação:** refazer docs em PT-BR sem duplicados,
    atualizar README, STATUS, ROADMAP, DECISOES, FONTES, CHANGELOG, versão
    `2.0.0+3` sincronizada (pubspec/CHANGELOG/Gradle, teste de versão),
    registrar remoções e fechar relatório das 9 fases.

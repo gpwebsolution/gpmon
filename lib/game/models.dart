@@ -4,6 +4,7 @@ library;
 import 'dart:convert';
 import 'dart:math';
 import 'data.dart';
+import 'options.dart';
 import 'save_storage.dart';
 
 int _asInt(Object? v, [int fallback = 0]) {
@@ -422,20 +423,7 @@ class GameState {
       dexSeen: {},
       dexOwned: {},
       playTimeSeconds: 0,
-      options: {
-        'textSpeed': 'medium',
-        'battleAnimations': true,
-        'dayNight': false,
-        'weather': false,
-        'sound': true,
-        'touchControls': false,
-        'colorMode': 'gbc',
-        'screenMode': 'default',
-        'classicMode': false,
-        'volumeMaster': 1.0,
-        'volumeBgm': 0.55,
-        'volumeSfx': 0.80,
-      },
+      options: defaultGameOptions(),
       lastCenterMap: gen1 ? 'reds_house_2f' : 'village',
       lastCenterX: gen1 ? 3 : 4,
       lastCenterY: gen1 ? 2 : 12,
@@ -546,20 +534,7 @@ class GameState {
       }
     }
 
-    final options = _asMap(j['options']);
-    final mergedOptions = <String, dynamic>{
-      'textSpeed': 'medium',
-      'battleAnimations': true,
-      'sound': true,
-      'touchControls': false,
-      'colorMode': 'gbc',
-      'screenMode': 'default',
-      'classicMode': false,
-      'volumeMaster': 1.0,
-      'volumeBgm': 0.55,
-      'volumeSfx': 0.80,
-      ...options,
-    };
+    final mergedOptions = normalizeOptions(_asMap(j['options']));
 
     return GameState(
       saveVersion: currentSaveVersion,
@@ -801,7 +776,7 @@ class SaveService {
   }
 
   /// Remove slots cujo conteúdo principal e backup são ilegíveis ou de uma
-  /// versão antiga (≤ v4), registrando a versão descartada para aviso na UI.
+  /// versão antiga (< v6), registrando a versão descartada para aviso na UI.
   static Future<void> purgeInvalidSlots() async {
     for (var i = 0; i < slotCount; i++) {
       final key = _slotKey(i);
@@ -874,15 +849,18 @@ class SaveService {
     final map = Map<String, dynamic>.from(decoded);
     final stateJson = map['state'];
     final state = stateJson is Map ? Map<String, dynamic>.from(stateJson) : map;
-    final checksum = map['checksum'];
-    if (stateJson is Map &&
-        checksum is num &&
-        checksum.toInt() != _checksum(jsonEncode(state))) {
-      return null;
-    }
     final version = _asInt(state['saveVersion'], 1);
     if (version < GameState.currentSaveVersion) {
       lastDiscardedSaveVersion = version;
+      return null;
+    }
+    if (version > GameState.currentSaveVersion) return null;
+    // O save v6 exige envelope + checksum FNV-1a válido; remover o campo ou
+    // gravar o estado solto não pode contornar a verificação.
+    final checksum = map['checksum'];
+    if (stateJson is! Map ||
+        checksum is! num ||
+        checksum.toInt() != _checksum(jsonEncode(state))) {
       return null;
     }
     return GameState.fromJson(state);

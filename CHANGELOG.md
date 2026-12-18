@@ -15,6 +15,27 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
 
+### Fase 7 — Consistência (concluída)
+
+- Save v6: `SaveService._decodeState` valida a versão antes do checksum (saves
+  antigos continuam registrando `lastDiscardedSaveVersion`), rejeita versões
+  futuras e exige envelope `state` + checksum FNV-1a válido; remover o
+  checksum ou gravar o estado solto não contorna mais a verificação.
+- `options.dart` centraliza `defaultGameOptions`, `normalizeOptions`,
+  `optionString` e `normalizeVolume`: `GameState` novo/fromJson e o controller
+  completam defaults, limitam volumes a 0..1, descartam tipos inválidos sem
+  crash e preservam opções válidas/desconhecidas. Defaults de acessibilidade,
+  idioma, D-pad e ambiente agora ficam explícitos no estado inicial.
+- Contrato de mapa→música: os 222 mapas usam 24 BGM de `songs.asm`, todas
+  presentes no manifesto e no catálogo de 46 músicas; novo teste garante que
+  todo `map.bgm` existe em `audio_manifest.json`.
+- Docs sincronizados: D4 (COR/GBC padrão, VERDE/GB opcional), D5 (save v6),
+  `ARTE.md`, `PENDENCIAS.md` (D-03 ≤ v5) e status/handoff.
+- Quatro testes novos (`options_test`, `data_test` ×2, `gen1_maps_test`);
+  suíte em **1008 verdes**, analyze limpo, auditorias de assets/áudio e
+  paridade OK. APK release universal regerado (**37,7 MB**, 37.696.271 bytes,
+  SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`).
+
 ### Fase 6 — Som (concluída)
 
 - Novo `gb_sound.encode_ogg`: codifica em Vorbis, mede o pico real
