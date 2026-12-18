@@ -302,6 +302,15 @@ class Species {
   final String category;
   final String description;
 
+  /// Paleta de 4 tons do modo COR (0 claro → 3 escuro), derivada do Red.
+  ///
+  /// `null` no conteúdo v1; no Gen 1 todas as 151 espécies têm paleta SGB ou
+  /// override documentado em `assets/data/gen1/species_colors.json`.
+  final List<Color>? palette;
+
+  /// Paleta shiny derivada da paleta normal (`species_colors.json`).
+  final List<Color>? shinyPalette;
+
   const Species({
     required this.id,
     required this.name,
@@ -323,6 +332,8 @@ class Species {
     this.weight = 0,
     this.category = '',
     this.description = '',
+    this.palette,
+    this.shinyPalette,
   });
 
   ElementType get type => types.first;
@@ -488,6 +499,9 @@ class TrainerDef {
 
   /// Retrato nativo de batalha (56×56); vazio quando não há arte da classe.
   final String portrait;
+
+  /// Paleta de 4 tons do retrato no modo COR (`trainer_colors.json`).
+  final List<Color>? palette;
   final int sight;
   final int moneyBonus;
   final int? badge;
@@ -500,6 +514,7 @@ class TrainerDef {
     this.trainerClass = '',
     this.sprite = '',
     this.portrait = '',
+    this.palette,
     this.sight = 0,
     this.moneyBonus = 20,
     this.badge,

@@ -60,11 +60,13 @@ extension _BattleScene on _BattleOverlayState {
 
   Future<void> _trainerEnter(String sprite) async {
     final portrait = b.trainerPortrait;
+    final palette = b.trainerPalette;
     final hasFx = sprite.isNotEmpty && FxAtlas.maybe(sprite) != null;
     if (!hasFx && portrait.isEmpty) return;
     _setState(() {
       _trainerSprite = sprite;
       _trainerPortrait = portrait;
+      _trainerPalette = palette;
       _trainerVisible = true;
       _trainerDx = 90;
       _trainerDy = 0;
@@ -99,6 +101,7 @@ extension _BattleScene on _BattleOverlayState {
       _trainerVisible = false;
       _trainerSprite = '';
       _trainerPortrait = '';
+      _trainerPalette = null;
       _trainerDx = 0;
       _trainerOpacity = 1;
       _trainerReveal = 0;
@@ -258,6 +261,7 @@ extension _BattleScene on _BattleOverlayState {
       asset: enemy ? sp.frontAsset : sp.backAsset,
       size:
           enemy ? BattleLayout.enemySpriteSize : BattleLayout.playerSpriteSize,
+      palette: sp.palette,
     );
     final flash = FxLayerController.limitFlash(
       (enemy ? _enemyFlash : _playerFlash).clamp(0.0, 1.0),
@@ -317,7 +321,7 @@ extension _BattleScene on _BattleOverlayState {
         const Color(0xFF101020).withValues(alpha: 0.92),
         BlendMode.srcATop,
       ),
-      child: PixelImage(sp.backAsset, size: 64),
+      child: PixelImage(sp.backAsset, size: 64, palette: sp.palette),
     );
   }
 

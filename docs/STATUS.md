@@ -5,8 +5,8 @@ Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
 `red-replica`. O checkout atual segue em `red-replica`.
-**Versão:** 2.0.0+1 · **Fase atual:** auditoria de limpeza — Fases 1–7 concluídas; próxima é a Fase 8
-**PARADO EM:** **Auditoria 2026-12-17: Fases 1–7 concluídas e commitadas** (branch `red-replica`), com **1008 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo, `check_assets.py` 0 erros e `check_audio.py` OK (11,73 MB, pico 0,900). APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
+**Versão:** 2.0.0+1 · **Fase atual:** PROMPT V2 — Fase A concluída; próxima é a Fase B
+**PARADO EM:** **PROMPT V2 — Fase A (paletas por espécie/treinador) concluída** (branch `red-replica`), com **1016 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo, `check_assets.py` 0 erros (42 avisos legados) e `check_audio.py` OK (11,73 MB, pico 0,900). As Fases 1–7 da auditoria anterior seguem concluídas e commitadas. APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
 **Zona do Safari** está completa (portão com cobrança de ¥500, 30 esferas e
 502 passos, menu de batalha ESFERA/ISCA/PEDRA/FUGIR, captura e fuga fiéis,
 saída antecipada SIM/NÃO e game over pelo alto-falante), as **9 trocas dentro
@@ -187,7 +187,7 @@ continuam verdes via `Data.load()`
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **1008 verdes** |
+| `flutter test --concurrency=1` | **1016 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 42 avisos (arte legada) |
 | `python3 tools/check_audio.py --pokered /tmp/pokered` | OK (443 OGGs, 11,73 MB, pico 0,900) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |

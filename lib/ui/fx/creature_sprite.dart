@@ -21,12 +21,16 @@ class CreatureSprite extends StatefulWidget {
     required this.size,
     this.idle = true,
     this.shadow = true,
+    this.palette,
   });
 
   final String asset;
   final double size;
   final bool idle;
   final bool shadow;
+
+  /// Paleta de 4 tons do modo COR; nula mantém o PNG DMG original.
+  final List<Color>? palette;
 
   @override
   State<CreatureSprite> createState() => _CreatureSpriteState();
@@ -82,6 +86,7 @@ class _CreatureSpriteState extends State<CreatureSprite>
                 child: PixelImage(
                   widget.asset,
                   size: widget.size,
+                  palette: widget.palette,
                 ),
               );
             },

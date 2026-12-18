@@ -15,6 +15,17 @@ Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 Regra: o pipeline **precisa** que os arquivos existam no caminho acima, com o
 nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
 
+## Fase A — paletas por espécie e treinador (2026-12-17)
+
+- **Resolvido:** 151 espécies com paleta SGB do Red + 3 overrides próprios
+  (`custom`) em `assets/data/gen1/species_colors.json`, shiny derivado e
+  luminância decrescente; 47 classes de treinador com paletas manuais em
+  `assets/data/gen1/trainer_colors.json` (o Red não define paleta por
+  treinador). O modo COR aplica os 4 tons exatos em sprites, ícones, retratos
+  e VS; o modo VERDE mantém o PNG DMG original. Evidências em
+  `docs/evidencia/paleta_*_antes_depois.png` e galerias
+  `docs/galeria/paletas_pokemon.png` / `paletas_treinadores.png`.
+
 ## Decisões em aberto
 
 Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).

@@ -40,6 +40,8 @@ class Gen1DataLoader {
     final instancesJson = await _readMap('$_base/trainer_instances.json');
     final textPtJson = await _readMap('$_base/text_pt.json');
     final itemsPtJson = await _readMap('$_base/items_pt.json');
+    final speciesColorsJson = await _readMap('$_base/species_colors.json');
+    final trainerColorsJson = await _readMap('$_base/trainer_colors.json');
     final startersJson = await _readMap('$_base/starters.json');
     final tradesJson = await _readMap('$_base/trades.json');
     final prizesJson = await _readMap('$_base/prizes.json');
@@ -58,6 +60,8 @@ class Gen1DataLoader {
       instances: instancesJson,
       textPt: textPtJson,
       itemsPt: itemsPtJson,
+      speciesColors: speciesColorsJson,
+      trainerColors: trainerColorsJson,
     );
 
     final starters = _stringList(startersJson['starters'], 'starters.json');
@@ -273,6 +277,7 @@ class Gen1DataLoader {
         trainerClass: trainerClass.id,
         sprite: instance.sprite.toLowerCase(),
         portrait: trainerClass.portraitAsset,
+        palette: trainerClass.palette,
         sight: event?.sight ?? instance.sight ?? 0,
         moneyBonus: trainerClass.baseMoney,
         lines: before,

@@ -436,7 +436,8 @@ class _PcOverlayState extends State<PcOverlay> {
         color: sel ? Gb.shade : null,
         child: Row(children: [
           SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
-          PixelImage(cr.species.iconAsset, size: 16),
+          PixelImage(cr.species.iconAsset,
+              size: 16, palette: cr.species.palette),
           const SizedBox(width: 3),
           Expanded(
             child: AutoFitText(

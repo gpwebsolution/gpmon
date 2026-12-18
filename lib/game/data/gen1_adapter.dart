@@ -6,6 +6,8 @@
 /// evoluções do runtime) **sem** trocar o carregador atual.
 library;
 
+import 'dart:ui' show Color;
+
 import 'models.dart';
 
 /// Classe de treinador de `trainers.json` com as parties prontas.
@@ -23,6 +25,9 @@ class Gen1TrainerClass {
   final String aiRoutine;
   final int aiUses;
 
+  /// Paleta de 4 tons do retrato no modo COR (`trainer_colors.json`).
+  final List<Color>? palette;
+
   const Gen1TrainerClass({
     required this.id,
     required this.number,
@@ -32,6 +37,7 @@ class Gen1TrainerClass {
     required this.moveChoiceMods,
     required this.aiRoutine,
     required this.aiUses,
+    this.palette,
   });
 
   /// Retrato nativo de `gfx/trainers/` (56×56) pela ordem da classe.
@@ -148,17 +154,32 @@ class Gen1DataAdapter {
     Map<String, dynamic>? instances,
     Map<String, dynamic>? textPt,
     Map<String, dynamic>? itemsPt,
+    Map<String, dynamic>? speciesColors,
+    Map<String, dynamic>? trainerColors,
   }) {
     final chart = parseTypes(types);
     final parsedMoves = parseMoves(moves, textPt: textPt);
     final parsedItems = parseItems(items, itemsPt: itemsPt, textPt: textPt);
     final numericIds = _numericItemIds(items);
-    final parsedSpecies = parseSpecies(species, parsedMoves, textPt: textPt);
+    final speciesPalettes = _speciesPalettes(speciesColors);
+    final parsedSpecies = parseSpecies(
+      species,
+      parsedMoves,
+      textPt: textPt,
+      palettesByDex: speciesPalettes.$1,
+      shinyByDex: speciesPalettes.$2,
+    );
     final dexToSlug = _dexToSlug(species);
+    final trainerPalettes = _trainerPalettes(trainerColors);
     _validate(parsedSpecies, parsedMoves, parsedItems);
     final parsedClasses = trainers == null
         ? const <String, Gen1TrainerClass>{}
-        : parseTrainerClasses(trainers, dexToSlug, textPt: textPt);
+        : parseTrainerClasses(
+            trainers,
+            dexToSlug,
+            textPt: textPt,
+            palettes: trainerPalettes,
+          );
     final parsedEvents = dialogue == null
         ? const <Gen1TrainerEvent>[]
         : parseTrainerEvents(dialogue, textPt: textPt);
@@ -326,10 +347,88 @@ class Gen1DataAdapter {
   }
 
   /// Espécies de `species.json`, com stats planos e ids em `snake_case`.
+  static (Map<int, List<Color>>, Map<int, List<Color>>) _speciesPalettes(
+    Map<String, dynamic>? json,
+  ) {
+    final normal = <int, List<Color>>{};
+    final shiny = <int, List<Color>>{};
+    if (json == null) return (normal, shiny);
+    final raw = json['species'];
+    if (raw is! List) {
+      throw const FormatException('species_colors.json: species ausente');
+    }
+    for (final entry in raw) {
+      if (entry is! Map) {
+        throw const FormatException('species_colors.json: entrada inválida');
+      }
+      final dex = (entry['dex'] as num?)?.toInt();
+      final colors = _colors(entry['colors'], 'species_colors.json');
+      if (dex == null || colors == null) {
+        throw const FormatException(
+          'species_colors.json: espécie sem dex/cores',
+        );
+      }
+      normal[dex] = colors;
+      final shinyColors = _colors(entry['shiny'], 'species_colors.json');
+      if (shinyColors != null) shiny[dex] = shinyColors;
+    }
+    return (normal, shiny);
+  }
+
+  static Map<String, List<Color>> _trainerPalettes(
+    Map<String, dynamic>? json,
+  ) {
+    final out = <String, List<Color>>{};
+    if (json == null) return out;
+    final raw = json['trainers'];
+    if (raw is! List) {
+      throw const FormatException('trainer_colors.json: trainers ausente');
+    }
+    for (final entry in raw) {
+      if (entry is! Map) {
+        throw const FormatException('trainer_colors.json: entrada inválida');
+      }
+      final id = (entry['class'] as String?)?.toLowerCase();
+      final colors = _colors(entry['colors'], 'trainer_colors.json');
+      if (id == null || id.isEmpty || colors == null) {
+        throw const FormatException(
+          'trainer_colors.json: classe sem id/cores',
+        );
+      }
+      out[id] = colors;
+    }
+    return out;
+  }
+
+  static List<Color>? _colors(Object? raw, String source) {
+    if (raw == null) return null;
+    if (raw is! List || raw.length != 4) {
+      throw FormatException('$source: paleta deve ter 4 cores');
+    }
+    final out = <Color>[];
+    for (final value in raw) {
+      if (value is! String) {
+        throw FormatException('$source: cor inválida "$value"');
+      }
+      final hex = value.startsWith('#') ? value.substring(1) : value;
+      if (hex.length != 6) {
+        throw FormatException('$source: cor inválida "$value"');
+      }
+      final rgb = int.tryParse(hex, radix: 16);
+      if (rgb == null) {
+        throw FormatException('$source: cor inválida "$value"');
+      }
+      out.add(Color(0xFF000000 | rgb));
+    }
+    return out;
+  }
+
   static Map<String, Species> parseSpecies(
     Map<String, dynamic> json,
     Map<String, Move> moves, {
     Map<String, dynamic>? textPt,
+    Map<int, List<Color>> palettesByDex = const {},
+    Map<int, List<Color>> shinyByDex = const {},
   }) {
     final out = <String, Species>{};
     final dexText = textPt?['dexText'];
@@ -434,6 +533,8 @@ class Gen1DataAdapter {
         category: (dex['category'] as String?) ?? '',
         description:
             description.isEmpty ? _description(dex['textPages']) : description,
+        palette: palettesByDex[entry['dexNumber']],
+        shinyPalette: shinyByDex[entry['dexNumber']],
       );
     }
     return out;
@@ -587,6 +688,7 @@ class Gen1DataAdapter {
     Map<String, dynamic> json,
     Map<int, String> dexToSlug, {
     Map<String, dynamic>? textPt,
+    Map<String, List<Color>> palettes = const {},
   }) {
     final names = textPt?['trainerClassNames'];
     final raw = json['classes'];
@@ -648,6 +750,7 @@ class Gen1DataAdapter {
         moveChoiceMods: mods,
         aiRoutine: (ai['routine'] as String?) ?? '',
         aiUses: (ai['uses'] as num?)?.toInt() ?? 0,
+        palette: palettes[id],
       );
     }
     return out;

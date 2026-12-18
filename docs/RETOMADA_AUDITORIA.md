@@ -216,3 +216,23 @@ python3 tools/check_assets.py
 python3 tools/check_audio.py --pokered /tmp/pokered
 python3 tools/verify_parity.py --pokered /tmp/pokered
 ```
+
+
+## PROMPT V2 — Fase A concluída (2026-12-17)
+
+- `tools/generate_palettes.py`: paletas SGB reais de `data/sgb/sgb_palettes.asm`
+  + `MonsterPalettes` (151 espécies) com overrides `custom` para Eevee, Jynx e
+  Mewtwo, paleta shiny derivada e validação de luminância decrescente; 47
+  paletas manuais de treinador em `trainer_colors.json` (o Red não tem tabela
+  por treinador).
+- Runtime: `Species.palette/shinyPalette`, `TrainerDef.palette`,
+  `PaletteImageCache`/`PaletteImage` (recolorização exata 4 tons com cache
+  `asset+paleta`) e `PaletteModeScope`; no modo GB o PNG DMG é preservado.
+  Cobertura: batalha, troca/captura, evolução, GPDex, time, resumo, PC, Hall
+  da Fama, retratos de treinador e VS.
+- Evidências: `docs/evidencia/paleta_antes_depois.png` e uma por espécie
+  (Bulbasaur, Charmander, Squirtle, Pikachu, Gengar, Gyarados); galerias
+  `docs/galeria/paletas_pokemon.png` e `paletas_treinadores.png`.
+- 8 testes novos em `test/palette_species_test.dart`; suíte em **1016
+  verdes**; analyze/format limpos, `check_assets.py` 0 erros/42 avisos, `check_audio.py --pokered` e `verify_parity.py --pokered` OK. Próxima fase: **B** (classificação semântica de tiles, colorização
+  do mundo e galeria de mapas).

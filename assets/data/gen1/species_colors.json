@@ -1,0 +1,3110 @@
+{
+  "meta": {
+    "count": 151,
+    "source": "pret/pokered data/sgb/sgb_palettes.asm + data/pokemon/palettes.asm",
+    "overrides": 3,
+    "description": "4 tons DMG (0 claro → 3 escuro) por espécie; shiny derivado da paleta normal."
+  },
+  "palettes": {
+    "PAL_GREENMON": [
+      "#FFEFFF",
+      "#A5D684",
+      "#4AA55A",
+      "#181010"
+    ],
+    "PAL_REDMON": [
+      "#FFEFFF",
+      "#FFA552",
+      "#D65231",
+      "#181010"
+    ],
+    "PAL_CYANMON": [
+      "#FFEFFF",
+      "#ADCEEF",
+      "#739CCE",
+      "#181010"
+    ],
+    "PAL_YELLOWMON": [
+      "#FFEFFF",
+      "#FFE773",
+      "#D6A500",
+      "#181010"
+    ],
+    "PAL_BROWNMON": [
+      "#FFEFFF",
+      "#E7A57B",
+      "#AD734A",
+      "#181010"
+    ],
+    "PAL_GRAYMON": [
+      "#FFEFFF",
+      "#D6ADB5",
+      "#7B7B94",
+      "#181010"
+    ],
+    "PAL_PURPLEMON": [
+      "#FFEFFF",
+      "#DEB5C6",
+      "#AD7BBD",
+      "#181010"
+    ],
+    "PAL_BLUEMON": [
+      "#FFEFFF",
+      "#94A5DE",
+      "#5A7BBD",
+      "#181010"
+    ],
+    "PAL_PINKMON": [
+      "#FFEFFF",
+      "#F7B5C6",
+      "#E77BAD",
+      "#181010"
+    ],
+    "JYNXPINK": [
+      "#FFF0F8",
+      "#E880B0",
+      "#A84080",
+      "#280818"
+    ],
+    "EEVEEBROWN": [
+      "#FFF0D8",
+      "#D89A58",
+      "#98582C",
+      "#281810"
+    ],
+    "MEWTWOPURPLE": [
+      "#FFF0FF",
+      "#C898E0",
+      "#784898",
+      "#200828"
+    ],
+    "PAL_MEWMON": [
+      "#FFEFFF",
+      "#F7B58C",
+      "#84739C",
+      "#181010"
+    ]
+  },
+  "species": [
+    {
+      "dex": 1,
+      "id": "bulbasaur",
+      "key": "BULBASAUR",
+      "name": "BULBASAUR",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 2,
+      "id": "ivysaur",
+      "key": "IVYSAUR",
+      "name": "IVYSAUR",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 3,
+      "id": "venusaur",
+      "key": "VENUSAUR",
+      "name": "VENUSAUR",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 4,
+      "id": "charmander",
+      "key": "CHARMANDER",
+      "name": "CHARMANDER",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 5,
+      "id": "charmeleon",
+      "key": "CHARMELEON",
+      "name": "CHARMELEON",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 6,
+      "id": "charizard",
+      "key": "CHARIZARD",
+      "name": "CHARIZARD",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 7,
+      "id": "squirtle",
+      "key": "SQUIRTLE",
+      "name": "SQUIRTLE",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 8,
+      "id": "wartortle",
+      "key": "WARTORTLE",
+      "name": "WARTORTLE",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 9,
+      "id": "blastoise",
+      "key": "BLASTOISE",
+      "name": "BLASTOISE",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 10,
+      "id": "caterpie",
+      "key": "CATERPIE",
+      "name": "CATERPIE",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 11,
+      "id": "metapod",
+      "key": "METAPOD",
+      "name": "METAPOD",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 12,
+      "id": "butterfree",
+      "key": "BUTTERFREE",
+      "name": "BUTTERFREE",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 13,
+      "id": "weedle",
+      "key": "WEEDLE",
+      "name": "WEEDLE",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 14,
+      "id": "kakuna",
+      "key": "KAKUNA",
+      "name": "KAKUNA",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 15,
+      "id": "beedrill",
+      "key": "BEEDRILL",
+      "name": "BEEDRILL",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 16,
+      "id": "pidgey",
+      "key": "PIDGEY",
+      "name": "PIDGEY",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 17,
+      "id": "pidgeotto",
+      "key": "PIDGEOTTO",
+      "name": "PIDGEOTTO",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 18,
+      "id": "pidgeot",
+      "key": "PIDGEOT",
+      "name": "PIDGEOT",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 19,
+      "id": "rattata",
+      "key": "RATTATA",
+      "name": "RATTATA",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 20,
+      "id": "raticate",
+      "key": "RATICATE",
+      "name": "RATICATE",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 21,
+      "id": "spearow",
+      "key": "SPEAROW",
+      "name": "SPEAROW",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 22,
+      "id": "fearow",
+      "key": "FEAROW",
+      "name": "FEAROW",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 23,
+      "id": "ekans",
+      "key": "EKANS",
+      "name": "EKANS",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 24,
+      "id": "arbok",
+      "key": "ARBOK",
+      "name": "ARBOK",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 25,
+      "id": "pikachu",
+      "key": "PIKACHU",
+      "name": "PIKACHU",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 26,
+      "id": "raichu",
+      "key": "RAICHU",
+      "name": "RAICHU",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 27,
+      "id": "sandshrew",
+      "key": "SANDSHREW",
+      "name": "SANDSHREW",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 28,
+      "id": "sandslash",
+      "key": "SANDSLASH",
+      "name": "SANDSLASH",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 29,
+      "id": "nidoranf",
+      "key": "NIDORAN_F",
+      "name": "NIDORAN♀",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 30,
+      "id": "nidorina",
+      "key": "NIDORINA",
+      "name": "NIDORINA",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 31,
+      "id": "nidoqueen",
+      "key": "NIDOQUEEN",
+      "name": "NIDOQUEEN",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 32,
+      "id": "nidoranm",
+      "key": "NIDORAN_M",
+      "name": "NIDORAN♂",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 33,
+      "id": "nidorino",
+      "key": "NIDORINO",
+      "name": "NIDORINO",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 34,
+      "id": "nidoking",
+      "key": "NIDOKING",
+      "name": "NIDOKING",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 35,
+      "id": "clefairy",
+      "key": "CLEFAIRY",
+      "name": "CLEFAIRY",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 36,
+      "id": "clefable",
+      "key": "CLEFABLE",
+      "name": "CLEFABLE",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 37,
+      "id": "vulpix",
+      "key": "VULPIX",
+      "name": "VULPIX",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 38,
+      "id": "ninetales",
+      "key": "NINETALES",
+      "name": "NINETALES",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 39,
+      "id": "jigglypuff",
+      "key": "JIGGLYPUFF",
+      "name": "JIGGLYPUFF",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 40,
+      "id": "wigglytuff",
+      "key": "WIGGLYTUFF",
+      "name": "WIGGLYTUFF",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 41,
+      "id": "zubat",
+      "key": "ZUBAT",
+      "name": "ZUBAT",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 42,
+      "id": "golbat",
+      "key": "GOLBAT",
+      "name": "GOLBAT",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 43,
+      "id": "oddish",
+      "key": "ODDISH",
+      "name": "ODDISH",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 44,
+      "id": "gloom",
+      "key": "GLOOM",
+      "name": "GLOOM",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 45,
+      "id": "vileplume",
+      "key": "VILEPLUME",
+      "name": "VILEPLUME",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 46,
+      "id": "paras",
+      "key": "PARAS",
+      "name": "PARAS",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 47,
+      "id": "parasect",
+      "key": "PARASECT",
+      "name": "PARASECT",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 48,
+      "id": "venonat",
+      "key": "VENONAT",
+      "name": "VENONAT",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 49,
+      "id": "venomoth",
+      "key": "VENOMOTH",
+      "name": "VENOMOTH",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 50,
+      "id": "diglett",
+      "key": "DIGLETT",
+      "name": "DIGLETT",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 51,
+      "id": "dugtrio",
+      "key": "DUGTRIO",
+      "name": "DUGTRIO",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 52,
+      "id": "meowth",
+      "key": "MEOWTH",
+      "name": "MEOWTH",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 53,
+      "id": "persian",
+      "key": "PERSIAN",
+      "name": "PERSIAN",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 54,
+      "id": "psyduck",
+      "key": "PSYDUCK",
+      "name": "PSYDUCK",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 55,
+      "id": "golduck",
+      "key": "GOLDUCK",
+      "name": "GOLDUCK",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 56,
+      "id": "mankey",
+      "key": "MANKEY",
+      "name": "MANKEY",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 57,
+      "id": "primeape",
+      "key": "PRIMEAPE",
+      "name": "PRIMEAPE",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 58,
+      "id": "growlithe",
+      "key": "GROWLITHE",
+      "name": "GROWLITHE",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 59,
+      "id": "arcanine",
+      "key": "ARCANINE",
+      "name": "ARCANINE",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 60,
+      "id": "poliwag",
+      "key": "POLIWAG",
+      "name": "POLIWAG",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 61,
+      "id": "poliwhirl",
+      "key": "POLIWHIRL",
+      "name": "POLIWHIRL",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 62,
+      "id": "poliwrath",
+      "key": "POLIWRATH",
+      "name": "POLIWRATH",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 63,
+      "id": "abra",
+      "key": "ABRA",
+      "name": "ABRA",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 64,
+      "id": "kadabra",
+      "key": "KADABRA",
+      "name": "KADABRA",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 65,
+      "id": "alakazam",
+      "key": "ALAKAZAM",
+      "name": "ALAKAZAM",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 66,
+      "id": "machop",
+      "key": "MACHOP",
+      "name": "MACHOP",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 67,
+      "id": "machoke",
+      "key": "MACHOKE",
+      "name": "MACHOKE",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 68,
+      "id": "machamp",
+      "key": "MACHAMP",
+      "name": "MACHAMP",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 69,
+      "id": "bellsprout",
+      "key": "BELLSPROUT",
+      "name": "BELLSPROUT",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 70,
+      "id": "weepinbell",
+      "key": "WEEPINBELL",
+      "name": "WEEPINBELL",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 71,
+      "id": "victreebel",
+      "key": "VICTREEBEL",
+      "name": "VICTREEBEL",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 72,
+      "id": "tentacool",
+      "key": "TENTACOOL",
+      "name": "TENTACOOL",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 73,
+      "id": "tentacruel",
+      "key": "TENTACRUEL",
+      "name": "TENTACRUEL",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 74,
+      "id": "geodude",
+      "key": "GEODUDE",
+      "name": "GEODUDE",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 75,
+      "id": "graveler",
+      "key": "GRAVELER",
+      "name": "GRAVELER",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 76,
+      "id": "golem",
+      "key": "GOLEM",
+      "name": "GOLEM",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 77,
+      "id": "ponyta",
+      "key": "PONYTA",
+      "name": "PONYTA",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 78,
+      "id": "rapidash",
+      "key": "RAPIDASH",
+      "name": "RAPIDASH",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 79,
+      "id": "slowpoke",
+      "key": "SLOWPOKE",
+      "name": "SLOWPOKE",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 80,
+      "id": "slowbro",
+      "key": "SLOWBRO",
+      "name": "SLOWBRO",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 81,
+      "id": "magnemite",
+      "key": "MAGNEMITE",
+      "name": "MAGNEMITE",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 82,
+      "id": "magneton",
+      "key": "MAGNETON",
+      "name": "MAGNETON",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 83,
+      "id": "farfetchd",
+      "key": "FARFETCHD",
+      "name": "FARFETCH'D",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 84,
+      "id": "doduo",
+      "key": "DODUO",
+      "name": "DODUO",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 85,
+      "id": "dodrio",
+      "key": "DODRIO",
+      "name": "DODRIO",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 86,
+      "id": "seel",
+      "key": "SEEL",
+      "name": "SEEL",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 87,
+      "id": "dewgong",
+      "key": "DEWGONG",
+      "name": "DEWGONG",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 88,
+      "id": "grimer",
+      "key": "GRIMER",
+      "name": "GRIMER",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 89,
+      "id": "muk",
+      "key": "MUK",
+      "name": "MUK",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 90,
+      "id": "shellder",
+      "key": "SHELLDER",
+      "name": "SHELLDER",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 91,
+      "id": "cloyster",
+      "key": "CLOYSTER",
+      "name": "CLOYSTER",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 92,
+      "id": "gastly",
+      "key": "GASTLY",
+      "name": "GASTLY",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 93,
+      "id": "haunter",
+      "key": "HAUNTER",
+      "name": "HAUNTER",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 94,
+      "id": "gengar",
+      "key": "GENGAR",
+      "name": "GENGAR",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 95,
+      "id": "onix",
+      "key": "ONIX",
+      "name": "ONIX",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 96,
+      "id": "drowzee",
+      "key": "DROWZEE",
+      "name": "DROWZEE",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 97,
+      "id": "hypno",
+      "key": "HYPNO",
+      "name": "HYPNO",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 98,
+      "id": "krabby",
+      "key": "KRABBY",
+      "name": "KRABBY",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 99,
+      "id": "kingler",
+      "key": "KINGLER",
+      "name": "KINGLER",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 100,
+      "id": "voltorb",
+      "key": "VOLTORB",
+      "name": "VOLTORB",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 101,
+      "id": "electrode",
+      "key": "ELECTRODE",
+      "name": "ELECTRODE",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 102,
+      "id": "exeggcute",
+      "key": "EXEGGCUTE",
+      "name": "EXEGGCUTE",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 103,
+      "id": "exeggutor",
+      "key": "EXEGGUTOR",
+      "name": "EXEGGUTOR",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 104,
+      "id": "cubone",
+      "key": "CUBONE",
+      "name": "CUBONE",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 105,
+      "id": "marowak",
+      "key": "MAROWAK",
+      "name": "MAROWAK",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 106,
+      "id": "hitmonlee",
+      "key": "HITMONLEE",
+      "name": "HITMONLEE",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 107,
+      "id": "hitmonchan",
+      "key": "HITMONCHAN",
+      "name": "HITMONCHAN",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 108,
+      "id": "lickitung",
+      "key": "LICKITUNG",
+      "name": "LICKITUNG",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 109,
+      "id": "koffing",
+      "key": "KOFFING",
+      "name": "KOFFING",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 110,
+      "id": "weezing",
+      "key": "WEEZING",
+      "name": "WEEZING",
+      "palette": "PAL_PURPLEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B9E4AF",
+        "#C7C571",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 111,
+      "id": "rhyhorn",
+      "key": "RHYHORN",
+      "name": "RHYHORN",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 112,
+      "id": "rhydon",
+      "key": "RHYDON",
+      "name": "RHYDON",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 113,
+      "id": "chansey",
+      "key": "CHANSEY",
+      "name": "CHANSEY",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 114,
+      "id": "tangela",
+      "key": "TANGELA",
+      "name": "TANGELA",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 115,
+      "id": "kangaskhan",
+      "key": "KANGASKHAN",
+      "name": "KANGASKHAN",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 116,
+      "id": "horsea",
+      "key": "HORSEA",
+      "name": "HORSEA",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 117,
+      "id": "seadra",
+      "key": "SEADRA",
+      "name": "SEADRA",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 118,
+      "id": "goldeen",
+      "key": "GOLDEEN",
+      "name": "GOLDEEN",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 119,
+      "id": "seaking",
+      "key": "SEAKING",
+      "name": "SEAKING",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 120,
+      "id": "staryu",
+      "key": "STARYU",
+      "name": "STARYU",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 121,
+      "id": "starmie",
+      "key": "STARMIE",
+      "name": "STARMIE",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 122,
+      "id": "mrmime",
+      "key": "MR_MIME",
+      "name": "MR.MIME",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 123,
+      "id": "scyther",
+      "key": "SCYTHER",
+      "name": "SCYTHER",
+      "palette": "PAL_GREENMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#7A8CE0",
+        "#6B3DB2",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 124,
+      "id": "jynx",
+      "key": "JYNX",
+      "name": "JYNX",
+      "palette": "JYNXPINK",
+      "source": "custom",
+      "colors": [
+        "#FFF0F8",
+        "#E880B0",
+        "#A84080",
+        "#280818"
+      ],
+      "shiny": [
+        "#FFF0F8",
+        "#93F474",
+        "#66B632",
+        "#0F2C04"
+      ]
+    },
+    {
+      "dex": 125,
+      "id": "electabuzz",
+      "key": "ELECTABUZZ",
+      "name": "ELECTABUZZ",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 126,
+      "id": "magmar",
+      "key": "MAGMAR",
+      "name": "MAGMAR",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 127,
+      "id": "pinsir",
+      "key": "PINSIR",
+      "name": "PINSIR",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 128,
+      "id": "tauros",
+      "key": "TAUROS",
+      "name": "TAUROS",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 129,
+      "id": "magikarp",
+      "key": "MAGIKARP",
+      "name": "MAGIKARP",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 130,
+      "id": "gyarados",
+      "key": "GYARADOS",
+      "name": "GYARADOS",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 131,
+      "id": "lapras",
+      "key": "LAPRAS",
+      "name": "LAPRAS",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 132,
+      "id": "ditto",
+      "key": "DITTO",
+      "name": "DITTO",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 133,
+      "id": "eevee",
+      "key": "EEVEE",
+      "name": "EEVEE",
+      "palette": "EEVEEBROWN",
+      "source": "custom",
+      "colors": [
+        "#FFF0D8",
+        "#D89A58",
+        "#98582C",
+        "#281810"
+      ],
+      "shiny": [
+        "#FFF0D8",
+        "#49E7BD",
+        "#1FA573",
+        "#0D2B1E"
+      ]
+    },
+    {
+      "dex": 134,
+      "id": "vaporeon",
+      "key": "VAPOREON",
+      "name": "VAPOREON",
+      "palette": "PAL_CYANMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#F6A6BC",
+        "#DA6782",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 135,
+      "id": "jolteon",
+      "key": "JOLTEON",
+      "name": "JOLTEON",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 136,
+      "id": "flareon",
+      "key": "FLAREON",
+      "name": "FLAREON",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 137,
+      "id": "porygon",
+      "key": "PORYGON",
+      "name": "PORYGON",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 138,
+      "id": "omanyte",
+      "key": "OMANYTE",
+      "name": "OMANYTE",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 139,
+      "id": "omastar",
+      "key": "OMASTAR",
+      "name": "OMASTAR",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 140,
+      "id": "kabuto",
+      "key": "KABUTO",
+      "name": "KABUTO",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 141,
+      "id": "kabutops",
+      "key": "KABUTOPS",
+      "name": "KABUTOPS",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 142,
+      "id": "aerodactyl",
+      "key": "AERODACTYL",
+      "name": "AERODACTYL",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 143,
+      "id": "snorlax",
+      "key": "SNORLAX",
+      "name": "SNORLAX",
+      "palette": "PAL_PINKMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#B1FEAE",
+        "#8FF36F",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 144,
+      "id": "articuno",
+      "key": "ARTICUNO",
+      "name": "ARTICUNO",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 145,
+      "id": "zapdos",
+      "key": "ZAPDOS",
+      "name": "ZAPDOS",
+      "palette": "PAL_YELLOWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#73F8FF",
+        "#00D6D4",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 146,
+      "id": "moltres",
+      "key": "MOLTRES",
+      "name": "MOLTRES",
+      "palette": "PAL_REDMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#52FFCB",
+        "#1EE973",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 147,
+      "id": "dratini",
+      "key": "DRATINI",
+      "name": "DRATINI",
+      "palette": "PAL_GRAYMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#A7DCA8",
+        "#9C7C73",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 148,
+      "id": "dragonair",
+      "key": "DRAGONAIR",
+      "name": "DRAGONAIR",
+      "palette": "PAL_BLUEMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#E78B8C",
+        "#CA4D5B",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 149,
+      "id": "dragonite",
+      "key": "DRAGONITE",
+      "name": "DRAGONITE",
+      "palette": "PAL_BROWNMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#6FF3BF",
+        "#3CBB8C",
+        "#0E1A11"
+      ]
+    },
+    {
+      "dex": 150,
+      "id": "mewtwo",
+      "key": "MEWTWO",
+      "name": "MEWTWO",
+      "palette": "MEWTWOPURPLE",
+      "source": "custom",
+      "colors": [
+        "#FFF0FF",
+        "#C898E0",
+        "#784898",
+        "#200828"
+      ],
+      "shiny": [
+        "#FFF0FF",
+        "#E9DF8F",
+        "#A4913C",
+        "#2C2A04"
+      ]
+    },
+    {
+      "dex": 151,
+      "id": "mew",
+      "key": "MEW",
+      "name": "MEW",
+      "palette": "PAL_MEWMON",
+      "source": "sgb",
+      "colors": [
+        "#FFEFFF",
+        "#F7B58C",
+        "#84739C",
+        "#181010"
+      ],
+      "shiny": [
+        "#FFEFFF",
+        "#84FFCE",
+        "#A58F6A",
+        "#0E1A11"
+      ]
+    }
+  ]
+}

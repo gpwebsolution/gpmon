@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 import '../game/data.dart';
 import '../game/models.dart';
+import 'fx/palette_image.dart';
 
 class Gb {
   static const bg = Color(0xFFF8F8D8);
@@ -133,10 +134,17 @@ class PixelImage extends StatelessWidget {
   final String asset;
   final double size;
 
-  const PixelImage(this.asset, {super.key, required this.size});
+  /// Paleta de 4 tons do modo COR. Nula = asset original (itens/UI/v1).
+  final List<Color>? palette;
+
+  const PixelImage(this.asset, {super.key, required this.size, this.palette});
 
   @override
   Widget build(BuildContext context) {
+    final p = palette;
+    if (p != null) {
+      return PaletteImage(asset: asset, size: size, palette: p);
+    }
     return Image.asset(
       asset,
       width: size,

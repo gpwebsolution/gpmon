@@ -156,7 +156,8 @@ class _DexOverlayState extends State<DexOverlay> {
             width: 16,
             height: 16,
             child: e.seen
-                ? PixelImage(e.species.iconAsset, size: 16)
+                ? PixelImage(e.species.iconAsset,
+                    size: 16, palette: e.species.palette)
                 : Center(
                     child: Text('?', style: Gb.text(size: 9, color: Gb.mid)),
                   ),
@@ -196,7 +197,8 @@ class _DexOverlayState extends State<DexOverlay> {
             width: 58,
             child: Column(children: [
               e.seen
-                  ? CreatureSprite(asset: sp.frontAsset, size: 56)
+                  ? CreatureSprite(
+                      asset: sp.frontAsset, size: 56, palette: sp.palette)
                   : Container(
                       width: 56,
                       height: 56,

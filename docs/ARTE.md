@@ -1,6 +1,6 @@
 # ARTE — pipeline e inventário
 
-Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 
 ## Regra de ouro
 
@@ -36,10 +36,23 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
 
 ## Cores e paletas
 
-- Modos em OPÇÃO → PALETA: **COR (GBC)** e **VERDE (DMG)**. O filtro GB
-  aproxima as cores dos 4 tons canônicos **sem tocar nos PNGs**.
-- Paletas por espécie/tipo no modo COR seguem a tabela do pokered
-  (`data/sgb/`, `gfx/`).
+- Modos em OPÇÃO → PALETA: **COR (GBC)** e **VERDE (DMG)**. No modo VERDE os
+  sprites usam o PNG DMG original sem recolorir; o filtro global da UI mantém
+  a aproximação verde dos elementos de interface.
+- **Fase A:** `tools/generate_palettes.py` gera
+  `assets/data/gen1/species_colors.json` a partir de
+  `data/sgb/sgb_palettes.asm` + `data/pokemon/palettes.asm` (151 espécies,
+  paleta de 4 tons com luminância decrescente, shiny derivado e 3 overrides
+  `custom`: Eevee, Jynx e Mewtwo) e `assets/data/gen1/trainer_colors.json`
+  (47 classes com paleta manual, pois o Red não tem tabela por treinador).
+- No modo COR, `PaletteImageCache`/`PaletteImage` (`lib/ui/fx/palette_image.dart`)
+  decodificam cada PNG DMG uma vez e trocam exatamente os 4 tons da paleta,
+  com cache por `asset + paleta`. A paleta é aplicada em batalha, troca,
+  captura, evolução, GPDex, time, resumo, PC, Hall da Fama e retratos/VS.
+- Evidências antes/depois em `docs/evidencia/paleta_antes_depois.png` (e uma
+  por espécie icônica); galerias em `docs/galeria/paletas_pokemon.png` e
+  `docs/galeria/paletas_treinadores.png`, geradas por
+  `tools/render_palette_evidence.py`.
 
 ## Outros conjuntos
 

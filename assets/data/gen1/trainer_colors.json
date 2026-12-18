@@ -1,0 +1,619 @@
+{
+  "meta": {
+    "count": 47,
+    "source": "manual (o Red não tem tabela de paleta por treinador); cores-base das paletas SGB de criatura"
+  },
+  "trainers": [
+    {
+      "number": 1,
+      "class": "youngster",
+      "name": "YOUNGSTER",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 2,
+      "class": "bug_catcher",
+      "name": "BUG CATCHER",
+      "palette": "GREENMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 3,
+      "class": "lass",
+      "name": "LASS",
+      "palette": "PINKMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 4,
+      "class": "sailor",
+      "name": "SAILOR",
+      "palette": "CYANMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ]
+    },
+    {
+      "number": 5,
+      "class": "jr_trainer_m",
+      "name": "JR.TRAINER♂",
+      "palette": "BLUEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 6,
+      "class": "jr_trainer_f",
+      "name": "JR.TRAINER♀",
+      "palette": "PINKMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 7,
+      "class": "pokemaniac",
+      "name": "POKéMANIAC",
+      "palette": "PURPLEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 8,
+      "class": "super_nerd",
+      "name": "SUPER NERD",
+      "palette": "GRAYMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ]
+    },
+    {
+      "number": 9,
+      "class": "hiker",
+      "name": "HIKER",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 10,
+      "class": "biker",
+      "name": "BIKER",
+      "palette": "GRAYMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ]
+    },
+    {
+      "number": 11,
+      "class": "burglar",
+      "name": "BURGLAR",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 12,
+      "class": "engineer",
+      "name": "ENGINEER",
+      "palette": "YELLOWMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ]
+    },
+    {
+      "number": 13,
+      "class": "unused_juggler",
+      "name": "JUGGLER",
+      "palette": "PURPLEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 14,
+      "class": "fisher",
+      "name": "FISHERMAN",
+      "palette": "CYANMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ]
+    },
+    {
+      "number": 15,
+      "class": "swimmer",
+      "name": "SWIMMER",
+      "palette": "CYANMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ]
+    },
+    {
+      "number": 16,
+      "class": "cue_ball",
+      "name": "CUE BALL",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 17,
+      "class": "gambler",
+      "name": "GAMBLER",
+      "palette": "YELLOWMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ]
+    },
+    {
+      "number": 18,
+      "class": "beauty",
+      "name": "BEAUTY",
+      "palette": "PINKMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 19,
+      "class": "psychic_tr",
+      "name": "PSYCHIC",
+      "palette": "PURPLEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 20,
+      "class": "rocker",
+      "name": "ROCKER",
+      "palette": "REDMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ]
+    },
+    {
+      "number": 21,
+      "class": "juggler",
+      "name": "JUGGLER",
+      "palette": "PURPLEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 22,
+      "class": "tamer",
+      "name": "TAMER",
+      "palette": "REDMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ]
+    },
+    {
+      "number": 23,
+      "class": "bird_keeper",
+      "name": "BIRD KEEPER",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 24,
+      "class": "blackbelt",
+      "name": "BLACKBELT",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 25,
+      "class": "rival1",
+      "name": "RIVAL1",
+      "palette": "BLUEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 26,
+      "class": "prof_oak",
+      "name": "PROF.OAK",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 27,
+      "class": "chief",
+      "name": "CHIEF",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 28,
+      "class": "scientist",
+      "name": "SCIENTIST",
+      "palette": "BLUEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 29,
+      "class": "giovanni",
+      "name": "GIOVANNI",
+      "palette": "GRAYMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ]
+    },
+    {
+      "number": 30,
+      "class": "rocket",
+      "name": "ROCKET",
+      "palette": "GRAYMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#D6ADB5",
+        "#7B7B94",
+        "#181010"
+      ]
+    },
+    {
+      "number": 31,
+      "class": "cooltrainer_m",
+      "name": "COOLTRAINER♂",
+      "palette": "BLUEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 32,
+      "class": "cooltrainer_f",
+      "name": "COOLTRAINER♀",
+      "palette": "PINKMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 33,
+      "class": "bruno",
+      "name": "BRUNO",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 34,
+      "class": "brock",
+      "name": "BROCK",
+      "palette": "BROWNMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#E7A57B",
+        "#AD734A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 35,
+      "class": "misty",
+      "name": "MISTY",
+      "palette": "CYANMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ]
+    },
+    {
+      "number": 36,
+      "class": "lt_surge",
+      "name": "LT.SURGE",
+      "palette": "YELLOWMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ]
+    },
+    {
+      "number": 37,
+      "class": "erika",
+      "name": "ERIKA",
+      "palette": "GREENMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#A5D684",
+        "#4AA55A",
+        "#181010"
+      ]
+    },
+    {
+      "number": 38,
+      "class": "koga",
+      "name": "KOGA",
+      "palette": "PURPLEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 39,
+      "class": "blaine",
+      "name": "BLAINE",
+      "palette": "REDMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#FFA552",
+        "#D65231",
+        "#181010"
+      ]
+    },
+    {
+      "number": 40,
+      "class": "sabrina",
+      "name": "SABRINA",
+      "palette": "PINKMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#F7B5C6",
+        "#E77BAD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 41,
+      "class": "gentleman",
+      "name": "GENTLEMAN",
+      "palette": "YELLOWMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#FFE773",
+        "#D6A500",
+        "#181010"
+      ]
+    },
+    {
+      "number": 42,
+      "class": "rival2",
+      "name": "RIVAL2",
+      "palette": "BLUEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 43,
+      "class": "rival3",
+      "name": "RIVAL3",
+      "palette": "BLUEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 44,
+      "class": "lorelei",
+      "name": "LORELEI",
+      "palette": "CYANMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#ADCEEF",
+        "#739CCE",
+        "#181010"
+      ]
+    },
+    {
+      "number": 45,
+      "class": "channeler",
+      "name": "CHANNELER",
+      "palette": "PURPLEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 46,
+      "class": "agatha",
+      "name": "AGATHA",
+      "palette": "PURPLEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#DEB5C6",
+        "#AD7BBD",
+        "#181010"
+      ]
+    },
+    {
+      "number": 47,
+      "class": "lance",
+      "name": "LANCE",
+      "palette": "BLUEMON",
+      "source": "custom",
+      "colors": [
+        "#FFEFFF",
+        "#94A5DE",
+        "#5A7BBD",
+        "#181010"
+      ]
+    }
+  ]
+}

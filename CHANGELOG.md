@@ -15,6 +15,21 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
 
+### Fase A — Paletas por espécie e treinador (concluída)
+
+- `tools/generate_palettes.py` gera `assets/data/gen1/species_colors.json`
+  (151 paletas SGB de `sgb_palettes.asm`/`MonsterPalettes`, 3 overrides
+  `custom`, shiny derivado e 4 tons com luminância decrescente) e
+  `assets/data/gen1/trainer_colors.json` (47 classes com paletas manuais).
+- Runtime: `Species.palette/shinyPalette` e `TrainerDef.palette` carregados
+  pelo `Gen1DataLoader`; `PaletteImageCache`/`PaletteImage` recolorizam
+  exatamente os 4 tons DMG com cache por `asset + paleta` no modo COR e usam
+  o PNG original no modo VERDE (`PaletteModeScope`). Aplicado em batalha,
+  troca/captura, evolução, GPDex, time, resumo, PC, Hall da Fama, retratos e VS.
+- Evidências antes/depois e galerias geradas por
+  `tools/render_palette_evidence.py`; 8 testes novos em
+  `test/palette_species_test.dart`; suíte em **1016 verdes**.
+
 ### Fase 7 — Consistência (concluída)
 
 - Save v6: `SaveService._decodeState` valida a versão antes do checksum (saves

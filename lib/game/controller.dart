@@ -670,6 +670,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
         trainerSprite: trainer.sprite,
         trainerClass: trainer.trainerClass,
         trainerPortrait: trainer.portrait,
+        trainerPalette: trainer.palette,
         battleBg: _battleBgKey(),
         battleWeather: _battleWeatherKey(),
         battleDayPhase: _battleDayPhaseKey(),

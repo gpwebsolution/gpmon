@@ -7,6 +7,7 @@
 library;
 
 import 'dart:math';
+import 'dart:ui' show Color;
 import '../core/capture_gen1.dart';
 import '../core/damage_gen1.dart';
 import '../core/move_effect_gen1.dart';
@@ -305,6 +306,9 @@ class Battle {
 
   /// Retrato nativo 56×56 da classe (vazio = usar o sprite do atlas FX).
   final String trainerPortrait;
+
+  /// Paleta de 4 tons do retrato no modo COR (`trainer_colors.json`).
+  final List<Color>? trainerPalette;
   final bool rareWild;
   final bool isSafari;
   final String battleBg;
@@ -428,6 +432,7 @@ class Battle {
     this.trainerSprite = '',
     this.trainerClass = '',
     this.trainerPortrait = '',
+    this.trainerPalette,
     this.rareWild = false,
     this.isSafari = false,
     this.battleBg = 'grass',

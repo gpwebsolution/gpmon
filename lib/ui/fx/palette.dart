@@ -22,6 +22,29 @@ class GbTones {
   static const list = <Color>[lightest, light, dark, darkest];
 }
 
+/// Modo de paleta ativo na árvore de widgets.
+///
+/// [PaletteService.apply] coloca o escopo ao redor da tela para que sprites
+/// saibam se devem usar a paleta colorida (GBC) ou o PNG DMG original (GB).
+class PaletteModeScope extends InheritedWidget {
+  const PaletteModeScope({
+    super.key,
+    required this.mode,
+    required super.child,
+  });
+
+  final PaletteMode mode;
+
+  static PaletteMode? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<PaletteModeScope>()?.mode;
+
+  static PaletteMode of(BuildContext context) =>
+      maybeOf(context) ?? PaletteMode.gbc;
+
+  @override
+  bool updateShouldNotify(PaletteModeScope oldWidget) => mode != oldWidget.mode;
+}
+
 class PaletteService {
   PaletteService._();
 
@@ -173,6 +196,9 @@ class PaletteService {
     if (highContrast) {
       result = ColorFiltered(
           colorFilter: PaletteService.highContrast(), child: result);
+    }
+    if (mode != PaletteMode.gbc) {
+      result = PaletteModeScope(mode: mode, child: result);
     }
     return key == null ? result : KeyedSubtree(key: key, child: result);
   }

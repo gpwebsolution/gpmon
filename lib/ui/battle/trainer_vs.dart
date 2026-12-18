@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../fx/atlas.dart';
+import '../fx/palette_image.dart';
 import '../fx/hud.dart';
 import '../gb.dart';
 import 'battle_viewport.dart';
@@ -17,6 +18,7 @@ class TrainerVsBar extends StatelessWidget {
     required this.name,
     required this.sprite,
     this.portrait = '',
+    this.palette,
     this.trainerClass = '',
     this.reveal = 1,
     this.dx = 0,
@@ -32,6 +34,9 @@ class TrainerVsBar extends StatelessWidget {
 
   /// Retrato nativo 56×56 (tem prioridade sobre [sprite] quando não vazio).
   final String portrait;
+
+  /// Paleta de 4 tons do retrato no modo COR.
+  final List<Color>? palette;
 
   /// Classe do treinador (`brock`, `lorelei`, `rival1`… no Gen 1); define o
   /// fundo e o rótulo quando o sprite não traz a categoria.
@@ -55,6 +60,10 @@ class TrainerVsBar extends StatelessWidget {
 
   Widget _portrait() {
     if (portrait.isNotEmpty) {
+      final p = palette;
+      if (p != null) {
+        return PaletteImage(asset: portrait, size: spriteSize, palette: p);
+      }
       return Image.asset(
         portrait,
         fit: BoxFit.contain,

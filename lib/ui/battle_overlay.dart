@@ -139,6 +139,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   bool _trainerVisible = false;
   String _trainerSprite = '';
   String _trainerPortrait = '';
+  List<Color>? _trainerPalette;
   double _trainerDx = 0, _trainerDy = 0, _trainerOpacity = 1;
   double _trainerReveal = 0;
 
@@ -290,6 +291,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
                               name: b.trainerName,
                               sprite: _trainerSprite,
                               portrait: _trainerPortrait,
+                              palette: _trainerPalette,
                               trainerClass: b.trainerClass,
                               reveal: _trainerReveal,
                               dx: _trainerDx,

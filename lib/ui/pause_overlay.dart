@@ -645,7 +645,8 @@ class _PauseOverlayState extends State<PauseOverlay> {
         color: sel ? Gb.shade : null,
         child: Row(children: [
           SizedBox(width: 8, child: sel ? const PixelCursor(size: 7) : null),
-          PixelImage(cr.species.iconAsset, size: 16),
+          PixelImage(cr.species.iconAsset,
+              size: 16, palette: cr.species.palette),
           const SizedBox(width: 3),
           Expanded(
             child: Column(
@@ -978,6 +979,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
               CreatureSprite(
                 asset: cr.species.frontAsset,
                 size: 60,
+                palette: cr.species.palette,
               ),
               Text(cr.type.label,
                   style: Gb.text(size: 7.5, color: cr.type.color)),

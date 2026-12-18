@@ -10,7 +10,7 @@ houver divergência, ela é registrada aqui antes de implementar.
 | D1 | Conjunto de regras | **Gen 1 estrito**, um único ruleset. Remover Gen 3/habilidades/naturezas/shiny/item segurado. | Manter Gen 3 (rejeitado). |
 | D2 | Viewport | **160×144 fixo**, escala inteira + letterbox; nada de esticar o quadro lógico. | Preencher com escala fracionária (opção). |
 | D3 | Arte | **Sprites reais** do Red, 4 tons, alpha binário, `FilterQuality.none`. | Arte gerada por script (rejeitado). |
-| D4 | Paleta | **COR (GBC)** por padrão; **VERDE (DMG)** selecionável. | Só verde GB. |
+| D4 | Paleta | **COR (GBC)** por padrão; **VERDE (DMG)** selecionável. No modo COR, 4 tons exatos por paleta de espécie/treinador (`species_colors.json`/`trainer_colors.json`); no VERDE, PNG DMG original. | Só verde GB; filtro de cor aproximado. |
 | D5 | Save | **Save v6** versionado, 3 slots, atômico (.tmp→rename), `.bak`, checksum FNV-1a obrigatório no envelope. Saves v≤5 (GPMON antigo/v1) são descartados com aviso. | Migrar saves antigos (inviável). |
 | D6 | Bugs da Gen 1 | **Manter** (`keepOriginalBugs = true`), listados em `BUGS_ORIGINAIS.md`. | Corrigir (não fiel). |
 | D7 | Mew | **Não obtível** no fluxo normal. | Evento opcional (aguardando autor). |
