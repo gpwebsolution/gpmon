@@ -236,3 +236,7 @@ python3 tools/verify_parity.py --pokered /tmp/pokered
 - 8 testes novos em `test/palette_species_test.dart`; suíte em **1016
   verdes**; analyze/format limpos, `check_assets.py` 0 erros/42 avisos, `check_audio.py --pokered` e `verify_parity.py --pokered` OK. Próxima fase: **B** (classificação semântica de tiles, colorização
   do mundo e galeria de mapas).
+
+### Fase B — concluída
+
+- 869 tiles classificados em 31 classes semânticas, atlas com 122 cores, 25 mapas em `docs/galeria/mapas_*.png`, 3 testes novos; suíte em **1019 verdes**.

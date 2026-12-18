@@ -26,6 +26,16 @@ nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
   `docs/evidencia/paleta_*_antes_depois.png` e galerias
   `docs/galeria/paletas_pokemon.png` / `paletas_treinadores.png`.
 
+## Fase B — cor do mundo (2026-12-17)
+
+- **Resolvido:** 869 tiles classificados em classes semânticas por
+  `tools/tile_classes.py` (31 paletas de 4 tons, 122 cores no atlas), coloring
+  determinística por índice com fallback por tileset/pixels; atlas e manifesto
+  `map_tileset.json` regenerados; 25 mapas principais em
+  `docs/galeria/mapas_<mapa>.png` via `tools/render_map_evidence.py`;
+  `tools/colorize_gen1_tileset.py` audita as cores permitidas; 3 testes novos
+  em `test/world_tileset_classes_test.dart`. Nenhum tile sem classe.
+
 ## Decisões em aberto
 
 Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).

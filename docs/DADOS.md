@@ -29,7 +29,7 @@ virar a chave e remover a v1 faz parte de **P2-T2b**.
 | `wild.json` | 58 áreas: grama/água, taxa e 10 slots | `data/wild/grass_water.asm`, `data/wild/maps/*.asm` |
 | `starters.json` | os 3 iniciais na ordem das Poké Bolas do laboratório | `constants/pokemon_constants.asm` (`STARTER1..3`), `scripts/OaksLab.asm` |
 | `text_pt.json` / `items_pt.json` | tradução pt-BR das falas, Pokédex, golpes, classes e itens | `pokeazul-ptbr` (`--ptbr`) |
-| `map_tileset.json` | manifesto dos mapas gerados (dimensões, tileset e conexões) usado pelo `--check` | `tools/build_maps_from_pokered.py` |
+| `map_tileset.json` | manifesto dos mapas gerados (dimensões, tileset, conexões e contagem de tiles por classe semântica) usado pelo `--check` | `tools/build_maps_from_pokered.py` |
 | `species_colors.json` | 151 paletas de 4 tons (0 claro → 3 escuro), fonte `sgb`/`custom`, paleta shiny derivada e paletas nomeadas | `data/sgb/sgb_palettes.asm`, `data/pokemon/palettes.asm` + overrides em `tools/generate_palettes.py` |
 | `trainer_colors.json` | 47 paletas manuais de retrato de treinador (o Red não tem tabela própria) | `tools/generate_palettes.py` (mapeamento manual por classe) |
 

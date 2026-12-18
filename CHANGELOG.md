@@ -15,6 +15,22 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
 
+### Fase B — Cor semântica do mundo (concluída)
+
+- Novo `tools/tile_classes.py`: 31 classes semânticas (grama, grama alta, água,
+  árvore, flor, caminho, calçada, ponte, telhado, parede, janela, porta, placa,
+  cerca, pisos, carpete, máquina, rocha, caverna, metal, ginásio, sombra) com
+  paletas de 4 tons em luminância decrescente; tabela determinística por índice
+  do atlas (tiles mais usados) e fallback por tileset/pixels para os 869 tiles.
+- `tools/build_maps_from_pokered.py` colore cada tile pela classe e grava
+  `classes` em `assets/data/gen1/map_tileset.json`; `assets/images/tilesets/
+  gen1.png` regenerado com 122 cores e sem verde DMG dominante.
+- `tools/colorize_gen1_tileset.py` virou auditoria (`atlas semântico OK`);
+  `tools/render_map_evidence.py` gera 25 capturas em `docs/galeria/
+  mapas_<mapa>.png`; 3 testes novos em `test/world_tileset_classes_test.dart`
+  (classes completas, cores/hues dos tiles-chave, galeria); suíte em
+  **1019 verdes**.
+
 ### Fase A — Paletas por espécie e treinador (concluída)
 
 - `tools/generate_palettes.py` gera `assets/data/gen1/species_colors.json`

@@ -1,8 +1,9 @@
 """Paleta canônica do GPMON (fonte única para geradores e runtime).
 
-`tools/colorize_gen1_tileset.py`, `tools/build_maps_from_pokered.py` e
-`tools/import_assets.py` importam daqui. Os valores espelham `GbTones` em
-`lib/ui/fx/palette.dart` e a tabela `PALETTES` usada no atlas do mundo.
+`tools/build_maps_from_pokered.py`, `tools/tile_classes.py` e
+`tools/import_assets.py` usam estes tons. Os valores espelham `GbTones` em
+`lib/ui/fx/palette.dart`; `tile_classes.py` define as paletas semânticas do
+atlas do mundo (o dicionário `PALETTES` permanece como referência histórica).
 """
 from __future__ import annotations
 

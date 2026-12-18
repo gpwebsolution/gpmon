@@ -53,6 +53,19 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
   por espécie icônica); galerias em `docs/galeria/paletas_pokemon.png` e
   `docs/galeria/paletas_treinadores.png`, geradas por
   `tools/render_palette_evidence.py`.
+- **Fase B:** `tools/tile_classes.py` classifica todos os 869 tiles do atlas em
+  classes semânticas (grama, grama alta, água, árvore, flor, caminho, calçada,
+  ponte, telhado, parede, janela, porta, placa, cerca, piso, carpete, máquina,
+  rocha, caverna, metal, ginásio etc.), cada uma com paleta de 4 tons em ordem
+  decrescente de luminância. O `build_maps_from_pokered.py` colore o atlas pelo
+  índice do tile (tabela determinística) com fallback por tileset/pixels para
+  que nenhum tile fique sem classe; `map_tileset.json` registra a contagem por
+  classe. `tools/colorize_gen1_tileset.py` virou auditoria das cores permitidas.
+  O atlas resultante tem **122 cores** (31 paletas de classe), contraste alto e
+  o mundo mantém água, flores, grama alta, degraus, placas e portas animados no
+  runtime. 25 mapas principais foram renderizados em
+  `docs/galeria/mapas_<mapa>.png` por `tools/render_map_evidence.py`; modo GB
+  continua usando o mesmo atlas através do mapeamento verde em runtime.
 
 ## Outros conjuntos
 

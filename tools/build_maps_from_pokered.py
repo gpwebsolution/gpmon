@@ -53,6 +53,7 @@ TALL_GRASS_TILE = 1
 WATER_TILE = 3
 
 from palette import DMG, PALETTES, PALETTE_GROUPS, DEFAULT_PALETTE, palette_for
+from tile_classes import colorize_pixels, classify_atlas_tile
 
 WATER_8PX_TILE = 0x14
 
@@ -589,6 +590,7 @@ class Atlas:
             RESERVED_TILES
         )
         self.special_art: dict[int, tuple[int, ...]] = {}
+        self._keys: list[tuple | None] = [None] * RESERVED_TILES
 
     def index(self, key: tuple, pixels: tuple[int, ...], special: int | None) -> int:
         if special is not None:
@@ -600,6 +602,7 @@ class Atlas:
         index = RESERVED_TILES + len(self._tiles)
         self._tiles[key] = index
         self._images.append(pixels)
+        self._keys.append(key)
         return index
 
     def finalize(self) -> list[tuple[int, ...]]:
@@ -612,6 +615,10 @@ class Atlas:
         for slot, pixels in self.special_art.items():
             self._images[slot] = pixels
         return self._images
+
+    @property
+    def keys(self) -> list[tuple | None]:
+        return list(self._keys)
 
     @property
     def count(self) -> int:
@@ -1590,12 +1597,17 @@ def build(
     columns = ATLAS_COLUMNS
     rows = max(1, math.ceil(len(images) / columns))
     sheet = Image.new("RGBA", (columns * TILE, rows * TILE), (0, 0, 0, 0))
+    keys = atlas.keys
+    class_by_index: dict[int, str] = {}
     for i, pixels in enumerate(images):
-        key = usage[i].most_common(1)[0][0] if usage[i] else DEFAULT_PALETTE
-        sheet.paste(
-            tile_png(pixels, PALETTES[key]),
-            ((i % columns) * TILE, (i // columns) * TILE),
+        tileset_key = (
+            usage[i].most_common(1)[0][0] if usage[i] else DEFAULT_PALETTE
         )
+        rgb, cls = colorize_pixels(i, keys[i], pixels, tileset_key)
+        class_by_index[i] = cls
+        tile = Image.new("RGBA", (TILE, TILE))
+        tile.putdata([(*c, 255) for c in rgb])
+        sheet.paste(tile, ((i % columns) * TILE, (i // columns) * TILE))
     import io
 
     buffer = io.BytesIO()
@@ -1608,6 +1620,10 @@ def build(
         "tileCount": len(images),
         "columns": columns,
         "tileSize": TILE,
+        "classes": {
+            cls: sum(1 for v in class_by_index.values() if v == cls)
+            for cls in sorted(set(class_by_index.values()))
+        },
         "special": {
             "tallGrass": TALL_GRASS_TILE,
             "water": WATER_TILE,

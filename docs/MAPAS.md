@@ -11,6 +11,20 @@ gen1.png` (869 tiles, 64 colunas, 16 px). `MapDef` leva `tilesetImage`,
 certa e `world_game.dart` pré-carrega/seleciona o tileset por mapa. O runtime
 padrão segue na v1 até scripts e fluxo de início migrarem.
 
+## Cores do mundo (Fase B)
+
+O atlas `gen1.png` é colorido por **classe semântica** (`tools/tile_classes.py`)
+em vez de uma paleta única por tileset: 31 paletas de 4 tons (122 cores no
+atlas), com telhados vermelhos, paredes claras, janelas azuis, água azul,
+árvores/grama verdes, caminhos/calçadas neutros, cavernas terrosas e pisos
+internos distintos. `map_tileset.json` traz `classes` com a contagem de tiles
+por classe; a colorização é determinística e auditada por
+`tools/colorize_gen1_tileset.py`. As 25 capturas principais estão em
+`docs/galeria/mapas_<mapa>.png` (geradas por `tools/render_map_evidence.py`).
+Animações de água, flores, grama alta, degraus, placas e portas continuam
+dirigidas pelo runtime sobre os mesmos índices especiais (`1` grama alta, `3`
+água etc.).
+
 ## Formato
 
 - Cada mapa do pokered tem largura×altura em **blocos**. Um bloco é 4×4 tiles de
