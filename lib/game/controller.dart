@@ -1807,12 +1807,30 @@ class GameController extends ChangeNotifier implements ScriptHost {
     );
   }
 
+  /// `true` depois de vencer o Campeão e entrar no Hall da Fama.
+  bool get _postgameReached =>
+      state.hallOfFame.isNotEmpty ||
+      state.flags.contains('champion') ||
+      state.flags.contains('ending');
+
   /// Encontro estático (ex.: lendários e Voltorb disfarçados do Red).
   void startStatic(NpcDef npc) {
     final species = npc.properties['staticSpecies']?.toString();
     if (species == null || species.isEmpty) return;
-    final flag = 'static:${npc.id}';
-    if (state.flags.contains(flag)) {
+    final staticFlag = 'static:${npc.id}';
+    final rawEventFlag = npc.properties['eventFlag']?.toString();
+    final flag = rawEventFlag != null && rawEventFlag.isNotEmpty
+        ? rawEventFlag
+        : staticFlag;
+    if (npc.properties['postgameOnly'] == true && !_postgameReached) {
+      showDialog([
+        'Uma presença misteriosa\n'
+            'só se revela depois do\n'
+            'Hall da Fama.'
+      ]);
+      return;
+    }
+    if (state.flags.contains(flag) || state.flags.contains(staticFlag)) {
       showDialog(npc.afterLines.isEmpty ? npc.lines : npc.afterLines);
       return;
     }
@@ -1898,6 +1916,15 @@ class GameController extends ChangeNotifier implements ScriptHost {
     return 'bgm_victory_trainer';
   }
 
+  void _markStaticCleared(NpcDef? npc, String flag) {
+    state.flags.add(flag);
+    if (npc == null) return;
+    state.flags.add('static:${npc.id}');
+    final eventFlag = npc.properties['eventFlag']?.toString();
+    if (eventFlag != null && eventFlag.isNotEmpty) state.flags.add(eventFlag);
+    game?.hideNpc(npc.id);
+  }
+
   void finishBattle(BattleResult r) {
     final b = battle;
     battle = null;
@@ -1925,10 +1952,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     switch (r) {
       case BattleResult.caught:
         final c = b.captured;
-        if (staticFlag != null) {
-          state.flags.add(staticFlag);
-          if (npc != null) game?.hideNpc(npc.id);
-        }
+        if (staticFlag != null) _markStaticCleared(npc, staticFlag);
         if (c != null) {
           final box = state.addCreature(c);
           final pages = [
@@ -1980,8 +2004,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
           }
         }
         if (staticFlag != null) {
-          state.flags.add(staticFlag);
-          if (npc != null) game?.hideNpc(npc.id);
+          _markStaticCleared(npc, staticFlag);
           if (npc != null &&
               npc.properties['originalSprite'] == 'SPRITE_SNORLAX') {
             showDialog(['SNORLAX acordou e foi embora!']);

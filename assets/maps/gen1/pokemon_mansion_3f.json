@@ -2651,6 +2651,64 @@
        "value": 0
       }
      ]
+    },
+    {
+     "name": "static_pokemon_mansion_3f_9_9",
+     "type": "npc",
+     "x": 9,
+     "y": 9,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "event_mew"
+      },
+      {
+       "name": "sprite",
+       "value": "static"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_MONSTER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_EVENT_MEW"
+      },
+      {
+       "name": "staticSpecies",
+       "value": "mew"
+      },
+      {
+       "name": "staticLevel",
+       "value": 5
+      },
+      {
+       "name": "postgameOnly",
+       "value": true
+      },
+      {
+       "name": "eventFlag",
+       "value": "event_mew"
+      },
+      {
+       "name": "lines",
+       "value": []
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
     }
    ]
   }

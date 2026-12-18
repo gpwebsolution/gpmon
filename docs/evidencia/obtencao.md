@@ -4,10 +4,9 @@ Gerado por `python3 tools/audit_obtainable.py` a partir de
 `assets/data/gen1/`, `assets/maps/gen1/` e `assets/scripts/gen1/`.
 
 - Total: **151**
-- Com rota de obtenção: **150**
+- Com rota de obtenção: **151**
 - Evento documentado: **0**
-- Sem rota: **1**
-- Sem rota (pendente): mew
+- Sem rota: **0**
 
 | Dex | Espécie | Fonte(s) de obtenção | Status |
 |---:|---|---|---|
@@ -161,4 +160,4 @@ Gerado por `python3 tools/audit_obtainable.py` a partir de
 | 148 | DRAGONAIR | evolução de dratini (nível 30) | OK |
 | 149 | DRAGONITE | evolução de dragonair (nível 55) | OK |
 | 150 | MEWTWO | estático:cerulean_cave_b1f nv70 | OK |
-| 151 | MEW | SEM ROTA | PENDENTE |
+| 151 | MEW | evento:pós-jogo em pokemon_mansion_3f (nível 5) | OK |

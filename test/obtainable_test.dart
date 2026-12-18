@@ -9,11 +9,10 @@ int _runAudit(List<String> args) {
 }
 
 void main() {
-  test('obtencao.md lista as 151 especies com fonte ou pendencia documentada',
-      () {
+  test('auditoria estrita comprova 151/151 especies obteníveis', () {
     final tmp = File(
         '${Directory.systemTemp.createTempSync('gpmon').path}/obtencao.md');
-    final code = _runAudit(['--allow-pending', '--out', tmp.path]);
+    final code = _runAudit(['--out', tmp.path]);
     expect(code, 0);
     expect(tmp.existsSync(), isTrue);
     final lines = tmp.readAsLinesSync();
@@ -24,10 +23,14 @@ void main() {
       final cols = row.split('|');
       expect(cols.length, greaterThanOrEqualTo(5), reason: row);
       expect(cols[3].trim(), isNotEmpty, reason: row);
+      expect(row, isNot(contains('PENDENTE')), reason: row);
     }
+    final mew = rows.last;
+    expect(mew, contains('MEW'));
+    expect(mew, contains('pós-jogo'));
   });
 
-  test('relatorio versionado existe e tem 151 linhas de especies', () {
+  test('relatorio versionado existe, tem 151 linhas e nenhuma pendencia', () {
     final report = File('docs/evidencia/obtencao.md');
     expect(report.existsSync(), isTrue);
     final rows = report
@@ -35,5 +38,8 @@ void main() {
         .where((l) => RegExp(r'^\|\s*\d{3}\s*\|').hasMatch(l))
         .toList();
     expect(rows, hasLength(151));
+    for (final row in rows) {
+      expect(row, isNot(contains('PENDENTE')), reason: row);
+    }
   });
 }

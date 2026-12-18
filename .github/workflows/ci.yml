@@ -27,6 +27,9 @@ jobs:
           fi
       - run: python3 tools/check_assets.py
       - run: python3 tools/check_audio.py
+      - run: git clone --depth 1 https://github.com/pret/pokered /tmp/pokered
+      - run: python3 tools/verify_parity.py --pokered /tmp/pokered
+      - run: python3 tools/audit_obtainable.py
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test --coverage --concurrency=1

@@ -710,6 +710,37 @@ def bgm_for(const: str, tileset: str) -> str:
     return "bgm_world"
 
 
+MEW_EVENT_FLAG = "event_mew"
+
+
+def mew_event_object() -> dict:
+    """Evento pós-jogo não original (D7): Mew nv5 na Mansão Pokémon 3F."""
+    return {
+        "name": "static_pokemon_mansion_3f_9_9",
+        "type": "npc",
+        "x": 9,
+        "y": 9,
+        "width": 1,
+        "height": 1,
+        "properties": property_list(
+            {
+                "id": "event_mew",
+                "sprite": "static",
+                "role": "talk",
+                "dir": "down",
+                "originalSprite": "SPRITE_MONSTER",
+                "textId": "TEXT_EVENT_MEW",
+                "staticSpecies": "mew",
+                "staticLevel": 5,
+                "postgameOnly": True,
+                "eventFlag": MEW_EVENT_FLAG,
+                "lines": [],
+                "sight": 0,
+            }
+        ),
+    }
+
+
 def property_list(values: dict) -> list[dict]:
     return [{"name": key, "value": value} for key, value in values.items()]
 
@@ -1433,6 +1464,9 @@ def build(
                     ),
                 }
             )
+
+        if map_slug == "pokemon_mansion_3f":
+            out_objects.append(mew_event_object())
 
         # Garante que tiles de warp sejam pisáveis.
         for warp in warp_targets[const]:

@@ -149,4 +149,65 @@ void main() {
     c.interactNpc(npc);
     expect(c.dialog!.pages.first, contains('partiu em paz'));
   });
+
+  test('Mew é evento pós-Hall da Fama, nível 5 e flag única event_mew', () {
+    final map = Maps.get('pokemon_mansion_3f');
+    final npc = map.npcs.firstWhere(
+      (n) => n.properties['staticSpecies'] == 'mew',
+    );
+    expect(npc.properties['staticLevel'], 5);
+    expect(npc.properties['postgameOnly'], isTrue);
+    expect(npc.properties['eventFlag'], 'event_mew');
+
+    final c = GameController();
+    addTearDown(c.dispose);
+    c.state.mapId = map.id;
+    c.state.team.add(Creature.create('bulbasaur', 20));
+
+    // Antes do Hall da Fama o evento não inicia.
+    c.interactNpc(npc);
+    expect(c.battle, isNull);
+    expect(c.dialog, isNotNull);
+    expect(c.dialog!.pages.single, contains('Hall da Fama'));
+    c.closeDialog(0);
+    expect(c.state.flags, isNot(contains('event_mew')));
+
+    // Depois do Hall da Fama o encontro estático começa no nível 5.
+    c.state.hallOfFame.add({'name': 'A'});
+    c.interactNpc(npc);
+    expect(c.battle, isNotNull);
+    expect(c.battle!.enemyTeam.single.speciesId, 'mew');
+    expect(c.battle!.enemyTeam.single.level, 5);
+
+    c.finishBattle(BattleResult.win);
+    expect(c.state.flags, contains('event_mew'));
+    expect(c.state.flags, contains('static:event_mew'));
+    c.interactNpc(npc);
+    expect(c.battle, isNull);
+  });
+
+  test('capturar Mew marca event_mew e some do mapa (evento único)', () {
+    final map = Maps.get('pokemon_mansion_3f');
+    final npc = map.npcs.firstWhere(
+      (n) => n.properties['staticSpecies'] == 'mew',
+    );
+    final c = GameController();
+    addTearDown(c.dispose);
+    c.state.mapId = map.id;
+    c.state.team.add(Creature.create('bulbasaur', 20));
+    c.state.hallOfFame.add({'name': 'A'});
+
+    c.interactNpc(npc);
+    final battle = c.battle!;
+    battle.captured = battle.enemyTeam.first;
+    c.finishBattle(BattleResult.caught);
+
+    expect(c.state.flags, contains('event_mew'));
+    expect(c.state.flags, contains('static:event_mew'));
+    expect(c.state.team.any((p) => p.speciesId == 'mew'), isTrue);
+    c.closeDialog(0);
+
+    c.interactNpc(npc);
+    expect(c.battle, isNull);
+  });
 }

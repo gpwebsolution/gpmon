@@ -13,7 +13,7 @@ houver divergência, ela é registrada aqui antes de implementar.
 | D4 | Paleta | **COR (GBC)** por padrão; **VERDE (DMG)** selecionável. No modo COR, 4 tons exatos por paleta de espécie/treinador (`species_colors.json`/`trainer_colors.json`); no VERDE, PNG DMG original. | Só verde GB; filtro de cor aproximado. |
 | D5 | Save | **Save v7** versionado, 3 slots, atômico (.tmp→rename), `.bak`, checksum FNV-1a obrigatório no envelope. Save v6 é migrado (ganha `gameVersion: red`); saves v≤5 (GPMON antigo/v1) são descartados com aviso. | Migrar saves antigos (inviável). |
 | D6 | Bugs da Gen 1 | **Manter** (`keepOriginalBugs = true`), listados em `BUGS_ORIGINAIS.md`. | Corrigir (não fiel). |
-| D7 | Mew | **Não obtível** no fluxo normal. | Evento opcional (aguardando autor). |
+| D7 | Mew | **Evento pós-jogo único (não original)**: após entrar no Hall da Fama, Mew nível 5 aparece na Mansão Pokémon 3F (`postgameOnly`, flag única `event_mew`). `evento: mew`. Documentado como divergência do Red, onde Mew só existia por evento externo. | Não obtível no fluxo normal (rejeitado pelo pedido de 151/151). |
 | D8 | Nomes | Pokémon em inglês; UI/diálogos em **pt-BR**. Jogador/rival com sugestões traduzidas. | Nomes personalizados. |
 | D9 | Distribuição | **Sideload (APK)**, sem Play Store/AAB; repo recomendado **privado**. | Play Store (rejeitado por direitos). |
 | D10 | Determinismo | Todo RNG atrás de `GameRng` com seed; batalhas reproduzíveis. | `Random()` global. |

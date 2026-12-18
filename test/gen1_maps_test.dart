@@ -363,7 +363,13 @@ void main() {
         }
       }
     }
-    expect(staticEncounters, 13);
+    expect(staticEncounters, 14);
+    expect(
+      Maps.get('pokemon_mansion_3f')
+          .npcs
+          .any((n) => n.properties['staticSpecies'] == 'mew'),
+      isTrue,
+    );
 
     var shops = 0;
     var nurses = 0;
