@@ -12,10 +12,10 @@ import 'map_models.dart';
 class TiledMapLoader {
   final AssetBundle bundle;
 
-  /// Diretório dos mapas; a v1 usa `assets/maps` e a Gen 1 `assets/maps/gen1`.
+  /// Diretório dos mapas Gen 1 (`assets/maps/gen1`).
   final String base;
 
-  TiledMapLoader({AssetBundle? bundle, this.base = 'assets/maps'})
+  TiledMapLoader({AssetBundle? bundle, this.base = 'assets/maps/gen1'})
       : bundle = bundle ?? rootBundle;
 
   Future<List<String>> loadIndex() async {

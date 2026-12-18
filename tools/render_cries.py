@@ -9,7 +9,7 @@ Uso:
     python3 tools/render_cries.py --pokered /caminho/para/pokered
 
 Os arquivos sao gravados em ``assets/audio/cry_<slug>.ogg`` e as entradas sao
-mescladas em ``assets/data/audio_manifest.json`` sem tocar no audio da v1.
+mescladas em ``assets/data/audio_manifest.json``.
 """
 
 from __future__ import annotations

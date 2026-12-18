@@ -12,8 +12,8 @@ import 'package:gpmon/ui/pause_overlay.dart';
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
-    await Maps.loadGen1();
+    await Data.load();
+    await Maps.load();
   });
 
   Creature mon(String species, int level, {List<String> moves = const []}) {
@@ -38,7 +38,7 @@ void main() {
   });
 
   test('disponibilidade depende da equipe, da insígnia, do item e da flag', () {
-    final s = GameState.newGen1Game();
+    final s = GameState.newGame();
     s.team = [
       mon('bulbasaur', 10, moves: ['cut', 'surf'])
     ];
@@ -53,7 +53,7 @@ void main() {
     expect(FieldMoves.canFlash(s), isFalse);
     expect(FieldMoves.available(s), {FieldMove.cut, FieldMove.surf});
 
-    final story = GameState.newGen1Game()..flags.add('surf');
+    final story = GameState.newGame()..flags.add('surf');
     expect(FieldMoves.canSurf(story), isTrue);
 
     expect(FieldMoves.hasBicycle(s), isFalse);
@@ -72,7 +72,7 @@ void main() {
   });
 
   test('ids do Red (Gen 1) também habilitam CORTE e FORÇA', () {
-    final s = GameState.newGen1Game();
+    final s = GameState.newGame();
     final c = mon('bulbasaur', 10)
       ..moves = [MoveSlot('cut', 30), MoveSlot('strength', 15)];
     s.team = [c];
@@ -85,7 +85,7 @@ void main() {
   });
 
   test('cada golpe de campo exige a insígnia certa do Red', () {
-    final s = GameState.newGen1Game()
+    final s = GameState.newGame()
       ..mapId = 'pallet_town'
       ..team = [
         mon('bulbasaur', 10, moves: ['cut', 'fly', 'surf', 'strength', 'flash'])
@@ -113,7 +113,7 @@ void main() {
   });
 
   test('VOAR só de mapa externo e para cidades já visitadas', () {
-    final s = GameState.newGen1Game();
+    final s = GameState.newGame();
     s.team = [
       mon('pidgey', 10, moves: ['fly'])
     ];

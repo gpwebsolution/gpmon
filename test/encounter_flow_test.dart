@@ -82,28 +82,25 @@ void main() {
 
   setUp(() async {
     await Future<void>.delayed(Duration.zero);
+    await AudioService.instance.stopAll();
     audio.log.clear();
   });
 
   GameController controller() {
     final c = GameController();
-    c.state.team.add(Creature.create('brasito', 12));
+    c.state.team.add(Creature.create('bulbasaur', 12));
     return c;
   }
 
-  test('encontro raro pós-liga usa tabela rara e BGM de batalha', () async {
+  test('encontro selvagem na Rota 1 usa BGM de batalha', () async {
     final c = controller();
-    c.startWild(Maps.get('route1'), tableId: 'rare_route1');
+    c.startWild(Maps.get('route_1'));
     await Future<void>.delayed(Duration.zero);
 
     expect(c.battle, isNotNull);
     expect(c.battle!.isTrainer, isFalse);
-    expect(c.battle!.rareWild, isTrue);
     expect(c.state.dexSeen, contains(c.battle!.enemyTeam.first.speciesId));
-    expect(
-      audio.log.any((e) => e.startsWith('bgm:bgm_battle_wild')),
-      isTrue,
-    );
+    expect(audio.log.any((e) => e.startsWith('bgm:bgm_battle_wild')), isTrue);
     c.dispose();
   });
 
@@ -112,12 +109,12 @@ void main() {
     final game = RpgGame(c);
     var started = false;
 
-    game.startEncounter('brasito', () => started = true);
+    game.startEncounter('bulbasaur', () => started = true);
     await Future<void>.delayed(Duration.zero);
 
     expect(started, isFalse, reason: 'a batalha só começa após a transição');
-    expect(audio.log, contains('jingle:jingle_encounter.ogg'));
-    expect(audio.log, contains('sfx:cry_brasito.ogg'));
+    expect(audio.log, contains('sfx:sfx_encounter.ogg'));
+    expect(audio.log, contains('sfx:cry_bulbasaur.ogg'));
     c.dispose();
   });
 
@@ -126,59 +123,20 @@ void main() {
     final game = RpgGame(c);
 
     game.startEncounter(
-      'pipiu',
+      'pidgey',
       () {},
       kind: EncounterKind.leader,
     );
     await Future<void>.delayed(Duration.zero);
 
     expect(audio.log, contains('sfx:sfx_alert.ogg'));
-    expect(audio.log, contains('jingle:jingle_encounter.ogg'));
-    c.dispose();
-  });
-
-  test('encontro raro bloqueado antes da Liga não é sorteado', () {
-    final rare = Data.encounters['rare_route1']!;
-    expect(rare.unlockedBy({}, badges: 0), isFalse);
-    expect(rare.unlockedBy({'champion'}, badges: 1), isFalse);
-    expect(rare.unlockedBy({'champion'}, badges: 2), isTrue);
-
-    final normal = Data.encounters['route1']!;
-    expect(normal.unlockedBy({}, badges: 0), isTrue);
-    expect(normal.slots.any((s) => s.species == 'dracoluz'), isFalse);
-  });
-
-  test('raridade lendária força a BGM lendária', () async {
-    final c = controller();
-    final legs =
-        Data.species.values.where((s) => s.rarity == Rarity.legendary).toList();
-    expect(legs, isNotEmpty);
-    Data.encounters['test_legendary'] = EncounterTable(
-      id: 'test_legendary',
-      rate: 1,
-      slots: [
-        EncounterSlot(
-          species: legs.first.id,
-          minLevel: 20,
-          maxLevel: 20,
-          weight: 1,
-        ),
-      ],
-    );
-    c.state.flags.add('champion');
-    c.state.badges = 3;
-    c.startWild(Maps.get('route2'), tableId: 'test_legendary');
-    await Future<void>.delayed(Duration.zero);
-
-    expect(c.battle, isNotNull);
-    expect(c.battle!.enemyTeam.first.species.rarity, Rarity.legendary);
-    expect(audio.log, contains('bgm:bgm_legendary_loop.ogg'));
+    expect(audio.log, contains('sfx:sfx_encounter.ogg'));
     c.dispose();
   });
 
   test('batalha iniciada sem transição ainda toca BGM', () async {
     final c = controller();
-    c.startWild(Maps.get('route1'));
+    c.startWild(Maps.get('route_1'));
     await Future<void>.delayed(Duration.zero);
     final battle = c.battle;
     expect(battle, isA<Battle>());

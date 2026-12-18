@@ -6,7 +6,7 @@ import 'package:gpmon/game/models.dart';
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.load(gen1: true);
+    await Data.load();
   });
 
   test('Cabo Link é item-chave reutilizável do single-player (D15)', () {
@@ -55,7 +55,7 @@ void main() {
   });
 
   test('novo jogo Gen 1 começa com o Cabo Link', () {
-    final state = GameState.newGen1Game();
+    final state = GameState.newGame();
     expect(state.items['link_cable'], greaterThanOrEqualTo(1));
   });
 

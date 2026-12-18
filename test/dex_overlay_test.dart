@@ -13,7 +13,7 @@ import 'package:gpmon/ui/gb.dart';
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
+    await Data.load();
     final loader = FontLoader('PixelifySans')
       ..addFont(rootBundle.load('assets/fonts/PixelifySans-Regular.ttf'))
       ..addFont(rootBundle.load('assets/fonts/PixelifySans-Bold.ttf'));
@@ -21,7 +21,7 @@ void main() {
   });
 
   test('GPDex usa a ordem e o número da Pokédex nacional', () {
-    final entries = buildDex(GameState.newGen1Game());
+    final entries = buildDex(GameState.newGame());
     expect(entries.length, 151);
     expect(entries.first.species.id, 'bulbasaur');
     expect(entries.first.number, 1);

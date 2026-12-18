@@ -101,9 +101,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    await Data.loadGen1();
-    await Maps.loadGen1();
-    await Scripts.loadGen1();
+    await Data.load();
+    await Maps.load();
+    await Scripts.load();
     await AudioService.instance.init(
       backend: _SilentBackend(),
       manifest: const AudioManifest({}),
@@ -112,9 +112,9 @@ void main() {
   });
 
   test('novo jogo Gen 1 começa no quarto do Red com itens do Red', () {
-    expect(Data.isGen1, isTrue);
+    expect(Data.isLoaded, isTrue);
 
-    final state = GameState.newGen1Game();
+    final state = GameState.newGame();
     expect(state.mapId, 'reds_house_2f');
     expect(Maps.all.containsKey(state.mapId), isTrue);
 
@@ -124,8 +124,6 @@ void main() {
 
     expect(
         state.items.keys, containsAll(['potion', 'super_potion', 'poke_ball']));
-    expect(state.items.keys, isNot(contains('superpotion')));
-    expect(state.items.keys, isNot(contains('ball')));
 
     final heal = Maps.get(state.lastCenterMap);
     expect(heal.inBounds(state.lastCenterX, state.lastCenterY), isTrue);

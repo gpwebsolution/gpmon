@@ -17,8 +17,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    await Data.loadGen1();
-    await Maps.loadGen1();
+    await Data.load();
+    await Maps.load();
   });
 
   test('portões da Ciclovia e Rota 22 têm guardas com textId do Red', () {

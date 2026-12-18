@@ -20,10 +20,10 @@ void main() {
 
   test('batalha termina e gera evento de fim', () {
     final s = GameState.newGame();
-    s.team.add(Creature.create('brasito', 30));
+    s.team.add(Creature.create('bulbasaur', 30));
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('folhinha', 3)],
+      enemyTeam: [Creature.create('caterpie', 3)],
       state: s,
       rng: Random(1),
     );
@@ -39,24 +39,25 @@ void main() {
   });
 
   test('salvar e carregar estado em JSON', () {
-    final s = GameState.newGame()..team.add(Creature.create('gotinha', 7));
+    final s = GameState.newGame()..team.add(Creature.create('squirtle', 7));
     final r = GameState.fromJson(s.toJson());
-    expect(r.team.first.speciesId, 'gotinha');
+    expect(r.team.first.speciesId, 'squirtle');
     expect(r.team.first.level, 7);
     expect(r.items['potion'], 3);
   });
 
   test('evolução por nível', () {
     final s = GameState.newGame();
-    final c = Creature.create('brasito', 11)..xp = Data.xpForLevel(12) - 1;
+    final c = Creature.create('bulbasaur', 15)
+      ..xp = Data.xpForLevel(16, Growth.mediumSlow) - 1;
     s.team.add(c);
-    final foe = Creature.create('folhinha', 5)..hp = 1;
+    final foe = Creature.create('caterpie', 5)..hp = 1;
     final b =
         Battle(playerTeam: s.team, enemyTeam: [foe], state: s, rng: Random(2));
     var guard = 0;
     while (!b.over && guard++ < 20) {
       b.fight(0);
     }
-    expect(c.speciesId, 'chamarao');
+    expect(c.speciesId, 'ivysaur');
   });
 }

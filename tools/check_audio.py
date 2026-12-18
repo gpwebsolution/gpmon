@@ -130,10 +130,10 @@ def check_package(entries: dict[str, dict], decode: bool) -> list[str]:
     if total > BUDGET_BYTES:
         errors.append(f"orcamento excedido: {total} > {BUDGET_BYTES} bytes")
 
-    expected_kinds = {"cry": 251, "sfx": 94, "bgm": 48, "jingle": 11}
+    expected_kinds = {"cry": 151, "sfx": 94, "bgm": 43, "jingle": 7}
     if kind_counts != expected_kinds:
         errors.append(f"contagem por tipo inesperada: {kind_counts}")
-    expected_pokered = {"cry": 151, "sfx": 94, "bgm": 43, "jingle": 7}
+    expected_pokered = expected_kinds
     if pokered_counts != expected_pokered:
         errors.append(f"contagem pokered inesperada: {pokered_counts}")
 

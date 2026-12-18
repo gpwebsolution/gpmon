@@ -343,14 +343,9 @@ class Species {
   /// Prefixo de 3 dígitos da Pokédex usado nos assets nativos do Red.
   String get dexName => dex.toString().padLeft(3, '0');
 
-  String get frontAsset => dex > 0
-      ? 'assets/images/pokemon/front/$dexName.png'
-      : 'assets/images/creatures/${id}_front.png';
-  String get backAsset => dex > 0
-      ? 'assets/images/pokemon/back/$dexName.png'
-      : 'assets/images/creatures/${id}_back.png';
-  String get iconAsset =>
-      dex > 0 ? 'assets/images/pokemon/icons/$dexName.png' : frontAsset;
+  String get frontAsset => 'assets/images/pokemon/front/$dexName.png';
+  String get backAsset => 'assets/images/pokemon/back/$dexName.png';
+  String get iconAsset => 'assets/images/pokemon/icons/$dexName.png';
 
   /// Primeira evolução por nível (compatibilidade com o motor atual).
   Evolution? get levelEvolution {

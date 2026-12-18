@@ -10,6 +10,7 @@ import 'package:gpmon/game/maps.dart';
 import 'package:gpmon/game/models.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
 import 'package:gpmon/ui/fx/hud.dart';
+import 'package:gpmon/ui/fx/palette_image.dart';
 import 'package:gpmon/ui/gb.dart';
 import 'package:gpmon/ui/pause_overlay.dart';
 import 'package:gpmon/ui/title_screen.dart';
@@ -58,6 +59,7 @@ void main() {
     await PixelFont.load();
     await _loadUiFonts();
   });
+  setUp(PaletteImageCache.clear);
 
   testWidgets('golden: HUD de batalha', (tester) async {
     await _setSurface(tester);
@@ -131,6 +133,10 @@ void main() {
       'assets/images/title_bg.png',
       'assets/images/logo.png',
     ]);
+    final pikachu = Data.species.values.firstWhere((sp) => sp.dex == 25);
+    await tester.runAsync(() async {
+      await PaletteImageCache.imageFor(pikachu.frontAsset, pikachu.palette!);
+    });
     await tester.pumpAndSettle();
     await expectLater(
       find.byKey(_goldenKey),
@@ -143,8 +149,8 @@ void main() {
     final ctrl = GameController();
     addTearDown(ctrl.dispose);
     final rng = Random(7);
-    ctrl.state.team.add(Creature.create('brasito', 8, rng: rng));
-    ctrl.state.team.add(Creature.create('folhinha', 4, rng: rng));
+    ctrl.state.team.add(Creature.create('bulbasaur', 8, rng: rng));
+    ctrl.state.team.add(Creature.create('caterpie', 4, rng: rng));
 
     await tester.pumpWidget(MaterialApp(
       home: _capture(Container(
@@ -156,8 +162,14 @@ void main() {
     await tester.pump();
 
     await _precache(tester, [
-      for (final cr in ctrl.state.team) cr.species.frontAsset,
+      for (final cr in ctrl.state.team) cr.species.iconAsset,
     ]);
+    await tester.runAsync(() async {
+      for (final cr in ctrl.state.team) {
+        await PaletteImageCache.imageFor(
+            cr.species.iconAsset, cr.species.palette!);
+      }
+    });
     await tester.pumpAndSettle();
     await expectLater(
       find.byKey(_goldenKey),

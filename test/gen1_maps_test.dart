@@ -16,7 +16,7 @@ void main() {
 
   setUpAll(() async {
     data = await Gen1DataLoader().load();
-    await Maps.loadGen1();
+    await Maps.load();
   });
 
   test('carrega os 222 mapas reais com tileset de 869 tiles', () {

@@ -883,7 +883,7 @@ class Battle {
     }
   }
 
-  List<BattleEvent> useBall([String ballId = 'ball']) {
+  List<BattleEvent> useBall([String ballId = 'poke_ball']) {
     if (isSafari) return useSafariBall();
     final item = Data.items[ballId];
     final name = item?.name ?? _t('battle_default_ball', 'Esfera');

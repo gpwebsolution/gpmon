@@ -27,10 +27,10 @@ GameController? _ctrl;
 Battle _battle(GameController ctrl, {bool trainer = false}) {
   ctrl.state.options['battleAnimations'] = false;
   ctrl.state.options['textSpeed'] = 'fast';
-  ctrl.state.team.add(Creature.create('brasito', 8));
+  ctrl.state.team.add(Creature.create('bulbasaur', 8));
   return Battle(
     playerTeam: ctrl.state.team,
-    enemyTeam: [Creature.create('folhinha', 4)],
+    enemyTeam: [Creature.create('caterpie', 4)],
     state: ctrl.state,
     isTrainer: trainer,
     trainerName: trainer ? 'Caio' : '',
@@ -61,7 +61,7 @@ void main() {
     final b = _battle(_ctrl!);
     b.state.options['battleAnimations'] = true;
     b.player.moves = [
-      MoveSlot('brasa', Data.moves['brasa']!.pp),
+      MoveSlot('ember', Data.moves['ember']!.pp),
     ];
     await tester.pumpWidget(
       MaterialApp(home: Scaffold(body: BattleOverlay(ctrl: _ctrl!, battle: b))),

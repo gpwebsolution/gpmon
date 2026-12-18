@@ -103,8 +103,8 @@ void main() {
     }
   });
 
-  test('Data.load(gen1: true) expõe os mesmos dados', () async {
-    await Data.load(gen1: true);
+  test('Data.load() expõe os mesmos dados', () async {
+    await Data.load();
     expect(Data.species.length, 151);
     expect(Data.starters.first, 'bulbasaur');
     expect(Data.trainers['trainer_pewter_gym_4_1']!.team, isNotEmpty);

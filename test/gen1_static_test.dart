@@ -58,8 +58,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    await Data.loadGen1();
-    await Maps.loadGen1();
+    await Data.load();
+    await Maps.load();
     await AudioService.instance.init(
       backend: _FakeBackend(),
       manifest: const AudioManifest({}),

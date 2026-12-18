@@ -334,11 +334,9 @@ String originalSpriteSlug(String sprite) {
 String npcSprite(NpcDef def) {
   if (isBoulderNpc(def)) return 'boulder';
   if (def.sprite == 'static') return def.sprite;
-  if (Data.isGen1) {
-    final original = def.properties['originalSprite'];
-    if (original is String && original.isNotEmpty) {
-      return originalSpriteSlug(original);
-    }
+  final original = def.properties['originalSprite'];
+  if (original is String && original.isNotEmpty) {
+    return originalSpriteSlug(original);
   }
   return def.sprite;
 }
@@ -593,30 +591,16 @@ class RpgGame extends FlameGame {
     _tiles = _tilesets['tiles.png'] ?? await images.load('tiles.png');
     _waterCoast = await images.load('tilesets/water_coast.png');
     await FxAtlas.load();
-    for (final n in [
-      'player',
-      'player_f',
-      'rival',
-      'villager',
-      'nurse',
-      'prof',
-      'trainer',
-      'boulder'
-    ]) {
-      _sprites[n] = await images.load('chars/$n.png');
-    }
-    if (Data.isGen1) {
-      final manifest = jsonDecode(
-        await rootBundle.loadString('assets/images/chars/gen1/manifest.json'),
-      );
-      final entries = manifest is Map ? manifest['sprites'] : null;
-      if (entries is List) {
-        for (final entry in entries) {
-          if (entry is! Map) continue;
-          final id = entry['id'];
-          if (id is! String || id.isEmpty) continue;
-          _sprites[id] = await images.load('chars/gen1/$id.png');
-        }
+    final manifest = jsonDecode(
+      await rootBundle.loadString('assets/images/chars/gen1/manifest.json'),
+    );
+    final entries = manifest is Map ? manifest['sprites'] : null;
+    if (entries is List) {
+      for (final entry in entries) {
+        if (entry is! Map) continue;
+        final id = entry['id'];
+        if (id is! String || id.isEmpty) continue;
+        _sprites[id] = await images.load('chars/gen1/$id.png');
       }
     }
     final availableIcons = await ItemIcons.available();
@@ -1350,7 +1334,7 @@ class RpgGame extends FlameGame {
   /// Usado após derrota para voltar ao Centro de Cura.
   void teleport(String id, int x, int y) => _warpTo(id, x, y, Dir.down);
 
-  /// Transição de encontro: congela o jogador, toca o jingle/aviso e o cry,
+  /// Transição de encontro: congela o jogador, toca o aviso e o cry,
   /// pisca a tela na paleta do [kind] e só então chama [then] (início da
   /// batalha).
   void startEncounter(
@@ -1367,7 +1351,7 @@ class RpgGame extends FlameGame {
     _encounterT = 0;
     _encounterThen = then;
     _encounterTransition = transition;
-    AudioService.instance.playJingle(transition.jingle);
+    AudioService.instance.sfx('sfx_encounter', priority: 95);
     if (transition.trainerAlert) {
       AudioService.instance.sfx('sfx_alert', priority: 70);
     }
@@ -1470,8 +1454,7 @@ class RpgGame extends FlameGame {
       ctrl.openVendingMachine();
       return;
     }
-    final prizeVendor =
-        Data.isGen1 ? Data.prizeVendorForTextId(signTextId) : null;
+    final prizeVendor = Data.prizeVendorForTextId(signTextId);
     if (prizeVendor != null) {
       ctrl.openPrizeVendor(prizeVendor);
       return;
@@ -1993,11 +1976,13 @@ class RpgGame extends FlameGame {
       ..sort(_compareActorDepth);
     for (final a in _actorBuffer) {
       final hop = identical(a, _player) && _hopping ? ledgeHopOffset(a.t) : 0.0;
-      final surfing = a.sprite.startsWith('player') &&
-          map.isWater(a.x, a.y) &&
-          canWalkOnWater(ctrl.state.flags);
+      final isHero = a.sprite == 'red' || a.sprite == 'girl';
+      final surfing =
+          isHero && map.isWater(a.x, a.y) && canWalkOnWater(ctrl.state.flags);
       if (surfing) {
-        final surf = FxAtlas.maybe('world_${a.sprite}_special');
+        final surf = FxAtlas.maybe(
+          isHero ? 'world_player_special' : 'world_${a.sprite}_special',
+        );
         final surfImg = surf == null ? null : FxAtlas.decodedImage(surf.image);
         if (surf != null && surfImg != null) {
           canvas.drawImageRect(
@@ -2009,8 +1994,7 @@ class RpgGame extends FlameGame {
           continue;
         }
       }
-      final useGen1Sprite = Data.isGen1 && a.def != null;
-      final anim = useGen1Sprite ? null : FxAtlas.maybe('world_${a.sprite}');
+      final anim = a.def != null ? null : FxAtlas.maybe('world_${a.sprite}');
       final animImg = anim == null ? null : FxAtlas.decodedImage(anim.image);
       if (anim != null && animImg != null) {
         final frame = worldCharFrame(
@@ -2056,7 +2040,7 @@ class RpgGame extends FlameGame {
             );
             continue;
           }
-          final fallback = _sprites['villager'];
+          final fallback = _sprites['monster'];
           if (fallback != null) {
             final frame = a.dir.index * 2 + (a.moving && a.t < 0.5 ? 1 : 0);
             canvas.drawImageRect(

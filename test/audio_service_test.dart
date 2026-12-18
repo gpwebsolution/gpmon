@@ -174,9 +174,9 @@ AudioManifest manifest() => const AudioManifest({
           kind: AudioKind.bgm,
           loop: true,
           volume: 1),
-      'cry_brasito': AudioEntry(
-          id: 'cry_brasito',
-          asset: 'cry_brasito.wav',
+      'cry_bulbasaur': AudioEntry(
+          id: 'cry_bulbasaur',
+          asset: 'cry_bulbasaur.wav',
           kind: AudioKind.cry,
           priority: 90),
     });
@@ -279,7 +279,7 @@ void main() {
     await svc.playBgm('bgm_a');
     await Future<void>.delayed(Duration.zero);
     fake.bgmFades.clear();
-    await svc.cry('brasito');
+    await svc.cry('bulbasaur');
     await Future<void>.delayed(const Duration(milliseconds: 220));
     expect(fake.bgmFades.any((v) => v < 0.2 * 0.6), isTrue);
     expect(fake.bgmFades.last, closeTo(0.2, 0.001));
@@ -308,8 +308,8 @@ void main() {
     await svc.playBgm('bgm_a');
     await Future<void>.delayed(Duration.zero);
     fake.bgmFades.clear();
-    await svc.cry('brasito');
-    await svc.cry('brasito');
+    await svc.cry('bulbasaur');
+    await svc.cry('bulbasaur');
     await Future<void>.delayed(const Duration(milliseconds: 220));
     expect(fake.bgmFades.every((v) => v >= 0.55 * 0.49), isTrue);
     expect(fake.bgmFades.last, closeTo(0.55, 0.001));
@@ -322,7 +322,7 @@ void main() {
     await svc.playBgm('bgm_a');
     await svc.setMuted(true);
     fake.bgmFades.clear();
-    await svc.cry('brasito');
+    await svc.cry('bulbasaur');
     await Future<void>.delayed(const Duration(milliseconds: 220));
     expect(fake.bgmFades, isEmpty);
   });
@@ -389,8 +389,8 @@ void main() {
     final fake = FakeAudioBackend();
     final svc = service(fake);
     await svc.init(loadPrefs: false);
-    await svc.cry('brasito');
-    expect(fake.log.any((e) => e.contains('cry_brasito.wav')), isTrue);
+    await svc.cry('bulbasaur');
+    expect(fake.log.any((e) => e.contains('cry_bulbasaur.wav')), isTrue);
   });
 
   test('loudness por grupo: cry > sfx > jingle > ambiente', () async {
@@ -399,7 +399,7 @@ void main() {
     await svc.init(loadPrefs: false);
     await svc.setVolumes(master: 1, bgm: 1, sfx: 0.5);
     await svc.sfx('sfx_high');
-    await svc.cry('brasito');
+    await svc.cry('bulbasaur');
     await svc.playJingle('jingle_win');
     await svc.playAmbient('amb_water');
     await Future<void>.delayed(Duration.zero);
@@ -409,7 +409,7 @@ void main() {
     }
 
     final sfx = volumeOf('sfx_high.wav');
-    final cry = volumeOf('cry_brasito.wav');
+    final cry = volumeOf('cry_bulbasaur.wav');
     final jingle = volumeOf('jingle_win.wav');
     final ambient = volumeOf('amb_water.wav');
     expect(cry, greaterThan(sfx));

@@ -11,7 +11,7 @@ import 'package:gpmon/ui/title_screen.dart';
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
+    await Data.load();
     await FxAtlas.load();
     await PixelFont.load();
     await rootBundle.load('assets/images/title_bg.png');
@@ -42,8 +42,33 @@ void main() {
     expect(featured.first.palette, pikachu.palette);
   });
 
-  testWidgets('título antigo sem paletas não inventa destaque', (tester) async {
-    await tester.runAsync(() => Data.load());
+  testWidgets('espécie sem paleta não inventa destaque', (tester) async {
+    final original = Data.species['pikachu']!;
+    Data.species['pikachu'] = Species(
+      id: original.id,
+      name: original.name,
+      types: original.types,
+      hp: original.hp,
+      atk: original.atk,
+      def: original.def,
+      spd: original.spd,
+      special: original.special,
+      xpYield: original.xpYield,
+      captureRate: original.captureRate,
+      growth: original.growth,
+      rarity: original.rarity,
+      learnset: original.learnset,
+      evolutions: original.evolutions,
+      tmhm: original.tmhm,
+      dex: original.dex,
+      height: original.height,
+      weight: original.weight,
+      category: original.category,
+      description: original.description,
+      palette: null,
+      shinyPalette: null,
+    );
+    addTearDown(() => Data.species['pikachu'] = original);
     final ctrl = GameController();
     addTearDown(ctrl.dispose);
     await tester.pumpWidget(MaterialApp(home: TitleScreen(ctrl: ctrl)));

@@ -115,8 +115,8 @@ void main() {
       ..gender = 'girl';
     final back = GameState.fromJson(s.toJson());
     expect(back.gender, 'girl');
-    expect(playerSpriteFor(back.gender), 'player_f');
-    expect(playerSpriteFor('boy'), 'player');
+    expect(playerSpriteFor(back.gender), 'girl');
+    expect(playerSpriteFor('boy'), 'red');
 
     final raw = s.toJson()..remove('gender');
     expect(GameState.fromJson(raw).gender, 'boy');

@@ -9,11 +9,11 @@ void main() {
     await Data.load();
   });
 
-  Creature mon(String move) => Creature.create('brasito', 5)
+  Creature mon(String move) => Creature.create('bulbasaur', 5)
     ..moves = [MoveSlot(move, Data.moves[move]!.pp)];
 
   test('PP Up sobe o máximo e o PP atual até três vezes', () {
-    final c = mon('investida');
+    final c = mon('tackle');
     final slot = c.moves.first;
     final base = slot.maxPp;
     expect(slot.ppUps, 0);
@@ -34,7 +34,7 @@ void main() {
   });
 
   test('PP Up não passa do teto de PP do golpe', () {
-    final c = mon('investida');
+    final c = mon('tackle');
     final slot = c.moves.first;
     final cap = slot.move.pp + (slot.move.pp * MoveSlot.maxPpUps) ~/ 5;
     for (var i = 0; i < 10; i++) {
@@ -45,23 +45,23 @@ void main() {
   });
 
   test('slot inválido não consome nem altera nada', () {
-    final c = mon('investida');
+    final c = mon('tackle');
     final r = PpUpLogic.apply(c, 9);
     expect(r.status, PpUpStatus.invalid);
     expect(c.moves.first.ppUps, 0);
   });
 
   test('ppUps persiste no JSON do golpe', () {
-    final slot = MoveSlot('investida', 5, ppUps: 2);
+    final slot = MoveSlot('tackle', 5, ppUps: 2);
     final back = MoveSlot.fromJson(slot.toJson());
-    expect(back.id, 'investida');
+    expect(back.id, 'tackle');
     expect(back.pp, 5);
     expect(back.ppUps, 2);
     expect(back.maxPp, slot.maxPp);
   });
 
   test('save antigo sem ppUps lê como zero', () {
-    final back = MoveSlot.fromJson({'id': 'investida', 'pp': 3});
+    final back = MoveSlot.fromJson({'id': 'tackle', 'pp': 3});
     expect(back.ppUps, 0);
   });
 
@@ -73,7 +73,7 @@ void main() {
   });
 
   test('curar restaura o PP até o máximo com PP Up', () {
-    final c = mon('investida');
+    final c = mon('tackle');
     c.moves.first.applyPpUp();
     final max = c.moves.first.maxPp;
     c.moves.first.pp = 1;

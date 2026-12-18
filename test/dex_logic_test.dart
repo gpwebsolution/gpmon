@@ -14,31 +14,32 @@ void main() {
     expect(entries.length, Data.species.length);
     expect(entries.first.label, '001');
     expect(entries.last.label, Data.species.length.toString().padLeft(3, '0'));
-    final ids = [for (final e in entries) e.species.id];
-    final sorted = [...ids]..sort();
-    expect(ids, sorted);
+    expect(entries.map((e) => e.number).toList(),
+        List<int>.generate(Data.species.length, (i) => i + 1));
+    expect(entries.first.species.id, 'bulbasaur');
+    expect(entries.last.species.id, 'mew');
   });
 
   test('visto e capturado são estados distintos', () {
     final s = GameState.newGame()
-      ..registerSeen('gotinha')
-      ..registerCaught('folhinha');
+      ..registerSeen('squirtle')
+      ..registerCaught('caterpie');
     final entries = buildDex(s);
-    final gotinha = entries.firstWhere((e) => e.species.id == 'gotinha');
-    final folhinha = entries.firstWhere((e) => e.species.id == 'folhinha');
-    final brasito = entries.firstWhere((e) => e.species.id == 'brasito');
-    expect(gotinha.status, DexStatus.seen);
-    expect(folhinha.status, DexStatus.caught);
-    expect(brasito.status, DexStatus.unknown);
+    final squirtle = entries.firstWhere((e) => e.species.id == 'squirtle');
+    final caterpie = entries.firstWhere((e) => e.species.id == 'caterpie');
+    final bulbasaur = entries.firstWhere((e) => e.species.id == 'bulbasaur');
+    expect(squirtle.status, DexStatus.seen);
+    expect(caterpie.status, DexStatus.caught);
+    expect(bulbasaur.status, DexStatus.unknown);
     expect(dexSeenCount(s), 2);
     expect(dexCaughtCount(s), 1);
   });
 
   test('capturado também conta como visto', () {
-    final s = GameState.newGame()..dexCaught.add('brasito');
+    final s = GameState.newGame()..dexCaught.add('bulbasaur');
     final entries = buildDex(s);
-    final brasito = entries.firstWhere((e) => e.species.id == 'brasito');
-    expect(brasito.seen, isTrue);
-    expect(brasito.caught, isTrue);
+    final bulbasaur = entries.firstWhere((e) => e.species.id == 'bulbasaur');
+    expect(bulbasaur.seen, isTrue);
+    expect(bulbasaur.caught, isTrue);
   });
 }

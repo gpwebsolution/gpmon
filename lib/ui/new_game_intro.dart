@@ -47,7 +47,7 @@ class _NewGameIntroState extends State<NewGameIntro> {
   }
 
   String get _playerAsset =>
-      'assets/images/chars/${playerSpriteFor(_gender == 1 ? 'girl' : 'boy')}.png';
+      'assets/images/chars/gen1/${playerSpriteFor(_gender == 1 ? 'girl' : 'boy')}.png';
 
   void _onBtn(Btn b) {
     switch (_step) {
@@ -210,7 +210,7 @@ class _NewGameIntroState extends State<NewGameIntro> {
         const SizedBox(
           height: 62,
           child: Center(
-            child: _CharPortrait('assets/images/chars/prof.png', size: 52),
+            child: _CharPortrait('assets/images/chars/gen1/oak.png', size: 52),
           ),
         ),
         GbBox(
@@ -272,9 +272,9 @@ class _NewGameIntroState extends State<NewGameIntro> {
         const SizedBox(height: 6),
         Row(children: [
           option(0, Data.string('newgame_boy', 'MENINO'),
-              'assets/images/chars/player.png'),
+              'assets/images/chars/gen1/red.png'),
           option(1, Data.string('newgame_girl', 'MENINA'),
-              'assets/images/chars/player_f.png'),
+              'assets/images/chars/gen1/girl.png'),
         ]),
         const Spacer(),
         Text(
@@ -304,7 +304,7 @@ class _NewGameIntroState extends State<NewGameIntro> {
           padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
           child: Row(children: [
             _CharPortrait(
-              rival ? 'assets/images/chars/rival.png' : _playerAsset,
+              rival ? 'assets/images/chars/gen1/blue.png' : _playerAsset,
               size: 16,
             ),
             const SizedBox(width: 4),
@@ -369,7 +369,7 @@ class _NewGameIntroState extends State<NewGameIntro> {
         const SizedBox(
           height: 62,
           child: Center(
-            child: _CharPortrait('assets/images/chars/prof.png', size: 52),
+            child: _CharPortrait('assets/images/chars/gen1/oak.png', size: 52),
           ),
         ),
         GbBox(

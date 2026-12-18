@@ -21,7 +21,7 @@ void main() {
   test('pré-carga de boot usa allowlist e não varre o bundle', () async {
     const forbiddenPrefixes = [
       'assets/images/pokemon/',
-      'assets/images/creatures/',
+      'assets/images/chars/gen1/',
       'assets/images/trainers/',
     ];
     for (final asset in GamePreloader.uiImages) {

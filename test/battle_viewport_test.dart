@@ -26,10 +26,10 @@ String _pngSize(String path) {
 Battle _battle(GameController ctrl) {
   ctrl.state.options['battleAnimations'] = false;
   ctrl.state.options['textSpeed'] = 'fast';
-  ctrl.state.team.add(Creature.create('brasito', 8));
+  ctrl.state.team.add(Creature.create('bulbasaur', 8));
   return Battle(
     playerTeam: ctrl.state.team,
-    enemyTeam: [Creature.create('folhinha', 4)],
+    enemyTeam: [Creature.create('caterpie', 4)],
     state: ctrl.state,
     isTrainer: false,
     rng: Random(7),
@@ -88,10 +88,10 @@ void main() {
   testWidgets('batalha noturna com neve desenha clima sem exceções',
       (tester) async {
     final ctrl = GameController();
-    ctrl.state.team.add(Creature.create('brasito', 8));
+    ctrl.state.team.add(Creature.create('bulbasaur', 8));
     final b = Battle(
       playerTeam: ctrl.state.team,
-      enemyTeam: [Creature.create('folhinha', 4)],
+      enemyTeam: [Creature.create('caterpie', 4)],
       state: ctrl.state,
       battleWeather: 'snow',
       battleDayPhase: 'night',

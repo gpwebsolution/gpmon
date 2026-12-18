@@ -92,26 +92,25 @@ void main() {
     final total = files
         .map((n) => File('assets/audio/$n').lengthSync())
         .fold<int>(0, (a, b) => a + b);
-    // 151 gritos fiéis + 46 músicas fiéis + 94 SFX/jingles fiéis (~11,7 MB).
+    // 151 gritos fiéis + 43 BGM fiéis + 94 SFX + 7 jingles fiéis.
     expect(total, lessThanOrEqualTo(12000 * 1000));
   });
 
-  test('cries têm estágio/forma e duração cresce por linha evolutiva', () {
-    final speciesJson = _readJson('assets/data/species.json');
+  test('cries Gen 1 têm estágio/forma e arquivo único por espécie', () {
+    final speciesJson = _readJson('assets/data/gen1/species.json');
     final species =
         (speciesJson['species'] as List).cast<Map<String, dynamic>>();
     final parents = <String, List<String>>{};
     for (final sp in species) {
       for (final raw in (sp['evolutions'] as List? ?? const [])) {
-        final to = (raw as Map<String, dynamic>)['to'] as String?;
+        final to = ((raw as Map<String, dynamic>)['species'] as String?)
+            ?.toLowerCase();
         if (to != null) {
-          (parents[to] ??= <String>[]).add(sp['id'] as String);
+          (parents[to] ??= <String>[]).add(sp['slug'] as String);
         }
       }
     }
 
-    // Evolução por pedra pode ramificar (mais de um pai). O estágio é a maior
-    // profundidade entre os caminhos e a linhagem canônica é a mais longa.
     int depthOf(String id) {
       final ps = parents[id];
       if (ps == null || ps.isEmpty) return 0;
@@ -123,60 +122,27 @@ void main() {
       return best;
     }
 
-    int stageOf(String id) => depthOf(id);
-
-    String rootOf(String id) {
-      final ps = parents[id];
-      if (ps == null || ps.isEmpty) return id;
-      var best = ps.first;
-      var bestDepth = depthOf(best);
-      for (final p in ps.skip(1)) {
-        final d = depthOf(p);
-        if (d > bestDepth) {
-          best = p;
-          bestDepth = d;
-        }
-      }
-      return rootOf(best);
-    }
-
     final forms = <String>{};
     final signatures = <int>{};
-    final durations = <String, double>{};
     for (final sp in species) {
-      final id = sp['id'] as String;
+      final id = sp['slug'] as String;
       final key = 'cry_$id';
       expect(entries.containsKey(key), isTrue, reason: 'cry ausente: $key');
       final entry = entries[key] as Map<String, dynamic>;
       expect(entry['kind'], 'cry', reason: key);
-      final expectedStage = sp['rarity'] == 'legendary' ? 2 : stageOf(id);
-      expect(entry['stage'], expectedStage, reason: 'estágio de $key');
+      expect(entry['stage'], depthOf(id), reason: 'estágio de $key');
       final form = entry['form'] as String?;
       expect(form, isNotNull, reason: 'forma de $key');
       forms.add(form!);
       final path = 'assets/audio/${entry['asset']}';
       signatures.add(Object.hashAll(File(path).readAsBytesSync()));
-      durations[key] = (entry['duration'] as num).toDouble();
+      expect((entry['duration'] as num).toDouble(), greaterThan(0),
+          reason: key);
     }
     expect(forms.length, greaterThanOrEqualTo(4),
         reason: 'timbre pouco variado entre tipos');
     expect(signatures.length, species.length,
         reason: 'cries deveriam ser únicos por espécie');
-
-    final families = <String, List<String>>{};
-    for (final sp in species) {
-      final id = sp['id'] as String;
-      families.putIfAbsent(rootOf(id), () => []).add(id);
-    }
-    int stage(String id) => entries['cry_$id']['stage'] as int;
-    for (final ids in families.values) {
-      ids.sort((a, b) => stage(a).compareTo(stage(b)));
-      for (var i = 1; i < ids.length; i++) {
-        expect(durations['cry_${ids[i]}']!,
-            greaterThan(durations['cry_${ids[i - 1]}']!),
-            reason: 'estágio ${ids[i]} deveria durar mais que ${ids[i - 1]}');
-      }
-    }
   });
 
   test('SFX de UI cobrem cursor/select/cancel/erro/save', () {
@@ -214,28 +180,27 @@ void main() {
     expect(src.contains("'sfx_coin'"), isTrue);
   });
 
-  test('jingles de encontro, raro, insígnia e item-chave existem', () {
-    for (final id in [
-      'jingle_encounter',
-      'jingle_rare',
+  test('jingles fiéis do Red existem e têm fonte pokered', () {
+    const ids = [
       'jingle_badge',
-      'jingle_key',
-    ]) {
-      expect(entries.containsKey(id), isTrue, reason: 'jingle ausente: $id');
-      expect(entries[id]['kind'], 'jingle');
-    }
-    expect(entries['jingle_rare']['asset'],
-        isNot(entries['jingle_encounter']['asset']));
-    for (final id in [
-      'jingle_badge',
-      'jingle_key',
       'jingle_capture',
-      'jingle_levelup'
-    ]) {
+      'jingle_credits',
+      'jingle_heal',
+      'jingle_jigglypuff',
+      'jingle_key',
+      'jingle_levelup',
+    ];
+    for (final id in ids) {
       final entry = entries[id] as Map<String, dynamic>;
+      expect(entry['kind'], 'jingle', reason: id);
       expect(entry['source'], 'pokered', reason: id);
       expect(entry['sampleRate'], 16000, reason: id);
     }
+    final jingles = entries.values
+        .cast<Map<String, dynamic>>()
+        .where((e) => e['kind'] == 'jingle')
+        .length;
+    expect(jingles, ids.length);
   });
 
   test('11 trilhas fiéis do Red têm fonte pokered', () {
@@ -313,7 +278,7 @@ void main() {
     }
   });
 
-  test('catálogo completo das 46 músicas do Red tem fonte pokered', () {
+  test('catálogo completo das 43 músicas do Red tem fonte pokered', () {
     const loops = [
       'bgm_bikeriding',
       'bgm_surfing',
@@ -433,7 +398,6 @@ void main() {
       'bgm_battle_wild',
       'bgm_battle_trainer',
       'bgm_battle_leader',
-      'bgm_victory',
       'bgm_victory_wild',
       'bgm_victory_trainer',
       'bgm_victory_leader',

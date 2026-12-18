@@ -35,12 +35,12 @@ void main() {
   });
 
   test('evento de golpe carrega anim, self e drain', () {
-    final drain = BattleEvent.useMove(Side.player, Data.moves['absorver']!);
+    final drain = BattleEvent.useMove(Side.player, Data.moves['absorb']!);
     expect(drain.anim, 'grass');
     expect(drain.drain, isTrue);
     expect(drain.self, isFalse);
-    final self = BattleEvent.useMove(Side.player, Data.moves['agilidade']!);
-    expect(self.anim, 'status');
+    final self = BattleEvent.useMove(Side.player, Data.moves['agility']!);
+    expect(self.anim, 'status_up');
     expect(self.self, isTrue);
   });
 

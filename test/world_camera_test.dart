@@ -14,11 +14,11 @@ final _sizes = <Vector2>[
 ];
 
 const _maps = <String>[
-  'home_up',
-  'center',
-  'house_porto',
-  'gym',
-  'village',
+  'reds_house_2f',
+  'viridian_pokecenter',
+  'pallet_town',
+  'viridian_gym',
+  'route_1',
 ];
 
 /// No modo PADRÃO o `GameWidget` recebe uma caixa 10:9; o modo AMPLA ocupa a

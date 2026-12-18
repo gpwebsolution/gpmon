@@ -1,4 +1,4 @@
-/// Sistema de scripts de eventos (assets/scripts/*.json).
+/// Sistema de scripts de eventos (assets/scripts/gen1/*.json).
 ///
 /// Comandos suportados: text, choice, setFlag, clearFlag, ifFlag, ifBadge,
 /// ifItem, ifSpecies, ifMoney, giveItem, takeItem, takeSpecies,
@@ -236,7 +236,7 @@ class ScriptEngine {
 class ScriptLoader {
   final AssetBundle bundle;
   final String base;
-  ScriptLoader({AssetBundle? bundle, this.base = 'assets/scripts'})
+  ScriptLoader({AssetBundle? bundle, this.base = 'assets/scripts/gen1'})
       : bundle = bundle ?? rootBundle;
 
   static const _commands = {

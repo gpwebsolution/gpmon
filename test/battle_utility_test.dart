@@ -83,7 +83,7 @@ Battle _battle({
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
+    await Data.load();
   });
 
   test('Bide acumula o dano e devolve o dobro ao liberar', () {

@@ -36,7 +36,6 @@ ASSET_EXT = IMAGE_EXT | {".ogg", ".mp3", ".wav", ".json", ".ttf", ".otf"}
 # Não faz sentido exigir referência literal para eles.
 DYNAMIC_IMAGE_DIRS = {
     "characters",
-    "creatures",
     "items",
     "badges",
     "chars",
@@ -51,7 +50,6 @@ DYNAMIC_IMAGE_DIRS = {
 
 # Diretórios de pixel art que DEVEM ter alpha binário.
 PIXEL_ART_DIRS = {
-    "creatures",
     "items",
     "badges",
     "chars",
@@ -71,11 +69,9 @@ PENDING_REART_DIRS: set[str] = set()
 
 # Repetição intencional (documentada em docs/STATUS.md):
 #  * ícones Gen 1 compartilham as 10 formas do Red (gfx/icons);
-#  * retratos 013/021 e 027/028 apontam para o mesmo bitmap no Red;
-#  * criaturas v1 são arte legada ainda necessária ao fallback Data.load().
+#  * retratos 013/021 e 027/028 apontam para o mesmo bitmap no Red.
 DUPLICATE_ALLOWED_PREFIXES = (
     "assets/images/pokemon/icons/",
-    "assets/images/creatures/",
     "assets/images/trainers/",
 )
 MEDIA_EXT = IMAGE_EXT | {".ogg", ".mp3", ".wav"}

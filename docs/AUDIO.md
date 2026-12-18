@@ -1,11 +1,18 @@
 # ÁUDIO — música, SFX e gritos
 
-Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 
 ## Objetivo
 
 Reproduzir o áudio do Red: ~50 faixas, 151 gritos distintos, ~80 SFX e os
 jingles, com mixer que separa música e efeitos.
+
+## Manifesto atual (Fase D)
+
+O áudio v1 foi aposentado: o manifesto tem **295 entradas / 334 OGGs**
+(43 BGM, 7 jingles, 94 SFX, 151 gritos), **11,16 MB**, pico **0,899**.
+Encontros tocam `sfx_encounter` (+ `sfx_alert` quando há alerta de treinador);
+evolução usa `sfx_evolve`; não há ambiências de batalha (`amb_battle_*`).
 
 ## Música (F50-T2/F50-T4/F50-T5, catálogo completo)
 
@@ -54,8 +61,8 @@ lê `data/pokemon/cries.asm` pelo `internalIndex` de `species.json`, gera
 `source: pokered`. `tools/generate_audio.py --pokered` integra a regeração;
 sem pokered, preserva os gritos Gen 1 existentes. Testes:
 `test/gen1_cries_test.dart` (151 entradas, unicidade, estágio e forma) e o
-contrato de áudio. Orçamento atual: **12 MB** (~11,73 MB ocupados com gritos,
-46 músicas fiéis, 94 SFX fiéis e jingles/ambiências restantes).
+contrato de áudio. Orçamento atual: **12 MB** (~11,16 MB ocupados com
+151 gritos fiéis, 43 BGM, 7 jingles e 94 SFX).
 
 ## SFX (F50-T3/F50-T6, concluído)
 
@@ -94,9 +101,9 @@ e tentativa de fuga em batalha (`battle_menu.dart`).
 ## Critério de aceite
 
 `test/audio_contract_test.dart`: todo asset do manifesto existe, sem órfãos;
-todo grito da v1 e os 151 do Gen 1 têm entrada; as 24 músicas de mapa fiéis
-usam par intro/loop, os 3 temas de vitória e `bgm_intro_battle` são one-shot,
-o catálogo completo de 46 músicas, os 94 SFX e os jingles de evento fiéis usam
+os 151 gritos Gen 1 têm entrada; as 24 músicas de mapa fiéis usam par
+intro/loop, os 3 temas de vitória e `bgm_intro_battle` são one-shot, o
+catálogo completo de 46 músicas, os 94 SFX e os jingles de evento fiéis usam
 `source: pokered`; todo literal `sfx_*`/`jingle_*` de `lib/` existe no
 manifesto; nenhum SFX de golpe ausente; áudio total ≤ 12 MB.
 `test/gen1_cries_test.dart`: as 151 espécies têm grito único com estágio e

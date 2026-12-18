@@ -9,14 +9,14 @@ import 'package:gpmon/ui/shop_overlay.dart';
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
+    await Data.load();
   });
 
   ShopLogic logic(GameState state) =>
       ShopLogic(shop: Data.shops['pewter_mart_clerk']!, state: state);
 
   test('compra desconta dinheiro e adiciona item', () {
-    final s = GameState.newGen1Game()..money = 1000;
+    final s = GameState.newGame()..money = 1000;
     final r = logic(s).buy('potion', 2);
     expect(r.ok, isTrue);
     expect(r.message, contains('Obrigado'));
@@ -25,7 +25,7 @@ void main() {
   });
 
   test('compra falha sem dinheiro suficiente', () {
-    final s = GameState.newGen1Game()..money = 100;
+    final s = GameState.newGame()..money = 100;
     final r = logic(s).buy('potion', 1);
     expect(r.ok, isFalse);
     expect(r.message, contains('dinheiro'));
@@ -34,7 +34,7 @@ void main() {
   });
 
   test('limite de 99 unidades por item', () {
-    final s = GameState.newGen1Game()
+    final s = GameState.newGame()
       ..money = 99999
       ..items['potion'] = 98;
     final r = logic(s).buy('potion', 2);
@@ -44,7 +44,7 @@ void main() {
   });
 
   test('venda paga metade do preço', () {
-    final s = GameState.newGen1Game()..money = 0;
+    final s = GameState.newGame()..money = 0;
     final r = logic(s).sell('potion', 2);
     expect(r.ok, isTrue);
     expect(s.money, 300);
@@ -52,14 +52,14 @@ void main() {
   });
 
   test('item-chave não pode ser vendido', () {
-    final s = GameState.newGen1Game()..items['s_s_ticket'] = 1;
+    final s = GameState.newGame()..items['s_s_ticket'] = 1;
     final r = logic(s).sell('s_s_ticket', 1);
     expect(r.ok, isFalse);
     expect(s.itemCount('s_s_ticket'), 1);
   });
 
   test('dinheiro tem teto de ¥999.999 e piso zero', () {
-    final s = GameState.newGen1Game()..money = GameState.maxMoney - 10;
+    final s = GameState.newGame()..money = GameState.maxMoney - 10;
     s.addMoney(100);
     expect(s.money, GameState.maxMoney);
     s.addMoney(-GameState.maxMoney * 2);
@@ -67,14 +67,14 @@ void main() {
   });
 
   test('save com dinheiro acima do teto é limitado ao carregar', () {
-    final raw = GameState.newGen1Game().toJson()..['money'] = 2000000;
+    final raw = GameState.newGame().toJson()..['money'] = 2000000;
     expect(GameState.fromJson(raw).money, GameState.maxMoney);
   });
 
   test('as 16 lojas do Red vendem itens e preços existentes', () {
     expect(Data.shops, hasLength(16));
     for (final shop in Data.shops.values) {
-      final s = GameState.newGen1Game()..money = 999999;
+      final s = GameState.newGame()..money = 999999;
       final l = ShopLogic(shop: shop, state: s);
       expect(shop.entries, isNotEmpty, reason: shop.id);
       for (final entry in shop.entries) {

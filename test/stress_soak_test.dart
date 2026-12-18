@@ -112,8 +112,8 @@ void main() {
     addTearDown(ctrl.dispose);
     ctrl.state.team
       ..clear()
-      ..add(Creature.create('brasito', 60));
-    final map = Maps.get('route1');
+      ..add(Creature.create('bulbasaur', 60));
+    final map = Maps.get('route_1');
 
     // Cada encontro leva ~3 s no jogo; 600 ciclos ~ 30 min acelerados.
     const encounters = 600;
@@ -124,14 +124,10 @@ void main() {
           reason: 'batalha fora da pilha em $i');
 
       await AudioService.instance.startLowHp();
-      if (i.isEven) {
-        await AudioService.instance.playAmbient('amb_battle_grass');
-      }
       await AudioService.instance.skipDecorative();
 
       ctrl.finishBattle(BattleResult.win);
       await AudioService.instance.stopLowHp();
-      await AudioService.instance.stopAmbient();
       // Deixa os microtasks de BGM/jingle/ducking concluírem.
       await Future<void>.delayed(Duration.zero);
 

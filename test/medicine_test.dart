@@ -6,7 +6,7 @@ import 'package:gpmon/game/data.dart';
 import 'package:gpmon/game/models.dart';
 
 Battle _battle(Creature c) {
-  final s = GameState.newGen1Game()..team.addAll([c]);
+  final s = GameState.newGame()..team.addAll([c]);
   final b = Battle(
     playerTeam: s.team,
     enemyTeam: [Creature.create('pidgey', 5)],
@@ -21,7 +21,7 @@ Battle _battle(Creature c) {
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
+    await Data.load();
   });
 
   test('Antídoto cura veneno e é consumido', () {

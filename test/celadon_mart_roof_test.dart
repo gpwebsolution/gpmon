@@ -11,8 +11,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    await Data.loadGen1();
-    await Maps.loadGen1();
+    await Data.load();
+    await Maps.load();
   });
 
   test('mapa do terraço tem 3 máquinas e a menina com textId próprio', () {

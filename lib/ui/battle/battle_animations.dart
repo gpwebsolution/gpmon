@@ -51,7 +51,7 @@ extension _BattleAnimations on _BattleOverlayState {
     if (evolved) {
       final oldSpecies = _pp.species;
       final oldName = _pp.name;
-      final jingle = AudioService.instance.playJingle('jingle_evolution');
+      final jingle = AudioService.instance.sfx('sfx_evolve', priority: 85);
       final ok = await _evolveFx(oldSpecies, e.species);
       await jingle;
       if (!mounted) return;

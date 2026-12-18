@@ -52,6 +52,14 @@ nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
   atualizados. `check_assets.py` agora reporta 0 erros e 28 avisos (somente
   duplicados legados intencionais).
 
+## Fase D — aposentadoria do conteúdo v1 (2026-12-18)
+
+- **Resolvido:** runtime, dados, mapas, scripts, áudio e testes agora são
+  exclusivamente Gen 1; 109 entradas de áudio v1 e os assets legados foram
+  removidos. O manifesto tem 295 entradas / 334 OGGs (11,16 MB, pico 0,899) e
+  a suíte tem 911 testes verdes. Ver `CHANGELOG.md` e
+  `docs/evidencia/v1_dependencias.md`.
+
 ## Decisões em aberto
 
 Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
@@ -116,20 +124,19 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
   demais eventos de história e chamadas customizadas.
   **P2-T2c:** o app já sobe na Gen 1 (`main.dart`),
   começa em `reds_house_2f` e o Oak entrega o inicial; a arte de itens foi
-  regenerada na Fase C; falta aposentar a v1 (testes e dados legados).
+  regenerada na Fase C e o conteúdo v1 foi aposentado na Fase D.
 - **D-15** — Scripts com trocas de itens/Pokémon, coins, `CheckEitherEventSet`,
   `GivePokemon` dinâmico, leitura de coordenadas ou chamadas customizadas são
   descartados de propósito (o tradutor é conservador) até serem modelados no
   runtime. As trocas de NPC do Red já são modeladas fora do tradutor em
   `trades.json` + `GameController._interactTrade`, e os prêmios do Cassino em
   `prizes.json` + `GameController.openPrizeVendor`.
-- **D-17 — F45 concluída; legado v1 pendente:** Cut/Surf/Strength/Flash/Fly
+- **D-17 — F45 concluída; legado v1 aposentado na Fase D:** Cut/Surf/Strength/Flash/Fly
   exigem a insígnia correspondente do Red (Fly=Thunder, etc.) além do golpe
   conhecido; Fly só funciona em mapa externo e leva às cidades já visitadas
   (flags `visited:<mapa>`, menu VOAR na pausa, `flyWarps` de
   `special_warps.asm`, `sfx_fly`). O conteúdo v1 (com bagas e itens de Gen 2/3)
-  continua versionado só para os testes legados até a aposentadoria da v1; o
-  boot já usa `assets/data/gen1/`.
+  foi removido; o boot usa `assets/data/gen1/`.
 - **D-19 — F51 concluída:** os 165 golpes têm animação fiel compilada de
   `data/moves/animations.asm` + tilesets `move_anim_0/1`, SFX desde o frame 0,
   **efeitos especiais de mon** (slide/hide/show/blink, investida, squish,

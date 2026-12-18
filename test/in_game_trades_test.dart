@@ -17,8 +17,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    await Data.loadGen1();
-    await Maps.loadGen1();
+    await Data.load();
+    await Maps.load();
   });
 
   test('trades.json traz as 10 trocas do Red, 9 ligadas a NPCs', () {

@@ -21,7 +21,7 @@ void main() {
   };
 
   setUpAll(() async {
-    await Data.loadGen1();
+    await Data.load();
     await FxAtlas.load();
     final manifest = await AudioManifest.load();
     knownSfx = manifest.entries.keys.toSet();

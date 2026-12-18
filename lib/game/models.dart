@@ -310,8 +310,7 @@ const List<String> badgeNames = [
 String badgeIconAsset(int index) => 'assets/images/badges/badge_$index.png';
 
 /// Sprite do herói no mundo conforme o gênero escolhido na intro.
-String playerSpriteFor(String gender) =>
-    gender == 'girl' ? 'player_f' : 'player';
+String playerSpriteFor(String gender) => gender == 'girl' ? 'girl' : 'red';
 
 class GameState {
   static const currentSaveVersion = 6;
@@ -393,26 +392,25 @@ class GameState {
     required this.hallOfFame,
   });
 
-  factory GameState.newGame() => GameState._fresh(gen1: false);
-
   /// Estado inicial do Pokémon Red: quarto do protagonista em Pallet Town.
-  factory GameState.newGen1Game() => GameState._fresh(gen1: true);
-
-  factory GameState._fresh({required bool gen1}) {
+  factory GameState.newGame() {
     final boxes = [
       for (var i = 0; i < boxCount; i++) <Creature>[],
     ];
     return GameState(
-      mapId: gen1 ? 'reds_house_2f' : 'home_up',
+      mapId: 'reds_house_2f',
       x: 3,
-      y: gen1 ? 2 : 4,
+      y: 2,
       dir: 0,
       team: [],
       boxes: boxes,
       currentBox: 0,
-      items: gen1
-          ? {'potion': 3, 'super_potion': 1, 'poke_ball': 5, 'link_cable': 1}
-          : {'potion': 3, 'superpotion': 1, 'ball': 5},
+      items: {
+        'potion': 3,
+        'super_potion': 1,
+        'poke_ball': 5,
+        'link_cable': 1,
+      },
       flags: {},
       playerName: 'JOGADOR',
       rivalName: 'DAVI',
@@ -424,9 +422,9 @@ class GameState {
       dexOwned: {},
       playTimeSeconds: 0,
       options: defaultGameOptions(),
-      lastCenterMap: gen1 ? 'reds_house_2f' : 'village',
-      lastCenterX: gen1 ? 3 : 4,
-      lastCenterY: gen1 ? 2 : 12,
+      lastCenterMap: 'reds_house_2f',
+      lastCenterX: 3,
+      lastCenterY: 2,
       hallOfFame: [],
     );
   }
@@ -516,9 +514,9 @@ class GameState {
 
     final lastCenter = _asMap(j['lastCenter']);
     final lastMap =
-        _asString(lastCenter['map'], _asString(j['healMap'], 'village'));
+        _asString(lastCenter['map'], _asString(j['healMap'], 'reds_house_2f'));
     final lastX = _asInt(lastCenter['x'], _asInt(j['healX'], 4));
-    final lastY = _asInt(lastCenter['y'], _asInt(j['healY'], 12));
+    final lastY = _asInt(lastCenter['y'], _asInt(j['healY'], 2));
 
     final seen = <String>{};
     final owned = <String>{};
@@ -538,9 +536,9 @@ class GameState {
 
     return GameState(
       saveVersion: currentSaveVersion,
-      mapId: _asString(j['mapId'], 'home'),
+      mapId: _asString(j['mapId'], 'reds_house_2f'),
       x: _asInt(j['x'], 3),
-      y: _asInt(j['y'], 4),
+      y: _asInt(j['y'], 2),
       dir: _asInt(j['dir']),
       playerName: _asString(j['playerName'], 'JOGADOR'),
       rivalName: _asString(j['rivalName'], 'DAVI'),

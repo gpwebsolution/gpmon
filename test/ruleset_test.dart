@@ -14,7 +14,7 @@ Creature _creature({
   int evHp = 0,
 }) =>
     Creature(
-      speciesId: 'brasito',
+      speciesId: 'bulbasaur',
       level: level,
       xp: 0,
       hp: 1,
@@ -49,7 +49,7 @@ void main() {
   });
 
   test('rolagem de dano e crítico seguem a Gen 1', () {
-    final move = Data.moves['investida']!;
+    final move = Data.moves['tackle']!;
     expect(gen1Ruleset.damageRollDivisor, 255);
     expect(gen1Ruleset.damageRoll(Random(1)), inInclusiveRange(217, 255));
     expect(gen1Ruleset.categoryOf(move), MoveCategory.physical);
@@ -69,7 +69,7 @@ void main() {
 
   test('save antigo sem DVs cai no padrão 8 e derivado', () {
     final old = {
-      'species': 'brasito',
+      'species': 'bulbasaur',
       'level': 50,
       'xp': 0,
       'hp': 100,
@@ -86,7 +86,7 @@ void main() {
   });
 
   test('Creature.create gera DVs 0..15 e deriva o DV de HP', () {
-    final c = Creature.create('brasito', 5, rng: Random(7));
+    final c = Creature.create('bulbasaur', 5, rng: Random(7));
     for (final dv in [c.dvAtk, c.dvDef, c.dvSpd, c.dvSpecial]) {
       expect(dv, inInclusiveRange(0, 15));
     }

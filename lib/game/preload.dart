@@ -17,14 +17,12 @@ import 'item_icons.dart';
 class GamePreloader {
   static const worldSprites = [
     'tiles.png',
-    'chars/player.png',
-    'chars/player_f.png',
-    'chars/rival.png',
-    'chars/villager.png',
-    'chars/nurse.png',
-    'chars/prof.png',
-    'chars/trainer.png',
-    'chars/boulder.png',
+    'chars/gen1/red.png',
+    'chars/gen1/girl.png',
+    'chars/gen1/blue.png',
+    'chars/gen1/oak.png',
+    'chars/gen1/nurse.png',
+    'chars/gen1/boulder.png',
   ];
 
   /// Lista explícita de imagens de UI aquecidas no boot.

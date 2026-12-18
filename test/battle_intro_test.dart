@@ -12,10 +12,10 @@ Battle _battle({
   int seed = 1,
 }) {
   final s = GameState.newGame();
-  s.team.addAll(team ?? [Creature.create('brasito', 8)]);
+  s.team.addAll(team ?? [Creature.create('bulbasaur', 8)]);
   return Battle(
     playerTeam: s.team,
-    enemyTeam: [Creature.create('folhinha', 4)],
+    enemyTeam: [Creature.create('caterpie', 4)],
     state: s,
     isTrainer: trainer,
     trainerName: trainer ? 'Caio' : '',
@@ -31,10 +31,12 @@ void main() {
     await Data.load();
   });
 
-  test('treinadores.json define sprite de batalha', () {
-    expect(Data.trainers['rival']!.sprite, 'trainer_rival');
-    expect(Data.trainers['caio']!.sprite, 'trainer_youngster');
-    expect(Data.trainers['lider']!.sprite, 'trainer_leader_rock');
+  test('trainer_instances.json define sprite de batalha', () {
+    expect(Data.trainers['trainer_oaks_lab_4_3']!.sprite, 'sprite_blue');
+    expect(Data.trainers['event_beat_route_3_trainer_1']!.sprite,
+        'sprite_youngster');
+    expect(
+        Data.trainers['trainer_pewter_gym_4_1']!.sprite, 'sprite_super_nerd');
   });
 
   test('treinador entra antes das mensagens e envia a criatura', () {
@@ -86,8 +88,8 @@ void main() {
 
   test('troca do jogador emite recall antes de enviar a próxima', () {
     final team = [
-      Creature.create('brasito', 10),
-      Creature.create('gotinha', 10),
+      Creature.create('bulbasaur', 10),
+      Creature.create('squirtle', 10),
     ];
     final b = _battle(team: team);
     b.start();

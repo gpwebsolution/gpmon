@@ -14,6 +14,7 @@ import 'package:gpmon/ui/battle_overlay.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
 import 'package:gpmon/ui/fx/hud.dart';
 import 'package:gpmon/ui/fx/move_anims.dart';
+import 'package:gpmon/ui/fx/palette_image.dart';
 
 /// Comparador com pequena tolerância para elementos animados (seta piscante e
 /// idle das criaturas) no golden.
@@ -57,11 +58,11 @@ Battle _battle(
   ctrl.state.options['battleAnimations'] = false;
   ctrl.state.options['textSpeed'] = 'fast';
   if (ctrl.state.team.isEmpty) {
-    ctrl.state.team.add(Creature.create('brasito', 8));
+    ctrl.state.team.add(Creature.create('bulbasaur', 8));
   }
   return Battle(
     playerTeam: ctrl.state.team,
-    enemyTeam: [Creature.create('folhinha', 4)],
+    enemyTeam: [Creature.create('caterpie', 4)],
     state: ctrl.state,
     isTrainer: trainer,
     trainerName: name,
@@ -154,8 +155,8 @@ Future<void> _precacheBattle(WidgetTester tester) async {
   final assets = <String>{
     battleBgAsset('grass'),
     battleBgTallAsset('grass'),
-    if (Data.species['brasito'] != null) Data.species['brasito']!.backAsset,
-    if (Data.species['folhinha'] != null) Data.species['folhinha']!.frontAsset,
+    if (Data.species['bulbasaur'] != null) Data.species['bulbasaur']!.backAsset,
+    if (Data.species['caterpie'] != null) Data.species['caterpie']!.frontAsset,
   };
   await tester.runAsync(() async {
     for (final asset in assets) {
@@ -173,6 +174,7 @@ void main() {
     await PixelFont.load();
     await MoveAnims.load();
   });
+  setUp(PaletteImageCache.clear);
 
   for (final size in _sizes) {
     for (final scale in _scales) {
@@ -263,11 +265,30 @@ void main() {
       addTearDown(ctrl.dispose);
       addTearDown(tester.view.reset);
       final battle = _battle(ctrl);
+      await tester.runAsync(() async {
+        final bulbasaur = Data.species['bulbasaur'];
+        if (bulbasaur != null && bulbasaur.palette != null) {
+          await PaletteImageCache.imageFor(
+              bulbasaur.backAsset, bulbasaur.palette!);
+        }
+        final caterpie = Data.species['caterpie'];
+        if (caterpie != null && caterpie.palette != null) {
+          await PaletteImageCache.imageFor(
+              caterpie.frontAsset, caterpie.palette!);
+        }
+      });
       await _pump(tester, battle, ctrl, size, 1.0, 'pt');
       await _precacheBattle(tester);
       expect(await _advanceToMain(tester), isTrue);
       // Espera o zoom de materialização terminar para capturar a cena estável.
       await _pumps(tester, 120);
+      await tester.runAsync(() async {
+        for (final sprite
+            in tester.widgetList<PaletteImage>(find.byType(PaletteImage))) {
+          await PaletteImageCache.imageFor(sprite.asset, sprite.palette);
+        }
+      });
+      await tester.pump();
       await expectLater(
         find.byKey(const Key('battle-frame')),
         matchesGoldenFile('goldens/battle/${tag.replaceAll('x', '_')}.png'),

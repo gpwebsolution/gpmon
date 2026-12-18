@@ -88,7 +88,7 @@ void main() {
   late Map<String, dynamic> animsJson;
 
   setUpAll(() async {
-    await Data.loadGen1();
+    await Data.load();
     await FxAtlas.load();
     await PixelFont.load();
     await MoveAnims.load();

@@ -22,11 +22,11 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     final ctrl = GameController();
     addTearDown(ctrl.dispose);
-    ctrl.state.team.add(Creature.create('brasito', 8));
+    ctrl.state.team.add(Creature.create('bulbasaur', 8));
     ctrl.state.items
       ..['potion'] = 1
-      ..['ball'] = 1
-      ..['item_tm01'] = 1
+      ..['poke_ball'] = 1
+      ..['tm01'] = 1
       ..['chave_vila'] = 1;
     await tester.pumpWidget(MaterialApp(home: PauseOverlay(ctrl: ctrl)));
     await tester.pump();

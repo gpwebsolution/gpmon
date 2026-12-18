@@ -28,7 +28,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     final ctrl = GameController();
     addTearDown(ctrl.dispose);
-    final mon = Creature.create('brasito', 8);
+    final mon = Creature.create('bulbasaur', 8);
     mon.status = Status.burn;
     mon.hp = mon.maxHp ~/ 2;
     ctrl.state.team.add(mon);

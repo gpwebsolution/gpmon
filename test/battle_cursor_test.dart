@@ -25,10 +25,10 @@ void main() {
     final ctrl = GameController();
     ctrl.state.options['battleAnimations'] = false;
     ctrl.state.options['textSpeed'] = 'fast';
-    ctrl.state.team.add(Creature.create('brasito', 8));
+    ctrl.state.team.add(Creature.create('bulbasaur', 8));
     final battle = Battle(
       playerTeam: ctrl.state.team,
-      enemyTeam: [Creature.create('folhinha', 4)],
+      enemyTeam: [Creature.create('caterpie', 4)],
       state: ctrl.state,
       isTrainer: false,
       trainerName: '',

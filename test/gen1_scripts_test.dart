@@ -102,9 +102,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    await Data.loadGen1();
-    await Maps.loadGen1();
-    await Scripts.loadGen1();
+    await Data.load();
+    await Maps.load();
+    await Scripts.load();
   });
 
   test('carrega scripts de efeito e o índice de vínculos', () {

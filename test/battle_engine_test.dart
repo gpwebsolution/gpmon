@@ -7,7 +7,7 @@ import 'package:gpmon/game/models.dart';
 Battle _battle(
   List<Creature> team, {
   int enemyLevel = 20,
-  String enemyId = 'folhinha',
+  String enemyId = 'caterpie',
   int seed = 1,
 }) {
   final s = GameState.newGame()..team.addAll(team);
@@ -98,7 +98,7 @@ class _TieRandom implements Random {
 
 Battle _winAgainstDummy(Creature c, {int dummyLevel = 1}) {
   final s = GameState.newGame()..team.add(c);
-  final foe = Creature.create('folhinha', dummyLevel)..hp = 1;
+  final foe = Creature.create('caterpie', dummyLevel)..hp = 1;
   final b = Battle(
     playerTeam: s.team,
     enemyTeam: [foe],
@@ -130,7 +130,7 @@ void main() {
   });
 
   test('DV influencia os atributos', () {
-    Creature make(int atkDv) => Creature.create('brasito', 50)
+    Creature make(int atkDv) => Creature.create('bulbasaur', 50)
       ..dvAtk = atkDv
       ..dvDef = 8
       ..dvSpd = 8
@@ -148,14 +148,14 @@ void main() {
   });
 
   test('fórmula de atributos da Gen 1 usa (base + DV) * 2', () {
-    final c = Creature.create('brasito', 50)
+    final c = Creature.create('bulbasaur', 50)
       ..dvAtk = 0
       ..evAtk = 0;
-    expect(c.attack, 57); // ((52 + 0) * 2 * 50) / 100 + 5
-    final d = Creature.create('brasito', 50)
+    expect(c.attack, 54); // ((49 + 0) * 2 * 50) / 100 + 5
+    final d = Creature.create('bulbasaur', 50)
       ..dvAtk = 15
       ..evAtk = 0;
-    expect(d.attack, 72); // ((52 + 15) * 2 * 50) / 100 + 5
+    expect(d.attack, 69); // ((49 + 15) * 2 * 50) / 100 + 5
   });
 
   test('bônus de stat exp usa ceil(sqrt(EV)) / 4', () {
@@ -175,7 +175,7 @@ void main() {
   });
 
   test('status e DVs persistem no JSON', () {
-    final c = Creature.create('gotinha', 9)
+    final c = Creature.create('squirtle', 9)
       ..status = Status.paralysis
       ..sleepTurns = 2
       ..dvAtk = 15
@@ -188,23 +188,24 @@ void main() {
   });
 
   test('texto "usou" vem antes da animação e carrega moveId', () {
-    final p = Creature.create('brasito', 20)
-      ..moves = [MoveSlot('brasa', Data.moves['brasa']!.pp)];
-    final b = _battle([p], enemyLevel: 20, enemyId: 'folhinha', seed: 21);
+    final p = Creature.create('bulbasaur', 20)
+      ..moves = [MoveSlot('ember', Data.moves['ember']!.pp)];
+    final b = _battle([p], enemyLevel: 20, enemyId: 'caterpie', seed: 21);
     b.start();
     final ev = b.fight(0);
-    final say =
-        ev.indexWhere((e) => e.kind == EvKind.msg && e.text.contains('usou'));
-    final use = ev.indexWhere((e) => e.kind == EvKind.useMove);
+    final use =
+        ev.indexWhere((e) => e.kind == EvKind.useMove && e.side == Side.player);
+    final say = ev.lastIndexWhere(
+        (e) => e.kind == EvKind.msg && e.text.contains('usou'), use - 1);
     expect(say, greaterThanOrEqualTo(0));
     expect(use, greaterThan(say));
-    expect(ev[use].moveId, 'brasa');
+    expect(ev[use].moveId, 'ember');
   });
 
   test('efetividade vem depois da barra de HP', () {
-    final p = Creature.create('brasito', 50)
-      ..moves = [MoveSlot('brasa', Data.moves['brasa']!.pp)];
-    final b = _battle([p], enemyLevel: 5, enemyId: 'folhinha', seed: 23);
+    final p = Creature.create('bulbasaur', 50)
+      ..moves = [MoveSlot('ember', Data.moves['ember']!.pp)];
+    final b = _battle([p], enemyLevel: 5, enemyId: 'caterpie', seed: 23);
     b.start();
     final ev = b.fight(0);
     final hp =
@@ -216,22 +217,25 @@ void main() {
   });
 
   test('veneno também emite statusTick antes do dano de fim de turno', () {
-    final p = Creature.create('brasito', 50)
-      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    final p = Creature.create('bulbasaur', 50)
+      ..moves = [MoveSlot('agility', Data.moves['agility']!.pp)];
     final b = _battle([p], enemyLevel: 50, seed: 29);
     b.enemy.status = Status.poison;
     b.start();
     final ev = b.fight(0);
     final tick = ev.indexWhere((e) => e.kind == EvKind.statusTick);
-    final hp = ev.indexWhere((e) => e.kind == EvKind.hp);
     expect(tick, greaterThanOrEqualTo(0));
-    expect(hp, greaterThan(tick));
+    expect(
+        ev
+            .skip(tick + 1)
+            .any((e) => e.kind == EvKind.hp && e.side == Side.enemy),
+        isTrue);
   });
 
   test('golpe de prioridade age antes de inimigo mais rápido', () {
-    final p = Creature.create('brasito', 5)
-      ..moves = [MoveSlot('rapido', Data.moves['rapido']!.pp)];
-    final b = _battle([p], enemyLevel: 40, enemyId: 'gotinha', seed: 3);
+    final p = Creature.create('bulbasaur', 5)
+      ..moves = [MoveSlot('quick_attack', Data.moves['quick_attack']!.pp)];
+    final b = _battle([p], enemyLevel: 40, enemyId: 'squirtle', seed: 3);
     b.start();
     final ev = b.fight(0);
     final firstMove = ev.firstWhere((e) => e.kind == EvKind.useMove);
@@ -239,9 +243,9 @@ void main() {
   });
 
   test('golpe múltiplo atinge pelo menos duas vezes', () {
-    final p = Creature.create('brasito', 50)
-      ..moves = [MoveSlot('furia', Data.moves['furia']!.pp)];
-    final b = _battle([p], enemyLevel: 50, enemyId: 'gotinha', seed: 7);
+    final p = Creature.create('bulbasaur', 50)
+      ..moves = [MoveSlot('fury_attack', Data.moves['fury_attack']!.pp)];
+    final b = _battle([p], enemyLevel: 50, enemyId: 'squirtle', seed: 7);
     b.start();
     final ev = b.fight(0);
     final hits =
@@ -250,8 +254,8 @@ void main() {
   });
 
   test('golpe de atributo altera estágio', () {
-    final p = Creature.create('brasito', 50)
-      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    final p = Creature.create('bulbasaur', 50)
+      ..moves = [MoveSlot('agility', Data.moves['agility']!.pp)];
     final b = _battle([p], enemyLevel: 50, seed: 5);
     b.start();
     final ev = b.fight(0);
@@ -262,8 +266,8 @@ void main() {
   });
 
   test('veneno causa dano no fim do turno', () {
-    final p = Creature.create('brasito', 50)
-      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    final p = Creature.create('bulbasaur', 50)
+      ..moves = [MoveSlot('agility', Data.moves['agility']!.pp)];
     final b = _battle([p], enemyLevel: 50, seed: 9);
     b.enemy.status = Status.poison;
     final before = b.enemy.hp;
@@ -274,9 +278,9 @@ void main() {
   });
 
   test('recuo fere o usuário', () {
-    final p = Creature.create('brasito', 50)
-      ..moves = [MoveSlot('impulso', Data.moves['impulso']!.pp)];
-    final b = _battle([p], enemyLevel: 50, enemyId: 'gotinha', seed: 11);
+    final p = Creature.create('bulbasaur', 50)
+      ..moves = [MoveSlot('take_down', Data.moves['take_down']!.pp)];
+    final b = _battle([p], enemyLevel: 50, enemyId: 'squirtle', seed: 11);
     final before = p.hp;
     b.start();
     b.fight(0);
@@ -284,10 +288,10 @@ void main() {
   });
 
   test('dreno recupera HP do usuário', () {
-    final p = Creature.create('folhinha', 50)
+    final p = Creature.create('caterpie', 50)
       ..hp = 10
-      ..moves = [MoveSlot('absorver', Data.moves['absorver']!.pp)];
-    final b = _battle([p], enemyLevel: 5, enemyId: 'gotinha', seed: 13);
+      ..moves = [MoveSlot('absorb', Data.moves['absorb']!.pp)];
+    final b = _battle([p], enemyLevel: 5, enemyId: 'squirtle', seed: 13);
     final before = p.hp;
     b.start();
     b.fight(0);
@@ -295,9 +299,9 @@ void main() {
   });
 
   test('XP é dividido entre participantes', () {
-    final a = Creature.create('brasito', 40);
-    final d = Creature.create('gotinha', 40);
-    final b = _battle([a, d], enemyLevel: 3, enemyId: 'folhinha', seed: 17);
+    final a = Creature.create('bulbasaur', 40);
+    final d = Creature.create('squirtle', 40);
+    final b = _battle([a, d], enemyLevel: 3, enemyId: 'caterpie', seed: 17);
     b.start();
     final axp = a.xp;
     final dxp = d.xp;
@@ -312,81 +316,81 @@ void main() {
   });
 
   test('captura em batalha de treinador gasta a esfera e desvia', () {
-    final s = GameState.newGame()..team.add(Creature.create('brasito', 20));
+    final s = GameState.newGame()..team.add(Creature.create('bulbasaur', 20));
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('folhinha', 5)],
+      enemyTeam: [Creature.create('caterpie', 5)],
       state: s,
       isTrainer: true,
       trainerName: 'Davi',
       rng: Random(3),
     );
-    final before = s.itemCount('ball');
+    final before = s.itemCount('poke_ball');
     final ev = b.useBall();
     expect(ev.any((e) => e.kind == EvKind.ballThrow), isTrue);
     expect(ev.any((e) => e.kind == EvKind.ballBlocked), isTrue);
     expect(ev.any((e) => e.kind == EvKind.msg && e.text.contains('bloqueou')),
         isTrue);
-    expect(s.itemCount('ball'), before - 1);
+    expect(s.itemCount('poke_ball'), before - 1);
   });
 
   test('esfera mestra captura sempre e é consumida', () {
-    final b = _battle([Creature.create('brasito', 20)], enemyLevel: 30);
-    b.state.items['ball_master'] = 1;
-    final ev = b.useBall('ball_master');
-    expect(b.ballUsed, 'ball_master');
-    expect(b.state.itemCount('ball_master'), 0);
+    final b = _battle([Creature.create('bulbasaur', 20)], enemyLevel: 30);
+    b.state.items['master_ball'] = 1;
+    final ev = b.useBall('master_ball');
+    expect(b.ballUsed, 'master_ball');
+    expect(b.state.itemCount('master_ball'), 0);
     expect(ev.any((e) => e.kind == EvKind.caught), isTrue);
     expect(b.captured, isNotNull);
     expect(b.over, isTrue);
   });
 
   test('balanços da Grande Esfera usam BallFactor2 200 do Red', () {
-    final s = GameState.newGame()..team.add(Creature.create('brasito', 20));
+    final s = GameState.newGame()..team.add(Creature.create('bulbasaur', 20));
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('folhinha', 30)],
+      enemyTeam: [Creature.create('bulbasaur', 30)],
       state: s,
       // Rand1=100 para a captura; os demais valores cobrem o turno do inimigo.
       rng: _QueuedRandom([100, ...List.filled(64, 0)]),
     );
-    b.state.items['ball_great'] = 1;
-    final ev = b.useBall('ball_great');
+    b.state.items['great_ball'] = 1;
+    final ev = b.useBall('great_ball');
     // Rand1=100 > catchRate=45 falha; X=127, Y=22, Z=10 → 1 balanço.
     expect(ev.any((e) => e.kind == EvKind.shake && e.value == 1), isTrue);
   });
 
   test('esfera especial aplica seu fator e define a arte', () {
-    final b = _battle([Creature.create('brasito', 20)]);
-    b.state.items['ball_great'] = 1;
-    final ev = b.useBall('ball_great');
-    expect(b.ballUsed, 'ball_great');
-    expect(b.state.itemCount('ball_great'), 0);
+    final b = _battle([Creature.create('bulbasaur', 20)]);
+    b.state.items['great_ball'] = 1;
+    final ev = b.useBall('great_ball');
+    expect(b.ballUsed, 'great_ball');
+    expect(b.state.itemCount('great_ball'), 0);
     expect(ev.any((e) => e.kind == EvKind.ballThrow), isTrue);
   });
 
   test('poção especial usa o amount do item', () {
-    final c = Creature.create('brasito', 20);
+    final c = Creature.create('bulbasaur', 20);
     final b = _battle([c]);
     c.hp = 1;
-    b.state.items['superpotion'] = 1;
-    final ev = b.usePotion(0, 'superpotion');
+    b.state.items['super_potion'] = 1;
+    final ev = b.usePotion(0, 'super_potion');
     expect(
         ev.any((e) => e.kind == EvKind.msg && e.text.contains('Super Poção')),
         isTrue);
-    expect(b.state.itemCount('superpotion'), 0);
+    expect(b.state.itemCount('super_potion'), 0);
   });
 
   test('dano especial é determinístico sem crítico (RNG fake)', () {
     int damage(int specialDv) {
       final s = GameState.newGame();
-      final p = Creature.create('brasito', 50, rng: Random(1))
-        ..moves = [MoveSlot('brasa', Data.moves['brasa']!.pp)]
+      final p = Creature.create('bulbasaur', 50, rng: Random(1))
+        ..moves = [MoveSlot('ember', Data.moves['ember']!.pp)]
         ..dvAtk = 8
         ..dvDef = 8
         ..dvSpd = 8
         ..dvSpecial = specialDv;
-      final foe = Creature.create('gotinha', 50, rng: Random(2))
+      final foe = Creature.create('squirtle', 50, rng: Random(2))
         ..dvDef = 8
         ..dvSpecial = 8;
       s.team.add(p);
@@ -408,13 +412,13 @@ void main() {
   test('insígnia de Ataque aumenta o dano físico do jogador', () {
     int damage(int badges) {
       final s = GameState.newGame()..badges = badges;
-      final p = Creature.create('brasito', 50, rng: Random(1))
-        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)]
+      final p = Creature.create('bulbasaur', 50, rng: Random(1))
+        ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)]
         ..dvAtk = 8
         ..dvDef = 8
         ..dvSpd = 8
         ..dvSpecial = 8;
-      final foe = Creature.create('gotinha', 50, rng: Random(2))
+      final foe = Creature.create('squirtle', 50, rng: Random(2))
         ..dvAtk = 8
         ..dvDef = 8
         ..dvSpd = 8
@@ -438,13 +442,13 @@ void main() {
   test('crítico ignora bônus de insígnia (usa stats base)', () {
     int damage(int badges) {
       final s = GameState.newGame()..badges = badges;
-      final p = Creature.create('brasito', 50, rng: Random(1))
-        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)]
+      final p = Creature.create('bulbasaur', 50, rng: Random(1))
+        ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)]
         ..dvAtk = 8
         ..dvDef = 8
         ..dvSpd = 8
         ..dvSpecial = 8;
-      final foe = Creature.create('gotinha', 50, rng: Random(2))
+      final foe = Creature.create('squirtle', 50, rng: Random(2))
         ..dvAtk = 8
         ..dvDef = 8
         ..dvSpd = 8
@@ -466,10 +470,10 @@ void main() {
   });
 
   test('tóxico aumenta 1/16 por turno (contador do Red)', () {
-    final p = Creature.create('brasito', 100)
+    final p = Creature.create('bulbasaur', 100)
       ..status = Status.toxic
-      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
-    final b = _battle([p], enemyLevel: 1, enemyId: 'folhinha', seed: 3);
+      ..moves = [MoveSlot('agility', Data.moves['agility']!.pp)];
+    final b = _battle([p], enemyLevel: 1, enemyId: 'caterpie', seed: 3);
     b.start();
     final ticks = <int>[];
     for (var i = 0; i < 3; i++) {
@@ -484,13 +488,13 @@ void main() {
   });
 
   test('paralisia total usa o limiar 63/256 do Red', () {
-    final p = Creature.create('brasito', 20)
+    final p = Creature.create('bulbasaur', 20)
       ..status = Status.paralysis
-      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+      ..moves = [MoveSlot('agility', Data.moves['agility']!.pp)];
     final s = GameState.newGame()..team.add(p);
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('folhinha', 1)],
+      enemyTeam: [Creature.create('caterpie', 1)],
       state: s,
       rng: _AlwaysCritRandom(),
     );
@@ -503,11 +507,11 @@ void main() {
   });
 
   test('acordar consome o turno na Gen 1', () {
-    final p = Creature.create('brasito', 100)
+    final p = Creature.create('bulbasaur', 100)
       ..status = Status.sleep
       ..sleepTurns = 1
-      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
-    final b = _battle([p], enemyLevel: 1, enemyId: 'folhinha', seed: 13);
+      ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)];
+    final b = _battle([p], enemyLevel: 1, enemyId: 'caterpie', seed: 13);
     b.start();
     final ev = b.fight(0);
     expect(ev.any((e) => e.kind == EvKind.useMove && e.side == Side.player),
@@ -519,13 +523,13 @@ void main() {
 
   test('IA troca de criatura quando está congelada', () {
     final s = GameState.newGame();
-    final p = Creature.create('brasito', 50)
-      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
+    final p = Creature.create('bulbasaur', 50)
+      ..moves = [MoveSlot('agility', Data.moves['agility']!.pp)];
     s.team.add(p);
-    final congelada = Creature.create('folhinha', 20)..status = Status.freeze;
+    final congelada = Creature.create('caterpie', 20)..status = Status.freeze;
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [congelada, Creature.create('gotinha', 20)],
+      enemyTeam: [congelada, Creature.create('squirtle', 20)],
       state: s,
       isTrainer: true,
       trainerName: 'Davi',
@@ -541,12 +545,12 @@ void main() {
   test('XP de treinador vale 1,5× o de selvagem', () {
     int gain(bool trainer) {
       final s = GameState.newGame();
-      final p = Creature.create('brasito', 99)
-        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+      final p = Creature.create('bulbasaur', 99)
+        ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)];
       s.team.add(p);
       final b = Battle(
         playerTeam: s.team,
-        enemyTeam: [Creature.create('folhinha', 5)],
+        enemyTeam: [Creature.create('caterpie', 5)],
         state: s,
         isTrainer: trainer,
         trainerName: trainer ? 'Davi' : '',
@@ -561,10 +565,10 @@ void main() {
   });
 
   test('congelamento não termina sozinho na Gen 1', () {
-    final p = Creature.create('brasito', 100)
+    final p = Creature.create('bulbasaur', 100)
       ..status = Status.freeze
-      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
-    final b = _battle([p], enemyLevel: 1, enemyId: 'gotinha', seed: 11);
+      ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)];
+    final b = _battle([p], enemyLevel: 1, enemyId: 'squirtle', seed: 11);
     b.start();
     for (var i = 0; i < 5; i++) {
       b.fight(0);
@@ -575,9 +579,9 @@ void main() {
   test('sono dura de 1 a 7 turnos', () {
     var found = false;
     for (var seed = 2; seed < 80; seed++) {
-      final p = Creature.create('brasito', 100)
-        ..moves = [MoveSlot('sonifero', Data.moves['sonifero']!.pp)];
-      final b = _battle([p], enemyLevel: 100, enemyId: 'folhinha', seed: seed);
+      final p = Creature.create('bulbasaur', 100)
+        ..moves = [MoveSlot('spore', Data.moves['spore']!.pp)];
+      final b = _battle([p], enemyLevel: 100, enemyId: 'caterpie', seed: seed);
       b.start();
       b.fight(0);
       if (b.enemy.status == Status.sleep) {
@@ -591,9 +595,9 @@ void main() {
 
   test('efeito secundário não afeta alvo do mesmo tipo do golpe', () {
     for (var seed = 0; seed < 100; seed++) {
-      final p = Creature.create('gotinha', 100)
-        ..moves = [MoveSlot('veneno', Data.moves['veneno']!.pp)];
-      final b = _battle([p], enemyLevel: 100, enemyId: 'folhinha', seed: seed);
+      final p = Creature.create('squirtle', 100)
+        ..moves = [MoveSlot('poison_sting', Data.moves['poison_sting']!.pp)];
+      final b = _battle([p], enemyLevel: 100, enemyId: 'ekans', seed: seed);
       b.start();
       b.fight(0);
       expect(b.enemy.status, isNot(Status.poison));
@@ -605,12 +609,12 @@ void main() {
     var playerFirst = 0;
     const runs = 100;
     for (var i = 0; i < runs; i++) {
-      final p = Creature.create('brasito', 20)
+      final p = Creature.create('bulbasaur', 20)
         ..dvSpd = 8
-        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
-      final e = Creature.create('brasito', 20)
+        ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)];
+      final e = Creature.create('bulbasaur', 20)
         ..dvSpd = 8
-        ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+        ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)];
       final s = GameState.newGame()..team.add(p);
       final b = Battle(
         playerTeam: s.team,
@@ -628,63 +632,63 @@ void main() {
   });
 
   test('resolveForget troca o golpe escolhido pelo novo', () {
-    final c = Creature.create('brasito', 9)
-      ..xp = Data.xpForLevel(10) - 1
+    final c = Creature.create('bulbasaur', 12)
+      ..xp = Data.xpForLevel(13, Growth.mediumSlow) - 1
       ..moves = [
-        MoveSlot('investida', Data.moves['investida']!.pp),
-        MoveSlot('brasa', Data.moves['brasa']!.pp),
-        MoveSlot('encolher', Data.moves['encolher']!.pp),
-        MoveSlot('grito', Data.moves['grito']!.pp),
+        MoveSlot('tackle', Data.moves['tackle']!.pp),
+        MoveSlot('ember', Data.moves['ember']!.pp),
+        MoveSlot('harden', Data.moves['harden']!.pp),
+        MoveSlot('growl', Data.moves['growl']!.pp),
       ];
     final b = _winAgainstDummy(c);
     expect(b.hasPendingLearn, isTrue);
-    expect(b.pendingLearnMove?.id, 'mordida');
+    expect(b.pendingLearnMove?.id, 'vine_whip');
     final msg = b.resolveForget(1);
-    expect(c.moves.last.id, 'mordida');
-    expect(c.moves.any((m) => m.id == 'brasa'), isFalse);
-    expect(msg, contains('esqueceu Brasa'));
-    expect(msg, contains('aprendeu Mordida'));
+    expect(c.moves.last.id, 'vine_whip');
+    expect(c.moves.any((m) => m.id == 'ember'), isFalse);
+    expect(msg, contains('esqueceu ${Data.moves['ember']!.name}'));
+    expect(msg, contains('aprendeu ${Data.moves['vine_whip']!.name}'));
     expect(b.hasPendingLearn, isFalse);
   });
 
   test('resolveForget(-1) descarta o golpe novo', () {
-    final c = Creature.create('brasito', 9)
-      ..xp = Data.xpForLevel(10) - 1
+    final c = Creature.create('bulbasaur', 12)
+      ..xp = Data.xpForLevel(13, Growth.mediumSlow) - 1
       ..moves = [
-        MoveSlot('investida', Data.moves['investida']!.pp),
-        MoveSlot('brasa', Data.moves['brasa']!.pp),
-        MoveSlot('encolher', Data.moves['encolher']!.pp),
-        MoveSlot('grito', Data.moves['grito']!.pp),
+        MoveSlot('tackle', Data.moves['tackle']!.pp),
+        MoveSlot('ember', Data.moves['ember']!.pp),
+        MoveSlot('harden', Data.moves['harden']!.pp),
+        MoveSlot('growl', Data.moves['growl']!.pp),
       ];
     final b = _winAgainstDummy(c);
     final msg = b.resolveForget(-1);
-    expect(c.moves.any((m) => m.id == 'mordida'), isFalse);
+    expect(c.moves.any((m) => m.id == 'vine_whip'), isFalse);
     expect(c.moves.length, 4);
-    expect(msg, contains('não aprendeu Mordida'));
+    expect(msg, contains('não aprendeu ${Data.moves['vine_whip']!.name}'));
     expect(b.hasPendingLearn, isFalse);
   });
 
   test('fila de dois aprendizados resolve em ordem', () {
-    final c = Creature.create('brasito', 5)
-      ..xp = Data.xpForLevel(11) - 1
+    final c = Creature.create('butterfree', 14)
+      ..xp = Data.xpForLevel(15, Growth.medium) - 1
       ..moves = [
-        MoveSlot('investida', Data.moves['investida']!.pp),
-        MoveSlot('brasa', Data.moves['brasa']!.pp),
-        MoveSlot('encolher', Data.moves['encolher']!.pp),
-        MoveSlot('grito', Data.moves['grito']!.pp),
+        MoveSlot('quick_attack', Data.moves['quick_attack']!.pp),
+        MoveSlot('ember', Data.moves['ember']!.pp),
+        MoveSlot('harden', Data.moves['harden']!.pp),
+        MoveSlot('growl', Data.moves['growl']!.pp),
       ];
-    final b = _winAgainstDummy(c);
-    expect(c.level, 11);
-    expect(b.pendingLearnMove?.id, 'rapido');
+    final b = _winAgainstDummy(c, dummyLevel: 100);
+    expect(c.level, 16);
+    expect(b.pendingLearnMove?.id, 'poisonpowder');
     b.resolveForget(-1);
-    expect(b.pendingLearnMove?.id, 'mordida');
+    expect(b.pendingLearnMove?.id, 'stun_spore');
     b.resolveForget(-1);
     expect(b.hasPendingLearn, isFalse);
   });
 
   test('nível 100 trava o XP e não sobe mais', () {
-    final p = Creature.create('brasito', 100)
-      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+    final p = Creature.create('bulbasaur', 100)
+      ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)];
     final b = _winAgainstDummy(p, dummyLevel: 1);
     expect(p.level, 100);
     expect(p.xp, Data.xpForLevel(100, p.growth));
@@ -692,18 +696,18 @@ void main() {
   });
 
   test('participante fora de campo esquece o mais fraco sem prompt', () {
-    final a = Creature.create('brasito', 5)
-      ..xp = Data.xpForLevel(6) - 1
+    final a = Creature.create('bulbasaur', 6)
+      ..xp = Data.xpForLevel(7, Growth.mediumSlow) - 1
       ..moves = [
-        MoveSlot('investida', Data.moves['investida']!.pp),
-        MoveSlot('brasa', Data.moves['brasa']!.pp),
-        MoveSlot('encolher', Data.moves['encolher']!.pp),
-        MoveSlot('grito', Data.moves['grito']!.pp),
+        MoveSlot('tackle', Data.moves['tackle']!.pp),
+        MoveSlot('ember', Data.moves['ember']!.pp),
+        MoveSlot('harden', Data.moves['harden']!.pp),
+        MoveSlot('growl', Data.moves['growl']!.pp),
       ];
-    final d = Creature.create('gotinha', 50)
-      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+    final d = Creature.create('squirtle', 50)
+      ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)];
     final s = GameState.newGame()..team.addAll([a, d]);
-    final foe = Creature.create('folhinha', 1)..hp = 1;
+    final foe = Creature.create('caterpie', 1)..hp = 1;
     final b = Battle(
       playerTeam: s.team,
       enemyTeam: [foe],
@@ -715,23 +719,23 @@ void main() {
     final ev = b.fight(0);
     expect(b.hasPendingLearn, isFalse);
     expect(ev.any((e) => e.kind == EvKind.learnPrompt), isFalse);
-    expect(a.moves.any((m) => m.id == 'rapido'), isTrue);
+    expect(a.moves.any((m) => m.id == 'leech_seed'), isTrue);
     expect(a.moves.length, 4);
     expect(ev.any((e) => e.kind == EvKind.msg && e.text.contains('esqueceu')),
         isTrue);
   });
 
   test('ordem do Red: subiu → levelUp → prompt de golpe', () {
-    final c = Creature.create('brasito', 9)
-      ..xp = Data.xpForLevel(10) - 1
+    final c = Creature.create('bulbasaur', 12)
+      ..xp = Data.xpForLevel(13, Growth.mediumSlow) - 1
       ..moves = [
-        MoveSlot('investida', Data.moves['investida']!.pp),
-        MoveSlot('brasa', Data.moves['brasa']!.pp),
-        MoveSlot('encolher', Data.moves['encolher']!.pp),
-        MoveSlot('grito', Data.moves['grito']!.pp),
+        MoveSlot('tackle', Data.moves['tackle']!.pp),
+        MoveSlot('ember', Data.moves['ember']!.pp),
+        MoveSlot('harden', Data.moves['harden']!.pp),
+        MoveSlot('growl', Data.moves['growl']!.pp),
       ];
     final s = GameState.newGame()..team.add(c);
-    final foe = Creature.create('folhinha', 1)..hp = 1;
+    final foe = Creature.create('caterpie', 1)..hp = 1;
     final b = Battle(
       playerTeam: s.team,
       enemyTeam: [foe],
@@ -776,12 +780,12 @@ void main() {
     );
     Data.moves['teste_cap'] = capMove;
     addTearDown(() => Data.moves.remove('teste_cap'));
-    final p = Creature.create('brasito', 100)
+    final p = Creature.create('bulbasaur', 100)
       ..moves = [MoveSlot('teste_cap', 10)];
     final s = GameState.newGame()..team.add(p);
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('gotinha', 100)],
+      enemyTeam: [Creature.create('squirtle', 100)],
       state: s,
       rng: _NoCritRandom(),
     );
@@ -807,12 +811,12 @@ void main() {
     );
     Data.moves['teste_weak'] = weakMove;
     addTearDown(() => Data.moves.remove('teste_weak'));
-    final p = Creature.create('brasito', 1)
+    final p = Creature.create('bulbasaur', 1)
       ..moves = [MoveSlot('teste_weak', 10)];
     final s = GameState.newGame()..team.add(p);
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('gotinha', 100)],
+      enemyTeam: [Creature.create('squirtle', 100)],
       state: s,
       rng: _NoCritRandom(),
     );
@@ -824,9 +828,9 @@ void main() {
   });
 
   test('estágio para em +6 com mensagem', () {
-    final p = Creature.create('brasito', 100)
-      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
-    final b = _battle([p], enemyLevel: 1, enemyId: 'folhinha', seed: 5);
+    final p = Creature.create('bulbasaur', 100)
+      ..moves = [MoveSlot('agility', Data.moves['agility']!.pp)];
+    final b = _battle([p], enemyLevel: 1, enemyId: 'caterpie', seed: 5);
     b.start();
     late List<BattleEvent> ev;
     for (var i = 0; i < 4; i++) {
@@ -840,10 +844,10 @@ void main() {
   });
 
   test('não dá para fugir de batalha de treinador', () {
-    final s = GameState.newGame()..team.add(Creature.create('brasito', 20));
+    final s = GameState.newGame()..team.add(Creature.create('bulbasaur', 20));
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('folhinha', 5)],
+      enemyTeam: [Creature.create('caterpie', 5)],
       state: s,
       isTrainer: true,
       trainerName: 'Davi',
@@ -858,10 +862,10 @@ void main() {
   });
 
   test('estágios resetam ao trocar de criatura', () {
-    final a = Creature.create('brasito', 50)
-      ..moves = [MoveSlot('agilidade', Data.moves['agilidade']!.pp)];
-    final d = Creature.create('gotinha', 50);
-    final b = _battle([a, d], enemyLevel: 50, enemyId: 'folhinha', seed: 7);
+    final a = Creature.create('bulbasaur', 50)
+      ..moves = [MoveSlot('agility', Data.moves['agility']!.pp)];
+    final d = Creature.create('squirtle', 50);
+    final b = _battle([a, d], enemyLevel: 50, enemyId: 'caterpie', seed: 7);
     b.start();
     b.fight(0);
     expect(b.stage(Side.player, StatKind.speed), 2);
@@ -871,11 +875,31 @@ void main() {
 
   test('golpe de dano com statStage target=self sobe o atributo de quem usou',
       () {
-    final p = Creature.create('brasito', 50)..moves = [MoveSlot('psico', 15)];
+    const boost = Move(
+      id: 'teste_self_boost',
+      name: 'Teste',
+      type: ElementType.psychic,
+      category: MoveCategory.special,
+      power: 40,
+      accuracy: 100,
+      pp: 10,
+      anim: 'psychic',
+      effects: [
+        MoveEffect('statStage',
+            {'stat': 'special', 'delta': 1, 'target': 'self', 'chance': 100})
+      ],
+      stat: StatKind.special,
+      statDelta: 1,
+      targetSelf: true,
+    );
+    Data.moves[boost.id] = boost;
+    addTearDown(() => Data.moves.remove(boost.id));
+    final p = Creature.create('bulbasaur', 50)
+      ..moves = [MoveSlot(boost.id, 10)];
     final s = GameState.newGame()..team.add(p);
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('gotinha', 50)],
+      enemyTeam: [Creature.create('squirtle', 50)],
       state: s,
       rng: _NoCritRandom(),
     );

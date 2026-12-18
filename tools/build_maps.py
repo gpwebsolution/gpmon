@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Converte os mapas iniciais do GPMON para JSON no formato Tiled.
+"""Ferramenta histórica de conversão dos mapas iniciais do GPMON.
 
-Este script é apenas uma ferramenta de conversão reprodutível. O jogo lê
-somente assets/maps/*.json em tempo de execução.
+O runtime Gen 1 lê somente ``assets/maps/gen1/`` gerados por
+``tools/build_maps_from_pokered.py``.
 """
 import json
 import os

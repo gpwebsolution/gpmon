@@ -149,9 +149,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    await Data.loadGen1();
-    await Maps.loadGen1();
-    await Scripts.loadGen1();
+    await Data.load();
+    await Maps.load();
+    await Scripts.load();
     await FxAtlas.load();
     await PixelFont.load();
     await MoveAnims.load();
@@ -335,7 +335,7 @@ void main() {
   });
 
   test('esfera do Safari captura, gasta uma esfera e encerra a batalha', () {
-    final s = GameState.newGen1Game()
+    final s = GameState.newGame()
       ..mapId = 'safari_zone_center'
       ..flags.add('event_in_safari_zone')
       ..safariBalls = 30;
@@ -352,7 +352,7 @@ void main() {
   });
 
   test('última esfera que falha encerra o jogo do Safari sem esferas', () {
-    final s = GameState.newGen1Game()
+    final s = GameState.newGame()
       ..mapId = 'safari_zone_center'
       ..flags.add('event_in_safari_zone')
       ..safariBalls = 1;
@@ -373,7 +373,7 @@ void main() {
   });
 
   test('isca reduz a captura pela metade e acalma o selvagem', () {
-    final s = GameState.newGen1Game()
+    final s = GameState.newGame()
       ..mapId = 'safari_zone_center'
       ..flags.add('event_in_safari_zone')
       ..safariBalls = 30;
@@ -389,7 +389,7 @@ void main() {
   });
 
   test('pedra dobra a captura, acalma e pode deixar o selvagem furioso', () {
-    final s = GameState.newGen1Game()
+    final s = GameState.newGame()
       ..mapId = 'safari_zone_center'
       ..flags.add('event_in_safari_zone')
       ..safariBalls = 30;
@@ -405,7 +405,7 @@ void main() {
   });
 
   test('fator de fuga chegando a zero restaura a taxa de captura', () {
-    final s = GameState.newGen1Game()
+    final s = GameState.newGame()
       ..mapId = 'safari_zone_center'
       ..flags.add('event_in_safari_zone')
       ..safariBalls = 30;
@@ -423,7 +423,7 @@ void main() {
   });
 
   test('selvagem rápido foge após a ação e selvagem lento pode fugir', () {
-    final fast = GameState.newGen1Game()
+    final fast = GameState.newGame()
       ..mapId = 'safari_zone_center'
       ..flags.add('event_in_safari_zone')
       ..safariBalls = 30;
@@ -439,7 +439,7 @@ void main() {
         evF.where((e) => e.kind == EvKind.end).single.result, BattleResult.run);
     expect(evF.map((e) => e.text).join('\n'), contains('fugiu'));
 
-    final slow = GameState.newGen1Game()
+    final slow = GameState.newGame()
       ..mapId = 'safari_zone_center'
       ..flags.add('event_in_safari_zone')
       ..safariBalls = 30;
@@ -454,7 +454,7 @@ void main() {
   });
 
   test('fugir no Safari sempre funciona', () {
-    final s = GameState.newGen1Game()
+    final s = GameState.newGame()
       ..mapId = 'safari_zone_center'
       ..flags.add('event_in_safari_zone')
       ..safariBalls = 30;
@@ -478,7 +478,7 @@ void main() {
   });
 
   test('save preserva esferas e passos do Safari', () {
-    final s = GameState.newGen1Game()
+    final s = GameState.newGame()
       ..safariBalls = 12
       ..safariSteps = 345;
     final copy = GameState.fromJson(s.toJson());

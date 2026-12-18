@@ -91,7 +91,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   final PlatformInfo platform;
   final Random _rng = Random();
 
-  GameState state = Data.isGen1 ? GameState.newGen1Game() : GameState.newGame();
+  GameState state = GameState.newGame();
   final InputRouter input = InputRouter();
   final ScreenStack screens = ScreenStack();
 
@@ -339,8 +339,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   // ------------------------------------------------------------ ciclo de jogo
-  GameState _freshState() =>
-      Data.isGen1 ? GameState.newGen1Game() : GameState.newGame();
+  GameState _freshState() => GameState.newGame();
 
   void newGame() {
     // Opções escolhidas no título (som, texto, paleta, controles) continuam.
@@ -485,7 +484,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   /// Exibe uma dica contextual uma única vez ao entrar em um mapa.
   void onMapEntered(String mapId) {
     FieldMoves.markTownVisited(state, mapId);
-    if (Data.isGen1 && mapId == 'safari_zone_gate') {
+    if (mapId == 'safari_zone_gate') {
       if (safariActive) {
         _safariLeaveEarly();
       } else if (state.flags.contains('event_safari_game_over')) {
@@ -874,8 +873,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   // ------------------------------------------------------------ Safari
-  bool get safariActive =>
-      Data.isGen1 && state.flags.contains('event_in_safari_zone');
+  bool get safariActive => state.flags.contains('event_in_safari_zone');
 
   bool get safariHudVisible =>
       safariActive &&
@@ -886,8 +884,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   void _syncSafariHud() {
     final g = game;
     if (g == null) return;
-    final show = Data.isGen1 &&
-        safariActive &&
+    final show = safariActive &&
         state.mapId.startsWith('safari_zone_') &&
         state.mapId != 'safari_zone_gate';
     if (show) {
@@ -1038,7 +1035,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   static const _girlDrinkOrder = ['fresh_water', 'soda_pop', 'lemonade'];
 
   bool isVendingMachineTextId(String? textId) =>
-      Data.isGen1 && _vendingTextIds.contains(textId);
+      _vendingTextIds.contains(textId);
 
   /// Máquina de bebidas do Terraço do Centro Comercial de Celadon
   /// (`vending_machine.asm`): vende as três bebidas do Red.
@@ -1334,8 +1331,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   }
 
   void interactNpc(NpcDef npc) {
-    if (Data.isGen1 &&
-        state.mapId == 'safari_zone_gate' &&
+    if (state.mapId == 'safari_zone_gate' &&
         npc.properties['originalSprite'] == 'SPRITE_SAFARI_ZONE_WORKER') {
       if (npc.properties['textId'] ==
           'TEXT_SAFARIZONEGATE_SAFARI_ZONE_WORKER2') {
@@ -1345,40 +1341,38 @@ class GameController extends ChangeNotifier implements ScriptHost {
       }
       return;
     }
-    if (Data.isGen1) {
-      final textId = npc.properties['textId']?.toString();
-      if (_saffronGuardTextIds.contains(textId)) {
-        _interactSaffronGuard();
-        return;
-      }
-      if (textId == 'TEXT_CELADONMARTROOF_LITTLE_GIRL') {
-        _interactCeladonMartGirl();
-        return;
-      }
-      if (_oaksAideTextIds.contains(textId)) {
-        _interactOaksAide(textId!);
-        return;
-      }
-      if (_routeGateGuardTextIds.contains(textId)) {
-        _interactRouteGateGuard(textId!);
-        return;
-      }
-      if (_route23GuardBadges.containsKey(textId)) {
-        _interactRoute23Guard(textId!);
-        return;
-      }
-      final trade = Data.tradeForTextId(textId);
-      if (trade != null) {
-        _interactTrade(trade);
-        return;
-      }
+    final textId = npc.properties['textId']?.toString();
+    if (_saffronGuardTextIds.contains(textId)) {
+      _interactSaffronGuard();
+      return;
+    }
+    if (textId == 'TEXT_CELADONMARTROOF_LITTLE_GIRL') {
+      _interactCeladonMartGirl();
+      return;
+    }
+    if (_oaksAideTextIds.contains(textId)) {
+      _interactOaksAide(textId!);
+      return;
+    }
+    if (_routeGateGuardTextIds.contains(textId)) {
+      _interactRouteGateGuard(textId!);
+      return;
+    }
+    if (_route23GuardBadges.containsKey(textId)) {
+      _interactRoute23Guard(textId!);
+      return;
+    }
+    final trade = Data.tradeForTextId(textId);
+    if (trade != null) {
+      _interactTrade(trade);
+      return;
     }
     final script = _npcScript(npc);
     if (script != null && script.isNotEmpty && Scripts.isLoaded) {
       runScript(script);
       return;
     }
-    if (Data.isGen1 && npc.properties['originalSprite'] == 'SPRITE_GHOST') {
+    if (npc.properties['originalSprite'] == 'SPRITE_GHOST') {
       _interactGhostMarowak(npc);
       return;
     }
@@ -1386,14 +1380,13 @@ class GameController extends ChangeNotifier implements ScriptHost {
       startStatic(npc);
       return;
     }
-    if (Data.isGen1 && npc.properties['originalSprite'] == 'SPRITE_SNORLAX') {
+    if (npc.properties['originalSprite'] == 'SPRITE_SNORLAX') {
       _interactSnorlax(npc);
       return;
     }
     // No Red o Oak entrega o inicial no laboratório; o NPC carrega o sprite
     // original, mas o gerador genérico de mapas o marcou como `talk`.
-    final isOak = Data.isGen1 &&
-        npc.properties['originalSprite'] == 'SPRITE_OAK' &&
+    final isOak = npc.properties['originalSprite'] == 'SPRITE_OAK' &&
         state.mapId == 'oaks_lab';
     switch (isOak ? NpcRole.prof : npc.role) {
       case NpcRole.nurse:
@@ -1656,7 +1649,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
       battleDayPhase: _battleDayPhaseKey(),
       ruleset: gen1Ruleset,
       rng: _rng,
-      isSafari: Data.isGen1 && safariActive && m.id.startsWith('safari_zone_'),
+      isSafari: safariActive && m.id.startsWith('safari_zone_'),
     );
     final legendary = Data.species[species]?.rarity == Rarity.legendary;
     final g = game;
@@ -1665,7 +1658,6 @@ class GameController extends ChangeNotifier implements ScriptHost {
       return;
     }
     encounterPending = true;
-    AudioService.instance.sfx('sfx_encounter', priority: 95);
     g.startEncounter(
       species,
       () {

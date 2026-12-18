@@ -86,22 +86,19 @@ void main() {
     );
   });
 
-  test('encontro raro/lendário usa fanfarra e flash próprios', () {
+  test('encontro raro/lendário usa flash e duração próprios', () {
     expect(encounterKindForWild('grass', rare: true), EncounterKind.rare);
     expect(encounterKindForWild('water', rare: true), EncounterKind.rare);
     final rare = EncounterTransition.of(EncounterKind.rare);
     final wild = EncounterTransition.of(EncounterKind.wild);
-    expect(rare.jingle, 'jingle_rare');
-    expect(rare.jingle, isNot(wild.jingle));
     expect(rare.seconds, greaterThan(wild.seconds));
     expect(rare.flash.first, isNot(wild.flash.first));
     expect(rare.trainerAlert, isFalse);
   });
 
-  test('todo contexto tem jingle, flash de 4 fases e duração positiva', () {
+  test('todo contexto tem flash de 4 fases e duração positiva', () {
     for (final kind in EncounterKind.values) {
       final t = EncounterTransition.of(kind);
-      expect(t.jingle, isNotEmpty, reason: '$kind sem jingle');
       expect(t.seconds, greaterThan(0), reason: '$kind sem duração');
       expect(t.flash.length, 4, reason: '$kind sem flash de 4 fases');
     }

@@ -7,7 +7,7 @@ import 'package:gpmon/game/tm_logic.dart';
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
+    await Data.load();
   });
 
   Creature mon() => Creature.create('bulbasaur', 5);

@@ -84,11 +84,11 @@ void _inside(WidgetTester tester, Size size, String tag) {
 
 Battle _wild(GameController ctrl) {
   if (ctrl.state.team.isEmpty) {
-    ctrl.state.team.add(Creature.create('brasito', 8));
+    ctrl.state.team.add(Creature.create('bulbasaur', 8));
   }
   return Battle(
     playerTeam: ctrl.state.team,
-    enemyTeam: [Creature.create('folhinha', 4)],
+    enemyTeam: [Creature.create('caterpie', 4)],
     state: ctrl.state,
     rng: Random(7),
   );
@@ -110,10 +110,10 @@ void main() {
       final ctrl = GameController();
       addTearDown(ctrl.dispose);
       addTearDown(tester.view.reset);
-      ctrl.state.team.add(Creature.create('brasito', 8));
+      ctrl.state.team.add(Creature.create('bulbasaur', 8));
       final battle = Battle(
         playerTeam: ctrl.state.team,
-        enemyTeam: [Creature.create('folhinha', 4)],
+        enemyTeam: [Creature.create('caterpie', 4)],
         state: ctrl.state,
         isTrainer: true,
         trainerName: 'Líder Maré',
@@ -136,7 +136,7 @@ void main() {
       addTearDown(ctrl.dispose);
       addTearDown(tester.view.reset);
       ctrl.state.items.clear();
-      ctrl.state.addItem('ball', 5);
+      ctrl.state.addItem('poke_ball', 5);
       final battle = _wild(ctrl);
       await _pump(tester, battle, ctrl, size);
       expect(await _main(tester), isTrue, reason: 'menu ($tag)');
@@ -156,9 +156,9 @@ void main() {
       final ctrl = GameController();
       addTearDown(ctrl.dispose);
       addTearDown(tester.view.reset);
-      final player = Creature.create('brasito', 10);
-      final enemy = Creature.create('folhinha', 4);
-      final evolved = Creature.create('folhinha', 10);
+      final player = Creature.create('bulbasaur', 10);
+      final enemy = Creature.create('caterpie', 4);
+      final evolved = Creature.create('caterpie', 10);
       ctrl.state.team
         ..clear()
         ..add(player);
@@ -185,9 +185,9 @@ void main() {
     final ctrl = GameController();
     addTearDown(ctrl.dispose);
     addTearDown(tester.view.reset);
-    final player = Creature.create('brasito', 10);
-    final enemy = Creature.create('folhinha', 4);
-    final evolved = Creature.create('folhinha', 10);
+    final player = Creature.create('bulbasaur', 10);
+    final enemy = Creature.create('caterpie', 4);
+    final evolved = Creature.create('caterpie', 10);
     ctrl.state.team
       ..clear()
       ..add(player);

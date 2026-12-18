@@ -8,7 +8,6 @@ library;
 import 'package:flutter/services.dart' show AssetBundle;
 import '../core/exp_gen1.dart' as exp;
 import 'data/gen1_loader.dart';
-import 'data/loader.dart';
 import 'data/models.dart';
 
 export 'data/models.dart';
@@ -17,12 +16,8 @@ class Data {
   Data._();
 
   static GameData? _data;
-  static bool _isGen1 = false;
 
   static bool get isLoaded => _data != null;
-
-  /// `true` quando a fonte ativa é `assets/data/gen1/` (Pokémon Red).
-  static bool get isGen1 => _isGen1;
 
   /// Idioma ativo da interface: `pt` (padrão) ou `en`.
   static String language = 'pt';
@@ -37,19 +32,10 @@ class Data {
     return d;
   }
 
-  static Future<void> load({AssetBundle? bundle, bool gen1 = false}) async {
-    _data = gen1
-        ? await Gen1DataLoader(bundle: bundle).load()
-        : await GameDataLoader(bundle: bundle).load();
-    _isGen1 = gen1;
-  }
-
   /// Carrega o runtime a partir de `assets/data/gen1/` (dados reais do Red).
-  ///
-  /// Ainda depende da migração dos mapas/scripts, que hoje referenciam os ids
-  /// da v1; por isso o padrão de [load] continua no carregador antigo.
-  static Future<void> loadGen1({AssetBundle? bundle}) =>
-      load(bundle: bundle, gen1: true);
+  static Future<void> load({AssetBundle? bundle}) async {
+    _data = await Gen1DataLoader(bundle: bundle).load();
+  }
 
   /// Usado por testes que montam um GameData em memória.
   static void setForTests(GameData data) => _data = data;

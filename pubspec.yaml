@@ -24,9 +24,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
-    - assets/images/chars/
     - assets/images/chars/gen1/
-    - assets/images/creatures/
     - assets/images/fx/
     - assets/images/items/
     - assets/images/badges/
@@ -39,9 +37,7 @@ flutter:
     - assets/audio/
     - assets/data/
     - assets/data/gen1/
-    - assets/maps/
     - assets/maps/gen1/
-    - assets/scripts/
     - assets/scripts/gen1/
   fonts:
     - family: PixelifySans

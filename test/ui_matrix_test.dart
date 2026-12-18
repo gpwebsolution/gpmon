@@ -157,7 +157,8 @@ void main() {
             size,
             scale,
             lang,
-            (c) => ShopOverlay(ctrl: c, shop: Data.shops['village']!),
+            (c) =>
+                ShopOverlay(ctrl: c, shop: Data.shops['viridian_mart_clerk']!),
           );
         }
       }

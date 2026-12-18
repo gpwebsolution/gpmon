@@ -65,8 +65,8 @@ Future<void> _precacheImages(
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
-    await Maps.loadGen1();
+    await Data.load();
+    await Maps.load();
     await FxAtlas.load();
     await PixelFont.load();
     await _loadUiFonts();

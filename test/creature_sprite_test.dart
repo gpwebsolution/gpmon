@@ -22,31 +22,20 @@ void main() {
     expect(creatureIdlePhase(FxTimings.idleStep * 2), 0);
   });
 
-  test('todos os sprites têm 32x32 e contorno padronizado', () async {
-    expect(Data.species.length, 100);
+  test('sprites Gen 1 têm 56x56 na frente e 32x32 nas costas', () async {
+    expect(Data.species.length, 151);
     for (final sp in Data.species.values) {
-      for (final asset in [sp.frontAsset, sp.backAsset]) {
+      for (final (asset, size) in [
+        (sp.frontAsset, 56),
+        (sp.backAsset, 32),
+      ]) {
         final bytes = await rootBundle.load(asset);
         final codec = await ui.instantiateImageCodec(
             bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes));
         final frame = await codec.getNextFrame();
         final image = frame.image;
-        expect(image.width, 32, reason: asset);
-        expect(image.height, 32, reason: asset);
-        final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
-        expect(data, isNotNull, reason: asset);
-        final pixels = data!.buffer.asUint8List();
-        var outlined = false;
-        for (var i = 0; i + 3 < pixels.length; i += 4) {
-          if (pixels[i] == 0x1b &&
-              pixels[i + 1] == 0x24 &&
-              pixels[i + 2] == 0x1a &&
-              pixels[i + 3] == 0xff) {
-            outlined = true;
-            break;
-          }
-        }
-        expect(outlined, isTrue, reason: 'contorno ausente em $asset');
+        expect(image.width, size, reason: asset);
+        expect(image.height, size, reason: asset);
         image.dispose();
         codec.dispose();
       }
@@ -60,7 +49,7 @@ void main() {
         home: Scaffold(
           body: Center(
             child: CreatureSprite(
-              asset: 'assets/images/creatures/brasito_front.png',
+              asset: 'assets/images/pokemon/front/001.png',
               size: 64,
             ),
           ),

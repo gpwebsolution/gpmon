@@ -43,7 +43,7 @@ Battle _battle({required Creature player, required Creature enemy}) {
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
+    await Data.load();
   });
 
   test('Solar Beam carrega, não gasta PP de novo e só bate no 2º turno', () {

@@ -51,7 +51,7 @@ Battle _battle({
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await Data.loadGen1();
+    await Data.load();
   });
 
   test('Reflect corta o dano físico e dura até a troca', () {

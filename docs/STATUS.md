@@ -1,12 +1,29 @@
 # STATUS — GPMON 2.0 (réplica do Red)
 
-Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
 `red-replica`. O checkout atual segue em `red-replica`.
-**Versão:** 2.0.0+1 · **Fase atual:** PROMPT V2 — Fase C concluída; próxima é a Fase D
-**PARADO EM:** **PROMPT V2 — Fase C (UI, itens e efeitos) concluída** (branch `red-replica`), com **1030 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo, `check_assets.py` 0 erros (28 avisos de duplicados legados intencionais), `check_audio.py` OK (11,73 MB, pico 0,900) e `verify_parity.py` OK. As Fases A e B seguem concluídas e commitadas. As Fases 1–7 da auditoria anterior seguem concluídas e commitadas. O APK release universal permanece o da Fase 7 em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`; não regerado na Fase C). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).
+**Versão:** 2.0.0+1 · **Fase atual:** PROMPT V2 — Fase D concluída
+**PARADO EM:** **PROMPT V2 — Fase D (aposentadoria do conteúdo v1) concluída** (branch `red-replica`), com **911 testes verdes**, `dart format` limpo, `flutter analyze` 0 issues, `check_assets.py` 0 erros (12 avisos de duplicados legados), `check_audio.py --pokered` OK (295 entradas / 334 OGGs, 11,16 MB, pico 0,899) e `verify_parity.py --pokered` OK. As Fases A, B, C e D seguem concluídas. As Fases 1–7 da auditoria anterior seguem concluídas e commitadas. O APK release universal permanece o da Fase 7 em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`; não regerado nas Fases C/D). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).
+
+### Fase D — aposentadoria do conteúdo v1 (2026-12-18)
+
+- Runtime exclusivamente Gen 1: `Data.load()`, `Maps.load()` e `Scripts.load()`
+  usam `assets/data/gen1/`, `assets/maps/gen1/` e `assets/scripts/gen1/`;
+  removidos o loader v1, os branches `Data.isGen1` e as bases legadas.
+- Removidos dados, mapas, scripts, criaturas, retratos e sprites v1 do
+  repositório e do `pubspec.yaml`; removidas as entradas v1 do áudio (109).
+- Manifesto de áudio atual: **295 entradas / 334 OGGs** (43 BGM, 7 jingles,
+  94 SFX, 151 gritos), 11,16 MB e pico 0,899; encontros usam `sfx_encounter`
+  (+ `sfx_alert` em treinador), evolução usa `sfx_evolve` e não há ambiências
+  de batalha.
+- Testes v1 removidos e os demais migrados para Gen 1; `move_anims.json`
+  mantém chaves legadas com fallback validado para os 165 golpes.
+  `PaletteImageCache` é limpo por teste e aquecido em `runAsync`; goldens de
+  título, time e batalha regenerados. Suíte em **911 verdes**.
+- Evidência do inventário: [`evidencia/v1_dependencias.md`](evidencia/v1_dependencias.md).
 
 ### Fase 1 — limpeza de assets e auditoria (2026-12-17)
 
@@ -67,9 +84,9 @@ Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **1030 verdes** |
-| `python3 tools/check_assets.py` | 0 erros, 28 avisos (duplicados legados) |
-| `python3 tools/check_audio.py --pokered /tmp/pokered` | OK (443 OGGs, 11,73 MB, pico 0,900) |
+| `flutter test --concurrency=1` | **911 verdes** |
+| `python3 tools/check_assets.py` | 0 erros, 12 avisos (duplicados legados) |
+| `python3 tools/check_audio.py --pokered /tmp/pokered` | OK (295 entradas / 334 OGGs, 11,16 MB, pico 0,899) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
 ## Fase 2 — o que já existe (`lib/core/`, Dart puro)
@@ -569,11 +586,10 @@ Testes correspondentes em `test/core/` (113 testes).
 
 ## Fase 2 — o que falta
 
-- **P2-T2b** tradução pt-BR, loader Gen 1 e mapas (`assets/maps/gen1/`) prontos;
-  scripts de efeito já gerados (31) com vínculos `textId` → script; o app já
-  sobe na Gen 1 (P2-T2c). Falta **aposentar a v1**: migrar os 57 arquivos de
-  teste legados e `assets/maps/`/`assets/scripts/` para os ids do Red, completar
-  os scripts (trocas/coins/chamadas customizadas) e gerar a arte de itens.
+- **P2-T2b/P2-T2c — concluída na Fase D:** tradução pt-BR, loader Gen 1 e
+  mapas (`assets/maps/gen1/`) prontos; scripts de efeito já gerados (31) com
+  vínculos `textId` → script; o app sobe na Gen 1 e o conteúdo v1 foi
+  aposentado. Os 57 testes legados foram migrados ou removidos.
 - **P2-T4b concluída:** os 20 efeitos adiados já estão no motor (Reflect, Light
   Screen, Mist, Focus Energy, Leech Seed, Haze, Disable, Substitute, Rage,
   Charge, Fly, Thrash/Petal Dance, Bide, Metronome, Mimic, Mirror Move,

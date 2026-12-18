@@ -9,7 +9,7 @@ import 'package:gpmon/ui/fx/atlas.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
-    if (!Maps.isLoaded) await Maps.loadGen1();
+    if (!Maps.isLoaded) await Maps.load();
   });
 
   group('porta', () {

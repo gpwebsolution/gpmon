@@ -15,6 +15,32 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
 
+### Fase D — aposentadoria do conteúdo v1 (concluída)
+
+- `Data.load()`, `Maps.load()` e `Scripts.load()` passam a carregar somente a
+  Gen 1; removidos o loader v1, os branches `Data.isGen1` e as bases de
+  `assets/maps/`/`assets/scripts/`. Dados, 46 mapas, 100 scripts, criaturas,
+  retratos e sprites v1 foram apagados, junto das referências no
+  `pubspec.yaml`.
+- Itens e mapas seguem os ids do Red: categoria `ball`, aliases de ícone
+  (`poke_ball`, `great_ball`, `ultra_ball`, `master_ball`, `tm01`) e mapas
+  em minúsculas (`pallet_town`, `route_1`, `reds_house_2f`,
+  `viridian_pokecenter`, `viridian_gym`).
+- Áudio v1 removido do manifesto e de `assets/audio/` (109 entradas): restam
+  **295 entradas / 334 OGGs** (43 BGM, 7 jingles, 94 SFX, 151 gritos),
+  11,16 MB, pico 0,899. Encontros tocam `sfx_encounter` (+ `sfx_alert` em
+  treinador), evolução usa `sfx_evolve` e não há ambiências de batalha.
+- Testes exclusivos da v1 foram removidos e os demais migrados para Gen 1.
+  `move_anims.json` continua com chaves legadas, com fallback no runtime;
+  `move_anims_test` cobre a resolução dos 165 golpes. Captura usa
+  `'poke_ball'` por padrão.
+- Corrigida a renderização de sprites/paletas nos goldens: `PaletteImageCache`
+  é limpo por teste e aquecido em `runAsync`, e os goldens de título, time e
+  batalha foram regenerados para os sprites Gen 1.
+- Verificação: **911 testes verdes**, `dart format` limpo, `flutter analyze`
+  0 issues, `check_assets.py` 0 erros (12 avisos de duplicados legados),
+  `check_audio.py --pokered` OK e `verify_parity.py --pokered` OK.
+
 ### Fase C — UI, itens e efeitos (concluída)
 
 - `tools/generate_assets.py` redesenha itens 16×16 (Poké/Great/Ultra/Master

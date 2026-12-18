@@ -175,12 +175,12 @@ void main() {
     final engine = ScriptEngine({
       'species': ScriptDef('species', [
         ScriptCommand('ifSpecies', {
-          'species': 'gotinha'
+          'species': 'squirtle'
         }, thenCommands: [
           ScriptCommand('text', {
             'text': ['tem']
           }),
-          ScriptCommand('takeSpecies', {'species': 'gotinha'}),
+          ScriptCommand('takeSpecies', {'species': 'squirtle'}),
         ], elseCommands: [
           ScriptCommand('text', {
             'text': ['falta']
@@ -188,10 +188,10 @@ void main() {
         ]),
       ]),
     });
-    final host = _Host(0)..species.add('gotinha');
+    final host = _Host(0)..species.add('squirtle');
     await engine.run('species', host);
     expect(host.texts, ['tem']);
-    expect(host.hasSpecies('gotinha'), isFalse);
+    expect(host.hasSpecies('squirtle'), isFalse);
   });
 
   test('ifBadge valida a faixa de insígnias', () async {
@@ -276,7 +276,7 @@ void main() {
     final engine = ScriptEngine({
       'give': ScriptDef('give', [
         ScriptCommand('giveItem', {'item': 'pocao', 'count': '2'}),
-        ScriptCommand('giveCreature', {'species': 'gotinha', 'level': 7}),
+        ScriptCommand('giveCreature', {'species': 'squirtle', 'level': 7}),
         ScriptCommand('giveMoney', {'amount': 500}),
         ScriptCommand('heal', {}),
       ]),
@@ -284,7 +284,7 @@ void main() {
     final host = _Host(0);
     await engine.run('give', host);
     expect(host.itemCount('pocao'), 2);
-    expect(host.creatures, ['gotinha:7']);
+    expect(host.creatures, ['squirtle:7']);
     expect(host.money, 500);
     expect(host.heals, 1);
   });
@@ -365,8 +365,8 @@ void main() {
 
   test('ScriptLoader lê índice, ramos e escolhas', () async {
     final bundle = _FakeBundle({
-      'assets/scripts/index.json': '["a","b"]',
-      'assets/scripts/a.json': '''
+      'assets/scripts/gen1/index.json': '["a","b"]',
+      'assets/scripts/gen1/a.json': '''
         {"id":"a","commands":[
           {"cmd":"ifFlag","flag":"x","then":[{"cmd":"text","text":"t"}],
            "else":[{"cmd":"end"}]},
@@ -375,7 +375,7 @@ void main() {
           ]}
         ]}
       ''',
-      'assets/scripts/b.json': '{"id":"b","commands":[{"cmd":"heal"}]}',
+      'assets/scripts/gen1/b.json': '{"id":"b","commands":[{"cmd":"heal"}]}',
     });
     final scripts = await ScriptLoader(bundle: bundle).loadAll();
     expect(scripts.keys, containsAll(['a', 'b']));
@@ -391,18 +391,18 @@ void main() {
           ScriptLoader(bundle: _FakeBundle(data)).loadAll(), throwsA(anything));
     }
 
-    await fails({'assets/scripts/index.json': '{"id":"x"}'});
+    await fails({'assets/scripts/gen1/index.json': '{"id":"x"}'});
     await fails({
-      'assets/scripts/index.json': '["a"]',
-      'assets/scripts/a.json': '{"commands":"nope"}',
+      'assets/scripts/gen1/index.json': '["a"]',
+      'assets/scripts/gen1/a.json': '{"commands":"nope"}',
     });
     await fails({
-      'assets/scripts/index.json': '["a"]',
-      'assets/scripts/a.json': '{"commands":[{"cmd":"explode"}]}',
+      'assets/scripts/gen1/index.json': '["a"]',
+      'assets/scripts/gen1/a.json': '{"commands":[{"cmd":"explode"}]}',
     });
     await fails({
-      'assets/scripts/index.json': '["a"]',
-      'assets/scripts/a.json': '{"commands":[{"cmd":"choice",'
+      'assets/scripts/gen1/index.json': '["a"]',
+      'assets/scripts/gen1/a.json': '{"commands":[{"cmd":"choice",'
           '"options":[42]}]}',
     });
   });

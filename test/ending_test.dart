@@ -27,7 +27,7 @@ void main() {
 
   test('finishLeague grava Hall com nível/data e é idempotente', () {
     final ctrl = GameController();
-    ctrl.state.team.add(Creature.create('brasito', 12));
+    ctrl.state.team.add(Creature.create('bulbasaur', 12));
     ctrl.state.badges = 3;
 
     ctrl.finishLeague();
@@ -39,20 +39,20 @@ void main() {
     expect(hall['date'], isNotEmpty);
     final team = hall['team'] as List;
     expect(team, hasLength(1));
-    expect(team.first['species'], 'brasito');
+    expect(team.first['species'], 'bulbasaur');
     expect(team.first['level'], 12);
 
     ctrl.finishLeague();
     expect(ctrl.state.hallOfFame, hasLength(1));
   });
 
-  test('save antigo com champion mantém Hall e libera raros', () {
+  test('save antigo com champion mantém Hall e flag', () {
     final state = GameState.newGame();
     state.flags.add('champion');
     state.badges = 3;
     state.hallOfFame.add({
       'name': 'ANTIGO',
-      'team': ['brasito'],
+      'team': ['bulbasaur'],
       'badges': 2,
       'time': '00:10',
     });
@@ -63,11 +63,7 @@ void main() {
 
     expect(loaded.flags, contains('champion'));
     expect(loaded.hallOfFame, hasLength(1));
-    expect(loaded.hallOfFame.last['team'], ['brasito']);
-    expect(
-      Data.encounters['rare_route1']!
-          .unlockedBy(loaded.flags, badges: loaded.badgeCount),
-      isTrue,
-    );
+    expect(loaded.hallOfFame.last['team'], ['bulbasaur']);
+    expect(loaded.flags, contains('champion'));
   });
 }

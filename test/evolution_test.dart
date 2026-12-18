@@ -26,11 +26,11 @@ void main() {
   });
 
   test('evolui por nível ao vencer e emite o evento de evolução', () {
-    final c = Creature.create('brasito', 11)
-      ..xp = Data.xpForLevel(12) - 1
-      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+    final c = Creature.create('bulbasaur', 15)
+      ..xp = Data.xpForLevel(16, Growth.mediumSlow) - 1
+      ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)];
     final s = GameState.newGame()..team.add(c);
-    final foe = Creature.create('folhinha', 1)..hp = 1;
+    final foe = Creature.create('caterpie', 1)..hp = 1;
     final b = Battle(
       playerTeam: s.team,
       enemyTeam: [foe],
@@ -40,39 +40,39 @@ void main() {
     b.start();
     final ev = b.fight(0);
 
-    expect(c.level, 12);
-    expect(c.speciesId, 'chamarao');
-    expect(c.name, 'Chamarão');
+    expect(c.level, 16);
+    expect(c.speciesId, 'ivysaur');
+    expect(c.name, 'IVYSAUR');
     expect(ev.any((e) => e.kind == EvKind.evolve), isTrue);
     expect(ev.any((e) => e.kind == EvKind.msg && e.text.contains('evoluiu')),
         isTrue);
   });
 
   test('não evolui abaixo do nível e evolui só uma vez', () {
-    final c = Creature.create('brasito', 10)
-      ..xp = Data.xpForLevel(11)
-      ..moves = [MoveSlot('investida', Data.moves['investida']!.pp)];
+    final c = Creature.create('bulbasaur', 14)
+      ..xp = Data.xpForLevel(15, Growth.mediumSlow)
+      ..moves = [MoveSlot('tackle', Data.moves['tackle']!.pp)];
     final s = GameState.newGame()..team.add(c);
     final b = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('folhinha', 1)..hp = 1],
+      enemyTeam: [Creature.create('caterpie', 1)..hp = 1],
       state: s,
       rng: _NoCritRandom(),
     );
     b.start();
     b.fight(0);
-    expect(c.speciesId, 'brasito');
+    expect(c.speciesId, 'bulbasaur');
 
-    c.xp = Data.xpForLevel(13);
+    c.xp = Data.xpForLevel(17, Growth.mediumSlow);
     final b2 = Battle(
       playerTeam: s.team,
-      enemyTeam: [Creature.create('folhinha', 1)..hp = 1],
+      enemyTeam: [Creature.create('caterpie', 1)..hp = 1],
       state: s,
       rng: _NoCritRandom(),
     );
     b2.start();
     final ev = b2.fight(0);
-    expect(c.speciesId, 'chamarao');
+    expect(c.speciesId, 'ivysaur');
     expect(ev.where((e) => e.kind == EvKind.evolve).length, 1);
   });
 }

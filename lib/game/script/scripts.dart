@@ -1,4 +1,4 @@
-/// Registro dos scripts de evento carregados de assets/scripts.
+/// Registro dos scripts de evento carregados de assets/scripts/gen1.
 library;
 
 import 'dart:convert';
@@ -33,27 +33,17 @@ class Scripts {
     return _bindings[textId];
   }
 
-  static Future<void> load({
-    AssetBundle? bundle,
-    String base = 'assets/scripts',
-    String? bindingsPath,
-  }) async {
-    final assetBundle = bundle ?? rootBundle;
-    final scripts = await ScriptLoader(bundle: bundle, base: base).loadAll();
-    final bindings = bindingsPath == null
-        ? const <String, String>{}
-        : await _loadBindings(assetBundle, bindingsPath, scripts);
+  static Future<void> load({AssetBundle? bundle}) async {
+    final scripts = await ScriptLoader(bundle: bundle).loadAll();
+    final bindings = await _loadBindings(
+      bundle ?? rootBundle,
+      'assets/data/gen1/script_bindings.json',
+      scripts,
+    );
     if (Data.isLoaded && Maps.isLoaded) _validate(scripts);
     _bindings = bindings;
     _engine = ScriptEngine(scripts);
   }
-
-  /// Scripts gerados dos mapas Gen 1 (`assets/scripts/gen1/`).
-  static Future<void> loadGen1({AssetBundle? bundle}) => load(
-        bundle: bundle,
-        base: 'assets/scripts/gen1',
-        bindingsPath: 'assets/data/gen1/script_bindings.json',
-      );
 
   static Future<Map<String, String>> _loadBindings(
     AssetBundle bundle,

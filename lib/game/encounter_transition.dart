@@ -170,19 +170,17 @@ const Set<String> dungeonMapIds = {
 
 bool isDungeonMap(String mapId) => dungeonMapIds.contains(mapId);
 
-/// Parâmetros de uma transição de encontro: jingle, duração, aviso de
-/// treinador e paleta de flash em quatro fases.
+/// Parâmetros de uma transição de encontro: duração, aviso de treinador e
+/// paleta de flash em quatro fases.
 class EncounterTransition {
   const EncounterTransition({
     required this.kind,
-    required this.jingle,
     required this.seconds,
     required this.trainerAlert,
     required this.flash,
   });
 
   final EncounterKind kind;
-  final String jingle;
   final double seconds;
   final bool trainerAlert;
 
@@ -194,7 +192,6 @@ class EncounterTransition {
 
   static const EncounterTransition _wild = EncounterTransition(
     kind: EncounterKind.wild,
-    jingle: 'jingle_encounter',
     seconds: 0.85,
     trainerAlert: false,
     flash: [_light, _dark, _light, _dark],
@@ -204,28 +201,24 @@ class EncounterTransition {
     EncounterKind.wild: _wild,
     EncounterKind.wildWater: EncounterTransition(
       kind: EncounterKind.wildWater,
-      jingle: 'jingle_encounter',
       seconds: 0.90,
       trainerAlert: false,
       flash: [Color(0xFFA8D8F8), _dark, Color(0xFFA8D8F8), _dark],
     ),
     EncounterKind.wildCave: EncounterTransition(
       kind: EncounterKind.wildCave,
-      jingle: 'jingle_encounter',
       seconds: 0.90,
       trainerAlert: false,
       flash: [Color(0xFFFFB060), _dark, Color(0xFFFFB060), _dark],
     ),
     EncounterKind.wildGym: EncounterTransition(
       kind: EncounterKind.wildGym,
-      jingle: 'jingle_encounter',
       seconds: 0.90,
       trainerAlert: false,
       flash: [Color(0xFFE0D0FF), _dark, Color(0xFFE0D0FF), _dark],
     ),
     EncounterKind.rare: EncounterTransition(
       kind: EncounterKind.rare,
-      jingle: 'jingle_rare',
       seconds: 1.25,
       trainerAlert: false,
       flash: [
@@ -237,35 +230,30 @@ class EncounterTransition {
     ),
     EncounterKind.trainer: EncounterTransition(
       kind: EncounterKind.trainer,
-      jingle: 'jingle_encounter',
       seconds: 0.95,
       trainerAlert: true,
       flash: [Color(0xFFFFD060), _dark, _light, _dark],
     ),
     EncounterKind.rival: EncounterTransition(
       kind: EncounterKind.rival,
-      jingle: 'jingle_encounter',
       seconds: 1.00,
       trainerAlert: true,
       flash: [Color(0xFFFF8840), _dark, _light, _dark],
     ),
     EncounterKind.leader: EncounterTransition(
       kind: EncounterKind.leader,
-      jingle: 'jingle_encounter',
       seconds: 1.05,
       trainerAlert: true,
       flash: [Color(0xFFFFE040), _dark, _light, _dark],
     ),
     EncounterKind.elite: EncounterTransition(
       kind: EncounterKind.elite,
-      jingle: 'jingle_encounter',
       seconds: 1.10,
       trainerAlert: true,
       flash: [Color(0xFFC080FF), _dark, _light, _dark],
     ),
     EncounterKind.champion: EncounterTransition(
       kind: EncounterKind.champion,
-      jingle: 'jingle_encounter',
       seconds: 1.20,
       trainerAlert: true,
       flash: [Color(0xFFFF6060), _dark, _light, _dark],

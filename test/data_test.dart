@@ -10,7 +10,6 @@ import 'package:gpmon/game/models.dart';
 import 'package:gpmon/game/options.dart';
 import 'package:gpmon/game/save_storage.dart';
 import 'package:gpmon/game/script/scripts.dart';
-import 'package:gpmon/game/world_game.dart';
 
 void main() {
   setUpAll(() async {
@@ -47,7 +46,7 @@ void main() {
 
     test('espécies, golpes e itens referenciados existem', () {
       expect(Data.species.length, greaterThanOrEqualTo(6));
-      expect(Data.moves.containsKey('investida'), isTrue);
+      expect(Data.moves.containsKey('tackle'), isTrue);
       expect(Data.struggle.id, 'struggle');
       for (final sp in Data.species.values) {
         for (final learn in sp.learnset) {
@@ -73,20 +72,20 @@ void main() {
     });
 
     test('efeitos declarativos são derivados para o motor atual', () {
-      final brasa = Data.moves['brasa']!;
+      final brasa = Data.moves['ember']!;
       expect(brasa.effects.single.kind, 'inflictStatus');
       expect(brasa.inflicts, Status.burn);
       expect(brasa.inflictChance, 10);
 
-      final furia = Data.moves['furia']!;
+      final furia = Data.moves['fury_attack']!;
       expect(furia.multiHit, isTrue);
       expect(furia.minHits, 2);
       expect(furia.maxHits, 5);
 
-      final impulso = Data.moves['impulso']!;
+      final impulso = Data.moves['take_down']!;
       expect(impulso.recoil, 25);
 
-      final agilidade = Data.moves['agilidade']!;
+      final agilidade = Data.moves['agility']!;
       expect(agilidade.stat, StatKind.speed);
       expect(agilidade.statDelta, 2);
       expect(agilidade.targetSelf, isTrue);
@@ -97,24 +96,24 @@ void main() {
             id: id,
             name: id,
             desc: '',
-            category: 'ball',
+            category: 'poke_ball',
             effect: effect,
           );
-      expect(make('ball').ballKind, 'poke');
+      expect(make('poke_ball').ballKind, 'poke');
       expect(make('ball_great').ballKind, 'great');
       expect(make('ball_ultra').ballKind, 'ultra');
-      expect(make('ball_master').ballKind, 'master');
+      expect(make('master_ball').ballKind, 'master');
       expect(make('great_ball').ballKind, 'great');
       expect(make('ultra_ball').ballKind, 'ultra');
       expect(make('master_ball').ballKind, 'master');
       expect(make('qualquer', {'ball': 'ultra'}).ballKind, 'ultra');
-      expect(Data.items['ball']!.ballKind, 'poke');
+      expect(Data.items['poke_ball']!.ballKind, 'poke');
     });
 
     test('medicina fora de batalha usa o efeito do item', () {
       final ctrl = GameController();
       addTearDown(ctrl.dispose);
-      final mon = Creature.create('brasito', 5)..hp = 5;
+      final mon = Creature.create('bulbasaur', 5)..hp = 5;
       ctrl.state.team.add(mon);
 
       final before = ctrl.state.itemCount('potion');
@@ -131,11 +130,11 @@ void main() {
       expect(ctrl.state.itemCount('antidote'), 0);
 
       mon.hp = 0;
-      ctrl.state.addItem('maxrevive', 1);
-      final revived = ctrl.useMedicineOutside(mon, 'maxrevive');
+      ctrl.state.addItem('max_revive', 1);
+      final revived = ctrl.useMedicineOutside(mon, 'max_revive');
       expect(mon.hp, mon.maxHp);
       expect(revived, contains('revivido'));
-      expect(ctrl.state.itemCount('maxrevive'), 0);
+      expect(ctrl.state.itemCount('max_revive'), 0);
 
       expect(
           ctrl.useMedicineOutside(mon, 'potion'), contains('Não terá efeito'));
@@ -161,72 +160,6 @@ void main() {
     });
   });
 
-  group('mapas', () {
-    test('todos os mapas carregam com dimensões uniformes', () {
-      expect(Maps.all.length, 45);
-      for (final map in Maps.all.values) {
-        expect(map.ground.length, map.width * map.height);
-        expect(map.collision.length, map.width * map.height);
-        expect(map.above.length, map.width * map.height);
-        expect(map.shadow.length, map.width * map.height);
-        expect(map.tileCount, greaterThan(stairsTile));
-        for (var y = 0; y < map.height; y++) {
-          for (var x = 0; x < map.width; x++) {
-            expect(map.tileAt(x, y), inInclusiveRange(0, map.tileCount - 1));
-            expect(map.aboveAt(x, y), inInclusiveRange(-1, map.tileCount - 1));
-            expect(map.shadowAt(x, y), inInclusiveRange(-1, map.tileCount - 1));
-          }
-        }
-      }
-    });
-
-    test('warps de ida e volta e destinos existem', () {
-      for (final map in Maps.all.values) {
-        for (final warp in map.warps) {
-          final target = Maps.all[warp.toMap];
-          expect(target, isNotNull, reason: '${map.id} -> ${warp.toMap}');
-          expect(target!.inBounds(warp.toX, warp.toY), isTrue,
-              reason: '${map.id} -> ${warp.toMap} (${warp.toX},${warp.toY})');
-          final back = target.warps.any((w) => w.toMap == map.id);
-          expect(back, isTrue,
-              reason: '${map.id} -> ${warp.toMap} não tem warp de volta');
-        }
-      }
-      final home = Maps.get('home');
-      final village = Maps.get('village');
-      expect(home.warpAt(3, 6)?.toMap, 'village');
-      expect(village.warpAt(4, 5)?.toMap, 'home');
-      expect(Maps.get('route1').warpAt(9, 0)?.toMap, 'route2');
-      expect(Maps.get('route2').warpAt(9, 0)?.toMap, 'town2');
-      expect(Maps.get('town2').warpAt(16, 6)?.toMap, 'gym');
-      expect(Maps.get('home_up').warpAt(6, 5)?.toMap, 'home');
-      expect(Maps.get('home').tileAt(6, 5), stairsTile);
-      expect(Maps.get('home_up').tileAt(6, 5), stairsTile);
-      expect(Maps.get('home').tileAt(3, 6), 7);
-    });
-
-    test('scripts de NPCs, placas e treinadores existem', () {
-      final engine = Scripts.engine;
-      for (final map in Maps.all.values) {
-        for (final npc in map.npcs) {
-          if (npc.script != null) {
-            expect(engine.get(npc.script!), isNotNull,
-                reason: '${map.id}/${npc.id}');
-          }
-          if (npc.trainerId != null) {
-            expect(Data.trainers.containsKey(npc.trainerId), isTrue,
-                reason: '${map.id}/${npc.id}');
-          }
-        }
-        for (final script in map.signScripts.values) {
-          expect(engine.get(script), isNotNull, reason: map.id);
-        }
-      }
-      expect(engine.get('intro_home'), isNotNull);
-      expect(engine.get('npc_prof'), isNotNull);
-    });
-  });
-
   group('estado e save v2', () {
     test('round-trip do GameState v2 preserva campos novos', () {
       final s = GameState.newGame()
@@ -236,17 +169,17 @@ void main() {
         ..coins = 250
         ..badges = 3
         ..playTimeSeconds = 3661;
-      s.team.add(Creature.create('brasito', 9));
-      s.registerSeen('gotinha');
-      s.registerOwned('folhinha');
-      s.addItem('superpotion', 2);
-      s.boxes[2].add(Creature.create('gotinha', 4));
+      s.team.add(Creature.create('bulbasaur', 9));
+      s.registerSeen('squirtle');
+      s.registerOwned('caterpie');
+      s.addItem('super_potion', 2);
+      s.boxes[2].add(Creature.create('squirtle', 4));
       s.currentBox = 2;
       s.flags.add('starter');
       s.options['classicMode'] = true;
       s.hallOfFame.add({
         'name': 'ANA',
-        'team': ['brasito']
+        'team': ['bulbasaur']
       });
 
       final r = GameState.fromJson(s.toJson());
@@ -256,12 +189,12 @@ void main() {
       expect(r.coins, 250);
       expect(r.badges, 3);
       expect(r.playTimeSeconds, 3661);
-      expect(r.team.first.speciesId, 'brasito');
-      expect(r.boxes[2].first.speciesId, 'gotinha');
+      expect(r.team.first.speciesId, 'bulbasaur');
+      expect(r.boxes[2].first.speciesId, 'squirtle');
       expect(r.currentBox, 2);
-      expect(r.dexSeen, contains('gotinha'));
-      expect(r.dexOwned, contains('folhinha'));
-      expect(r.itemCount('superpotion'), 3);
+      expect(r.dexSeen, contains('squirtle'));
+      expect(r.dexOwned, contains('caterpie'));
+      expect(r.itemCount('super_potion'), 3);
       expect(r.flags, contains('starter'));
       expect(r.options['classicMode'], isTrue);
       expect(r.hallOfFame, hasLength(1));
@@ -269,12 +202,12 @@ void main() {
 
     test('save v2 antigo com EV 252 e sem dvh carrega sem exceção', () {
       final creature = {
-        'species': 'brasito',
+        'species': 'bulbasaur',
         'level': 20,
         'xp': Data.xpForLevel(20, Growth.medium),
         'hp': 50,
         'moves': [
-          {'id': 'investida', 'pp': 35}
+          {'id': 'tackle', 'pp': 35}
         ],
         'status': 'none',
         'sleep': 0,
@@ -297,7 +230,7 @@ void main() {
         'dir': 0,
         'team': [creature],
         'boxes': const <Object>[],
-        'items': {'ball': 1},
+        'items': {'poke_ball': 1},
         'options': {'volumeBgm': 0.25},
       };
       final s = GameState.fromJson(raw);
@@ -367,7 +300,7 @@ void main() {
         'gpmon_save_v1',
         jsonEncode({
           'mapId': 'route1',
-          'team': [Creature.create('brasito', 8).toJson()],
+          'team': [Creature.create('bulbasaur', 8).toJson()],
           'items': {'potion': 2},
         }),
       );
@@ -456,13 +389,13 @@ void main() {
         () async {
       final c = GameController()..newGame();
       addTearDown(c.dispose);
-      c.state.team.add(Creature.create('brasito', 5));
+      c.state.team.add(Creature.create('bulbasaur', 5));
 
       expect(await c.autosave(), isTrue);
       expect(c.hasSave, isTrue);
       expect(c.saveSlots[0], isNotNull);
       final saved = await SaveService.load(slot: 0);
-      expect(saved?.team.first.speciesId, 'brasito');
+      expect(saved?.team.first.speciesId, 'bulbasaur');
 
       // Diálogo/script = cutscene: não grava.
       c.dialog = DialogRequest(['cena']);
