@@ -15,6 +15,27 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
 
+### Fase 6 — Som (concluída)
+
+- Novo `gb_sound.encode_ogg`: codifica em Vorbis, mede o pico real
+  decodificado e reencoda com ganho menor até ficar em ≤ 0,90; usado por
+  `render_cries`, `render_music`, `render_sfx` e `generate_audio`. Os 443 OGGs
+  foram regerados e o pico máximo caiu de 1,50 (32 arquivos clipados) para
+  **0,900**, mantendo o pacote em **11,73 MB** (limite 12 MB).
+- Novo `tools/check_audio.py`: audita manifesto/arquivos, contagens (251
+  gritos = 151 Gen 1 + 100 v1; 94 SFX; 48 BGM = 43 do Red + 5 v1; 11 jingles =
+  7 do Red + 4 v1; 46 músicas do Red), orçamento, clipping, sample rate/canais
+  e, com `--pokered`, os mapas dos 94 SFX, as 46 músicas de
+  `audio/music/*.asm` e a `CryData`/151 gritos; roda no CI.
+- `AudioService` agora respeita `entry.loop` na BGM e na retomada após jingle
+  (temas de vitória e `bgm_intro_battle` não loopam) e usa geração por voz:
+  corrige o vazamento da voz reservada 7 e a conclusão atrasada de voz
+  roubada que liberava o som novo. `AudioplayersBackend` ganhou token por voz
+  (preempção não descarta mais o SFX novo) e mantém o Future de loops pendente
+  até `stopSfx`.
+- `tools/render_sfx.py` sem a chave duplicada `sfx_move`; três testes novos de
+  áudio; suíte em **1004 verdes**.
+
 ### Fase 5 — Animações de golpe e captura (concluída)
 
 - Todos os 165 golpes com animação do Red usam o caminho fiel, inclusive os

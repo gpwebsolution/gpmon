@@ -89,6 +89,7 @@ class AudioService {
 
   final List<bool> _busy = List<bool>.filled(_voiceCount, false);
   final List<int> _priority = List<int>.filled(_voiceCount, -1);
+  final List<int> _voiceGen = List<int>.filled(_voiceCount, 0);
 
   bool get muted => _muted;
   bool get lowHpActive => _lowHpActive;
@@ -270,7 +271,7 @@ class AudioService {
       entry.asset,
       intro: entry.intro,
       volume: 0,
-      loop: true,
+      loop: entry.loop,
     ));
     if (!_jingleActive) {
       unawaited(_backend.fadeBgmTo(target, fadeMs));
@@ -314,7 +315,7 @@ class AudioService {
         resumeEntry.asset,
         intro: resumeEntry.intro,
         volume: 0,
-        loop: true,
+        loop: resumeEntry.loop,
       ));
       unawaited(_backend.fadeBgmTo(
           _effBgm * resumeEntry.volume * MixGroup.bgm.gain, 120));
@@ -366,12 +367,13 @@ class AudioService {
     if (_duckingSfx.contains(entry.id)) unawaited(_duckBgm());
     _busy[voice] = true;
     _priority[voice] = p;
+    final gen = ++_voiceGen[voice];
     final volume = (_effSfx * entry.volume * MixGroupX.of(entry.kind).gain)
         .clamp(0.0, 1.0);
     unawaited(_backend
         .playSfx(voice, entry.asset, volume: volume, loop: entry.loop)
         .whenComplete(() {
-      if (voice == _loopVoice) return;
+      if (_voiceGen[voice] != gen) return;
       _busy[voice] = false;
       _priority[voice] = -1;
     }));
@@ -396,6 +398,7 @@ class AudioService {
     }
     if (victim >= 0) {
       unawaited(_backend.stopSfx(victim));
+      _voiceGen[victim]++;
       _busy[victim] = false;
       _priority[victim] = -1;
     }
@@ -414,18 +417,21 @@ class AudioService {
     if (_muted || _sfxVolume <= 0 || _master <= 0) return;
     _busy[_ambientVoice] = true;
     _priority[_ambientVoice] = _ambientPriority;
+    final gen = ++_voiceGen[_ambientVoice];
     final volume =
         (_effSfx * entry.volume * MixGroup.ambient.gain).clamp(0.0, 1.0);
-    unawaited(_backend.playSfx(
-      _ambientVoice,
-      entry.asset,
-      volume: volume,
-      loop: true,
-    ));
+    unawaited(_backend
+        .playSfx(_ambientVoice, entry.asset, volume: volume, loop: true)
+        .whenComplete(() {
+      if (_voiceGen[_ambientVoice] != gen) return;
+      _busy[_ambientVoice] = false;
+      _priority[_ambientVoice] = -1;
+    }));
   }
 
   Future<void> stopAmbient() async {
     _ambientId = null;
+    _voiceGen[_ambientVoice]++;
     if (!_busy[_ambientVoice]) return;
     _busy[_ambientVoice] = false;
     _priority[_ambientVoice] = -1;
@@ -441,19 +447,27 @@ class AudioService {
     _lowHpActive = true;
     _busy[_loopVoice] = true;
     _priority[_loopVoice] = _lowHpPriority;
+    final gen = ++_voiceGen[_loopVoice];
     try {
-      unawaited(_backend.playSfx(
+      unawaited(_backend
+          .playSfx(
         _loopVoice,
         _entry('sfx_low_hp').asset,
         volume: _effSfx,
         loop: true,
-      ));
+      )
+          .whenComplete(() {
+        if (_voiceGen[_loopVoice] != gen) return;
+        _busy[_loopVoice] = false;
+        _priority[_loopVoice] = -1;
+      }));
     } catch (_) {}
   }
 
   Future<void> stopLowHp() async {
     if (!_initialized || !_lowHpActive) return;
     _lowHpActive = false;
+    _voiceGen[_loopVoice]++;
     _busy[_loopVoice] = false;
     _priority[_loopVoice] = -1;
     try {
@@ -469,6 +483,7 @@ class AudioService {
       if (i == _loopVoice && _lowHpActive) continue;
       if (i == _ambientVoice && _ambientId != null) continue;
       if (_busy[i] && _priority[i] < 60) {
+        _voiceGen[i]++;
         _busy[i] = false;
         _priority[i] = -1;
         try {
@@ -494,6 +509,7 @@ class AudioService {
 
   void _clearVoices() {
     for (var i = 0; i < _voiceCount; i++) {
+      _voiceGen[i]++;
       _busy[i] = false;
       _priority[i] = -1;
     }

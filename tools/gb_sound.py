@@ -11,8 +11,11 @@ Referencias:
 
 from __future__ import annotations
 
+import array
 import math
 import re
+import shutil
+import subprocess
 import wave
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -343,6 +346,67 @@ def write_wav(path: Path, samples: list[float]) -> None:
             value = max(-32768, min(32767, int(round(sample * 32767.0))))
             frames += int(value).to_bytes(2, "little", signed=True)
         handle.writeframes(frames)
+
+
+def decoded_peak(path: Path) -> float:
+    """Pico absoluto do OGG depois de decodificado (em escala flutuante)."""
+
+    result = subprocess.run(
+        [
+            "ffmpeg", "-hide_banner", "-loglevel", "error",
+            "-i", str(path), "-f", "f32le", "-acodec", "pcm_f32le", "-",
+        ],
+        capture_output=True,
+        check=True,
+    )
+    samples = array.array("f")
+    samples.frombytes(result.stdout)
+    if not samples:
+        return 0.0
+    return max(max(samples), -min(samples))
+
+
+def encode_ogg(
+    wav: Path,
+    ogg: Path,
+    *,
+    sample_rate: int | None = None,
+    quality: str | int = "0",
+    max_peak: float = 0.9,
+    attempts: int = 4,
+) -> int:
+    """Codifica WAV em OGG/Vorbis sem deixar o overshoot do codec clipar.
+
+    O Vorbis pode reconstruir ondas quadradas muito acima do pico do PCM,
+    estourando 0 dBFS mesmo com headroom na entrada. Reencodamos com ganho
+    reduzido ate o pico decodificado ficar dentro de ``max_peak``.
+    """
+
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg e obrigatorio para gerar OGG/Vorbis")
+    ogg.parent.mkdir(parents=True, exist_ok=True)
+    gain = 1.0
+    for _ in range(attempts):
+        args = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-i", str(wav),
+        ]
+        if gain < 1.0:
+            args += ["-af", f"volume={gain:.8f}"]
+        if sample_rate is not None:
+            args += ["-ar", str(sample_rate)]
+        args += [
+            "-ac", "1", "-c:a", "libvorbis", "-q:a", str(quality), str(ogg),
+        ]
+        subprocess.run(args, check=True)
+        peak = decoded_peak(ogg)
+        if peak <= max_peak:
+            return ogg.stat().st_size
+        gain *= (max_peak / peak) * 0.98
+    raise RuntimeError(
+        f"{ogg.name}: pico {peak:.3f} ainda acima de {max_peak:.2f} "
+        f"apos {attempts} tentativas"
+    )
 
 
 def render_cry(text: str, pitch: int, tempo: int) -> list[float]:

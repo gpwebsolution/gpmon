@@ -97,6 +97,30 @@ class FakeAudioBackend implements AudioBackend {
   Future<void> dispose() async => log.add('dispose');
 }
 
+class DelayedStopBackend extends FakeAudioBackend {
+  final Map<int, List<Completer<void>>> calls = {};
+
+  @override
+  Future<void> playSfx(int voice, String asset,
+      {required double volume, required bool loop}) async {
+    log.add('sfx:$voice:$asset:loop=$loop:vol=${volume.toStringAsFixed(3)}');
+    final list = calls.putIfAbsent(voice, () => []);
+    final completer = Completer<void>();
+    list.add(completer);
+    return completer.future;
+  }
+
+  @override
+  Future<void> stopSfx(int voice) async {
+    log.add('sfx:stop:$voice');
+  }
+
+  void completeCall(int voice, int index) {
+    final completer = calls[voice]![index];
+    if (!completer.isCompleted) completer.complete();
+  }
+}
+
 AudioManifest manifest() => const AudioManifest({
       'bgm_a': AudioEntry(
           id: 'bgm_a',
@@ -116,6 +140,12 @@ AudioManifest manifest() => const AudioManifest({
           intro: 'bgm_c_intro.wav',
           kind: AudioKind.bgm,
           loop: true,
+          volume: 1),
+      'bgm_once': AudioEntry(
+          id: 'bgm_once',
+          asset: 'bgm_once.wav',
+          kind: AudioKind.bgm,
+          loop: false,
           volume: 1),
       'jingle_win': AudioEntry(
           id: 'jingle_win',
@@ -417,5 +447,57 @@ void main() {
     await svc.playBgm('bgm_b');
     await Future<void>.delayed(Duration.zero);
     expect(fake.bgmFades.first, closeTo(0.55, 0.001));
+  });
+
+  test('BGM one-shot respeita loop=false também ao retomar de jingle',
+      () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    await svc.playBgm('bgm_once');
+    expect(fake.log, contains('bgm:bgm_once.wav:intro=-:loop=false'));
+    await svc.playJingle('jingle_win', thenBgm: 'bgm_once');
+    final plays = fake.log
+        .where(
+            (e) => e.contains('bgm:bgm_once.wav') && e.contains('loop=false'))
+        .length;
+    expect(plays, 2);
+  });
+
+  test('voz comum no canal reservado é liberada ao concluir', () async {
+    final fake = FakeAudioBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    for (var i = 0; i < 8; i++) {
+      await svc.sfx('sfx_low');
+      await Future<void>.delayed(Duration.zero);
+    }
+    fake.completeSfx(7);
+    await Future<void>.delayed(Duration.zero);
+    await svc.sfx('sfx_low');
+    await Future<void>.delayed(Duration.zero);
+    expect(fake.log.where((e) => e.startsWith('sfx:stop:')), isEmpty);
+    expect(fake.log.where((e) => e.startsWith('sfx:7:sfx_low.wav')).length, 2);
+  });
+
+  test('conclusão atrasada de voz roubada não libera o som novo', () async {
+    final fake = DelayedStopBackend();
+    final svc = service(fake);
+    await svc.init(loadPrefs: false);
+    for (var i = 0; i < 8; i++) {
+      await svc.sfx('sfx_low');
+      await Future<void>.delayed(Duration.zero);
+    }
+    await svc.sfx('sfx_high');
+    await Future<void>.delayed(Duration.zero);
+    final playsBefore =
+        fake.log.where((e) => e.contains('sfx_high.wav')).length;
+    expect(playsBefore, 1);
+    fake.completeCall(7, 0);
+    await Future<void>.delayed(Duration.zero);
+    await svc.sfx('sfx_low');
+    await Future<void>.delayed(Duration.zero);
+    final last = fake.log.lastWhere((e) => e.startsWith('sfx:'));
+    expect(last, startsWith('sfx:6:sfx_low.wav'));
   });
 }

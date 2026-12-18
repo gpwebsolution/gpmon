@@ -53,6 +53,7 @@ class AudioplayersBackend implements AudioBackend {
   AudioPlayer? _jingle;
   final List<AudioPlayer> _sfx = [];
   final List<Completer<void>> _sfxDone = [];
+  final List<int> _sfxToken = [];
   Completer<void>? _jingleDone;
   StreamSubscription<void>? _jingleSub;
   Timer? _fade;
@@ -94,6 +95,7 @@ class AudioplayersBackend implements AudioBackend {
       } catch (_) {}
       _sfx.add(p);
       _sfxDone.add(Completer<void>()..complete());
+      _sfxToken.add(0);
     }
   }
 
@@ -221,15 +223,24 @@ class AudioplayersBackend implements AudioBackend {
   }) async {
     if (voice < 0 || voice >= _sfx.length) return;
     final p = _sfx[voice];
-    if (!_sfxDone[voice].isCompleted) return;
+    final token = ++_sfxToken[voice];
+    final previous = _sfxDone[voice];
     final done = Completer<void>();
     _sfxDone[voice] = done;
+    if (!previous.isCompleted) previous.complete();
     try {
       await p.stop();
+      if (token != _sfxToken[voice]) return;
       await p.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.stop);
+      if (token != _sfxToken[voice]) return;
       await p.setVolume(volume.clamp(0.0, 1.0));
+      if (token != _sfxToken[voice]) return;
       await p.play(AssetSource(_path(asset)));
-      if (loop) return; // loops só terminam em stopSfx
+      if (token != _sfxToken[voice]) return;
+      if (loop) {
+        await done.future;
+        return;
+      }
       await p.onPlayerComplete.first;
     } catch (_) {
       // mantém o som silencioso em plataformas sem áudio
@@ -241,10 +252,12 @@ class AudioplayersBackend implements AudioBackend {
   @override
   Future<void> stopSfx(int voice) async {
     if (voice < 0 || voice >= _sfx.length) return;
+    _sfxToken[voice]++;
+    final done = _sfxDone[voice];
     try {
       await _sfx[voice].stop();
     } catch (_) {}
-    if (!_sfxDone[voice].isCompleted) _sfxDone[voice].complete();
+    if (!done.isCompleted) done.complete();
   }
 
   @override

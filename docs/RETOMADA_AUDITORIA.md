@@ -12,7 +12,8 @@
 - Repositório: `/home/gpweb/Documentos/github/gpmon`, branch **`red-replica`**.
 - Uma fase por vez, um commit por fase; ao fim de cada fase:
   `dart format .` → `flutter analyze` → `flutter test --concurrency=1` →
-  `python3 tools/check_assets.py` → atualizar docs → commitar.
+  `python3 tools/check_assets.py` → `python3 tools/check_audio.py --pokered
+  /tmp/pokered` → atualizar docs → commitar.
 - Nunca editar manualmente PNG/OGG/JSON gerados: alterar scripts em `tools/`
   e regenerar. Nunca apagar testes: atualizar. Logo GPMON intocável fora de
   `tools/generate_brand.py`.
@@ -31,16 +32,17 @@
 ## Estado atual (fim da sessão 2026-12-17)
 
 - **Commits da auditoria:** Fase 1 `2ab4de1`; Fase 2 `afc95ea`; Fase 3
-  `cd00243`; Fase 4 `9c0e428`; Fase 5 no commit imediatamente seguinte a este
-  handoff (ver `git log --oneline`).
-- **Qualidade:** **1001 testes verdes**, `flutter analyze` sem issues,
+  `cd00243`; Fase 4 `9c0e428`; Fase 5 `7cef372`; Fase 6 no commit
+  imediatamente seguinte a este handoff (ver `git log --oneline`).
+- **Qualidade:** **1004 testes verdes**, `flutter analyze` sem issues,
   `dart format .` limpo, `check_assets.py` **0 erros / 42 avisos** (avisos são
   arte legada/duplicados intencionais já documentados);
+  `check_audio.py --pokered /tmp/pokered` OK (443 OGGs, 11,73 MB, pico 0,900);
   `verify_parity.py --pokered /tmp/pokered` OK.
 - **APK:** `build/app/outputs/flutter-apk/app-release.apk` universal release
-  **37,7 MB** (36 MB no `ls`), regerado em 2026-12-17 20:48 após a Fase 5
+  **37,7 MB** (37.694.551 bytes), regerado em 2026-12-17 21:25 após a Fase 6
   substituindo o anterior. SHA-256
-  `ead8ca6746201630f7b7aa4f9777b9eab553515199ae06f7734f2f595ee15e2a`.
+  `6a4fa0000a0798e7a4861202208adc5f18357f0f6cbcf72654b6ba72cba04543`.
   Assinado em debug para sideload (sem `android/key.properties`).
 - **Baseline de tamanho do APK:** ainda não registrado formalmente; APK
   anterior à auditoria estava em ~36,4 MB (universal). Medir antes/depois se
@@ -141,23 +143,45 @@
 - Verificação final: **1001 testes verdes**, analyze limpo, `check_assets.py` 0
   erros, `verify_parity.py --pokered /tmp/pokered` OK; APK release regerado.
 
-## O que ainda precisa fazer (Fases 6–9)
+### Fase 6 — concluída (som fiel, sem clipping ou estouro de vozes)
+
+- Auditoria contra `/tmp/pokered`: 151 gritos Gen 1 com duração calculada da
+  `CryData` batendo com o manifesto e scripts presentes; 46 músicas cobrindo
+  exatamente `audio/music/*.asm`; 94 SFX mapeados para símbolos presentes em
+  `sfxheaders*.asm` (mais os 4 jingles SFX e os 3 jingles de música). Chave
+  duplicada `sfx_move` removida de `tools/render_sfx.py`.
+- Clipping corrigido na origem: `gb_sound.encode_ogg` codifica, mede o pico
+  decodificado em float e reencoda com ganho menor até ≤ 0,90; adotado pelos
+  quatro geradores. 443 OGGs regerados; 32 arquivos acima de 0,95 (pico 1,50)
+  eliminados, pico máximo 0,900, pacote 11.732.254 bytes (11,73 MB, teto 12).
+- Novo `tools/check_audio.py`: valida manifesto/órfãos/contagens/orçamento,
+  sample rate/canais/picos via ffmpeg/ffprobe e, com `--pokered`, mapas de SFX,
+  músicas e gritos; adicionado ao CI (instala ffmpeg se faltar).
+- Runtime: `AudioService.playBgm` e retomada de jingle usam `entry.loop`
+  (one-shot não loopa); token de geração por voz evita vazamento da voz 7 e
+  conclusão atrasada de voz roubada liberando o som novo.
+  `AudioplayersBackend` também usa token por voz (a voz roubada não descarta
+  mais o SFX novo) e o Future de loops só conclui em `stopSfx`. Três testes
+  novos em `audio_service_test.dart`; suíte em **1004 verdes**.
+- Verificação final: **1004 testes verdes**, analyze limpo, `check_assets.py` 0
+  erros, `check_audio.py --pokered` OK, `verify_parity.py --pokered` OK; APK
+  release regerado.
+
+## O que ainda precisa fazer (Fases 7–9)
 
 > A lista abaixo é o roteiro de continuação baseado no prompt de auditoria
 > desta sessão (que não foi salvo literalmente; este resumo preserva suas
 > regras e pendências). Confirmar detalhes ao retomar, se necessário.
 
-1. **Fase 6 — som:** conferir 151 gritos, músicas e 94 SFX fiéis, orçamento
-   de áudio (≤12 MB), sem clipping/estouro de vozes.
-2. **Fase 7 — sincronização/consistência:** revisar save v6/checksum,
+1. **Fase 7 — sincronização/consistência:** revisar save v6/checksum,
    assets/manifestos, mapa→música, estado de opções e eventuais divergências
    entre runtime, dados e docs.
-3. **Fase 8 — QA em aparelho/release:** checklist Android real (MIUI/Xiaomi),
+2. **Fase 8 — QA em aparelho/release:** checklist Android real (MIUI/Xiaomi),
    estresse ≥600 encontros, 3 saves, pause/resume, rotação, botão Voltar,
    notch, pouca memória, crash.log vazio; desempenho 60 fps; acessibilidade
    1.5×; decidir se o APK final será universal ou split-per-ABI; medir tamanho
    por ABI e atualizar `RELEASE_ANDROID.md`.
-4. **Fase 9 — documentação:** refazer docs em PT-BR sem duplicados,
+3. **Fase 9 — documentação:** refazer docs em PT-BR sem duplicados,
    atualizar README, STATUS, ROADMAP, DECISOES, FONTES, CHANGELOG, versão
    `2.0.0+3` sincronizada (pubspec/CHANGELOG/Gradle, teste de versão),
    registrar remoções e fechar relatório das 9 fases.
@@ -170,5 +194,6 @@ git status --short --branch
 git log --oneline -5
 dart format . && flutter analyze && flutter test --concurrency=1
 python3 tools/check_assets.py
+python3 tools/check_audio.py --pokered /tmp/pokered
 python3 tools/verify_parity.py --pokered /tmp/pokered
 ```

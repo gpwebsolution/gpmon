@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import subprocess
 import tempfile
 from pathlib import Path
 
@@ -102,7 +101,6 @@ SFX_TARGETS = {
     "sfx_ball_break": "SFX_Battle_0C",
     "sfx_ball_success": "SFX_Tink_2",
     # categorias de golpe usadas por move_anims.json
-    "sfx_move": "SFX_Arrow_Tiles_1",
     "sfx_move_contact": "SFX_Super_Effective",
     "sfx_move_fire": "SFX_Battle_19",
     "sfx_move_water": "SFX_Battle_24",
@@ -137,13 +135,11 @@ def _encode_ogg(samples: list[float], path: Path, quality: str = "4") -> None:
         wav_path = Path(tmp.name)
     try:
         gb_sound.write_wav(wav_path, samples)
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path),
-                "-c:a", "libvorbis", "-q:a", quality, "-ar", str(SAMPLE_RATE),
-                "-ac", "1", str(path),
-            ],
-            check=True,
+        gb_sound.encode_ogg(
+            wav_path,
+            path,
+            sample_rate=SAMPLE_RATE,
+            quality=quality,
         )
     finally:
         wav_path.unlink(missing_ok=True)

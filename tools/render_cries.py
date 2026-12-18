@@ -19,7 +19,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 from pathlib import Path
 
 import gb_sound
@@ -87,16 +86,12 @@ def evolution_stages(species: list[dict]) -> dict[str, int]:
 
 
 def _encode_ogg(wav: Path, ogg: Path, quality: int) -> None:
-    args = [
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-i", str(wav),
-        "-ar", str(gb_sound.SAMPLE_RATE),
-        "-ac", "1",
-        "-c:a", "libvorbis",
-        "-q:a", str(quality),
-        str(ogg),
-    ]
-    subprocess.run(args, check=True)
+    gb_sound.encode_ogg(
+        wav,
+        ogg,
+        sample_rate=gb_sound.SAMPLE_RATE,
+        quality=quality,
+    )
     wav.unlink(missing_ok=True)
 
 

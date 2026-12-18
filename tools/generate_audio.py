@@ -17,8 +17,8 @@ import os
 import random
 import shutil
 import struct
-import subprocess
 import wave
+from pathlib import Path
 
 SR = 22050
 SFX_SR = 16000
@@ -260,15 +260,13 @@ def encode_ogg():
     """Converte os WAV sintetizados em OGG/Vorbis e remove os temporários."""
     if not shutil.which('ffmpeg'):
         raise SystemExit('ffmpeg é obrigatório para gerar OGG/Vorbis')
+    from gb_sound import encode_ogg as encode_safe
     wavs = sorted(f for f in os.listdir(OUT) if f.endswith('.wav'))
     for name in wavs:
         src = os.path.join(OUT, name)
         dst = os.path.join(OUT, name[:-4] + AUDIO_EXT)
-        args = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', src]
-        if name.startswith(('bgm_', 'amb_')):
-            args += ['-ar', '16000']
-        args += ['-c:a', 'libvorbis', '-q:a', '0', dst]
-        subprocess.run(args, check=True)
+        sample_rate = 16000 if name.startswith(('bgm_', 'amb_')) else None
+        encode_safe(Path(src), Path(dst), sample_rate=sample_rate, quality='0')
         os.remove(src)
     total = sum(os.path.getsize(os.path.join(OUT, f))
                 for f in os.listdir(OUT) if f.endswith(AUDIO_EXT))

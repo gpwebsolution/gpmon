@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
-import subprocess
 import tempfile
 from pathlib import Path
 
@@ -140,17 +139,12 @@ MIN_INTRO_SECONDS = 0.8
 
 
 def _encode_ogg(wav: Path, ogg: Path, quality: int) -> int:
-    args = [
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-i", str(wav),
-        "-ar", str(gb_music.SAMPLE_RATE),
-        "-ac", "1",
-        "-c:a", "libvorbis",
-        "-q:a", str(quality),
-        str(ogg),
-    ]
-    subprocess.run(args, check=True)
-    return ogg.stat().st_size
+    return gb_sound.encode_ogg(
+        wav,
+        ogg,
+        sample_rate=gb_music.SAMPLE_RATE,
+        quality=quality,
+    )
 
 
 def _split(
