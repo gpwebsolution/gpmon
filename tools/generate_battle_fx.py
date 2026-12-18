@@ -137,82 +137,94 @@ class Packer:
 
 
 # ==========================================================================
-# ESFERAS (8 tipos: 5 elementais + Great/Ultra/Master originais)
+# POKÉ BOLAS (8 tipos clássicos/temáticos; sprites 8x8 e ícones 16x16)
 # ==========================================================================
-SPHERE_TYPES = {
-    'ember': ('#e84830', '#ffb060', '#ff7050'),
-    'leaf': ('#3ca048', '#9ae070', '#60c060'),
-    'drop': ('#3070d8', '#a8d8ff', '#60a0f0'),
-    'gale': ('#40b0a8', '#d0fff8', '#80e0d0'),
-    'volt': ('#e0b020', '#fff080', '#f0d050'),
-    # Esferas especiais (Great/Ultra/Master), mesma arte, paletas distintas.
-    'great': ('#3060c0', '#a0c0ff', '#5080e0'),
-    'ultra': ('#202020', '#f0d050', '#404040'),
-    'master': ('#8030c0', '#e0a0ff', '#b060e0'),
+BALL_STYLES = {
+    'poke': ('#e03030', '#ff8a70', '#f8f8e8', '#c8c8b8'),
+    'safari': ('#3ca048', '#9ae070', '#f8f8e8', '#b8c8a8'),
+    'great': ('#3060c0', '#8ab8ff', '#f8f8e8', '#a8b8c8'),
+    'ultra': ('#242830', '#f0c020', '#f8f8e8', '#b8c020'),
+    'master': ('#8030c0', '#e0a0ff', '#f8f8e8', '#c090d0'),
+    'ember': ('#e84830', '#ffb060', '#f8f8e8', '#c89080'),
+    'leaf': ('#3ca048', '#a8e080', '#f8f8e8', '#90b890'),
+    'drop': ('#3070d8', '#a8d8ff', '#f8f8e8', '#90a8c8'),
+    'gale': ('#40b0a8', '#d0fff8', '#f8f8e8', '#90c0b8'),
+    'volt': ('#e0b020', '#fff080', '#f8f8e8', '#c0b050'),
 }
 
 
-def sphere_small(kind, frame):
-    dark, light, mid = SPHERE_TYPES[kind]
-    im = canvas(8, 8)
-    b = Brush(im)
-    if frame == 8:  # aberta
-        b.ell(0, 3, 7, 7, OUTLINE)
-        b.ell(1, 4, 6, 6, dark)
-        b.rect(0, 2, 7, 3, OUTLINE)
-        b.rect(1, 2, 6, 2, WHITE)
-        b.px(3, 0, WHITE)
-        b.px(4, 0, WHITE)
-        b.px(3, 1, '#fff080')
-        return im
-    if frame == 9:  # balanço esquerda
-        b.ell(0, 1, 7, 7, OUTLINE)
-        b.ell(1, 2, 6, 6, dark)
-        b.rect(1, 2, 4, 2, light)
-        b.px(2, 4, WHITE)
-        return im
-    if frame == 10:  # balanço direita
-        b.ell(0, 0, 7, 6, OUTLINE)
-        b.ell(1, 1, 6, 5, dark)
-        b.rect(3, 1, 6, 1, light)
-        b.px(5, 4, WHITE)
-        return im
-    if frame == 11:  # escurecida
-        b.ell(0, 0, 7, 7, OUTLINE)
-        b.ell(1, 1, 6, 6, '#303030')
-        b.rect(1, 2, 6, 2, '#505050')
-        b.px(2, 2, '#707070')
-        return im
-    # 0..7 rotação
-    b.ell(0, 0, 7, 7, OUTLINE)
-    b.ell(1, 1, 6, 6, dark)
-    b.rect(1, 1, 6, 1, light)
-    b.rect(1, 5, 6, 6, mid)
+def _ball_pixels(size, kind, frame=0, dim=False, open_ball=False):
+    top, hi, bottom, shade = BALL_STYLES[kind]
+    if dim:
+        top, hi, bottom, shade = '#303030', '#505050', '#606060', '#404040'
+    im = canvas(size, size)
+    px = im.load()
+    c = size / 2 - 0.5
+    outer = size / 2 - 0.4
+    inner = outer - (0.95 if size <= 8 else 1.25)
+    button_out = 1.55 if size <= 8 else 2.25
+    button_in = 0.75 if size <= 8 else 1.25
+    band = 0.62 if size <= 8 else 0.78
     ang = 2 * math.pi * frame / 8
-    hx = int(round(3.5 + 2 * math.cos(ang)))
-    hy = int(round(3.5 + 2 * math.sin(ang)))
-    b.px(hx, hy, WHITE)
-    b.px(hx, hy + 1, light)
+    ca, sa = math.cos(ang), math.sin(ang)
+    for y in range(size):
+        for x in range(size):
+            dx, dy = x - c, y - c
+            d = (dx * dx + dy * dy) ** 0.5
+            if d > outer:
+                continue
+            if open_ball:
+                if 2 < y < size - 3:
+                    continue
+                if d > inner:
+                    color = OUTLINE
+                elif y <= 2:
+                    color = top if (x + y) % 3 else hi
+                else:
+                    color = bottom if (x + y) % 4 else shade
+                px[x, y] = hexc(color)
+                continue
+            if d > inner:
+                color = OUTLINE
+            elif d <= button_out:
+                color = OUTLINE if d > button_in else '#ffffff'
+            else:
+                ux = dx * ca + dy * sa
+                uy = -dx * sa + dy * ca
+                if abs(uy) <= band:
+                    color = OUTLINE
+                elif uy < 0:
+                    color = top
+                    if kind == 'ultra' and ux < -0.5 and uy < -1.0 and d < inner - 1.0:
+                        color = hi
+                    elif ux < -0.8 and uy < -0.8 and d < inner * 0.68:
+                        color = hi
+                else:
+                    color = bottom
+                    if ux > 0.8 and uy > 0.8 and d < inner * 0.72:
+                        color = shade
+            px[x, y] = hexc(color)
     return im
+
+
+def sphere_small(kind, frame):
+    if frame == 8:
+        return _ball_pixels(8, kind, open_ball=True)
+    if frame == 9:
+        return _ball_pixels(8, kind, frame=6)
+    if frame == 10:
+        return _ball_pixels(8, kind, frame=2)
+    if frame == 11:
+        return _ball_pixels(8, kind, dim=True)
+    return _ball_pixels(8, kind, frame=frame)
 
 
 def sphere_icon(kind):
-    dark, light, mid = SPHERE_TYPES[kind]
-    im = canvas(16, 16)
-    b = Brush(im)
-    b.ell(0, 0, 15, 15, OUTLINE)
-    b.ell(1, 1, 14, 14, dark)
-    b.rect(1, 1, 14, 2, light)
-    b.rect(1, 11, 14, 14, mid)
-    b.ell(3, 2, 7, 5, WHITE)
-    b.px(4, 3, light)
-    b.rect(0, 7, 15, 7, OUTLINE)
-    b.px(8, 7, WHITE)
-    return im
+    return _ball_pixels(16, kind)
 
 
 def gen_spheres():
-    for kind in SPHERE_TYPES:
+    for kind in BALL_STYLES:
         frames = [sphere_small(kind, i) for i in range(12)]
         sheet = canvas(8 * 12, 8)
         for i, fr in enumerate(frames):
@@ -377,10 +389,10 @@ def _psychic_draw(b, i, n, size):
         rr = 2 + k * 3 + i
         if rr >= size / 2:
             continue
-        alpha = 255 - i * 30
-        b.ell(cx - rr, cy - rr, cx + rr, cy + rr, '#e05090', alpha)
-        b.ell(cx - rr + 1, cy - rr + 1, cx + rr - 1, cy + rr - 1,
-              '#ff9ac0', alpha)
+        outer = ('#ff9ac0', '#f070a8', '#d04888', '#a83070')[i % 4]
+        inner = ('#e05090', '#c03878', '#982860', '#701848')[i % 4]
+        b.ell(cx - rr, cy - rr, cx + rr, cy + rr, outer)
+        b.ell(cx - rr + 1, cy - rr + 1, cx + rr - 1, cy + rr - 1, inner)
 
 
 def _poison_draw(b, i, n, size):
@@ -830,32 +842,37 @@ def box_tile(style, fill, edge, part):
 
 
 def hp_tile(fill, part, color, n=8):
+    hi = {'#38b838': '#88f068', '#e8c020': '#fff080',
+          '#e03030': '#ff8870'}.get(color, color)
+    lo = {'#38b838': '#208020', '#e8c020': '#b08810',
+          '#e03030': '#a02020'}.get(color, color)
     im = canvas(8, 8)
     b = Brush(im)
-    b.rect(0, 0, 7, 7, '#d8e0b0')
+    b.rect(0, 0, 7, 7, '#c8d0a0')
     b.rect(0, 0, 7, 0, OUTLINE)
     b.rect(0, 7, 7, 7, OUTLINE)
-    # left/mid/right desenham só o TRILHO (vazio); a cor entra apenas em
-    # 'fill'/'partial'. Antes o trilho vinha pintado com a cor cheia e a
-    # barra parecia sempre cheia (só mudava de cor).
     if part == 'left':
         b.rect(0, 0, 0, 7, OUTLINE)
     elif part == 'right':
         b.rect(7, 0, 7, 7, OUTLINE)
     elif part == 'mid':
-        pass
+        b.rect(0, 1, 7, 1, '#b0b890')
     elif part == 'fill':
         b.rect(0, 1, 7, 6, color)
+        b.rect(0, 1, 7, 1, hi)
+        b.rect(0, 6, 7, 6, lo)
     elif part == 'partial':
         w = max(1, min(7, n))
         b.rect(0, 1, w, 6, color)
+        b.rect(0, 1, w, 1, hi)
+        b.rect(0, 6, w, 6, lo)
     return im
 
 
 def exp_tile(part, n=8):
     im = canvas(8, 8)
     b = Brush(im)
-    b.rect(0, 0, 7, 7, '#d8e0b0')
+    b.rect(0, 0, 7, 7, '#c8d0a0')
     b.rect(0, 0, 7, 0, OUTLINE)
     b.rect(0, 5, 7, 5, OUTLINE)
     if part == 'left':
@@ -863,12 +880,16 @@ def exp_tile(part, n=8):
     elif part == 'right':
         b.rect(7, 0, 7, 5, OUTLINE)
     elif part == 'mid':
-        pass
+        b.rect(0, 1, 7, 1, '#b0b890')
     elif part == 'fill':
         b.rect(0, 1, 7, 4, '#3068e0')
+        b.rect(0, 1, 7, 1, '#78b8ff')
+        b.rect(0, 4, 7, 4, '#2048a8')
     else:
         w = max(1, min(7, n))
         b.rect(0, 1, w, 4, '#3068e0')
+        b.rect(0, 1, w, 1, '#78b8ff')
+        b.rect(0, 4, w, 4, '#2048a8')
     return im
 
 
@@ -876,15 +897,21 @@ def cursor_tile(shape):
     im = canvas(8, 8)
     b = Brush(im)
     if shape == 'right':
-        b.poly([(2, 1), (6, 4), (2, 7)], '#202820')
+        b.poly([(1, 0), (7, 4), (1, 7)], OUTLINE)
+        b.poly([(2, 2), (5, 4), (2, 5)], '#202820')
     elif shape == 'right_open':
-        b.poly([(2, 1), (6, 4), (2, 7)], '#202820')
-        b.poly([(3, 3), (5, 4), (3, 5)], '#f8f8d8')
+        b.poly([(1, 0), (7, 4), (1, 7)], OUTLINE)
+        b.poly([(2, 2), (5, 4), (2, 5)], '#f8f8d8')
     elif shape == 'down':
-        b.poly([(1, 2), (7, 2), (4, 6)], '#202820')
+        b.poly([(0, 4), (7, 4), (4, 7)], OUTLINE)
+        b.poly([(2, 5), (5, 5), (4, 6)], '#202820')
+    elif shape == 'down_off':
+        pass
     elif shape == 'up':
-        b.poly([(1, 6), (7, 6), (4, 2)], '#202820')
+        b.poly([(0, 3), (7, 3), (4, 0)], OUTLINE)
+        b.poly([(2, 2), (5, 2), (4, 1)], '#202820')
     return im
+
 
 
 STATUS = {
@@ -977,7 +1004,7 @@ def gen_hud():
     packer.place('hud_cursor_right_a', cursor_tile('right'))
     packer.place('hud_cursor_right_b', cursor_tile('right_open'))
     packer.place('hud_arrow_down_a', cursor_tile('down'))
-    packer.place('hud_arrow_down_b', cursor_tile('down'))
+    packer.place('hud_arrow_down_b', cursor_tile('down_off'))
     for key in STATUS:
         packer.place(f'hud_status_{key}', status_tile(key))
     packer.place('hud_symbol_male', symbol_tile('male'))
@@ -1296,8 +1323,13 @@ def counter_tile():
 
 def shadow_tile():
     im = canvas(16, 16)
-    b = Brush(im)
-    b.ell(3, 11, 13, 15, '#000000', 90)
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            dx = (x - 7.5) / 5.2
+            dy = (y - 13.0) / 2.4
+            if dx * dx + dy * dy <= 1.0 and (x + y) % 2 == 0:
+                px[x, y] = hexc('#202820')
     return im
 
 

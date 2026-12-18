@@ -35,14 +35,14 @@
   `cd00243`; Fase 4 `9c0e428`; Fase 5 `7cef372`; Fase 6 `176b9db`;
   Fase 7 no commit imediatamente seguinte a este handoff (ver
   `git log --oneline`).
-- **Qualidade:** **1008 testes verdes**, `flutter analyze` sem issues,
-  `dart format .` limpo, `check_assets.py` **0 erros / 42 avisos** (avisos são
-  arte legada/duplicados intencionais já documentados);
+- **Qualidade:** **1030 testes verdes**, `flutter analyze` sem issues,
+  `dart format .` limpo, `check_assets.py` **0 erros / 28 avisos** (somente
+  duplicados legados intencionais já documentados);
   `check_audio.py --pokered /tmp/pokered` OK (443 OGGs, 11,73 MB, pico 0,900);
   `verify_parity.py --pokered /tmp/pokered` OK.
 - **APK:** `build/app/outputs/flutter-apk/app-release.apk` universal release
   **37,7 MB** (37.696.271 bytes), regerado em 2026-12-17 21:38 após a Fase 7
-  substituindo o anterior. SHA-256
+  substituindo o anterior; não regerado na Fase C. SHA-256
   `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`.
   Assinado em debug para sideload (sem `android/key.properties`).
 - **Baseline de tamanho do APK:** ainda não registrado formalmente; APK
@@ -240,3 +240,25 @@ python3 tools/verify_parity.py --pokered /tmp/pokered
 ### Fase B — concluída
 
 - 869 tiles classificados em 31 classes semânticas, atlas com 122 cores, 25 mapas em `docs/galeria/mapas_*.png`, 3 testes novos; suíte em **1019 verdes**.
+
+### Fase C — concluída (2026-12-17)
+
+- Itens 16×16 (Poké/Great/Ultra/Master/Safari e medicina/repéis/pedras) e
+  `title_bg.png` regenerados; HUD/HP/status/partículas/`world_anim` (sombra em
+  dithering) e esferas de golpe (`sphere_poke/safari/ultra/master/drop/ember/
+  gale/leaf/volt`, 8×8 + ícones 16×16) regenerados com `fx_atlas.json`.
+- UI/título/GPDex: Pokébolas e HUD coloridos no modo COR, `TypeBadge` nos
+  tipos da ficha/time/resumo, Pikachu (dex 25) em destaque no título Gen 1;
+  modo VERDE preserva o PNG DMG.
+- `check_assets.py` sem allowlist de alpha parcial: 0 erros, 28 avisos de
+  duplicados intencionais. Dívida A7/B6 registrada em `DECISOES.md`/
+  `PENDENCIAS.md`: `PaletteService.gbFilter()` ainda usa filtro aproximado.
+- Evidências `docs/evidencia/fase_c_*_antes_depois.png` e
+  `docs/galeria/fase_c_ui.png` via `tools/render_phase_c_evidence.py`; testes
+  novos/ampliados `golden_ui_c_test`, `phase_c_assets_test`,
+  `title_featured_test`, `dex_overlay_test`, `fx_atlas_test`; goldens de UI,
+  batalha e 6 mapas atualizados.
+- Verificação final: **1030 testes verdes**, analyze/format limpos,
+  `check_assets.py` 0 erros/28 avisos, `check_audio.py --pokered` e
+  `verify_parity.py --pokered` OK. APK universal permanece o da Fase 7
+  (37,7 MB; não regerado nesta fase). Próxima fase: **D** (aposentadoria da v1).

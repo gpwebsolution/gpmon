@@ -66,9 +66,8 @@ PIXEL_ART_DIRS = {
 # Diretórios que DEVEM usar estritamente 4 tons (paleta do Game Boy).
 STRICT_4COLOR_DIRS = {"pokemon"}
 
-# Arte legada gerada por script que ainda tem alpha parcial e será refeita na
-# Fase 3. Por enquanto gera AVISO em vez de erro (dívida rastreada em PENDENCIAS).
-PENDING_REART_DIRS = {"items", "fx"}
+# Sem diretórios pendentes: itens e fx (Fase C) agora exigem alpha binário.
+PENDING_REART_DIRS: set[str] = set()
 
 # Repetição intencional (documentada em docs/STATUS.md):
 #  * ícones Gen 1 compartilham as 10 formas do Red (gfx/icons);

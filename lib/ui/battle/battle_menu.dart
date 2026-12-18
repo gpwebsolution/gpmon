@@ -364,11 +364,7 @@ extension _BattleMenu on _BattleOverlayState {
                             ),
                             maxWidth: 52,
                           ),
-                          PixelText(
-                            move.move.type.label,
-                            color: move.move.type.color,
-                            maxWidth: 52,
-                          ),
+                          TypeBadge(move.move.type, fontSize: 5),
                           PixelText(
                             Data.format(
                               'battle_pwr',

@@ -24,3 +24,13 @@ houver divergência, ela é registrada aqui antes de implementar.
 | D15 | Evolução por troca | **Item "Cabo Link"** (nome provisório pt-BR) permite Kadabra→Alakazam, Machoke→Machamp, Graveler→Golem e Haunter→Gengar no single-player. | Evoluir por nível ou manter bloqueado. |
 | D16 | Conexões de mapa | **Transição contínua** nas bordas com o deslocamento em blocos do Red (já implementada em `world_game.dart`), sem warp automático. | Warp com fade na borda. |
 | D17 | Cor do mundo (Fase B) | **Classe semântica por tile** com paleta de 4 tons em ordem de luminância; atlas único colorido no GERADOR (31 classes, 122 cores), classes determinísticas por índice e fallback por tileset/pixels. Modo GB usa o mesmo atlas com mapeamento verde em runtime; sprites/retratos seguem o PNG DMG no VERDE. | Paleta única por tileset (rejeitado: ficava tudo marrom/verde DMG). |
+| D18 | UI, itens e efeitos (Fase C) | **Itens 16×16** e Pokébolas redesenhadas (Poké/Great/Ultra/Master/Safari) em 4 tons com alpha binário; HUD/HP/menu/partículas/esferas de golpe e `world_anim` coloridos no modo COR; título destaca Pikachu (dex 25) com `PaletteImage`; GPDex/time/resumo exibem `TypeBadge`; no VERDE, PNG DMG preservado. | Manter a arte/UI anterior (rejeitado). |
+
+## Dívida técnica conhecida (A7/B6)
+
+O mapeamento do filtro global do modo VERDE para os 4 tons ainda usa a matriz
+`ColorFilter` aproximada de `PaletteService.gbFilter()` em
+`lib/ui/fx/palette.dart`, embora `PaletteService.mapToGb()` exista. Os sprites
+e retratos Gen 1 já usam o PNG DMG original no modo VERDE; a dívida afeta
+apenas elementos de UI/outros desenhos que ainda passam pelo filtro global.
+Registrada em `PENDENCIAS.md` para decisão futura.

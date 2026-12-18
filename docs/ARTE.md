@@ -66,14 +66,30 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
   runtime. 25 mapas principais foram renderizados em
   `docs/galeria/mapas_<mapa>.png` por `tools/render_map_evidence.py`; modo GB
   continua usando o mesmo atlas através do mapeamento verde em runtime.
+- **Fase C:** `tools/generate_assets.py` redesenha os itens de bolsa/mochila
+  em 16×16 (4 tons, alpha binário), incluindo Poké/Great/Ultra/Master Ball e
+  poções/repéis/pedras, e gera `assets/images/title_bg.png`;
+  `tools/generate_battle_fx.py` regenera HUD, barra de HP, ícones de status,
+  partículas, `world_anim.png` (sombra em dithering) e as esferas de golpe
+  8×8/ícones 16×16 (`sphere_poke`, `sphere_safari`, `sphere_ultra`,
+  `sphere_master` e efeitos drop/ember/gale/leaf/volt) com `fx_atlas.json`.
+  `tools/check_assets.py` removeu a allowlist legada de alpha parcial; restam
+  apenas 28 avisos de duplicados intencionais. `tools/render_phase_c_evidence.py`
+  gera as comparações antes/depois e a galeria `docs/galeria/fase_c_ui.png`.
 
 ## Outros conjuntos
 
 - **Personagens:** jogador (Red), NPCs, bicicleta, surf, pesca — 16×16,
   4 direções × 3 poses.
 - **Treinadores:** retratos de batalha 56×56.
-- **Itens:** ícones 16×16 de lista e sprites de mundo; pokébolas **só** Poké,
-  Great, Ultra e Master (as esferas inventadas são removidas).
+- **Itens:** ícones 16×16 de bolsa/mochila com alpha binário; Pokébolas
+  redesenhadas Poké, Great, Ultra, Master e Safari (as esferas de efeito de
+  golpe ficam em `assets/images/fx/sphere_*`).
+- **Efeitos de UI/batalha:** HUD colorido, barra de HP, ícones de status
+  (PAR/BRN/PSN/SLP/FRZ), partículas, Pokébolas de captura e esferas de golpe;
+  no modo COR usam as cores da paleta e no VERDE o PNG DMG original.
+- **Título/GPDex:** título Gen 1 destaca Pikachu (dex 25) com `PaletteImage`;
+  GPDex, time e resumo exibem `TypeBadge` com os tipos da espécie.
 - **Tilesets/blocksets** reais (Overworld, Cave, Forest, Gym, Interior,
   House, Mart, Pokécenter, Ship, Lab, Facility, Plateau, Lobby, Mansion,
   Cemetery, Underground), com água/flor animadas.

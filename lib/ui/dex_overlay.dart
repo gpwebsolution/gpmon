@@ -218,8 +218,13 @@ class _DexOverlayState extends State<DexOverlay> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (final t in sp.types)
-                  AutoFitText(t.label,
-                      style: Gb.text(size: 7.5), color: t.color),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 1),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: TypeBadge(t, fontSize: 5),
+                    ),
+                  ),
                 const SizedBox(height: 2),
                 AutoFitText(
                     Data.format(

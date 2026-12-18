@@ -15,6 +15,33 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
 
+### Fase C — UI, itens e efeitos (concluída)
+
+- `tools/generate_assets.py` redesenha itens 16×16 (Poké/Great/Ultra/Master
+  Ball, poções/repéis/pedras e demais itens de bolsa) em 4 tons com alpha
+  binário e gera o novo `assets/images/title_bg.png`.
+- `tools/generate_battle_fx.py` regenera HUD, barra de HP, ícones de status,
+  partículas, `world_anim.png` com sombra em dithering e esferas de golpe
+  8×8/ícones 16×16 (`sphere_poke`, `sphere_safari`, `sphere_ultra`,
+  `sphere_master`, drop/ember/gale/leaf/volt) com `assets/data/fx_atlas.json`.
+  `tools/check_assets.py` remove a allowlist legada de alpha parcial; ficam 28
+  avisos de duplicados intencionais.
+- Runtime: HUD/HP/menu de captura/Pokébolas coloridos no modo COR, `TypeBadge`
+  nos tipos da GPDex/time/resumo, título Gen 1 destaca Pikachu (dex 25) com
+  `PaletteImage`; no modo VERDE os PNGs DMG originais são preservados.
+- Testes: `test/golden_ui_c_test.dart` (goldens de HUD, título, time e resumo
+  em COR/VERDE), `test/phase_c_assets_test.dart`,
+  `test/title_featured_test.dart`, ampliações em `test/dex_overlay_test.dart` e
+  `test/fx_atlas_test.dart`; goldens de UI, batalha e 6 mapas atualizados;
+  suíte em **1030 verdes**.
+- Evidências: `docs/evidencia/fase_c_itens_antes_depois.png`,
+  `fase_c_pokebolas_antes_depois.png`, `fase_c_titulo_antes_depois.png`,
+  `fase_c_hud_antes_depois.png`, `fase_c_time_antes_depois.png` e
+  `docs/galeria/fase_c_ui.png` via `tools/render_phase_c_evidence.py`.
+- Dívida registrada (A7/B6): `PaletteService.gbFilter()` no modo VERDE ainda é
+  uma matriz `ColorFilter` aproximada; o mapeamento exato via `mapToGb()` fica
+  para decisão futura.
+
 ### Fase B — Cor semântica do mundo (concluída)
 
 - Novo `tools/tile_classes.py`: 31 classes semânticas (grama, grama alta, água,

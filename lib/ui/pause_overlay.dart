@@ -653,11 +653,17 @@ class _PauseOverlayState extends State<PauseOverlay> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  AutoFitText(
-                    creatureLine(cr),
-                    style: Gb.text(size: 7.5),
-                    color: cr.fainted ? Gb.mid : Gb.ink,
-                  ),
+                  Row(children: [
+                    Expanded(
+                      child: AutoFitText(
+                        creatureLine(cr),
+                        style: Gb.text(size: 7.5),
+                        color: cr.fainted ? Gb.mid : Gb.ink,
+                      ),
+                    ),
+                    const SizedBox(width: 2),
+                    TypeBadge(cr.type, fontSize: 5),
+                  ]),
                   HpBar(fraction: cr.hp / cr.maxHp, width: 50),
                 ]),
           ),
@@ -981,8 +987,10 @@ class _PauseOverlayState extends State<PauseOverlay> {
                 size: 60,
                 palette: cr.species.palette,
               ),
-              Text(cr.type.label,
-                  style: Gb.text(size: 7.5, color: cr.type.color)),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: TypeBadge(cr.type, fontSize: 6),
+              ),
               const SizedBox(height: 3),
               XpBar(percent: cr.xpPercent, width: 36),
               Text(
@@ -1040,8 +1048,14 @@ class _PauseOverlayState extends State<PauseOverlay> {
                   style: Gb.text(size: 7.5)),
               const SizedBox(height: 3),
               for (final m in cr.moves)
-                AutoFitText('${m.move.name} ${m.pp}/${m.maxPp}',
-                    style: Gb.text(size: 7), color: m.move.type.color),
+                Row(children: [
+                  Expanded(
+                    child: AutoFitText('${m.move.name} ${m.pp}/${m.maxPp}',
+                        style: Gb.text(size: 7)),
+                  ),
+                  const SizedBox(width: 2),
+                  TypeBadge(m.move.type, fontSize: 5),
+                ]),
             ]),
           ),
         ]),

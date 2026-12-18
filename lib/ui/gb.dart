@@ -348,4 +348,30 @@ String statusLabel(Status status) =>
     status == Status.none ? Data.string('status_ok', 'OK') : status.short;
 String moveLabel(MoveSlot s) => s.move.name;
 
+/// Etiqueta de tipo colorida com contraste automático (modo COR).
+class TypeBadge extends StatelessWidget {
+  final ElementType type;
+  final double fontSize;
+  const TypeBadge(this.type, {super.key, this.fontSize = 6});
+
+  @override
+  Widget build(BuildContext context) {
+    final bg = type.color;
+    final fg = bg.computeLuminance() > 0.42 ? Gb.ink : Colors.white;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 0.5),
+      decoration: BoxDecoration(
+        color: bg,
+        border: Border.all(color: Gb.ink, width: 1),
+      ),
+      child: Text(
+        type.label,
+        maxLines: 1,
+        softWrap: false,
+        style: Gb.text(size: fontSize, color: fg),
+      ),
+    );
+  }
+}
+
 String typeLabel(ElementType t) => t.label;

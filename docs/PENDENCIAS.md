@@ -36,6 +36,22 @@ nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
   `tools/colorize_gen1_tileset.py` audita as cores permitidas; 3 testes novos
   em `test/world_tileset_classes_test.dart`. Nenhum tile sem classe.
 
+## Fase C — UI, itens e efeitos (2026-12-17)
+
+- **Resolvido:** itens 16×16 e Pokébolas (Poké/Great/Ultra/Master/Safari)
+  redesenhados em 4 tons com alpha binário; HUD/HP/menu de batalha, ícones de
+  status, partículas, `world_anim.png` e esferas de golpe 8×8/ícones 16×16
+  regenerados; `assets/images/title_bg.png` novo. Título Gen 1 destaca Pikachu
+  (dex 25) com `PaletteImage`; GPDex/time/resumo mostram `TypeBadge`; no modo
+  VERDE os PNGs DMG originais são preservados. Evidências
+  `docs/evidencia/fase_c_*_antes_depois.png` e galeria
+  `docs/galeria/fase_c_ui.png` via `tools/render_phase_c_evidence.py`.
+  `test/golden_ui_c_test.dart`, `test/phase_c_assets_test.dart`,
+  `test/title_featured_test.dart`, `test/dex_overlay_test.dart` e
+  `test/fx_atlas_test.dart` cobrem a fase; goldens de UI/batalha/mapas
+  atualizados. `check_assets.py` agora reporta 0 erros e 28 avisos (somente
+  duplicados legados intencionais).
+
 ## Decisões em aberto
 
 Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
@@ -47,12 +63,22 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
   corte) já refinados com goldens de batalha regenerados em Linux; as telas
   auxiliares (time/resumo com status, OT/ID e especial; PC na ordem do Red;
   falas da enfermeira localizadas) também foram alinhadas, e as transições de
-  batalha seguem os 8 estilos do Red. Falta o alinhamento fino das animações de
-  golpe/captura e das demais telas auxiliares ao Red. A F51 refina as animações
-  de golpe/captura.
+  batalha seguem os 8 estilos do Red. A Fase C renovou itens/Pokébolas, HUD,
+  partículas/esferas, título com Pikachu e `TypeBadge`; falta o alinhamento fino
+  das animações de golpe/captura e das demais telas auxiliares ao Red. A F51
+  refina as animações de golpe/captura.
 
-- **D-01** — `assets/images/items/` e `assets/images/fx/` têm 14 PNGs com alpha
-  parcial. Serão refeitos na Fase 3; `tools/check_assets.py` emite aviso.
+- **A7/B6 — dívida de fidelidade do modo VERDE:** `PaletteService.gbFilter()`
+  em `lib/ui/fx/palette.dart` ainda aplica uma matriz `ColorFilter` aproximada
+  para converter elementos de UI/outros desenhos aos 4 tons verdes, embora
+  `PaletteService.mapToGb()` exista para mapeamento exato. Sprites e retratos
+  Gen 1 já usam o PNG DMG original no modo VERDE. Decidir se substitui o filtro
+  aproximado pelo mapeamento exato em fase futura.
+
+- **D-01 — resolvido na Fase C:** os 14 PNGs de `assets/images/items/` e
+  `assets/images/fx/` com alpha parcial foram refeitos em 4 tons com alpha
+  binário; a allowlist legada de alpha foi removida de
+  `tools/check_assets.py` e não há mais avisos de alpha parcial.
 - **D-02** — Fantasma→Psíquico: **confirmado 0×** em
   `data/types/type_matchups.asm` (`GHOST, PSYCHIC_TYPE, NO_EFFECT`). Não é
   mais pendência; implementado em `lib/core/type_chart.dart` e testado.
@@ -89,8 +115,8 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
   insígnias) bloqueiam a passagem, em `test/route_gates_test.dart`. Faltam
   demais eventos de história e chamadas customizadas.
   **P2-T2c:** o app já sobe na Gen 1 (`main.dart`),
-  começa em `reds_house_2f` e o Oak entrega o inicial; falta aposentar a v1
-  (testes e dados legados) e regenerar a arte de itens.
+  começa em `reds_house_2f` e o Oak entrega o inicial; a arte de itens foi
+  regenerada na Fase C; falta aposentar a v1 (testes e dados legados).
 - **D-15** — Scripts com trocas de itens/Pokémon, coins, `CheckEitherEventSet`,
   `GivePokemon` dinâmico, leitura de coordenadas ou chamadas customizadas são
   descartados de propósito (o tradutor é conservador) até serem modelados no

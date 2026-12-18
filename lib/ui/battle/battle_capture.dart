@@ -42,25 +42,13 @@ extension _BattleCapture on _BattleOverlayState {
     if (!keep) _setState(() => _gen1Frame = null);
   }
 
-  String _typedSphere(Side side) {
-    final sp = Data.species[_disp(side).species];
-    final type = sp?.type ?? ElementType.normal;
-    return switch (type) {
-      ElementType.fire => 'sphere_ember',
-      ElementType.water || ElementType.ice => 'sphere_drop',
-      ElementType.grass || ElementType.bug => 'sphere_leaf',
-      ElementType.flying => 'sphere_gale',
-      ElementType.electric => 'sphere_volt',
-      _ => 'sphere_ember',
-    };
-  }
-
   String _ballSprite(String ballId) =>
       switch (Data.items[ballId]?.ballKind ?? 'poke') {
         'great' => 'sphere_great',
-        'ultra' || 'safari' => 'sphere_ultra',
+        'ultra' => 'sphere_ultra',
+        'safari' => 'sphere_safari',
         'master' => 'sphere_master',
-        _ => _typedSphere(Side.enemy),
+        _ => 'sphere_poke',
       };
 
   Future<void> _throwBall() async {

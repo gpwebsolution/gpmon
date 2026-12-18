@@ -2999,18 +2999,42 @@ os.makedirs(ITEMS_DIR, exist_ok=True)
 os.makedirs(BADGES_DIR, exist_ok=True)
 
 
-def ball(main='#e03030', accent='#f0f0f0'):
-    # Gema/cápsula diagonal própria do GPMON (sem esfera bipartida/botão).
+def ball(main='#e03030', variant='poke'):
+    """Poké Bola 16x16 (metade superior colorida, inferior clara, faixa e botão)."""
+    hi = {
+        'poke': '#ff8a70',
+        'great': '#8ab8ff',
+        'ultra': '#f0c020',
+        'master': '#e0a0ff',
+    }.get(variant, '#ffffff')
+    bottom = '#f8f8e8'
+    shade = '#c8c8b8'
     im = canvas(16, 16)
-    b = Brush(im)
-    b.d.polygon([(8, 0), (15, 6), (11, 15), (5, 15), (1, 6)],
-                fill=rgba(OUTLINE))
-    b.d.polygon([(8, 2), (13, 6), (10, 13), (6, 13), (3, 6)],
-                fill=rgba(main))
-    b.d.polygon([(8, 2), (13, 6), (8, 8), (3, 6)], fill=rgba(accent, 220))
-    b.line(5, 12, 11, 6, rgba(accent, 180))
-    b.d.polygon([(8, 4), (9, 7), (12, 8), (9, 9), (8, 12), (7, 9),
-                 (4, 8), (7, 7)], fill=(255, 255, 255, 235))
+    px = im.load()
+    cx = cy = 7.5
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - cx, y - cy
+            d = (dx * dx + dy * dy) ** 0.5
+            if d > 7.6:
+                continue
+            if d > 6.4:
+                color = OUTLINE
+            elif d <= 2.3:
+                color = OUTLINE if d > 1.3 else '#ffffff'
+            elif abs(dy) <= 0.8:
+                color = OUTLINE
+            elif dy < 0:
+                color = main
+                if variant == 'ultra' and x in (4, 11) and y in (4, 5):
+                    color = hi
+                elif dx < -0.8 and dy < -0.8 and d < 5.0:
+                    color = hi
+            else:
+                color = bottom
+                if dx > 1.0 and dy > 1.0 and d < 5.4:
+                    color = shade
+            px[x, y] = rgba(color)
     return im
 
 
@@ -3227,12 +3251,12 @@ def potion_icon(liquid, variant='small'):
     b.rect(cap[0] + 1, cap[1], cap[2] - 1, cap[3], '#d8dde2')
     b.ell(box[0], box[1], box[2], box[3], OUTLINE)
     b.ell(box[0] + 1, box[1] + 1, box[2] - 1, box[3] - 1, liquid)
-    b.ell(box[0] + 2, box[3] - 4, box[2] - 2, box[3] - 2, rgba(liquid, 210))
+    b.ell(box[0] + 2, box[3] - 4, box[2] - 2, box[3] - 2, liquid)
     b.rect(box[0] + 2, box[1] + 2, box[0] + 2, box[3] - 3, '#ffffff')
     b.px(box[0] + 3, box[1] + 2, '#ffffff')
     label_y = box[1] + (6 if variant != 'max' else 7)
     b.rect(box[0] + 2, label_y, box[2] - 2, label_y + 2, '#f0f0e0')
-    b.rect(box[0] + 3, label_y + 1, box[2] - 3, label_y + 1, rgba(liquid, 200))
+    b.rect(box[0] + 3, label_y + 1, box[2] - 3, label_y + 1, liquid)
     if variant in ('large', 'max'):
         for x in range(box[0] + 3, box[2] - 1, 3):
             b.px(x, box[3] - 3, '#ffffff')
@@ -3253,7 +3277,7 @@ def spray_icon(color):
     b.ell(4, 7, 13, 14, OUTLINE)
     b.ell(5, 8, 12, 13, color)
     b.rect(6, 9, 7, 12, '#ffffff')
-    b.rect(9, 9, 10, 12, rgba(color, 200))
+    b.rect(9, 9, 10, 12, color)
     b.rect(7, 1, 8, 3, '#d8f0ff')
     b.px(5, 2, '#d8f0ff')
     b.px(4, 3, '#d8f0ff')
@@ -3599,7 +3623,7 @@ def revive_item(maximum=False):
 
 def item_icon(kind, color, variant=None):
     if kind == 'ball':
-        return ball(color)
+        return ball(color, variant or 'poke')
     if kind == 'potion':
         variant = variant or 'small'
         cross = variant.endswith('_cross')
@@ -3621,7 +3645,7 @@ def item_icon(kind, color, variant=None):
     if kind == 'pp':
         return pp_up_icon()
     if kind == 'stone':
-        return stone_icon(color, '#ffffff', '#00000030', variant or 'normal')
+        return stone_icon(color, '#ffffff', '#303038', variant or 'normal')
     if kind == 'berry':
         return berry_icon(variant or 'oran')
     if kind == 'tm':
@@ -3679,10 +3703,10 @@ ITEM_ICONS = {
     'rod': ('rod', '#b07040', None),
     'escape_rope': ('rope', '#d8b040', None),
     'rare_candy': ('candy', '#e060a0', None),
-    'ball': ('ball', '#e03030', None),
-    'ball_great': ('ball', '#3060d0', None),
-    'ball_ultra': ('ball', '#f0c020', None),
-    'ball_master': ('ball', '#8040b0', None),
+    'ball': ('ball', '#e03030', 'poke'),
+    'ball_great': ('ball', '#3060c0', 'great'),
+    'ball_ultra': ('ball', '#242830', 'ultra'),
+    'ball_master': ('ball', '#8030c0', 'master'),
     'fire_stone': ('stone', '#e05020', 'fire'),
     'water_stone': ('stone', '#3070e0', 'water'),
     'leaf_stone': ('stone', '#40a040', 'grass'),
@@ -3946,29 +3970,56 @@ def vs_background(theme='default'):
 
 
 def title_bg():
+    """Fundo noturno da tela-título, 160x144, com alpha binário."""
     im = canvas(160, 144)
     b = Brush(im)
-    top = rgba('#060a16')
-    bot = rgba('#0e2a52')
+    top = rgba('#030712')
+    mid = rgba('#0a2040')
+    bot = rgba('#144a78')
     for y in range(144):
         t = y / 143.0
-        c = tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)) + (255,)
-        b.d.line([(0, y), (159, y)], fill=c)
-    for i, (x, y) in enumerate([(12, 16), (30, 8), (52, 22), (74, 10), (98, 19),
-                                (120, 7), (142, 17), (24, 34), (88, 38),
-                                (150, 33), (8, 52), (66, 56), (136, 50)]):
-        b.px(x, y, '#c8f0ff' if i % 3 else '#78c8ff')
+        if t < 0.62:
+            k = t / 0.62
+            c = tuple(int(top[i] + (mid[i] - top[i]) * k) for i in range(3))
+        else:
+            k = (t - 0.62) / 0.38
+            c = tuple(int(mid[i] + (bot[i] - mid[i]) * k) for i in range(3))
+        b.d.line([(0, y), (159, y)], fill=c + (255,))
+    # estrelas e brilhos em cruz
+    stars = [(8, 10), (20, 4), (34, 15), (54, 7), (76, 4), (98, 12),
+             (122, 5), (148, 9), (154, 24), (132, 26), (110, 30),
+             (64, 28), (42, 36), (14, 33), (4, 48), (144, 44),
+             (128, 56), (58, 52), (24, 60), (86, 58), (152, 66)]
+    for i, (x, y) in enumerate(stars):
+        c = '#d8f4ff' if i % 3 else '#7cc4f0'
+        b.px(x, y, c)
         if i % 4 == 0:
-            b.px(x - 1, y, '#5090c0')
-            b.px(x + 1, y, '#5090c0')
-            b.px(x, y - 1, '#5090c0')
-            b.px(x, y + 1, '#5090c0')
-    glow = Image.new('RGBA', (160, 144), T)
-    ImageDraw.Draw(glow).ellipse([86, 8, 150, 72], fill=rgba('#1e78dc', 55))
-    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(10)))
-    b.ell(-58, 106, 86, 196, '#04101e')
-    b.ell(70, 112, 232, 204, '#051326')
-    b.ell(-10, 124, 70, 166, '#030c19')
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                b.px(x + dx, y + dy, '#3c74a8')
+    # lua/aura ditherizada atrás do logo
+    for y in range(6, 62):
+        for x in range(84, 152):
+            dx, dy = x - 118, y - 34
+            d = (dx * dx + dy * dy) ** 0.5
+            if 12 <= d <= 23 and (x + y) % 2 == 0:
+                b.px(x, y, '#123a64')
+            elif d < 12 and (x + y) % 3 == 0:
+                b.px(x, y, '#164674')
+    # montanhas distantes e colinas
+    b.ell(-30, 74, 74, 154, '#081a2e')
+    b.ell(40, 80, 150, 164, '#0a2238')
+    b.ell(102, 72, 214, 160, '#07182a')
+    b.rect(0, 112, 159, 143, '#04101c')
+    # contornos das colinas
+    b.line(0, 108, 40, 96, '#102e48')
+    b.line(40, 96, 86, 112, '#102e48')
+    b.line(86, 112, 128, 98, '#102e48')
+    b.line(128, 98, 159, 108, '#102e48')
+    # tufos de grama e pontos de luz na base
+    for x, y in [(6, 126), (12, 132), (20, 124), (30, 136), (42, 126),
+                 (132, 128), (140, 122), (146, 134), (152, 126), (156, 138)]:
+        b.px(x, y, '#0c2c3c')
+        b.px(x + 1, y - 1, '#124050')
     return im
 
 

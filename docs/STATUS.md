@@ -5,128 +5,8 @@ Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
 `red-replica`. O checkout atual segue em `red-replica`.
-**Versão:** 2.0.0+1 · **Fase atual:** PROMPT V2 — Fase B concluída; próxima é a Fase C
-**PARADO EM:** **PROMPT V2 — Fase B (cor semântica do mundo) concluída** (branch `red-replica`), com **1019 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo, `check_assets.py` 0 erros (42 avisos legados), `check_audio.py` OK (11,73 MB, pico 0,900) e `verify_parity.py` OK. A Fase A (paletas de espécies/treinadores) segue concluída e commitada. As Fases 1–7 da auditoria anterior seguem concluídas e commitadas. APK release universal regerado em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md). Contexto anterior do projeto Gen 1: **F51 concluída** e **campanha F48/F49 em andamento** — a
-**Zona do Safari** está completa (portão com cobrança de ¥500, 30 esferas e
-502 passos, menu de batalha ESFERA/ISCA/PEDRA/FUGIR, captura e fuga fiéis,
-saída antecipada SIM/NÃO e game over pelo alto-falante), as **9 trocas dentro
-do jogo** (Terry, Marcel, Sailor, Dux, Marc, Lola, Doris, Crinkles e Spot)
-estão ligadas aos NPCs com oferta SIM/NÃO, preservação de nível, apelido e
-flag única, as **3 bancas de prêmios do Cassino** já trocam moedas por
-Pokémon (nível do Red) ou TMs exigindo a COIN CASE, e os **guardas de Saffron**
-bloqueiam os quatro portões até receberem uma bebida, as **máquinas de bebidas
-do Terraço de Celadon** vendem Fresh Water/Soda Pop/Lemonade e a menina troca
-cada bebida por TM13/TM48/TM49, os **ajudantes do Prof. Carvalho** entregam HM05 (10 espécies), LOCALIZADOR (30) e PARTILHA EXP. (50), os **portões da Ciclovia** exigem bicicleta, o da **Rota 22** exige a Insígnia Rocha e a **Rota 23** cobra as 7 insígnias, além de a campanha cobrir: o
-balcão de Viridian entrega o **Pacote do Carvalho** e só abre a loja depois
-que o Oak entrega a **Pokédex**; o presidente do Fã Clube entrega o
-**Vale-Bicicleta**, a loja de Cerulean troca pelo **Bicycle**, e o **Snorlax**
-das Rotas 12/16 exige a **Poké Flute**, acorda e luta no nível 30; a Poké Bola
-da Mansão de Celadon entrega **Eevee** nível 25 e os fósseis do Monte Lua
-oferecem escolha única entre **Dome** e **Helix**; o laboratório de Cinnabar
-revive os três fósseis, o Dojô de Luta entrega Hitmonlee/Hitmonchan após vencer
-o mestre, a Silph Co dá Lapras e o vendedor do Centro do Monte Lua vende
-Magikarp por ¥500. As chaves de campanha entraram: as **20 portas do Silph
-Co.** abrem com a **Card Key** (`cardKeyDoors` nos mapas, flag
-`EVENT_SILPH_CO_<N>_UNLOCKED_DOOR*`), o **elevador do Esconderijo Rocket**
-exige a **Lift Key** e leva a B1F/B2F/B4F, o **elevador da Silph Co.** leva
-aos 11 andares, e a **porta do Ginásio de Cinnabar** exige a **Secret Key**
-(`requiresItem` nos warps). Itens de chão Gen 1 agora têm flag única e não
-repetem a coleta (suíte **1004 verdes** após a auditoria, `flutter analyze` 0 issues,
-`dart format` limpo). Silph Scope/fantasma e insígnias já estão implementados.
-**Próximo passo:** fechar a campanha F48/F49 (eventos restantes e aposentadoria
-da v1) e seguir para a F52 (QA final e release).
-APK release em
-`build/app/outputs/flutter-apk/app-release.apk` (37,7 MB, universal, assinado
-em debug para sideload). Auditoria das Fases 1–7 commitada.
-Contexto acumulado: a **F47 (interface de batalha e GPDex fiéis)** em andamento,
-agora com **HUD do Red** (nível `:L`, `HP:`, HP/EXP do jogador), menu
-`LUTAR/PKMN/MOCHILA/FUGIR`, textos de batalha centralizados em
-`strings_pt.json`/`strings_en.json`, **GPDex** em ordem nacional com ícones
-16×16 e ficha sem corte, **tela de VS por classe**, **telas auxiliares
-alinhadas ao Red** (time com status `OK/PSN/…`, resumo com status/OT/ID e
-atributo especial, PC na ordem `RETIRAR/DEPOSITAR/SOLTAR/TROCAR CAIXA` e falas
-da enfermeira localizadas) e **transições de batalha fiéis ao Red** (8 estilos
-escolhidos pelos bits treinador/inimigo mais forte/masmorra, com espiral para
-fora quando o inimigo é mais forte). Na **F51**, os golpes de status ganharam
-subfamílias visuais por efeito (cura, sono, veneno, paralisia, confusão e
-atributos ↑/↓), além da categoria por tipo, e todo golpe passou a tocar o SFX
-certo desde o primeiro frame (também no modo sem animações). Agora as **165
-animações de golpe são fiéis ao Red**: `battle_anims.json` (subanimações, frame
-blocks, base coords e tilesets) e os tilesets `move_anim_0/1` são gerados do
-pokered, o compilador reproduz transformações/modos/atrasos de
-`DrawFrameBlock` e o `Gen1AnimPainter` desenha os OAMs com o offset de hardware
-do GB, mantendo o fallback por tipo. Os **efeitos especiais de mon** agora são
-fiéis: deslize para fora/meio/baixo/cima, investida horizontal (`TACKLE`,
-`BODY_SLAM`), squish (`TELEPORT`/`SKY_ATTACK`), minimizar, quicar (`SPLASH`),
-transformar, substituir, piscar/ocultar/mostrar e tremor do HUD inimigo, com
-alvo correto (`hWhoseTurn` para o atacante e `CallWithTurnFlipped` para o
-defensor) e animação contínua ao longo do quadro; as **partículas de tela**
-(gotas de Surf/Mist/Toxic, pétalas, folhas, bolas espirais e pilares
-ascendentes) saem do tileset do Red via `Gen1ParticlePainter`; a **captura**
-usa as animações auxiliares do Red (`TOSS`/`SHAKE`/`POOF`/`HIDEPIC`/`SHOWPIC`);
-e `SE_WAVY_SCREEN` distorce a arena por scanline com `WavyScreenLineOffsets`
-do Red (255 quadros, tabela descendo uma linha por quadro) em
-`Gen1WavyScreenPainter`. Goldens de batalha e do time regenerados em Linux e
-`test/ui_matrix_test.dart` verde; suíte em **904 verdes**. Próximo: revisão da
-campanha F48/F49. Na campanha, o **Pacote do Carvalho** e a **Pokédex** já
-fecham o primeiro evento obrigatório: o atendente do Viridian Mart entrega o
-pacote uma vez e só vende após a entrega ao Oak, que registra a Pokédex e a
-flag `event_got_pokedex`. Completando o ciclo, o presidente do Fã Clube dá o
-Vale-Bicicleta, a Loja de Bicicletas troca pelo Bicycle e o Snorlax das Rotas
-12/16 toca a Poké Flauta, acorda e inicia batalha estática no nível 30. A
-Poké Bola do terraço da Mansão de Celadon dá Eevee nível 25, e os fósseis do
-Monte Lua permitem escolher uma única vez entre Fóssil Cupular e Espiral
-(ambos somem do mapa depois). O cientista de Cinnabar revive Helix, Dome e
-Old Amber no nível 30 após a entrega, e os Poké Balls do Dojô dão Hitmonlee ou
-Hitmonchan (nível 30) após derrotar o mestre; a Silph Co dá Lapras nível 25 e o
-vendedor do Centro do Monte Lua cobra ¥500 por Magikarp nível 5. Itens de chão
-Gen 1 recebem flag `floor_item:<mapa>:<x>:<y>`, impedindo coleta repetida;
-suíte em **915 verdes**.
-Antes: a F45 ficou concluída (insígnias nos golpes de campo + Fly para cidades
-visitadas), com testes de TM, loja, medicina, golpes de campo e widget VOAR.
-Antes: os **151 ícones 16×16 nativos de party/PC** (F41 concluída): as 10
-formas compartilhadas do Red (`mon`, `ball`, `helix`, `fairy`, `bird`, `water`,
-`bug`, `grass`, `snake`, `quadruped`) extraídas de
-`data/icon_pointers.asm`/`menu_icons.asm`, gravadas em
-`assets/images/pokemon/icons/` e ligadas em `Species.iconAsset`, lista do time,
-PC, troca em batalha e Hall da Fama. Antes: os **94 SFX fiéis do Gen 1** (61
-da F50-T3 + 33 de mundo, itens, PC, batalha e slots), mais os jingles de evento
-`jingle_badge`, `jingle_key`, `jingle_capture` e `jingle_levelup` sintetizados
-dos SFX originais do Red em 16 kHz, com hooks de runtime para colisão,
-barrancos, Força, Corte, itens, PC e fuga (F50-T6 concluída). Antes: o
-**catálogo completo das 46 músicas fiéis do Gen 1** e as integrações de bike,
-Hall da Fama, créditos e cura (F50-T5). Antes: as 32 trilhas e o bgm exato dos
-**222 mapas** (F50-T4), os 61 SFX (F50-T3), as 11 trilhas representativas
-(F50-T2) e os 151 gritos fiéis (F50-T1). Antes: retratos nativos dos
-treinadores importados de `gfx/trainers/` (47 classes, 56×56) e ligados à tela
-de VS pela ordem de `pic_pointers_money.asm` (P-04 concluída). Antes: sprites
-nativos do Red nas 151 espécies (`Species.dex`) e evolução por troca via **Cabo
-Link** (D15). As decisões de assets/áudio/troca/conexões estão registradas
-(D13–D16). Antes: P2-T1 a P2-T7 concluídas e dados Gen 1 extraídos, incluindo os
-334 treinadores de mapa ligados a classe/party/evento. Bolas e medicina fora de
-batalha agora são data-driven. O motor jogável já delega dano, estágios,
-Velocidade e precisão a `lib/core`. Iniciado o pipeline de sprites da Fase 3. A
-tradução pt-BR foi gerada (`text_pt.json`, `items_pt.json`) e o
-`Gen1DataLoader` monta um `GameData` completo de `assets/data/gen1/`. Os 222
-mapas do Red também já são gerados em `assets/maps/gen1/` com atlas próprio
-(`gen1.png`, 869 tiles) e o `Maps.loadGen1()` os carrega. Os 20 efeitos adiados
-já estão ligados ao motor de batalha (`deferredEffects` → `Battle`).
-**Novo:** o app (`main.dart`) passou a **subir na fonte Gen 1** (dados, mapas e
-scripts), começa no quarto do Red (`reds_house_2f`) e o Oak do laboratório
-entrega o inicial; itens sem ícone caem num fallback em vez de derrubar o boot.
-O save v6 descarta os v5 antigos (conteúdo v1) para não carregar mapas que não
-existem mais. O mundo agora **atravessa as conexões de borda** dos mapas com o
-deslocamento em blocos do Red, entrando no tile oposto do mapa conectado, e
-**pedras de FORÇA** se movem com o jogador; a Caverna de Pedra fica escura até
-FLASH, os **barrancos** são pulados duas casas à frente, as **árvores de CORTE**
-viram chão com o golpe e as **setas de movimento (spinners)** dos
-ginásios/base Rocket forçam o caminho; os **itens ocultos** do Red são pegos
-com A no tile certo e ficam gravados no save, as **lixeiras do Surge** abrem a
-porta motorizada do ginásio e as **estátuas** mostram cidade/líder/insígnia;
-PCs, **moedas e caça-níqueis**, bancos, interruptores da Mansão e o **quiz de
-Cinnabar** já respondem no mundo. Os testes legados de conteúdo v1
-continuam verdes via `Data.load()`
-(padrão v1) até a aposentadoria da v1.
+**Versão:** 2.0.0+1 · **Fase atual:** PROMPT V2 — Fase C concluída; próxima é a Fase D
+**PARADO EM:** **PROMPT V2 — Fase C (UI, itens e efeitos) concluída** (branch `red-replica`), com **1030 testes verdes**, `flutter analyze` 0 issues, `dart format` limpo, `check_assets.py` 0 erros (28 avisos de duplicados legados intencionais), `check_audio.py` OK (11,73 MB, pico 0,900) e `verify_parity.py` OK. As Fases A e B seguem concluídas e commitadas. As Fases 1–7 da auditoria anterior seguem concluídas e commitadas. O APK release universal permanece o da Fase 7 em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`; não regerado na Fase C). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).
 
 ### Fase 1 — limpeza de assets e auditoria (2026-12-17)
 
@@ -187,8 +67,8 @@ continuam verdes via `Data.load()`
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **1019 verdes** |
-| `python3 tools/check_assets.py` | 0 erros, 42 avisos (arte legada) |
+| `flutter test --concurrency=1` | **1030 verdes** |
+| `python3 tools/check_assets.py` | 0 erros, 28 avisos (duplicados legados) |
 | `python3 tools/check_audio.py --pokered /tmp/pokered` | OK (443 OGGs, 11,73 MB, pico 0,900) |
 | `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
 
@@ -761,3 +641,21 @@ Ver [`PENDENCIAS.md`](PENDENCIAS.md).
   release regerado.
 - **Pendente (Fases 8–9):** QA em aparelho/release e refazer documentação sem
   duplicados. Ver [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).
+
+### Fase C — UI, itens e efeitos (concluída)
+
+- Itens 16×16 e Pokébolas (Poké/Great/Ultra/Master/Safari) redesenhados em
+  4 tons com alpha binário; `assets/images/title_bg.png` novo. HUD/HP/
+  status/partículas/`world_anim.png` (sombra em dithering) e esferas de golpe
+  8×8/ícones 16×16 regenerados com `fx_atlas.json`.
+- Título Gen 1 destaca Pikachu (dex 25) com `PaletteImage`; GPDex/time/resumo
+  exibem `TypeBadge`; Pokébolas/HUD/menu de captura coloridos no modo COR e
+  PNG DMG preservado no VERDE. Evidências
+  `docs/evidencia/fase_c_*_antes_depois.png` e `docs/galeria/fase_c_ui.png`.
+- Testes novos/ampliados: `golden_ui_c_test.dart`, `phase_c_assets_test.dart`,
+  `title_featured_test.dart`, `dex_overlay_test.dart`, `fx_atlas_test.dart`;
+  goldens de UI, batalha e 6 mapas atualizados. `check_assets.py` sem allowlist
+  de alpha parcial (0 erros, 28 avisos de duplicados intencionais).
+- Dívida A7/B6: `PaletteService.gbFilter()` no VERDE ainda usa matriz
+  `ColorFilter` aproximada; mapeamento exato via `mapToGb()` registrado em
+  `docs/DECISOES.md` e `docs/PENDENCIAS.md`.

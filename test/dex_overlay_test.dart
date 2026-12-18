@@ -67,5 +67,10 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(CreatureSprite), findsOneWidget);
     expect(tester.widgetList<FittedBox>(find.byType(FittedBox)), isNotEmpty);
+    final badges =
+        tester.widgetList<TypeBadge>(find.byType(TypeBadge)).toList();
+    final first = Data.species[ids.first]!;
+    expect(badges.map((b) => b.type), containsAll(first.types),
+        reason: 'ficha mostra cores dos tipos');
   });
 }

@@ -8,6 +8,7 @@ import '../game/controller.dart';
 import '../game/data.dart';
 import '../game/input.dart';
 import '../game/models.dart';
+import 'fx/palette_image.dart';
 import 'gb.dart';
 import 'options_panel.dart';
 
@@ -261,6 +262,27 @@ class _TitleScreenState extends State<TitleScreen> {
     return '${i + 1} ${info.playerName} ${info.playTimeLabel} I${info.badgeCount}';
   }
 
+  /// Pokémon de destaque da tela-título (Pikachu) com a paleta da espécie no
+  /// modo COR; no modo VERDE o [PaletteImage] devolve o PNG DMG original.
+  Widget? _featuredPokemon() {
+    if (!Data.isLoaded) return null;
+    Species? featured;
+    for (final sp in Data.species.values) {
+      if (sp.dex == 25) {
+        featured = sp;
+        break;
+      }
+    }
+    if (featured == null || featured.palette == null) return null;
+    return IgnorePointer(
+      child: PaletteImage(
+        asset: featured.frontAsset,
+        size: 34,
+        palette: featured.palette!,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final items = _items;
@@ -275,6 +297,14 @@ class _TitleScreenState extends State<TitleScreen> {
           ),
         ),
         child: Stack(children: [
+          if (_featuredPokemon() != null)
+            Positioned(
+              right: 2,
+              bottom: 4,
+              width: 34,
+              height: 34,
+              child: _featuredPokemon()!,
+            ),
           Positioned(
             top: 1,
             left: 8,

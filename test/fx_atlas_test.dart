@@ -15,6 +15,13 @@ void main() {
     expect(FxAtlas.images.length, greaterThanOrEqualTo(10));
     expect(FxAtlas.sprites.length, greaterThan(100));
     const required = [
+      'sphere_poke_closed',
+      'sphere_poke_icon',
+      'sphere_safari_closed',
+      'sphere_safari_icon',
+      'sphere_great_closed',
+      'sphere_ultra_icon',
+      'sphere_master_icon',
       'sphere_ember_closed',
       'sphere_leaf_icon',
       'flame',

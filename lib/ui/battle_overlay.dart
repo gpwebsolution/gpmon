@@ -122,7 +122,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
   // Esfera.
   bool _ballVisible = false;
   double _ballX = 0, _ballY = 0, _ballRot = 0, _ballScale = 1;
-  String _ballBase = 'sphere_ember';
+  String _ballBase = 'sphere_poke';
   bool _ballOpen = false;
   int _ballFrame = 0;
   int _ballSwing = 0;
