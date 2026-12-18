@@ -1,28 +1,29 @@
 # PROGRESSO — PROMPT GPMON V3
 
-Atualizado em 2026-12-16 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 Fonte do plano: [`PROMPT_GPMON_V3.md`](PROMPT_GPMON_V3.md) (texto integral preservado).
 
 Este documento marca, fase a fase (F40–F52), o que **já está feito**, o que
 está **parcial** e o que **falta**, para retomar o trabalho sem reler o prompt
 inteiro. O estado detalhado do dia continua em [`STATUS.md`](STATUS.md).
 
-**Branch:** `red-replica` · **Versão:** `2.0.0+1` · **Testes:** 992 verdes
+**Branch:** `red-replica` · **Versão:** `2.0.0+3` · **Testes:** 911 verdes
 (`dart format .` limpo, `flutter analyze` 0 issues).
 
 ---
 
-## Auditoria de limpeza 2026-12-17
+## Auditoria de limpeza 2026-12-17/18
 
-- **Fases 1–3 concluídas e commitadas:** limpeza de assets/allowlist
-  (`2ab4de1`), paleta única + ambiente opt-in + água 8 direções (`afc95ea`) e
-  sprites nativos dos 67 NPCs Gen 1 (`assets/images/chars/gen1/`).
-- **Estado verde:** 992 testes, `flutter analyze` 0 issues, `dart format`
-  limpo, `check_assets.py` 0 erros; APK universal atualizado em
-  `build/app/outputs/flutter-apk/app-release.apk` (37,7 MB).
-- **Falta:** Fases 4–9 (auditoria dos 151 Pokémon reais, animações, som,
-  sincronização/consistência, QA em aparelho/release e documentação nova).
-  Handoff completo em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).
+- **Fases 1–7 e A–D concluídas:** limpeza de assets/allowlist (`2ab4de1`),
+  paleta única + ambiente opt-in + água 8 direções (`afc95ea`), sprites nativos
+  dos 67 NPCs (`assets/images/chars/gen1/`), 151 Pokémon, animações, áudio,
+  consistência de save e aposentadoria completa da v1 (commit `b4e2cc7`).
+- **Estado verde:** 911 testes, `flutter analyze` 0 issues, `dart format`
+  limpo, `check_assets.py` 0 erros, `check_audio.py` e `verify_parity.py` OK;
+  versão `2.0.0+3`.
+- **Falta:** apenas F52 (QA em aparelho Android real e release assinado por
+  ABI); checklist em [`QA_DEVICE.md`](QA_DEVICE.md) e roteiro em
+  [`ROADMAP.md`](ROADMAP.md).
 
 ## Situação por fase
 
@@ -32,14 +33,14 @@ inteiro. O estado detalhado do dia continua em [`STATUS.md`](STATUS.md).
 | F41 | Pipeline de sprites nativos (frente/costas/ícone) | **Feito** | Frente (56×56), costas (32×32→64×64) e **151 ícones 16×16** nativos de `data/icon_pointers.asm`/`menu_icons.asm` (10 formas do Red) importados e ligados por `Species.dex`/`iconAsset`. |
 | F42 | Dados das 151 espécies | **Feito** | `species.json` Gen 1, curvas EXP, evoluções, learnsets, dex, iniciais/rival. Evolução por troca via **Cabo Link** (D15). |
 | F43 | Golpes (165) e efeitos de Gen 1 | **Feito** | 165 golpes + 20 efeitos adiados ligados ao `Battle` (ver `STATUS.md`). |
-| F44 | Motor de batalha Gen 1 | **Quase feito** | `lib/core` Gen 1 jogável; Gen 3 isolado/fora do fluxo. Falta varredura final de símbolos Gen 3. |
+| F44 | Motor de batalha Gen 1 | **Feito** | `lib/core` Gen 1 jogável; Gen 3 isolado/fora do fluxo. Varredura de símbolos Gen 3 concluída na Fase D. |
 | F45 | Itens, TMs/HMs, lojas | **Feito** | Itens/medicina/bolas data-driven; `link_cable` novo; 83 itens + 55 máquinas + 16 lojas validados. TMs/HMs checam `tmhm` da espécie; varas do Red pescam na tabela de água; golpes de campo exigem a insígnia do Red; Fly voa de mapa externo para cidades visitadas (flags `visited:<mapa>` + menu VOAR). |
 | F46 | Treinadores e encontros selvagens | **Parcial** | 334 treinadores de mapa ligados a classe/party/evento; encontros Gen 1. **Retratos nativos de treinador prontos (P-04)**; falta revisar falas/eventos especiais. |
 | F47 | Interface de batalha e GPDex fiéis | **Parcial** | Layout 56/64 e goldens regenerados; **tela de VS por classe** (rival/líder/Elite/Campeão); **HUD Red** (nível com sprite `:L`, rótulo `HP:`, barra flexível, HP/EXP do jogador); menu `LUTAR/PKMN/MOCHILA/FUGIR`; textos de batalha centralizados em `strings_pt.json`/`strings_en.json`; **GPDex** em ordem nacional, ícones 16×16 e ficha sem corte; **telas auxiliares** (time/resumo com status, OT/ID e especial; PC e enfermeira fiéis); **transições de batalha** com os 8 estilos do Red. Falta alinhamento fino das animações de golpe/captura. |
-| F48/F49 | Mundo: Kanto do Red | **Em andamento** | 222 mapas em `assets/maps/gen1/`, conexões contínuas (D16), campo (Corte/Força/Surf/Flash/barrancos/spinners), 38 scripts Gen 1. **Pacote do Carvalho → Pokédex**, **Vale-Bicicleta → Bicycle**, **Snorlax + Poké Flute**, **Eevee da Mansão**, **fósseis do Monte Lua**, **revival em Cinnabar**, **Dojô de Luta**, **Lapras da Silph Co**, **Magikarp do Monte Lua**, **Card Key nas 20 portas do Silph Co.**, **Lift Key no elevador Rocket**, **elevador da Silph Co.** e **Secret Key no Ginásio de Cinnabar**, **Zona do Safari** (portão, menu de batalha, isca/pedra, captura, passos e game over), as **9 trocas dentro do jogo** (trades.json com SIM/NÃO, nível preservado, apelido e flag) e os **prêmios do Cassino** (prizes.json, 3 bancas com COIN CASE, moedas e níveis do Red) os **guardas de Saffron** (4 portões bloqueados até receberem Fresh Water/Soda Pop/Lemonade), as **máquinas de bebidas do Terraço de Celadon** e a **troca de bebidas por TM13/TM48/TM49** com a menina implementadas, os **ajudantes do Prof. Carvalho** (HM05 com 10 espécies, LOCALIZADOR com 30 e PARTILHA EXP. com 50, flags únicas e SIM/NÃO), os **portões da Ciclovia** (Rota 16/18 exigem bicicleta), da **Rota 22** (Insígnia Rocha) e da **Rota 23** (7 faixas com as insígnias Onda→Liga); itens de chão têm flag única. Campanha ponta a ponta e aposentadoria da v1 ainda em curso. |
+| F48/F49 | Mundo: Kanto do Red | **Parcial** | 222 mapas em `assets/maps/gen1/`, conexões contínuas (D16), campo (Corte/Força/Surf/Flash/barrancos/spinners), 38 scripts Gen 1. **Pacote do Carvalho → Pokédex**, **Vale-Bicicleta → Bicycle**, **Snorlax + Poké Flute**, **Eevee da Mansão**, **fósseis do Monte Lua**, **revival em Cinnabar**, **Dojô de Luta**, **Lapras da Silph Co**, **Magikarp do Monte Lua**, **Card Key nas 20 portas do Silph Co.**, **Lift Key no elevador Rocket**, **elevador da Silph Co.** e **Secret Key no Ginásio de Cinnabar**, **Zona do Safari** (portão, menu de batalha, isca/pedra, captura, passos e game over), as **9 trocas dentro do jogo** (trades.json com SIM/NÃO, nível preservado, apelido e flag) e os **prêmios do Cassino** (prizes.json, 3 bancas com COIN CASE, moedas e níveis do Red) os **guardas de Saffron** (4 portões bloqueados até receberem Fresh Water/Soda Pop/Lemonade), as **máquinas de bebidas do Terraço de Celadon** e a **troca de bebidas por TM13/TM48/TM49** com a menina implementadas, os **ajudantes do Prof. Carvalho** (HM05 com 10 espécies, LOCALIZADOR com 30 e PARTILHA EXP. com 50, flags únicas e SIM/NÃO), os **portões da Ciclovia** (Rota 16/18 exigem bicicleta), da **Rota 22** (Insígnia Rocha) e da **Rota 23** (7 faixas com as insígnias Onda→Liga); itens de chão têm flag única. Aposentadoria da v1 concluída na Fase D; faltam eventos de história e chamadas customizadas. |
 | F50 | Áudio (gritos/efeitos/músicas) | **Parcial** | **151 gritos (F50-T1) + 46 músicas fiéis (F50-T2/T4/T5) + 94 SFX fiéis (F50-T3/T6)** e jingles de evento fiéis via `tools/gb_sound.py`, `tools/gb_music.py`, `tools/gb_sfx.py`, `tools/render_cries.py`, `tools/render_music.py` e `tools/render_sfx.py`; mapa → música exato de `songs.asm` (222 mapas); falta avaliar stems sincronizados (D14). |
 | F51 | Animações de golpe e captura | **Feito** | Motor `Timeline/FxLayer` existe; **165 animações de golpe fiéis ao Red** (`battle_anims.json` + tilesets `move_anim_0/1` gerados do pokered e compilador de `DrawFrameBlock`), com fallback por tipo/subfamílias de status e SFX correto desde o frame 0; **efeitos especiais de mon** (slide/hide/show/blink, investida, squish, minimizar, quicar, transformar, substituir, tremor de HUD) com alvo correto e animação contínua; **partículas de tela** (gotas de Surf/Mist/Toxic, pétalas de Petal Dance, folhas de Razor Leaf, bolas espirais e pilares ascendentes) nos tilesets do Red; **captura fiel** com as animações auxiliares; **distorção por scanline** de `SE_WAVY_SCREEN` (Psychic/Psywave/Night Shade) com a tabela do Red por 255 quadros. Contratos `test/gen1_move_anims_test.dart` e `test/gen1_battle_anims_test.dart`. |
-| F52 | Docs, QA final e release | **Pendente** | Versão ainda `2.0.0+1` (alvo `2.0.0+3`); QA em aparelho e release por ABI a fazer. |
+| F52 | Docs, QA final e release | **Parcial** | Versão `2.0.0+3` sincronizada, docs revisados e `ROADMAP.md`/`QA_DEVICE.md` criados; QA em aparelho e release assinado por ABI ainda pendentes (ver `STATUS.md`). |
 
 ---
 

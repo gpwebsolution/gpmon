@@ -1,15 +1,16 @@
 # MAPAS — Kanto e progressão
 
-Atualizado em 2026-12-12 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 
 ## Estado atual
 
-Os **222 mapas** do Red já são gerados em `assets/maps/gen1/` (+ `index.json`)
+Os **222 mapas** do Red são gerados em `assets/maps/gen1/` (+ `index.json`)
 e carregados por `Maps.loadGen1()`, com o atlas `assets/images/tilesets/
 gen1.png` (869 tiles, 64 colunas, 16 px). `MapDef` leva `tilesetImage`,
 `tilesetColumns` e `tilesetTileSize`; `MapRenderCache` corta o tile na coluna
-certa e `world_game.dart` pré-carrega/seleciona o tileset por mapa. O runtime
-padrão segue na v1 até scripts e fluxo de início migrarem.
+certa e `world_game.dart` pré-carrega/seleciona o tileset por mapa. Os mapas
+v1 foram removidos na Fase D; `Maps.load()` e `Maps.loadGen1()` leem somente a
+fonte Gen 1.
 
 ## Cores do mundo (Fase B)
 

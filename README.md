@@ -4,11 +4,12 @@ Recriação de **Pokémon Red** (Game Boy, Gen 1) em **Dart + Flutter + Flame**,
 com tela lógica fixa de **160×144**, texto em **pt-BR**, alvo principal
 **Android (APK por ABI)** e alvos secundários Windows, Linux e navegador.
 
-> **Estado:** projeto em migração. O código herdado (chamado de "GPMON v1")
-> era um RPG original com 100 criaturas e regras Gen 3. A partir da versão
-> 2.0.0 ele está sendo transformado em uma réplica fiel do Pokémon Red.
-> O andamento real fica em [`docs/STATUS.md`](docs/STATUS.md); não declare
-> "pronto" sem `flutter analyze` + `flutter test` verdes.
+> **Estado:** runtime Gen 1 completo e conteúdo v1 aposentado (Fases A–D e
+> F52 de documentação/versão `2.0.0+3`). A suíte tem **911 testes verdes**;
+> restam apenas o QA manual em aparelho Android e o release assinado por ABI
+> ([`docs/QA_DEVICE.md`](docs/QA_DEVICE.md)). O andamento real fica em
+> [`docs/STATUS.md`](docs/STATUS.md); não declare "pronto" sem
+> `flutter analyze` + `flutter test` verdes.
 
 ## Regras do projeto
 
@@ -90,6 +91,9 @@ descritos em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) e
 | Documento | Conteúdo |
 |---|---|
 | [STATUS](docs/STATUS.md) | fase/tarefa atual e "parado em" |
+| [ROADMAP](docs/ROADMAP.md) | situação das fases F40–F52 e pendências |
+| [QA_DEVICE](docs/QA_DEVICE.md) | checklist de QA manual em Android real |
+| [PROGRESSO_V3](docs/PROGRESSO_V3.md) | histórico detalhado das fases F40–F52 |
 | [PLANO](docs/PLANO.md) | dúvidas que dependem do autor |
 | [ARQUITETURA](docs/ARQUITETURA.md) | camadas, pastas e refatorações |
 | [REGRAS_GEN1](docs/REGRAS_GEN1.md) | fórmulas e mecânicas do Red |

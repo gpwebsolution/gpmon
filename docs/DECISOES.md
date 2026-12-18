@@ -1,6 +1,6 @@
 # DECISÕES de design
 
-Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 
 Formato: cada decisão tem uma alternativa **fiel ao Red** como padrão. Quando
 houver divergência, ela é registrada aqui antes de implementar.
@@ -25,6 +25,7 @@ houver divergência, ela é registrada aqui antes de implementar.
 | D16 | Conexões de mapa | **Transição contínua** nas bordas com o deslocamento em blocos do Red (já implementada em `world_game.dart`), sem warp automático. | Warp com fade na borda. |
 | D17 | Cor do mundo (Fase B) | **Classe semântica por tile** com paleta de 4 tons em ordem de luminância; atlas único colorido no GERADOR (31 classes, 122 cores), classes determinísticas por índice e fallback por tileset/pixels. Modo GB usa o mesmo atlas com mapeamento verde em runtime; sprites/retratos seguem o PNG DMG no VERDE. | Paleta única por tileset (rejeitado: ficava tudo marrom/verde DMG). |
 | D18 | UI, itens e efeitos (Fase C) | **Itens 16×16** e Pokébolas redesenhadas (Poké/Great/Ultra/Master/Safari) em 4 tons com alpha binário; HUD/HP/menu/partículas/esferas de golpe e `world_anim` coloridos no modo COR; título destaca Pikachu (dex 25) com `PaletteImage`; GPDex/time/resumo exibem `TypeBadge`; no VERDE, PNG DMG preservado. | Manter a arte/UI anterior (rejeitado). |
+| D19 | Aposentadoria da v1 (Fase D) | **Runtime Gen 1-only**: `Data`/`Maps`/`Scripts` leem apenas `assets/*/gen1/`; áudio v1 e arte/dados legados removidos; `move_anims.json` mantém chaves legadas com fallback validado para os 165 golpes. | Manter loader v1 em paralelo (rejeitado: dívida e bundle inflado). |
 
 ## Dívida técnica conhecida (A7/B6)
 

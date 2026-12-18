@@ -1,11 +1,13 @@
 # RELEASE Android — build, assinatura e sideload
 
-Atualizado em 2026-12-11 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 
 ## Identidade
 
 - `applicationId`: **com.gpwebsolution.gpmon**
 - Rótulo do app: **GPMON**
+- Versão atual: **2.0.0+3** (build Android `3`), sincronizada em
+  `pubspec.yaml`/`CHANGELOG.md`/Gradle via `test/version_test.dart`.
 - Sem a marca "Pokémon" no nome/ícone/loja. Distribuição por **sideload**
   (sem Play Store/AAB).
 
@@ -42,7 +44,9 @@ Saída: `build/app/outputs/flutter-apk/` (uma variante por ABI).
 
 - Alvo por ABI ≤ **25 MB**; cold start ≤ 2,5 s em aparelho de entrada.
 - `--split-per-abi` + ofuscação + remoção de assets não usados.
-- Medições em `docs/DESEMPENHO.md` (Fase 7).
+- QA manual e medições em [`QA_DEVICE.md`](QA_DEVICE.md) (Fase 7/F52). O APK
+  universal atual continua o da Fase 7 (37,7 MB) até o release assinado por
+  ABI da F52.
 
 ## Sideload
 

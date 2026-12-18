@@ -9,11 +9,26 @@ o `versionName` e o número após `+` vira o `versionCode` do Android.
 
 ## [2.0.0] — em desenvolvimento
 
-Build Android: `1`
+Build Android: `3`
 
 Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
+
+### F52 — documentação, QA e release (parcial)
+
+- Versão sincronizada para **2.0.0+3** em `pubspec.yaml`, `CHANGELOG.md` e
+  Gradle via `test/version_test.dart`.
+- Documentação revisada para o estado Gen 1-only: README, STATUS, DADOS,
+  MAPAS, DECISOES, AUDIO, PENDENCIAS, PROGRESSO_V3 e RELEASE_ANDROID;
+  adicionados `docs/ROADMAP.md` (fases F40–F52) e `docs/QA_DEVICE.md`.
+- QA automatizado verde: **911 testes**, `dart format` limpo,
+  `flutter analyze` 0 issues, `check_assets.py` 0 erros (12 avisos legados),
+  `check_audio.py --pokered` OK (295 entradas / 334 OGGs, 11,16 MB, pico
+  0,899) e `verify_parity.py --pokered` OK.
+- Pendente de aparelho/assinatura: checklist manual em `docs/QA_DEVICE.md` e
+  build release assinado por ABI (o APK universal atual continua o da Fase 7,
+  não regerado nesta fase).
 
 ### Fase D — aposentadoria do conteúdo v1 (concluída)
 

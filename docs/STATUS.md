@@ -5,8 +5,19 @@ Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
 `red-replica`. O checkout atual segue em `red-replica`.
-**Versão:** 2.0.0+1 · **Fase atual:** PROMPT V2 — Fase D concluída
-**PARADO EM:** **PROMPT V2 — Fase D (aposentadoria do conteúdo v1) concluída** (branch `red-replica`), com **911 testes verdes**, `dart format` limpo, `flutter analyze` 0 issues, `check_assets.py` 0 erros (12 avisos de duplicados legados), `check_audio.py --pokered` OK (295 entradas / 334 OGGs, 11,16 MB, pico 0,899) e `verify_parity.py --pokered` OK. As Fases A, B, C e D seguem concluídas. As Fases 1–7 da auditoria anterior seguem concluídas e commitadas. O APK release universal permanece o da Fase 7 em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`; não regerado nas Fases C/D). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md).
+**Versão:** 2.0.0+3 · **Fase atual:** F52 — documentação, QA e release (parcial)
+**PARADO EM:** **F52 — documentação e versão 2.0.0+3 concluídas; QA em aparelho/release por ABI pendentes** (branch `red-replica`), com **911 testes verdes**, `dart format` limpo, `flutter analyze` 0 issues, `check_assets.py` 0 erros (12 avisos de duplicados legados), `check_audio.py --pokered` OK (295 entradas / 334 OGGs, 11,16 MB, pico 0,899) e `verify_parity.py --pokered` OK. As Fases A, B, C e D seguem concluídas. As Fases 1–7 da auditoria anterior seguem concluídas e commitadas. O APK release universal permanece o da Fase 7 em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`; não regerado nas Fases C/D/F52). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md); o roteiro F40–F52 está em [`ROADMAP.md`](ROADMAP.md).
+
+### F52 — documentação, QA e release (2026-12-18, parcial)
+
+- Versão elevada e sincronizada para **2.0.0+3** (`pubspec.yaml`,
+  `CHANGELOG.md`, Gradle pelo `test/version_test.dart`).
+- Docs atualizados para o runtime Gen 1-only: README, STATUS, DADOS, MAPAS,
+  DECISOES, AUDIO, PENDENCIAS, PROGRESSO_V3 e RELEASE_ANDROID; novos
+  [`ROADMAP.md`](ROADMAP.md) (F40–F52) e [`QA_DEVICE.md`](QA_DEVICE.md).
+- Verificação automatizada mantida verde (911 testes; auditorias de assets,
+  áudio e paridade OK). Falta somente o QA manual em aparelho Android e o
+  release assinado por ABI.
 
 ### Fase D — aposentadoria do conteúdo v1 (2026-12-18)
 

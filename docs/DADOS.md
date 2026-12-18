@@ -1,6 +1,6 @@
 # DADOS — origem e regeneração
 
-Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 
 ## Fonte
 
@@ -8,11 +8,10 @@ Todos os JSON de `assets/data/gen1/` são **gerados** a partir do disassembly
 `pret/pokered` por `tools/build_data_from_pokered.py`. Nunca editar os JSON à
 mão: ajuste o gerador e regenere.
 
-Durante a Fase 2, os dados novos ficam em **`assets/data/gen1/`** (namespace
-paralelo) para não quebrar o motor antigo. O schema já está completo (lojas,
-falas, Pokédex e iniciais) e o `Gen1DataLoader` monta o runtime a partir dele.
-O padrão ainda é a v1 porque `assets/maps/`/`assets/scripts/` usam ids antigos;
-virar a chave e remover a v1 faz parte de **P2-T2b**.
+A Fase D aposentou os dados v1 (`assets/data/*.json`): o runtime, mapas e
+scripts são exclusivamente Gen 1 e `Data.load()`, `Maps.load()` e
+`Scripts.load()` leem apenas `assets/data/gen1/`, `assets/maps/gen1/` e
+`assets/scripts/gen1/`.
 
 ## Arquivos gerados (Fase 2, P2-T2)
 
@@ -80,24 +79,20 @@ parties, a IA dos treinadores e a ligação classe/party/evento de cada instânc
 `lib/game/data/gen1_loader.dart` usa o adaptador + `text_pt.json`/`items_pt.json`
 + `starters.json` para montar um `GameData` completo, com os 334 `TrainerDef`
 chaveados pelo id do objeto de mapa (`event_beat_*` nos regulares e
-`trainer_<mapa>_<x>_<y>` nos especiais). `Data.load(gen1: true)` /
-`Data.loadGen1()` selecionam essa fonte. O app (`main.dart`) já sobe na Gen 1
-(P2-T2c); o padrão de `Data.load()` continua na v1 apenas para os testes legados
-até a aposentadoria de `assets/data/*.json`, `assets/maps/` e
-`assets/scripts/`, que ainda referenciam espécies/treinadores da v1.
+`trainer_<mapa>_<x>_<y>` nos especiais). `Data.load()` e `Data.loadGen1()`
+selecionam essa fonte; o app (`main.dart`) sobe em `reds_house_2f` e a v1 foi
+removida na Fase D.
 
-Os scripts de efeito já têm uma fonte real: `tools/build_scripts_from_pokered.py`
-gera 25 rotinas (itens, TMs/HMs, flags, escolhas SIM/NÃO) em
-`assets/scripts/gen1/` e o mapa `textId` → script em
-`assets/data/gen1/script_bindings.json`; o runtime os carrega com
-`Scripts.loadGen1()` e os usa quando o `textId` do NPC ou da placa tem efeito.
+Os scripts de efeito têm uma fonte real: `tools/build_scripts_from_pokered.py`
+gera 38 vínculos de efeito em `assets/scripts/gen1/` e o mapa `textId` → script
+em `assets/data/gen1/script_bindings.json`; o runtime os carrega com
+`Scripts.load()` e os usa quando o `textId` do NPC ou da placa tem efeito.
 
-## Ainda não gerado (fases seguintes)
+## Pendências conhecidas
 
-| Arquivo | Conteúdo | Fase |
-|---|---|---|
-| scripts Gen 1 (completo) | `build_scripts_from_pokered.py` já gera 38 vínculos de efeito em `assets/scripts/gen1/` e `script_bindings.json`; as trocas de NPC estão em `trades.json` e os prêmios do Cassino em `prizes.json`; faltam demais eventos de história, `CheckEitherEventSet`, `GivePokemon` e chamadas customizadas | P3 |
-| sprites | caminho/recorte dos sprites por espécie | P3 |
+| Item | Estado |
+|---|---|
+| Scripts Gen 1 restantes | Trocas de NPC estão em `trades.json`, prêmios do Cassino em `prizes.json` e os 38 vínculos de efeito em `script_bindings.json`; faltam demais eventos de história, `CheckEitherEventSet`, `GivePokemon` e chamadas customizadas. |
 
 A tradução pt-BR já está em `text_pt.json` (322 falas, 151 textos de Pokédex,
 nomes de golpes e classes) e `items_pt.json` (nomes/descrições dos 83 itens).
