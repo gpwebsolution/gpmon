@@ -4,13 +4,14 @@ Recriação de **Pokémon Red** (Game Boy, Gen 1) em **Dart + Flutter + Flame**,
 com tela lógica fixa de **160×144**, texto em **pt-BR**, alvo principal
 **Android (APK por ABI)** e alvos secundários Windows, Linux e navegador.
 
-> **Estado:** runtime Gen 1 completo e conteúdo v1 aposentado (Fases A–D e
-> F52 de documentação/versão `2.0.0+3`, mais as Fases 1–5 do branch
-> `red-replica`). A suíte tem **954 testes verdes**;
-> restam apenas o QA manual em aparelho Android e o release assinado por ABI
-> ([`docs/QA_DEVICE.md`](docs/QA_DEVICE.md)). O andamento real fica em
-> [`docs/STATUS.md`](docs/STATUS.md); não declare "pronto" sem
-> `flutter analyze` + `flutter test` verdes.
+> **Estado:** runtime Gen 1 completo e conteúdo v1 aposentado. As Fases V4
+> 1–6 do branch `red-replica` estão concluídas e commitadas (Modo Teste,
+> raridade/GPDex, paletas SGB por mapa, batalha sem verde, paletas do Red/Blue
+> e auditoria `audit_green.py`); a versão é `2.0.0+5` e a suíte tem **1008
+> testes verdes**. Restam apenas o QA manual em aparelho Android real e o
+> release assinado por ABI ([`docs/QA_DEVICE.md`](docs/QA_DEVICE.md)). O
+> andamento real fica em [`docs/STATUS.md`](docs/STATUS.md); não declare
+> "pronto" sem `flutter analyze` + `flutter test` verdes.
 
 ## Regras do projeto
 
@@ -53,6 +54,7 @@ dart format .
 flutter analyze
 flutter test --concurrency=1
 python3 tools/check_assets.py      # referências, órfãos, alpha e paleta
+python3 tools/audit_green.py       # verde por engano e paletas DMG
 flutter run -d <id-do-celular>     # flutter devices para listar
 ```
 

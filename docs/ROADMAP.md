@@ -1,10 +1,12 @@
 # ROADMAP — fases F40–F52
 
-Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-19 · Responsável: DeepSeek (opencode)
 
 Estado consolidado do roteiro de [`PROMPT_GPMON_V3.md`](PROMPT_GPMON_V3.md).
 O detalhe diário fica em [`STATUS.md`](STATUS.md) e o histórico de entregas em
-[`PROGRESSO_V3.md`](PROGRESSO_V3.md).
+[`PROGRESSO_V3.md`](PROGRESSO_V3.md). As **Fases V4 1–8** (Modo Teste,
+raridade/GPDex, paletas por mapa, batalha sem verde, paletas SGB, auditoria de
+verde, QA em aparelho e documentação) estão resumidas em `STATUS.md`.
 
 | Fase | Tema | Situação | Observação |
 |---|---|---|---|
@@ -19,7 +21,7 @@ O detalhe diário fica em [`STATUS.md`](STATUS.md) e o histórico de entregas em
 | F48/F49 | Mundo: Kanto do Red | **Parcial** | 222 mapas, 38 vínculos de script, campo, Safari, 9 trocas, prêmios, guardas, ajudantes, Creche Pokémon e recompensas de ginásio; faltam eventos de história e chamadas customizadas. |
 | F50 | Áudio fiel | **Concluída** | 151 gritos, 46 músicas-fonte, 94 SFX e 7 jingles; manifesto 295 entradas/334 OGGs (11,16 MB, pico 0,899). |
 | F51 | Animações de golpe/captura | **Concluída** | 165 animações compiladas, partículas, efeitos de mon, captura e scanline. |
-| F52 | Docs, QA final e release | **Parcial** | Versão `2.0.0+3`, docs revisados, 954 testes e auditorias verdes; falta QA em aparelho real e release assinado por ABI. |
+| F52 | Docs, QA final e release | **Parcial** | Versão `2.0.0+5`, docs das Fases V4 1–8, 1008 testes e auditorias verdes; falta QA em aparelho real e release assinado por ABI. |
 
 ## Pendências para fechar F52
 

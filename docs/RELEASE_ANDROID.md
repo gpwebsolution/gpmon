@@ -1,12 +1,12 @@
 # RELEASE Android — build, assinatura e sideload
 
-Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-19 · Responsável: DeepSeek (opencode)
 
 ## Identidade
 
 - `applicationId`: **com.gpwebsolution.gpmon**
 - Rótulo do app: **GPMON**
-- Versão atual: **2.0.0+3** (build Android `3`), sincronizada em
+- Versão atual: **2.0.0+5** (build Android `5`), sincronizada em
   `pubspec.yaml`/`CHANGELOG.md`/Gradle via `test/version_test.dart`.
 - Sem a marca "Pokémon" no nome/ícone/loja. Distribuição por **sideload**
   (sem Play Store/AAB).

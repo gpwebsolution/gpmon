@@ -1,6 +1,6 @@
 # DADOS — origem e regeneração
 
-Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-19 · Responsável: DeepSeek (opencode)
 
 ## Fonte
 
@@ -31,6 +31,9 @@ scripts são exclusivamente Gen 1 e `Data.load()`, `Maps.load()` e
 | `map_tileset.json` | manifesto dos mapas gerados (dimensões, tileset, conexões e contagem de tiles por classe semântica) usado pelo `--check` | `tools/build_maps_from_pokered.py` |
 | `species_colors.json` | 151 paletas de 4 tons (0 claro → 3 escuro), fonte `sgb`/`custom`, paleta shiny derivada e paletas nomeadas | `data/sgb/sgb_palettes.asm`, `data/pokemon/palettes.asm` + overrides em `tools/generate_palettes.py` |
 | `trainer_colors.json` | 47 paletas manuais de retrato de treinador (o Red não tem tabela própria) | `tools/generate_palettes.py` (mapeamento manual por classe) |
+| `rarity.json` | 151 espécies com raridade derivada do Red (89 comuns, 23 incomuns, 34 raras, 5 lendárias), chance/fontes e flags de anúncio | `tools/build_rarity.py` a partir dos encontros, estáticos, trocas e evoluções do Red |
+| `map_palettes.json` | paleta SGB/Town Map de cada um dos 25 mapas principais e atlas `gen1_<paleta>.png` correspondente | `tools/build_map_palettes.py` (`SetPal_Overworld`/`sgb_palettes.asm`) |
+| `green_budget.json` | teto de pixels verdes (`maxGreen`) para cada um dos 25 mapas principais; tolerância `0.05` | `tools/build_map_palettes.py`; validado por `tools/audit_green.py` |
 
 ## Mapas gerados (P2-T2b)
 

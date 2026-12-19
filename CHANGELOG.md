@@ -9,11 +9,38 @@ o `versionName` e o número após `+` vira o `versionCode` do Android.
 
 ## [2.0.0] — em desenvolvimento
 
-Build Android: `3`
+Build Android: `5`
 
 Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
+
+### Fases V4 1–6 (concluídas)
+
+- **Fase 1:** Modo Teste opt-in com save v9 para QA (151 espécies, mapas,
+  itens, flags e reset de estáticos).
+- **Fase 2:** raridade derivada do Red (`rarity.json`), GPDex com filtro RARAS,
+  selo RARA/LEND. e página ONDE ENCONTRAR; brilhantes opt-in (1/512) com save
+  v10.
+- **Fase 3:** tons corrigidos no gerador, 14 atlas SGB por mapa
+  (`map_palettes.json`), `green_budget.json` para os 25 mapas principais e
+  orçamento de verde por mapa.
+- **Fase 4:** cenário clássico de batalha em creme claro, HUD neutro sem verde
+  e goldens de batalha em COR e VERDE com <25% de verde.
+- **Fase 5:** paletas SGB do Red/Blue (`Phase5Palettes`), jogador e 67 sprites
+  de NPCs auditados, telas nativas (título, intro, créditos, Town Map, ficha,
+  Slots, troca/Cabo Link) e evidências `fase5_v4.md`, `jogador.png` e
+  `fase5_npcs.png`.
+- **Fase 6:** `tools/audit_green.py` com relatório
+  `docs/evidencia/audit_green.md` e etapa no CI; recolorização COR dos
+  tilesets `gen1_move_anim_0/1`, retrato de `TrainerVsBar` com `PaletteImage`
+  e classificação dos 558 PNGs DMG-only; removidos 48 goldens legados e 3
+  `slots_*_1.png`.
+- **Fase 7 (pendente):** QA em aparelho Android real e release assinado por
+  ABI; checklist em `docs/QA_DEVICE.md`. Nesta sessão não havia dispositivo
+  conectado.
+- **Fase 8:** documentação revista e versão `2.0.0+5` sincronizada em
+  `pubspec.yaml`, `CHANGELOG.md` e Gradle; suíte com **1008 testes verdes**.
 
 ### F48/F49 — Creche Pokémon da Rota 5 (concluída)
 

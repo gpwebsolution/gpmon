@@ -1,6 +1,6 @@
 # FONTES e direitos autorais
 
-Atualizado em 2026-12-15 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-19 · Responsável: DeepSeek (opencode)
 
 ## Fonte de verdade (dados e regras)
 
@@ -45,6 +45,16 @@ Retratos de treinador: `gfx/trainers/<classe>.png` (56×56), importados para
 `data/trainers/pic_pointers_money.asm`; o manifesto fica em
 `assets/images/trainers/manifest.json`. `CHIEF` herda o retrato de `SCIENTIST`
 e `UNUSED_JUGGLER` repete `JUGGLER`, como no Red.
+
+Paletas e auditagens derivadas do Red: `data/sgb/sgb_palettes.asm` e
+`data/pokemon/palettes.asm` alimentam `species_colors.json`,
+`trainer_colors.json`, `map_palettes.json` e os atlas
+`assets/images/tilesets/gen1_<paleta>.png`; `SetPal_Overworld` e os encontros
+do Red definem os 25 mapas e `green_budget.json`. A raridade em `rarity.json`
+é derivada dos encontros selvagens, estáticos, trocas e evoluções do Red. As
+ferramentas de origem são `tools/generate_palettes.py`,
+`tools/build_map_palettes.py`, `tools/build_rarity.py` e
+`tools/audit_green.py` (auditoria de verde e paletas DMG).
 
 Gritos do Gen 1: a tabela `data/pokemon/cries.asm` fornece a base, o pitch e o
 tempo de cada espécie; os scripts de voz ficam em
