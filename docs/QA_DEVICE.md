@@ -7,6 +7,11 @@ assinado (`android/key.properties` do autor). Nesta sessão `flutter devices`
 listou apenas Linux e Chrome e `adb devices` estava vazio; portanto nenhum
 item abaixo pode ser marcado como aprovado.
 
+**Build local verificado (2026-12-19):** `flutter build apk --debug` gerou
+`build/app/outputs/flutter-apk/app-debug.apk` (96.937.273 bytes, pacote
+`com.gpwebsolution.gpmon`, `versionCode=5`, `versionName=2.0.0`). O release
+foi bloqueado como esperado: `android/key.properties ausente`.
+
 O QA automatizado está verde: **1008 testes**, `flutter analyze` 0 issues,
 `audit_green.py`, `audit_obtainable.py`, `check_assets.py`, `check_audio.py`
 e `verify_parity.py` OK.
