@@ -66,6 +66,17 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
   runtime. 25 mapas principais foram renderizados em
   `docs/galeria/mapas_<mapa>.png` por `tools/render_map_evidence.py`; modo GB
   continua usando o mesmo atlas através do mapeamento verde em runtime.
+- **Fase 3 V4 (paletas do mundo):** o gerador lê os tons na ordem correta
+  (`0 = mais claro .. 3 = mais escuro`), `tools/tile_classes.py` usa bases
+  claras/quentes com detalhe semântico e `tools/build_map_palettes.py` gera
+  14 variantes `assets/images/tilesets/gen1_<paleta>.png` (paleta SGB de cada
+  mapa em `assets/data/gen1/map_palettes.json`), além de `gen1_dmg.png` para o
+  modo VERDE e `assets/data/gen1/green_budget.json` (teto de verde dos 25
+  mapas principais). O runtime escolhe o atlas em `lib/game/map_palettes.dart`
+  sem alterar `MapDef.tilesetImage`. Evidências em
+  `docs/evidencia/verde_antes_depois.md` e
+  `docs/evidencia/fase3_verde_antes_depois.png`; galeria em
+  `docs/galeria/fase3_mapas_paletas.png`.
 - **Fase C:** `tools/generate_assets.py` redesenha os itens de bolsa/mochila
   em 16×16 (4 tons, alpha binário), incluindo Poké/Great/Ultra/Master Ball e
   poções/repéis/pedras, e gera `assets/images/title_bg.png`;

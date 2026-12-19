@@ -17,6 +17,7 @@ import 'encounter_transition.dart';
 import 'field_moves.dart';
 import 'haptics.dart';
 import 'item_icons.dart';
+import 'map_palettes.dart';
 import 'maps.dart';
 import 'models.dart';
 import 'options.dart';
@@ -611,6 +612,12 @@ class RpgGame extends FlameGame {
           ? await images.load('tiles.png')
           : await images.load('tilesets/$image');
     }
+    if (MapPalettes.isLoaded) {
+      for (final image in MapPalettes.atlasImages()) {
+        if (_tilesets.containsKey(image)) continue;
+        _tilesets[image] = await images.load('tilesets/$image');
+      }
+    }
     _tiles = _tilesets['tiles.png'] ?? await images.load('tiles.png');
     _waterCoast = await images.load('tilesets/water_coast.png');
     await FxAtlas.load();
@@ -689,6 +696,25 @@ class RpgGame extends FlameGame {
     ctrl.onGameReady();
   }
 
+  /// Imagem do atlas escolhida para o mapa atual (paleta SGB ou DMG no GB).
+  String desiredAtlasImage(MapDef map) {
+    if (ctrl.colorMode == 'gb') return MapPalettes.dmgAtlas;
+    if (!MapPalettes.isLoaded) return map.tilesetImage;
+    return MapPalettes.atlasForMap(map.id);
+  }
+
+  String? _activeAtlas;
+
+  void _applyAtlas({bool force = false}) {
+    final image = desiredAtlasImage(map);
+    if (!force && image == _activeAtlas) return;
+    _activeAtlas = image;
+    _tiles = _tilesets[image] ??
+        _tilesets[map.tilesetImage] ??
+        _tilesets['gen1.png'] ??
+        _tiles;
+  }
+
   void _loadMap(String id) {
     _endHealSequence();
     _hopping = false;
@@ -698,7 +724,8 @@ class RpgGame extends FlameGame {
     map.applySwitchDoors(on: ctrl.state.flags.contains(mansionSwitchFlag));
     map.applyGymGates(ctrl.state.flags);
     map.applyCardKeyDoors(ctrl.state.flags);
-    _tiles = _tilesets[map.tilesetImage] ?? _tiles;
+    _activeAtlas = null;
+    _applyAtlas(force: true);
     _render = MapRenderCache.build(map);
     ctrl.state.mapId = id;
     AudioService.instance.playMap(id);
@@ -737,6 +764,7 @@ class RpgGame extends FlameGame {
   void update(double dt) {
     super.update(dt);
     if (!_ready) return;
+    _applyAtlas();
     dt = min(dt, 0.05);
     _time += dt;
     ctrl.tickPlayTime(dt);

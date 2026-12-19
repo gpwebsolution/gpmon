@@ -550,7 +550,7 @@ def load_gfx_tiles(pokered: Path, rel: str) -> list[tuple[int, ...]]:
     for ty in range(im.height // TILE_PX):
         for tx in range(im.width // TILE_PX):
             tile = tuple(
-                pixels[tx * TILE_PX + x, ty * TILE_PX + y] * 3 // 255
+                (255 - pixels[tx * TILE_PX + x, ty * TILE_PX + y]) * 3 // 255
                 for y in range(TILE_PX)
                 for x in range(TILE_PX)
             )
@@ -776,7 +776,7 @@ def text_pages(
 def build(
     pokered: Path,
     ptbr: Path | None = None,
-) -> tuple[dict[str, bytes], dict[str, dict]]:
+) -> tuple[dict[str, bytes], dict[str, dict], dict]:
     consts = map_consts(pokered)
     const_size = {name: (w, h) for name, w, h in consts}
     names = map_names(pokered)
@@ -1658,6 +1658,7 @@ def build(
             cls: sum(1 for v in class_by_index.values() if v == cls)
             for cls in sorted(set(class_by_index.values()))
         },
+        "tileClasses": [class_by_index.get(i, "") for i in range(len(images))],
         "special": {
             "tallGrass": TALL_GRASS_TILE,
             "water": WATER_TILE,
@@ -1671,7 +1672,16 @@ def build(
         str(OUT_TILESET): image_bytes,
         str(OUT_MANIFEST): manifest_bytes,
     }
-    return rendered, extra
+    atlas_meta = {
+        "images": images,
+        "keys": keys,
+        "classByIndex": class_by_index,
+        "columns": columns,
+        "tileSize": TILE,
+        "count": len(images),
+        "usage": {str(k): dict(v) for k, v in usage.items()},
+    }
+    return rendered, extra, atlas_meta
 
 
 def main() -> int:
@@ -1689,7 +1699,7 @@ def main() -> int:
         print(f"tradução pt-BR inválida: {args.ptbr}", file=sys.stderr)
         return 2
 
-    rendered, extra = build(args.pokered, args.ptbr)
+    rendered, extra, _ = build(args.pokered, args.ptbr)
 
     if args.check:
         failures = []

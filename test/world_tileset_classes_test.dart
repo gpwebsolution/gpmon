@@ -88,11 +88,37 @@ void main() {
       return true;
     }
 
-    // Grama, árvore e grama alta são verdes; água e janelas são azuis.
-    for (final tile in [1, 39, 40]) {
-      expect(all(tile, (r, g, b) => g > r && g > b), isTrue,
-          reason: 'tile $tile deveria ser verde');
-    }
+    // Árvores são verdes; grama/grama alta têm base clara quente e detalhe
+    // verde (o campo não pode virar um bloco verde uniforme).
+    expect(all(40, (r, g, b) => g > r && g > b), isTrue,
+        reason: 'tile 40 (árvore) deveria ser verde');
+    final tall = _tileColors(rgba, 1);
+    expect(
+      tall.any((c) =>
+          ((c >> 8) & 0xff) > ((c >> 16) & 0xff) &&
+          ((c >> 8) & 0xff) > (c & 0xff)),
+      isTrue,
+      reason: 'grama alta deveria ter detalhe verde',
+    );
+    expect(
+      tall.any((c) =>
+          ((c >> 16) & 0xff) >= ((c >> 8) & 0xff) &&
+          ((c >> 16) & 0xff) > (c & 0xff)),
+      isTrue,
+      reason: 'grama alta deveria ter base clara/quente',
+    );
+    final grassTiles = [
+      for (var i = 0; i < (manifest['tileClasses'] as List).length; i++)
+        if ((manifest['tileClasses'] as List)[i] == 'grass') i,
+    ];
+    expect(grassTiles, isNotEmpty);
+    expect(
+      grassTiles.any((tile) => _tileColors(rgba, tile).any((c) =>
+          ((c >> 8) & 0xff) > ((c >> 16) & 0xff) &&
+          ((c >> 8) & 0xff) > (c & 0xff))),
+      isTrue,
+      reason: 'tiles de grama deveriam ter detalhe verde',
+    );
     for (final tile in [3, 54]) {
       expect(all(tile, (r, g, b) => b > r), isTrue,
           reason: 'tile $tile deveria ser azul');

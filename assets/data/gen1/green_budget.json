@@ -1,0 +1,136 @@
+{
+ "meta": {
+  "source": "tools/build_map_palettes.py",
+  "formatVersion": 1,
+  "metric": "HSV hue 60-180, S>0.12, V>0.10 (PIL colorsys)",
+  "tolerance": 0.05,
+  "maps": 25
+ },
+ "maps": {
+  "pallet_town": {
+   "palette": "pallet",
+   "measured": 0.1875,
+   "maxGreen": 0.24
+  },
+  "viridian_city": {
+   "palette": "viridian",
+   "measured": 0.3437,
+   "maxGreen": 0.4
+  },
+  "pewter_city": {
+   "palette": "pewter",
+   "measured": 0.2459,
+   "maxGreen": 0.3
+  },
+  "cerulean_city": {
+   "palette": "cerulean",
+   "measured": 0.2024,
+   "maxGreen": 0.26
+  },
+  "vermilion_city": {
+   "palette": "vermilion",
+   "measured": 0.0751,
+   "maxGreen": 0.13
+  },
+  "lavender_town": {
+   "palette": "lavender",
+   "measured": 0.1808,
+   "maxGreen": 0.24
+  },
+  "celadon_city": {
+   "palette": "celadon",
+   "measured": 0.2666,
+   "maxGreen": 0.32
+  },
+  "fuchsia_city": {
+   "palette": "fuchsia",
+   "measured": 0.3011,
+   "maxGreen": 0.36
+  },
+  "saffron_city": {
+   "palette": "saffron",
+   "measured": 0.0531,
+   "maxGreen": 0.11
+  },
+  "cinnabar_island": {
+   "palette": "cinnabar",
+   "measured": 0.1178,
+   "maxGreen": 0.17
+  },
+  "route_1": {
+   "palette": "route",
+   "measured": 0.2286,
+   "maxGreen": 0.28
+  },
+  "route_2": {
+   "palette": "route",
+   "measured": 0.3698,
+   "maxGreen": 0.42
+  },
+  "route_3": {
+   "palette": "route",
+   "measured": 0.5257,
+   "maxGreen": 0.58
+  },
+  "route_4": {
+   "palette": "route",
+   "measured": 0.3445,
+   "maxGreen": 0.4
+  },
+  "route_8": {
+   "palette": "route",
+   "measured": 0.325,
+   "maxGreen": 0.38
+  },
+  "route_9": {
+   "palette": "route",
+   "measured": 0.3422,
+   "maxGreen": 0.4
+  },
+  "route_12": {
+   "palette": "route",
+   "measured": 0.2402,
+   "maxGreen": 0.3
+  },
+  "route_17": {
+   "palette": "route",
+   "measured": 0.1138,
+   "maxGreen": 0.17
+  },
+  "route_22": {
+   "palette": "route",
+   "measured": 0.2934,
+   "maxGreen": 0.35
+  },
+  "route_23": {
+   "palette": "route",
+   "measured": 0.0057,
+   "maxGreen": 0.06
+  },
+  "viridian_forest": {
+   "palette": "route",
+   "measured": 0.5216,
+   "maxGreen": 0.58
+  },
+  "mt_moon_1f": {
+   "palette": "cave",
+   "measured": 0.0,
+   "maxGreen": 0.05
+  },
+  "rock_tunnel_1f": {
+   "palette": "cave",
+   "measured": 0.0,
+   "maxGreen": 0.05
+  },
+  "pokemon_tower_1f": {
+   "palette": "graymon",
+   "measured": 0.0,
+   "maxGreen": 0.05
+  },
+  "indigo_plateau": {
+   "palette": "indigo",
+   "measured": 0.0,
+   "maxGreen": 0.05
+  }
+ }
+}

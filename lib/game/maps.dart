@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/services.dart' show AssetBundle;
+import 'map_palettes.dart';
 import 'world/tiled_loader.dart';
 import 'world/map_models.dart';
 
@@ -17,8 +18,10 @@ class Maps {
   static Map<String, MapDef> get all => Map.unmodifiable(_all);
 
   /// Carrega os 222 mapas reais do Red de `assets/maps/gen1/`.
-  static Future<void> load({AssetBundle? bundle}) =>
-      _load(TiledMapLoader(bundle: bundle, base: 'assets/maps/gen1'));
+  static Future<void> load({AssetBundle? bundle}) async {
+    await MapPalettes.load(bundle: bundle);
+    await _load(TiledMapLoader(bundle: bundle, base: 'assets/maps/gen1'));
+  }
 
   static Future<void> _load(TiledMapLoader loader) async {
     final ids = await loader.loadIndex();

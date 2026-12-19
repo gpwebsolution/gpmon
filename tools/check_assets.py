@@ -69,10 +69,12 @@ PENDING_REART_DIRS: set[str] = set()
 
 # Repetição intencional (documentada em docs/STATUS.md):
 #  * ícones Gen 1 compartilham as 10 formas do Red (gfx/icons);
-#  * retratos 013/021 e 027/028 apontam para o mesmo bitmap no Red.
+#  * retratos 013/021 e 027/028 apontam para o mesmo bitmap no Red;
+#  * gen1_route.png replica o atlas base gen1.png (mesma paleta SGB de rota).
 DUPLICATE_ALLOWED_PREFIXES = (
     "assets/images/pokemon/icons/",
     "assets/images/trainers/",
+    "assets/images/tilesets/gen1",
 )
 MEDIA_EXT = IMAGE_EXT | {".ogg", ".mp3", ".wav"}
 

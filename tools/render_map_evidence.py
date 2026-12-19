@@ -13,7 +13,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 MAPS = ROOT / "assets" / "maps" / "gen1"
-ATLAS = ROOT / "assets" / "images" / "tilesets" / "gen1.png"
+TILESETS = ROOT / "assets" / "images" / "tilesets"
+PALETTES = ROOT / "assets" / "data" / "gen1" / "map_palettes.json"
 OUT = ROOT / "docs" / "galeria"
 TILE = 16
 COLUMNS = 64
@@ -73,8 +74,17 @@ def render(map_id: str, atlas: Image.Image) -> Image.Image:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    atlas = Image.open(ATLAS).convert("RGB")
+    palette_doc = json.loads(PALETTES.read_text(encoding="utf-8"))
+    by_map = palette_doc["maps"]
+    atlases: dict[str, Image.Image] = {}
     for map_id in MAIN_MAPS:
+        key = by_map.get(map_id, palette_doc["meta"].get("fallback", "route"))
+        atlas = atlases.get(key)
+        if atlas is None:
+            path = TILESETS / palette_doc["meta"]["atlasPattern"].format(
+                palette=key
+            )
+            atlas = atlases[key] = Image.open(path).convert("RGB")
         image = render(map_id, atlas)
         image.save(OUT / f"mapas_{map_id}.png", optimize=True)
     print(f"mapas renderizados: {len(MAIN_MAPS)} em {OUT}")
