@@ -72,6 +72,20 @@ nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
   do treinador e sprites de mundo estão integrados; `test/phase5_ui_test.dart`
   e goldens atualizados (**939 verdes**). Alterações ainda locais (sem commit).
 
+## Fase 5 V4 — paletas SGB, jogador e NPCs (2026-12-19)
+
+- **Resolvido:** `Phase5Palettes` corrigidas contra `sgb_palettes.asm` (título
+  Red/Blue, `gameFreak`, `blueMon`, insígnias, `slots*` Blue e `purpleMon`);
+  papéis de `PalPacket_Titlescreen`/`PalPacket_TrainerCard`/troca aplicados;
+  `tools/audit_npcs.py` audita 67 sprites (66 usados por 815 NPCs em 200
+  mapas; 140 repetições do mesmo sprite na mesma sala, todas com os tons fixos
+  do Red), gerando `docs/evidencia/npcs.md`; evidências
+  `docs/evidencia/jogador.png` (DMG x `PAL_REDMON`), `fase5_npcs.png`,
+  `fase5_telas.png` e `docs/evidencia/fase5_v4.md`; goldens em
+  `test/goldens/phase5/`; galeria `docs/galeria/fase_c_ui.png` regenerada.
+  `test/phase5_v4_palettes_test.dart` e `test/phase5_v4_goldens_test.dart`
+  cobrem as regressões; não há pendência de arte da Fase 5 V4.
+
 ## Decisões em aberto
 
 Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).

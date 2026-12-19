@@ -93,6 +93,26 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
   `docs/evidencia/fase4_batalha_antes_depois.png`,
   `fase4_ui_antes_depois.png` e `docs/evidencia/fase4_batalha.md`; galeria em
   `docs/galeria/fase4_batalha.png` (`tools/render_phase4_evidence.py`).
+- **Fase 5 V4 (paletas SGB e auditoria de NPCs):** `lib/ui/fx/phase5_palettes.dart`
+  foi conferido contra `data/sgb/sgb_palettes.asm` do Red: `title`/`titleBlue`
+  (`PAL_LOGO1` por versão), `gameFreak` (`PAL_GAMEFREAK`), `mew`
+  (`PAL_MEWMON`), `redMon`, `blueMon`, `badge`, `yellowMon`, `purpleMon` e as
+  paletas `slotsBlue2/3/4` de `PAL_SLOTS2/3/4` da versão Azul. Slots usam
+  sempre `slots1` no fundo e `slots2/3/4` do Red ou do Blue nos três rolos;
+  título usa `mew` no jogador/copyright e `LOGO1` na etiqueta de versão;
+  ficha do treinador usa `mew` nas molduras e as paletas de insígnia do
+  `BlkPacket_TrainerCard` (`mew`/`badge`/`yellowMon`/`redMon`); troca usa
+  `mew` nos Game Boys/cabo/bolhas/bola e a paleta da espécie nos monstrinhos;
+  intro usa a paleta da espécie em Nidorino/Gengar/Jigglypuff.
+  `tools/audit_npcs.py` audita os 67 sprites de `assets/images/chars/gen1/`
+  (66 usados por 815 NPCs em 200 mapas, 140 repetições do mesmo sprite na
+  mesma sala, tons fixos `#181818/#885030/#F8D8A8` como no Red) e gera
+  `docs/evidencia/npcs.md`; o jogador é conferido em
+  `docs/evidencia/jogador.png` (DMG x COR com `PAL_REDMON`), NPCs em
+  `fase5_npcs.png` e as telas em `fase5_telas.png`. Goldens em
+  `test/goldens/phase5/` (`test/phase5_v4_goldens_test.dart`) e paletas em
+  `test/phase5_v4_palettes_test.dart`; galeria `docs/galeria/fase_c_ui.png`
+  regenerada com as telas da Fase 5.
 - **Fase C:** `tools/generate_assets.py` redesenha os itens de bolsa/mochila
   em 16×16 (4 tons, alpha binário), incluindo Poké/Great/Ultra/Master Ball e
   poções/repéis/pedras, e gera `assets/images/title_bg.png`;

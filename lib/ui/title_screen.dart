@@ -338,7 +338,7 @@ class _TitleScreenState extends State<TitleScreen> {
               asset: 'assets/images/ui/title_player.png',
               width: 28,
               height: 39,
-              palette: Phase5Palettes.title,
+              palette: Phase5Palettes.mew,
             ),
           ),
           Positioned(
@@ -361,7 +361,7 @@ class _TitleScreenState extends State<TitleScreen> {
               asset: 'assets/images/ui/title_gamefreak_inc.png',
               width: 56,
               height: 7,
-              palette: Phase5Palettes.gameFreak,
+              palette: Phase5Palettes.mew,
             ),
           ),
           Positioned(

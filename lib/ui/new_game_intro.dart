@@ -236,11 +236,12 @@ class _NewGameIntroState extends State<NewGameIntro> {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              const PaletteImage(
+              PaletteImage(
                 asset: 'assets/images/ui/intro_gengar.png',
                 width: 140,
                 height: 47,
-                palette: Phase5Palettes.titleLogo2,
+                palette:
+                    Data.species['gengar']?.palette ?? Phase5Palettes.purpleMon,
               ),
               Positioned(
                 right: 8,
@@ -250,7 +251,8 @@ class _NewGameIntroState extends State<NewGameIntro> {
                       'assets/images/ui/intro_red_nidorino_${_introPage + 1}.png',
                   width: 34,
                   height: 34,
-                  palette: Phase5Palettes.redMon,
+                  palette: Data.species['nidorino']?.palette ??
+                      Phase5Palettes.purpleMon,
                 ),
               ),
             ],
@@ -417,8 +419,10 @@ class _NewGameIntroState extends State<NewGameIntro> {
                     width: 26,
                     height: 26,
                     palette: _version == 1
-                        ? Phase5Palettes.blueMon
-                        : Phase5Palettes.redMon,
+                        ? (Data.species['jigglypuff']?.palette ??
+                            Phase5Palettes.purpleMon)
+                        : (Data.species['nidorino']?.palette ??
+                            Phase5Palettes.purpleMon),
                   ),
                 ),
             ],

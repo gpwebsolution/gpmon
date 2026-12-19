@@ -48,7 +48,7 @@ class TrainerCardView extends StatelessWidget {
             top: 5,
             child: NativeSheetImage(
               asset: 'assets/images/ui/trainer_info.png',
-              palette: Phase5Palettes.townMap,
+              palette: Phase5Palettes.mew,
               srcX: 0,
               srcY: 0,
               srcW: 24,
@@ -105,7 +105,7 @@ class TrainerCardView extends StatelessWidget {
             top: 75,
             child: NativeSheetImage(
               asset: 'assets/images/ui/blank_leader_names.png',
-              palette: Phase5Palettes.townMap,
+              palette: Phase5Palettes.mew,
               srcX: 0,
               srcY: 0,
               srcW: 16,
@@ -120,7 +120,7 @@ class TrainerCardView extends StatelessWidget {
             child: Row(children: [
               NativeSheetImage(
                 asset: 'assets/images/ui/circle_tile.png',
-                palette: Phase5Palettes.townMap,
+                palette: Phase5Palettes.mew,
                 srcX: 0,
                 srcY: 0,
                 srcW: 8,
@@ -140,7 +140,7 @@ class TrainerCardView extends StatelessWidget {
               const SizedBox(width: 2),
               NativeSheetImage(
                 asset: 'assets/images/ui/circle_tile.png',
-                palette: Phase5Palettes.townMap,
+                palette: Phase5Palettes.mew,
                 srcX: 0,
                 srcY: 0,
                 srcW: 8,
@@ -220,7 +220,7 @@ class TrainerCardView extends StatelessWidget {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         NativeSheetImage(
           asset: 'assets/images/ui/badge_numbers.png',
-          palette: Phase5Palettes.townMap,
+          palette: Phase5Palettes.mew,
           srcX: (i % 2) * 8.0,
           srcY: (i ~/ 2) * 8.0,
           srcW: 8,
@@ -231,7 +231,7 @@ class TrainerCardView extends StatelessWidget {
         const SizedBox(width: 1),
         NativeSheetImage(
           asset: 'assets/images/ui/badges.png',
-          palette: Phase5Palettes.redMon,
+          palette: _badgePalette(i),
           srcX: 0,
           srcY: spriteRow * 16.0,
           srcW: 16,
@@ -242,4 +242,15 @@ class TrainerCardView extends StatelessWidget {
       ]),
     );
   }
+
+  List<Color> _badgePalette(int badge) => switch (badge) {
+        0 => Phase5Palettes.mew,
+        1 => Phase5Palettes.badge,
+        2 => Phase5Palettes.yellowMon,
+        3 => Phase5Palettes.badge,
+        4 => Phase5Palettes.redMon,
+        5 => Phase5Palettes.yellowMon,
+        6 => Phase5Palettes.redMon,
+        _ => Phase5Palettes.badge,
+      };
 }

@@ -78,7 +78,7 @@ class _TradeAnimationState extends State<TradeAnimation>
                 asset: 'assets/images/ui/trade_game_boy.png',
                 width: 48,
                 height: 64,
-                palette: Phase5Palettes.slots1,
+                palette: Phase5Palettes.mew,
               ),
             ),
             Positioned(
@@ -88,7 +88,7 @@ class _TradeAnimationState extends State<TradeAnimation>
                 asset: 'assets/images/ui/trade_game_boy.png',
                 width: 48,
                 height: 64,
-                palette: Phase5Palettes.slots4,
+                palette: Phase5Palettes.mew,
               ),
             ),
             Positioned(
@@ -98,7 +98,7 @@ class _TradeAnimationState extends State<TradeAnimation>
                 asset: 'assets/images/ui/trade_link_cable.png',
                 width: 24,
                 height: 40,
-                palette: Phase5Palettes.slots2,
+                palette: Phase5Palettes.mew,
               ),
             ),
             Positioned(
@@ -108,7 +108,7 @@ class _TradeAnimationState extends State<TradeAnimation>
                 asset: 'assets/images/ui/trade_bubble.png',
                 width: 16,
                 height: 32,
-                palette: Phase5Palettes.slots3,
+                palette: Phase5Palettes.mew,
               ),
             ),
             Positioned(
@@ -118,7 +118,7 @@ class _TradeAnimationState extends State<TradeAnimation>
                 asset: 'assets/images/ui/trade_bubble.png',
                 width: 16,
                 height: 32,
-                palette: Phase5Palettes.slots3,
+                palette: Phase5Palettes.mew,
               ),
             ),
             _mon(widget.giveSpecies, 22, 34,
@@ -132,7 +132,7 @@ class _TradeAnimationState extends State<TradeAnimation>
                 asset: 'assets/images/ui/trade_cable_ball.png',
                 width: 16,
                 height: 16,
-                palette: Phase5Palettes.slots2,
+                palette: Phase5Palettes.mew,
               ),
             ),
             Positioned(

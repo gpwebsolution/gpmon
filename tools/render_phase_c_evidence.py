@@ -180,12 +180,23 @@ def ui_evidence() -> None:
         ("Time — VERDE", "ui_c_party_verde"),
         ("Resumo — COR", "ui_c_summary_cor"),
         ("Resumo — VERDE", "ui_c_summary_verde"),
+        ("Fase 5: Título Vermelho — COR", "phase5/title_red_cor"),
+        ("Fase 5: Título Azul — COR", "phase5/title_blue_cor"),
+        ("Fase 5: Slots Vermelho — COR", "phase5/slots_red_cor"),
+        ("Fase 5: Slots Azul — COR", "phase5/slots_blue_cor"),
+        ("Fase 5: Ficha do Treinador — COR", "phase5/trainer_card_cor"),
+        ("Fase 5: Troca — COR", "phase5/trade_cor"),
+        ("Fase 5: Mapa-múndi — COR", "phase5/town_map_cor"),
+        ("Fase 5: Intro — COR", "phase5/intro_cor"),
+        ("Fase 5: Créditos — COR", "phase5/ending_cor"),
     ]
     GALERIA.mkdir(parents=True, exist_ok=True)
-    sheet = Image.new("RGBA", (4 * pw, 2 * ph), BG)
+    cols = 4
+    rows = (len(gallery_items) + cols - 1) // cols
+    sheet = Image.new("RGBA", (cols * pw, rows * ph), BG)
     for i, (label, name) in enumerate(gallery_items):
         paste_panel(sheet, load(f"test/goldens/{name}.png"),
-                    (i % 4) * pw, (i // 4) * ph, pw, ph, label, 2)
+                    (i % cols) * pw, (i // cols) * ph, pw, ph, label, 2)
     sheet.save(GALERIA / "fase_c_ui.png")
 
 

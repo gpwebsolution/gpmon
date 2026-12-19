@@ -51,19 +51,13 @@ class _SlotsOverlayState extends State<SlotsOverlay>
     return v == 'blue' ? 'blue' : 'red';
   }
 
-  List<Color> get _slot1 => switch (_version) {
-        'blue' => Phase5Palettes.slots4,
-        'green' => Phase5Palettes.slots3,
-        _ => Phase5Palettes.slots1
-      };
-  List<Color> get _slot2 => switch (_version) {
-        'blue' => Phase5Palettes.slots2,
-        _ => Phase5Palettes.slots2
-      };
-  List<Color> get _slot3 => switch (_version) {
-        'blue' => Phase5Palettes.slots3,
-        _ => Phase5Palettes.slots3
-      };
+  List<Color> get _slot1 => Phase5Palettes.slots1;
+  List<Color> get _slot2 =>
+      _version == 'blue' ? Phase5Palettes.slotsBlue2 : Phase5Palettes.slots2;
+  List<Color> get _slot3 =>
+      _version == 'blue' ? Phase5Palettes.slotsBlue3 : Phase5Palettes.slots3;
+  List<Color> get _slot4 =>
+      _version == 'blue' ? Phase5Palettes.slotsBlue4 : Phase5Palettes.slots4;
 
   @override
   void initState() {
@@ -211,7 +205,7 @@ class _SlotsOverlayState extends State<SlotsOverlay>
     final palette = switch (wheel) {
       1 => _slot2,
       2 => _slot3,
-      _ => Phase5Palettes.slots4,
+      _ => _slot4,
     };
     return Positioned(
       left: xs[wheel - 1],
