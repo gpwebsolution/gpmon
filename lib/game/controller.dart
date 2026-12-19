@@ -11,8 +11,10 @@ import 'app_state.dart';
 import 'audio.dart';
 import 'battle.dart';
 import 'data.dart';
+import 'daycare_logic.dart';
 import 'encounter_transition.dart';
 import 'field_moves.dart';
+import 'gym_rewards.dart';
 import 'haptics.dart';
 import 'input.dart';
 import 'key_bindings.dart';
@@ -36,10 +38,17 @@ class DialogRequest {
   final List<String> pages;
   final List<String> choices;
   final String? iconAsset;
+  final String? tradeGive;
+  final String? tradeReceive;
   final void Function(int)? onChoice;
   final VoidCallback? onDone;
   DialogRequest(this.pages,
-      {this.choices = const [], this.iconAsset, this.onChoice, this.onDone});
+      {this.choices = const [],
+      this.iconAsset,
+      this.tradeGive,
+      this.tradeReceive,
+      this.onChoice,
+      this.onDone});
 }
 
 /// Faixas de latitude da Rota 23 e a insígnia exigida pelo guarda (índice
@@ -108,6 +117,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
   ShopDef? activeShop;
   bool dexOpen = false;
   bool pcOpen = false;
+  bool slotsOpen = false;
   bool endingOpen = false;
   bool encounterPending = false;
   String? hint;
@@ -425,6 +435,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     activeShop = null;
     dexOpen = false;
     pcOpen = false;
+    slotsOpen = false;
     encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;
@@ -447,6 +458,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     activeShop = null;
     dexOpen = false;
     pcOpen = false;
+    slotsOpen = false;
     encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;
@@ -568,12 +580,16 @@ class GameController extends ChangeNotifier implements ScriptHost {
     List<String> pages, {
     List<String> choices = const [],
     String? iconAsset,
+    String? tradeGive,
+    String? tradeReceive,
     void Function(int)? onChoice,
     VoidCallback? onDone,
   }) {
     dialog = DialogRequest(pages,
         choices: choices,
         iconAsset: iconAsset,
+        tradeGive: tradeGive,
+        tradeReceive: tradeReceive,
         onChoice: onChoice,
         onDone: onDone);
     screens.push(AppScreen.dialog);
@@ -869,6 +885,24 @@ class GameController extends ChangeNotifier implements ScriptHost {
     notifyListeners();
   }
 
+  void openSlots() {
+    if (slotsOpen) return;
+    slotsOpen = true;
+    screens.push(AppScreen.slots);
+    game?.overlays.add('slots');
+    notifyListeners();
+  }
+
+  void closeSlots() {
+    if (!slotsOpen) return;
+    slotsOpen = false;
+    game?.overlays.remove('slots');
+    if (screens.top == AppScreen.slots) screens.pop();
+    notifyListeners();
+  }
+
+  void refresh() => notifyListeners();
+
   @override
   Future<void> fade(bool out) async {
     final g = game;
@@ -962,6 +996,9 @@ class GameController extends ChangeNotifier implements ScriptHost {
       },
     );
   }
+
+  /// Soma 1 EXP à criatura na Creche Pokémon a cada passo no overworld.
+  void tickDaycareStep() => DaycareLogic(state).tickStep();
 
   /// Consome um passo do Jogo do Safari; dispara o game over ao zerar.
   bool tickSafariStep() {
@@ -1261,6 +1298,156 @@ class GameController extends ChangeNotifier implements ScriptHost {
     );
   }
 
+  // ------------------------------------------------------------ creche
+  /// Creche Pokémon da Rota 5 (`Daycare.asm`): aceita um POKéMON (sem HM),
+  /// soma 1 EXP por passo e devolve por (níveis ganhos + 1) × ¥100.
+  void _interactDaycare() {
+    final logic = DaycareLogic(state);
+    if (logic.inUse) {
+      _withdrawDaycare(logic);
+      return;
+    }
+    showDialog(
+      [
+        Data.string(
+          'daycare_intro',
+          'Eu cuido de uma\nCRECHE Pokémon!\nGostaria que eu\ncuidasse de um de\nseus POKéMON?',
+        ),
+      ],
+      choices: [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')],
+      onChoice: (i) {
+        if (i != 0) {
+          showDialog([
+            Data.string('daycare_come_again', 'Tudo bem então,\nvolte sempre.'),
+          ]);
+          return;
+        }
+        if (state.team.length <= 1) {
+          showDialog([
+            Data.string(
+              'daycare_only_one',
+              'Você só tem um\nPOKéMON com você.',
+            ),
+          ]);
+          return;
+        }
+        final labels = [
+          for (final c in state.team) c.name,
+          Data.string('daycare_cancel', 'CANCELAR'),
+        ];
+        showDialog(
+          [
+            Data.string(
+              'daycare_which_mon',
+              'Qual POKéMON\ndeveria cuidar?',
+            ),
+          ],
+          choices: labels,
+          onChoice: (j) {
+            if (j < 0 || j >= state.team.length) {
+              showDialog([
+                Data.string(
+                    'daycare_come_again', 'Tudo bem então,\nvolte sempre.'),
+              ]);
+              return;
+            }
+            if (!logic.deposit(j)) {
+              showDialog([
+                Data.string(
+                  'daycare_cant_hm',
+                  'Não posso aceitar um\nPOKéMON que conhece\num golpe HM.',
+                ),
+              ]);
+              return;
+            }
+            final mon = state.daycareMon!;
+            AudioService.instance.cry(mon.speciesId);
+            showDialog([
+              Data.format(
+                'daycare_will_look_after',
+                {'name': mon.name},
+                'Certo, vou cuidar\nde {name}\npor um tempo.',
+              ),
+              Data.string(
+                'daycare_come_see_me',
+                'Venha me ver\ndaqui a pouco.',
+              ),
+            ]);
+          },
+        );
+      },
+    );
+  }
+
+  void _withdrawDaycare(DaycareLogic logic) {
+    final q = logic.quote()!;
+    final name = q.mon.name;
+    final pages = <String>[
+      if (q.grown == 0)
+        Data.format(
+          'daycare_needs_more_time',
+          {'name': name},
+          'Já voltou? Seu {name}\nprecisa de mais tempo\ncomigo.',
+        )
+      else
+        Data.format(
+          'daycare_grown',
+          {'name': name, 'grown': '${q.grown}'},
+          'Seu {name}\ncresceu muito!\n\nEm nível, cresceu\n{grown}!\n\nNão sou ótimo?',
+        ),
+    ];
+    if (state.team.length >= 6) {
+      pages.add(Data.string(
+        'daycare_no_room',
+        'Você não tem espaço\npara este POKéMON!',
+      ));
+      showDialog(pages);
+      return;
+    }
+    pages.add(Data.format(
+      'daycare_owe',
+      {'cost': '${q.cost}'},
+      'Você me deve ¥{cost}\npela devolução\ndeste POKéMON.',
+    ));
+    showDialog(
+      pages,
+      choices: [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')],
+      onChoice: (i) {
+        if (i != 0) {
+          showDialog([
+            Data.string('daycare_come_again', 'Tudo bem então,\nvolte sempre.'),
+          ]);
+          return;
+        }
+        if (state.money < q.cost) {
+          showDialog([
+            Data.string(
+              'daycare_no_money',
+              'Ah, você não tem\ndinheiro suficiente!',
+            ),
+          ]);
+          return;
+        }
+        state.spendMoney(q.cost);
+        logic.withdraw();
+        AudioService.instance.sfx('sfx_buy');
+        AudioService.instance.cry(q.mon.speciesId);
+        showDialog([
+          Data.format(
+            'daycare_heres_mon',
+            {'name': name},
+            'Obrigado! Aqui está\nseu {name}!',
+          ),
+          Data.format(
+            'daycare_got_back',
+            {'name': name},
+            'Você recebeu\n{name} de volta!',
+          ),
+        ]);
+      },
+    );
+  }
+
   /// Guardas dos portões da Ciclovia e da Rota 22.
   void _interactRouteGateGuard(String textId) {
     switch (textId) {
@@ -1364,6 +1551,10 @@ class GameController extends ChangeNotifier implements ScriptHost {
     }
     if (_route23GuardBadges.containsKey(textId)) {
       _interactRoute23Guard(textId!);
+      return;
+    }
+    if (textId == 'TEXT_DAYCARE_GENTLEMAN') {
+      _interactDaycare();
       return;
     }
     final trade = Data.tradeForTextId(textId);
@@ -1522,11 +1713,15 @@ class GameController extends ChangeNotifier implements ScriptHost {
         state.addCreature(received);
         state.flags.add(flag);
         AudioService.instance.sfx('sfx_trade');
-        showDialog([
-          _tradeText('trade_connect', trade),
-          _tradeText('trade_done', trade),
-          _tradeText('trade_${trade.dialogSet}_thanks', trade),
-        ]);
+        showDialog(
+          [
+            _tradeText('trade_connect', trade),
+            _tradeText('trade_done', trade),
+            _tradeText('trade_${trade.dialogSet}_thanks', trade),
+          ],
+          tradeGive: trade.giveSpecies,
+          tradeReceive: trade.receiveSpecies,
+        );
       },
     );
   }
@@ -1703,10 +1898,13 @@ class GameController extends ChangeNotifier implements ScriptHost {
       ),
     ];
     AudioService.instance.sfx('sfx_heal_ailment');
+    game?.startFishingAnim();
     switch (outcome.kind) {
       case FishingOutcomeKind.bite:
         pages.add(Data.string('fishing_bite', 'Oh!\nÉ uma fisgada!'));
+        game?.showPlayerEmote('shock');
         showDialog(pages, onDone: () {
+          game?.stopFishingAnim();
           final species = outcome.species;
           final level = outcome.level;
           if (species == null || level == null) return;
@@ -1714,12 +1912,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
         });
       case FishingOutcomeKind.noNibble:
         pages.add(Data.string('fishing_no_nibble', 'Nem uma mordida!'));
-        showDialog(pages);
+        showDialog(pages, onDone: () => game?.stopFishingAnim());
       case FishingOutcomeKind.nothingHere:
         pages.add(
           Data.string('fishing_nothing', 'Parece que não há\nnada aqui.'),
         );
-        showDialog(pages);
+        showDialog(pages, onDone: () => game?.stopFishingAnim());
     }
   }
 
@@ -1974,6 +2172,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
         var earnedBadge = false;
         if (trainerId != null && trainer != null) {
           state.flags.add('beat:$trainerId');
+          final gymReward = gymRewardFor(trainer.mapId, trainer.trainerClass);
           var badgePrize = 0;
           final badgeIndex = trainer.badge;
           if (badgeIndex != null &&
@@ -1983,7 +2182,15 @@ class GameController extends ChangeNotifier implements ScriptHost {
             state.setBadge(badgeIndex);
             badgePrize = 500;
             earnedBadge = true;
+            if (gymReward != null) state.addItem(gymReward.tm, 1);
           }
+          final tmMessage = earnedBadge && gymReward != null
+              ? Data.format(
+                  'gym_tm_received',
+                  {'tm': Data.items[gymReward.tm]?.name ?? gymReward.tm},
+                  'Você recebeu ${gymReward.tm.toUpperCase()}!',
+                )
+              : null;
           final prize =
               trainer.strongestLevel * trainer.moneyBonus + badgePrize;
           state.addMoney(prize);
@@ -1994,12 +2201,14 @@ class GameController extends ChangeNotifier implements ScriptHost {
             showDialog([
               'Você recebeu ¥$prize!',
               if (badgePrize > 0) 'Insígnia conquistada! +¥$badgePrize',
+              if (tmMessage != null) tmMessage,
               ...npc.afterLines,
             ]);
           } else if (!scripted) {
             showDialog([
               'Você recebeu ¥$prize!',
               if (badgePrize > 0) 'Insígnia conquistada! +¥$badgePrize',
+              if (tmMessage != null) tmMessage,
             ]);
           }
         }

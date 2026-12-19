@@ -313,9 +313,9 @@ String badgeIconAsset(int index) => 'assets/images/badges/badge_$index.png';
 String playerSpriteFor(String gender) => gender == 'girl' ? 'girl' : 'red';
 
 class GameState {
-  static const currentSaveVersion = 7;
+  static const currentSaveVersion = 8;
 
-  /// Menor save ainda aceito (v6 é migrado adicionando `gameVersion` red).
+  /// Menor save ainda aceito (v6/v7 são migrados; v8 adiciona a creche).
   static const minReadableSaveVersion = 6;
   static const boxCount = 12;
   static const boxSize = 20;
@@ -361,6 +361,10 @@ class GameState {
   int safariBalls;
   int safariSteps;
 
+  /// Criatura deixada na Creche Pokémon e o nível-base da última visita.
+  Creature? daycareMon;
+  int daycareStartLevel;
+
   String lastCenterMap;
   int lastCenterX;
   int lastCenterY;
@@ -393,6 +397,8 @@ class GameState {
     this.repelSteps = 0,
     this.safariBalls = 0,
     this.safariSteps = 0,
+    this.daycareMon,
+    this.daycareStartLevel = 0,
     required this.lastCenterMap,
     required this.lastCenterX,
     required this.lastCenterY,
@@ -476,6 +482,12 @@ class GameState {
         'repelSteps': repelSteps,
         'safariBalls': safariBalls,
         'safariSteps': safariSteps,
+        'daycare': daycareMon == null
+            ? null
+            : {
+                'mon': daycareMon!.toJson(),
+                'startLevel': daycareStartLevel,
+              },
         'lastCenter': {
           'map': lastCenterMap,
           'x': lastCenterX,
@@ -542,6 +554,13 @@ class GameState {
     }
 
     final mergedOptions = normalizeOptions(_asMap(j['options']));
+    final daycareRaw = _asMap(j['daycare']);
+    final daycareMonRaw = daycareRaw['mon'];
+    final daycareMon =
+        daycareMonRaw is Map ? Creature.fromJson(_asMap(daycareMonRaw)) : null;
+    final daycareStart = daycareMon == null
+        ? 0
+        : _asInt(daycareRaw['startLevel'], 1).clamp(1, 100);
 
     return GameState(
       saveVersion: currentSaveVersion,
@@ -572,6 +591,8 @@ class GameState {
       repelSteps: max(0, _asInt(j['repelSteps'])),
       safariBalls: max(0, _asInt(j['safariBalls'])),
       safariSteps: max(0, _asInt(j['safariSteps'])),
+      daycareMon: daycareMon,
+      daycareStartLevel: daycareStart,
       lastCenterMap: lastMap,
       lastCenterX: lastX,
       lastCenterY: lastY,
@@ -864,7 +885,7 @@ class SaveService {
       return null;
     }
     if (version > GameState.currentSaveVersion) return null;
-    // O save v6/v7 exige envelope + checksum FNV-1a válido; remover o campo ou
+    // O save v6+ exige envelope + checksum FNV-1a válido; remover o campo ou
     // gravar o estado solto não pode contornar a verificação.
     final checksum = map['checksum'];
     if (stateJson is! Map ||

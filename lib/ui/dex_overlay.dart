@@ -6,9 +6,11 @@ import '../game/audio.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
 import '../game/dex_logic.dart';
+import '../game/town_map.dart';
 import '../game/input.dart';
 import 'fx/creature_sprite.dart';
 import 'gb.dart';
+import 'town_map_view.dart';
 
 class DexOverlay extends StatefulWidget {
   final GameController ctrl;
@@ -180,6 +182,7 @@ class _DexOverlayState extends State<DexOverlay> {
     if (entries.isEmpty) return const SizedBox.shrink();
     final e = entries[_cursor.clamp(0, entries.length - 1)];
     final sp = e.species;
+    final area = TownMap.areaFor(sp.id, c.state.gameVersion);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -253,24 +256,63 @@ class _DexOverlayState extends State<DexOverlay> {
         ]),
         const SizedBox(height: 2),
         Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) => FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.topLeft,
-              child: SizedBox(
-                width: constraints.maxWidth,
-                child: Text(
-                  e.seen
-                      ? sp.description
-                      : Data.string(
-                          'dex_unknown',
-                          'Ainda não há dados sobre esta criatura.',
+          child: area.isNotEmpty
+              ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(Data.string('dex_area', 'AREA'),
+                        style: Gb.text(size: 7, color: Gb.mid)),
+                    const SizedBox(height: 1),
+                    TownMapView(nests: area, height: 58),
+                  ]),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.topLeft,
+                      child: SizedBox(
+                        width: 82,
+                        child: Text(
+                          e.seen
+                              ? sp.description
+                              : Data.string(
+                                  'dex_unknown',
+                                  'Ainda não há dados sobre esta criatura.',
+                                ),
+                          style: Gb.text(size: 7),
                         ),
-                  style: Gb.text(size: 7),
+                      ),
+                    ),
+                  ),
+                ])
+              : LayoutBuilder(
+                  builder: (context, constraints) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.topLeft,
+                          child: SizedBox(
+                            width: constraints.maxWidth,
+                            child: Text(
+                              e.seen
+                                  ? sp.description
+                                  : Data.string(
+                                      'dex_unknown',
+                                      'Ainda não há dados sobre esta criatura.',
+                                    ),
+                              style: Gb.text(size: 7),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Text(
+                        Data.string('dex_area_unknown', 'ÁREA DESCONHECIDA'),
+                        style: Gb.text(size: 7, color: Gb.mid),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-          ),
         ),
         Text(Data.string('dex_cry_hint', 'A: cry   B: voltar'),
             style: Gb.text(size: 7, color: Gb.mid)),

@@ -78,6 +78,7 @@ Future<RpgGame> _bootAndPaint(WidgetTester tester, GameController ctrl) async {
   final game = RpgGame(ctrl);
   ctrl.game = game;
   game.overlays.addEntry('hint', (_, __) => const SizedBox.shrink());
+  game.overlays.addEntry('slots', (_, __) => const SizedBox.shrink());
   game.onGameResize(Vector2(160, 144));
   await tester.runAsync(game.onLoad);
   await tester.pump();
@@ -484,9 +485,11 @@ void main() {
     ctrl.state.addItem('coin_case', 1);
     ctrl.state.addCoins(50);
     game.interact();
-    expect(ctrl.dialog, isNotNull);
-    expect(ctrl.dialog!.pages.first, isNot(contains('COIN CASE')));
-    expect(ctrl.state.coins, isNot(equals(50)));
+    expect(ctrl.dialog, isNull);
+    expect(ctrl.slotsOpen, isTrue);
+    expect(ctrl.state.coins, 50);
+    ctrl.closeSlots();
+    expect(ctrl.slotsOpen, isFalse);
   });
 
   testWidgets('interruptor da Mansão alterna a passagem secreta',

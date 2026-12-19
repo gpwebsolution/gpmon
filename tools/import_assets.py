@@ -17,7 +17,10 @@ Pipeline nativo:
      `assets/images/trainers/<classe>.png`, na ordem de
      `data/trainers/pic_pointers_money.asm`;
   7. importa os ícones 16×16 de party/PC a partir de `data/icon_pointers.asm`
-     e `data/pokemon/menu_icons.asm` para `assets/images/pokemon/icons/`.
+     e `data/pokemon/menu_icons.asm` para `assets/images/pokemon/icons/`;
+  8. importa os gráficos nativos da Fase 5 (Town Map, ficha, caça-níqueis,
+     troca, emotes, título, splash, intro, créditos e overworld) para
+     `assets/images/ui/` e `assets/images/overworld/`.
 
 Uso:
     python3 tools/import_assets.py --pokered /tmp/pokered
@@ -53,6 +56,8 @@ GALLERY_DIR = ROOT / "docs" / "galeria"
 TRAINERS_DIR = ROOT / "assets" / "images" / "trainers"
 CHARS_DIR = ROOT / "assets" / "images" / "chars" / "gen1"
 FX_DIR = ROOT / "assets" / "images" / "fx"
+UI_DIR = ROOT / "assets" / "images" / "ui"
+OVERWORLD_DIR = ROOT / "assets" / "images" / "overworld"
 # Ícones de party/PC do Red: 9 formas simétricas (metade esquerda + XFLIP) e o
 # fóssil/helix, que usa os 4 tiles sem espelhamento.
 ICON_SHAPES = {
@@ -482,6 +487,193 @@ def import_world_sprites(pokered: Path) -> int:
     return len(sprites)
 
 
+
+PHASE5_UI = {
+    "town_map/town_map_cursor.png": "town_map_cursor.png",
+    "town_map/mon_nest_icon.png": "mon_nest_icon.png",
+    "trainer_card/trainer_info.png": "trainer_info.png",
+    "trainer_card/badges.png": "badges.png",
+    "trainer_card/badge_numbers.png": "badge_numbers.png",
+    "trainer_card/blank_leader_names.png": "blank_leader_names.png",
+    "trainer_card/circle_tile.png": "circle_tile.png",
+    "slots/red_slots_1.png": "slots_red_1.png",
+    "slots/red_slots_2.png": "slots_red_2.png",
+    "slots/blue_slots_1.png": "slots_blue_1.png",
+    "slots/blue_slots_2.png": "slots_blue_2.png",
+    "slots/green_slots_1.png": "slots_green_1.png",
+    "slots/green_slots_2.png": "slots_green_2.png",
+    "trade/game_boy.png": "trade_game_boy.png",
+    "trade/link_cable.png": "trade_link_cable.png",
+    "trade/bubble.png": "trade_bubble.png",
+    "trade/cable_ball.png": "trade_cable_ball.png",
+    "title/pokemon_logo.png": "title_pokemon_logo.png",
+    "title/red_version.png": "title_red_version.png",
+    "title/blue_version.png": "title_blue_version.png",
+    "title/player.png": "title_player.png",
+    "title/gamefreak_inc.png": "title_gamefreak_inc.png",
+    "splash/copyright.png": "splash_copyright.png",
+    "splash/gamefreak_presents.png": "splash_gamefreak_presents.png",
+    "splash/gamefreak_logo.png": "splash_gamefreak_logo.png",
+    "splash/falling_star.png": "splash_falling_star.png",
+    "intro/gengar.png": "intro_gengar.png",
+    "intro/red_nidorino_1.png": "intro_red_nidorino_1.png",
+    "intro/red_nidorino_2.png": "intro_red_nidorino_2.png",
+    "intro/red_nidorino_3.png": "intro_red_nidorino_3.png",
+    "intro/blue_jigglypuff_1.png": "intro_blue_jigglypuff_1.png",
+    "intro/blue_jigglypuff_2.png": "intro_blue_jigglypuff_2.png",
+    "intro/blue_jigglypuff_3.png": "intro_blue_jigglypuff_3.png",
+    "credits/the_end.png": "credits_the_end.png",
+}
+PHASE5_OVERWORLD = {
+    "emotes/question.png": "emote_question.png",
+    "emotes/happy.png": "emote_happy.png",
+    "emotes/shock.png": "emote_shock.png",
+    "overworld/battle_transition.png": "battle_transition.png",
+    "overworld/fishing_rod.png": "fishing_rod.png",
+    "overworld/heal_machine.png": "heal_machine.png",
+    "overworld/red_fish_front.png": "red_fish_front.png",
+    "overworld/red_fish_back.png": "red_fish_back.png",
+    "overworld/red_fish_side.png": "red_fish_side.png",
+    "overworld/shadow.png": "shadow.png",
+    "overworld/smoke.png": "smoke.png",
+    "overworld/spinners.png": "spinners.png",
+    "player/red.png": "player_red.png",
+    "player/redb.png": "player_redb.png",
+    "player/shrink1.png": "player_shrink1.png",
+    "player/shrink2.png": "player_shrink2.png",
+    "sprites/red.png": "red_walk.png",
+    "sprites/red_bike.png": "red_bike.png",
+    "sprites/seel.png": "red_surf.png",
+    "pokedex/pokedex.png": "pokedex.png",
+}
+
+# Sprites de UI/overworld em que o branco externo deve ficar transparente.
+PHASE5_TRANSPARENT = {
+    "emote_question.png", "emote_happy.png", "emote_shock.png",
+    "battle_transition.png", "fishing_rod.png", "heal_machine.png",
+    "red_fish_front.png", "red_fish_back.png", "red_fish_side.png",
+    "shadow.png", "smoke.png", "spinners.png", "red_walk.png", "red_bike.png",
+    "player_red.png", "player_redb.png", "player_shrink1.png",
+    "player_shrink2.png", "pokedex.png", "red_surf.png",
+    "town_map_cursor.png", "mon_nest_icon.png",
+    "title_player.png", "title_pokemon_logo.png",
+    "title_red_version.png", "title_blue_version.png",
+    "title_gamefreak_inc.png", "splash_copyright.png",
+    "splash_gamefreak_presents.png", "splash_gamefreak_logo.png",
+    "splash_falling_star.png", "trade_game_boy.png", "trade_link_cable.png",
+    "trade_bubble.png", "trade_cable_ball.png",
+    "slots_red_1.png", "slots_red_2.png", "slots_blue_1.png",
+    "slots_blue_2.png", "slots_green_1.png", "slots_green_2.png",
+    "credits_the_end.png",
+}
+
+
+def _native_rgba(src: Path, *, transparent: bool) -> Image.Image:
+    """Converte um PNG nativo (4 tons ou 1 bit) para RGBA na paleta DMG."""
+    if transparent:
+        return _transparent_background(Image.open(src))
+    gray = Image.open(src).convert("L")
+    out = Image.new("RGBA", gray.size, (0, 0, 0, 255))
+    pixels = out.load()
+    for y in range(gray.height):
+        for x in range(gray.width):
+            value = gray.getpixel((x, y))
+            tone = min(GRAY_TO_DMG, key=lambda level: abs(level - value))
+            pixels[x, y] = (*GRAY_TO_DMG[tone], 255)
+    return out
+
+
+def _rle_town_map(pokered: Path) -> Image.Image:
+    """Expande `town_map.rle` nos 20×18 tiles usando o atlas 4×4 de 8×8."""
+    atlas = Image.open(pokered / "gfx/town_map/town_map.png").convert("L")
+    tiles = [
+        atlas.crop(((i % 4) * 8, (i // 4) * 8, (i % 4) * 8 + 8, (i // 4) * 8 + 8))
+        for i in range(16)
+    ]
+    raw = (pokered / "gfx/town_map/town_map.rle").read_bytes()
+    indices: list[int] = []
+    i = 0
+    while i < len(raw):
+        value = raw[i]
+        i += 1
+        if value == 0:
+            break
+        tile, count = value >> 4, value & 0x0F
+        indices.extend([tile] * count)
+    if len(indices) != 360:
+        raise SystemExit(
+            f"pokered: town_map.rle expandiu {len(indices)} tiles, esperado 360"
+        )
+    out = Image.new("L", (160, 144), 255)
+    for index, tile in enumerate(indices):
+        out.paste(tiles[tile], ((index % 20) * 8, (index // 20) * 8))
+    tmp = UI_DIR / ".town_map.tmp.png"
+    out.save(tmp)
+    image = _native_rgba(tmp, transparent=False)
+    tmp.unlink()
+    return image
+
+
+def _slot_map(pokered: Path, version: str) -> Image.Image:
+    """Compõe a tela do caça-níqueis a partir do tilemap nativo 20×12."""
+    sheet = Image.open(pokered / f"gfx/slots/{version}_slots_1.png").convert("RGBA")
+    raw = (pokered / "gfx/slots/slots.tilemap").read_bytes()
+    if len(raw) != 240:
+        raise SystemExit(
+            f"pokered: slots.tilemap tem {len(raw)} bytes, esperado 240"
+        )
+    out = Image.new("L", (160, 144), 255)
+    dp = out.load()
+    cols = sheet.width // 8
+    for index, tile_index in enumerate(raw):
+        tx = (tile_index % cols) * 8
+        ty = (tile_index // cols) * 8
+        for y in range(8):
+            for x in range(8):
+                value = sheet.getpixel((tx + x, ty + y))
+                gray = value[0] if isinstance(value, tuple) else value
+                dp[(index % 20) * 8 + x, (index // 20) * 8 + y] = gray
+    return out
+
+
+def import_phase5_assets(pokered: Path) -> int:
+    """Importa os gráficos nativos da Fase 5."""
+    UI_DIR.mkdir(parents=True, exist_ok=True)
+    OVERWORLD_DIR.mkdir(parents=True, exist_ok=True)
+    count = 0
+    for relative, name in PHASE5_UI.items():
+        source = pokered / "gfx" / relative
+        if not source.is_file():
+            raise SystemExit(f"pokered: falta {source}")
+        image = _native_rgba(source, transparent=name in PHASE5_TRANSPARENT)
+        image.save(UI_DIR / name)
+        count += 1
+    for relative, name in PHASE5_OVERWORLD.items():
+        source = pokered / "gfx" / relative
+        if not source.is_file():
+            raise SystemExit(f"pokered: falta {source}")
+        image = _native_rgba(source, transparent=name in PHASE5_TRANSPARENT)
+        image.save(OVERWORLD_DIR / name)
+        count += 1
+
+    town_map = _rle_town_map(pokered)
+    town_map.save(UI_DIR / "town_map.png")
+    count += 1
+    for version in ("red", "blue", "green"):
+        map_img = _slot_map(pokered, version)
+        # Converte tons 0/85/170/255 para a paleta DMG canônica.
+        rgba = Image.new("RGBA", map_img.size, (0, 0, 0, 255))
+        pixels = rgba.load()
+        for y in range(map_img.height):
+            for x in range(map_img.width):
+                value = map_img.getpixel((x, y))
+                tone = min(GRAY_TO_DMG, key=lambda level: abs(level - value))
+                pixels[x, y] = (*GRAY_TO_DMG[tone], 255)
+        rgba.save(UI_DIR / f"slots_{version}_bg.png")
+        count += 1
+    print(f"fase 5: {count} gráficos nativos em {UI_DIR} e {OVERWORLD_DIR}")
+    return count
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--src", type=Path, default=ROOT / "assets_src/pokemon_raw")
@@ -673,6 +865,8 @@ def main() -> int:
                 f"move tiles: {image.width}×{image.height} em "
                 f"{FX_DIR / f'gen1_move_anim_{index}.png'}"
             )
+
+        import_phase5_assets(args.pokered)
 
     print(f"galeria: {GALLERY_DIR}")
     return 0

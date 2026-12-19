@@ -28,6 +28,7 @@ import 'ui/ending_overlay.dart';
 import 'ui/pause_overlay.dart';
 import 'ui/pc_overlay.dart';
 import 'ui/shop_overlay.dart';
+import 'ui/slots_overlay.dart';
 import 'ui/fx/atlas.dart';
 import 'ui/fx/fx_layer.dart';
 import 'ui/fx/gen1_battle_anim.dart';
@@ -213,6 +214,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                 safeArea: false);
           },
           'pause': (context, g) => overlay(PauseOverlay(ctrl: ctrl)),
+          'slots': (context, g) => overlay(SlotsOverlay(ctrl: ctrl)),
           'shop': (context, g) {
             final shop = ctrl.activeShop;
             if (shop == null) return const SizedBox.shrink();

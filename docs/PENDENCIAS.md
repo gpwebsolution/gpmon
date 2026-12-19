@@ -1,6 +1,6 @@
 # PENDÊNCIAS — o que só o autor pode fornecer / decisões em aberto
 
-Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 
 ## Recursos que só o autor pode fornecer (Fase 3+)
 
@@ -57,8 +57,20 @@ nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
 - **Resolvido:** runtime, dados, mapas, scripts, áudio e testes agora são
   exclusivamente Gen 1; 109 entradas de áudio v1 e os assets legados foram
   removidos. O manifesto tem 295 entradas / 334 OGGs (11,16 MB, pico 0,899) e
-  a suíte tem 911 testes verdes. Ver `CHANGELOG.md` e
+  a suíte tem 939 testes verdes. Ver `CHANGELOG.md` e
   `docs/evidencia/v1_dependencias.md`.
+
+## Fase 5 (red-replica) — arte nativa de UI e overworld (2026-12-18)
+
+- **Resolvido:** `tools/import_assets.py --pokered` importa os gráficos
+  nativos do Red para `assets/images/ui/` e `assets/images/overworld/`
+  (título, splash, intro, créditos, Town Map 160×144 de `town_map.rle`, ficha
+  do treinador, caça-níqueis, troca, emotes, jogador/bicicleta/surf/pesca,
+  sombra, fumaça, spinners, transição, cura e Pokédex). O runtime aplica
+  `PaletteImage`/`NativeSheetImage`/`Phase5Palettes` no modo COR e mantém o
+  PNG DMG no VERDE. Slots, troca/Cabo Link, GPDex AREA, mapa de VOAR, ficha
+  do treinador e sprites de mundo estão integrados; `test/phase5_ui_test.dart`
+  e goldens atualizados (**939 verdes**). Alterações ainda locais (sem commit).
 
 ## Decisões em aberto
 
@@ -120,8 +132,10 @@ Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).
   vendem as bebidas e a menina troca cada uma por TM13/TM48/TM49. Os **ajudantes do Prof. Carvalho** entregam HM05 com 10 espécies, LOCALIZADOR
   com 30 e PARTILHA EXP. com 50, em `test/oaks_aide_test.dart`. Os **portões da
   Ciclovia** (bicicleta), da **Rota 22** (Insígnia Rocha) e da **Rota 23** (7
-  insígnias) bloqueiam a passagem, em `test/route_gates_test.dart`. Faltam
-  demais eventos de história e chamadas customizadas.
+  insígnias) bloqueiam a passagem, em `test/route_gates_test.dart`. A **Creche
+  Pokémon** da Rota 5 foi modelada em `daycare_logic.dart` + save v8 (depósito,
+  EXP por passo, taxa e golpes). Faltam demais eventos de história e chamadas
+  customizadas.
   **P2-T2c:** o app já sobe na Gen 1 (`main.dart`),
   começa em `reds_house_2f` e o Oak entrega o inicial; a arte de itens foi
   regenerada na Fase C e o conteúdo v1 foi aposentado na Fase D.

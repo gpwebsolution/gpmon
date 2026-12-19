@@ -34,10 +34,9 @@ Saída: `build/app/outputs/flutter-apk/` (uma variante por ABI).
 
 ## Assinatura
 
-- O build atual cai **silenciosamente** para a chave de debug quando
-  `android/key.properties` não existe. **A Fase 7 vai remover esse fallback**:
-  sem `key.properties`, o build release deve **falhar** (evita publicar APK
-  assinado com debug). Até lá, confira o certificado antes de distribuir.
+- O build release **falha** quando `android/key.properties` não existe (evita
+  publicar APK assinado com a chave de debug); builds `--debug` continuam
+  funcionando sem o arquivo. Confira o certificado antes de distribuir.
 - Keystore, `key.properties` e `local.properties` nunca vão para o git.
 
 ## Tamanho e desempenho

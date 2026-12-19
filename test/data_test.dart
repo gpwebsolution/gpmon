@@ -398,7 +398,7 @@ void main() {
       expect(await SaveService.load(slot: 0), isNull);
     });
 
-    test('save v6 é migrado para v7 e assume a versão Red', () async {
+    test('save v6 é migrado para v8 e assume a versão Red', () async {
       await SaveService.save(
         GameState.newGame()..playerName = 'V6',
         slot: 0,
@@ -416,18 +416,54 @@ void main() {
       SaveService.lastDiscardedSaveVersion = null;
       final loaded = await SaveService.load(slot: 0);
       expect(loaded, isNotNull);
-      expect(loaded!.saveVersion, 7);
+      expect(loaded!.saveVersion, 8);
       expect(loaded.gameVersion, 'red');
       expect(loaded.playerName, 'V6');
+      expect(loaded.daycareMon, isNull);
       expect(SaveService.lastDiscardedSaveVersion, isNull);
     });
 
-    test('save v7 da versão Azul preserva a versão', () async {
+    test('save v7 é migrado para v8 sem perder dados', () async {
+      await SaveService.save(GameState.newGame()..playerName = 'V7', slot: 0);
+      final key = 'gpmon_save_v2_slot0';
+      final raw = await SaveService.storage.read(key);
+      final envelope = jsonDecode(raw!) as Map<String, dynamic>;
+      final state = Map<String, dynamic>.from(envelope['state'] as Map);
+      state['saveVersion'] = 7;
+      state.remove('daycare');
+      envelope['state'] = state;
+      envelope['checksum'] = _fnv(jsonEncode(state));
+      await SaveService.storage.write(key, jsonEncode(envelope));
+
+      final loaded = await SaveService.load(slot: 0);
+      expect(loaded, isNotNull);
+      expect(loaded!.saveVersion, 8);
+      expect(loaded.playerName, 'V7');
+      expect(loaded.daycareMon, isNull);
+      expect(loaded.daycareStartLevel, 0);
+    });
+
+    test('save v8 da versão Azul preserva a versão', () async {
       await SaveService.save(GameState.newGame(gameVersion: 'blue'), slot: 0);
       final loaded = await SaveService.load(slot: 0);
       expect(loaded, isNotNull);
-      expect(loaded!.saveVersion, 7);
+      expect(loaded!.saveVersion, 8);
       expect(loaded.gameVersion, 'blue');
+    });
+
+    test('save v8 preserva a criatura na Creche Pokémon', () async {
+      final state = GameState.newGame();
+      final mon = Creature.create('pidgey', 5)..xp = 137;
+      state
+        ..daycareMon = mon
+        ..daycareStartLevel = 5;
+      await SaveService.save(state, slot: 0);
+
+      final loaded = await SaveService.load(slot: 0);
+      expect(loaded, isNotNull);
+      expect(loaded!.daycareMon!.speciesId, 'pidgey');
+      expect(loaded.daycareMon!.xp, 137);
+      expect(loaded.daycareStartLevel, 5);
     });
 
     test('save v6 sem checksum ou sem envelope é rejeitado', () async {

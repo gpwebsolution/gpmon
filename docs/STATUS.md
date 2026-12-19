@@ -5,8 +5,61 @@ Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (f07de88)
 **Nota de baseline:** `main` permanece em `f07de88`; o trabalho Gen 1 está em
 `red-replica`. O checkout atual segue em `red-replica`.
-**Versão:** 2.0.0+3 · **Fase atual:** F52 — documentação, QA e release (parcial)
-**PARADO EM:** **F52 — documentação e versão 2.0.0+3 concluídas; QA em aparelho/release por ABI pendentes** (branch `red-replica`), com **911 testes verdes**, `dart format` limpo, `flutter analyze` 0 issues, `check_assets.py` 0 erros (12 avisos de duplicados legados), `check_audio.py --pokered` OK (295 entradas / 334 OGGs, 11,16 MB, pico 0,899) e `verify_parity.py --pokered` OK. As Fases A, B, C e D seguem concluídas. As Fases 1–7 da auditoria anterior seguem concluídas e commitadas. O APK release universal permanece o da Fase 7 em `build/app/outputs/flutter-apk/app-release.apk` (**37,7 MB**, 37.696.271 bytes, 2026-12-17 21:38, SHA-256 `27c514ff00d5cbd45c1080c396a0122efb81ce3e47dd2d38db7600a580eadc6e`; não regerado nas Fases C/D/F52). O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md); o roteiro F40–F52 está em [`ROADMAP.md`](ROADMAP.md).
+**Versão:** 2.0.0+3 · **Fase atual:** F48/F49 do `red-replica` — Creche Pokémon e recompensas de ginásio (concluídas localmente, não commitadas) · F52 parcial
+**PARADO EM:** **F48/F49 (Creche Pokémon e insígnias/TMs de ginásio) concluída na árvore de trabalho (sem commit)** (branch `red-replica`), com **954 testes verdes**, `dart format` limpo, `flutter analyze` 0 issues, `check_assets.py` 0 erros (12 avisos de duplicados legados), `check_audio.py` OK (295 entradas / 334 OGGs, 11,16 MB, pico 0,899) e `verify_parity.py --pokered /tmp/pokered` OK (38 scripts). A Fase 5 e a documentação seguem locais, sem commit; as Fases 1–4 do `red-replica` estão commitadas e as Fases A, B, C e D seguem concluídas. Resta o QA em aparelho/release por ABI da F52. O handoff completo está em [`RETOMADA_AUDITORIA.md`](RETOMADA_AUDITORIA.md); o roteiro F40–F52 está em [`ROADMAP.md`](ROADMAP.md).
+
+### F48/F49 — Creche Pokémon da Rota 5 (2026-12-18, concluída, sem commit)
+
+- `lib/game/daycare_logic.dart`: regras puras da creche (um POKéMON por vez,
+  recusa com time de 1 ou golpe HM, +1 EXP por passo no overworld com teto no
+  nível 100, taxa `(níveis ganhos + 1) × ¥100`, nível recalculado do EXP, HP
+  cheio e golpes dos níveis ganhos — esquecendo o 1º se já houver 4).
+- `lib/game/controller.dart` + `lib/game/world_game.dart`: NPC
+  `TEXT_DAYCARE_GENTLEMAN` com fluxo de depósito/retirada (SIM/NÃO, seleção do
+  time, recusas por HM/time cheio/dinheiro, grito da espécie e `sfx_buy`), e
+  tick de passo no `_arrived`/`_crossTo`.
+- Save **v8**: campos `daycareMon`/`daycareStartLevel`; saves v6/v7 migram sem
+  perda. Chaves de UI da creche em `strings_pt.json`/`strings_en.json` (as
+  chaves da Fase 5 também foram movidas para dentro de `strings`, onde o loader
+  e o teste de i18n as leem).
+- Testes: `test/daycare_test.dart` (9), novos casos em `test/data_test.dart`
+  (migração v7→v8 e round-trip da creche); **951 verdes**, analyze/format
+  limpos, assets/áudio/paridade OK.
+
+### F48/F49 — Insígnias e TMs dos líderes de ginásio (2026-12-18, sem commit)
+
+- `lib/game/gym_rewards.dart`: tabela dos 8 ginásios do Red (mapa → classe,
+  insígnia e TM: Brock TM34, Misty TM11, Lt. Surge TM24, Erika TM21, Koga
+  TM06, Sabrina TM46, Blaine TM38, Giovanni TM27). A chave é o mapa para não
+  premiar Giovanni no Esconderijo Rocket/Silph Co.
+- `gen1_loader.dart` passa a preencher `TrainerDef.mapId`/`badge` (antes
+  `badge` era sempre nulo, então líderes não concediam insígnia); o controller
+  entrega a TM uma única vez, junto com a primeira insígnia, e exibe a
+  mensagem localizada.
+- `test/gym_rewards_test.dart` (3 testes): valida as 8 recompensas contra os
+  dados, garante que Giovanni fora do ginásio não dá insígnia e que Brock
+  concede insígnia + TM34 sem duplicar na revanche; **954 verdes**.
+
+### Fase 5 — arte nativa de UI e overworld (2026-12-18, concluída, sem commit)
+
+- `tools/import_assets.py --pokered` ganhou `import_phase5_assets`: 19 arquivos
+  em `assets/images/overworld/` e 38 em `assets/images/ui/` (título, splash,
+  intro, créditos, Town Map 160×144 expandido de `town_map.rle`, ficha do
+  treinador, caça-níqueis Red/Blue/Green, troca/Game Boys/cabo, emotes e
+  sprites do jogador, bicicleta, surf, pesca, sombra, fumaça, spinners,
+  transição de batalha e máquina de cura) + galerias regeneradas.
+- `PaletteImage` aceita largura×altura; `NativeSheetImage` recorta spritesheets
+  nativos; `Phase5Palettes` define as paletas SGB no modo COR (PNG DMG no VERDE).
+- Telas: título com logo nativo (mantém a logo GPMON) e versão Red/Blue; splash,
+  intro (Nidorino/Jigglypuff e gênero), créditos com THE END/parada de sprites,
+  ficha do treinador, mapa de VOAR, GPDex com AREA no Town Map, caça-níqueis
+  (`AppScreen.slots`/`SlotsOverlay`, apostas x1–x3, prêmios), animação de troca
+  e Cabo Link.
+- Mundo: sprites nativos do jogador/bicicleta/surf, sombra, fumaça, spinners,
+  vara/peixe da pesca, emotes, transição de encontro e máquina de cura; GPDex
+  `TownMap.areaFor` localiza espécies por encontros e varas.
+- Testes: `test/phase5_ui_test.dart` (6), `gen1_boot_test` atualizado (slots) e
+  goldens de título/time/resumo regenerados. Suíte em **939 verdes**.
 
 ### F52 — documentação, QA e release (2026-12-18, parcial)
 
@@ -16,8 +69,11 @@ Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
   DECISOES, AUDIO, PENDENCIAS, PROGRESSO_V3 e RELEASE_ANDROID; novos
   [`ROADMAP.md`](ROADMAP.md) (F40–F52) e [`QA_DEVICE.md`](QA_DEVICE.md).
 - Verificação automatizada mantida verde (911 testes; auditorias de assets,
-  áudio e paridade OK). Falta somente o QA manual em aparelho Android e o
-  release assinado por ABI.
+  áudio e paridade OK).
+- Build release agora **falha explicitamente** sem `android/key.properties`
+  (removido o fallback silencioso para a chave de debug); `--debug` continua
+  funcionando. Falta somente o QA manual em aparelho Android e o release
+  assinado por ABI (bloqueados sem dispositivo conectado e sem keystore).
 
 ### Fase D — aposentadoria do conteúdo v1 (2026-12-18)
 
@@ -95,10 +151,10 @@ Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 |---|---|
 | `dart format .` | limpo |
 | `flutter analyze` | 0 issues |
-| `flutter test --concurrency=1` | **911 verdes** |
+| `flutter test --concurrency=1` | **954 verdes** |
 | `python3 tools/check_assets.py` | 0 erros, 12 avisos (duplicados legados) |
-| `python3 tools/check_audio.py --pokered /tmp/pokered` | OK (295 entradas / 334 OGGs, 11,16 MB, pico 0,899) |
-| `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK |
+| `python3 tools/check_audio.py` | OK (295 entradas / 334 OGGs, 11,16 MB, pico 0,899) |
+| `python3 tools/verify_parity.py --pokered /tmp/pokered` | OK (38 scripts) |
 
 ## Fase 2 — o que já existe (`lib/core/`, Dart puro)
 

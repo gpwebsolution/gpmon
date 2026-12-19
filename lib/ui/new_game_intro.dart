@@ -12,6 +12,8 @@ import '../game/data.dart';
 import '../game/input.dart';
 import '../game/models.dart';
 import '../game/name_entry.dart';
+import 'fx/palette_image.dart';
+import 'fx/phase5_palettes.dart';
 import 'gb.dart';
 
 enum _Step { intro, gender, version, playerName, rivalName, ready }
@@ -229,10 +231,29 @@ class _NewGameIntroState extends State<NewGameIntro> {
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Column(children: [
-        const SizedBox(
+        SizedBox(
           height: 62,
-          child: Center(
-            child: _CharPortrait('assets/images/chars/gen1/oak.png', size: 52),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              const PaletteImage(
+                asset: 'assets/images/ui/intro_gengar.png',
+                width: 140,
+                height: 47,
+                palette: Phase5Palettes.titleLogo2,
+              ),
+              Positioned(
+                right: 8,
+                bottom: 4,
+                child: PaletteImage(
+                  asset:
+                      'assets/images/ui/intro_red_nidorino_${_introPage + 1}.png',
+                  width: 34,
+                  height: 34,
+                  palette: Phase5Palettes.redMon,
+                ),
+              ),
+            ],
           ),
         ),
         GbBox(
@@ -293,8 +314,35 @@ class _NewGameIntroState extends State<NewGameIntro> {
         ),
         const SizedBox(height: 6),
         Row(children: [
-          option(0, Data.string('newgame_boy', 'MENINO'),
-              'assets/images/chars/gen1/red.png'),
+          Expanded(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 2),
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              decoration: BoxDecoration(
+                color: _gender == 0 ? Gb.shade : Colors.transparent,
+                border: Border.all(
+                  color: _gender == 0 ? Gb.ink : Gb.mid,
+                  width: 1,
+                ),
+              ),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                const PaletteImage(
+                  asset: 'assets/images/overworld/player_red.png',
+                  width: 28,
+                  height: 28,
+                  palette: Phase5Palettes.redMon,
+                ),
+                const SizedBox(height: 2),
+                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  _gender == 0
+                      ? const PixelCursor(size: 7)
+                      : const SizedBox(width: 7),
+                  Text(Data.string('newgame_boy', 'MENINO'),
+                      style: Gb.text(size: 7)),
+                ]),
+              ]),
+            ),
+          ),
           option(1, Data.string('newgame_girl', 'MENINA'),
               'assets/images/chars/gen1/girl.png'),
         ]),
@@ -354,6 +402,28 @@ class _NewGameIntroState extends State<NewGameIntro> {
           option(0, Data.string('newgame_red', 'VERMELHO')),
           option(1, Data.string('newgame_blue', 'AZUL')),
         ]),
+        const SizedBox(height: 4),
+        SizedBox(
+          height: 30,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 1; i <= 3; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: PaletteImage(
+                    asset: 'assets/images/ui/intro_'
+                        '${_version == 1 ? 'blue_jigglypuff' : 'red_nidorino'}_$i.png',
+                    width: 26,
+                    height: 26,
+                    palette: _version == 1
+                        ? Phase5Palettes.blueMon
+                        : Phase5Palettes.redMon,
+                  ),
+                ),
+            ],
+          ),
+        ),
         const Spacer(),
         Text(
           'A CONFIRMA   B VOLTA',
@@ -381,10 +451,16 @@ class _NewGameIntroState extends State<NewGameIntro> {
         GbBox(
           padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
           child: Row(children: [
-            _CharPortrait(
-              rival ? 'assets/images/chars/gen1/blue.png' : _playerAsset,
-              size: 16,
-            ),
+            rival
+                ? _CharPortrait('assets/images/chars/gen1/blue.png', size: 16)
+                : (_gender == 0
+                    ? const PaletteImage(
+                        asset: 'assets/images/overworld/player_redb.png',
+                        width: 16,
+                        height: 16,
+                        palette: Phase5Palettes.redMon,
+                      )
+                    : _CharPortrait(_playerAsset, size: 16)),
             const SizedBox(width: 4),
             Expanded(
               child: AutoFitText(
@@ -446,8 +522,30 @@ class _NewGameIntroState extends State<NewGameIntro> {
       child: Column(children: [
         const SizedBox(
           height: 62,
-          child: Center(
-            child: _CharPortrait('assets/images/chars/gen1/oak.png', size: 52),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              PaletteImage(
+                asset: 'assets/images/overworld/pokedex.png',
+                width: 24,
+                height: 48,
+                palette: Phase5Palettes.townMap,
+              ),
+              SizedBox(width: 6),
+              PaletteImage(
+                asset: 'assets/images/overworld/player_shrink1.png',
+                width: 34,
+                height: 34,
+                palette: Phase5Palettes.redMon,
+              ),
+              SizedBox(width: 2),
+              PaletteImage(
+                asset: 'assets/images/overworld/player_shrink2.png',
+                width: 30,
+                height: 30,
+                palette: Phase5Palettes.redMon,
+              ),
+            ],
           ),
         ),
         GbBox(

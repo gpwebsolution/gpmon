@@ -6,6 +6,8 @@ import '../game/audio.dart';
 import '../game/controller.dart';
 import '../game/data.dart';
 import '../game/input.dart';
+import 'fx/palette_image.dart';
+import 'fx/phase5_palettes.dart';
 import 'gb.dart';
 
 class EndingOverlay extends StatefulWidget {
@@ -145,6 +147,53 @@ class _EndingOverlayState extends State<EndingOverlay> {
     );
   }
 
+  Widget _parade() {
+    const ids = [
+      'bulbasaur',
+      'charmander',
+      'squirtle',
+      'pikachu',
+      'gengar',
+      'nidorino',
+      'jigglypuff',
+      'mew',
+    ];
+    return ClipRect(
+      child: SizedBox(
+        height: 22,
+        width: double.infinity,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 1300),
+          builder: (context, t, _) => Stack(
+            clipBehavior: Clip.hardEdge,
+            children: [
+              for (var i = 0; i < ids.length; i++)
+                Positioned(
+                  left: -20 + i * 22 + t * 36,
+                  top: 1,
+                  child: _paradeSprite(ids[i]),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _paradeSprite(String id) {
+    final sp = Data.species[id];
+    if (sp == null) return const SizedBox.shrink();
+    return PaletteImage(
+      asset: sp.frontAsset,
+      width: 22,
+      height: 22,
+      palette: id == 'mew'
+          ? Phase5Palettes.mew
+          : (sp.palette ?? Phase5Palettes.titleLogo2),
+    );
+  }
+
   Widget _creditsPage() {
     final hall = c.state.hallOfFame.isEmpty ? null : c.state.hallOfFame.last;
     final champion = hall?['name']?.toString() ?? c.state.playerName;
@@ -152,11 +201,16 @@ class _EndingOverlayState extends State<EndingOverlay> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(Data.string('game_title', 'GPMON'), style: Gb.text(size: 16)),
-        const SizedBox(height: 3),
+        const PaletteImage(
+          asset: 'assets/images/ui/credits_the_end.png',
+          width: 56,
+          height: 22,
+          palette: Phase5Palettes.titleLogo2,
+        ),
+        Text(Data.string('game_title', 'GPMON'), style: Gb.text(size: 11)),
         Text(Data.string('ending_subtitle', 'UM RPG DE BOLSO'),
-            style: Gb.text(size: 8, color: Gb.mid)),
-        const SizedBox(height: 6),
+            style: Gb.text(size: 7, color: Gb.mid)),
+        _parade(),
         Text(
           Data.format(
             'ending_champion_league',
@@ -167,14 +221,12 @@ class _EndingOverlayState extends State<EndingOverlay> {
         ),
         if (date.isNotEmpty)
           Text('DATA: $date', style: Gb.text(size: 7, color: Gb.mid)),
-        const SizedBox(height: 6),
         Text(Data.string('ending_made', 'CRIADO COM FLUTTER + FLAME'),
             style: Gb.text(size: 7.5)),
         Text(Data.string('ending_assets', 'SPRITES, MAPAS E ÁUDIO GERADOS'),
             style: Gb.text(size: 7.5)),
         Text(Data.string('ending_tools', 'POR FERRAMENTAS DO PROJETO'),
             style: Gb.text(size: 7.5)),
-        const SizedBox(height: 6),
         Text(Data.string('ending_thanks', 'OBRIGADO POR JOGAR!'),
             style: Gb.text(size: 9)),
         const Spacer(),

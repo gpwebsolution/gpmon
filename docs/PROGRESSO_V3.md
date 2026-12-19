@@ -7,7 +7,7 @@ Este documento marca, fase a fase (F40–F52), o que **já está feito**, o que
 está **parcial** e o que **falta**, para retomar o trabalho sem reler o prompt
 inteiro. O estado detalhado do dia continua em [`STATUS.md`](STATUS.md).
 
-**Branch:** `red-replica` · **Versão:** `2.0.0+3` · **Testes:** 911 verdes
+**Branch:** `red-replica` · **Versão:** `2.0.0+3` · **Testes:** 954 verdes
 (`dart format .` limpo, `flutter analyze` 0 issues).
 
 ---
@@ -18,12 +18,62 @@ inteiro. O estado detalhado do dia continua em [`STATUS.md`](STATUS.md).
   paleta única + ambiente opt-in + água 8 direções (`afc95ea`), sprites nativos
   dos 67 NPCs (`assets/images/chars/gen1/`), 151 Pokémon, animações, áudio,
   consistência de save e aposentadoria completa da v1 (commit `b4e2cc7`).
-- **Estado verde:** 911 testes, `flutter analyze` 0 issues, `dart format`
-  limpo, `check_assets.py` 0 erros, `check_audio.py` e `verify_parity.py` OK;
-  versão `2.0.0+3`.
+- **Estado verde:** 954 testes, `flutter analyze` 0 issues, `dart format`
+  limpo, `check_assets.py` 0 erros, `check_audio.py` OK e
+  `verify_parity.py --pokered /tmp/pokered` OK (38 scripts); versão `2.0.0+3`.
 - **Falta:** apenas F52 (QA em aparelho Android real e release assinado por
   ABI); checklist em [`QA_DEVICE.md`](QA_DEVICE.md) e roteiro em
   [`ROADMAP.md`](ROADMAP.md).
+
+## Entregue nesta sessão (F48/F49 — Creche Pokémon da Rota 5)
+
+- `lib/game/daycare_logic.dart` implementa a mecânica do Red: recusa com um só
+  POKéMON ou golpe HM, +1 EXP por passo no overworld (teto no nível 100),
+  taxa `(níveis ganhos + 1) × ¥100`, retirada só com espaço no time e dinheiro,
+  nível recalculado pelo EXP, HP cheio e aprendizado silencioso dos golpes
+  (esquecendo o primeiro com 4).
+- `lib/game/controller.dart` integra o NPC `TEXT_DAYCARE_GENTLEMAN` (diálogo
+  SIM/NÃO, seleção do time, recusas, cobrança com `sfx_buy` e grito da
+  espécie); `lib/game/world_game.dart` incrementa o EXP em `_arrived`/`_crossTo`.
+- Save **v8** adiciona `daycareMon`/`daycareStartLevel`; saves v6/v7 migram sem
+  perder dados. Strings da creche em PT/EN (e chaves da Fase 5 recolocadas
+  dentro do objeto `strings`).
+- `test/daycare_test.dart` (9 testes) + casos de save v7→v8 e round-trip em
+  `test/data_test.dart`; suíte em **951 verdes**, `dart format`/`flutter analyze`
+  limpos, `check_assets.py` 0 erros, `check_audio.py` OK e paridade OK.
+
+## Entregue nesta sessão (F48/F49 — insígnias e TMs dos líderes)
+
+- `lib/game/gym_rewards.dart` mapeia os 8 mapas de ginásio para classe,
+  insígnia e TM (TM34/11/24/21/06/46/38/27); a chave por mapa evita premiar
+  Giovanni no Esconderijo Rocket ou na Silph Co.
+- `gen1_loader.dart` preenche `TrainerDef.mapId` e `badge` (corrige o bug em
+  que `badge` era sempre nulo e líderes não davam insígnia); o controller
+  entrega a TM uma única vez, na primeira insígnia, com mensagem PT/EN.
+- `test/gym_rewards_test.dart` (3 testes) cobre dados, Giovanni fora do
+  ginásio e a vitória contra Brock sem duplicar a TM; **954 verdes**,
+  `dart format`/`flutter analyze` limpos e `check_assets.py` 0 erros.
+
+## Entregue nesta sessão (Fase 5 do red-replica — arte nativa de UI e overworld)
+
+- **Importador:** `tools/import_assets.py --pokered` adiciona
+  `import_phase5_assets`, gravando 38 arquivos em `assets/images/ui/` e 19 em
+  `assets/images/overworld/` (título, splash, intro, créditos, Town Map
+  expandido de `town_map.rle`, ficha, caça-níqueis Red/Blue/Green, troca/Game
+  Boys/cabo, emotes, jogador/bicicleta/surf/pesca, sombra, fumaça, spinners,
+  transição de batalha e cura), além de regenerar as galerias.
+- **Runtime:** `PaletteImage` ganhou largura×altura, `NativeSheetImage`
+  recorta sheets e `Phase5Palettes` aplica paletas SGB no COR (PNG DMG no
+  VERDE). Título (logo nativo + versão + logo GPMON), splash, intro, créditos,
+  ficha do treinador, mapa de VOAR, GPDex com AREA no Town Map, caça-níqueis
+  (`AppScreen.slots`, apostas x1–x3), animação de troca/Cabo Link, sprites
+  nativos do jogador/bicicleta/surf, pesca, sombra, fumaça, spinners, emotes,
+  transição de encontro e máquina de cura.
+- **Testes/verificação:** `test/phase5_ui_test.dart` (6), ajuste de
+  `gen1_boot_test` para o overlay de slots e goldens de título/time/resumo
+  regenerados; **939 verdes**, `dart format`/`flutter analyze` limpos,
+  `check_assets.py` 0 erros (12 avisos legados) e `check_audio.py` OK.
+- **Pendente:** commit fica a critério do autor (arquivos ainda locais).
 
 ## Situação por fase
 

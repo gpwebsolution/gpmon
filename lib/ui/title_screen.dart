@@ -9,6 +9,7 @@ import '../game/data.dart';
 import '../game/input.dart';
 import '../game/models.dart';
 import 'fx/palette_image.dart';
+import 'fx/phase5_palettes.dart';
 import 'gb.dart';
 import 'options_panel.dart';
 
@@ -286,6 +287,7 @@ class _TitleScreenState extends State<TitleScreen> {
   @override
   Widget build(BuildContext context) {
     final items = _items;
+    final blueVersion = c.state.gameVersion == 'blue';
     return GbScaled(
       child: Container(
         decoration: const BoxDecoration(
@@ -306,18 +308,61 @@ class _TitleScreenState extends State<TitleScreen> {
               child: _featuredPokemon()!,
             ),
           Positioned(
+            left: 3,
+            top: 2,
+            child: PaletteImage(
+              asset: 'assets/images/ui/title_pokemon_logo.png',
+              width: 104,
+              height: 46,
+              palette: Phase5Palettes.titleLogo2,
+            ),
+          ),
+          Positioned(
+            right: 2,
             top: 1,
-            left: 8,
-            right: 8,
-            height: 82,
+            width: 42,
+            height: 28,
             child: Image.asset(
               'assets/images/logo.png',
               fit: BoxFit.contain,
               filterQuality: FilterQuality.medium,
             ),
           ),
+          const Positioned(
+            left: 1,
+            top: 43,
+            child: PaletteImage(
+              asset: 'assets/images/ui/title_player.png',
+              width: 28,
+              height: 39,
+              palette: Phase5Palettes.title,
+            ),
+          ),
           Positioned(
-            top: 84,
+            right: 2,
+            top: 44,
+            child: PaletteImage(
+              asset: blueVersion
+                  ? 'assets/images/ui/title_blue_version.png'
+                  : 'assets/images/ui/title_red_version.png',
+              width: 64,
+              height: 7,
+              palette:
+                  blueVersion ? Phase5Palettes.titleBlue : Phase5Palettes.title,
+            ),
+          ),
+          const Positioned(
+            right: 2,
+            top: 53,
+            child: PaletteImage(
+              asset: 'assets/images/ui/title_gamefreak_inc.png',
+              width: 56,
+              height: 7,
+              palette: Phase5Palettes.gameFreak,
+            ),
+          ),
+          Positioned(
+            top: 85,
             left: 0,
             right: 0,
             child: Center(

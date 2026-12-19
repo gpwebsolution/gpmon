@@ -15,6 +15,66 @@ Reescrita do projeto como **réplica do Pokémon Red (Gen 1)**. A versão 1.x
 (100 criaturas originais, regras Gen 3) fica congelada na tag
 `gpmon-v1.1.0-baseline`.
 
+### F48/F49 — Creche Pokémon da Rota 5 (concluída)
+
+- `DaycareLogic` modela a creche do Red: um POKéMON por vez, recusa com time de
+  um ou golpe HM, +1 EXP por passo no overworld (teto no nível 100), taxa
+  `(níveis ganhos + 1) × ¥100`, retirada condicionada a espaço no time e
+  dinheiro, HP cheio e golpes aprendidos nos níveis ganhos (esquecendo o 1º
+  com 4).
+- O NPC `TEXT_DAYCARE_GENTLEMAN` da Rota 5 abre o fluxo completo (SIM/NÃO,
+  seleção do time, recusas, cobrança com `sfx_buy` e grito da espécie) e o
+  mundo soma o EXP em `_arrived`/`_crossTo`.
+- Save **v8** persiste `daycareMon`/`daycareStartLevel` e migra saves v6/v7;
+  textos em PT/EN.
+- Verificação: 9 testes novos em `test/daycare_test.dart`, casos de save em
+  `test/data_test.dart`; **951 testes verdes**, `dart format`/`analyze` limpos,
+  assets/áudio/paridade OK.
+
+### F48/F49 — Insígnias e TMs dos líderes de ginásio (concluída)
+
+- `GymReward`/`gym_rewards.dart` relaciona os 8 ginásios (mapa → classe,
+  insígnia e TM: TM34, TM11, TM24, TM21, TM06, TM46, TM38, TM27); a chave por
+  mapa evita premiar Giovanni no Esconderijo Rocket/Silph Co.
+- `TrainerDef` ganhou `mapId` e o loader preenche `badge` de verdade — antes
+  era sempre nulo e vencer líder não concedia insígnia. Na primeira insígnia o
+  controller entrega a TM correspondente (uma única vez) e mostra "Você recebeu
+  TMxx!" em PT/EN.
+- Novo `test/gym_rewards_test.dart` (3 testes); **954 testes verdes**,
+  `dart format`/`analyze` limpos, `check_assets.py` 0 erros.
+
+### Fase 5 — arte nativa de UI e overworld (concluída)
+
+- `tools/import_assets.py --pokered` importa os gráficos nativos do Red para
+  `assets/images/ui/` (título, splash, intro, créditos, Town Map 160×144 de
+  `town_map.rle`, ficha do treinador, caça-níqueis Red/Blue/Green, troca/Game
+  Boys/cabo, emotes e moldura) e `assets/images/overworld/` (jogador,
+  bicicleta, surf, pesca, sombra, fumaça, spinners, transição, cura e
+  Pokédex), com transparência externa e paleta DMG.
+- `PaletteImage` aceita largura×altura, `NativeSheetImage` recorta sheets e
+  `Phase5Palettes` aplica os 4 tons SGB no modo COR (no VERDE fica o PNG DMG).
+- Título usa logo/versão nativos e preserva a logo GPMON; splash, intro,
+  créditos (THE END + parada de sprites), ficha do treinador, mapa de VOAR,
+  GPDex com AREA no Town Map e caça-níqueis (`AppScreen.slots`, apostas x1–x3,
+  prêmios) foram integrados. Trocas e Cabo Link reproduzem a animação nativa;
+  `TownMap.areaFor` localiza espécies por encontros e varas.
+- Mundo: sprites nativos do jogador, bicicleta, surf, vara/peixe, sombra,
+  fumaça, spinners, emotes, transição de batalha e máquina de cura.
+- Verificação: **939 testes verdes**, `dart format` limpo, `flutter analyze`
+  0 issues, `check_assets.py` 0 erros (12 avisos legados) e `check_audio.py`
+  OK.
+
+### Fases 1–4 do red-replica (concluídas)
+
+- **Fase 1:** auditoria de obtenção das 151 espécies (`tools/audit_obtainable.py`,
+  `docs/evidencia/obtencao.md`, `test/obtainable_test.dart`).
+- **Fase 2:** pesca fiel ao Red (Old/Good/Super Rod em `fishing.json`,
+  `lib/game/world/fishing.dart`, fluxo no controller e testes).
+- **Fase 3:** versões Vermelha/Azul (`wild_blue.json`, `prizes_blue.json`,
+  save v7 com `gameVersion`, escolha no Novo Jogo e testes).
+- **Fase 4:** evento pós-jogo do Mew na Mansão Pokémon 3F (flag `event_mew`,
+  `postgameOnly`) e auditoria estrita 151/151.
+
 ### F52 — documentação, QA e release (parcial)
 
 - Versão sincronizada para **2.0.0+3** em `pubspec.yaml`, `CHANGELOG.md` e

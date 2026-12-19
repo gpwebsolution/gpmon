@@ -1,6 +1,6 @@
 # ARTE — pipeline e inventário
 
-Atualizado em 2026-12-17 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 
 ## Regra de ouro
 
@@ -76,6 +76,14 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
   `tools/check_assets.py` removeu a allowlist legada de alpha parcial; restam
   apenas 28 avisos de duplicados intencionais. `tools/render_phase_c_evidence.py`
   gera as comparações antes/depois e a galeria `docs/galeria/fase_c_ui.png`.
+- **Fase 5 (red-replica):** `tools/import_assets.py --pokered` importa os
+  gráficos nativos do Red para `assets/images/ui/` (título, splash, intro,
+  créditos, Town Map 160×144 de `town_map.rle`, ficha do treinador,
+  caça-níqueis, troca/Game Boys/cabo, emotes, moldura) e
+  `assets/images/overworld/` (jogador, bicicleta, surf, pesca, sombra, fumaça,
+  spinners, transição de batalha, máquina de cura e Pokédex). O runtime usa
+  `PaletteImage` (largura×altura), `NativeSheetImage` e `Phase5Palettes` no
+  modo COR, mantendo o PNG DMG no modo VERDE.
 
 ## Outros conjuntos
 

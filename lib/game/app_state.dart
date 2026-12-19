@@ -11,6 +11,7 @@ enum AppScreen {
   battle,
   menu,
   dialog,
+  slots,
   shop,
   pc,
   dex,

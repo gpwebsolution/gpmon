@@ -12,9 +12,15 @@ import '../game/maps.dart';
 import '../game/models.dart';
 import '../game/pp_up_logic.dart';
 import '../game/tm_logic.dart';
+import '../game/town_map.dart';
 import 'fx/creature_sprite.dart';
+import 'fx/palette_image.dart';
+import 'fx/phase5_palettes.dart';
 import 'gb.dart';
 import 'options_panel.dart';
+import 'town_map_view.dart';
+import 'trainer_card_view.dart';
+import 'trade_animation.dart';
 
 enum _Ph {
   menu,
@@ -54,6 +60,9 @@ class _PauseOverlayState extends State<PauseOverlay> {
   String _ppItem = '';
   String _medicineItem = '';
   String _stoneItem = '';
+  bool _tradeAnim = false;
+  String? _tradeGive;
+  String? _tradeReceive;
   String _msg = '';
   int _pocket = 0;
   bool _optionsOpen = false;
@@ -496,15 +505,22 @@ class _PauseOverlayState extends State<PauseOverlay> {
       case _Ph.stoneTarget:
         if (i < s.team.length) {
           final cr = s.team[i];
+          final cable = Data.items[_stoneItem]?.isLinkCable ?? false;
+          final oldSpecies = cr.speciesId;
           final result = EvolutionLogic.useStone(cr, _stoneItem);
           setState(() {
             _msg = result.message;
             if (result.evolved) {
               // O Cabo Link é reutilizável; a pedra é consumida.
-              if (!(Data.items[_stoneItem]?.isLinkCable ?? false)) {
+              if (!cable) {
                 s.useItem(_stoneItem);
               }
               s.registerCaught(cr.speciesId);
+              if (cable) {
+                _tradeGive = oldSpecies;
+                _tradeReceive = cr.speciesId;
+                _tradeAnim = true;
+              }
               _ph = _Ph.bag;
               _cursor = 0;
             }
@@ -569,6 +585,18 @@ class _PauseOverlayState extends State<PauseOverlay> {
               onClose: () => setState(() => _optionsOpen = false),
             ),
           ),
+        if (_tradeAnim && _tradeGive != null && _tradeReceive != null)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: TradeAnimation(
+                giveSpecies: _tradeGive!,
+                receiveSpecies: _tradeReceive!,
+                onCompleted: () {
+                  if (mounted) setState(() => _tradeAnim = false);
+                },
+              ),
+            ),
+          ),
         if (_msg.isNotEmpty)
           Positioned(
             left: 0,
@@ -595,14 +623,25 @@ class _PauseOverlayState extends State<PauseOverlay> {
         padding: const EdgeInsets.fromLTRB(2, 4, 6, 4),
         child: IntrinsicWidth(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(Maps.get(s.mapId).name.toUpperCase(),
-                style: Gb.text(size: 7, color: Gb.mid)),
-            Text('¥${s.money}', style: Gb.text(size: 7)),
-            if (s.badgeCount > 0)
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                for (var i = 0; i < badgeNames.length; i++)
-                  if (s.hasBadge(i)) PixelImage(badgeIconAsset(i), size: 8),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              const PaletteImage(
+                asset: 'assets/images/overworld/pokedex.png',
+                width: 10,
+                height: 20,
+                palette: Phase5Palettes.townMap,
+              ),
+              const SizedBox(width: 2),
+              Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(Maps.get(s.mapId).name.toUpperCase(),
+                    style: Gb.text(size: 7, color: Gb.mid)),
+                Text('¥${s.money}', style: Gb.text(size: 7)),
+                if (s.badgeCount > 0)
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    for (var i = 0; i < badgeNames.length; i++)
+                      if (s.hasBadge(i)) PixelImage(badgeIconAsset(i), size: 8),
+                  ]),
               ]),
+            ]),
             for (var i = 0; i < items.length; i++)
               MenuRow(
                 label: items[i],
@@ -764,26 +803,55 @@ class _PauseOverlayState extends State<PauseOverlay> {
 
   Widget _flyScreen() {
     final targets = _flyTargets;
+    final selected = targets.isEmpty ? null : targets[_cursor];
+    final cursor = selected == null ? null : TownMap.pointFor(selected.mapId);
     return Positioned.fill(
       bottom: _msg.isNotEmpty ? 24 : 0,
-      child: GbBox(
-        padding: const EdgeInsets.all(3),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(Data.string('pause_fly_title', 'VOAR PARA'),
-              style: Gb.text(size: 8)),
-          const SizedBox(height: 2),
-          for (var i = 0; i < targets.length; i++)
-            MenuRow(
-              label: Maps.get(targets[i].mapId).name.toUpperCase(),
-              selected: i == _cursor,
-              height: 15,
-              onTap: () {
-                setState(() => _cursor = i);
-                _select(i);
-              },
+      child: Stack(children: [
+        Positioned.fill(child: TownMapView(cursor: cursor)),
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          child: Container(
+            color: Gb.bg,
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+            child: Text(Data.string('pause_fly_title', 'VOAR PARA'),
+                style: Gb.text(size: 8)),
+          ),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Container(
+            color: Gb.bg,
+            padding: const EdgeInsets.fromLTRB(2, 1, 2, 1),
+            child: Wrap(
+              spacing: 2,
+              runSpacing: 0,
+              children: [
+                for (var i = 0; i < targets.length; i++)
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      setState(() => _cursor = i);
+                      _select(i);
+                    },
+                    child: Container(
+                      color: i == _cursor ? Gb.shade : null,
+                      padding: const EdgeInsets.symmetric(horizontal: 1),
+                      child: Text(
+                        Maps.get(targets[i].mapId).name.toUpperCase(),
+                        style: Gb.text(size: 6.5),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-        ]),
-      ),
+          ),
+        ),
+      ]),
     );
   }
 
@@ -893,83 +961,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
   }
 
   Widget _cardScreen() {
-    final hours = s.playTimeSeconds ~/ 3600;
-    final minutes = (s.playTimeSeconds % 3600) ~/ 60;
-    final time = '${hours.toString().padLeft(2, '0')}:'
-        '${minutes.toString().padLeft(2, '0')}';
-    return Positioned.fill(
-      child: GbBox(
-        padding: const EdgeInsets.all(4),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(Data.string('card_title', 'FICHA DO TREINADOR'),
-              style: Gb.text(size: 8)),
-          const Divider(height: 6, thickness: 1, color: Gb.mid),
-          Text(s.playerName, style: Gb.text(size: 10)),
-          Text(
-              Data.format(
-                'card_id',
-                {'id': s.trainerId.toString().padLeft(5, '0')},
-                'ID No.${s.trainerId.toString().padLeft(5, '0')}',
-              ),
-              style: Gb.text(size: 7, color: Gb.mid)),
-          const SizedBox(height: 3),
-          Text('¥${s.money}', style: Gb.text(size: 8)),
-          Text(Data.format('card_time', {'time': time}, 'TEMPO: $time'),
-              style: Gb.text(size: 7.5)),
-          Text(
-              Data.format(
-                'card_dex',
-                {
-                  'seen': '${s.dexSeen.length}',
-                  'caught': '${s.dexOwned.length}',
-                },
-                'GPDEX: ${s.dexSeen.length} vistos / ${s.dexOwned.length} capt.',
-              ),
-              style: Gb.text(size: 7.5)),
-          const SizedBox(height: 3),
-          Text(
-              Data.format(
-                'card_badges',
-                {'count': '${s.badgeCount}'},
-                'INSÍGNIAS: ${s.badgeCount}/8',
-              ),
-              style: Gb.text(size: 7.5)),
-          Row(children: [
-            for (var i = 0; i < badgeNames.length; i++)
-              Padding(
-                padding: const EdgeInsets.only(right: 2),
-                child: s.hasBadge(i)
-                    ? PixelImage(badgeIconAsset(i), size: 9)
-                    : Container(
-                        width: 9,
-                        height: 9,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Gb.mid, width: 1),
-                        ),
-                      ),
-              ),
-          ]),
-          const Spacer(),
-          Text(
-              Data.format(
-                'card_team',
-                {'count': '${s.team.length}'},
-                'EQUIPE: ${s.team.length}/6',
-              ),
-              style: Gb.text(size: 7.5)),
-          Text(
-              Data.format(
-                'card_hall',
-                {'count': '${s.hallOfFame.length}'},
-                'HALL DA FAMA: ${s.hallOfFame.length}',
-              ),
-              style: Gb.text(size: 7.5)),
-          const SizedBox(height: 2),
-          Text(Data.string('card_hint', 'B: voltar'),
-              style: Gb.text(size: 7, color: Gb.mid)),
-        ]),
-      ),
-    );
+    return Positioned.fill(child: TrainerCardView(state: s));
   }
 
   Widget _summaryScreen() {

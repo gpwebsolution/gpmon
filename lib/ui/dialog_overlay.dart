@@ -8,6 +8,7 @@ import '../game/controller.dart';
 import '../game/input.dart';
 import 'fx/timings.dart';
 import 'gb.dart';
+import 'trade_animation.dart';
 
 class DialogOverlay extends StatefulWidget {
   final GameController ctrl;
@@ -102,6 +103,15 @@ class _DialogOverlayState extends State<DialogOverlay> {
     final choices = widget.req.choices;
     return GbScaled(
       child: Stack(children: [
+        if (widget.req.tradeGive != null && widget.req.tradeReceive != null)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: TradeAnimation(
+                giveSpecies: widget.req.tradeGive!,
+                receiveSpecies: widget.req.tradeReceive!,
+              ),
+            ),
+          ),
         Positioned(
           left: 0,
           right: 0,

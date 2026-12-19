@@ -4,7 +4,7 @@ Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
 
 **Estado:** pendente de execução em aparelho Android real e de build release
 assinado (`android/key.properties` do autor). O QA automatizado está verde:
-911 testes, `flutter analyze` 0 issues, auditorias de assets/áudio/paridade OK.
+954 testes, `flutter analyze` 0 issues, auditorias de assets/áudio OK.
 
 ## Pré-requisitos
 

@@ -33,6 +33,8 @@ flutter:
     - assets/images/pokemon/icons/
     - assets/images/pokemon/manifest.json
     - assets/images/trainers/
+    - assets/images/overworld/
+    - assets/images/ui/
     - assets/images/tilesets/
     - assets/audio/
     - assets/data/

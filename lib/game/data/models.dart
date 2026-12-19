@@ -490,6 +490,9 @@ class TrainerDef {
   final String id;
   final String name;
   final String trainerClass;
+
+  /// Mapa onde a instância aparece (usado pelas recompensas de ginásio).
+  final String mapId;
   final String sprite;
 
   /// Retrato nativo de batalha (56×56); vazio quando não há arte da classe.
@@ -507,6 +510,7 @@ class TrainerDef {
     required this.id,
     required this.name,
     this.trainerClass = '',
+    this.mapId = '',
     this.sprite = '',
     this.portrait = '',
     this.palette,

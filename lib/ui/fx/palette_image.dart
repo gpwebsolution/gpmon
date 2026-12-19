@@ -146,15 +146,26 @@ class PaletteImage extends StatefulWidget {
   const PaletteImage({
     super.key,
     required this.asset,
-    required this.size,
+    this.size,
+    this.width,
+    this.height,
     required this.palette,
     this.fit = BoxFit.contain,
-  });
+  }) : assert(size != null || (width != null && height != null));
 
   final String asset;
-  final double size;
+
+  /// Tamanho quadrado (compatível com sprites antigos).
+  final double? size;
+
+  /// Tamanho retangular para gráficos nativos de tela (Town Map etc.).
+  final double? width;
+  final double? height;
   final List<Color> palette;
   final BoxFit fit;
+
+  double get renderWidth => width ?? size ?? 0;
+  double get renderHeight => height ?? size ?? 0;
 
   @override
   State<PaletteImage> createState() => _PaletteImageState();
@@ -194,20 +205,24 @@ class _PaletteImageState extends State<PaletteImage> {
     if (mode == PaletteMode.gb) {
       return Image.asset(
         widget.asset,
-        width: widget.size,
-        height: widget.size,
+        width: widget.renderWidth,
+        height: widget.renderHeight,
+        fit: widget.fit,
         filterQuality: FilterQuality.none,
         isAntiAlias: false,
       );
     }
     final image = _image;
     if (image == null) {
-      return SizedBox(width: widget.size, height: widget.size);
+      return SizedBox(
+        width: widget.renderWidth,
+        height: widget.renderHeight,
+      );
     }
     return RawImage(
       image: image,
-      width: widget.size,
-      height: widget.size,
+      width: widget.renderWidth,
+      height: widget.renderHeight,
       fit: widget.fit,
       filterQuality: FilterQuality.none,
       isAntiAlias: false,

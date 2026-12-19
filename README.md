@@ -5,7 +5,8 @@ com tela lógica fixa de **160×144**, texto em **pt-BR**, alvo principal
 **Android (APK por ABI)** e alvos secundários Windows, Linux e navegador.
 
 > **Estado:** runtime Gen 1 completo e conteúdo v1 aposentado (Fases A–D e
-> F52 de documentação/versão `2.0.0+3`). A suíte tem **911 testes verdes**;
+> F52 de documentação/versão `2.0.0+3`, mais as Fases 1–5 do branch
+> `red-replica`). A suíte tem **954 testes verdes**;
 > restam apenas o QA manual em aparelho Android e o release assinado por ABI
 > ([`docs/QA_DEVICE.md`](docs/QA_DEVICE.md)). O andamento real fica em
 > [`docs/STATUS.md`](docs/STATUS.md); não declare "pronto" sem

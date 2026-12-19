@@ -13,6 +13,16 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+val buildingRelease = gradle.startParameter.taskNames.any {
+    it.contains("Release", ignoreCase = true)
+}
+if (buildingRelease && !keystorePropertiesFile.exists()) {
+    throw GradleException(
+        "android/key.properties ausente: o build release exige o keystore de " +
+            "release (ver docs/RELEASE_ANDROID.md). Use --debug para builds locais."
+    )
+}
+
 android {
     namespace = "com.gpwebsolution.gpmon"
     compileSdk = flutter.compileSdkVersion
@@ -51,12 +61,8 @@ android {
 
     buildTypes {
         release {
-            // Uses the release keystore when android/key.properties exists;
-            // falls back to debug keys so `flutter run --release` still works.
-            signingConfig = if (keystorePropertiesFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
             }
         }
     }

@@ -8,6 +8,7 @@ library;
 
 import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import '../gym_rewards.dart';
 import 'gen1_adapter.dart';
 import 'models.dart';
 
@@ -283,6 +284,7 @@ class Gen1DataLoader {
         id: id,
         name: trainerClass.name,
         trainerClass: trainerClass.id,
+        mapId: instance.mapId,
         sprite: instance.sprite.toLowerCase(),
         portrait: trainerClass.portraitAsset,
         palette: trainerClass.palette,
@@ -290,6 +292,7 @@ class Gen1DataLoader {
         moneyBonus: trainerClass.baseMoney,
         lines: before,
         afterLines: after,
+        badge: gymRewardFor(instance.mapId, trainerClass.id)?.badge,
         team: trainerClass.parties[instance.party - 1],
       );
     }

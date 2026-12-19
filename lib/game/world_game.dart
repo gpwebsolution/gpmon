@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'dart:ui';
+import 'dart:ui' as ui;
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';
 import 'package:flame/game.dart';
@@ -25,6 +26,9 @@ import 'world/encounters.dart';
 import 'world/render_cache.dart';
 import 'world/weather.dart';
 import '../ui/fx/atlas.dart';
+import '../ui/fx/palette.dart';
+import '../ui/fx/palette_image.dart';
+import '../ui/fx/phase5_palettes.dart';
 import '../ui/fx/fade.dart';
 import '../ui/fx/frame_clock.dart';
 import '../ui/fx/timings.dart';
@@ -480,6 +484,7 @@ class RpgGame extends FlameGame {
     ..isAntiAlias = false;
   final Paint _overlayPaint = Paint()..isAntiAlias = false;
   final Paint _flashPaint = Paint()..isAntiAlias = false;
+  final Paint _transitionPaint = Paint()..isAntiAlias = false;
   final Paint _tintPaint = Paint()..isAntiAlias = false;
   final Paint _darkPaint = Paint()
     ..color = const Color(0xA00A1220)
@@ -493,6 +498,24 @@ class RpgGame extends FlameGame {
   final Map<String, Image> _sprites = {};
   final Map<String, Image> _itemIcons = {};
   final Map<String, Image> _speciesSprites = {};
+  ui.Image? _owWalk;
+  ui.Image? _owBike;
+  ui.Image? _owSurf;
+  ui.Image? _owRod;
+  ui.Image? _owFishFront;
+  ui.Image? _owFishBack;
+  ui.Image? _owFishSide;
+  ui.Image? _owShadow;
+  ui.Image? _owSmoke;
+  ui.Image? _owSpinners;
+  ui.Image? _owTransition;
+  ui.Image? _owHeal;
+  ui.Image? _owQuestion;
+  ui.Image? _owHappy;
+  ui.Image? _owShock;
+  bool _fishing = false;
+  double _fishingT = 0;
+  Dir _fishingDir = Dir.down;
   late MapDef map;
   late MapRenderCache _render;
   late _Actor _player;
@@ -622,6 +645,32 @@ class RpgGame extends FlameGame {
         sp.frontAsset.replaceFirst('assets/images/', ''),
       );
     }
+    Future<ui.Image?> loadOw(String name, List<Color> pal) async {
+      try {
+        final palette = ctrl.colorMode == 'gb' ? GbTones.list : pal;
+        return await PaletteImageCache.imageFor(
+            'assets/images/overworld/$name', palette);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    _owWalk = await loadOw('red_walk.png', Phase5Palettes.redMon);
+    _owBike = await loadOw('red_bike.png', Phase5Palettes.redMon);
+    _owSurf = await loadOw('red_surf.png', Phase5Palettes.redMon);
+    _owRod = await loadOw('fishing_rod.png', Phase5Palettes.townMap);
+    _owFishFront = await loadOw('red_fish_front.png', Phase5Palettes.redMon);
+    _owFishBack = await loadOw('red_fish_back.png', Phase5Palettes.redMon);
+    _owFishSide = await loadOw('red_fish_side.png', Phase5Palettes.redMon);
+    _owShadow = await loadOw('shadow.png', Phase5Palettes.townMap);
+    _owSmoke = await loadOw('smoke.png', Phase5Palettes.townMap);
+    _owSpinners = await loadOw('spinners.png', Phase5Palettes.townMap);
+    _owTransition =
+        await loadOw('battle_transition.png', Phase5Palettes.townMap);
+    _owHeal = await loadOw('heal_machine.png', Phase5Palettes.townMap);
+    _owQuestion = await loadOw('emote_question.png', Phase5Palettes.townMap);
+    _owHappy = await loadOw('emote_happy.png', Phase5Palettes.townMap);
+    _owShock = await loadOw('emote_shock.png', Phase5Palettes.townMap);
     camera.viewfinder.anchor = Anchor.center;
     final s = ctrl.state;
     _loadMap(s.mapId);
@@ -691,6 +740,7 @@ class RpgGame extends FlameGame {
     dt = min(dt, 0.05);
     _time += dt;
     ctrl.tickPlayTime(dt);
+    if (_fishing) _fishingT += dt;
 
     _fxClock.tick(dt);
     _updateHealSequence(dt);
@@ -952,6 +1002,7 @@ class RpgGame extends FlameGame {
   /// Troca de mapa ao cruzar uma borda. O Red rola os dois mapas; aqui a troca
   /// é imediata e sem fade/SFX de warp, com o jogador já no tile do outro lado.
   void _crossTo(String id, int x, int y, Dir d) {
+    ctrl.tickDaycareStep();
     _loadMap(id);
     _player
       ..x = x
@@ -1042,6 +1093,7 @@ class RpgGame extends FlameGame {
 
   void _arrived() {
     ctrl.state.tickRepel();
+    ctrl.tickDaycareStep();
     if (ctrl.tickSafariStep()) return;
     final w = map.warpAt(_player.x, _player.y);
     if (w != null) {
@@ -1361,6 +1413,23 @@ class RpgGame extends FlameGame {
     }
   }
 
+  void startFishingAnim() {
+    _fishing = true;
+    _fishingT = 0;
+    _fishingDir = _player.dir;
+  }
+
+  void stopFishingAnim() {
+    _fishing = false;
+    _fishingT = 0;
+  }
+
+  void showPlayerEmote(String emote) {
+    _emoteNpc = _player;
+    _emoteText = emote;
+    _emoteTimer = 1.2;
+  }
+
   void showEmote(String npcId, String emote) {
     for (final n in _npcs) {
       if (n.def?.id == npcId) {
@@ -1665,23 +1734,7 @@ class RpgGame extends FlameGame {
       ctrl.showDialog(['Você não tem moedas!']);
       return true;
     }
-    state.spendCoins(1);
-    final o1 = _rng.nextInt(slotWheel1.length);
-    final o2 = _rng.nextInt(slotWheel2.length);
-    final o3 = _rng.nextInt(slotWheel3.length);
-    final symbol = slotMatchedSymbol(o1, o2, o3);
-    if (symbol == null) {
-      AudioService.instance.sfx('sfx_menu_error');
-      ctrl.showDialog(['As roletas param...', 'Não foi dessa vez!']);
-      return true;
-    }
-    final reward = slotReward(symbol);
-    state.addCoins(reward);
-    AudioService.instance.sfx('sfx_coin');
-    ctrl.showDialog([
-      '${slotSymbolName(symbol)} alinhados!',
-      'Você ganhou $reward moedas!',
-    ]);
+    ctrl.openSlots();
     return true;
   }
 
@@ -1985,7 +2038,78 @@ class RpgGame extends FlameGame {
       final isHero = a.sprite == 'red' || a.sprite == 'girl';
       final surfing =
           isHero && map.isWater(a.x, a.y) && canWalkOnWater(ctrl.state.flags);
+      if (identical(a, _player) && !surfing && _owShadow != null) {
+        canvas.drawImageRect(
+          _owShadow!,
+          const Rect.fromLTWH(0, 0, 8, 8),
+          Rect.fromLTWH(a.drawX + 4, a.drawY + 10, 8, 8),
+          _paint,
+        );
+      }
+      if (a.sprite == 'red' && !surfing && _owWalk != null) {
+        final bike =
+            identical(a, _player) && FieldMoves.canRideBike(ctrl.state);
+        final sheet = bike && _owBike != null ? _owBike! : _owWalk!;
+        final dirBase = switch (a.dir) {
+          Dir.down => 0,
+          Dir.up => 1,
+          Dir.left || Dir.right => 2,
+        };
+        final frame = dirBase + (a.moving ? 3 : 0);
+        final mirror = a.dir == Dir.right;
+        if (mirror) {
+          canvas.save();
+          canvas.translate(a.drawX + 16, 0);
+          canvas.scale(-1, 1);
+        }
+        final left = mirror ? 0.0 : a.drawX;
+        canvas.drawImageRect(
+          sheet,
+          Rect.fromLTWH(0, frame * 16.0, 16, 16),
+          Rect.fromLTWH(left, a.drawY + hop, 16, 16),
+          _paint,
+        );
+        if (mirror) canvas.restore();
+        if (identical(a, _player) && _hopping && _owSmoke != null) {
+          final smokeFrame = (_time * 14).floor() % 4;
+          canvas.drawImageRect(
+            _owSmoke!,
+            const Rect.fromLTWH(0, 0, 8, 8),
+            Rect.fromLTWH(
+              a.drawX + 4 + (smokeFrame - 1.5) * 1.5,
+              a.drawY + 10,
+              8,
+              8,
+            ),
+            _paint,
+          );
+        }
+        continue;
+      }
       if (surfing) {
+        if (a.sprite == 'red' && _owSurf != null) {
+          final dirBase = switch (a.dir) {
+            Dir.down => 0,
+            Dir.up => 1,
+            Dir.left || Dir.right => 2,
+          };
+          final frame = dirBase + (a.moving ? 3 : 0);
+          final mirror = a.dir == Dir.right;
+          if (mirror) {
+            canvas.save();
+            canvas.translate(a.drawX + 16, 0);
+            canvas.scale(-1, 1);
+          }
+          final left = mirror ? 0.0 : a.drawX;
+          canvas.drawImageRect(
+            _owSurf!,
+            Rect.fromLTWH(0, frame * 16.0, 16, 16),
+            Rect.fromLTWH(left, a.drawY + hop, 16, 16),
+            _paint,
+          );
+          if (mirror) canvas.restore();
+          continue;
+        }
         final surf = FxAtlas.maybe(
           isHero ? 'world_player_special' : 'world_${a.sprite}_special',
         );
@@ -2071,6 +2195,8 @@ class RpgGame extends FlameGame {
       );
     }
 
+    if (_fishing && _owRod != null) _drawFishing(canvas);
+
     for (var y = y0; y <= y1; y++) {
       for (var x = x0; x <= x1; x++) {
         final idx = map.aboveAt(x, y);
@@ -2116,6 +2242,29 @@ class RpgGame extends FlameGame {
   }
 
   void _drawMapObjects(Canvas canvas, int x0, int x1, int y0, int y1) {
+    final spinners = map.properties['spinners'];
+    if (spinners is List && _owSpinners != null) {
+      for (final entry in spinners) {
+        if (entry is! List || entry.length < 3) continue;
+        final x = (entry[0] as num?)?.toInt() ?? 0;
+        final y = (entry[1] as num?)?.toInt() ?? 0;
+        if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+        final path = entry[2].toString();
+        final frame = switch (path.isEmpty ? '' : path[0]) {
+          'U' => 0,
+          'D' => 1,
+          'L' => 2,
+          'R' => 3,
+          _ => 0,
+        };
+        canvas.drawImageRect(
+          _owSpinners!,
+          Rect.fromLTWH(frame * 8.0, 0, 8, 8),
+          Rect.fromLTWH(x * 16.0 + 4, y * 16.0 + 4, 8, 8),
+          _paint,
+        );
+      }
+    }
     for (final trigger in _render.plateTriggers) {
       final pressed = trigger.contains(_player.x, _player.y);
       final frame = plateFrame(pressed: pressed, time: _time);
@@ -2151,10 +2300,21 @@ class RpgGame extends FlameGame {
   }
 
   void _drawEncounterFlash(Canvas canvas, Rect view) {
-    _flashPaint.color = _encounterTransition.flashColor(
+    final color = _encounterTransition.flashColor(
       _encounterT,
       reduced: ctrl.reduceFlashes,
     );
+    if (_owTransition != null && color.a > 0) {
+      _transitionPaint.colorFilter = ColorFilter.mode(color, BlendMode.srcIn);
+      canvas.drawImageRect(
+        _owTransition!,
+        const Rect.fromLTWH(0, 0, 8, 8),
+        view,
+        _transitionPaint,
+      );
+      return;
+    }
+    _flashPaint.color = color;
     canvas.drawRect(view, _flashPaint);
   }
 
@@ -2209,6 +2369,15 @@ class RpgGame extends FlameGame {
       final bob = sin(_healT * 10).abs() * 2;
       _drawHeart(canvas, nurse.drawX + 6, nurse.drawY - 10 - bob, p);
     }
+    if (_owHeal != null) {
+      final blink = ((_healT * 8).floor() % 2) == 0;
+      canvas.drawImageRect(
+        _owHeal!,
+        const Rect.fromLTWH(0, 0, 8, 16),
+        Rect.fromLTWH(mx * 16.0 + 4, my * 16.0 + 4 + (blink ? 1 : 0), 8, 16),
+        _paint,
+      );
+    }
   }
 
   void _drawHeart(Canvas canvas, double x, double y, Paint p) {
@@ -2220,8 +2389,83 @@ class RpgGame extends FlameGame {
     canvas.drawRect(Rect.fromLTWH(x + 1, y + 1, 1, 1), p);
   }
 
+  void _drawFishing(Canvas canvas) {
+    final a = _player;
+    final dir = _fishingDir;
+    final bob = sin(_fishingT * 12).abs() * 1.0;
+    final fish = switch (dir) {
+      Dir.up => _owFishBack,
+      Dir.left || Dir.right => _owFishSide,
+      Dir.down => _owFishFront,
+    };
+    if (fish != null) {
+      Rect dst = Rect.fromLTWH(a.drawX, a.drawY + 8 - bob, 16, 8);
+      if (dir == Dir.right) {
+        canvas.save();
+        canvas.translate(a.drawX + 16, 0);
+        canvas.scale(-1, 1);
+        canvas.drawImageRect(
+          fish,
+          const Rect.fromLTWH(0, 0, 16, 8),
+          Rect.fromLTWH(0, a.drawY + 8 - bob, 16, 8),
+          _paint,
+        );
+        canvas.restore();
+      } else {
+        canvas.drawImageRect(
+          fish,
+          const Rect.fromLTWH(0, 0, 16, 8),
+          dst,
+          _paint,
+        );
+      }
+    }
+    final rod = _owRod!;
+    final rodDst = switch (dir) {
+      Dir.down => Rect.fromLTWH(a.drawX + 8, a.drawY + 2, 8, 24),
+      Dir.up => Rect.fromLTWH(a.drawX, a.drawY - 16, 8, 24),
+      Dir.left => Rect.fromLTWH(a.drawX - 8, a.drawY + 2, 24, 8),
+      Dir.right => Rect.fromLTWH(a.drawX + 16, a.drawY + 2, 24, 8),
+    };
+    if (dir == Dir.left || dir == Dir.right) {
+      // O desenho nativo da vara é vertical; gira 90° para os lados.
+      canvas.save();
+      canvas.translate(
+          rodDst.left + rodDst.width / 2, rodDst.top + rodDst.height / 2);
+      canvas.rotate(dir == Dir.left ? -pi / 2 : pi / 2);
+      canvas.drawImageRect(
+        rod,
+        const Rect.fromLTWH(0, 0, 8, 24),
+        const Rect.fromLTWH(-12, -4, 24, 8),
+        _paint,
+      );
+      canvas.restore();
+    } else {
+      canvas.drawImageRect(
+        rod,
+        const Rect.fromLTWH(0, 0, 8, 24),
+        rodDst,
+        _paint,
+      );
+    }
+  }
+
   void _drawAlert(Canvas canvas, _Actor n, String text) {
     final bounce = sin(_time * 14).abs() * 1.5;
+    final emote = switch (text) {
+      'happy' => _owHappy,
+      'question' => _owQuestion,
+      _ => _owShock,
+    };
+    if (emote != null) {
+      canvas.drawImageRect(
+        emote,
+        const Rect.fromLTWH(0, 0, 16, 16),
+        Rect.fromLTWH(n.drawX, n.drawY - 16 - bounce, 16, 16),
+        _paint,
+      );
+      return;
+    }
     final left = n.drawX + 4;
     final top = n.drawY - 12 - bounce;
     final p = _uiPaint;
