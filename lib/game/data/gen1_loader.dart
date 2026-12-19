@@ -34,6 +34,7 @@ class Gen1DataLoader {
     final movesJson = await _readMap('$_base/moves.json');
     final itemsJson = await _readMap('$_base/items.json');
     final speciesJson = await _readMap('$_base/species.json');
+    final rarityJson = await _readMap('$_base/rarity.json');
     final wildRedJson = await _readMap('$_base/wild_red.json');
     final wildBlueJson = await _readMap('$_base/wild_blue.json');
     final fishingJson = await _readMap('$_base/fishing.json');
@@ -68,6 +69,7 @@ class Gen1DataLoader {
       itemsPt: itemsPtJson,
       speciesColors: speciesColorsJson,
       trainerColors: trainerColorsJson,
+      rarity: rarityJson,
     );
 
     final starters = _stringList(startersJson['starters'], 'starters.json');
@@ -88,6 +90,7 @@ class Gen1DataLoader {
       moves: gen1.moves,
       species: gen1.species,
       items: {...gen1.items, linkCable.id: linkCable},
+      rarityInfo: gen1.rarityInfo,
       trainers: _buildTrainers(gen1),
       encounters: gen1.encounters,
       encountersBlue: gen1.encountersBlue,

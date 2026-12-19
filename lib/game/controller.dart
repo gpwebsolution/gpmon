@@ -26,6 +26,7 @@ import 'rare_candy_logic.dart';
 import 'ruleset.dart';
 import 'script/script_engine.dart';
 import 'script/scripts.dart';
+import 'shiny.dart';
 import 'tm_logic.dart';
 import 'test_mode_logic.dart';
 import 'tutorial.dart';
@@ -295,6 +296,20 @@ class GameController extends ChangeNotifier implements ScriptHost {
     state.options['testMode'] = next;
     if (next) state.testMode = true;
     notifyListeners();
+  }
+
+  bool get shinyEnabled => shinyOptionEnabled(state.options);
+
+  void toggleShiny() {
+    state.options['shinyEnabled'] = !shinyEnabled;
+    notifyListeners();
+  }
+
+  /// Cria uma criatura e rola shiny somente quando a opção está ligada.
+  Creature _newCreature(String species, int level) {
+    final c = Creature.create(species, level, rng: _rng);
+    if (rollShiny(_rng, enabled: shinyEnabled)) c.shiny = true;
+    return c;
   }
 
   // ------------------------------------------------------------ Modo Teste (QA)
@@ -980,7 +995,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   @override
   void giveCreature(String species, int level) {
-    final c = Creature.create(species, level, rng: _rng);
+    final c = _newCreature(species, level);
     state.addCreature(c);
   }
 
@@ -1828,7 +1843,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
             ],
             onChoice: (i) {
               final id = Data.starters[i];
-              final c = Creature.create(id, 5, rng: _rng);
+              final c = _newCreature(id, 5);
               state.addCreature(c);
               state.flags
                 ..add('starter')
@@ -1892,11 +1907,8 @@ class GameController extends ChangeNotifier implements ScriptHost {
           return;
         }
         final given = state.team.removeAt(index);
-        final received = Creature.create(
-          trade.receiveSpecies,
-          given.level,
-          rng: _rng,
-        )..nickname = trade.nickname;
+        final received = _newCreature(trade.receiveSpecies, given.level)
+          ..nickname = trade.nickname;
         state.addCreature(received);
         state.flags.add(flag);
         AudioService.instance.sfx('sfx_trade');
@@ -1967,11 +1979,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
               return;
             }
             state.spendCoins(prize.price);
-            final creature = Creature.create(
-              prize.species!,
-              prize.level,
-              rng: _rng,
-            );
+            final creature = _newCreature(prize.species!, prize.level);
             state.addCreature(creature);
             AudioService.instance.sfx('sfx_item');
             showDialog(['Você recebeu\n${_prizeName(prize)}!']);
@@ -2035,11 +2043,15 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _battleTrainerId = null;
     _battleStaticFlag = null;
     _scriptBattle = false;
+    final enemy = _newCreature(species, level);
+    final sp = Data.species[species];
+    final legendary = sp?.rarity == Rarity.legendary;
+    final rare = rareWild || (sp?.isRare ?? false);
     final battle = Battle(
       playerTeam: state.team,
-      enemyTeam: [Creature.create(species, level, rng: _rng)],
+      enemyTeam: [enemy],
       state: state,
-      rareWild: rareWild,
+      rareWild: rare,
       battleBg: m.battleBg,
       battleWeather: _battleWeatherKey(),
       battleDayPhase: _battleDayPhaseKey(),
@@ -2047,7 +2059,6 @@ class GameController extends ChangeNotifier implements ScriptHost {
       rng: _rng,
       isSafari: safariActive && m.id.startsWith('safari_zone_'),
     );
-    final legendary = Data.species[species]?.rarity == Rarity.legendary;
     final g = game;
     if (g == null) {
       _beginBattle(battle);
@@ -2062,7 +2073,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
       },
       kind: encounterKindForWild(
         m.battleBg,
-        rare: rareWild || legendary,
+        rare: rare || legendary,
       ),
     );
   }
@@ -2159,17 +2170,43 @@ class GameController extends ChangeNotifier implements ScriptHost {
         _battleTrainerId = null;
         _battleStaticFlag = flag;
         _scriptBattle = false;
-        _beginBattle(Battle(
+        final sp = Data.species['snorlax'];
+        final rare = sp?.isRare ?? false;
+        final battle = Battle(
           playerTeam: state.team,
-          enemyTeam: [Creature.create('snorlax', 30, rng: _rng)],
+          enemyTeam: [_newCreature('snorlax', 30)],
           state: state,
+          rareWild: rare,
           battleBg: m?.battleBg ?? _battleBgKey(),
           battleWeather: _battleWeatherKey(),
           battleDayPhase: _battleDayPhaseKey(),
           ruleset: gen1Ruleset,
           rng: _rng,
-        ));
+        );
+        _startStaticEncounter('snorlax', battle, rare: rare);
       },
+    );
+  }
+
+  void _startStaticEncounter(String species, Battle battle,
+      {required bool rare}) {
+    final g = game;
+    if (g == null || !rare) {
+      _beginBattle(battle);
+      return;
+    }
+    if (encounterPending) {
+      _beginBattle(battle);
+      return;
+    }
+    encounterPending = true;
+    g.startEncounter(
+      species,
+      () {
+        encounterPending = false;
+        _beginBattle(battle);
+      },
+      kind: encounterKindForWild(_battleBgKey(), rare: true),
     );
   }
 
@@ -2226,10 +2263,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
     _battleTrainerId = null;
     _battleStaticFlag = flag;
     _scriptBattle = false;
+    final leap = Data.species[species]?.isRare ?? false;
     final b = Battle(
       playerTeam: state.team,
-      enemyTeam: [Creature.create(species, level, rng: _rng)],
+      enemyTeam: [_newCreature(species, level)],
       state: state,
+      rareWild: leap,
       battleBg: m?.battleBg ?? _battleBgKey(),
       battleWeather: _battleWeatherKey(),
       battleDayPhase: _battleDayPhaseKey(),
@@ -2237,9 +2276,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
       rng: _rng,
     );
     if (npc.lines.isEmpty) {
-      _beginBattle(b);
+      _startStaticEncounter(species, b, rare: leap);
     } else {
-      showDialog(npc.lines, onDone: () => _beginBattle(b));
+      showDialog(
+        npc.lines,
+        onDone: () => _startStaticEncounter(species, b, rare: leap),
+      );
     }
   }
 

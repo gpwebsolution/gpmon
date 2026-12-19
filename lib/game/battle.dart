@@ -74,6 +74,7 @@ class BattleEvent {
   final bool ok;
   final bool self;
   final bool drain;
+  final bool shiny;
   final BattleResult? result;
   final Status status;
   final StatKind? stat;
@@ -96,6 +97,7 @@ class BattleEvent {
     this.ok = false,
     this.self = false,
     this.drain = false,
+    this.shiny = false,
     this.result,
     this.status = Status.none,
     this.stat,
@@ -149,7 +151,8 @@ class BattleEvent {
           species: c.speciesId,
           name: c.name,
           value: c.xpPercent,
-          status: c.status);
+          status: c.status,
+          shiny: c.shiny);
   factory BattleEvent.trainerIn(String sprite) =>
       BattleEvent._(EvKind.trainerIn, sprite: sprite);
   factory BattleEvent.recall(Side s) => BattleEvent._(EvKind.recall, side: s);
@@ -162,7 +165,8 @@ class BattleEvent {
       species: c.speciesId,
       name: c.name,
       value: c.xpPercent,
-      status: c.status);
+      status: c.status,
+      shiny: c.shiny);
   factory BattleEvent.evolve(Creature c) => BattleEvent._(EvKind.evolve,
       side: Side.player,
       hp: c.hp,
@@ -171,7 +175,8 @@ class BattleEvent {
       species: c.speciesId,
       name: c.name,
       value: c.xpPercent,
-      status: c.status);
+      status: c.status,
+      shiny: c.shiny);
   factory BattleEvent.learnPrompt(Creature c, Move m) =>
       BattleEvent._(EvKind.learnPrompt,
           side: Side.player,
@@ -602,7 +607,9 @@ class Battle {
     } else {
       // No Red, o selvagem aparece (com cry) antes do texto de entrada.
       ev.add(BattleEvent.sendOut(Side.enemy, enemy));
-      if (rareWild) ev.add(_bmsg('battle_msg_rare_wild', 'CRIATURA RARA!'));
+      if (rareWild) {
+        ev.add(_bmsg('battle_msg_rare_wild', 'Um POKéMON raro apareceu!'));
+      }
       ev.add(_bmsg('battle_msg_wild_appeared', 'Um {name} selvagem apareceu!',
           {'name': enemy.name}));
       if (isSafari) return ev;

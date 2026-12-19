@@ -121,10 +121,15 @@ extension _BattleEvents on _BattleOverlayState {
             ..maxHp = e.maxHp
             ..xp = e.value
             ..status = e.status
+            ..shiny = e.shiny
             ..visible = false;
         });
         await _sendOut(e.side ?? Side.player);
         await AudioService.instance.cry(e.species);
+        if (d.shiny) {
+          AudioService.instance.sfx('sfx_shiny');
+          await _say(Data.string('battle_shiny', 'CRIATURA BRILHANTE!'));
+        }
         if (e.side == Side.player) {
           if (d.hp > 0 && d.hp <= d.maxHp / 5) {
             await AudioService.instance.startLowHp();

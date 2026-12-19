@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_data_from_pokered as gen  # noqa: E402
+import build_rarity  # noqa: E402
 import build_scripts_from_pokered as scripts  # noqa: E402
 
 OUT = Path("assets/data/gen1")
@@ -65,6 +66,14 @@ def main() -> int:
         path = Path(path_name)
         if not path.exists() or path.read_bytes() != data:
             fail(problems, f"{path_name}: desatualizado em relação ao pokered")
+
+    rarity_text = build_rarity.render(args.pokered)
+    rarity_path = OUT / "rarity.json"
+    if not rarity_path.exists() or rarity_path.read_text(encoding="utf-8") != rarity_text:
+        fail(
+            problems,
+            "rarity.json: desatualizado; rode python3 tools/build_rarity.py",
+        )
 
     species = json.loads(rendered["species.json"])["species"]
     moves = json.loads(rendered["moves.json"])["moves"]

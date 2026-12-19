@@ -159,12 +159,17 @@ bool weatherOptionEnabled(Map<String, dynamic> options) =>
 bool testModeOptionEnabled(Map<String, dynamic> options) =>
     options['testMode'] == true;
 
+/// Variante shiny é opt-in (1/512) e começa desligada.
+bool shinyOptionEnabled(Map<String, dynamic> options) =>
+    options['shinyEnabled'] == true || options['shiny'] == true;
+
 Map<String, dynamic> defaultGameOptions() => <String, dynamic>{
       'textSpeed': textSpeedMedium,
       'battleAnimations': true,
       'dayNight': false,
       'weather': false,
       'testMode': false,
+      'shinyEnabled': false,
       'sound': true,
       'touchControls': false,
       'colorMode': colorModeGbc,
@@ -201,6 +206,8 @@ Map<String, dynamic> normalizeOptions(Map<String, dynamic> raw) {
   merged['dayNight'] = raw['dayNight'] == true;
   merged['weather'] = raw['weather'] == true;
   merged['testMode'] = raw['testMode'] == true;
+  final shiny = raw['shinyEnabled'] ?? raw['shiny'];
+  merged['shinyEnabled'] = shiny is bool ? shiny : false;
   merged['sound'] = raw['sound'] is bool ? raw['sound'] : true;
   merged['touchControls'] =
       raw['touchControls'] is bool ? raw['touchControls'] : false;

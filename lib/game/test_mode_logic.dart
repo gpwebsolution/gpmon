@@ -2,32 +2,8 @@
 library;
 
 import 'dart:convert';
+import 'map_names.dart';
 import 'maps.dart';
-
-const Map<String, String> _mapNamesPt = {
-  'pallet_town': 'Vila Pallet',
-  'viridian_city': 'Cidade Viridian',
-  'pewter_city': 'Cidade Pewter',
-  'cerulean_city': 'Cidade Cerulean',
-  'lavender_town': 'Vila Lavender',
-  'vermilion_city': 'Cidade Vermilion',
-  'celadon_city': 'Cidade Celadon',
-  'fuchsia_city': 'Cidade Fuchsia',
-  'cinnabar_island': 'Ilha Cinnabar',
-  'indigo_plateau': 'Platô Índigo',
-  'saffron_city': 'Cidade Saffron',
-  'viridian_forest': 'Floresta de Viridian',
-  'mt_moon': 'Monte Lua',
-  'rock_tunnel': 'Túnel Rocha',
-  'digletts_cave': 'Caverna dos Diglett',
-  'pokemon_tower': 'Torre Pokémon',
-  'silph_co': 'Silph Co.',
-  'power_plant': 'Usina Elétrica',
-  'seafoam_islands': 'Ilhas Seafoam',
-  'victory_road': 'Estrada da Vitória',
-  'cerulean_cave': 'Caverna de Cerulean',
-  'safari_zone': 'Zona do Safari',
-};
 
 const Map<String, List<String>> mapAliases = {
   'pallet_town': ['Pallet Town', 'Vila Pallet', 'PALLET'],
@@ -43,13 +19,7 @@ const Map<String, List<String>> mapAliases = {
   'saffron_city': ['Saffron City', 'Cidade Saffron', 'SAFFRON'],
 };
 
-String testMapNamePt(MapDef map) {
-  final known = _mapNamesPt[map.id];
-  if (known != null) return known;
-  final route = RegExp(r'^route_(\d+)$').firstMatch(map.id);
-  if (route != null) return 'Rota ${route.group(1)}';
-  return map.name;
-}
+String testMapNamePt(MapDef map) => mapNamePt(map.id, fallback: map.name);
 
 String _foldForSearch(String value) {
   const from = 'áàâãäéèêëíìîïóòôõöúùûüç';

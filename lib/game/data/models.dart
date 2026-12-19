@@ -153,6 +153,52 @@ extension RarityX on Rarity {
       };
 }
 
+/// Fonte de obtenção de uma espécie exibida no GPDex ("ONDE ENCONTRAR").
+class HabitatSource {
+  final String kind;
+  final String? method;
+  final String? mapId;
+  final int? level;
+  final String? version;
+  final String? from;
+  final String? item;
+  final String? giveSpecies;
+  final String? tradeId;
+  final bool postgame;
+  final String? note;
+  final String? eventFlag;
+
+  const HabitatSource({
+    required this.kind,
+    this.method,
+    this.mapId,
+    this.level,
+    this.version,
+    this.from,
+    this.item,
+    this.giveSpecies,
+    this.tradeId,
+    this.postgame = false,
+    this.note,
+    this.eventFlag,
+  });
+}
+
+/// Raridade e fontes de obtenção de uma espécie (`rarity.json`).
+class SpeciesRarity {
+  final Rarity rarity;
+  final double? maxChance;
+  final List<String> reasons;
+  final List<HabitatSource> sources;
+
+  const SpeciesRarity({
+    required this.rarity,
+    this.maxChance,
+    this.reasons = const [],
+    this.sources = const [],
+  });
+}
+
 /// Como uma espécie evolui.
 enum EvoMethod { level, stone, trade }
 
@@ -698,6 +744,7 @@ class GameData {
   final Map<String, TradeDef> trades;
   final Map<String, PrizeVendorDef> prizes;
   final Map<String, PrizeVendorDef> prizesBlue;
+  final Map<String, SpeciesRarity> rarityInfo;
   final Map<String, String> strings;
   final Map<String, String> stringsEn;
   final List<String> starters;
@@ -720,6 +767,7 @@ class GameData {
     this.prizesBlue = const {},
     required this.strings,
     this.stringsEn = const {},
+    this.rarityInfo = const {},
     required this.starters,
     required this.struggle,
     this.saveVersion = 2,

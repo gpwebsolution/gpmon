@@ -29,7 +29,7 @@ class OptionsPanel extends StatefulWidget {
 }
 
 class _OptionsPanelState extends State<OptionsPanel> {
-  static const int _optionRows = 15;
+  static const int _optionRows = 16;
   static const int _keyRows = 10;
   static const int _keyBack = 9;
   static const int _keyReset = 8;
@@ -68,7 +68,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
       };
 
   double get _height => switch (_page) {
-        _Page.options => 6.0,
+        _Page.options => 5.5,
         _ => 9,
       };
 
@@ -182,6 +182,8 @@ class _OptionsPanelState extends State<OptionsPanel> {
         c.cycleScreenMode(delta);
       case 13:
         c.toggleTestMode();
+      case 14:
+        c.toggleShiny();
     }
     if (mounted) setState(() {});
   }
@@ -259,6 +261,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
         _t('opt_effects', 'EFEITOS'),
         _t('opt_screen', 'TELA'),
         _t('opt_test_mode', 'MODO TESTE'),
+        _t('opt_shiny', 'BRILHANTES'),
         _t('opt_back', 'VOLTAR'),
       ];
 
@@ -288,6 +291,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
             ? _t('opt_wide', 'AMPLA')
             : _t('opt_default', 'PADRÃO'),
         13 => c.testModeOption ? _t('yes', 'SIM') : _t('no', 'NÃO'),
+        14 => c.shinyEnabled ? _t('yes', 'SIM') : _t('no', 'NÃO'),
         _ => '',
       };
 
@@ -306,6 +310,7 @@ class _OptionsPanelState extends State<OptionsPanel> {
         11 => _t('help_effects', 'Volume dos efeitos.'),
         12 => _t('help_screen', 'PADRÃO mantém 160x144; AMPLA revela mais.'),
         13 => _t('help_test_mode', 'Libera ferramentas de QA no menu.'),
+        14 => _t('help_shiny', 'Variante brilhante rara (1/512).'),
         _ => _t('help_back', 'Sair das opções.'),
       };
 

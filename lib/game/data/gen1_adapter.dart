@@ -117,6 +117,7 @@ class Gen1Data {
   final Map<String, Move> moves;
   final Map<String, Item> items;
   final Map<String, Species> species;
+  final Map<String, SpeciesRarity> rarityInfo;
   final Map<String, EncounterTable> encounters;
   final Map<String, EncounterTable> encountersBlue;
   final Map<String, FishingRodDef> fishing;
@@ -131,6 +132,7 @@ class Gen1Data {
     required this.moves,
     required this.items,
     required this.species,
+    this.rarityInfo = const {},
     this.encounters = const {},
     this.encountersBlue = const {},
     this.fishing = const {},
@@ -162,19 +164,33 @@ class Gen1DataAdapter {
     Map<String, dynamic>? itemsPt,
     Map<String, dynamic>? speciesColors,
     Map<String, dynamic>? trainerColors,
+    Map<String, dynamic>? rarity,
   }) {
     final chart = parseTypes(types);
     final parsedMoves = parseMoves(moves, textPt: textPt);
     final parsedItems = parseItems(items, itemsPt: itemsPt, textPt: textPt);
     final numericIds = _numericItemIds(items);
     final speciesPalettes = _speciesPalettes(speciesColors);
+    final parsedRarity =
+        rarity == null ? const <String, SpeciesRarity>{} : parseRarity(rarity);
     final parsedSpecies = parseSpecies(
       species,
       parsedMoves,
       textPt: textPt,
       palettesByDex: speciesPalettes.$1,
       shinyByDex: speciesPalettes.$2,
+      rarityBySlug: {
+        for (final entry in parsedRarity.entries) entry.key: entry.value.rarity,
+      },
     );
+    if (rarity != null &&
+        (parsedRarity.length != parsedSpecies.length ||
+            parsedRarity.keys
+                .any((slug) => !parsedSpecies.containsKey(slug)))) {
+      throw const FormatException(
+        'rarity.json: espécies não correspondem a species.json',
+      );
+    }
     final dexToSlug = _dexToSlug(species);
     final trainerPalettes = _trainerPalettes(trainerColors);
     _validate(parsedSpecies, parsedMoves, parsedItems);
@@ -202,6 +218,7 @@ class Gen1DataAdapter {
       moves: parsedMoves,
       items: parsedItems,
       species: parsedSpecies,
+      rarityInfo: parsedRarity,
       encounters: wild == null ? const {} : parseEncounters(wild, species),
       encountersBlue:
           wildBlue == null ? const {} : parseEncounters(wildBlue, species),
@@ -438,6 +455,7 @@ class Gen1DataAdapter {
     Map<String, dynamic>? textPt,
     Map<int, List<Color>> palettesByDex = const {},
     Map<int, List<Color>> shinyByDex = const {},
+    Map<String, Rarity> rarityBySlug = const {},
   }) {
     final out = <String, Species>{};
     final dexText = textPt?['dexText'];
@@ -533,6 +551,7 @@ class Gen1DataAdapter {
         growth: GrowthX.fromId(
           ((entry['growthRate'] as String?) ?? 'MEDIUM_FAST').toLowerCase(),
         ),
+        rarity: rarityBySlug[slug] ?? Rarity.common,
         learnset: learnset,
         evolutions: evolutions,
         tmhm: tmhm,
@@ -544,6 +563,149 @@ class Gen1DataAdapter {
             description.isEmpty ? _description(dex['textPages']) : description,
         palette: palettesByDex[entry['dexNumber']],
         shinyPalette: shinyByDex[entry['dexNumber']],
+      );
+    }
+    return out;
+  }
+
+  /// Raridade e fontes de obtenção de `rarity.json`.
+  static Map<String, SpeciesRarity> parseRarity(Map<String, dynamic> json) {
+    final raw = json['species'];
+    if (raw is! Map) {
+      throw const FormatException('rarity.json: species ausente');
+    }
+    const kinds = {
+      'wild',
+      'fishing',
+      'starter',
+      'gift',
+      'static',
+      'event',
+      'trade',
+      'prize',
+      'evolution',
+    };
+    final out = <String, SpeciesRarity>{};
+    for (final entry in raw.entries) {
+      final slug = entry.key.toString();
+      if (slug.isEmpty) {
+        throw const FormatException('rarity.json: espécie sem slug');
+      }
+      if (entry.value is! Map) {
+        throw FormatException('rarity.json[$slug]: entrada inválida');
+      }
+      final info = Map<String, dynamic>.from(entry.value as Map);
+      final rarityId = info['rarity']?.toString();
+      if (rarityId == null) {
+        throw FormatException('rarity.json[$slug]: raridade ausente');
+      }
+      final Rarity rarity;
+      try {
+        rarity = RarityX.fromId(rarityId);
+      } on ArgumentError {
+        throw FormatException('rarity.json[$slug]: raridade "$rarityId"');
+      }
+      final rawChance = info['maxChance'];
+      double? maxChance;
+      if (rawChance != null) {
+        if (rawChance is! num ||
+            !rawChance.isFinite ||
+            rawChance < 0 ||
+            rawChance > 1) {
+          throw FormatException('rarity.json[$slug]: maxChance inválido');
+        }
+        maxChance = rawChance.toDouble();
+      }
+      final reasons = <String>[];
+      final rawReasons = info['reasons'];
+      if (rawReasons is List) {
+        for (final reason in rawReasons) {
+          if (reason is! String || reason.isEmpty) {
+            throw FormatException('rarity.json[$slug]: reason inválido');
+          }
+          reasons.add(reason);
+        }
+      } else if (rawReasons != null) {
+        throw FormatException('rarity.json[$slug]: reasons inválido');
+      }
+      final sources = <HabitatSource>[];
+      final rawSources = info['sources'];
+      if (rawSources is List) {
+        for (final rawSource in rawSources) {
+          if (rawSource is! Map) {
+            throw FormatException('rarity.json[$slug]: fonte inválida');
+          }
+          final source = Map<String, dynamic>.from(rawSource);
+          final kind = source['kind']?.toString() ?? '';
+          if (!kinds.contains(kind)) {
+            throw FormatException(
+              'rarity.json[$slug]: kind de fonte "$kind" inválido',
+            );
+          }
+          final method = source['method']?.toString();
+          if (kind == 'wild' && (method != 'grass' && method != 'water')) {
+            throw FormatException(
+              'rarity.json[$slug]: método selvagem inválido "$method"',
+            );
+          }
+          if (kind == 'fishing' &&
+              (method != 'old_rod' &&
+                  method != 'good_rod' &&
+                  method != 'super_rod')) {
+            throw FormatException(
+              'rarity.json[$slug]: método de pesca inválido "$method"',
+            );
+          }
+          final mapId = source['mapId']?.toString();
+          if ((kind == 'wild' || kind == 'static' || kind == 'event') &&
+              (mapId == null || mapId.isEmpty)) {
+            throw FormatException(
+              'rarity.json[$slug]: fonte $kind sem mapId',
+            );
+          }
+          final rawLevel = source['level'];
+          int? level;
+          if (rawLevel != null) {
+            if (rawLevel is! num || rawLevel < 1 || rawLevel > 100) {
+              throw FormatException('rarity.json[$slug]: nível inválido');
+            }
+            level = rawLevel.toInt();
+          }
+          final version = source['version']?.toString();
+          if (version != null && version != 'red' && version != 'blue') {
+            throw FormatException('rarity.json[$slug]: versão inválida');
+          }
+          final from = source['from']?.toString();
+          if (kind == 'evolution' && (from == null || from.isEmpty)) {
+            throw FormatException(
+              'rarity.json[$slug]: evolução sem origem',
+            );
+          }
+          sources.add(
+            HabitatSource(
+              kind: kind,
+              method: method,
+              mapId: mapId,
+              level: level,
+              version: version,
+              from: from,
+              item: source['item']?.toString(),
+              giveSpecies: source['giveSpecies']?.toString(),
+              tradeId: source['tradeId']?.toString(),
+              postgame: source['postgame'] == true,
+              note: source['note']?.toString(),
+              eventFlag: source['eventFlag']?.toString(),
+            ),
+          );
+        }
+      } else if (rawSources != null) {
+        throw FormatException('rarity.json[$slug]: sources inválido');
+      }
+      out[slug] = SpeciesRarity(
+        rarity: rarity,
+        maxChance: maxChance,
+        reasons: List.unmodifiable(reasons),
+        sources: List.unmodifiable(sources),
       );
     }
     return out;

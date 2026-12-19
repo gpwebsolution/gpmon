@@ -72,13 +72,13 @@ void main() {
     );
   });
 
-  test('encontro raro anuncia CRIATURA RARA', () {
+  test('encontro raro anuncia a mensagem destacada', () {
     final ev = _battle(rare: true).start();
     final texts = [
       for (final e in ev)
         if (e.kind == EvKind.msg) e.text
     ];
-    expect(texts, contains('CRIATURA RARA!'));
+    expect(texts, contains('Um POKéMON raro apareceu!'));
     expect(ev.where((e) => e.kind == EvKind.sendOut).length, 2);
   });
 

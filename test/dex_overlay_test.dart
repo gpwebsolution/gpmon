@@ -73,4 +73,52 @@ void main() {
     expect(badges.map((b) => b.type), containsAll(first.types),
         reason: 'ficha mostra cores dos tipos');
   });
+
+  testWidgets('GPDex filtra raras e mostra selo RARA/LEND.', (tester) async {
+    final ctrl = GameController();
+    addTearDown(ctrl.dispose);
+    await tester.pumpWidget(MaterialApp(home: DexOverlay(ctrl: ctrl)));
+    await tester.pump();
+    ctrl.input.down(Btn.right);
+    await tester.pump();
+    expect(find.text('RARAS'), findsOneWidget);
+    expect(find.text('RARA'), findsWidgets);
+    ctrl.input.down(Btn.right);
+    await tester.pump();
+    expect(find.text('TODAS'), findsOneWidget);
+
+    for (var i = 0; i < 143; i++) {
+      ctrl.input.down(Btn.down);
+    }
+    ctrl.input.down(Btn.a);
+    await tester.pump(const Duration(milliseconds: 20));
+    expect(tester.takeException(), isNull);
+    expect(find.text('ONDE ENCONTRAR'), findsOneWidget);
+    expect(find.text('LEND.'), findsOneWidget);
+    expect(find.textContaining('Ilhas Seafoam B4F'), findsWidgets);
+    ctrl.input.down(Btn.right);
+    await tester.pump();
+    expect(find.text('DADOS'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    ctrl.input.down(Btn.b);
+    await tester.pump();
+    ctrl.input.reset();
+  });
+
+  testWidgets('GPDex mostra fontes de pesca sem estourar a ficha',
+      (tester) async {
+    final ctrl = GameController();
+    addTearDown(ctrl.dispose);
+    await tester.pumpWidget(MaterialApp(home: DexOverlay(ctrl: ctrl)));
+    await tester.pump();
+    for (var i = 0; i < 128; i++) {
+      ctrl.input.down(Btn.down);
+    }
+    ctrl.input.down(Btn.a);
+    await tester.pump(const Duration(milliseconds: 20));
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('PESCA'), findsWidgets);
+    expect(find.textContaining('PRESENTE'), findsWidgets);
+    ctrl.input.reset();
+  });
 }

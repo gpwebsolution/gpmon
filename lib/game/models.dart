@@ -2,6 +2,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:ui' show Color;
 import 'dart:math';
 import 'data.dart';
 import 'options.dart';
@@ -74,6 +75,9 @@ class Creature {
   /// Apelido opcional (P4). Vazio significa usar o nome da espécie.
   String nickname;
 
+  /// Variante shiny (opt-in, 1/512): persistente e apenas visual.
+  bool shiny;
+
   /// Determinant Values (0..15) — variam por indivíduo.
   ///
   /// O DV de HP é derivado dos bits menos significativos dos outros DVs na
@@ -93,6 +97,7 @@ class Creature {
     this.status = Status.none,
     this.sleepTurns = 0,
     this.nickname = '',
+    this.shiny = false,
     this.dvHp = 8,
     this.dvAtk = 8,
     this.dvDef = 8,
@@ -105,7 +110,12 @@ class Creature {
     this.evSpecial = 0,
   });
 
-  factory Creature.create(String speciesId, int level, {Random? rng}) {
+  factory Creature.create(
+    String speciesId,
+    int level, {
+    Random? rng,
+    bool shiny = false,
+  }) {
     final sp = Data.species[speciesId];
     if (sp == null) {
       throw StateError('Espécie desconhecida: $speciesId');
@@ -134,12 +144,21 @@ class Creature {
       dvDef: dvDef,
       dvSpd: dvSpd,
       dvSpecial: dvSpecial,
+      shiny: shiny,
     );
     c.hp = c.maxHp;
     return c;
   }
 
   Species get species => Data.species[speciesId]!;
+
+  /// Paleta visual da criatura, respeitando a variante shiny.
+  List<Color>? get spritePalette {
+    final sp = species;
+    if (!shiny) return sp.palette;
+    return sp.shinyPalette ?? sp.palette;
+  }
+
   String get speciesName => species.name;
   String get name => nickname.isEmpty ? species.name : nickname;
   ElementType get type => species.type;
@@ -211,6 +230,7 @@ class Creature {
         'status': status.name,
         'sleep': sleepTurns,
         'nickname': nickname,
+        'shiny': shiny,
         'dvh': _hpDv,
         'dva': dvAtk,
         'dvd': dvDef,
@@ -238,6 +258,7 @@ class Creature {
         ),
         sleepTurns: _asInt(j['sleep']),
         nickname: _asString(j['nickname']),
+        shiny: j['shiny'] == true,
         dvHp: _asInt(
                 j['dvh'],
                 hpDvFrom(_asInt(j['dva'], 8), _asInt(j['dvd'], 8),
@@ -317,9 +338,9 @@ String badgeIconAsset(int index) => 'assets/images/badges/badge_$index.png';
 String playerSpriteFor(String gender) => gender == 'girl' ? 'girl' : 'red';
 
 class GameState {
-  static const currentSaveVersion = 9;
+  static const currentSaveVersion = 10;
 
-  /// Menor save ainda aceito (v6-v8 são migrados; v9 adiciona `testMode`).
+  /// Menor save ainda aceito (v6-v9 são migrados; v10 adiciona `shiny`).
   static const minReadableSaveVersion = 6;
   static const boxCount = 12;
   static const boxSize = 20;

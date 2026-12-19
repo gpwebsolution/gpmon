@@ -18,6 +18,7 @@ class _Disp {
   double hp = 0;
   int maxHp = 1;
   String species = '';
+  bool shiny = false;
   bool visible = false;
   int xp = 0;
   Status status = Status.none;
@@ -261,8 +262,25 @@ extension _BattleScene on _BattleOverlayState {
       asset: enemy ? sp.frontAsset : sp.backAsset,
       size:
           enemy ? BattleLayout.enemySpriteSize : BattleLayout.playerSpriteSize,
-      palette: sp.palette,
+      palette: (d.shiny ? sp.shinyPalette : sp.palette) ?? sp.palette,
     );
+    if (enemy && b.rareWild && _animations) {
+      final reduced = FxLayerController.reduceFlashes;
+      final on = reduced || (_animFrame.value % 36) < 10;
+      final alpha = FxLayerController.limitFlash(on ? 0.95 : 0.0);
+      if (alpha > 0.01) {
+        img = Stack(
+          alignment: Alignment.center,
+          children: [
+            img,
+            CustomPaint(
+              size: const Size(56, 56),
+              painter: _RareSparklePainter(alpha),
+            ),
+          ],
+        );
+      }
+    }
     final flash = FxLayerController.limitFlash(
       (enemy ? _enemyFlash : _playerFlash).clamp(0.0, 1.0),
     );
@@ -321,7 +339,11 @@ extension _BattleScene on _BattleOverlayState {
         const Color(0xFF101020).withValues(alpha: 0.92),
         BlendMode.srcATop,
       ),
-      child: PixelImage(sp.backAsset, size: 64, palette: sp.palette),
+      child: PixelImage(
+        sp.backAsset,
+        size: 64,
+        palette: (_pp.shiny ? sp.shinyPalette : sp.palette) ?? sp.palette,
+      ),
     );
   }
 
@@ -345,4 +367,31 @@ extension _BattleScene on _BattleOverlayState {
       ),
     );
   }
+}
+
+/// Cintilar curto (4 estrelas 2×2) ao redor de um selvagem raro.
+class _RareSparklePainter extends CustomPainter {
+  const _RareSparklePainter(this.alpha);
+  final double alpha;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..isAntiAlias = false
+      ..color = const Color(0xFFFFF080).withValues(alpha: alpha);
+    const pts = [
+      [6.0, 6.0],
+      [48.0, 10.0],
+      [10.0, 46.0],
+      [46.0, 44.0],
+    ];
+    for (final pt in pts) {
+      canvas.drawRect(Rect.fromLTWH(pt[0], pt[1], 2, 2), p);
+      canvas.drawRect(Rect.fromLTWH(pt[0] - 2, pt[1] + 2, 2, 2), p);
+      canvas.drawRect(Rect.fromLTWH(pt[0] + 2, pt[1] + 2, 2, 2), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _RareSparklePainter old) => old.alpha != alpha;
 }

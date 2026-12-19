@@ -1,0 +1,4509 @@
+{
+ "meta": {
+  "source": "pret/pokered + assets/data/gen1",
+  "formatVersion": 1,
+  "count": 151,
+  "method": "maior chance condicional entre mapas (pesos dos slots da mesma espécie somados / 256) e pesca (Old 100%, Good/Super 1/(4+B) por slot); <5% rara, 5-<10% incomum, >=10% comum; sem selvagem/pesca: fonte direta rara, evolução herda a maior raridade da pré-evolução",
+  "rareBelow": 0.05,
+  "uncommonBelow": 0.1,
+  "legendaries": [
+   "articuno",
+   "zapdos",
+   "moltres",
+   "mewtwo",
+   "mew"
+  ],
+  "wildSlotWeights": [
+   51,
+   51,
+   39,
+   25,
+   25,
+   25,
+   13,
+   13,
+   11,
+   3
+  ],
+  "counts": {
+   "common": 89,
+   "uncommon": 23,
+   "rare": 34,
+   "legendary": 5,
+   "total": 151
+  }
+ },
+ "species": {
+  "bulbasaur": {
+   "dex": 1,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "starter",
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "starter",
+     "mapId": "oaks_lab",
+     "level": 5
+    }
+   ]
+  },
+  "ivysaur": {
+   "dex": 2,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "bulbasaur",
+     "method": "level",
+     "level": 16
+    }
+   ]
+  },
+  "venusaur": {
+   "dex": 3,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "ivysaur",
+     "method": "level",
+     "level": 32
+    }
+   ]
+  },
+  "charmander": {
+   "dex": 4,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "starter",
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "starter",
+     "mapId": "oaks_lab",
+     "level": 5
+    }
+   ]
+  },
+  "charmeleon": {
+   "dex": 5,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "charmander",
+     "method": "level",
+     "level": 16
+    }
+   ]
+  },
+  "charizard": {
+   "dex": 6,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "charmeleon",
+     "method": "level",
+     "level": 36
+    }
+   ]
+  },
+  "squirtle": {
+   "dex": 7,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "starter",
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "starter",
+     "mapId": "oaks_lab",
+     "level": 5
+    }
+   ]
+  },
+  "wartortle": {
+   "dex": 8,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "squirtle",
+     "method": "level",
+     "level": 16
+    }
+   ]
+  },
+  "blastoise": {
+   "dex": 9,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "wartortle",
+     "method": "level",
+     "level": 36
+    }
+   ]
+  },
+  "caterpie": {
+   "dex": 10,
+   "rarity": "common",
+   "maxChance": 0.44921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_2"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_24"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_25"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "viridian_forest"
+    }
+   ]
+  },
+  "metapod": {
+   "dex": 11,
+   "rarity": "common",
+   "maxChance": 0.39453125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_24"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_25"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "viridian_forest"
+    },
+    {
+     "kind": "evolution",
+     "from": "caterpie",
+     "method": "level",
+     "level": 7
+    }
+   ]
+  },
+  "butterfree": {
+   "dex": 12,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "metapod",
+     "method": "level",
+     "level": 10
+    }
+   ]
+  },
+  "weedle": {
+   "dex": 13,
+   "rarity": "common",
+   "maxChance": 0.44921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_2"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_24"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_25"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "viridian_forest"
+    }
+   ]
+  },
+  "kakuna": {
+   "dex": 14,
+   "rarity": "common",
+   "maxChance": 0.39453125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_24"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_25"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "viridian_forest"
+    },
+    {
+     "kind": "evolution",
+     "from": "weedle",
+     "method": "level",
+     "level": 7
+    }
+   ]
+  },
+  "beedrill": {
+   "dex": 15,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "trade",
+     "tradeId": "chikuchiku",
+     "giveSpecies": "butterfree"
+    },
+    {
+     "kind": "evolution",
+     "from": "kakuna",
+     "method": "level",
+     "level": 10
+    }
+   ]
+  },
+  "pidgey": {
+   "dex": 16,
+   "rarity": "common",
+   "maxChance": 0.5,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_1"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_12"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_13"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_14"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_15"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_2"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_21"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_24"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_25"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_3"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_5"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_6"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_7"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_8"
+    }
+   ]
+  },
+  "pidgeotto": {
+   "dex": 17,
+   "rarity": "common",
+   "maxChance": 0.1484375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_14"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_15"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_21"
+    },
+    {
+     "kind": "evolution",
+     "from": "pidgey",
+     "method": "level",
+     "level": 18
+    }
+   ]
+  },
+  "pidgeot": {
+   "dex": 18,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "pidgeotto",
+     "method": "level",
+     "level": 36
+    }
+   ]
+  },
+  "rattata": {
+   "dex": 19,
+   "rarity": "common",
+   "maxChance": 0.5,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_1"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_16"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_2"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_21"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_22"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_4"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_9"
+    }
+   ]
+  },
+  "raticate": {
+   "dex": 20,
+   "rarity": "common",
+   "maxChance": 0.30078125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_16"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_17"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_18"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_21"
+    },
+    {
+     "kind": "evolution",
+     "from": "rattata",
+     "method": "level",
+     "level": 20
+    }
+   ]
+  },
+  "spearow": {
+   "dex": 21,
+   "rarity": "common",
+   "maxChance": 0.4453125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_10"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_11"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_16"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_17"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_18"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_22"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_23"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_3"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_4"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_9"
+    }
+   ]
+  },
+  "fearow": {
+   "dex": 22,
+   "rarity": "common",
+   "maxChance": 0.25,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_17"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_18"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_23"
+    },
+    {
+     "kind": "evolution",
+     "from": "spearow",
+     "method": "level",
+     "level": 20
+    }
+   ]
+  },
+  "ekans": {
+   "dex": 23,
+   "rarity": "common",
+   "maxChance": 0.40234375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_10"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_11"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_23"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_4"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_8"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_9"
+    }
+   ]
+  },
+  "arbok": {
+   "dex": 24,
+   "rarity": "uncommon",
+   "maxChance": 0.09765625,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_23"
+    },
+    {
+     "kind": "evolution",
+     "from": "ekans",
+     "method": "level",
+     "level": 22
+    }
+   ]
+  },
+  "pikachu": {
+   "dex": 25,
+   "rarity": "common",
+   "maxChance": 0.25,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "power_plant"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "viridian_forest"
+    }
+   ]
+  },
+  "raichu": {
+   "dex": 26,
+   "rarity": "uncommon",
+   "maxChance": 0.09765625,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "power_plant"
+    },
+    {
+     "kind": "evolution",
+     "from": "pikachu",
+     "method": "item",
+     "level": 1,
+     "item": "thunder_stone"
+    }
+   ]
+  },
+  "sandshrew": {
+   "dex": 27,
+   "rarity": "common",
+   "maxChance": 0.40234375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_10"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_11"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_23"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_4"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_8"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_9"
+    }
+   ]
+  },
+  "sandslash": {
+   "dex": 28,
+   "rarity": "uncommon",
+   "maxChance": 0.09765625,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_23"
+    },
+    {
+     "kind": "evolution",
+     "from": "sandshrew",
+     "method": "level",
+     "level": 22
+    }
+   ]
+  },
+  "nidoranf": {
+   "dex": 29,
+   "rarity": "common",
+   "maxChance": 0.39453125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_22"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    },
+    {
+     "kind": "trade",
+     "tradeId": "spot",
+     "mapId": "underground_path_route_5",
+     "giveSpecies": "nidoranm"
+    }
+   ]
+  },
+  "nidorina": {
+   "dex": 30,
+   "rarity": "uncommon",
+   "maxChance": 0.09765625,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    },
+    {
+     "kind": "trade",
+     "tradeId": "terry",
+     "mapId": "route_11_gate_2f",
+     "giveSpecies": "nidorino"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 17,
+     "version": "red"
+    },
+    {
+     "kind": "evolution",
+     "from": "nidoranf",
+     "method": "level",
+     "level": 16
+    }
+   ]
+  },
+  "nidoqueen": {
+   "dex": 31,
+   "rarity": "uncommon",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "nidorina",
+     "method": "item",
+     "level": 1,
+     "item": "moon_stone"
+    }
+   ]
+  },
+  "nidoranm": {
+   "dex": 32,
+   "rarity": "common",
+   "maxChance": 0.39453125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_22"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    }
+   ]
+  },
+  "nidorino": {
+   "dex": 33,
+   "rarity": "uncommon",
+   "maxChance": 0.09765625,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 17,
+     "version": "blue"
+    },
+    {
+     "kind": "evolution",
+     "from": "nidoranm",
+     "method": "level",
+     "level": 16
+    }
+   ]
+  },
+  "nidoking": {
+   "dex": 34,
+   "rarity": "uncommon",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "nidorino",
+     "method": "item",
+     "level": 1,
+     "item": "moon_stone"
+    }
+   ]
+  },
+  "clefairy": {
+   "dex": 35,
+   "rarity": "uncommon",
+   "maxChance": 0.0625,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_b2f"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 12,
+     "version": "blue"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 8,
+     "version": "red"
+    }
+   ]
+  },
+  "clefable": {
+   "dex": 36,
+   "rarity": "uncommon",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "clefairy",
+     "method": "item",
+     "level": 1,
+     "item": "moon_stone"
+    }
+   ]
+  },
+  "vulpix": {
+   "dex": 37,
+   "rarity": "common",
+   "maxChance": 0.203125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_7"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_8"
+    }
+   ]
+  },
+  "ninetales": {
+   "dex": 38,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "vulpix",
+     "method": "item",
+     "level": 1,
+     "item": "fire_stone"
+    }
+   ]
+  },
+  "jigglypuff": {
+   "dex": 39,
+   "rarity": "common",
+   "maxChance": 0.10546875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_3"
+    }
+   ]
+  },
+  "wigglytuff": {
+   "dex": 40,
+   "rarity": "uncommon",
+   "maxChance": 0.05078125,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_2f"
+    },
+    {
+     "kind": "evolution",
+     "from": "jigglypuff",
+     "method": "item",
+     "level": 1,
+     "item": "moon_stone"
+    }
+   ]
+  },
+  "zubat": {
+   "dex": 41,
+   "rarity": "common",
+   "maxChance": 0.7890625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "rock_tunnel_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "rock_tunnel_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_3f"
+    }
+   ]
+  },
+  "golbat": {
+   "dex": 42,
+   "rarity": "common",
+   "maxChance": 0.19921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_3f"
+    },
+    {
+     "kind": "evolution",
+     "from": "zubat",
+     "method": "level",
+     "level": 22
+    }
+   ]
+  },
+  "oddish": {
+   "dex": 43,
+   "rarity": "common",
+   "maxChance": 0.34765625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_12"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_13"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_14"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_15"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_24"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_25"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_5"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_6"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_7"
+    }
+   ]
+  },
+  "gloom": {
+   "dex": 44,
+   "rarity": "uncommon",
+   "maxChance": 0.0546875,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_12"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_13"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_14"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_15"
+    },
+    {
+     "kind": "evolution",
+     "from": "oddish",
+     "method": "level",
+     "level": 21
+    }
+   ]
+  },
+  "vileplume": {
+   "dex": 45,
+   "rarity": "uncommon",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "gloom",
+     "method": "item",
+     "level": 1,
+     "item": "leaf_stone"
+    }
+   ]
+  },
+  "paras": {
+   "dex": 46,
+   "rarity": "common",
+   "maxChance": 0.15234375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    }
+   ]
+  },
+  "parasect": {
+   "dex": 47,
+   "rarity": "uncommon",
+   "maxChance": 0.09765625,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "evolution",
+     "from": "paras",
+     "method": "level",
+     "level": 24
+    }
+   ]
+  },
+  "venonat": {
+   "dex": 48,
+   "rarity": "common",
+   "maxChance": 0.1953125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_12"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_13"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_14"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_15"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    }
+   ]
+  },
+  "venomoth": {
+   "dex": 49,
+   "rarity": "common",
+   "maxChance": 0.19921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_3f"
+    },
+    {
+     "kind": "evolution",
+     "from": "venonat",
+     "method": "level",
+     "level": 31
+    }
+   ]
+  },
+  "diglett": {
+   "dex": 50,
+   "rarity": "common",
+   "maxChance": 0.9453125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "digletts_cave"
+    }
+   ]
+  },
+  "dugtrio": {
+   "dex": 51,
+   "rarity": "uncommon",
+   "maxChance": 0.0546875,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "digletts_cave"
+    },
+    {
+     "kind": "evolution",
+     "from": "diglett",
+     "method": "level",
+     "level": 26
+    }
+   ]
+  },
+  "meowth": {
+   "dex": 52,
+   "rarity": "common",
+   "maxChance": 0.3046875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_5"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_6"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_7"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_8"
+    }
+   ]
+  },
+  "persian": {
+   "dex": 53,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "meowth",
+     "method": "level",
+     "level": 28
+    }
+   ]
+  },
+  "psyduck": {
+   "dex": 54,
+   "rarity": "common",
+   "maxChance": 0.3515625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_gym",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_24",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_25",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_4",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_center",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_east",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_north",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_west",
+     "level": 15
+    }
+   ]
+  },
+  "golduck": {
+   "dex": 55,
+   "rarity": "rare",
+   "maxChance": 0.04296875,
+   "reasons": [
+    "low_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "evolution",
+     "from": "psyduck",
+     "method": "level",
+     "level": 33
+    }
+   ]
+  },
+  "mankey": {
+   "dex": 56,
+   "rarity": "common",
+   "maxChance": 0.3046875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_5"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_6"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_7"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_8"
+    }
+   ]
+  },
+  "primeape": {
+   "dex": 57,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "mankey",
+     "method": "level",
+     "level": 28
+    }
+   ]
+  },
+  "growlithe": {
+   "dex": 58,
+   "rarity": "common",
+   "maxChance": 0.203125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_7"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_8"
+    }
+   ]
+  },
+  "arcanine": {
+   "dex": 59,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "growlithe",
+     "method": "item",
+     "level": 1,
+     "item": "fire_stone"
+    }
+   ]
+  },
+  "poliwag": {
+   "dex": 60,
+   "rarity": "common",
+   "maxChance": 0.16666667,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "fishing",
+     "method": "good_rod",
+     "level": 10
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "pallet_town",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_22",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "viridian_city",
+     "level": 15
+    }
+   ]
+  },
+  "poliwhirl": {
+   "dex": 61,
+   "rarity": "common",
+   "maxChance": 0.16666667,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "celadon_city",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_10",
+     "level": 23
+    },
+    {
+     "kind": "evolution",
+     "from": "poliwag",
+     "method": "level",
+     "level": 25
+    }
+   ]
+  },
+  "poliwrath": {
+   "dex": 62,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "poliwhirl",
+     "method": "item",
+     "level": 1,
+     "item": "water_stone"
+    }
+   ]
+  },
+  "abra": {
+   "dex": 63,
+   "rarity": "common",
+   "maxChance": 0.15234375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_24"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_25"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 6,
+     "version": "blue"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 9,
+     "version": "red"
+    }
+   ]
+  },
+  "kadabra": {
+   "dex": 64,
+   "rarity": "common",
+   "maxChance": 0.15234375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_2f"
+    },
+    {
+     "kind": "evolution",
+     "from": "abra",
+     "method": "level",
+     "level": 16
+    }
+   ]
+  },
+  "alakazam": {
+   "dex": 65,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "kadabra",
+     "method": "trade",
+     "level": 1
+    }
+   ]
+  },
+  "machop": {
+   "dex": 66,
+   "rarity": "common",
+   "maxChance": 0.19921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "rock_tunnel_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "rock_tunnel_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_3f"
+    }
+   ]
+  },
+  "machoke": {
+   "dex": 67,
+   "rarity": "uncommon",
+   "maxChance": 0.0546875,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_3f"
+    },
+    {
+     "kind": "evolution",
+     "from": "machop",
+     "method": "level",
+     "level": 28
+    }
+   ]
+  },
+  "machamp": {
+   "dex": 68,
+   "rarity": "uncommon",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "machoke",
+     "method": "trade",
+     "level": 1
+    }
+   ]
+  },
+  "bellsprout": {
+   "dex": 69,
+   "rarity": "common",
+   "maxChance": 0.34765625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_12"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_13"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_14"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_15"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_24"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_25"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_5"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_6"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_7"
+    }
+   ]
+  },
+  "weepinbell": {
+   "dex": 70,
+   "rarity": "uncommon",
+   "maxChance": 0.0546875,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_12"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_13"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_14"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_15"
+    },
+    {
+     "kind": "evolution",
+     "from": "bellsprout",
+     "method": "level",
+     "level": 21
+    }
+   ]
+  },
+  "victreebel": {
+   "dex": 71,
+   "rarity": "uncommon",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "weepinbell",
+     "method": "item",
+     "level": 1,
+     "item": "leaf_stone"
+    }
+   ]
+  },
+  "tentacool": {
+   "dex": 72,
+   "rarity": "common",
+   "maxChance": 1.0,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "water",
+     "mapId": "route_21"
+    },
+    {
+     "kind": "wild",
+     "method": "water",
+     "mapId": "sea_routes"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "pallet_town",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "viridian_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_12",
+     "level": 5
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_13",
+     "level": 5
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_17",
+     "level": 5
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_18",
+     "level": 5
+    }
+   ]
+  },
+  "tentacruel": {
+   "dex": 73,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "tentacool",
+     "method": "level",
+     "level": 30
+    }
+   ]
+  },
+  "geodude": {
+   "dex": 74,
+   "rarity": "common",
+   "maxChance": 0.296875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "mt_moon_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "rock_tunnel_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "rock_tunnel_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_3f"
+    }
+   ]
+  },
+  "graveler": {
+   "dex": 75,
+   "rarity": "uncommon",
+   "maxChance": 0.05078125,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_3f"
+    },
+    {
+     "kind": "evolution",
+     "from": "geodude",
+     "method": "level",
+     "level": 25
+    }
+   ]
+  },
+  "golem": {
+   "dex": 76,
+   "rarity": "uncommon",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "graveler",
+     "method": "trade",
+     "level": 1
+    }
+   ]
+  },
+  "ponyta": {
+   "dex": 77,
+   "rarity": "common",
+   "maxChance": 0.3984375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_b1f"
+    }
+   ]
+  },
+  "rapidash": {
+   "dex": 78,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "ponyta",
+     "method": "level",
+     "level": 40
+    }
+   ]
+  },
+  "slowpoke": {
+   "dex": 79,
+   "rarity": "common",
+   "maxChance": 0.3515625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "celadon_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_10",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_center",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_east",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_north",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_west",
+     "level": 15
+    }
+   ]
+  },
+  "slowbro": {
+   "dex": 80,
+   "rarity": "common",
+   "maxChance": 0.125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_1f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_2f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_b1f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_23",
+     "level": 23
+    },
+    {
+     "kind": "evolution",
+     "from": "slowpoke",
+     "method": "level",
+     "level": 37
+    }
+   ]
+  },
+  "magnemite": {
+   "dex": 81,
+   "rarity": "common",
+   "maxChance": 0.296875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "power_plant"
+    }
+   ]
+  },
+  "magneton": {
+   "dex": 82,
+   "rarity": "common",
+   "maxChance": 0.15234375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "power_plant"
+    },
+    {
+     "kind": "evolution",
+     "from": "magnemite",
+     "method": "level",
+     "level": 30
+    }
+   ]
+  },
+  "farfetchd": {
+   "dex": 83,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "trade",
+     "tradeId": "dux",
+     "mapId": "vermilion_trade_house",
+     "giveSpecies": "spearow"
+    }
+   ]
+  },
+  "doduo": {
+   "dex": 84,
+   "rarity": "common",
+   "maxChance": 0.24609375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_16"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_17"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_18"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    }
+   ]
+  },
+  "dodrio": {
+   "dex": 85,
+   "rarity": "common",
+   "maxChance": 0.19921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_2f"
+    },
+    {
+     "kind": "evolution",
+     "from": "doduo",
+     "method": "level",
+     "level": 31
+    }
+   ]
+  },
+  "seel": {
+   "dex": 86,
+   "rarity": "common",
+   "maxChance": 0.3515625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "trade",
+     "tradeId": "sailor",
+     "mapId": "cinnabar_lab_fossil_room",
+     "giveSpecies": "ponyta"
+    }
+   ]
+  },
+  "dewgong": {
+   "dex": 87,
+   "rarity": "rare",
+   "maxChance": 0.04296875,
+   "reasons": [
+    "low_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "evolution",
+     "from": "seel",
+     "method": "level",
+     "level": 34
+    }
+   ]
+  },
+  "grimer": {
+   "dex": 88,
+   "rarity": "common",
+   "maxChance": 0.49609375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_b1f"
+    }
+   ]
+  },
+  "muk": {
+   "dex": 89,
+   "rarity": "common",
+   "maxChance": 0.1484375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_b1f"
+    },
+    {
+     "kind": "evolution",
+     "from": "grimer",
+     "method": "level",
+     "level": 38
+    }
+   ]
+  },
+  "shellder": {
+   "dex": 90,
+   "rarity": "common",
+   "maxChance": 0.296875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cinnabar_island",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_11",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_19",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_20",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_21",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_6",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "seafoam_islands_b3f",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "seafoam_islands_b4f",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "vermilion_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "vermilion_dock",
+     "level": 15
+    }
+   ]
+  },
+  "cloyster": {
+   "dex": 91,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "shellder",
+     "method": "item",
+     "level": 1,
+     "item": "water_stone"
+    }
+   ]
+  },
+  "gastly": {
+   "dex": 92,
+   "rarity": "common",
+   "maxChance": 0.89453125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_4f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_5f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_6f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_7f"
+    }
+   ]
+  },
+  "haunter": {
+   "dex": 93,
+   "rarity": "common",
+   "maxChance": 0.15234375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_4f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_5f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_6f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_7f"
+    },
+    {
+     "kind": "evolution",
+     "from": "gastly",
+     "method": "level",
+     "level": 25
+    }
+   ]
+  },
+  "gengar": {
+   "dex": 94,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "haunter",
+     "method": "trade",
+     "level": 1
+    }
+   ]
+  },
+  "onix": {
+   "dex": 95,
+   "rarity": "common",
+   "maxChance": 0.29296875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "rock_tunnel_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "rock_tunnel_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_3f"
+    }
+   ]
+  },
+  "drowzee": {
+   "dex": 96,
+   "rarity": "common",
+   "maxChance": 0.25,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_11"
+    }
+   ]
+  },
+  "hypno": {
+   "dex": 97,
+   "rarity": "common",
+   "maxChance": 0.19921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "evolution",
+     "from": "drowzee",
+     "method": "level",
+     "level": 26
+    }
+   ]
+  },
+  "krabby": {
+   "dex": 98,
+   "rarity": "common",
+   "maxChance": 0.3515625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_gym",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "fuchsia_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_11",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_12",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_13",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_17",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_18",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_24",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_25",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_4",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_6",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_center",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_east",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_north",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_west",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "vermilion_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "vermilion_dock",
+     "level": 15
+    }
+   ]
+  },
+  "kingler": {
+   "dex": 99,
+   "rarity": "common",
+   "maxChance": 0.125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_1f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_2f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_b1f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_23",
+     "level": 23
+    },
+    {
+     "kind": "evolution",
+     "from": "krabby",
+     "method": "level",
+     "level": 28
+    }
+   ]
+  },
+  "voltorb": {
+   "dex": 100,
+   "rarity": "common",
+   "maxChance": 0.40234375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "power_plant"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_10"
+    },
+    {
+     "kind": "static",
+     "mapId": "power_plant",
+     "level": 40
+    }
+   ]
+  },
+  "electrode": {
+   "dex": 101,
+   "rarity": "common",
+   "maxChance": 0.15234375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_b1f"
+    },
+    {
+     "kind": "static",
+     "mapId": "power_plant",
+     "level": 43
+    },
+    {
+     "kind": "trade",
+     "tradeId": "doris",
+     "mapId": "cinnabar_lab_trade_room",
+     "giveSpecies": "raichu"
+    },
+    {
+     "kind": "evolution",
+     "from": "voltorb",
+     "method": "level",
+     "level": 30
+    }
+   ]
+  },
+  "exeggcute": {
+   "dex": 102,
+   "rarity": "common",
+   "maxChance": 0.1953125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    }
+   ]
+  },
+  "exeggutor": {
+   "dex": 103,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "exeggcute",
+     "method": "item",
+     "level": 1,
+     "item": "leaf_stone"
+    }
+   ]
+  },
+  "cubone": {
+   "dex": 104,
+   "rarity": "common",
+   "maxChance": 0.1015625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_4f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_5f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_6f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_tower_7f"
+    }
+   ]
+  },
+  "marowak": {
+   "dex": 105,
+   "rarity": "common",
+   "maxChance": 0.19921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "victory_road_2f"
+    },
+    {
+     "kind": "static",
+     "mapId": "pokemon_tower_7f",
+     "level": 30
+    },
+    {
+     "kind": "evolution",
+     "from": "cubone",
+     "method": "level",
+     "level": 28
+    }
+   ]
+  },
+  "hitmonlee": {
+   "dex": 106,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "gift",
+     "mapId": "fighting_dojo",
+     "level": 30
+    }
+   ]
+  },
+  "hitmonchan": {
+   "dex": 107,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "gift",
+     "mapId": "fighting_dojo",
+     "level": 30
+    }
+   ]
+  },
+  "lickitung": {
+   "dex": 108,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "trade",
+     "tradeId": "marc",
+     "mapId": "route_18_gate_2f",
+     "giveSpecies": "slowbro"
+    }
+   ]
+  },
+  "koffing": {
+   "dex": 109,
+   "rarity": "common",
+   "maxChance": 0.49609375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_b1f"
+    }
+   ]
+  },
+  "weezing": {
+   "dex": 110,
+   "rarity": "common",
+   "maxChance": 0.1484375,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_b1f"
+    },
+    {
+     "kind": "evolution",
+     "from": "koffing",
+     "method": "level",
+     "level": 35
+    }
+   ]
+  },
+  "rhyhorn": {
+   "dex": 111,
+   "rarity": "common",
+   "maxChance": 0.19921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    }
+   ]
+  },
+  "rhydon": {
+   "dex": 112,
+   "rarity": "common",
+   "maxChance": 0.19921875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_b1f"
+    },
+    {
+     "kind": "evolution",
+     "from": "rhyhorn",
+     "method": "level",
+     "level": 42
+    }
+   ]
+  },
+  "chansey": {
+   "dex": 113,
+   "rarity": "uncommon",
+   "maxChance": 0.09765625,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    }
+   ]
+  },
+  "tangela": {
+   "dex": 114,
+   "rarity": "common",
+   "maxChance": 0.10546875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_21"
+    },
+    {
+     "kind": "trade",
+     "tradeId": "crinkles",
+     "mapId": "cinnabar_lab_trade_room",
+     "giveSpecies": "venonat"
+    }
+   ]
+  },
+  "kangaskhan": {
+   "dex": 115,
+   "rarity": "rare",
+   "maxChance": 0.04296875,
+   "reasons": [
+    "low_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    }
+   ]
+  },
+  "horsea": {
+   "dex": 116,
+   "rarity": "common",
+   "maxChance": 0.3515625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cinnabar_island",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_19",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_20",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_21",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "seafoam_islands_b3f",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "seafoam_islands_b4f",
+     "level": 15
+    }
+   ]
+  },
+  "seadra": {
+   "dex": 117,
+   "rarity": "common",
+   "maxChance": 0.125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_1f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_2f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_b1f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_23",
+     "level": 23
+    },
+    {
+     "kind": "evolution",
+     "from": "horsea",
+     "method": "level",
+     "level": 32
+    }
+   ]
+  },
+  "goldeen": {
+   "dex": 118,
+   "rarity": "common",
+   "maxChance": 0.16666667,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "fishing",
+     "method": "good_rod",
+     "level": 10
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_gym",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cinnabar_island",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "fuchsia_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_12",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_13",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_17",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_18",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_19",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_20",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_21",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_22",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_24",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_25",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_4",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "seafoam_islands_b3f",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "seafoam_islands_b4f",
+     "level": 15
+    }
+   ]
+  },
+  "seaking": {
+   "dex": 119,
+   "rarity": "common",
+   "maxChance": 0.125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_1f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_2f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cerulean_cave_b1f",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "fuchsia_city",
+     "level": 23
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_23",
+     "level": 23
+    },
+    {
+     "kind": "evolution",
+     "from": "goldeen",
+     "method": "level",
+     "level": 33
+    }
+   ]
+  },
+  "staryu": {
+   "dex": 120,
+   "rarity": "common",
+   "maxChance": 0.296875,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "seafoam_islands_b4f"
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "cinnabar_island",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_19",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_20",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_21",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "seafoam_islands_b3f",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "seafoam_islands_b4f",
+     "level": 15
+    }
+   ]
+  },
+  "starmie": {
+   "dex": 121,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "staryu",
+     "method": "item",
+     "level": 1,
+     "item": "water_stone"
+    }
+   ]
+  },
+  "mrmime": {
+   "dex": 122,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "trade",
+     "tradeId": "marcel",
+     "mapId": "route_2_trade_house",
+     "giveSpecies": "abra"
+    }
+   ]
+  },
+  "scyther": {
+   "dex": 123,
+   "rarity": "rare",
+   "maxChance": 0.04296875,
+   "reasons": [
+    "low_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 25,
+     "version": "red"
+    }
+   ]
+  },
+  "jynx": {
+   "dex": 124,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "trade",
+     "tradeId": "lola",
+     "mapId": "cerulean_trade_house",
+     "giveSpecies": "poliwhirl"
+    }
+   ]
+  },
+  "electabuzz": {
+   "dex": 125,
+   "rarity": "uncommon",
+   "maxChance": 0.0546875,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "power_plant"
+    }
+   ]
+  },
+  "magmar": {
+   "dex": 126,
+   "rarity": "uncommon",
+   "maxChance": 0.09765625,
+   "reasons": [
+    "uncommon_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_3f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "pokemon_mansion_b1f"
+    }
+   ]
+  },
+  "pinsir": {
+   "dex": 127,
+   "rarity": "rare",
+   "maxChance": 0.04296875,
+   "reasons": [
+    "low_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_center"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_east"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 20,
+     "version": "blue"
+    }
+   ]
+  },
+  "tauros": {
+   "dex": 128,
+   "rarity": "rare",
+   "maxChance": 0.04296875,
+   "reasons": [
+    "low_chance"
+   ],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_north"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "safari_zone_west"
+    }
+   ]
+  },
+  "magikarp": {
+   "dex": 129,
+   "rarity": "common",
+   "maxChance": 1.0,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "fuchsia_city",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_12",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_13",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_17",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "route_18",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "old_rod",
+     "level": 5
+    },
+    {
+     "kind": "gift",
+     "mapId": "mt_moon_pokecenter",
+     "level": 5
+    }
+   ]
+  },
+  "gyarados": {
+   "dex": 130,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "magikarp",
+     "method": "level",
+     "level": 20
+    }
+   ]
+  },
+  "lapras": {
+   "dex": 131,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "gift",
+     "mapId": "silph_co_7f",
+     "level": 25
+    }
+   ]
+  },
+  "ditto": {
+   "dex": 132,
+   "rarity": "common",
+   "maxChance": 0.34765625,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_2f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "cerulean_cave_b1f"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_13"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_14"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_15"
+    },
+    {
+     "kind": "wild",
+     "method": "grass",
+     "mapId": "route_23"
+    }
+   ]
+  },
+  "eevee": {
+   "dex": 133,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "gift",
+     "mapId": "celadon_mansion_roof_house",
+     "level": 25
+    }
+   ]
+  },
+  "vaporeon": {
+   "dex": 134,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "eevee",
+     "method": "item",
+     "level": 1,
+     "item": "water_stone"
+    }
+   ]
+  },
+  "jolteon": {
+   "dex": 135,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "eevee",
+     "method": "item",
+     "level": 1,
+     "item": "thunder_stone"
+    }
+   ]
+  },
+  "flareon": {
+   "dex": 136,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "eevee",
+     "method": "item",
+     "level": 1,
+     "item": "fire_stone"
+    }
+   ]
+  },
+  "porygon": {
+   "dex": 137,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 18,
+     "version": "blue"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 26,
+     "version": "red"
+    }
+   ]
+  },
+  "omanyte": {
+   "dex": 138,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "gift",
+     "mapId": "cinnabar_lab_fossil_room",
+     "level": 30
+    }
+   ]
+  },
+  "omastar": {
+   "dex": 139,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "omanyte",
+     "method": "level",
+     "level": 40
+    }
+   ]
+  },
+  "kabuto": {
+   "dex": 140,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "gift",
+     "mapId": "cinnabar_lab_fossil_room",
+     "level": 30
+    }
+   ]
+  },
+  "kabutops": {
+   "dex": 141,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "kabuto",
+     "method": "level",
+     "level": 40
+    }
+   ]
+  },
+  "aerodactyl": {
+   "dex": 142,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "gift",
+     "mapId": "cinnabar_lab_fossil_room",
+     "level": 30
+    }
+   ]
+  },
+  "snorlax": {
+   "dex": 143,
+   "rarity": "rare",
+   "maxChance": null,
+   "reasons": [
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "static",
+     "mapId": "route_12",
+     "level": 30,
+     "note": "poke_flute"
+    },
+    {
+     "kind": "static",
+     "mapId": "route_16",
+     "level": 30,
+     "note": "poke_flute"
+    }
+   ]
+  },
+  "articuno": {
+   "dex": 144,
+   "rarity": "legendary",
+   "maxChance": null,
+   "reasons": [
+    "legendary",
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "static",
+     "mapId": "seafoam_islands_b4f",
+     "level": 50
+    }
+   ]
+  },
+  "zapdos": {
+   "dex": 145,
+   "rarity": "legendary",
+   "maxChance": null,
+   "reasons": [
+    "legendary",
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "static",
+     "mapId": "power_plant",
+     "level": 50
+    }
+   ]
+  },
+  "moltres": {
+   "dex": 146,
+   "rarity": "legendary",
+   "maxChance": null,
+   "reasons": [
+    "legendary",
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "static",
+     "mapId": "victory_road_2f",
+     "level": 50
+    }
+   ]
+  },
+  "dratini": {
+   "dex": 147,
+   "rarity": "common",
+   "maxChance": 0.125,
+   "reasons": [],
+   "sources": [
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_center",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_east",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_north",
+     "level": 15
+    },
+    {
+     "kind": "fishing",
+     "method": "super_rod",
+     "mapId": "safari_zone_west",
+     "level": 15
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 18,
+     "version": "red"
+    },
+    {
+     "kind": "prize",
+     "mapId": "game_corner_prize_room",
+     "level": 24,
+     "version": "blue"
+    }
+   ]
+  },
+  "dragonair": {
+   "dex": 148,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "dratini",
+     "method": "level",
+     "level": 30
+    }
+   ]
+  },
+  "dragonite": {
+   "dex": 149,
+   "rarity": "common",
+   "maxChance": null,
+   "reasons": [
+    "evolution_only"
+   ],
+   "sources": [
+    {
+     "kind": "evolution",
+     "from": "dragonair",
+     "method": "level",
+     "level": 55
+    }
+   ]
+  },
+  "mewtwo": {
+   "dex": 150,
+   "rarity": "legendary",
+   "maxChance": null,
+   "reasons": [
+    "legendary",
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "static",
+     "mapId": "cerulean_cave_b1f",
+     "level": 70
+    }
+   ]
+  },
+  "mew": {
+   "dex": 151,
+   "rarity": "legendary",
+   "maxChance": null,
+   "reasons": [
+    "legendary",
+    "unique_source"
+   ],
+   "sources": [
+    {
+     "kind": "event",
+     "mapId": "pokemon_mansion_3f",
+     "level": 5,
+     "postgame": true,
+     "eventFlag": "event_mew"
+    }
+   ]
+  }
+ }
+}

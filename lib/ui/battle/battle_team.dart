@@ -54,7 +54,7 @@ extension _BattleTeam on _BattleOverlayState {
           SizedBox(
               width: 8,
               child: sel ? const HudCursor(size: 8) : const SizedBox.shrink()),
-          PixelImage(c.species.iconAsset, size: 13, palette: c.species.palette),
+          PixelImage(c.species.iconAsset, size: 13, palette: c.spritePalette),
           const SizedBox(width: 3),
           Expanded(
             child: Align(

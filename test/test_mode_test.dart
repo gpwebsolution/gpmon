@@ -70,12 +70,12 @@ void main() {
     expect(loaded.options['testMode'], isTrue);
   });
 
-  test('save v8 sem testMode vira v9 com marca falsa', () async {
+  test('save v8 sem testMode vira v10 com marca falsa', () async {
     final state = jsonDecode(jsonEncode(GameState.newGame().toJson()));
     (state as Map)['saveVersion'] = 8;
     state.remove('testMode');
     final parsed = GameState.fromJson(Map<String, dynamic>.from(state));
-    expect(parsed.saveVersion, 9);
+    expect(parsed.saveVersion, 10);
     expect(parsed.testMode, isFalse);
   });
 

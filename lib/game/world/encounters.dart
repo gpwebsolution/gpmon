@@ -1,26 +1,26 @@
-/// Métodos de encontro selvagem e o layout de 12 slots FireRed-like.
+/// Métodos de encontro selvagem e os pesos dos slots Gen 1.
 library;
 
 import 'map_models.dart';
 
 enum EncounterMethod { grass, cave, surf, fishing }
 
-/// Pesos dos 12 slots de terreno (grama/caverna) no estilo FireRed:
-/// 20/20/10/10/10/10/5/5/4/4/1/1 (soma 100).
+/// Pesos de `probabilities.asm` (Gen 1): 51/51/39/25/25/25/13/13/11/3 (soma
+/// 256). O nome histórico é mantido para não quebrar imports existentes.
 const List<int> fireRedSlotWeights = <int>[
-  20,
-  20,
-  10,
-  10,
-  10,
-  10,
-  5,
-  5,
-  4,
-  4,
-  1,
-  1,
+  51,
+  51,
+  39,
+  25,
+  25,
+  25,
+  13,
+  13,
+  11,
+  3,
 ];
+
+const List<int> gen1SlotWeights = fireRedSlotWeights;
 
 /// Método de encontro disparado pelo tile pisado, ou `null` se não houver.
 EncounterMethod? encounterMethodFor({

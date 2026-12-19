@@ -398,7 +398,7 @@ void main() {
       expect(await SaveService.load(slot: 0), isNull);
     });
 
-    test('save v6 é migrado para v9 e assume a versão Red', () async {
+    test('save v6 é migrado para v10 e assume a versão Red', () async {
       await SaveService.save(
         GameState.newGame()..playerName = 'V6',
         slot: 0,
@@ -416,7 +416,7 @@ void main() {
       SaveService.lastDiscardedSaveVersion = null;
       final loaded = await SaveService.load(slot: 0);
       expect(loaded, isNotNull);
-      expect(loaded!.saveVersion, 9);
+      expect(loaded!.saveVersion, 10);
       expect(loaded.gameVersion, 'red');
       expect(loaded.testMode, isFalse);
       expect(loaded.playerName, 'V6');
@@ -424,7 +424,7 @@ void main() {
       expect(SaveService.lastDiscardedSaveVersion, isNull);
     });
 
-    test('save v7 é migrado para v9 sem perder dados', () async {
+    test('save v7 é migrado para v10 sem perder dados', () async {
       await SaveService.save(GameState.newGame()..playerName = 'V7', slot: 0);
       final key = 'gpmon_save_v2_slot0';
       final raw = await SaveService.storage.read(key);
@@ -438,14 +438,14 @@ void main() {
 
       final loaded = await SaveService.load(slot: 0);
       expect(loaded, isNotNull);
-      expect(loaded!.saveVersion, 9);
+      expect(loaded!.saveVersion, 10);
       expect(loaded.playerName, 'V7');
       expect(loaded.testMode, isFalse);
       expect(loaded.daycareMon, isNull);
       expect(loaded.daycareStartLevel, 0);
     });
 
-    test('save v8 da versão Azul preserva a versão e vira v9', () async {
+    test('save v8 da versão Azul preserva a versão e vira v10', () async {
       await SaveService.save(GameState.newGame(gameVersion: 'blue'), slot: 0);
       final key = 'gpmon_save_v2_slot0';
       final raw = await SaveService.storage.read(key);
@@ -459,7 +459,7 @@ void main() {
 
       final loaded = await SaveService.load(slot: 0);
       expect(loaded, isNotNull);
-      expect(loaded!.saveVersion, 9);
+      expect(loaded!.saveVersion, 10);
       expect(loaded.gameVersion, 'blue');
       expect(loaded.testMode, isFalse);
     });

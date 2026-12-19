@@ -1960,6 +1960,17 @@ class RpgGame extends FlameGame {
   // ------------------------------------------------------------ desenho
   void renderWorld(Canvas canvas) {
     if (!_ready) return;
+    final shaking = _encounterActive &&
+        _encounterTransition.kind == EncounterKind.rare &&
+        _encounterT < 0.35;
+    if (shaking) {
+      canvas.save();
+      final amp = 2.0 * (1 - _encounterT / 0.35);
+      canvas.translate(
+        (sin(_encounterT * 70) * amp).roundToDouble(),
+        (cos(_encounterT * 55) * amp * 0.6).roundToDouble(),
+      );
+    }
     final view = _viewRect;
     final x0 = max(0, (view.left / 16).floor());
     final x1 = min(map.width - 1, (view.right / 16).ceil());
@@ -2220,6 +2231,7 @@ class RpgGame extends FlameGame {
     if (map.isDark && !FieldMoves.canFlash(ctrl.state)) {
       canvas.drawRect(view, _darkPaint);
     }
+    if (shaking) canvas.restore();
 
     final screen = view;
     if (ctrl.dynamicWeatherEnabled && _render.weather != WeatherKind.none) {

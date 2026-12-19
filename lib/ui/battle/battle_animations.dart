@@ -61,7 +61,8 @@ extension _BattleAnimations on _BattleOverlayState {
           ..hp = e.hp.toDouble()
           ..maxHp = e.maxHp
           ..xp = e.value
-          ..status = e.status;
+          ..status = e.status
+          ..shiny = e.shiny;
         if (ok) {
           _pp
             ..species = e.species
@@ -82,7 +83,8 @@ extension _BattleAnimations on _BattleOverlayState {
           ..hp = e.hp.toDouble()
           ..maxHp = e.maxHp
           ..xp = e.value
-          ..status = e.status;
+          ..status = e.status
+          ..shiny = e.shiny;
       });
     }
     await _wait(FxTimings.longPause);
