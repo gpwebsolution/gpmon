@@ -102,6 +102,21 @@ nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
   `test/audit_green_test.dart`, `test/gen1_battle_anims_test.dart` e
   `test/battle_overlay_test.dart`; evidência em `docs/evidencia/fase6_v4.md`.
 
+## Fase 7 V4 — QA parcial em emulador (2026-12-19)
+
+- **Parcial (não substitui aparelho real):** APK debug `2.0.0+5` instalado em
+  AVD Android 15 x86_64; título, OPÇÕES com `MODO TESTE` e `BRILHANTES` em
+  `SIM` persistidos no save, novo jogo nomeado até `REDS HOUSE 2F` em COR,
+  `SALVAR`/`CONTINUAR` do slot 1 mantendo estado e `MODO TESTE ATIVO` após
+  `force-stop`, painel `MODO TESTE` com `COMPLETAR GPDEX` (`GPDex completa:
+  151.`), GPDEX em `VISTOS 151 CAPT. 151` com selos `RARA` e carregamento
+  dos 12 mapas do checklist via `TELEPORTE` em COR; logcat sem `FATAL
+  EXCEPTION`/`E/flutter` nos trechos consultados. Evidências em
+  `docs/evidencia/fase7_emulador_*.png` e em [`QA_DEVICE.md`](QA_DEVICE.md).
+  Continuam pendentes dispositivo Android real, release assinado, slots 2/3
+  e sobrescrita, captura individual das 151 espécies, auditoria visual final
+  dos 12 mapas, telas COR/VERDE, FPS/memória e sideload MIUI.
+
 ## Decisões em aberto
 
 Ver [`PLANO.md`](PLANO.md) e [`DECISOES.md`](DECISOES.md).

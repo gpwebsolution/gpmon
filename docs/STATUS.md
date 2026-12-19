@@ -5,8 +5,9 @@ Atualizado em 2026-12-19 · Responsável: DeepSeek (opencode)
 **Branch:** `red-replica` · **Baseline:** tag `gpmon-v1.1.0-baseline` (`f07de88`)
 **Versão:** `2.0.0+5` · **Suíte:** **1008 testes verdes**
 **Estado:** Fases V4 1–6 concluídas e commitadas; Fase 7 (QA em aparelho real)
-bloqueada por ausência de dispositivo Android; Fase 8 (documentação/versão)
-concluída localmente.
+bloqueada por ausência de dispositivo Android, com QA parcial em emulador
+Android 15 registrado em [`QA_DEVICE.md`](QA_DEVICE.md); Fase 8
+(documentação/versão) concluída localmente.
 
 ## Fases V4 no `red-replica`
 
@@ -18,7 +19,7 @@ concluída localmente.
 | 4 — Batalha clássica sem verde e HUD neutro | Concluída | `bc0c5d0`; `docs/evidencia/fase4_batalha.md` |
 | 5 — Paletas SGB do Red/Blue, jogador e NPCs | Concluída | `ca40183`; `docs/evidencia/fase5_v4.md` |
 | 6 — Auditoria `audit_green.py` e paletas DMG | Concluída | `488e071`; `docs/evidencia/fase6_v4.md` |
-| 7 — QA em aparelho real | Pendente | `f11479f`; [`QA_DEVICE.md`](QA_DEVICE.md) |
+| 7 — QA em aparelho real | Pendente (parcial em emulador) | `f11479f`, `32ce976`; [`QA_DEVICE.md`](QA_DEVICE.md) |
 | 8 — Documentação e versão | Concluída | este commit; [`CHANGELOG.md`](../CHANGELOG.md) |
 
 ## O que está entregue
@@ -56,10 +57,16 @@ concluída localmente.
 
 ## Pendências e bloqueios
 
-1. **QA em aparelho Android real (Fase 7):** sem dispositivo ou emulador
-   conectado nesta sessão (`flutter devices` só Linux/Chrome; `adb devices`
-   vazio). Checklist completo em [`QA_DEVICE.md`](QA_DEVICE.md); inclui Modo
-   Teste com 151 espécies, 12 mapas, telas COR/VERDE, opções, FPS e memória.
+1. **QA em aparelho Android real (Fase 7):** sem dispositivo real conectado.
+   O QA parcial em emulador Android 15 validou título, opções (`MODO TESTE` e
+   `BRILHANTES` como `SIM` persistidos no save), novo jogo até `REDS HOUSE
+   2F`, save/carregamento do slot 1 após `force-stop`, painel `MODO TESTE`,
+   `COMPLETAR GPDEX` (151/151, selos RARA), teleporte e captura dos 12 mapas
+   em COR, e ausência de exceções no logcat; capturas em
+   `docs/evidencia/fase7_emulador_*.png`. Continua pendente no aparelho real:
+   auditoria visual final dos 12 mapas, telas COR/VERDE, FPS/memória, captura
+   individual das 151 espécies, slots 2/3, release assinado e sideload.
+   Checklist completo em [`QA_DEVICE.md`](QA_DEVICE.md).
 2. **Release assinado por ABI:** depende de `android/key.properties` do autor,
    aparelho para sideload e medição dos APKs por ABI. Ver
    [`RELEASE_ANDROID.md`](RELEASE_ANDROID.md).
