@@ -1384,6 +1384,13 @@ class RpgGame extends FlameGame {
   void warpToNamed(String id, int x, int y, String dir) =>
       _warpTo(id, x, y, DirX.fromName(dir));
 
+  /// Recarrega o mapa atual sem transição (QA: restaura estáticos/NPCs).
+  void reloadMapForTest() {
+    if (!_ready) return;
+    _loadMap(ctrl.state.mapId);
+    _updateCamera();
+  }
+
   /// Usado após derrota para voltar ao Centro de Cura.
   void teleport(String id, int x, int y) => _warpTo(id, x, y, Dir.down);
 

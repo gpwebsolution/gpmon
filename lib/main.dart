@@ -36,6 +36,7 @@ import 'ui/fx/hud.dart';
 import 'ui/fx/move_anims.dart';
 import 'ui/fx/palette.dart';
 import 'ui/new_game_intro.dart';
+import 'ui/test_panel_overlay.dart';
 import 'ui/title_screen.dart';
 import 'ui/tutorial_hint.dart';
 import 'ui/safari_hud.dart';
@@ -162,6 +163,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   Btn? _map(LogicalKeyboardKey k) => ctrl.keyBindings.buttonFor(k);
 
   bool _onKey(KeyEvent e) {
+    if (ctrl.textEntryActive) return false;
     if (ctrl.capturingKey) return true;
     if (e is KeyDownEvent &&
         e.logicalKey == LogicalKeyboardKey.keyM &&
@@ -222,6 +224,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                 ShopOverlay(key: ObjectKey(shop), ctrl: ctrl, shop: shop));
           },
           'dex': (context, g) => overlay(DexOverlay(ctrl: ctrl)),
+          'test_panel': (context, g) => overlay(TestPanelOverlay(ctrl: ctrl)),
           'pc': (context, g) => overlay(PcOverlay(ctrl: ctrl)),
           'ending': (context, g) => overlay(EndingOverlay(ctrl: ctrl)),
           'hint': (context, g) => overlay(TutorialHintOverlay(ctrl: ctrl)),

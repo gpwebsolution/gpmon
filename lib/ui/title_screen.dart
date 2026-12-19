@@ -260,7 +260,10 @@ class _TitleScreenState extends State<TitleScreen> {
   String _slotLabel(int i) {
     final info = i < c.saveSlots.length ? c.saveSlots[i] : null;
     if (info == null) return '${i + 1} ${Data.string('empty_slot', 'VAZIO')}';
-    return '${i + 1} ${info.playerName} ${info.playTimeLabel} I${info.badgeCount}';
+    final marker =
+        info.testMode ? ' ${Data.string('save_test_marker', 'TESTE')}' : '';
+    return '${i + 1} ${info.playerName} ${info.playTimeLabel} '
+        'I${info.badgeCount}$marker';
   }
 
   /// Pokémon de destaque da tela-título (Pikachu) com a paleta da espécie no

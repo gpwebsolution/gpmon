@@ -12,6 +12,7 @@ enum AppScreen {
   menu,
   dialog,
   slots,
+  testPanel,
   shop,
   pc,
   dex,

@@ -27,6 +27,7 @@ import 'ruleset.dart';
 import 'script/script_engine.dart';
 import 'script/scripts.dart';
 import 'tm_logic.dart';
+import 'test_mode_logic.dart';
 import 'tutorial.dart';
 import 'world/day_cycle.dart';
 import 'world/encounters.dart';
@@ -118,7 +119,9 @@ class GameController extends ChangeNotifier implements ScriptHost {
   bool dexOpen = false;
   bool pcOpen = false;
   bool slotsOpen = false;
+  bool testModeOpen = false;
   bool endingOpen = false;
+  bool textEntryActive = false;
   bool encounterPending = false;
   String? hint;
   Timer? _hintTimer;
@@ -133,6 +136,12 @@ class GameController extends ChangeNotifier implements ScriptHost {
 
   bool get inGame => game != null;
   bool get modal => screens.top != AppScreen.overworld;
+
+  /// Opção de QA escolhida em OPÇÕES (pode ser desligada sem apagar o save).
+  bool get testModeOption => testModeOptionEnabled(state.options);
+
+  /// Modo Teste ativo: opção ligada e save já marcado com `testMode: true`.
+  bool get testModeEnabled => testModeOption && state.testMode;
 
   static const _touchKey = 'gpmon_touch';
 
@@ -279,6 +288,175 @@ class GameController extends ChangeNotifier implements ScriptHost {
     notifyListeners();
   }
 
+  /// Liga/desliga a opção de QA. Ligar marca o save permanentemente; desligar
+  /// esconde o painel mas preserva `testMode: true` no arquivo.
+  void toggleTestMode() {
+    final next = !testModeOption;
+    state.options['testMode'] = next;
+    if (next) state.testMode = true;
+    notifyListeners();
+  }
+
+  // ------------------------------------------------------------ Modo Teste (QA)
+  void openTestPanel() {
+    if (!testModeEnabled || testModeOpen) return;
+    testModeOpen = true;
+    screens.push(AppScreen.testPanel);
+    game?.overlays.add('test_panel');
+    notifyListeners();
+  }
+
+  void closeTestPanel() {
+    textEntryActive = false;
+    if (!testModeOpen) return;
+    testModeOpen = false;
+    game?.overlays.remove('test_panel');
+    if (screens.top == AppScreen.testPanel) screens.pop();
+    notifyListeners();
+  }
+
+  /// Teleporta para um mapa conhecido usando um tile andável de entrada.
+  String testTeleportTo(String mapId) {
+    if (!testModeEnabled) return '';
+    if (!Maps.all.containsKey(mapId)) {
+      return Data.format('test_unknown', {'name': mapId}, 'Mapa desconhecido.');
+    }
+    final map = Maps.get(mapId);
+    final entry = safeTestEntry(map);
+    state
+      ..mapId = mapId
+      ..x = entry.x
+      ..y = entry.y
+      ..dir = Dir.down.index;
+    closeTestPanel();
+    final g = game;
+    if (g != null) {
+      g.warpToNamed(mapId, entry.x, entry.y, 'down');
+    } else {
+      notifyListeners();
+    }
+    return Data.format(
+      'test_teleported',
+      {'map': testMapNamePt(map)},
+      'Teleportado para {map}.',
+    );
+  }
+
+  /// Cria uma criatura no time (ou próxima caixa) para QA.
+  String testGenerateCreature(String speciesId, {int level = 50}) {
+    if (!testModeEnabled) return '';
+    final sp = Data.species[speciesId];
+    if (sp == null) {
+      return Data.format('test_unknown', {'name': speciesId}, 'Desconhecido.');
+    }
+    try {
+      final box = state.addCreature(Creature.create(speciesId, level));
+      notifyListeners();
+      final where = box < 0
+          ? Data.string('test_team', 'equipe')
+          : Data.format(
+              'test_box', {'number': '${box + 1}'}, 'caixa ${box + 1}');
+      return Data.format(
+        'test_generated',
+        {'name': sp.name, 'level': '$level', 'where': where},
+        '${sp.name} Nv$level adicionado.',
+      );
+    } on StateError {
+      return Data.string('test_boxes_full', 'Todas as caixas estão cheias.');
+    }
+  }
+
+  /// Força um encontro selvagem da espécie escolhida no mapa atual.
+  String testSpawnWild(String speciesId, {int level = 50}) {
+    if (!testModeEnabled) return '';
+    final sp = Data.species[speciesId];
+    if (sp == null) {
+      return Data.format('test_unknown', {'name': speciesId}, 'Desconhecido.');
+    }
+    final map = Maps.get(state.mapId);
+    closeTestPanel();
+    _launchWildBattle(
+      map,
+      speciesId,
+      level,
+      rareWild: sp.isRare || sp.rarity == Rarity.legendary,
+    );
+    return Data.format(
+      'test_wild_spawned',
+      {'name': sp.name, 'level': '$level'},
+      'Encontro forçado: ${sp.name} Nv$level.',
+    );
+  }
+
+  /// Dá 99 unidades de todos os itens (TMs/HMs inclusos) e 999 Master Balls.
+  String testGiveAllItems() {
+    if (!testModeEnabled) return '';
+    for (final id in Data.items.keys) {
+      state.addItem(id, 99);
+    }
+    state.items['master_ball'] = 999;
+    notifyListeners();
+    return Data.format(
+      'test_items_given',
+      {'count': '${Data.items.length}'},
+      'Itens dados: {count}.',
+    );
+  }
+
+  /// Maximiza insígnias, dinheiro e moedas do Cassino.
+  String testMaxMoneyAndBadges() {
+    if (!testModeEnabled) return '';
+    state
+      ..badges = 0xFF
+      ..money = GameState.maxMoney
+      ..coins = GameState.maxCoins;
+    notifyListeners();
+    return Data.string(
+        'test_boost_given', 'Insígnias, dinheiro e moedas no máximo.');
+  }
+
+  /// Marca todas as 151 espécies como vistas e capturadas na GPDex.
+  String testCompleteDex() {
+    if (!testModeEnabled) return '';
+    final ids = Data.species.keys;
+    state.dexSeen.addAll(ids);
+    state.dexOwned.addAll(ids);
+    notifyListeners();
+    return Data.format(
+      'test_dex_complete',
+      {'count': '${ids.length}'},
+      'GPDex completa: {count}.',
+    );
+  }
+
+  /// Ativa flags de progresso/eventos conhecidos para destravar QA.
+  String testApplyStoryFlags() {
+    if (!testModeEnabled) return '';
+    final flags = collectTestModeFlags();
+    state.flags.addAll(flags);
+    notifyListeners();
+    return Data.format(
+      'test_flags_set',
+      {'count': '${flags.length}'},
+      'Flags ativadas: {count}.',
+    );
+  }
+
+  /// Remove flags de estáticos e recarrega o mapa atual para eles voltarem.
+  String testResetStaticEncounters() {
+    if (!testModeEnabled) return '';
+    final before = state.flags.length;
+    state.flags.removeWhere(isResettableStaticFlag);
+    final removed = before - state.flags.length;
+    game?.reloadMapForTest();
+    notifyListeners();
+    return Data.format(
+      'test_statics_reset',
+      {'count': '$removed'},
+      'Estáticos reiniciados: {count}.',
+    );
+  }
+
   void cycleColorMode([int delta = 1]) {
     state.options['colorMode'] = nextColorMode(colorMode, delta);
     notifyListeners();
@@ -358,6 +536,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
     final options = Map<String, dynamic>.from(state.options);
     state = _freshState();
     state.options.addAll(options);
+    state.testMode = testModeOptionEnabled(state.options);
     _enter();
   }
 
@@ -376,6 +555,9 @@ class GameController extends ChangeNotifier implements ScriptHost {
     activeShop = null;
     dexOpen = false;
     pcOpen = false;
+    slotsOpen = false;
+    testModeOpen = false;
+    textEntryActive = false;
     encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;
@@ -401,6 +583,7 @@ class GameController extends ChangeNotifier implements ScriptHost {
       ..gender = gender == 'girl' ? 'girl' : 'boy'
       ..gameVersion = gameVersion == 'blue' ? 'blue' : 'red';
     state.options.addAll(options);
+    state.testMode = testModeOptionEnabled(state.options);
     _enter();
   }
 
@@ -436,6 +619,8 @@ class GameController extends ChangeNotifier implements ScriptHost {
     dexOpen = false;
     pcOpen = false;
     slotsOpen = false;
+    testModeOpen = false;
+    textEntryActive = false;
     encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;
@@ -459,6 +644,8 @@ class GameController extends ChangeNotifier implements ScriptHost {
     dexOpen = false;
     pcOpen = false;
     slotsOpen = false;
+    testModeOpen = false;
+    textEntryActive = false;
     encounterPending = false;
     _battleNpc = null;
     _battleTrainerId = null;

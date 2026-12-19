@@ -265,6 +265,9 @@ class SaveSlotInfo {
   final int teamSize;
   final int money;
   final int savedAt;
+
+  /// Save criado/contaminado pelo Modo Teste (não vale para conquistas).
+  final bool testMode;
   const SaveSlotInfo({
     required this.slot,
     required this.playerName,
@@ -275,6 +278,7 @@ class SaveSlotInfo {
     required this.teamSize,
     required this.money,
     required this.savedAt,
+    this.testMode = false,
   });
 
   String get playTimeLabel {
@@ -313,9 +317,9 @@ String badgeIconAsset(int index) => 'assets/images/badges/badge_$index.png';
 String playerSpriteFor(String gender) => gender == 'girl' ? 'girl' : 'red';
 
 class GameState {
-  static const currentSaveVersion = 8;
+  static const currentSaveVersion = 9;
 
-  /// Menor save ainda aceito (v6/v7 são migrados; v8 adiciona a creche).
+  /// Menor save ainda aceito (v6-v8 são migrados; v9 adiciona `testMode`).
   static const minReadableSaveVersion = 6;
   static const boxCount = 12;
   static const boxSize = 20;
@@ -353,6 +357,9 @@ class GameState {
   Map<String, int> items;
   Set<String> flags;
   Map<String, dynamic> options;
+
+  /// Marca permanente de save de QA (nunca é limpa ao desligar a opção).
+  bool testMode;
 
   /// Passos restantes de Repelente (0 = inativo).
   int repelSteps;
@@ -394,6 +401,7 @@ class GameState {
     required this.dexOwned,
     required this.playTimeSeconds,
     required this.options,
+    this.testMode = false,
     this.repelSteps = 0,
     this.safariBalls = 0,
     this.safariSteps = 0,
@@ -479,6 +487,7 @@ class GameState {
         'items': items,
         'flags': flags.toList(),
         'options': options,
+        'testMode': testMode,
         'repelSteps': repelSteps,
         'safariBalls': safariBalls,
         'safariSteps': safariSteps,
@@ -588,6 +597,7 @@ class GameState {
       },
       flags: _asStringList(j['flags']).toSet(),
       options: mergedOptions,
+      testMode: j['testMode'] == true,
       repelSteps: max(0, _asInt(j['repelSteps'])),
       safariBalls: max(0, _asInt(j['safariBalls'])),
       safariSteps: max(0, _asInt(j['safariSteps'])),
@@ -802,6 +812,7 @@ class SaveService {
       teamSize: state.team.length,
       money: state.money,
       savedAt: _savedAt(raw),
+      testMode: state.testMode,
     );
   }
 

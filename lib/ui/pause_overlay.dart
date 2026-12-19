@@ -40,7 +40,7 @@ enum _Ph {
   card,
 }
 
-enum _MenuItem { team, bag, dex, fly, save, options, title, card, close }
+enum _MenuItem { team, bag, dex, fly, save, options, test, title, card, close }
 
 class PauseOverlay extends StatefulWidget {
   final GameController ctrl;
@@ -124,6 +124,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
         if (FieldMoves.canFly(s)) _MenuItem.fly,
         _MenuItem.save,
         _MenuItem.options,
+        if (c.testModeEnabled) _MenuItem.test,
         _MenuItem.title,
         _MenuItem.card,
         _MenuItem.close,
@@ -138,6 +139,7 @@ class _PauseOverlayState extends State<PauseOverlay> {
             _MenuItem.fly => Data.string('pause_fly', 'VOAR'),
             _MenuItem.save => Data.string('save', 'SALVAR'),
             _MenuItem.options => Data.string('options', 'OPÇÕES'),
+            _MenuItem.test => Data.string('pause_test', 'MODO TESTE'),
             _MenuItem.title => Data.string('title', 'TÍTULO'),
             _MenuItem.card => Data.string('card', 'FICHA'),
             _MenuItem.close => Data.string('close', 'FECHAR'),
@@ -283,6 +285,9 @@ class _PauseOverlayState extends State<PauseOverlay> {
               _optionsOpen = true;
               _msg = '';
             });
+          case _MenuItem.test:
+            c.closePause();
+            c.openTestPanel();
           case _MenuItem.title:
             setState(() {
               _ph = _Ph.confirm;
@@ -616,6 +621,8 @@ class _PauseOverlayState extends State<PauseOverlay> {
     final confirm = _ph == _Ph.confirm;
     final items =
         confirm ? [Data.string('yes', 'SIM'), Data.string('no', 'NÃO')] : _menu;
+    final compact = items.length > 9 || s.testMode;
+    final rowHeight = compact ? (items.length > 9 ? 10.0 : 11.0) : 13.0;
     return Positioned(
       right: 0,
       top: 0,
@@ -640,13 +647,18 @@ class _PauseOverlayState extends State<PauseOverlay> {
                     for (var i = 0; i < badgeNames.length; i++)
                       if (s.hasBadge(i)) PixelImage(badgeIconAsset(i), size: 8),
                   ]),
+                if (s.testMode)
+                  Text(
+                    Data.string('test_mode_banner', 'MODO TESTE ATIVO'),
+                    style: Gb.text(size: 5.5, color: const Color(0xFFD03030)),
+                  ),
               ]),
             ]),
             for (var i = 0; i < items.length; i++)
               MenuRow(
                 label: items[i],
                 selected: i == _cursor,
-                height: 13,
+                height: rowHeight,
                 onTap: () {
                   setState(() => _cursor = i);
                   _select(i);

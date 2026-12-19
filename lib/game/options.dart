@@ -155,11 +155,16 @@ bool dayNightOptionEnabled(Map<String, dynamic> options) =>
 bool weatherOptionEnabled(Map<String, dynamic> options) =>
     options['weather'] == true;
 
+/// Modo Teste (QA) é sempre opt-in e começa desligado.
+bool testModeOptionEnabled(Map<String, dynamic> options) =>
+    options['testMode'] == true;
+
 Map<String, dynamic> defaultGameOptions() => <String, dynamic>{
       'textSpeed': textSpeedMedium,
       'battleAnimations': true,
       'dayNight': false,
       'weather': false,
+      'testMode': false,
       'sound': true,
       'touchControls': false,
       'colorMode': colorModeGbc,
@@ -195,6 +200,7 @@ Map<String, dynamic> normalizeOptions(Map<String, dynamic> raw) {
       raw['battleAnimations'] is bool ? raw['battleAnimations'] : true;
   merged['dayNight'] = raw['dayNight'] == true;
   merged['weather'] = raw['weather'] == true;
+  merged['testMode'] = raw['testMode'] == true;
   merged['sound'] = raw['sound'] is bool ? raw['sound'] : true;
   merged['touchControls'] =
       raw['touchControls'] is bool ? raw['touchControls'] : false;
