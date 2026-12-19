@@ -1,6 +1,6 @@
 # PENDÊNCIAS — o que só o autor pode fornecer / decisões em aberto
 
-Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-19 · Responsável: DeepSeek (opencode)
 
 ## Recursos que só o autor pode fornecer (Fase 3+)
 
@@ -85,6 +85,22 @@ nome exato. Enquanto não existirem, o jogo roda com placeholders sem quebrar.
   `test/goldens/phase5/`; galeria `docs/galeria/fase_c_ui.png` regenerada.
   `test/phase5_v4_palettes_test.dart` e `test/phase5_v4_goldens_test.dart`
   cobrem as regressões; não há pendência de arte da Fase 5 V4.
+
+## Fase 6 V4 — auditoria de verde e paletas DMG (2026-12-19)
+
+- **Resolvido:** `tools/audit_green.py` mede o verde em `docs/galeria/` e
+  `test/goldens/`, valida os 25 mapas contra `green_budget.json` e aplica teto
+  de 25% às demais imagens COR, com exceções documentadas (modo VERDE, Town
+  Map nativo, catálogos DMG e `fase2_raros.png`). Relatório versionado em
+  `docs/evidencia/audit_green.md` e etapa nova no CI. O lint do script valida
+  `Image.asset`/`PixelImage` de sprites e a recolorização dos 558 PNGs
+  DMG-only (557 em runtime; 1 exceção estática, `gen1_dmg.png`).
+  `gen1_move_anim_0/1` passam a ter variante COR neutra em runtime e DMG no
+  VERDE; `TrainerVsBar` usa `PaletteImage`; `tools/import_assets.py` deixou de
+  listar os três `slots_*_1.png` removidos e 48 goldens legados sem referência
+  de `test/goldens/maps/` foram apagados. Testes em
+  `test/audit_green_test.dart`, `test/gen1_battle_anims_test.dart` e
+  `test/battle_overlay_test.dart`; evidência em `docs/evidencia/fase6_v4.md`.
 
 ## Decisões em aberto
 

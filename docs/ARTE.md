@@ -1,6 +1,6 @@
 # ARTE — pipeline e inventário
 
-Atualizado em 2026-12-18 · Responsável: DeepSeek (opencode)
+Atualizado em 2026-12-19 · Responsável: DeepSeek (opencode)
 
 ## Regra de ouro
 
@@ -113,6 +113,23 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
   `test/goldens/phase5/` (`test/phase5_v4_goldens_test.dart`) e paletas em
   `test/phase5_v4_palettes_test.dart`; galeria `docs/galeria/fase_c_ui.png`
   regenerada com as telas da Fase 5.
+- **Fase 6 V4 (auditoria de verde e paletas DMG):** `tools/audit_green.py`
+  mede a taxa de verde (mesma métrica de `build_map_palettes.py`) em todas as
+  imagens de `docs/galeria/` e `test/goldens/`, confronta os 25 mapas com
+  `green_budget.json` e aplica teto de 25% às demais imagens COR; exceções
+  documentadas são o modo VERDE (`*_verde.png`), o Town Map nativo
+  (`town_map_cor.png`, paleta `PAL_TOWNMAP`), os catálogos DMG
+  (`front/back/trainers.png`) e a evidência histórica `fase2_raros.png`.
+  O relatório fica em `docs/evidencia/audit_green.md` e roda no CI. São
+  classificados 558 PNGs DMG-only: `pokemon` 453, `trainers` 47, `ui` 35 (após
+  remover os três `slots_*_1.png` não usados), `overworld` 20, `fx_anim` 2 e a
+  exceção estática `tilesets/gen1_dmg.png`; 557 são recoloridos em runtime.
+  `gen1_move_anim_0/1` ganham variante COR neutra por `recolorDmgRgba`
+  (`corPalette`), mantendo o PNG DMG no VERDE; `Gen1AnimPainter` e as
+  partículas recebem o modo de cor, e o retrato de `TrainerVsBar` usa
+  `PaletteImage`. O lint do script rejeita `Image.asset`/`PixelImage` de
+  Pokémon/treinador sem `palette:`. Removidos também 48 goldens legados sem
+  referência em `test/goldens/maps/`.
 - **Fase C:** `tools/generate_assets.py` redesenha os itens de bolsa/mochila
   em 16×16 (4 tons, alpha binário), incluindo Poké/Great/Ultra/Master Ball e
   poções/repéis/pedras, e gera `assets/images/title_bg.png`;

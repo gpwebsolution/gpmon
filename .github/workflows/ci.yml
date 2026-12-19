@@ -30,6 +30,7 @@ jobs:
       - run: git clone --depth 1 https://github.com/pret/pokered /tmp/pokered
       - run: python3 tools/verify_parity.py --pokered /tmp/pokered
       - run: python3 tools/audit_obtainable.py
+      - run: python3 tools/audit_green.py
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test --coverage --concurrency=1

@@ -12,6 +12,8 @@ import 'package:gpmon/ui/battle/trainer_vs.dart';
 import 'package:gpmon/ui/fx/atlas.dart';
 import 'package:gpmon/ui/fx/hud.dart';
 import 'package:gpmon/ui/fx/move_anims.dart';
+import 'package:gpmon/ui/fx/palette_image.dart';
+import 'package:gpmon/ui/fx/phase5_palettes.dart';
 
 Future<void> _pumpBattle(WidgetTester tester, Battle b) async {
   await tester.pumpWidget(
@@ -99,11 +101,17 @@ void main() {
       ),
     );
     await tester.pump();
+    final portraits = tester
+        .widgetList<PaletteImage>(find.byType(PaletteImage))
+        .where((w) => w.asset == 'assets/images/trainers/034.png')
+        .toList();
+    expect(portraits, hasLength(1));
+    expect(portraits.single.palette, Phase5Palettes.mew);
     final images = tester.widgetList<Image>(find.byType(Image));
     final assetNames = [
       for (final image in images)
         if (image.image is AssetImage) (image.image as AssetImage).assetName,
     ];
-    expect(assetNames, contains('assets/images/trainers/034.png'));
+    expect(assetNames, isNot(contains('assets/images/trainers/034.png')));
   });
 }

@@ -496,11 +496,8 @@ PHASE5_UI = {
     "trainer_card/badge_numbers.png": "badge_numbers.png",
     "trainer_card/blank_leader_names.png": "blank_leader_names.png",
     "trainer_card/circle_tile.png": "circle_tile.png",
-    "slots/red_slots_1.png": "slots_red_1.png",
     "slots/red_slots_2.png": "slots_red_2.png",
-    "slots/blue_slots_1.png": "slots_blue_1.png",
     "slots/blue_slots_2.png": "slots_blue_2.png",
-    "slots/green_slots_1.png": "slots_green_1.png",
     "slots/green_slots_2.png": "slots_green_2.png",
     "trade/game_boy.png": "trade_game_boy.png",
     "trade/link_cable.png": "trade_link_cable.png",
@@ -562,8 +559,7 @@ PHASE5_TRANSPARENT = {
     "splash_gamefreak_presents.png", "splash_gamefreak_logo.png",
     "splash_falling_star.png", "trade_game_boy.png", "trade_link_cable.png",
     "trade_bubble.png", "trade_cable_ball.png",
-    "slots_red_1.png", "slots_red_2.png", "slots_blue_1.png",
-    "slots_blue_2.png", "slots_green_1.png", "slots_green_2.png",
+    "slots_red_2.png", "slots_blue_2.png", "slots_green_2.png",
     "credits_the_end.png",
 }
 

@@ -218,6 +218,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
         _phase == _Phase.bagTarget;
     final weather = battleWeatherKind(b.battleWeather);
     final dayPhase = battleDayPhaseKind(b.battleDayPhase);
+    final dmgAnim = widget.ctrl.colorMode == 'gb';
     final padding = MediaQuery.paddingOf(context);
     return BattleViewport(
       background: b.battleBg,
@@ -437,6 +438,7 @@ class _BattleOverlayState extends State<BattleOverlay> {
                                   frame: _gen1Frame!,
                                   width: layout.width,
                                   arenaHeight: layout.arenaHeight,
+                                  dmg: dmgAnim,
                                 ),
                               ),
                             ),
@@ -452,7 +454,8 @@ class _BattleOverlayState extends State<BattleOverlay> {
                                   playerAttacking: _particlePlayer,
                                   width: layout.width,
                                   arenaHeight: layout.arenaHeight,
-                                  image: Gen1BattleAnims.tilesetImage(0),
+                                  image: Gen1BattleAnims.tilesetImage(0,
+                                      dmg: dmgAnim),
                                 ),
                               ),
                             ),

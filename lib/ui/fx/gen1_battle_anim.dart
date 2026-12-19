@@ -9,12 +9,14 @@
 library;
 
 import 'dart:convert';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:flutter/widgets.dart' show CustomPainter, Size;
 
 import '../../game/data/models.dart';
+import 'palette_image.dart';
 
 /// Transformações de `DrawFrameBlock` (bits de `SUBANIMTYPE_*`).
 enum Gen1AnimTransform { normal, hvflip, hflip, coordflip, reverse, enemy }
@@ -451,7 +453,16 @@ class Gen1BattleAnims {
   static final List<String> _tilesetImages = [];
   static final List<int> _tilesetTiles = [];
   static final Map<String, Image> _images = {};
+  static final Map<String, Image> _corImages = {};
   static bool _loaded = false;
+
+  /// Tons neutros do HUD para os tilesets DMG no modo COR (sem verde).
+  static const List<Color> corPalette = <Color>[
+    Color(0xFFFFF8E8),
+    Color(0xFFE8DFC8),
+    Color(0xFF6E655A),
+    Color(0xFF1E1B18),
+  ];
 
   static bool get isLoaded => _loaded;
   static bool get hasAux => _aux.isNotEmpty;
@@ -475,9 +486,10 @@ class Gen1BattleAnims {
   }) =>
       _aux[name]?.compile(playerAttacking: playerAttacking);
 
-  static Image? tilesetImage(int tileset) {
+  static Image? tilesetImage(int tileset, {bool dmg = false}) {
     if (tileset < 0 || tileset >= _tilesetImages.length) return null;
-    return _images[_tilesetImages[tileset]];
+    final path = _tilesetImages[tileset];
+    return (dmg ? _images[path] : _corImages[path]) ?? _images[path];
   }
 
   static int tilesetTileCount(int tileset) {
@@ -592,6 +604,7 @@ class Gen1BattleAnims {
 
     for (final image in _tilesetImages.toSet()) {
       _images[image] = await _decode(b, image);
+      _corImages[image] = await _decodeCor(b, image);
     }
     _loaded = true;
   }
@@ -636,6 +649,40 @@ class Gen1BattleAnims {
     return frame.image;
   }
 
+  static Future<Image> _decodeCor(AssetBundle bundle, String path) async {
+    final data = await bundle.load(path);
+    final codec = await instantiateImageCodec(
+      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+    );
+    final frame = await codec.getNextFrame();
+    final image = frame.image;
+    final width = image.width;
+    final height = image.height;
+    final bytes = await image.toByteData(format: ImageByteFormat.rawRgba);
+    image.dispose();
+    codec.dispose();
+    if (bytes == null) {
+      throw DataException('tileset sem pixels: $path');
+    }
+    final rgba = Uint8List.fromList(
+      bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+    );
+    final pixels = recolorDmgRgba(rgba, corPalette);
+    final buffer = await ImmutableBuffer.fromUint8List(pixels);
+    final descriptor = ImageDescriptor.raw(
+      buffer,
+      width: width,
+      height: height,
+      pixelFormat: PixelFormat.rgba8888,
+    );
+    final corCodec = await descriptor.instantiateCodec();
+    final corFrame = await corCodec.getNextFrame();
+    corCodec.dispose();
+    descriptor.dispose();
+    buffer.dispose();
+    return corFrame.image;
+  }
+
   static void reset() {
     _moves.clear();
     _aux.clear();
@@ -645,6 +692,7 @@ class Gen1BattleAnims {
     _tilesetImages.clear();
     _tilesetTiles.clear();
     _images.clear();
+    _corImages.clear();
     _loaded = false;
   }
 }
@@ -655,6 +703,7 @@ class Gen1AnimPainter extends CustomPainter {
     required this.frame,
     required this.width,
     required this.arenaHeight,
+    this.dmg = false,
   });
 
   final Gen1AnimFrame frame;
@@ -664,6 +713,9 @@ class Gen1AnimPainter extends CustomPainter {
 
   /// Altura lógica da área de jogo (no Red, ~98 acima do menu).
   final double arenaHeight;
+
+  /// Usa os tilesets DMG originais (modo VERDE); no COR aplica [Gen1BattleAnims.corPalette].
+  final bool dmg;
 
   static const double _gbWidth = 160;
   static const double _gbArena = 98;
@@ -685,7 +737,7 @@ class Gen1AnimPainter extends CustomPainter {
       ..isAntiAlias = false
       ..filterQuality = FilterQuality.none;
     for (final oam in frame.sprites) {
-      final image = Gen1BattleAnims.tilesetImage(oam.tileset);
+      final image = Gen1BattleAnims.tilesetImage(oam.tileset, dmg: dmg);
       if (image == null) continue;
       final col = oam.tile % _tilesPerRow;
       final row = (oam.tile / _tilesPerRow).floor();
@@ -715,5 +767,6 @@ class Gen1AnimPainter extends CustomPainter {
   bool shouldRepaint(covariant Gen1AnimPainter old) =>
       old.frame != frame ||
       old.width != width ||
-      old.arenaHeight != arenaHeight;
+      old.arenaHeight != arenaHeight ||
+      old.dmg != dmg;
 }

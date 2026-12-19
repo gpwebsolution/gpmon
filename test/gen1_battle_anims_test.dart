@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart'
     show
@@ -618,6 +619,31 @@ void main() {
     }
   });
 
+  test('tilesets COR usam só os tons neutros e VERDE preserva o DMG', () async {
+    const cor = <int>{
+      0xFFFFF8E8,
+      0xFFE8DFC8,
+      0xFF6E655A,
+      0xFF1E1B18,
+    };
+    const dmg = <int>{0xFF9BBC0F, 0xFF8BAC0F, 0xFF306230, 0xFF0F380F};
+    final images = Gen1BattleAnims.tilesetImages;
+    expect(images, isNotEmpty);
+    for (var tileset = 0; tileset < images.length; tileset++) {
+      final corImage = Gen1BattleAnims.tilesetImage(tileset);
+      final dmgImage = Gen1BattleAnims.tilesetImage(tileset, dmg: true);
+      expect(corImage, isNotNull);
+      expect(dmgImage, isNotNull);
+      expect(identical(corImage, dmgImage), isFalse);
+      final corPixels = await _opaquePixels(corImage!);
+      final dmgPixels = await _opaquePixels(dmgImage!);
+      expect(corPixels, isNotEmpty, reason: images[tileset]);
+      expect(corPixels.difference(cor), isEmpty, reason: images[tileset]);
+      expect(dmgPixels.difference(dmg), isEmpty, reason: images[tileset]);
+      expect(corPixels, isNot(equals(dmgPixels)));
+    }
+  });
+
   test('transformação do Red difere entre jogador e inimigo', () {
     final pound = Gen1BattleAnims.forMove('POUND')!;
     final player = pound.compile(playerAttacking: true);
@@ -645,3 +671,20 @@ double _avgY(List<Gen1AnimFrame> frames) {
 }
 
 String modeMsg(String key) => 'golpe $key sem animação fiel';
+
+Future<Set<int>> _opaquePixels(ui.Image image) async {
+  final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+  expect(data, isNotNull);
+  final bytes = data!.buffer.asUint8List(
+    data.offsetInBytes,
+    data.lengthInBytes,
+  );
+  final colors = <int>{};
+  for (var i = 0; i < bytes.length; i += 4) {
+    if (bytes[i + 3] == 0) continue;
+    colors.add(
+      0xFF000000 | (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2],
+    );
+  }
+  return colors;
+}

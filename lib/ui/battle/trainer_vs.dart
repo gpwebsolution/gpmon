@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../fx/atlas.dart';
 import '../fx/palette_image.dart';
+import '../fx/phase5_palettes.dart';
 import '../fx/hud.dart';
 import 'battle_viewport.dart';
 
@@ -59,19 +60,10 @@ class TrainerVsBar extends StatelessWidget {
 
   Widget _portrait() {
     if (portrait.isNotEmpty) {
-      final p = palette;
-      if (p != null) {
-        return PaletteImage(asset: portrait, size: spriteSize, palette: p);
-      }
-      return Image.asset(
-        portrait,
-        fit: BoxFit.contain,
-        filterQuality: FilterQuality.none,
-        errorBuilder: (_, __, ___) => FxSpriteView(
-          name: sprite,
-          width: spriteSize,
-          height: spriteSize,
-        ),
+      return PaletteImage(
+        asset: portrait,
+        size: spriteSize,
+        palette: palette ?? Phase5Palettes.mew,
       );
     }
     return FxSpriteView(
