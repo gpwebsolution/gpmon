@@ -7,10 +7,10 @@ import '../game/models.dart';
 import 'fx/palette_image.dart';
 
 class Gb {
-  static const bg = Color(0xFFF8F8D8);
-  static const ink = Color(0xFF202820);
-  static const mid = Color(0xFF708860);
-  static const shade = Color(0xFFD8E0B0);
+  static const bg = Color(0xFFFFF8E8);
+  static const ink = Color(0xFF1E1B18);
+  static const mid = Color(0xFF6E655A);
+  static const shade = Color(0xFFF0E4CC);
   static const screenW = 160.0;
   static const screenH = 144.0;
 

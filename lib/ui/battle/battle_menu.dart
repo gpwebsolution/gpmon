@@ -59,7 +59,7 @@ class _BattleMenuRow extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: PixelText(
                     label,
-                    color: enabled ? Gb.ink : Gb.mid,
+                    color: enabled ? Gb.ink : HudColors.muted,
                   ),
                 ),
               ),

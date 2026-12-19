@@ -28,6 +28,10 @@ os.makedirs(DATA, exist_ok=True)
 T = (0, 0, 0, 0)
 OUTLINE = '#1b241a'
 WHITE = '#ffffff'
+HUD_INK = '#201c18'
+HUD_BG = '#fff8e8'
+HUD_TRACK = '#e8dfc8'
+HUD_TRACK_LINE = '#d4c8aa'
 
 ATLAS = {
     'version': 1,
@@ -848,15 +852,15 @@ def hp_tile(fill, part, color, n=8):
           '#e03030': '#a02020'}.get(color, color)
     im = canvas(8, 8)
     b = Brush(im)
-    b.rect(0, 0, 7, 7, '#c8d0a0')
-    b.rect(0, 0, 7, 0, OUTLINE)
-    b.rect(0, 7, 7, 7, OUTLINE)
+    b.rect(0, 0, 7, 7, HUD_TRACK)
+    b.rect(0, 0, 7, 0, HUD_INK)
+    b.rect(0, 7, 7, 7, HUD_INK)
     if part == 'left':
-        b.rect(0, 0, 0, 7, OUTLINE)
+        b.rect(0, 0, 0, 7, HUD_INK)
     elif part == 'right':
-        b.rect(7, 0, 7, 7, OUTLINE)
+        b.rect(7, 0, 7, 7, HUD_INK)
     elif part == 'mid':
-        b.rect(0, 1, 7, 1, '#b0b890')
+        b.rect(0, 1, 7, 1, HUD_TRACK_LINE)
     elif part == 'fill':
         b.rect(0, 1, 7, 6, color)
         b.rect(0, 1, 7, 1, hi)
@@ -872,15 +876,15 @@ def hp_tile(fill, part, color, n=8):
 def exp_tile(part, n=8):
     im = canvas(8, 8)
     b = Brush(im)
-    b.rect(0, 0, 7, 7, '#c8d0a0')
-    b.rect(0, 0, 7, 0, OUTLINE)
-    b.rect(0, 5, 7, 5, OUTLINE)
+    b.rect(0, 0, 7, 7, HUD_TRACK)
+    b.rect(0, 0, 7, 0, HUD_INK)
+    b.rect(0, 5, 7, 5, HUD_INK)
     if part == 'left':
-        b.rect(0, 0, 0, 5, OUTLINE)
+        b.rect(0, 0, 0, 5, HUD_INK)
     elif part == 'right':
-        b.rect(7, 0, 7, 5, OUTLINE)
+        b.rect(7, 0, 7, 5, HUD_INK)
     elif part == 'mid':
-        b.rect(0, 1, 7, 1, '#b0b890')
+        b.rect(0, 1, 7, 1, HUD_TRACK_LINE)
     elif part == 'fill':
         b.rect(0, 1, 7, 4, '#3068e0')
         b.rect(0, 1, 7, 1, '#78b8ff')
@@ -897,19 +901,19 @@ def cursor_tile(shape):
     im = canvas(8, 8)
     b = Brush(im)
     if shape == 'right':
-        b.poly([(1, 0), (7, 4), (1, 7)], OUTLINE)
-        b.poly([(2, 2), (5, 4), (2, 5)], '#202820')
+        b.poly([(1, 0), (7, 4), (1, 7)], HUD_INK)
+        b.poly([(2, 2), (5, 4), (2, 5)], HUD_INK)
     elif shape == 'right_open':
-        b.poly([(1, 0), (7, 4), (1, 7)], OUTLINE)
-        b.poly([(2, 2), (5, 4), (2, 5)], '#f8f8d8')
+        b.poly([(1, 0), (7, 4), (1, 7)], HUD_INK)
+        b.poly([(2, 2), (5, 4), (2, 5)], HUD_BG)
     elif shape == 'down':
-        b.poly([(0, 4), (7, 4), (4, 7)], OUTLINE)
-        b.poly([(2, 5), (5, 5), (4, 6)], '#202820')
+        b.poly([(0, 4), (7, 4), (4, 7)], HUD_INK)
+        b.poly([(2, 5), (5, 5), (4, 6)], HUD_INK)
     elif shape == 'down_off':
         pass
     elif shape == 'up':
-        b.poly([(0, 3), (7, 3), (4, 0)], OUTLINE)
-        b.poly([(2, 2), (5, 2), (4, 1)], '#202820')
+        b.poly([(0, 3), (7, 3), (4, 0)], HUD_INK)
+        b.poly([(2, 2), (5, 2), (4, 1)], HUD_INK)
     return im
 
 
@@ -927,7 +931,7 @@ def status_tile(key):
     color, letter = STATUS[key]
     im = canvas(8, 8)
     b = Brush(im)
-    b.rect(0, 0, 7, 7, OUTLINE)
+    b.rect(0, 0, 7, 7, HUD_INK)
     b.rect(1, 1, 6, 6, color)
     if key == 'psn':
         b.ell(2, 2, 5, 5, '#e0a0e0')
@@ -969,18 +973,18 @@ def symbol_tile(kind):
 def level_tile():
     im = canvas(16, 8)
     b = Brush(im)
-    b.px(0, 3, '#202820')
-    b.px(0, 5, '#202820')
-    b.rect(2, 1, 3, 7, '#202820')
-    b.rect(2, 6, 7, 7, '#202820')
+    b.px(0, 3, HUD_INK)
+    b.px(0, 5, HUD_INK)
+    b.rect(2, 1, 3, 7, HUD_INK)
+    b.rect(2, 6, 7, 7, HUD_INK)
     return im
 
 
 def gen_hud():
     packer = Packer(168, 1)
     for style, fill, edge in [
-        ('box', '#f8f8d8', '#202820'),
-        ('info', '#f8f8d8', '#202820'),
+        ('box', HUD_BG, HUD_INK),
+        ('info', HUD_BG, HUD_INK),
     ]:
         for part in ('tl', 't', 'tr', 'l', 'c', 'r', 'bl', 'b', 'br'):
             packer.place(f'hud_{style}_{part}', box_tile(style, fill, edge, part))

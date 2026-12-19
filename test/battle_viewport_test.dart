@@ -50,31 +50,22 @@ void main() {
     expect(battleDayPhaseKind('???'), DayPhase.day);
   });
 
-  test('battleBgAsset cobre os contextos e cai em grama', () {
-    expect(battleBgAsset('grass'), 'assets/images/battle_bg_grass.png');
-    expect(battleBgAsset('water'), 'assets/images/battle_bg_water.png');
-    expect(battleBgAsset('cave'), 'assets/images/battle_bg_cave.png');
-    expect(battleBgAsset('gym'), 'assets/images/battle_bg_gym.png');
-    expect(battleBgAsset('desconhecido'), 'assets/images/battle_bg_grass.png');
-  });
-
-  test('battleBgTallAsset cobre os contextos e cai em grama', () {
-    expect(
-        battleBgTallAsset('grass'), 'assets/images/battle_bg_grass_tall.png');
-    expect(
-        battleBgTallAsset('water'), 'assets/images/battle_bg_water_tall.png');
-    expect(battleBgTallAsset('cave'), 'assets/images/battle_bg_cave_tall.png');
-    expect(battleBgTallAsset('gym'), 'assets/images/battle_bg_gym_tall.png');
-    expect(battleBgTallAsset('x'), 'assets/images/battle_bg_grass_tall.png');
-  });
-
-  test('fundos wide 160×144 e tall 160×224 existem', () {
-    for (final theme in ['grass', 'water', 'cave', 'gym']) {
-      expect(_pngSize('assets/images/battle_bg_$theme.png'), '160x144',
-          reason: theme);
-      expect(_pngSize('assets/images/battle_bg_${theme}_tall.png'), '160x224',
-          reason: '${theme}_tall');
+  test('fundo e plataforma clássicos independem do bioma', () {
+    for (final key in ['grass', 'water', 'cave', 'gym', 'desconhecido']) {
+      expect(battleBgAsset(key), 'assets/images/battle_bg_classic.png',
+          reason: key);
+      expect(battleBgTallAsset(key), 'assets/images/battle_bg_classic_tall.png',
+          reason: key);
+      expect(
+          battlePlatformAsset(key), 'assets/images/battle_platform_classic.png',
+          reason: key);
     }
+  });
+
+  test('fundo clássico 160×144/tall 160×224 e plataforma 56×12 existem', () {
+    expect(_pngSize('assets/images/battle_bg_classic.png'), '160x144');
+    expect(_pngSize('assets/images/battle_bg_classic_tall.png'), '160x224');
+    expect(_pngSize('assets/images/battle_platform_classic.png'), '56x12');
   });
 
   setUpAll(() async {

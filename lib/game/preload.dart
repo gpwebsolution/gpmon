@@ -29,18 +29,9 @@ class GamePreloader {
   ///
   /// Sprites de criaturas, treinadores, mapas de Kanto e afins NÃO entram aqui.
   static const uiImages = <String>[
-    'battle_bg_cave.png',
-    'battle_bg_cave_tall.png',
-    'battle_bg_grass.png',
-    'battle_bg_grass_tall.png',
-    'battle_bg_gym.png',
-    'battle_bg_gym_tall.png',
-    'battle_bg_water.png',
-    'battle_bg_water_tall.png',
-    'battle_platform_cave.png',
-    'battle_platform_grass.png',
-    'battle_platform_gym.png',
-    'battle_platform_water.png',
+    'battle_bg_classic.png',
+    'battle_bg_classic_tall.png',
+    'battle_platform_classic.png',
     'logo.png',
     'pokeball.png',
     'potion.png',

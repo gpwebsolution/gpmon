@@ -58,11 +58,11 @@ Battle _battle(
   ctrl.state.options['battleAnimations'] = false;
   ctrl.state.options['textSpeed'] = 'fast';
   if (ctrl.state.team.isEmpty) {
-    ctrl.state.team.add(Creature.create('bulbasaur', 8));
+    ctrl.state.team.add(Creature.create('charmander', 8));
   }
   return Battle(
     playerTeam: ctrl.state.team,
-    enemyTeam: [Creature.create('caterpie', 4)],
+    enemyTeam: [Creature.create('pidgey', 4)],
     state: ctrl.state,
     isTrainer: trainer,
     trainerName: name,
@@ -155,8 +155,9 @@ Future<void> _precacheBattle(WidgetTester tester) async {
   final assets = <String>{
     battleBgAsset('grass'),
     battleBgTallAsset('grass'),
-    if (Data.species['bulbasaur'] != null) Data.species['bulbasaur']!.backAsset,
-    if (Data.species['caterpie'] != null) Data.species['caterpie']!.frontAsset,
+    if (Data.species['charmander'] != null)
+      Data.species['charmander']!.backAsset,
+    if (Data.species['pidgey'] != null) Data.species['pidgey']!.frontAsset,
   };
   await tester.runAsync(() async {
     for (final asset in assets) {
@@ -266,15 +267,14 @@ void main() {
       addTearDown(tester.view.reset);
       final battle = _battle(ctrl);
       await tester.runAsync(() async {
-        final bulbasaur = Data.species['bulbasaur'];
-        if (bulbasaur != null && bulbasaur.palette != null) {
+        final charmander = Data.species['charmander'];
+        if (charmander != null && charmander.palette != null) {
           await PaletteImageCache.imageFor(
-              bulbasaur.backAsset, bulbasaur.palette!);
+              charmander.backAsset, charmander.palette!);
         }
-        final caterpie = Data.species['caterpie'];
-        if (caterpie != null && caterpie.palette != null) {
-          await PaletteImageCache.imageFor(
-              caterpie.frontAsset, caterpie.palette!);
+        final pidgey = Data.species['pidgey'];
+        if (pidgey != null && pidgey.palette != null) {
+          await PaletteImageCache.imageFor(pidgey.frontAsset, pidgey.palette!);
         }
       });
       await _pump(tester, battle, ctrl, size, 1.0, 'pt');

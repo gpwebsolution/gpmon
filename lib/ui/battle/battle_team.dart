@@ -49,7 +49,7 @@ extension _BattleTeam on _BattleOverlayState {
       onTap: () => _tap(i),
       child: Container(
         height: 14,
-        color: sel ? Gb.shade : null,
+        color: sel ? HudColors.selected : null,
         child: Row(children: [
           SizedBox(
               width: 8,
@@ -64,7 +64,7 @@ extension _BattleTeam on _BattleOverlayState {
                 alignment: Alignment.centerLeft,
                 child: PixelText(
                   creatureLine(c),
-                  color: c.fainted ? Gb.mid : Gb.ink,
+                  color: c.fainted ? HudColors.muted : Gb.ink,
                 ),
               ),
             ),
@@ -76,7 +76,7 @@ extension _BattleTeam on _BattleOverlayState {
             child: PixelText(
               '${c.hp}/${c.maxHp}',
               maxWidth: 30,
-              color: c.fainted ? Gb.mid : Gb.ink,
+              color: c.fainted ? HudColors.muted : Gb.ink,
             ),
           ),
         ]),

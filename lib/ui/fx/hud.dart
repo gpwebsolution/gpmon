@@ -216,6 +216,16 @@ class PixelText extends StatelessWidget {
       PixelFont.buildText(text, scale: scale, color: color, maxWidth: maxWidth);
 }
 
+/// Paleta neutra do HUD de batalha (creme/quente, sem tom esverdeado).
+class HudColors {
+  HudColors._();
+
+  static const bg = Gb.bg;
+  static const selected = Gb.shade;
+  static const track = Color(0xFFE8DFC8);
+  static const muted = Gb.mid;
+}
+
 /// Caixa 9-slice montada com os sprites `hud_box_*`.
 class HudBox extends StatelessWidget {
   const HudBox({
@@ -258,7 +268,7 @@ class _HudBoxPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final fill = Paint()..color = color ?? Gb.bg;
+    final fill = Paint()..color = color ?? HudColors.bg;
     canvas.drawRect(Offset.zero & size, fill);
     if (size.width < 16 || size.height < 16) {
       _draw(canvas, 'hud_box_c', Offset.zero & size);
@@ -356,7 +366,7 @@ class _HudBarPainter extends CustomPainter {
     final scale = size.height / 8;
     final cap = 8 * scale;
     if (size.width <= cap * 2) {
-      final p = Paint()..color = Gb.shade;
+      final p = Paint()..color = HudColors.track;
       canvas.drawRect(Offset.zero & size, p);
       return;
     }

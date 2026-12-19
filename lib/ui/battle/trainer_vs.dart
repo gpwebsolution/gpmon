@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../fx/atlas.dart';
 import '../fx/palette_image.dart';
 import '../fx/hud.dart';
-import '../gb.dart';
 import 'battle_viewport.dart';
 
 /// Tela de VS exibida na entrada de batalhas contra treinadores.
@@ -109,7 +108,7 @@ class TrainerVsBar extends StatelessWidget {
               child: PixelText(
                 'VS',
                 scale: 3,
-                color: const Color(0xFFF8F8D8),
+                color: HudColors.bg,
               ),
             ),
           ),
@@ -136,7 +135,7 @@ class TrainerVsBar extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    PixelText(label, scale: 1, color: Gb.mid),
+                    PixelText(label, scale: 1, color: HudColors.muted),
                     const SizedBox(height: 2),
                     SizedBox(
                       width: 140,

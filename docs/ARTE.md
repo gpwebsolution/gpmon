@@ -77,6 +77,22 @@ paleta DMG, `iconShape` no manifesto e galeria `docs/galeria/icons.png`.
   `docs/evidencia/verde_antes_depois.md` e
   `docs/evidencia/fase3_verde_antes_depois.png`; galeria em
   `docs/galeria/fase3_mapas_paletas.png`.
+- **Fase 4 V4 (batalha clássica):** `tools/generate_assets.py` removeu os 12
+  fundos/plataformas temáticos (`grass/water/cave/gym`) e passou a gerar
+  `assets/images/battle_bg_classic.png` (160×144),
+  `battle_bg_classic_tall.png` (160×224) e `battle_platform_classic.png`
+  (56×12) em creme claro `#FFF8E8` e plataforma neutra. `battle_viewport.dart`
+  e `preload.dart` usam sempre esses assets (sem variação por bioma, D27).
+  `tools/generate_battle_fx.py` recoloriu o HUD e ícones de status para tons
+  neutros (contorno `#201C18`, fundo `#FFF8E8`, trilha `#E8DFC8`), a paleta
+  global `Gb.*` ficou neutra (`bg #FFF8E8`, `ink #1E1B18`, `mid #6E655A`,
+  `shade #F0E4CC`) e `TrainerVs`/`battle_menu`/`battle_team`/transições não
+  usam mais verdes. `test/battle_goldens_test.dart` cobre selvagem, treinador,
+  líder, campeão, captura, evolução e Pokédex em COR e VERDE, com orçamento de
+  verde `<25%` na batalha COR de Charmander × Pidgey. Evidências em
+  `docs/evidencia/fase4_batalha_antes_depois.png`,
+  `fase4_ui_antes_depois.png` e `docs/evidencia/fase4_batalha.md`; galeria em
+  `docs/galeria/fase4_batalha.png` (`tools/render_phase4_evidence.py`).
 - **Fase C:** `tools/generate_assets.py` redesenha os itens de bolsa/mochila
   em 16×16 (4 tons, alpha binário), incluindo Poké/Great/Ultra/Master Ball e
   poções/repéis/pedras, e gera `assets/images/title_bg.png`;

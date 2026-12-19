@@ -188,7 +188,7 @@ class EncounterTransition {
   final List<Color> flash;
 
   static const Color _dark = Color(0xFF071120);
-  static const Color _light = Color(0xFFF8F8D8);
+  static const Color _light = Color(0xFFFFF8E8);
 
   static const EncounterTransition _wild = EncounterTransition(
     kind: EncounterKind.wild,

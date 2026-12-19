@@ -1,50 +1,27 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 
 import '../../game/data.dart';
 import '../../game/encounter_transition.dart';
 import '../../game/world/day_cycle.dart';
 import '../../game/world/weather.dart';
-import '../fx/frame_clock.dart';
 import '../gb.dart';
 import 'battle_climate.dart';
 import 'battle_layout.dart';
 
-const Map<String, String> _battleBgAssets = {
-  'grass': 'assets/images/battle_bg_grass.png',
-  'water': 'assets/images/battle_bg_water.png',
-  'cave': 'assets/images/battle_bg_cave.png',
-  'gym': 'assets/images/battle_bg_gym.png',
-};
+const battleBgClassicAsset = 'assets/images/battle_bg_classic.png';
+const battleBgClassicTallAsset = 'assets/images/battle_bg_classic_tall.png';
+const battlePlatformClassicAsset = 'assets/images/battle_platform_classic.png';
 
-const Map<String, String> _battleBgTallAssets = {
-  'grass': 'assets/images/battle_bg_grass_tall.png',
-  'water': 'assets/images/battle_bg_water_tall.png',
-  'cave': 'assets/images/battle_bg_cave_tall.png',
-  'gym': 'assets/images/battle_bg_gym_tall.png',
-};
+/// Plataforma neutra desenhada sob cada criatura (cenário clássico do Red).
+String battlePlatformAsset(String key) => battlePlatformClassicAsset;
 
-const Map<String, String> _battlePlatformAssets = {
-  'grass': 'assets/images/battle_platform_grass.png',
-  'water': 'assets/images/battle_platform_water.png',
-  'cave': 'assets/images/battle_platform_cave.png',
-  'gym': 'assets/images/battle_platform_gym.png',
-};
+/// Fundo claro clássico de batalha (independente do bioma).
+String battleBgAsset(String key) => battleBgClassicAsset;
 
-/// Plataforma isolada desenhada sob cada criatura, com fallback para grama.
-String battlePlatformAsset(String key) =>
-    _battlePlatformAssets[key] ?? _battlePlatformAssets['grass']!;
-
-/// Caminho do fundo de batalha para um contexto (`grass`, `water`, `cave`,
-/// `gym`), com fallback para grama.
-String battleBgAsset(String key) =>
-    _battleBgAssets[key] ?? _battleBgAssets['grass']!;
-
-/// Fundo de batalha alto (160×224) usado quando a arena cresce em retrato.
-String battleBgTallAsset(String key) =>
-    _battleBgTallAssets[key] ?? _battleBgTallAssets['grass']!;
+/// Fundo claro clássico alto (160×224), usado quando a arena cresce em retrato.
+String battleBgTallAsset(String key) => battleBgClassicTallAsset;
 
 const Map<String, String> _vsBackdropAssets = {
   'rival': 'assets/images/vs_bg_rival.png',
@@ -143,11 +120,6 @@ class BattleViewport extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Positioned.fill(
-            child: IgnorePointer(
-              child: _BattleAtmosphere(theme: background),
-            ),
-          ),
-          Positioned.fill(
             child: RepaintBoundary(
               child: BattleClimateOverlay(weather: weather, dayPhase: dayPhase),
             ),
@@ -203,105 +175,8 @@ class BattleViewport extends StatelessWidget {
         alignment: Alignment.center,
         filterQuality: FilterQuality.none,
         errorBuilder: (_, __, ___) =>
-            ColoredBox(color: tall ? Gb.bg : Gb.shade),
+            ColoredBox(color: const Color(0xFFFFF8E8)),
       ),
     );
   }
-}
-
-class _BattleAtmosphere extends StatefulWidget {
-  final String theme;
-  const _BattleAtmosphere({required this.theme});
-
-  @override
-  State<_BattleAtmosphere> createState() => _BattleAtmosphereState();
-}
-
-class _BattleAtmosphereState extends State<_BattleAtmosphere>
-    with SingleTickerProviderStateMixin {
-  final FrameClock _clock = FrameClock(speed: 0.6);
-  final ValueNotifier<int> _frame = ValueNotifier<int>(0);
-  late final Ticker _ticker;
-
-  @override
-  void initState() {
-    super.initState();
-    _ticker = createTicker((elapsed) {
-      _clock.tick(elapsed.inMicroseconds / 1000000);
-      _frame.value = _clock.frame;
-    })
-      ..start();
-  }
-
-  @override
-  void dispose() {
-    _ticker.dispose();
-    _clock.dispose();
-    _frame.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: _AtmospherePainter(_frame, widget.theme),
-      size: Size.infinite,
-    );
-  }
-}
-
-class _AtmospherePainter extends CustomPainter {
-  final ValueNotifier<int> frame;
-  final String theme;
-  _AtmospherePainter(this.frame, this.theme) : super(repaint: frame);
-
-  static const Map<String, Color> _colors = {
-    'grass': Color(0xFFB8E694),
-    'water': Color(0xFFA8D8F8),
-    'cave': Color(0xFFFFB060),
-    'gym': Color(0xFFE0D0FF),
-  };
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (size.isEmpty) return;
-    final color = _colors[theme] ?? _colors['grass']!;
-    final f = frame.value.toDouble();
-    final mote = Paint()..isAntiAlias = false;
-    for (var i = 0; i < 14; i++) {
-      final speed = 0.18 + (i % 4) * 0.10;
-      final span = size.width + 24;
-      final x = ((i * 47 + f * speed) % span) - 12;
-      final y = (i * 41 % size.height) + math.sin(f / 36 + i) * 3;
-      mote.color = color.withValues(alpha: 0.10 + (i % 3) * 0.04);
-      canvas.drawRect(
-        Rect.fromLTWH(x, y, i.isEven ? 2 : 1, i.isEven ? 2 : 3),
-        mote,
-      );
-    }
-    final framePaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..isAntiAlias = false
-      ..color = color.withValues(alpha: 0.22);
-    canvas.drawRect(
-      Rect.fromLTWH(1, 1, size.width - 2, size.height - 2),
-      framePaint,
-    );
-    final accent = Paint()
-      ..isAntiAlias = false
-      ..color = color.withValues(alpha: 0.30);
-    for (final corner in [
-      const Offset(1, 1),
-      Offset(size.width - 9, 1),
-      Offset(1, size.height - 5),
-      Offset(size.width - 9, size.height - 5),
-    ]) {
-      canvas.drawRect(Rect.fromLTWH(corner.dx, corner.dy, 8, 4), accent);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _AtmospherePainter oldDelegate) =>
-      oldDelegate.theme != theme;
 }

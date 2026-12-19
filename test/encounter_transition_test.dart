@@ -1,6 +1,30 @@
+import 'dart:math' as math;
+import 'dart:ui' show Color;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gpmon/game/encounter_transition.dart';
 import 'package:gpmon/game/options.dart';
+
+/// Mesma métrica de `tools/build_map_palettes.py` (HSV 60–180°, S>0.12, V>0.10).
+bool _isGreen(Color c) {
+  final maxc = math.max(c.r, math.max(c.g, c.b));
+  final minc = math.min(c.r, math.min(c.g, c.b));
+  final delta = maxc - minc;
+  final s = maxc == 0 ? 0.0 : delta / maxc;
+  final v = maxc;
+  if (delta == 0) return false;
+  double h;
+  if (maxc == c.r) {
+    h = ((c.g - c.b) / delta) % 6;
+  } else if (maxc == c.g) {
+    h = (c.b - c.r) / delta + 2;
+  } else {
+    h = (c.r - c.g) / delta + 4;
+  }
+  h /= 6;
+  if (h < 0) h += 1;
+  return h >= 60 / 360 && h <= 180 / 360 && s > 0.12 && v > 0.10;
+}
 
 void main() {
   test('contexto selvagem segue o bioma do mapa', () {
@@ -141,6 +165,15 @@ void main() {
       final reduced = wild.flashColor(t, reduced: true);
       expect(full.a, 1);
       expect(reduced.a, closeTo(reducedFlashCap, 1e-9));
+    }
+  });
+  test('nenhuma transição de encontro pisca verde', () {
+    for (final kind in EncounterKind.values) {
+      final t = EncounterTransition.of(kind);
+      for (var i = 0; i < t.flash.length; i++) {
+        expect(_isGreen(t.flash[i]), isFalse,
+            reason: '$kind fase $i não pode ser verde');
+      }
     }
   });
 }

@@ -3810,97 +3810,38 @@ for i, (main, light) in enumerate(BADGE_COLORS):
 
 
 # --------------------------------------------------------------- CENARIOS
-BATTLE_THEMES = {
-    'grass': {
-        'top': '#fdfae8', 'bot': '#e9f0c8', 'ground': '#e4edc4',
-        'hills': ['#d3e4a4', '#c9dd98', '#d3e4a4'],
-        'rim': '#3a5a28', 'plat': '#a8d080', 'plat2': '#c8e8a0',
-        'speck': ['#5a8a3a', '#8ec66e'],
-    },
-    'water': {
-        'top': '#eaf9ff', 'bot': '#b8e0f8', 'ground': '#a8d8f0',
-        'hills': ['#90c8e8', '#78b8e0', '#90c8e8'],
-        'rim': '#1c4fb0', 'plat': '#60b8e8', 'plat2': '#a8e0f8',
-        'speck': ['#2c78b8', '#60c0f0'],
-    },
-    'cave': {
-        'top': '#2a2028', 'bot': '#4a3a30', 'ground': '#3a3028',
-        'hills': ['#4a3a32', '#3a2e28', '#4a3a32'],
-        'rim': '#1a1410', 'plat': '#6a5a48', 'plat2': '#8a7a60',
-        'speck': ['#5a4a3a', '#7a6a50'],
-    },
-    'gym': {
-        'top': '#e8e0f0', 'bot': '#c8c0d8', 'ground': '#b8b0c8',
-        'hills': ['#a8a0b8', '#9890a8', '#a8a0b8'],
-        'rim': '#302840', 'plat': '#807898', 'plat2': '#a8a0b8',
-        'speck': ['#605870', '#8878a0'],
-    },
-}
+# Batalha clássica do Red: fundo liso claro (creme quente) e plataforma
+# neutra. O Red não varia o cenário por tipo de terreno; os nomes antigos por
+# tema deixam de ser gerados.
+CLASSIC_BG = '#fff8e8'
+CLASSIC_PLAT_RIM = '#4a4038'
+CLASSIC_PLAT = '#e8dcc4'
+CLASSIC_PLAT2 = '#f4ead6'
 
 
-def battle_bg(theme='grass', height=144):
-    p = BATTLE_THEMES.get(theme, BATTLE_THEMES['grass'])
-    arena = height - 46
-    f = arena / 98.0
+def battle_bg(height=144):
     im = canvas(160, height)
-    b = Brush(im)
-    top = rgba(p['top'])
-    bot = rgba(p['bot'])
-    horizon = max(1, round(60 * f))
-    for y in range(horizon):
-        t = y / max(1, horizon - 1)
-        c = tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)) + (255,)
-        b.d.line([(0, y), (159, y)], fill=c)
-    b.rect(0, horizon, 159, height - 1, p['ground'])
-
-    # colinas acompanham o horizonte, sem emenda entre céu e chão
-    hill_top = horizon - round(8 * f)
-    hill_bot = horizon + round(34 * f)
-    b.ell(-20, hill_top, 60, hill_bot, p['hills'][0])
-    b.ell(50, hill_top - round(2 * f), 130, hill_bot, p['hills'][1])
-    b.ell(110, hill_top + round(2 * f), 190, hill_bot, p['hills'][2])
-
-    # As plataformas sao desenhadas pela UI, ancoradas nos pes do sprite
-    # (ver battle_platform), para nunca ficarem presas ao fundo esticado.
-
-    def sy(y):
-        return round(y * f)
-
-    for (x, y) in [(12, 76), (30, 70), (58, 80), (130, 78), (150, 84), (84, 86)]:
-        b.px(x, sy(y), p['speck'][0])
-        b.px(x + 1, sy(y), p['speck'][1])
-    if theme == 'water':
-        for y in (64, 72, 80, 88):
-            b.line(6, sy(y), 40, sy(y), p['plat'])
-            b.line(112, sy(y + 4), 150, sy(y + 4), p['plat'])
-    elif theme == 'cave':
-        for x, y in [(22, 66), (46, 82), (118, 70), (140, 90)]:
-            b.line(x, sy(y), x + 3, sy(y + 4), p['rim'])
-            b.line(x + 3, sy(y + 4), x + 6, sy(y + 3), p['rim'])
-    elif theme == 'gym':
-        for x in range(4, 156, 16):
-            b.line(x, sy(62), x, sy(96), p['hills'][1])
+    Brush(im).rect(0, 0, 159, height - 1, CLASSIC_BG)
     return im
 
 
-def battle_platform(theme='grass'):
-    """Plataforma isolada (56x12) desenhada sob os pés do sprite."""
-    p = BATTLE_THEMES.get(theme, BATTLE_THEMES['grass'])
+def battle_platform():
+    """Plataforma isolada (56x12), tom neutro sob os pés do sprite."""
     im = canvas(56, 12)
     b = Brush(im)
-    b.ell(1, 1, 54, 10, p['rim'])
-    b.ell(2, 2, 53, 9, p['plat'])
-    b.ell(8, 3, 47, 7, p['plat2'])
-    b.ell(18, 4, 37, 6, p['plat'])
+    b.ell(1, 1, 54, 10, CLASSIC_PLAT_RIM)
+    b.ell(2, 2, 53, 9, CLASSIC_PLAT)
+    b.ell(8, 3, 47, 7, CLASSIC_PLAT2)
+    b.ell(18, 4, 37, 6, CLASSIC_PLAT)
     return im
 
 
 VS_THEMES = {
     # fundo de cada tipo de treinador (cores, faixa diagonal e emblema)
     'rival': {
-        'top': '#0c1820', 'bot': '#1d4430', 'band': '#1f5a38',
-        'line': '#2f7a4a', 'stage': '#123020', 'accent': '#f4f0e0',
-        'glow': '#3a9a4a',
+        'top': '#120c18', 'bot': '#302040', 'band': '#463058',
+        'line': '#6a4e88', 'stage': '#1c1428', 'accent': '#f4f0e0',
+        'glow': '#8a62b8',
     },
     'leader': {
         'top': '#1a0e0a', 'bot': '#6a2a1a', 'band': '#8a3a1e',
@@ -3949,7 +3890,7 @@ def vs_background(theme='default'):
         b.line(0, y, 40, y - 14, p['line'])
     # emblema/aura atrás do retrato (centro à direita; o retrato cobre o miolo)
     cx, cy = 112, 64
-    b.ell(cx - 58, cy - 58, cx + 58, cy + 58, OUTLINE)
+    b.ell(cx - 58, cy - 58, cx + 58, cy + 58, '#1e1b18')
     b.ell(cx - 57, cy - 57, cx + 57, cy + 57, p['glow'])
     b.ell(cx - 50, cy - 50, cx + 50, cy + 50, p['band'])
     b.ell(cx - 42, cy - 42, cx + 42, cy + 42, p['glow'])
@@ -3958,7 +3899,7 @@ def vs_background(theme='default'):
                    (0, -42), (0, 42), (-44, 0), (44, 0)]:
         b.line(cx, cy, cx + dx, cy + dy, p['accent'])
     # palco na base
-    b.rect(0, 112, 159, 143, OUTLINE)
+    b.rect(0, 112, 159, 143, '#1e1b18')
     b.rect(0, 113, 159, 142, p['stage'])
     b.line(0, 119, 159, 119, p['accent'])
     b.line(0, 120, 159, 120, p['line'])
@@ -4169,13 +4110,9 @@ def write_store_assets(icon, logo):
     im.save(os.path.join(store, 'feature_1024x500.png'))
 
 
-for theme in ('grass', 'water', 'cave', 'gym'):
-    battle_bg(theme, height=144).save(
-        os.path.join(OUT, f'battle_bg_{theme}.png'))
-    battle_bg(theme, height=224).save(
-        os.path.join(OUT, f'battle_bg_{theme}_tall.png'))
-    battle_platform(theme).save(
-        os.path.join(OUT, f'battle_platform_{theme}.png'))
+battle_bg(height=144).save(os.path.join(OUT, 'battle_bg_classic.png'))
+battle_bg(height=224).save(os.path.join(OUT, 'battle_bg_classic_tall.png'))
+battle_platform().save(os.path.join(OUT, 'battle_platform_classic.png'))
 for theme in ('rival', 'leader', 'elite', 'champion', 'default'):
     vs_background(theme).save(os.path.join(OUT, f'vs_bg_{theme}.png'))
 title_bg().save(os.path.join(OUT, 'title_bg.png'))
