@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "generatedBy": "tools/import_assets.py",
+    "source": "pret/pokered:gfx/sprites",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "framesPerSprite": 8,
+    "count": 67
+  },
+  "sprites": [
+    {
+      "id": "agatha",
+      "source": "gfx/sprites/agatha.png",
+      "frames": 8
+    },
+    {
+      "id": "balding_guy",
+      "source": "gfx/sprites/balding_guy.png",
+      "frames": 8
+    },
+    {
+      "id": "beauty",
+      "source": "gfx/sprites/beauty.png",
+      "frames": 8
+    },
+    {
+      "id": "bike_shop_clerk",
+      "source": "gfx/sprites/bike_shop_clerk.png",
+      "frames": 8
+    },
+    {
+      "id": "biker",
+      "source": "gfx/sprites/biker.png",
+      "frames": 8
+    },
+    {
+      "id": "bird",
+      "source": "gfx/sprites/bird.png",
+      "frames": 8
+    },
+    {
+      "id": "blue",
+      "source": "gfx/sprites/blue.png",
+      "frames": 8
+    },
+    {
+      "id": "boulder",
+      "source": "gfx/sprites/boulder.png",
+      "frames": 8
+    },
+    {
+      "id": "brunette_girl",
+      "source": "gfx/sprites/brunette_girl.png",
+      "frames": 8
+    },
+    {
+      "id": "bruno",
+      "source": "gfx/sprites/bruno.png",
+      "frames": 8
+    },
+    {
+      "id": "captain",
+      "source": "gfx/sprites/captain.png",
+      "frames": 8
+    },
+    {
+      "id": "channeler",
+      "source": "gfx/sprites/channeler.png",
+      "frames": 8
+    },
+    {
+      "id": "clerk",
+      "source": "gfx/sprites/clerk.png",
+      "frames": 8
+    },
+    {
+      "id": "clipboard",
+      "source": "gfx/sprites/clipboard.png",
+      "frames": 8
+    },
+    {
+      "id": "cook",
+      "source": "gfx/sprites/cook.png",
+      "frames": 8
+    },
+    {
+      "id": "cooltrainer_f",
+      "source": "gfx/sprites/cooltrainer_f.png",
+      "frames": 8
+    },
+    {
+      "id": "cooltrainer_m",
+      "source": "gfx/sprites/cooltrainer_m.png",
+      "frames": 8
+    },
+    {
+      "id": "daisy",
+      "source": "gfx/sprites/daisy.png",
+      "frames": 8
+    },
+    {
+      "id": "fairy",
+      "source": "gfx/sprites/fairy.png",
+      "frames": 8
+    },
+    {
+      "id": "fisher",
+      "source": "gfx/sprites/fisher.png",
+      "frames": 8
+    },
+    {
+      "id": "fishing_guru",
+      "source": "gfx/sprites/fishing_guru.png",
+      "frames": 8
+    },
+    {
+      "id": "fossil",
+      "source": "gfx/sprites/fossil.png",
+      "frames": 8
+    },
+    {
+      "id": "gambler",
+      "source": "gfx/sprites/gambler.png",
+      "frames": 8
+    },
+    {
+      "id": "gambler_asleep",
+      "source": "gfx/sprites/gambler_asleep.png",
+      "frames": 8
+    },
+    {
+      "id": "gameboy_kid",
+      "source": "gfx/sprites/gameboy_kid.png",
+      "frames": 8
+    },
+    {
+      "id": "gentleman",
+      "source": "gfx/sprites/gentleman.png",
+      "frames": 8
+    },
+    {
+      "id": "giovanni",
+      "source": "gfx/sprites/giovanni.png",
+      "frames": 8
+    },
+    {
+      "id": "girl",
+      "source": "gfx/sprites/girl.png",
+      "frames": 8
+    },
+    {
+      "id": "gramps",
+      "source": "gfx/sprites/gramps.png",
+      "frames": 8
+    },
+    {
+      "id": "granny",
+      "source": "gfx/sprites/granny.png",
+      "frames": 8
+    },
+    {
+      "id": "guard",
+      "source": "gfx/sprites/guard.png",
+      "frames": 8
+    },
+    {
+      "id": "gym_guide",
+      "source": "gfx/sprites/gym_guide.png",
+      "frames": 8
+    },
+    {
+      "id": "hiker",
+      "source": "gfx/sprites/hiker.png",
+      "frames": 8
+    },
+    {
+      "id": "koga",
+      "source": "gfx/sprites/koga.png",
+      "frames": 8
+    },
+    {
+      "id": "lance",
+      "source": "gfx/sprites/lance.png",
+      "frames": 8
+    },
+    {
+      "id": "link_receptionist",
+      "source": "gfx/sprites/link_receptionist.png",
+      "frames": 8
+    },
+    {
+      "id": "little_boy",
+      "source": "gfx/sprites/little_boy.png",
+      "frames": 8
+    },
+    {
+      "id": "little_girl",
+      "source": "gfx/sprites/little_girl.png",
+      "frames": 8
+    },
+    {
+      "id": "lorelei",
+      "source": "gfx/sprites/lorelei.png",
+      "frames": 8
+    },
+    {
+      "id": "middle_aged_man",
+      "source": "gfx/sprites/middle_aged_man.png",
+      "frames": 8
+    },
+    {
+      "id": "middle_aged_woman",
+      "source": "gfx/sprites/middle_aged_woman.png",
+      "frames": 8
+    },
+    {
+      "id": "mom",
+      "source": "gfx/sprites/mom.png",
+      "frames": 8
+    },
+    {
+      "id": "monster",
+      "source": "gfx/sprites/monster.png",
+      "frames": 8
+    },
+    {
+      "id": "mr_fuji",
+      "source": "gfx/sprites/mr_fuji.png",
+      "frames": 8
+    },
+    {
+      "id": "nurse",
+      "source": "gfx/sprites/nurse.png",
+      "frames": 8
+    },
+    {
+      "id": "oak",
+      "source": "gfx/sprites/oak.png",
+      "frames": 8
+    },
+    {
+      "id": "old_amber",
+      "source": "gfx/sprites/old_amber.png",
+      "frames": 8
+    },
+    {
+      "id": "paper",
+      "source": "gfx/sprites/paper.png",
+      "frames": 8
+    },
+    {
+      "id": "poke_ball",
+      "source": "gfx/sprites/poke_ball.png",
+      "frames": 8
+    },
+    {
+      "id": "pokedex",
+      "source": "gfx/sprites/pokedex.png",
+      "frames": 8
+    },
+    {
+      "id": "red",
+      "source": "gfx/sprites/red.png",
+      "frames": 8
+    },
+    {
+      "id": "red_bike",
+      "source": "gfx/sprites/red_bike.png",
+      "frames": 8
+    },
+    {
+      "id": "rocker",
+      "source": "gfx/sprites/rocker.png",
+      "frames": 8
+    },
+    {
+      "id": "rocket",
+      "source": "gfx/sprites/rocket.png",
+      "frames": 8
+    },
+    {
+      "id": "safari_zone_worker",
+      "source": "gfx/sprites/safari_zone_worker.png",
+      "frames": 8
+    },
+    {
+      "id": "sailor",
+      "source": "gfx/sprites/sailor.png",
+      "frames": 8
+    },
+    {
+      "id": "scientist",
+      "source": "gfx/sprites/scientist.png",
+      "frames": 8
+    },
+    {
+      "id": "seel",
+      "source": "gfx/sprites/seel.png",
+      "frames": 8
+    },
+    {
+      "id": "silph_president",
+      "source": "gfx/sprites/silph_president.png",
+      "frames": 8
+    },
+    {
+      "id": "silph_worker_f",
+      "source": "gfx/sprites/silph_worker_f.png",
+      "frames": 8
+    },
+    {
+      "id": "silph_worker_m",
+      "source": "gfx/sprites/silph_worker_m.png",
+      "frames": 8
+    },
+    {
+      "id": "snorlax",
+      "source": "gfx/sprites/snorlax.png",
+      "frames": 8
+    },
+    {
+      "id": "super_nerd",
+      "source": "gfx/sprites/super_nerd.png",
+      "frames": 8
+    },
+    {
+      "id": "swimmer",
+      "source": "gfx/sprites/swimmer.png",
+      "frames": 8
+    },
+    {
+      "id": "waiter",
+      "source": "gfx/sprites/waiter.png",
+      "frames": 8
+    },
+    {
+      "id": "warden",
+      "source": "gfx/sprites/warden.png",
+      "frames": 8
+    },
+    {
+      "id": "youngster",
+      "source": "gfx/sprites/youngster.png",
+      "frames": 8
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "wardens_house",
+ "name": "Wardens House",
+ "width": 10,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "WARDENS_HOUSE"
+  },
+  {
+   "name": "displayName",
+   "value": "Wardens House"
+  },
+  {
+   "name": "tileset",
+   "value": "LAB"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_cities2"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    693,
+    693,
+    693,
+    693,
+    693,
+    693,
+    693,
+    693,
+    693,
+    693,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    695,
+    696,
+    694,
+    694,
+    699,
+    700,
+    694,
+    703,
+    703,
+    703,
+    697,
+    698,
+    694,
+    694,
+    701,
+    702,
+    694,
+    703,
+    694,
+    703,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    704,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    704,
+    705,
+    694,
+    694,
+    694,
+    706,
+    706,
+    694,
+    694,
+    694,
+    705
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_wardens_house_4_7",
+     "type": "warp",
+     "x": 4,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "fuchsia_city"
+      },
+      {
+       "name": "toX",
+       "value": 27
+      },
+      {
+       "name": "toY",
+       "value": 27
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_wardens_house_5_7",
+     "type": "warp",
+     "x": 5,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "fuchsia_city"
+      },
+      {
+       "name": "toX",
+       "value": 27
+      },
+      {
+       "name": "toY",
+       "value": 27
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "sign_wardens_house_4_3",
+     "type": "sign",
+     "x": 4,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Fotos de Pokémon\ne fósseis."
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_WARDENSHOUSE_DISPLAY_LEFT"
+      }
+     ]
+    },
+    {
+     "name": "sign_wardens_house_5_3",
+     "type": "sign",
+     "x": 5,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Fotos de Pokémon\ne fósseis."
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_WARDENSHOUSE_DISPLAY_RIGHT"
+      }
+     ]
+    },
+    {
+     "name": "npc_wardens_house_2_3",
+     "type": "npc",
+     "x": 2,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "wardens_house_text_wardenshouse_warden"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_WARDEN"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_WARDENSHOUSE_WARDEN"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "DIRETOR: Hif fuff\nhefifoo!",
+        "He pefi ha feefafu\nfaf ha hafahi ho.\nHeff hee fwee!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "item_wardens_house_8_3",
+     "type": "item",
+     "x": 8,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "itemId",
+       "value": "rare_candy"
+      },
+      {
+       "name": "count",
+       "value": 1
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_WARDENSHOUSE_RARE_CANDY"
+      },
+      {
+       "name": "flag",
+       "value": "floor_item:wardens_house:8:3"
+      }
+     ]
+    },
+    {
+     "name": "npc_wardens_house_8_4",
+     "type": "npc",
+     "x": 8,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "wardens_house_text_wardenshouse_boulder"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "BOULDER_MOVEMENT_BYTE_2"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BOULDER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_WARDENSHOUSE_BOULDER"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Precisa de uma\nSUPERFORÇA para\nmover isso!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

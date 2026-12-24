@@ -1,0 +1,22 @@
+{
+ "id": "gen1_pokemontower6fmarowakdepartedtext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "O FANTASMA era a\nalma inquieta da\nmãe dos CUBONEs!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "marowak"
+  },
+  {
+   "cmd": "text",
+   "text": [
+    "A alma da mãe\nfoi acalmada.",
+    "E partiu para o\nalém-vida!"
+   ]
+  }
+ ]
+}

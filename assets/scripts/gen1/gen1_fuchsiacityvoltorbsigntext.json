@@ -1,0 +1,16 @@
+{
+ "id": "gen1_fuchsiacityvoltorbsigntext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "Nome: VOLTORB",
+    "É igualzinho a\numa Poké Bola."
+   ]
+  },
+  {
+   "cmd": "dex",
+   "species": "voltorb"
+  }
+ ]
+}

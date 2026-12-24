@@ -1,0 +1,35 @@
+.dart_tool/
+build/
+.flutter-plugins*
+.packages
+*.iml
+.idea/
+
+# Python caches (tools/)
+__pycache__/
+*.pyc
+
+# Test/coverage artifacts (não versionar)
+coverage/
+test/failures/
+*.lcov
+
+# Segredos de assinatura Android
+*.jks
+*.keystore
+key.properties
+local.properties
+android/local.properties
+
+# Fontes de assets grandes fora do APK (pipeline)
+assets_src/
+
+# Saídas de build locais
+*.apk
+*.aab
+build/symbols/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/

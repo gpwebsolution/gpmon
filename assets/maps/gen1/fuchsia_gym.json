@@ -1,0 +1,1431 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "fuchsia_gym",
+ "name": "Fuchsia Gym",
+ "width": 10,
+ "height": 18,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "FUCHSIA_GYM"
+  },
+  {
+   "name": "displayName",
+   "value": "Fuchsia Gym"
+  },
+  {
+   "name": "tileset",
+   "value": "GYM"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_gym"
+  },
+  {
+   "name": "battleBg",
+   "value": "gym"
+  },
+  {
+   "name": "connections",
+   "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     3,
+     15,
+     "GymStatues",
+     "up"
+    ],
+    [
+     6,
+     15,
+     "GymStatues",
+     "up"
+    ]
+   ]
+  },
+  {
+   "name": "gym",
+   "value": {
+    "city": "FUCHSIA CITY",
+    "leader": "KOGA",
+    "badge": 4
+   }
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    707,
+    707,
+    219,
+    219,
+    219,
+    707,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    707,
+    707,
+    219,
+    707,
+    219,
+    219,
+    707,
+    707,
+    219,
+    219,
+    707,
+    219,
+    219,
+    707,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    707,
+    219,
+    219,
+    707,
+    219,
+    219,
+    707,
+    219,
+    707,
+    707,
+    219,
+    219,
+    707,
+    219,
+    219,
+    219,
+    707,
+    219,
+    219,
+    219,
+    219,
+    219,
+    707,
+    219,
+    219,
+    219,
+    219,
+    219,
+    707,
+    707,
+    707,
+    707,
+    707,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    707,
+    219,
+    219,
+    219,
+    219,
+    219,
+    707,
+    219,
+    219,
+    219,
+    219,
+    707,
+    219,
+    219,
+    707,
+    707,
+    707,
+    219,
+    219,
+    219,
+    219,
+    707,
+    219,
+    219,
+    219,
+    219,
+    707,
+    707,
+    707,
+    707,
+    707,
+    707,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    286,
+    219,
+    219,
+    286,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    287,
+    219,
+    219,
+    287,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    226,
+    226,
+    219,
+    219,
+    219,
+    219
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_fuchsia_gym_4_17",
+     "type": "warp",
+     "x": 4,
+     "y": 17,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "fuchsia_city"
+      },
+      {
+       "name": "toX",
+       "value": 5
+      },
+      {
+       "name": "toY",
+       "value": 27
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_fuchsia_gym_5_17",
+     "type": "warp",
+     "x": 5,
+     "y": 17,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "fuchsia_city"
+      },
+      {
+       "name": "toX",
+       "value": 5
+      },
+      {
+       "name": "toY",
+       "value": 27
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "trainer_fuchsia_gym_4_10",
+     "type": "npc",
+     "x": 4,
+     "y": 10,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_gym_text_fuchsiagym_koga"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_KOGA"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAGYM_KOGA"
+      },
+      {
+       "name": "trainer",
+       "value": "trainer_fuchsia_gym_4_10"
+      },
+      {
+       "name": "trainerClass",
+       "value": "koga"
+      },
+      {
+       "name": "trainerParty",
+       "value": 1
+      },
+      {
+       "name": "sight",
+       "value": 0
+      },
+      {
+       "name": "event",
+       "value": null
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fuchsia_gym_8_13",
+     "type": "npc",
+     "x": 8,
+     "y": 13,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_gym_text_fuchsiagym_rocker1"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_ROCKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAGYM_ROCKER1"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fuchsia_gym_trainer_0"
+      },
+      {
+       "name": "trainerClass",
+       "value": "juggler"
+      },
+      {
+       "name": "trainerParty",
+       "value": 7
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_0"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fuchsia_gym_7_8",
+     "type": "npc",
+     "x": 7,
+     "y": 8,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_gym_text_fuchsiagym_rocker2"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_ROCKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAGYM_ROCKER2"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fuchsia_gym_trainer_1"
+      },
+      {
+       "name": "trainerClass",
+       "value": "juggler"
+      },
+      {
+       "name": "trainerParty",
+       "value": 3
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_1"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fuchsia_gym_1_12",
+     "type": "npc",
+     "x": 1,
+     "y": 12,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_gym_text_fuchsiagym_rocker3"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_ROCKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAGYM_ROCKER3"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fuchsia_gym_trainer_2"
+      },
+      {
+       "name": "trainerClass",
+       "value": "juggler"
+      },
+      {
+       "name": "trainerParty",
+       "value": 8
+      },
+      {
+       "name": "sight",
+       "value": 4
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_2"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fuchsia_gym_3_5",
+     "type": "npc",
+     "x": 3,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_gym_text_fuchsiagym_rocker4"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "up"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "UP"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_ROCKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAGYM_ROCKER4"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fuchsia_gym_trainer_3"
+      },
+      {
+       "name": "trainerClass",
+       "value": "tamer"
+      },
+      {
+       "name": "trainerParty",
+       "value": 1
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_3"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fuchsia_gym_8_2",
+     "type": "npc",
+     "x": 8,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_gym_text_fuchsiagym_rocker5"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_ROCKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAGYM_ROCKER5"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fuchsia_gym_trainer_4"
+      },
+      {
+       "name": "trainerClass",
+       "value": "tamer"
+      },
+      {
+       "name": "trainerParty",
+       "value": 2
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_4"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_fuchsia_gym_2_7",
+     "type": "npc",
+     "x": 2,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_gym_text_fuchsiagym_rocker6"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_ROCKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAGYM_ROCKER6"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_fuchsia_gym_trainer_5"
+      },
+      {
+       "name": "trainerClass",
+       "value": "juggler"
+      },
+      {
+       "name": "trainerParty",
+       "value": 4
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_5"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "npc_fuchsia_gym_7_15",
+     "type": "npc",
+     "x": 7,
+     "y": 15,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_gym_text_fuchsiagym_gym_guide"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GYM_GUIDE"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAGYM_GYM_GUIDE"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "E aí! Campeão em\nformação!",
+        "O GINÁSIO DE FÚC-\nSIA está repleto\nde paredes invisí-\nveis no caminho.",
+        "KOGA parece estar\nperto, mas o cami-\nestá bloqueado!",
+        "Você precisa en-\ncontrar falhas na\nparede para poder\nchegar até ele!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

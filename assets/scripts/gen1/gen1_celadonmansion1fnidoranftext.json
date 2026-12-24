@@ -1,0 +1,15 @@
+{
+ "id": "gen1_celadonmansion1fnidoranftext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "NIDORAN: Rya\nryaoo!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "nidoranf"
+  }
+ ]
+}

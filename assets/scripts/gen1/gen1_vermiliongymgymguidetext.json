@@ -1,0 +1,30 @@
+{
+ "id": "gen1_vermiliongymgymguidetext",
+ "commands": [
+  {
+   "cmd": "ifBadgeBit",
+   "bit": 2,
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ufa! Essa batalha\nfoi eletrizante!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "E aí! Aprendiz\nde Campeão!",
+      "TEN. SURGE tem um\napelido. O chamam\nde o Relâmpago\nAmericano!",
+      "Sua especialidade\nsão os Pokémon\nde tipo Elétrico!",
+      "Pokémon voadores e\naquáticos estão\nem risco! E muito\ncuidado com \na paralisia",
+      "TEN. SURGE é muito\ncauteloso!",
+      "Terá que decifrar\nseu código para\nchegar até ele!"
+     ]
+    }
+   ]
+  }
+ ]
+}

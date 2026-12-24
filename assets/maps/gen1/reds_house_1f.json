@@ -1,0 +1,522 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "reds_house_1f",
+ "name": "Reds House 1F",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "REDS_HOUSE_1F"
+  },
+  {
+   "name": "displayName",
+   "value": "Reds House 1F"
+  },
+  {
+   "name": "tileset",
+   "value": "REDS_HOUSE_1"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_pallettown"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    174,
+    174,
+    176,
+    177,
+    176,
+    177,
+    176,
+    177,
+    175,
+    175,
+    178,
+    179,
+    178,
+    178,
+    178,
+    180,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    181,
+    182,
+    184,
+    181,
+    178,
+    178,
+    178,
+    178,
+    181,
+    183,
+    185,
+    181,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    186,
+    186,
+    178,
+    178,
+    178,
+    178
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_reds_house_1f_2_7",
+     "type": "warp",
+     "x": 2,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "pallet_town"
+      },
+      {
+       "name": "toX",
+       "value": 5
+      },
+      {
+       "name": "toY",
+       "value": 5
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_reds_house_1f_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "pallet_town"
+      },
+      {
+       "name": "toX",
+       "value": 5
+      },
+      {
+       "name": "toY",
+       "value": 5
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_reds_house_1f_7_1",
+     "type": "warp",
+     "x": 7,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "reds_house_2f"
+      },
+      {
+       "name": "toX",
+       "value": 7
+      },
+      {
+       "name": "toY",
+       "value": 1
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "sign_reds_house_1f_3_1",
+     "type": "sign",
+     "x": 3,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Está passando um\nfilme na tv...\nQuatro meninos\nandando nos\ntrilhos de trêm.\nMelhor eu\nir agora."
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_REDSHOUSE1F_TV"
+      }
+     ]
+    },
+    {
+     "name": "npc_reds_house_1f_5_4",
+     "type": "npc",
+     "x": 5,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "reds_house_1f_text_redshouse1f_mom"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_MOM"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_REDSHOUSE1F_MOM"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "MÃE: Certo. Todos\nos meninos deixam\no lar um dia.\nEu vi isso na TV.",
+        "O vizinho do lado,\nPROF. CARVALHO,\nestá procurando\npor você."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

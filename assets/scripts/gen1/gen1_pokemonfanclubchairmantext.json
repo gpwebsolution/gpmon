@@ -1,0 +1,44 @@
+{
+ "id": "gen1_pokemonfanclubchairmantext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_bike_voucher",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "O VALE-BICICLETA\npode ser trocado\nna LOJA DE\nBICICLETAS de\nCERULEAN!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olá! Eu sou o\npresidente do\nFã Clube Pokémon!",
+      "Já capturei mais\nde 100 Pokémon!",
+      "Fico bem animado\nquando o assunto\né Pokémon!",
+      "Então... Você veio\nnos visitar e ouvir\num pouco sobre\nmeus Pokémon?"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "bike_voucher",
+     "count": 1
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_bike_voucher"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Que tal um\nVALE-BICICLETA?\nExperimente na\nLOJA DE BICICLETAS!",
+      "<PLAYER> recebeu o\nVALE-BICICLETA!"
+     ]
+    }
+   ]
+  }
+ ]
+}

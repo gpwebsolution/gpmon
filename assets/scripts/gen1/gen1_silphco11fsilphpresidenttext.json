@@ -1,0 +1,47 @@
+{
+ "id": "gen1_silphco11fsilphpresidenttext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_master_ball",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "PRESIDENTE:\nVocê não pode\ncomprar isso em\nlugar nenhum!",
+      "É nosso protótipo\nsecreto da Poké\nBOLA MESTRA!",
+      "Ela vai capturar\nqualquer Pokémon\nsem nunca falhar!",
+      "Mas deve manter\nisso em segredo,\nentretanto."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "PRESIDENTE: Muito\nobrigado por\nsalvar a SILFO!",
+      "Eu nunca irei me\nesquecer que você\nnos salvou quando\ncorríamos perigo!",
+      "Tenho que lhe\nagradecer de\nalguma forma!",
+      "Como eu sou rico,\nposso te dar\nqualquer coisa!",
+      "Aqui, talvez isso\nseja suficiente!"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "master_ball",
+     "count": 1
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> ganhou\numa Bola Mestra!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_master_ball"
+    }
+   ]
+  }
+ ]
+}

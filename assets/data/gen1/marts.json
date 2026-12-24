@@ -1,0 +1,537 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "count": 16
+  },
+  "marts": [
+    {
+      "key": "VIRIDIAN_MART_CLERK",
+      "label": "ViridianMartClerkText",
+      "name": "Viridian Mart Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "POKE_BALL",
+          "id": 4
+        },
+        {
+          "key": "ANTIDOTE",
+          "id": 11
+        },
+        {
+          "key": "PARLYZ_HEAL",
+          "id": 15
+        },
+        {
+          "key": "BURN_HEAL",
+          "id": 12
+        }
+      ]
+    },
+    {
+      "key": "PEWTER_MART_CLERK",
+      "label": "PewterMartClerkText",
+      "name": "Pewter Mart Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "POKE_BALL",
+          "id": 4
+        },
+        {
+          "key": "POTION",
+          "id": 20
+        },
+        {
+          "key": "ESCAPE_ROPE",
+          "id": 29
+        },
+        {
+          "key": "ANTIDOTE",
+          "id": 11
+        },
+        {
+          "key": "BURN_HEAL",
+          "id": 12
+        },
+        {
+          "key": "AWAKENING",
+          "id": 14
+        },
+        {
+          "key": "PARLYZ_HEAL",
+          "id": 15
+        }
+      ]
+    },
+    {
+      "key": "CERULEAN_MART_CLERK",
+      "label": "CeruleanMartClerkText",
+      "name": "Cerulean Mart Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "POKE_BALL",
+          "id": 4
+        },
+        {
+          "key": "POTION",
+          "id": 20
+        },
+        {
+          "key": "REPEL",
+          "id": 30
+        },
+        {
+          "key": "ANTIDOTE",
+          "id": 11
+        },
+        {
+          "key": "BURN_HEAL",
+          "id": 12
+        },
+        {
+          "key": "AWAKENING",
+          "id": 14
+        },
+        {
+          "key": "PARLYZ_HEAL",
+          "id": 15
+        }
+      ]
+    },
+    {
+      "key": "UNUSED_BIKE_SHOP_CLERK",
+      "label": "UnusedBikeShopClerkText",
+      "name": "Unused Bike Shop Clerk",
+      "unreferenced": true,
+      "items": [
+        {
+          "key": "BICYCLE",
+          "id": 6
+        }
+      ]
+    },
+    {
+      "key": "VERMILION_MART_CLERK",
+      "label": "VermilionMartClerkText",
+      "name": "Vermilion Mart Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "POKE_BALL",
+          "id": 4
+        },
+        {
+          "key": "SUPER_POTION",
+          "id": 19
+        },
+        {
+          "key": "ICE_HEAL",
+          "id": 13
+        },
+        {
+          "key": "AWAKENING",
+          "id": 14
+        },
+        {
+          "key": "PARLYZ_HEAL",
+          "id": 15
+        },
+        {
+          "key": "REPEL",
+          "id": 30
+        }
+      ]
+    },
+    {
+      "key": "LAVENDER_MART_CLERK",
+      "label": "LavenderMartClerkText",
+      "name": "Lavender Mart Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "GREAT_BALL",
+          "id": 3
+        },
+        {
+          "key": "SUPER_POTION",
+          "id": 19
+        },
+        {
+          "key": "REVIVE",
+          "id": 53
+        },
+        {
+          "key": "ESCAPE_ROPE",
+          "id": 29
+        },
+        {
+          "key": "SUPER_REPEL",
+          "id": 56
+        },
+        {
+          "key": "ANTIDOTE",
+          "id": 11
+        },
+        {
+          "key": "BURN_HEAL",
+          "id": 12
+        },
+        {
+          "key": "ICE_HEAL",
+          "id": 13
+        },
+        {
+          "key": "PARLYZ_HEAL",
+          "id": 15
+        }
+      ]
+    },
+    {
+      "key": "CELADON_MART2_F_CLERK1",
+      "label": "CeladonMart2FClerk1Text",
+      "name": "Celadon Mart2 F Clerk1",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "GREAT_BALL",
+          "id": 3
+        },
+        {
+          "key": "SUPER_POTION",
+          "id": 19
+        },
+        {
+          "key": "REVIVE",
+          "id": 53
+        },
+        {
+          "key": "SUPER_REPEL",
+          "id": 56
+        },
+        {
+          "key": "ANTIDOTE",
+          "id": 11
+        },
+        {
+          "key": "BURN_HEAL",
+          "id": 12
+        },
+        {
+          "key": "ICE_HEAL",
+          "id": 13
+        },
+        {
+          "key": "AWAKENING",
+          "id": 14
+        },
+        {
+          "key": "PARLYZ_HEAL",
+          "id": 15
+        }
+      ]
+    },
+    {
+      "key": "CELADON_MART2_F_CLERK2",
+      "label": "CeladonMart2FClerk2Text",
+      "name": "Celadon Mart2 F Clerk2",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "TM_DOUBLE_TEAM",
+          "id": 232
+        },
+        {
+          "key": "TM_REFLECT",
+          "id": 233
+        },
+        {
+          "key": "TM_RAZOR_WIND",
+          "id": 202
+        },
+        {
+          "key": "TM_HORN_DRILL",
+          "id": 207
+        },
+        {
+          "key": "TM_EGG_BOMB",
+          "id": 237
+        },
+        {
+          "key": "TM_MEGA_PUNCH",
+          "id": 201
+        },
+        {
+          "key": "TM_MEGA_KICK",
+          "id": 205
+        },
+        {
+          "key": "TM_TAKE_DOWN",
+          "id": 209
+        },
+        {
+          "key": "TM_SUBMISSION",
+          "id": 217
+        }
+      ]
+    },
+    {
+      "key": "CELADON_MART4_F_CLERK",
+      "label": "CeladonMart4FClerkText",
+      "name": "Celadon Mart4 F Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "POKE_DOLL",
+          "id": 51
+        },
+        {
+          "key": "FIRE_STONE",
+          "id": 32
+        },
+        {
+          "key": "THUNDER_STONE",
+          "id": 33
+        },
+        {
+          "key": "WATER_STONE",
+          "id": 34
+        },
+        {
+          "key": "LEAF_STONE",
+          "id": 47
+        }
+      ]
+    },
+    {
+      "key": "CELADON_MART5_F_CLERK1",
+      "label": "CeladonMart5FClerk1Text",
+      "name": "Celadon Mart5 F Clerk1",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "X_ACCURACY",
+          "id": 46
+        },
+        {
+          "key": "GUARD_SPEC",
+          "id": 55
+        },
+        {
+          "key": "DIRE_HIT",
+          "id": 58
+        },
+        {
+          "key": "X_ATTACK",
+          "id": 65
+        },
+        {
+          "key": "X_DEFEND",
+          "id": 66
+        },
+        {
+          "key": "X_SPEED",
+          "id": 67
+        },
+        {
+          "key": "X_SPECIAL",
+          "id": 68
+        }
+      ]
+    },
+    {
+      "key": "CELADON_MART5_F_CLERK2",
+      "label": "CeladonMart5FClerk2Text",
+      "name": "Celadon Mart5 F Clerk2",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "HP_UP",
+          "id": 35
+        },
+        {
+          "key": "PROTEIN",
+          "id": 36
+        },
+        {
+          "key": "IRON",
+          "id": 37
+        },
+        {
+          "key": "CARBOS",
+          "id": 38
+        },
+        {
+          "key": "CALCIUM",
+          "id": 39
+        }
+      ]
+    },
+    {
+      "key": "FUCHSIA_MART_CLERK",
+      "label": "FuchsiaMartClerkText",
+      "name": "Fuchsia Mart Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "ULTRA_BALL",
+          "id": 2
+        },
+        {
+          "key": "GREAT_BALL",
+          "id": 3
+        },
+        {
+          "key": "SUPER_POTION",
+          "id": 19
+        },
+        {
+          "key": "REVIVE",
+          "id": 53
+        },
+        {
+          "key": "FULL_HEAL",
+          "id": 52
+        },
+        {
+          "key": "SUPER_REPEL",
+          "id": 56
+        }
+      ]
+    },
+    {
+      "key": "UNUSED_MART_CLERK",
+      "label": "UnusedMartClerkText",
+      "name": "Unused Mart Clerk",
+      "unreferenced": true,
+      "items": [
+        {
+          "key": "GREAT_BALL",
+          "id": 3
+        },
+        {
+          "key": "HYPER_POTION",
+          "id": 18
+        },
+        {
+          "key": "SUPER_POTION",
+          "id": 19
+        },
+        {
+          "key": "FULL_HEAL",
+          "id": 52
+        },
+        {
+          "key": "REVIVE",
+          "id": 53
+        }
+      ]
+    },
+    {
+      "key": "CINNABAR_MART_CLERK",
+      "label": "CinnabarMartClerkText",
+      "name": "Cinnabar Mart Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "ULTRA_BALL",
+          "id": 2
+        },
+        {
+          "key": "GREAT_BALL",
+          "id": 3
+        },
+        {
+          "key": "HYPER_POTION",
+          "id": 18
+        },
+        {
+          "key": "MAX_REPEL",
+          "id": 57
+        },
+        {
+          "key": "ESCAPE_ROPE",
+          "id": 29
+        },
+        {
+          "key": "FULL_HEAL",
+          "id": 52
+        },
+        {
+          "key": "REVIVE",
+          "id": 53
+        }
+      ]
+    },
+    {
+      "key": "SAFFRON_MART_CLERK",
+      "label": "SaffronMartClerkText",
+      "name": "Saffron Mart Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "GREAT_BALL",
+          "id": 3
+        },
+        {
+          "key": "HYPER_POTION",
+          "id": 18
+        },
+        {
+          "key": "MAX_REPEL",
+          "id": 57
+        },
+        {
+          "key": "ESCAPE_ROPE",
+          "id": 29
+        },
+        {
+          "key": "FULL_HEAL",
+          "id": 52
+        },
+        {
+          "key": "REVIVE",
+          "id": 53
+        }
+      ]
+    },
+    {
+      "key": "INDIGO_PLATEAU_LOBBY_CLERK",
+      "label": "IndigoPlateauLobbyClerkText",
+      "name": "Indigo Plateau Lobby Clerk",
+      "unreferenced": false,
+      "items": [
+        {
+          "key": "ULTRA_BALL",
+          "id": 2
+        },
+        {
+          "key": "GREAT_BALL",
+          "id": 3
+        },
+        {
+          "key": "FULL_RESTORE",
+          "id": 16
+        },
+        {
+          "key": "MAX_POTION",
+          "id": 17
+        },
+        {
+          "key": "FULL_HEAL",
+          "id": 52
+        },
+        {
+          "key": "REVIVE",
+          "id": 53
+        },
+        {
+          "key": "MAX_REPEL",
+          "id": 57
+        }
+      ]
+    }
+  ]
+}

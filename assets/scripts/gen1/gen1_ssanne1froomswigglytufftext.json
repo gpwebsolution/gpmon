@@ -1,0 +1,15 @@
+{
+ "id": "gen1_ssanne1froomswigglytufftext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "WIGGLYTUFF: Puup\npupuu!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "wigglytuff"
+  }
+ ]
+}

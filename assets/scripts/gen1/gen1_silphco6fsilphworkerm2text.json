@@ -1,0 +1,39 @@
+{
+ "id": "gen1_silphco6fsilphworkerm2text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_silph_co_giovanni",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ficamos noivos!\nHeheh!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_silph_co_11f_6_9",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Ficamos noivos!\nHeheh!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Oh querida, queri-\nda. Me ajude por\nfavor!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

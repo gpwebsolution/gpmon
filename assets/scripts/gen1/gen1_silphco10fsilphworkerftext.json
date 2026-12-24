@@ -1,0 +1,39 @@
+{
+ "id": "gen1_silphco10fsilphworkerftext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_silph_co_giovanni",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Por favor, não\nespalhe que eu\nestava chorando!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_silph_co_11f_6_9",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Por favor, não\nespalhe que eu\nestava chorando!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Buááááá!\nEstou assustada!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

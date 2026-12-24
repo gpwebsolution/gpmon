@@ -1,0 +1,840 @@
+{
+ "meta": {
+  "description": "Dívida de localização: literais de jogo ainda no código (migrar para strings_pt/en).",
+  "count": 208
+ },
+ "entries": [
+  {
+   "file": "lib/game/controller.dart",
+   "text": "showDialog sem páginas de texto; diálogo não foi aberto."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Interface reiniciada no mundo após $_uiErrorResetThreshold erros "
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "seguidos de UI."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Bem-vindo à\\nZONA DO SAFARI!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Por apenas ¥500, você\\npode capturar todos os\\nGPMON que quiser no\\nparque!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Quer participar da\\ncaçada?"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Serão ¥500, por favor!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Só usamos uma\\nPOKé BOLA especial\\naqui."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você recebeu 30\\nPOKé BOLAS\\nDE SAFARI!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Avisaremos pelo\\nalto-falante quando o\\ntempo ou as POKé\\nBOLAS acabarem!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Olá! É a primeira\\nvez que vem aqui?"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Quando o tempo ou as\\nPOKé BOLAS DE SAFARI\\nacabarem, o jogo\\ntermina para você!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Antes de ir, abra uma\\nCAIXA de GPMON vazia\\npara ter espaço!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Está indo embora\\nmais cedo?"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "PA: Ding-dong!\\n\\nO tempo acabou!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "PA: Seu JOGO DE\\nSAFARI acabou!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Para qual andar?"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "É uma máquina de\\nbebidas!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Aqui está o menu!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Estou com sede!\\nQuero algo para beber!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Estou com sede!\\nQuero algo para beber!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Dar uma bebida a ela?"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Ah, que delícia!\\nMuito obrigada!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você recebeu a\\n${Data.items[tm]?.name ?? tm.toUpperCase()}!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Uau, que sede!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Posso ficar com esta\\nbebida? Muito obrigado!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Glub, glub...\\nSe quiser ir para\\nSAFFRON CITY, pode\\npassar! Vou dividir\\ncom os outros guardas."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Estou de guarda aqui\\nhoje. Nossa, como\\nestou com sede!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Ah, espere aí!\\nEssa passagem está\\nbloqueada."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "A MO CLARÃO ilumina\\naté mesmo a mais\\nescura das cavernas."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Existem itens no chão\\nque não podem ser vistos."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "O LOCALIZADOR detecta\\num item perto de você."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Ele não é muito\\npreciso, então você\\nainda vai ter que\\nprocurar um pouco!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Com o PARTILHA EXP., os\\npontos de EXP. serão\\ndivididos entre todos\\nos POKéMON com você,\\nmesmo se não batalharem."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Entretanto, ele reduz\\na quantia de EXP. que\\ncada POKéMON receberá."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Se você não precisar\\ndisso, guarde-o no PC."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Oi! Lembra de mim?\\nSou AJUDANTE do\\nPROF. CARVALHO!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Se você capturar\\n${spec.require} espécies\\nde POKéMON, eu te\\ndou um $itemName!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Então! Você já\\ncapturou pelo menos\\n${spec.require} espécies\\nde POKéMON?"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Opa! Você só tem\\n$owned espécies de\\nPOKéMON!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Precisa de ${spec.require}\\nespécies para ganhar\\no $itemName."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Ótimo! Você tem\\n$owned espécies de\\nPOKéMON!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Parabéns!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Aqui está o seu\\n$itemName!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "<PLAYER> recebeu o\\n$itemName!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "A CICLOVIA é uma\\ndescida à beira-mar.\\nÉ um ótimo passeio."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Não são permitidos\\npedestres na\\nCICLOVIA!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "A CICLOVIA é toda\\nsubida daqui."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você precisa de uma\\nBICICLETA para a\\nCICLOVIA!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Ah! Essa é a\\nINSÍGNIA ROCHA!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Só treinadores\\nrealmente hábeis\\npodem passar."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você ainda não tem\\na INSÍGNIA ROCHA!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "As regras são regras.\\nNão posso deixar\\nvocê passar."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você só pode passar\\naqui se tiver a\\nINSÍGNIA $name!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você ainda não tem\\na INSÍGNIA $name!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Precisa dela para\\nchegar à LIGA\\nPOKéMON!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você só pode passar\\naqui se tiver a\\nINSÍGNIA $name!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Ah! Essa é a\\nINSÍGNIA $name!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Certo! Por favor,\\npode passar!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você ficou sem POKéMON aptos..."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você acordou no último Centro de Cura que visitou."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "PRÊMIO"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "POKéMON"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "NÃO, OBRIGADO"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Trocamos suas moedas\\npor prêmios."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Qual prêmio você quer?"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Então você quer\\n${_prizeName(prize)}?"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Esse POKéMON dorminhoco está bloqueando a passagem!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você tocou a POKé FLAUTA!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "O FANTASMA está\\nbloqueando o caminho!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "É preciso o SILFOSCÓPIO\\npara identificá-lo!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "O SILFOSCÓPIO revelou\\no FANTASMA!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "É MAROWAK!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "${c.name} entrou para a sua equipe!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "${c.name} foi enviado para a caixa ${box + 1}!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você recebeu ¥$prize!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Insígnia conquistada! +¥$badgePrize"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você recebeu ¥$prize!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Insígnia conquistada! +¥$badgePrize"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "${state.rivalName}: Hunf!\\nSou forte ou não sou?"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você não tem essa TM."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você venceu o Campeão da Liga GPMON!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Uma nova lenda nasce hoje."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Item desconhecido."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você não tem $name!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "${c.name} está sem energia!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Não terá efeito."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você não tem $name!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "${c.name} está sem energia!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Não terá efeito."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você não tem $name!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Não terá efeito."
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Você não tem $name!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "${c.name} foi revivido!"
+  },
+  {
+   "file": "lib/game/controller.dart",
+   "text": "Use este item durante a batalha."
+  },
+  {
+   "file": "lib/game/evolution_logic.dart",
+   "text": "Este item não evolui POKéMON."
+  },
+  {
+   "file": "lib/game/evolution_logic.dart",
+   "text": "${c.name} não reagiu a ${item.name}."
+  },
+  {
+   "file": "lib/game/evolution_logic.dart",
+   "text": "O que? $before está evoluindo!"
+  },
+  {
+   "file": "lib/game/evolution_logic.dart",
+   "text": "$before evoluiu para ${c.name}!"
+  },
+  {
+   "file": "lib/game/models.dart",
+   "text": "Faísca"
+  },
+  {
+   "file": "lib/game/pc_logic.dart",
+   "text": "Caixa ${state.currentBox + 1} de $boxCount."
+  },
+  {
+   "file": "lib/game/pp_up_logic.dart",
+   "text": "Escolha um golpe."
+  },
+  {
+   "file": "lib/game/pp_up_logic.dart",
+   "text": "O PP de ${slot.move.name} já está no máximo!"
+  },
+  {
+   "file": "lib/game/pp_up_logic.dart",
+   "text": "O PP de ${slot.move.name} subiu para ${slot.maxPp}!"
+  },
+  {
+   "file": "lib/game/rare_candy_logic.dart",
+   "text": "${creature.name} já está no nível máximo."
+  },
+  {
+   "file": "lib/game/rare_candy_logic.dart",
+   "text": "${creature.name} subiu para o nível ${creature.level}!"
+  },
+  {
+   "file": "lib/game/rare_candy_logic.dart",
+   "text": "O que? $before está evoluindo!"
+  },
+  {
+   "file": "lib/game/rare_candy_logic.dart",
+   "text": "$before evoluiu para ${creature.name}!"
+  },
+  {
+   "file": "lib/game/script/script_engine.dart",
+   "text": "NÃO"
+  },
+  {
+   "file": "lib/game/script/script_engine.dart",
+   "text": "item"
+  },
+  {
+   "file": "lib/game/script/script_engine.dart",
+   "text": "item"
+  },
+  {
+   "file": "lib/game/script/script_engine.dart",
+   "text": "item"
+  },
+  {
+   "file": "lib/game/tm_logic.dart",
+   "text": "${creature.name} não pode aprender ${move.name}."
+  },
+  {
+   "file": "lib/game/tm_logic.dart",
+   "text": "${creature.name} já conhece ${move.name}."
+  },
+  {
+   "file": "lib/game/tm_logic.dart",
+   "text": "Escolha um golpe para esquecer."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "PÁSSARO"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Estou de guarda aqui\\nhoje. Nossa, como\\nestou com sede!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Ah, espere aí!\\nEssa passagem está\\nbloqueada."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Espere um pouco!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Não são permitidos\\npedestres na\\nCICLOVIA!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Com licença!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Você precisa de uma\\nBICICLETA para a\\nCICLOVIA!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "OAK: Ei! Não vá embora ainda!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Escolha um POKéMON primeiro!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "OAK: Ei! Não vá embora ainda!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Escolha um POKéMON primeiro!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "O CARTÃO-CHAVE\\nabriu a porta!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Separador de\\n"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Células do\\n"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Todos os tipos de POKéMON têm\\nforças e fraquezas."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "A opção SALVAR fica\\nna tela do MENU."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Olhou pelos binóculos..."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Um grande pássaro\\nbrilhante voa em\\ndireção ao mar."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "FÓSSIL DE AERODACTYL"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Um POKéMON primitivo\\ne raro."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "FÓSSIL DE KABUTOPS"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Um POKéMON primitivo\\ne raro."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Cheio de livros sobre POKéMON!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Revistas de POKéMON!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Cadernos de POKéMON!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Gráficos de POKéMON!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Uma BICICLETA nova e brilhante!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "DOJÔ DE LUTA"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Inimigos por todo lado!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "PLATÔ INDIGO"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "SEDE DA LIGA POKéMON"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "${ctrl.state.playerName} está jogando o SNES!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Hora de ir!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Há uma mensagem de e-mail aqui!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Chamando todos os treinadores POKéMON!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Os melhores da LIGA POKéMON estão prontos!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Aperte START para abrir o MENU!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Os CENTROS POKéMON curam seus POKéMON cansados!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Aaah...\\nQuando JIGGLYPUFF canta, os POKéMON ficam sonolentos..."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "O BILL tem muitos POKéMON!\\nEle também coleciona raros!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Dizem que CUBONE usa um crânio...\\nAs pessoas pagam caro por um!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Um POKéMON de nível alto é mais forte...\\nMas todos têm fraquezas de tipo."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Se eu tivesse uma BICICLETA, iria à CICLOVIA!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Se você estuda POKéMON, visite a ZONA DO SAFÁRI!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "POKéMON ainda aprendem golpes depois de cancelar a evolução."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Se você tem muitos POKéMON, guarde-os no PC!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Ouvi dizer que FANTASMAS assombram LAVENDER!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Minha irmã me trouxe nestas férias!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "A EQUIPE ROCKET foi embora!\\nPodemos sair em segurança!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Seria ótimo se a ELITE DOS QUATRO viesse e derrubasse a EQUIPE ROCKET!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "O ar do SAFÁRI é ótimo para descansar!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "FORA DE SERVIÇO\\nEstá quebrada."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "FORA PARA O ALMOÇO\\nEstá reservada."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Chaves de alguém!\\nJá voltam."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "QUIZ POKéMON!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Erre e enfrente um treinador!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "NÃO"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "CATERPIE evolui para BUTTERFREE?"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Existem 9 insígnias certificadas da LIGA?"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Golpes elétricos funcionam contra POKéMON de terra?"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "POKéMON da mesma espécie e nível não são idênticos?"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "TM28 contém TUMBA?"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Um interruptor secreto!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "NÃO"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "${city ?? map.name}\\nGINÁSIO POKéMON\\nLÍDER: ${leader ?? "
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "TREINADORES QUE VENCERAM:\\n$winners"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Tem um interruptor sob o lixo!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "A 1ª trava elétrica abriu!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "A 2ª trava elétrica abriu!"
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "Só tem lixo aqui."
+  },
+  {
+   "file": "lib/game/world_game.dart",
+   "text": "As travas elétricas foram reiniciadas!"
+  },
+  {
+   "file": "lib/ui/battle/battle_bag.dart",
+   "text": "${item.name.toUpperCase()} x$n"
+  },
+  {
+   "file": "lib/ui/battle/battle_bag.dart",
+   "text": "${item.name.toUpperCase()} x$n"
+  },
+  {
+   "file": "lib/ui/battle/battle_capture.dart",
+   "text": "poke"
+  },
+  {
+   "file": "lib/ui/battle/battle_menu.dart",
+   "text": "battle-menu-cursor"
+  },
+  {
+   "file": "lib/ui/battle/battle_menu.dart",
+   "text": "battle-main-menu"
+  },
+  {
+   "file": "lib/ui/new_game_intro.dart",
+   "text": "A AVANÇA   B VOLTA"
+  },
+  {
+   "file": "lib/ui/new_game_intro.dart",
+   "text": "NOME DO RIVAL"
+  },
+  {
+   "file": "lib/ui/new_game_intro.dart",
+   "text": "SEU NOME"
+  },
+  {
+   "file": "lib/ui/pause_overlay.dart",
+   "text": "POKé BOLAS"
+  },
+  {
+   "file": "lib/ui/pause_overlay.dart",
+   "text": "MÁQUINAS"
+  },
+  {
+   "file": "lib/ui/pause_overlay.dart",
+   "text": "Você não tem ${item.name}!"
+  },
+  {
+   "file": "lib/ui/pause_overlay.dart",
+   "text": "${item.name.toUpperCase()}  x${s.itemCount(id)}"
+  },
+  {
+   "file": "lib/ui/pause_overlay.dart",
+   "text": "x${s.itemCount(tms[i].item)}"
+  },
+  {
+   "file": "lib/ui/pc_overlay.dart",
+   "text": "As caixas estão vazias."
+  },
+  {
+   "file": "lib/ui/pc_overlay.dart",
+   "text": "Não há POKéMON para soltar."
+  },
+  {
+   "file": "lib/ui/shop_overlay.dart",
+   "text": "${item?.name ?? id}  x$count"
+  },
+  {
+   "file": "lib/ui/test_panel_overlay.dart",
+   "text": "GERAR POKéMON"
+  },
+  {
+   "file": "lib/ui/test_panel_overlay.dart",
+   "text": "DAR ITENS + TMs/HMs"
+  },
+  {
+   "file": "lib/ui/test_panel_overlay.dart",
+   "text": "INSÍGNIAS + DINHEIRO"
+  },
+  {
+   "file": "lib/ui/test_panel_overlay.dart",
+   "text": "RESETAR ESTÁTICOS"
+  },
+  {
+   "file": "lib/ui/test_panel_overlay.dart",
+   "text": "áàâãäéèêëíìîïóòôõöúùûüç"
+  },
+  {
+   "file": "lib/ui/title_screen.dart",
+   "text": "TEM CERTEZA? NÃO PODE DESFAZER."
+  }
+ ]
+}

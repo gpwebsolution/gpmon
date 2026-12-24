@@ -1,0 +1,43 @@
+{
+ "id": "gen1_ceruleancitycooltrainerf1text",
+ "commands": [
+  {
+   "cmd": "ifRandom",
+   "op": "ge",
+   "value": 180,
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "OK! SLOWBRO! Use\no ESTOURO SÔNICO!\nQual é, ELECTRODE\npreste atenção!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifRandom",
+     "op": "ge",
+     "value": 100,
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "SLOWBRO, use o\nMEGASSOCO!\nNão! Você errou\nde novo!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "SLOWBRO, use a\nRETIRADA!\nNão! Está errado!",
+        "É tão difícil\ncontrolar alguns\nPokémon!",
+        "A obediência do\nPokémon depende\nde suas habilida-\ndes de treinador!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

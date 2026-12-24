@@ -1,0 +1,34 @@
+{
+ "id": "gen1_route11gate2fleftbinocularstext",
+ "commands": [
+  {
+   "cmd": "ifFacing",
+   "dir": "up",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_beat_route12_snorlax",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Olhando pelos\nbinóculos.",
+        "É uma vista\nincrível!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Olhando pelos\nbinóculos.",
+        "Um Pokémon enorme\nestá dormindo no\nmeio do caminho!"
+       ]
+      }
+     ]
+    }
+   ],
+   "else": []
+  }
+ ]
+}

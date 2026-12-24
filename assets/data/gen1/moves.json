@@ -1,0 +1,3426 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "count": 165
+  },
+  "moves": [
+    {
+      "id": 1,
+      "key": "POUND",
+      "name": "POUND",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 40,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 2,
+      "key": "KARATE_CHOP",
+      "name": "KARATE CHOP",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 50,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": true,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 3,
+      "key": "DOUBLESLAP",
+      "name": "DOUBLESLAP",
+      "effect": "TWO_TO_FIVE_ATTACKS_EFFECT",
+      "effectId": 29,
+      "power": 15,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "key": "COMET_PUNCH",
+      "name": "COMET PUNCH",
+      "effect": "TWO_TO_FIVE_ATTACKS_EFFECT",
+      "effectId": 29,
+      "power": 18,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "key": "MEGA_PUNCH",
+      "name": "MEGA PUNCH",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 80,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 6,
+      "key": "PAY_DAY",
+      "name": "PAY DAY",
+      "effect": "PAY_DAY_EFFECT",
+      "effectId": 16,
+      "power": 40,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "payDay"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "key": "FIRE_PUNCH",
+      "name": "FIRE PUNCH",
+      "effect": "BURN_SIDE_EFFECT1",
+      "effectId": 4,
+      "power": 75,
+      "type": "FIRE",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fire",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "burn",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "key": "ICE_PUNCH",
+      "name": "ICE PUNCH",
+      "effect": "FREEZE_SIDE_EFFECT1",
+      "effectId": 5,
+      "power": 75,
+      "type": "ICE",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ice",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "freeze",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "key": "THUNDERPUNCH",
+      "name": "THUNDERPUNCH",
+      "effect": "PARALYZE_SIDE_EFFECT1",
+      "effectId": 6,
+      "power": 75,
+      "type": "ELECTRIC",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "electric",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "key": "SCRATCH",
+      "name": "SCRATCH",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 40,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 11,
+      "key": "VICEGRIP",
+      "name": "VICEGRIP",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 55,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 12,
+      "key": "GUILLOTINE",
+      "name": "GUILLOTINE",
+      "effect": "OHKO_EFFECT",
+      "effectId": 38,
+      "power": 1,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 30,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "ohko"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "key": "RAZOR_WIND",
+      "name": "RAZOR WIND",
+      "effect": "CHARGE_EFFECT",
+      "effectId": 39,
+      "power": 80,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 75,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "CHARGE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "key": "SWORDS_DANCE",
+      "name": "SWORDS DANCE",
+      "effect": "ATTACK_UP2_EFFECT",
+      "effectId": 50,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": 2,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "key": "CUT",
+      "name": "CUT",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 50,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 95,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 16,
+      "key": "GUST",
+      "name": "GUST",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 40,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 17,
+      "key": "WING_ATTACK",
+      "name": "WING ATTACK",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 35,
+      "type": "FLYING",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "flying",
+      "effects": []
+    },
+    {
+      "id": 18,
+      "key": "WHIRLWIND",
+      "name": "WHIRLWIND",
+      "effect": "SWITCH_AND_TELEPORT_EFFECT",
+      "effectId": 28,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "SWITCH_AND_TELEPORT_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "key": "FLY",
+      "name": "FLY",
+      "effect": "FLY_EFFECT",
+      "effectId": 43,
+      "power": 70,
+      "type": "FLYING",
+      "category": "physical",
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "flying",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "FLY_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "key": "BIND",
+      "name": "BIND",
+      "effect": "TRAPPING_EFFECT",
+      "effectId": 42,
+      "power": 15,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 75,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "TRAPPING_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "key": "SLAM",
+      "name": "SLAM",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 80,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 75,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 22,
+      "key": "VINE_WHIP",
+      "name": "VINE WHIP",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 35,
+      "type": "GRASS",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "grass",
+      "effects": []
+    },
+    {
+      "id": 23,
+      "key": "STOMP",
+      "name": "STOMP",
+      "effect": "FLINCH_SIDE_EFFECT2",
+      "effectId": 37,
+      "power": 65,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "flinch",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "key": "DOUBLE_KICK",
+      "name": "DOUBLE KICK",
+      "effect": "ATTACK_TWICE_EFFECT",
+      "effectId": 44,
+      "power": 30,
+      "type": "FIGHTING",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fighting",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "key": "MEGA_KICK",
+      "name": "MEGA KICK",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 120,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 75,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 26,
+      "key": "JUMP_KICK",
+      "name": "JUMP KICK",
+      "effect": "JUMP_KICK_EFFECT",
+      "effectId": 45,
+      "power": 70,
+      "type": "FIGHTING",
+      "category": "physical",
+      "accuracy": 95,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fighting",
+      "effects": [
+        {
+          "kind": "jumpKick"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "key": "ROLLING_KICK",
+      "name": "ROLLING KICK",
+      "effect": "FLINCH_SIDE_EFFECT2",
+      "effectId": 37,
+      "power": 60,
+      "type": "FIGHTING",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fighting",
+      "effects": [
+        {
+          "kind": "flinch",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "key": "SAND_ATTACK",
+      "name": "SAND-ATTACK",
+      "effect": "ACCURACY_DOWN1_EFFECT",
+      "effectId": 22,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_down",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "accuracy",
+          "delta": -1,
+          "target": "target",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "key": "HEADBUTT",
+      "name": "HEADBUTT",
+      "effect": "FLINCH_SIDE_EFFECT2",
+      "effectId": 37,
+      "power": 70,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "flinch",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "key": "HORN_ATTACK",
+      "name": "HORN ATTACK",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 65,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 31,
+      "key": "FURY_ATTACK",
+      "name": "FURY ATTACK",
+      "effect": "TWO_TO_FIVE_ATTACKS_EFFECT",
+      "effectId": 29,
+      "power": 15,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "key": "HORN_DRILL",
+      "name": "HORN DRILL",
+      "effect": "OHKO_EFFECT",
+      "effectId": 38,
+      "power": 1,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 30,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "ohko"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "key": "TACKLE",
+      "name": "TACKLE",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 35,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 95,
+      "pp": 35,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 34,
+      "key": "BODY_SLAM",
+      "name": "BODY SLAM",
+      "effect": "PARALYZE_SIDE_EFFECT2",
+      "effectId": 36,
+      "power": 85,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "key": "WRAP",
+      "name": "WRAP",
+      "effect": "TRAPPING_EFFECT",
+      "effectId": 42,
+      "power": 15,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "TRAPPING_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "key": "TAKE_DOWN",
+      "name": "TAKE DOWN",
+      "effect": "RECOIL_EFFECT",
+      "effectId": 48,
+      "power": 90,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "recoil",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "key": "THRASH",
+      "name": "THRASH",
+      "effect": "THRASH_PETAL_DANCE_EFFECT",
+      "effectId": 27,
+      "power": 90,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "THRASH_PETAL_DANCE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "key": "DOUBLE_EDGE",
+      "name": "DOUBLE-EDGE",
+      "effect": "RECOIL_EFFECT",
+      "effectId": 48,
+      "power": 100,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "recoil",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "key": "TAIL_WHIP",
+      "name": "TAIL WHIP",
+      "effect": "DEFENSE_DOWN1_EFFECT",
+      "effectId": 19,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_down",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": -1,
+          "target": "target",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "key": "POISON_STING",
+      "name": "POISON STING",
+      "effect": "POISON_SIDE_EFFECT1",
+      "effectId": 2,
+      "power": 15,
+      "type": "POISON",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "poison",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 20
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "key": "TWINEEDLE",
+      "name": "TWINEEDLE",
+      "effect": "TWINEEDLE_EFFECT",
+      "effectId": 77,
+      "power": 25,
+      "type": "BUG",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "bug",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "key": "PIN_MISSILE",
+      "name": "PIN MISSILE",
+      "effect": "TWO_TO_FIVE_ATTACKS_EFFECT",
+      "effectId": 29,
+      "power": 14,
+      "type": "BUG",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "bug",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "key": "LEER",
+      "name": "LEER",
+      "effect": "DEFENSE_DOWN1_EFFECT",
+      "effectId": 19,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_down",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": -1,
+          "target": "target",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "key": "BITE",
+      "name": "BITE",
+      "effect": "FLINCH_SIDE_EFFECT1",
+      "effectId": 31,
+      "power": 60,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "flinch",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "key": "GROWL",
+      "name": "GROWL",
+      "effect": "ATTACK_DOWN1_EFFECT",
+      "effectId": 18,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_down",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": -1,
+          "target": "target",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "key": "ROAR",
+      "name": "ROAR",
+      "effect": "SWITCH_AND_TELEPORT_EFFECT",
+      "effectId": 28,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "SWITCH_AND_TELEPORT_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "key": "SING",
+      "name": "SING",
+      "effect": "SLEEP_EFFECT",
+      "effectId": 32,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 55,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_sleep",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "sleep",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "key": "SUPERSONIC",
+      "name": "SUPERSONIC",
+      "effect": "CONFUSION_EFFECT",
+      "effectId": 49,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 55,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_confuse",
+      "effects": [
+        {
+          "kind": "confuse",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "key": "SONICBOOM",
+      "name": "SONICBOOM",
+      "effect": "SPECIAL_DAMAGE_EFFECT",
+      "effectId": 41,
+      "power": 1,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "fixedDamage",
+          "mode": "special"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "key": "DISABLE",
+      "name": "DISABLE",
+      "effect": "DISABLE_EFFECT",
+      "effectId": 86,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 55,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "DISABLE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "key": "ACID",
+      "name": "ACID",
+      "effect": "DEFENSE_DOWN_SIDE_EFFECT",
+      "effectId": 69,
+      "power": 40,
+      "type": "POISON",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "poison",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": -1,
+          "target": "target",
+          "chance": 33
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "key": "EMBER",
+      "name": "EMBER",
+      "effect": "BURN_SIDE_EFFECT1",
+      "effectId": 4,
+      "power": 40,
+      "type": "FIRE",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fire",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "burn",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "key": "FLAMETHROWER",
+      "name": "FLAMETHROWER",
+      "effect": "BURN_SIDE_EFFECT1",
+      "effectId": 4,
+      "power": 95,
+      "type": "FIRE",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fire",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "burn",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "key": "MIST",
+      "name": "MIST",
+      "effect": "MIST_EFFECT",
+      "effectId": 46,
+      "power": 0,
+      "type": "ICE",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "MIST_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "key": "WATER_GUN",
+      "name": "WATER GUN",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 40,
+      "type": "WATER",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "water",
+      "effects": []
+    },
+    {
+      "id": 56,
+      "key": "HYDRO_PUMP",
+      "name": "HYDRO PUMP",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 120,
+      "type": "WATER",
+      "category": "special",
+      "accuracy": 80,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "water",
+      "effects": []
+    },
+    {
+      "id": 57,
+      "key": "SURF",
+      "name": "SURF",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 95,
+      "type": "WATER",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "water",
+      "effects": []
+    },
+    {
+      "id": 58,
+      "key": "ICE_BEAM",
+      "name": "ICE BEAM",
+      "effect": "FREEZE_SIDE_EFFECT1",
+      "effectId": 5,
+      "power": 95,
+      "type": "ICE",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ice",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "freeze",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "key": "BLIZZARD",
+      "name": "BLIZZARD",
+      "effect": "FREEZE_SIDE_EFFECT1",
+      "effectId": 5,
+      "power": 120,
+      "type": "ICE",
+      "category": "special",
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ice",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "freeze",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "key": "PSYBEAM",
+      "name": "PSYBEAM",
+      "effect": "CONFUSION_SIDE_EFFECT",
+      "effectId": 76,
+      "power": 65,
+      "type": "PSYCHIC",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "psychic",
+      "effects": [
+        {
+          "kind": "confuse",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "key": "BUBBLEBEAM",
+      "name": "BUBBLEBEAM",
+      "effect": "SPEED_DOWN_SIDE_EFFECT",
+      "effectId": 70,
+      "power": 65,
+      "type": "WATER",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "water",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "speed",
+          "delta": -1,
+          "target": "target",
+          "chance": 33
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "key": "AURORA_BEAM",
+      "name": "AURORA BEAM",
+      "effect": "ATTACK_DOWN_SIDE_EFFECT",
+      "effectId": 68,
+      "power": 65,
+      "type": "ICE",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ice",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": -1,
+          "target": "target",
+          "chance": 33
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "key": "HYPER_BEAM",
+      "name": "HYPER BEAM",
+      "effect": "HYPER_BEAM_EFFECT",
+      "effectId": 80,
+      "power": 150,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "recharge"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "key": "PECK",
+      "name": "PECK",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 35,
+      "type": "FLYING",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "flying",
+      "effects": []
+    },
+    {
+      "id": 65,
+      "key": "DRILL_PECK",
+      "name": "DRILL PECK",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 80,
+      "type": "FLYING",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "flying",
+      "effects": []
+    },
+    {
+      "id": 66,
+      "key": "SUBMISSION",
+      "name": "SUBMISSION",
+      "effect": "RECOIL_EFFECT",
+      "effectId": 48,
+      "power": 80,
+      "type": "FIGHTING",
+      "category": "physical",
+      "accuracy": 80,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fighting",
+      "effects": [
+        {
+          "kind": "recoil",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "key": "LOW_KICK",
+      "name": "LOW KICK",
+      "effect": "FLINCH_SIDE_EFFECT2",
+      "effectId": 37,
+      "power": 50,
+      "type": "FIGHTING",
+      "category": "physical",
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fighting",
+      "effects": [
+        {
+          "kind": "flinch",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "key": "COUNTER",
+      "name": "COUNTER",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 1,
+      "type": "FIGHTING",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": -1,
+      "highCrit": false,
+      "anim": "fighting",
+      "effects": []
+    },
+    {
+      "id": 69,
+      "key": "SEISMIC_TOSS",
+      "name": "SEISMIC TOSS",
+      "effect": "SPECIAL_DAMAGE_EFFECT",
+      "effectId": 41,
+      "power": 1,
+      "type": "FIGHTING",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fighting",
+      "effects": [
+        {
+          "kind": "fixedDamage",
+          "mode": "special"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "key": "STRENGTH",
+      "name": "STRENGTH",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 80,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 71,
+      "key": "ABSORB",
+      "name": "ABSORB",
+      "effect": "DRAIN_HP_EFFECT",
+      "effectId": 3,
+      "power": 20,
+      "type": "GRASS",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "grass",
+      "effects": [
+        {
+          "kind": "drain",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "key": "MEGA_DRAIN",
+      "name": "MEGA DRAIN",
+      "effect": "DRAIN_HP_EFFECT",
+      "effectId": 3,
+      "power": 40,
+      "type": "GRASS",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "grass",
+      "effects": [
+        {
+          "kind": "drain",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "key": "LEECH_SEED",
+      "name": "LEECH SEED",
+      "effect": "LEECH_SEED_EFFECT",
+      "effectId": 84,
+      "power": 0,
+      "type": "GRASS",
+      "category": "status",
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "LEECH_SEED_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "key": "GROWTH",
+      "name": "GROWTH",
+      "effect": "SPECIAL_UP1_EFFECT",
+      "effectId": 13,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "special",
+          "delta": 1,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "key": "RAZOR_LEAF",
+      "name": "RAZOR LEAF",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 55,
+      "type": "GRASS",
+      "category": "special",
+      "accuracy": 95,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": true,
+      "anim": "grass",
+      "effects": []
+    },
+    {
+      "id": 76,
+      "key": "SOLARBEAM",
+      "name": "SOLARBEAM",
+      "effect": "CHARGE_EFFECT",
+      "effectId": 39,
+      "power": 120,
+      "type": "GRASS",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "grass",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "CHARGE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "key": "POISONPOWDER",
+      "name": "POISONPOWDER",
+      "effect": "POISON_EFFECT",
+      "effectId": 66,
+      "power": 0,
+      "type": "POISON",
+      "category": "status",
+      "accuracy": 75,
+      "pp": 35,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_poison",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "key": "STUN_SPORE",
+      "name": "STUN SPORE",
+      "effect": "PARALYZE_EFFECT",
+      "effectId": 67,
+      "power": 0,
+      "type": "GRASS",
+      "category": "status",
+      "accuracy": 75,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_paralyze",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "key": "SLEEP_POWDER",
+      "name": "SLEEP POWDER",
+      "effect": "SLEEP_EFFECT",
+      "effectId": 32,
+      "power": 0,
+      "type": "GRASS",
+      "category": "status",
+      "accuracy": 75,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_sleep",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "sleep",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "key": "PETAL_DANCE",
+      "name": "PETAL DANCE",
+      "effect": "THRASH_PETAL_DANCE_EFFECT",
+      "effectId": 27,
+      "power": 70,
+      "type": "GRASS",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "grass",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "THRASH_PETAL_DANCE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "key": "STRING_SHOT",
+      "name": "STRING SHOT",
+      "effect": "SPEED_DOWN1_EFFECT",
+      "effectId": 20,
+      "power": 0,
+      "type": "BUG",
+      "category": "status",
+      "accuracy": 95,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_down",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "speed",
+          "delta": -1,
+          "target": "target",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "key": "DRAGON_RAGE",
+      "name": "DRAGON RAGE",
+      "effect": "SPECIAL_DAMAGE_EFFECT",
+      "effectId": 41,
+      "power": 1,
+      "type": "DRAGON",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "dragon",
+      "effects": [
+        {
+          "kind": "fixedDamage",
+          "mode": "special"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "key": "FIRE_SPIN",
+      "name": "FIRE SPIN",
+      "effect": "TRAPPING_EFFECT",
+      "effectId": 42,
+      "power": 15,
+      "type": "FIRE",
+      "category": "special",
+      "accuracy": 70,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fire",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "TRAPPING_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "key": "THUNDERSHOCK",
+      "name": "THUNDERSHOCK",
+      "effect": "PARALYZE_SIDE_EFFECT1",
+      "effectId": 6,
+      "power": 40,
+      "type": "ELECTRIC",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "electric",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "key": "THUNDERBOLT",
+      "name": "THUNDERBOLT",
+      "effect": "PARALYZE_SIDE_EFFECT1",
+      "effectId": 6,
+      "power": 95,
+      "type": "ELECTRIC",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "electric",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "key": "THUNDER_WAVE",
+      "name": "THUNDER WAVE",
+      "effect": "PARALYZE_EFFECT",
+      "effectId": 67,
+      "power": 0,
+      "type": "ELECTRIC",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_paralyze",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "key": "THUNDER",
+      "name": "THUNDER",
+      "effect": "PARALYZE_SIDE_EFFECT1",
+      "effectId": 6,
+      "power": 120,
+      "type": "ELECTRIC",
+      "category": "special",
+      "accuracy": 70,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "electric",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "key": "ROCK_THROW",
+      "name": "ROCK THROW",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 50,
+      "type": "ROCK",
+      "category": "physical",
+      "accuracy": 65,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "rock",
+      "effects": []
+    },
+    {
+      "id": 89,
+      "key": "EARTHQUAKE",
+      "name": "EARTHQUAKE",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 100,
+      "type": "GROUND",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ground",
+      "effects": []
+    },
+    {
+      "id": 90,
+      "key": "FISSURE",
+      "name": "FISSURE",
+      "effect": "OHKO_EFFECT",
+      "effectId": 38,
+      "power": 1,
+      "type": "GROUND",
+      "category": "physical",
+      "accuracy": 30,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ground",
+      "effects": [
+        {
+          "kind": "ohko"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "key": "DIG",
+      "name": "DIG",
+      "effect": "CHARGE_EFFECT",
+      "effectId": 39,
+      "power": 100,
+      "type": "GROUND",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ground",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "CHARGE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "key": "TOXIC",
+      "name": "TOXIC",
+      "effect": "POISON_EFFECT",
+      "effectId": 66,
+      "power": 0,
+      "type": "POISON",
+      "category": "status",
+      "accuracy": 85,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_poison",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "key": "CONFUSION",
+      "name": "CONFUSION",
+      "effect": "CONFUSION_SIDE_EFFECT",
+      "effectId": 76,
+      "power": 50,
+      "type": "PSYCHIC",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "psychic",
+      "effects": [
+        {
+          "kind": "confuse",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "key": "PSYCHIC_M",
+      "name": "PSYCHIC",
+      "effect": "SPECIAL_DOWN_SIDE_EFFECT",
+      "effectId": 71,
+      "power": 90,
+      "type": "PSYCHIC",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "psychic",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "special",
+          "delta": -1,
+          "target": "target",
+          "chance": 33
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "key": "HYPNOSIS",
+      "name": "HYPNOSIS",
+      "effect": "SLEEP_EFFECT",
+      "effectId": 32,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 60,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_sleep",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "sleep",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "key": "MEDITATE",
+      "name": "MEDITATE",
+      "effect": "ATTACK_UP1_EFFECT",
+      "effectId": 10,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": 1,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "key": "AGILITY",
+      "name": "AGILITY",
+      "effect": "SPEED_UP2_EFFECT",
+      "effectId": 52,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "speed",
+          "delta": 2,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "key": "QUICK_ATTACK",
+      "name": "QUICK ATTACK",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 40,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 1,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 99,
+      "key": "RAGE",
+      "name": "RAGE",
+      "effect": "RAGE_EFFECT",
+      "effectId": 81,
+      "power": 20,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "RAGE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "key": "TELEPORT",
+      "name": "TELEPORT",
+      "effect": "SWITCH_AND_TELEPORT_EFFECT",
+      "effectId": 28,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "SWITCH_AND_TELEPORT_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "key": "NIGHT_SHADE",
+      "name": "NIGHT SHADE",
+      "effect": "SPECIAL_DAMAGE_EFFECT",
+      "effectId": 41,
+      "power": 0,
+      "type": "GHOST",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "fixedDamage",
+          "mode": "special"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "key": "MIMIC",
+      "name": "MIMIC",
+      "effect": "MIMIC_EFFECT",
+      "effectId": 82,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "MIMIC_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "key": "SCREECH",
+      "name": "SCREECH",
+      "effect": "DEFENSE_DOWN2_EFFECT",
+      "effectId": 59,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 85,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_down",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": -2,
+          "target": "target",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "key": "DOUBLE_TEAM",
+      "name": "DOUBLE TEAM",
+      "effect": "EVASION_UP1_EFFECT",
+      "effectId": 15,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "evasion",
+          "delta": 1,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "key": "RECOVER",
+      "name": "RECOVER",
+      "effect": "HEAL_EFFECT",
+      "effectId": 56,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_heal",
+      "effects": [
+        {
+          "kind": "heal"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "key": "HARDEN",
+      "name": "HARDEN",
+      "effect": "DEFENSE_UP1_EFFECT",
+      "effectId": 11,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": 1,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "key": "MINIMIZE",
+      "name": "MINIMIZE",
+      "effect": "EVASION_UP1_EFFECT",
+      "effectId": 15,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "evasion",
+          "delta": 1,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "key": "SMOKESCREEN",
+      "name": "SMOKESCREEN",
+      "effect": "ACCURACY_DOWN1_EFFECT",
+      "effectId": 22,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_down",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "accuracy",
+          "delta": -1,
+          "target": "target",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "key": "CONFUSE_RAY",
+      "name": "CONFUSE RAY",
+      "effect": "CONFUSION_EFFECT",
+      "effectId": 49,
+      "power": 0,
+      "type": "GHOST",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_confuse",
+      "effects": [
+        {
+          "kind": "confuse",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "key": "WITHDRAW",
+      "name": "WITHDRAW",
+      "effect": "DEFENSE_UP1_EFFECT",
+      "effectId": 11,
+      "power": 0,
+      "type": "WATER",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": 1,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "key": "DEFENSE_CURL",
+      "name": "DEFENSE CURL",
+      "effect": "DEFENSE_UP1_EFFECT",
+      "effectId": 11,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": 1,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "key": "BARRIER",
+      "name": "BARRIER",
+      "effect": "DEFENSE_UP2_EFFECT",
+      "effectId": 51,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": 2,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "key": "LIGHT_SCREEN",
+      "name": "LIGHT SCREEN",
+      "effect": "LIGHT_SCREEN_EFFECT",
+      "effectId": 64,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "LIGHT_SCREEN_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "key": "HAZE",
+      "name": "HAZE",
+      "effect": "HAZE_EFFECT",
+      "effectId": 25,
+      "power": 0,
+      "type": "ICE",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "HAZE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "key": "REFLECT",
+      "name": "REFLECT",
+      "effect": "REFLECT_EFFECT",
+      "effectId": 65,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "REFLECT_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "key": "FOCUS_ENERGY",
+      "name": "FOCUS ENERGY",
+      "effect": "FOCUS_ENERGY_EFFECT",
+      "effectId": 47,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "FOCUS_ENERGY_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "key": "BIDE",
+      "name": "BIDE",
+      "effect": "BIDE_EFFECT",
+      "effectId": 26,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "BIDE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "key": "METRONOME",
+      "name": "METRONOME",
+      "effect": "METRONOME_EFFECT",
+      "effectId": 83,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "METRONOME_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "key": "MIRROR_MOVE",
+      "name": "MIRROR MOVE",
+      "effect": "MIRROR_MOVE_EFFECT",
+      "effectId": 9,
+      "power": 0,
+      "type": "FLYING",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "MIRROR_MOVE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "key": "SELFDESTRUCT",
+      "name": "SELFDESTRUCT",
+      "effect": "EXPLODE_EFFECT",
+      "effectId": 7,
+      "power": 130,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "selfDestruct"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "key": "EGG_BOMB",
+      "name": "EGG BOMB",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 100,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 75,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 122,
+      "key": "LICK",
+      "name": "LICK",
+      "effect": "PARALYZE_SIDE_EFFECT2",
+      "effectId": 36,
+      "power": 20,
+      "type": "GHOST",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ghost",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "key": "SMOG",
+      "name": "SMOG",
+      "effect": "POISON_SIDE_EFFECT2",
+      "effectId": 33,
+      "power": 20,
+      "type": "POISON",
+      "category": "physical",
+      "accuracy": 70,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "poison",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "key": "SLUDGE",
+      "name": "SLUDGE",
+      "effect": "POISON_SIDE_EFFECT2",
+      "effectId": 33,
+      "power": 65,
+      "type": "POISON",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "poison",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 40
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "key": "BONE_CLUB",
+      "name": "BONE CLUB",
+      "effect": "FLINCH_SIDE_EFFECT1",
+      "effectId": 31,
+      "power": 65,
+      "type": "GROUND",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ground",
+      "effects": [
+        {
+          "kind": "flinch",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "key": "FIRE_BLAST",
+      "name": "FIRE BLAST",
+      "effect": "BURN_SIDE_EFFECT2",
+      "effectId": 34,
+      "power": 120,
+      "type": "FIRE",
+      "category": "special",
+      "accuracy": 85,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fire",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "burn",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "key": "WATERFALL",
+      "name": "WATERFALL",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 80,
+      "type": "WATER",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "water",
+      "effects": []
+    },
+    {
+      "id": 128,
+      "key": "CLAMP",
+      "name": "CLAMP",
+      "effect": "TRAPPING_EFFECT",
+      "effectId": 42,
+      "power": 35,
+      "type": "WATER",
+      "category": "special",
+      "accuracy": 75,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "water",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "TRAPPING_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "key": "SWIFT",
+      "name": "SWIFT",
+      "effect": "SWIFT_EFFECT",
+      "effectId": 17,
+      "power": 60,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "neverMiss"
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "key": "SKULL_BASH",
+      "name": "SKULL BASH",
+      "effect": "CHARGE_EFFECT",
+      "effectId": 39,
+      "power": 100,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "CHARGE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "key": "SPIKE_CANNON",
+      "name": "SPIKE CANNON",
+      "effect": "TWO_TO_FIVE_ATTACKS_EFFECT",
+      "effectId": 29,
+      "power": 20,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "key": "CONSTRICT",
+      "name": "CONSTRICT",
+      "effect": "SPEED_DOWN_SIDE_EFFECT",
+      "effectId": 70,
+      "power": 10,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "speed",
+          "delta": -1,
+          "target": "target",
+          "chance": 33
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "key": "AMNESIA",
+      "name": "AMNESIA",
+      "effect": "SPECIAL_UP2_EFFECT",
+      "effectId": 53,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "special",
+          "delta": 2,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "key": "KINESIS",
+      "name": "KINESIS",
+      "effect": "ACCURACY_DOWN1_EFFECT",
+      "effectId": 22,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 80,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_down",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "accuracy",
+          "delta": -1,
+          "target": "target",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "key": "SOFTBOILED",
+      "name": "SOFTBOILED",
+      "effect": "HEAL_EFFECT",
+      "effectId": 56,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_heal",
+      "effects": [
+        {
+          "kind": "heal"
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "key": "HI_JUMP_KICK",
+      "name": "HI JUMP KICK",
+      "effect": "JUMP_KICK_EFFECT",
+      "effectId": 45,
+      "power": 85,
+      "type": "FIGHTING",
+      "category": "physical",
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "fighting",
+      "effects": [
+        {
+          "kind": "jumpKick"
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "key": "GLARE",
+      "name": "GLARE",
+      "effect": "PARALYZE_EFFECT",
+      "effectId": 67,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 75,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_paralyze",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "paralysis",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "key": "DREAM_EATER",
+      "name": "DREAM EATER",
+      "effect": "DREAM_EATER_EFFECT",
+      "effectId": 8,
+      "power": 100,
+      "type": "PSYCHIC",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "psychic",
+      "effects": [
+        {
+          "kind": "drain",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "key": "POISON_GAS",
+      "name": "POISON GAS",
+      "effect": "POISON_EFFECT",
+      "effectId": 66,
+      "power": 0,
+      "type": "POISON",
+      "category": "status",
+      "accuracy": 55,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_poison",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "poison",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "key": "BARRAGE",
+      "name": "BARRAGE",
+      "effect": "TWO_TO_FIVE_ATTACKS_EFFECT",
+      "effectId": 29,
+      "power": 15,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "key": "LEECH_LIFE",
+      "name": "LEECH LIFE",
+      "effect": "DRAIN_HP_EFFECT",
+      "effectId": 3,
+      "power": 20,
+      "type": "BUG",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "bug",
+      "effects": [
+        {
+          "kind": "drain",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "key": "LOVELY_KISS",
+      "name": "LOVELY KISS",
+      "effect": "SLEEP_EFFECT",
+      "effectId": 32,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 75,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_sleep",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "sleep",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "key": "SKY_ATTACK",
+      "name": "SKY ATTACK",
+      "effect": "CHARGE_EFFECT",
+      "effectId": 39,
+      "power": 140,
+      "type": "FLYING",
+      "category": "physical",
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "flying",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "CHARGE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "key": "TRANSFORM",
+      "name": "TRANSFORM",
+      "effect": "TRANSFORM_EFFECT",
+      "effectId": 57,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "TRANSFORM_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "key": "BUBBLE",
+      "name": "BUBBLE",
+      "effect": "SPEED_DOWN_SIDE_EFFECT",
+      "effectId": 70,
+      "power": 20,
+      "type": "WATER",
+      "category": "special",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "water",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "speed",
+          "delta": -1,
+          "target": "target",
+          "chance": 33
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "key": "DIZZY_PUNCH",
+      "name": "DIZZY PUNCH",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 70,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 147,
+      "key": "SPORE",
+      "name": "SPORE",
+      "effect": "SLEEP_EFFECT",
+      "effectId": 32,
+      "power": 0,
+      "type": "GRASS",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_sleep",
+      "effects": [
+        {
+          "kind": "inflictStatus",
+          "status": "sleep",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "key": "FLASH",
+      "name": "FLASH",
+      "effect": "ACCURACY_DOWN1_EFFECT",
+      "effectId": 22,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 70,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_down",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "accuracy",
+          "delta": -1,
+          "target": "target",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "key": "PSYWAVE",
+      "name": "PSYWAVE",
+      "effect": "SPECIAL_DAMAGE_EFFECT",
+      "effectId": 41,
+      "power": 1,
+      "type": "PSYCHIC",
+      "category": "special",
+      "accuracy": 80,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "psychic",
+      "effects": [
+        {
+          "kind": "fixedDamage",
+          "mode": "special"
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "key": "SPLASH",
+      "name": "SPLASH",
+      "effect": "SPLASH_EFFECT",
+      "effectId": 85,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "noEffect"
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "key": "ACID_ARMOR",
+      "name": "ACID ARMOR",
+      "effect": "DEFENSE_UP2_EFFECT",
+      "effectId": 51,
+      "power": 0,
+      "type": "POISON",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "defense",
+          "delta": 2,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "key": "CRABHAMMER",
+      "name": "CRABHAMMER",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 90,
+      "type": "WATER",
+      "category": "special",
+      "accuracy": 85,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": true,
+      "anim": "water",
+      "effects": []
+    },
+    {
+      "id": 153,
+      "key": "EXPLOSION",
+      "name": "EXPLOSION",
+      "effect": "EXPLODE_EFFECT",
+      "effectId": 7,
+      "power": 170,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "selfDestruct"
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "key": "FURY_SWIPES",
+      "name": "FURY SWIPES",
+      "effect": "TWO_TO_FIVE_ATTACKS_EFFECT",
+      "effectId": 29,
+      "power": 18,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 80,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "key": "BONEMERANG",
+      "name": "BONEMERANG",
+      "effect": "ATTACK_TWICE_EFFECT",
+      "effectId": 44,
+      "power": 50,
+      "type": "GROUND",
+      "category": "physical",
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "ground",
+      "effects": [
+        {
+          "kind": "multiHit",
+          "min": 2,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "key": "REST",
+      "name": "REST",
+      "effect": "HEAL_EFFECT",
+      "effectId": 56,
+      "power": 0,
+      "type": "PSYCHIC",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_heal",
+      "effects": [
+        {
+          "kind": "heal"
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "key": "ROCK_SLIDE",
+      "name": "ROCK SLIDE",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 75,
+      "type": "ROCK",
+      "category": "physical",
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "rock",
+      "effects": []
+    },
+    {
+      "id": 158,
+      "key": "HYPER_FANG",
+      "name": "HYPER FANG",
+      "effect": "FLINCH_SIDE_EFFECT1",
+      "effectId": 31,
+      "power": 80,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 90,
+      "pp": 15,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "flinch",
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "key": "SHARPEN",
+      "name": "SHARPEN",
+      "effect": "ATTACK_UP1_EFFECT",
+      "effectId": 10,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status_up",
+      "effects": [
+        {
+          "kind": "statStage",
+          "stat": "attack",
+          "delta": 1,
+          "target": "self",
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "key": "CONVERSION",
+      "name": "CONVERSION",
+      "effect": "CONVERSION_EFFECT",
+      "effectId": 24,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "CONVERSION_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "key": "TRI_ATTACK",
+      "name": "TRI ATTACK",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 80,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 162,
+      "key": "SUPER_FANG",
+      "name": "SUPER FANG",
+      "effect": "SUPER_FANG_EFFECT",
+      "effectId": 40,
+      "power": 1,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "fixedDamage",
+          "mode": "halfHp"
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "key": "SLASH",
+      "name": "SLASH",
+      "effect": "NO_ADDITIONAL_EFFECT",
+      "effectId": 0,
+      "power": 70,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "highCrit": true,
+      "anim": "contact",
+      "effects": []
+    },
+    {
+      "id": 164,
+      "key": "SUBSTITUTE",
+      "name": "SUBSTITUTE",
+      "effect": "SUBSTITUTE_EFFECT",
+      "effectId": 79,
+      "power": 0,
+      "type": "NORMAL",
+      "category": "status",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "status",
+      "effects": [
+        {
+          "kind": "deferred",
+          "effect": "SUBSTITUTE_EFFECT"
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "key": "STRUGGLE",
+      "name": "STRUGGLE",
+      "effect": "RECOIL_EFFECT",
+      "effectId": 48,
+      "power": 50,
+      "type": "NORMAL",
+      "category": "physical",
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "highCrit": false,
+      "anim": "contact",
+      "effects": [
+        {
+          "kind": "recoil",
+          "percent": 25
+        }
+      ]
+    }
+  ]
+}

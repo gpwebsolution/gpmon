@@ -1,0 +1,16 @@
+{
+ "id": "gen1_fuchsiacitylaprassigntext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "Nome: LAPRAS",
+    "Conhecido como\no rei dos mares."
+   ]
+  },
+  {
+   "cmd": "dex",
+   "species": "lapras"
+  }
+ ]
+}

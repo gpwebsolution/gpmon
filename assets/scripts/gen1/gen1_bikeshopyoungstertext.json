@@ -1,0 +1,25 @@
+{
+ "id": "gen1_bikeshopyoungstertext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_bicycle",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Uau! Sua BICICLETA\né super legal!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Essas BICICLETAs\nsão legais, mas\nsão muito caras!"
+     ]
+    }
+   ]
+  }
+ ]
+}

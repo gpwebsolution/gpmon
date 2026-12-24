@@ -1,0 +1,585 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "cinnabar_lab_metronome_room",
+ "name": "Cinnabar Lab Metronome Room",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "CINNABAR_LAB_METRONOME_ROOM"
+  },
+  {
+   "name": "displayName",
+   "value": "Cinnabar Lab Metronome Room"
+  },
+  {
+   "name": "tileset",
+   "value": "LAB"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_cinnabar"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    693,
+    693,
+    693,
+    693,
+    693,
+    708,
+    708,
+    708,
+    741,
+    741,
+    741,
+    741,
+    741,
+    709,
+    709,
+    709,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    742,
+    743,
+    694,
+    694,
+    694,
+    694,
+    708,
+    708,
+    697,
+    698,
+    694,
+    694,
+    694,
+    694,
+    709,
+    709,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    694,
+    706,
+    706,
+    694,
+    694,
+    694,
+    694
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_cinnabar_lab_metronome_room_2_7",
+     "type": "warp",
+     "x": 2,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "cinnabar_lab"
+      },
+      {
+       "name": "toX",
+       "value": 12
+      },
+      {
+       "name": "toY",
+       "value": 4
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_cinnabar_lab_metronome_room_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "cinnabar_lab"
+      },
+      {
+       "name": "toX",
+       "value": 12
+      },
+      {
+       "name": "toY",
+       "value": 4
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "sign_cinnabar_lab_metronome_room_0_4",
+     "type": "sign",
+     "x": 0,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Tem uma mensagem\nde e-mail aberta!\n...\nOs 3 pássaros\nlendários Pokémon\nsão ARTICUNO,\nZAPDOS e MOLTRES.\nSuas localizações\nsão desconhecidas.\nNós planejamos ex-\nplorar a caverna\nque existe próxi-\nmo de CERÚLEO.\nDe: EQUIPE DE\nPESQUISA Pokémon\n..."
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CINNABARLABMETRONOMEROOM_PC_KEYBOARD"
+      }
+     ]
+    },
+    {
+     "name": "sign_cinnabar_lab_metronome_room_1_4",
+     "type": "sign",
+     "x": 1,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Tem uma mensagem\nde e-mail aberta!\n...\nOs 3 pássaros\nlendários Pokémon\nsão ARTICUNO,\nZAPDOS e MOLTRES.\nSuas localizações\nsão desconhecidas.\nNós planejamos ex-\nplorar a caverna\nque existe próxi-\nmo de CERÚLEO.\nDe: EQUIPE DE\nPESQUISA Pokémon\n..."
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CINNABARLABMETRONOMEROOM_PC_MONITOR"
+      }
+     ]
+    },
+    {
+     "name": "sign_cinnabar_lab_metronome_room_2_1",
+     "type": "sign",
+     "x": 2,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Um cachimbo âmbar!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CINNABARLABMETRONOMEROOM_AMBER_PIPE"
+      }
+     ]
+    },
+    {
+     "name": "npc_cinnabar_lab_metronome_room_7_2",
+     "type": "npc",
+     "x": 7,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "cinnabar_lab_metronome_room_text_cinnabarlabmetronomeroom_scientist1"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SCIENTIST"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CINNABARLABMETRONOMEROOM_SCIENTIST1"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Tch-tch-tch!",
+        "Eu fiz uma MT\nbem interessante!",
+        "Ela pode causar\ntudo quanto é\ntipo de diversão!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_cinnabar_lab_metronome_room_2_3",
+     "type": "npc",
+     "x": 2,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "cinnabar_lab_metronome_room_text_cinnabarlabmetronomeroom_scientist2"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "LEFT_RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SCIENTIST"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CINNABARLABMETRONOMEROOM_SCIENTIST2"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "EEVEE pode evoluir\nem 1 de 3 tipos\nde Pokémon."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

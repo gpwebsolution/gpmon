@@ -1,0 +1,45 @@
+{
+ "id": "gen1_ceruleangymgymguidetext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cerulean_gym_4_2",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Você venceu a\nMISTY! O que foi\nque eu disse?",
+      "Você e eu garoto,\nsomos uma bela\nde uma equipe!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_beat_misty",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Você venceu a\nMISTY! O que foi\nque eu disse?",
+        "Você e eu garoto,\nsomos uma bela\nde uma equipe!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "E aí! Campeão em\nconstrução!",
+        "Aqui vai o meu\nconselho!",
+        "A LÍDER, MISTY,\né profissional em\nPokémon de ÁGUA!",
+        "Você pode drenar a\náguá deles com\nseus Pokémon do\ntipo planta!",
+        "Ou, torrar eles\ncom eletricidade!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

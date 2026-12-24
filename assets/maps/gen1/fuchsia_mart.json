@@ -1,0 +1,584 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "fuchsia_mart",
+ "name": "Fuchsia Mart",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "FUCHSIA_MART"
+  },
+  {
+   "name": "displayName",
+   "value": "Fuchsia Mart"
+  },
+  {
+   "name": "tileset",
+   "value": "MART"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_center"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    252,
+    252,
+    254,
+    254,
+    254,
+    254,
+    252,
+    252,
+    253,
+    253,
+    255,
+    255,
+    255,
+    255,
+    253,
+    253,
+    233,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    256,
+    257,
+    235,
+    235,
+    256,
+    257,
+    256,
+    257,
+    237,
+    258,
+    233,
+    235,
+    260,
+    261,
+    260,
+    261,
+    233,
+    259,
+    233,
+    235,
+    235,
+    235,
+    235,
+    235,
+    262,
+    263,
+    233,
+    235,
+    235,
+    235,
+    235,
+    235,
+    233,
+    235,
+    235,
+    251,
+    251,
+    235,
+    235,
+    235
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_fuchsia_mart_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "fuchsia_city"
+      },
+      {
+       "name": "toX",
+       "value": 5
+      },
+      {
+       "name": "toY",
+       "value": 13
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_fuchsia_mart_4_7",
+     "type": "warp",
+     "x": 4,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "fuchsia_city"
+      },
+      {
+       "name": "toX",
+       "value": 5
+      },
+      {
+       "name": "toY",
+       "value": 13
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_fuchsia_mart_0_5",
+     "type": "npc",
+     "x": 0,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_mart_text_fuchsiamart_clerk"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "shop"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_CLERK"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAMART_CLERK"
+      },
+      {
+       "name": "shopId",
+       "value": "fuchsia_mart_clerk"
+      },
+      {
+       "name": "lines",
+       "value": []
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_fuchsia_mart_4_2",
+     "type": "npc",
+     "x": 4,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_mart_text_fuchsiamart_middle_aged_man"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_MIDDLE_AGED_MAN"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAMART_MIDDLE_AGED_MAN"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Você já tem uma\nbandeira da ZONA\nDO SAFARI?",
+        "Que tal cartas\nou calendários?"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_fuchsia_mart_6_5",
+     "type": "npc",
+     "x": 6,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "fuchsia_mart_text_fuchsiamart_cooltrainer_f"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "UP_DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_COOLTRAINER_F"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_FUCHSIAMART_COOLTRAINER_F"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Você já usou um\nX AGILIDADE?\nEle aumenta a ve-\nlocidade dos seus\nPokémon durante\numa batalha!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

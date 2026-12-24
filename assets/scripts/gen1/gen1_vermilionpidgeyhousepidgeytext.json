@@ -1,0 +1,15 @@
+{
+ "id": "gen1_vermilionpidgeyhousepidgeytext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "PIDGEY: Kurukkoo!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "pidgey"
+  }
+ ]
+}

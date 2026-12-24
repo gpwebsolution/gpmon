@@ -1,0 +1,54 @@
+{
+ "id": "gen1_blueshousedaisysittingtext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_town_map",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Use o MAPA para\ndescobrir onde\nvocê está."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_pokedex",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Vovô te enviou num\ntipo de jornada?\nAqui, isso pode\nte ajudar!"
+       ]
+      },
+      {
+       "cmd": "giveItem",
+       "item": "town_map",
+       "count": 1
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "<PLAYER> ganhou\num Mapa!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_town_map"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Oi, <PLAYER>!\n<RIVAL> está no\nlaboratório\ndo Vovô."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

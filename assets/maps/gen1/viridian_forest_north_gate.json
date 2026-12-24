@@ -1,0 +1,647 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "viridian_forest_north_gate",
+ "name": "Viridian Forest North Gate",
+ "width": 10,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "VIRIDIAN_FOREST_NORTH_GATE"
+  },
+  {
+   "name": "displayName",
+   "value": "Viridian Forest North Gate"
+  },
+  {
+   "name": "tileset",
+   "value": "FOREST_GATE"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_city"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    292,
+    292,
+    292,
+    292,
+    292,
+    294,
+    292,
+    292,
+    292,
+    292,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    295,
+    293,
+    293,
+    293,
+    293,
+    293,
+    297,
+    293,
+    297,
+    295,
+    296,
+    293,
+    293,
+    293,
+    293,
+    293,
+    298,
+    293,
+    298,
+    296,
+    295,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    293,
+    295,
+    296,
+    293,
+    293,
+    293,
+    293,
+    293,
+    297,
+    293,
+    297,
+    296,
+    295,
+    293,
+    293,
+    293,
+    293,
+    293,
+    298,
+    293,
+    298,
+    295,
+    296,
+    293,
+    293,
+    293,
+    299,
+    299,
+    293,
+    293,
+    293,
+    296
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 10,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_viridian_forest_north_gate_4_0",
+     "type": "warp",
+     "x": 4,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_2"
+      },
+      {
+       "name": "toX",
+       "value": 3
+      },
+      {
+       "name": "toY",
+       "value": 11
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_viridian_forest_north_gate_5_0",
+     "type": "warp",
+     "x": 5,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_2"
+      },
+      {
+       "name": "toX",
+       "value": 3
+      },
+      {
+       "name": "toY",
+       "value": 11
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_viridian_forest_north_gate_4_7",
+     "type": "warp",
+     "x": 4,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "viridian_forest"
+      },
+      {
+       "name": "toX",
+       "value": 1
+      },
+      {
+       "name": "toY",
+       "value": 0
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_viridian_forest_north_gate_5_7",
+     "type": "warp",
+     "x": 5,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "viridian_forest"
+      },
+      {
+       "name": "toX",
+       "value": 1
+      },
+      {
+       "name": "toY",
+       "value": 0
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_viridian_forest_north_gate_3_2",
+     "type": "npc",
+     "x": 3,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "viridian_forest_north_gate_text_viridianforestnorthgate_super_nerd"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SUPER_NERD"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_VIRIDIANFORESTNORTHGATE_SUPER_NERD"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Muitos Pokémon\nvivem apenas em\nflorestas e\ncavernas.",
+        "Você precisa olhar\npor toda parte se\nquiser pegar mais\ntipos diferentes."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_viridian_forest_north_gate_2_5",
+     "type": "npc",
+     "x": 2,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "viridian_forest_north_gate_text_viridianforestnorthgate_gramps"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GRAMPS"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_VIRIDIANFORESTNORTHGATE_GRAMPS"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Você reparou nos\narbustos ao longo\nda rota?",
+        "Eles podem ser\ncortados com uma\ntécnica especial\nde um Pokémon."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

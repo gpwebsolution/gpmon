@@ -1,0 +1,15 @@
+{
+ "id": "gen1_lavendercubonehousecubonetext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "CUBONE: Kyarugoo!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "cubone"
+  }
+ ]
+}

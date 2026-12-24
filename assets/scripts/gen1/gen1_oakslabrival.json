@@ -1,0 +1,58 @@
+{
+ "id": "gen1_oakslabrival",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_oaks_lab_4_3",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Meu POKéMON\nparece bem mais\nforte."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "starter",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "<RIVAL>: Espere,\n<PLAYER>!\nVamos ver quem\né melhor!"
+       ]
+      },
+      {
+       "cmd": "battle",
+       "trainer": "trainer_oaks_lab_4_3"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_battled_rival_in_oaks_lab"
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "<RIVAL>: O quê?\nInacreditável!\nEscolhi o POKéMON\nerrado!",
+        "<RIVAL>: Tudo bem!\nVou treinar meu\nPOKéMON e ficar\nmais forte!",
+        "<RIVAL>: Até mais,\n<PLAYER>! Vovô,\ntchau!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "<RIVAL>: E aí,\n<PLAYER>! O vovô\nnão está aqui!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

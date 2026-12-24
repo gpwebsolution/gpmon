@@ -1,0 +1,64 @@
+{
+ "id": "gen1_ceruleanbadgehousemiddleagedmantext",
+ "commands": [
+  {
+   "cmd": "badgeMenu",
+   "intro": [
+    "INSÍGNIAS Pokémon\nsão conquistadas\napenas pelos mais\nhabilidosos dos\ntreinadores.",
+    "Vejo que você tem\npelo menos uma.",
+    "Essas INSÍGNIAS\ntambém guardam\nalguns segredos\nincríveis!"
+   ],
+   "prompt": [
+    "Então...",
+    "Você vai querer\nver a descrição\nde qual INSÍGNIA?"
+   ],
+   "labels": [
+    "Rocha",
+    "Onda",
+    "Brasa",
+    "Folha",
+    "Faísca",
+    "Vento",
+    "Gelo",
+    "Liga"
+   ],
+   "descriptions": [
+    [
+     "O ATAQUE de todos\nPokémon aumentará\num pouco.",
+     "Também te permite\nusar CLARÃO em\nqualquer momento."
+    ],
+    [
+     "Pokémon até o <nivel>30\nvão te obedecer.",
+     "Um pouco mais, e\nficarão rebeldes!",
+     "Também te permite\nusar CORTAR fora\ndas batalhas."
+    ],
+    [
+     "A AGILIDADE de\ntodos os Pokémon\nsubirá um pouco.",
+     "Também te permite\nusar VOAR fora\ndas batalhas."
+    ],
+    [
+     "Pokémon até o <nivel>50\nvão te obedecer.",
+     "Um pouco mais, e\nficarão rebeldes!",
+     "Também te permite\nusar SUPERFORÇA\nfora de batalhas."
+    ],
+    [
+     "A DEFESA de todos\nPokémon aumentará\num pouco.",
+     "Também te permite\nusar SURFAR fora\ndas batalhas."
+    ],
+    [
+     "Pokémon até o <nivel>70\nvão te obedecer.",
+     "Um pouco mais, e\nficarão rebeldes!"
+    ],
+    [
+     "O poder ESPECIAL\ndos seus Pokémon\nsubirá um pouco."
+    ],
+    [
+     "Todos os Pokémon\nirão te obedecer!"
+    ]
+   ],
+   "farewell": [
+    "Venha me visitar\nsempre que quiser."
+   ]
+  }
+ ]
+}

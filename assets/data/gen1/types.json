@@ -1,0 +1,512 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "count": 15,
+    "matchupCount": 82
+  },
+  "types": [
+    {
+      "index": 0,
+      "key": "NORMAL",
+      "name": "NORMAL",
+      "category": "physical"
+    },
+    {
+      "index": 1,
+      "key": "FIGHTING",
+      "name": "FIGHTING",
+      "category": "physical"
+    },
+    {
+      "index": 2,
+      "key": "FLYING",
+      "name": "FLYING",
+      "category": "physical"
+    },
+    {
+      "index": 3,
+      "key": "POISON",
+      "name": "POISON",
+      "category": "physical"
+    },
+    {
+      "index": 4,
+      "key": "GROUND",
+      "name": "GROUND",
+      "category": "physical"
+    },
+    {
+      "index": 5,
+      "key": "ROCK",
+      "name": "ROCK",
+      "category": "physical"
+    },
+    {
+      "index": 7,
+      "key": "BUG",
+      "name": "BUG",
+      "category": "physical"
+    },
+    {
+      "index": 8,
+      "key": "GHOST",
+      "name": "GHOST",
+      "category": "physical"
+    },
+    {
+      "index": 20,
+      "key": "FIRE",
+      "name": "FIRE",
+      "category": "special"
+    },
+    {
+      "index": 21,
+      "key": "WATER",
+      "name": "WATER",
+      "category": "special"
+    },
+    {
+      "index": 22,
+      "key": "GRASS",
+      "name": "GRASS",
+      "category": "special"
+    },
+    {
+      "index": 23,
+      "key": "ELECTRIC",
+      "name": "ELECTRIC",
+      "category": "special"
+    },
+    {
+      "index": 24,
+      "key": "PSYCHIC",
+      "name": "PSYCHIC",
+      "category": "special"
+    },
+    {
+      "index": 25,
+      "key": "ICE",
+      "name": "ICE",
+      "category": "special"
+    },
+    {
+      "index": 26,
+      "key": "DRAGON",
+      "name": "DRAGON",
+      "category": "special"
+    }
+  ],
+  "matchups": [
+    {
+      "attacker": "WATER",
+      "defender": "FIRE",
+      "factor": 20
+    },
+    {
+      "attacker": "FIRE",
+      "defender": "GRASS",
+      "factor": 20
+    },
+    {
+      "attacker": "FIRE",
+      "defender": "ICE",
+      "factor": 20
+    },
+    {
+      "attacker": "GRASS",
+      "defender": "WATER",
+      "factor": 20
+    },
+    {
+      "attacker": "ELECTRIC",
+      "defender": "WATER",
+      "factor": 20
+    },
+    {
+      "attacker": "WATER",
+      "defender": "ROCK",
+      "factor": 20
+    },
+    {
+      "attacker": "GROUND",
+      "defender": "FLYING",
+      "factor": 0
+    },
+    {
+      "attacker": "WATER",
+      "defender": "WATER",
+      "factor": 5
+    },
+    {
+      "attacker": "FIRE",
+      "defender": "FIRE",
+      "factor": 5
+    },
+    {
+      "attacker": "ELECTRIC",
+      "defender": "ELECTRIC",
+      "factor": 5
+    },
+    {
+      "attacker": "ICE",
+      "defender": "ICE",
+      "factor": 5
+    },
+    {
+      "attacker": "GRASS",
+      "defender": "GRASS",
+      "factor": 5
+    },
+    {
+      "attacker": "PSYCHIC",
+      "defender": "PSYCHIC",
+      "factor": 5
+    },
+    {
+      "attacker": "FIRE",
+      "defender": "WATER",
+      "factor": 5
+    },
+    {
+      "attacker": "GRASS",
+      "defender": "FIRE",
+      "factor": 5
+    },
+    {
+      "attacker": "WATER",
+      "defender": "GRASS",
+      "factor": 5
+    },
+    {
+      "attacker": "ELECTRIC",
+      "defender": "GRASS",
+      "factor": 5
+    },
+    {
+      "attacker": "NORMAL",
+      "defender": "ROCK",
+      "factor": 5
+    },
+    {
+      "attacker": "NORMAL",
+      "defender": "GHOST",
+      "factor": 0
+    },
+    {
+      "attacker": "GHOST",
+      "defender": "GHOST",
+      "factor": 20
+    },
+    {
+      "attacker": "FIRE",
+      "defender": "BUG",
+      "factor": 20
+    },
+    {
+      "attacker": "FIRE",
+      "defender": "ROCK",
+      "factor": 5
+    },
+    {
+      "attacker": "WATER",
+      "defender": "GROUND",
+      "factor": 20
+    },
+    {
+      "attacker": "ELECTRIC",
+      "defender": "GROUND",
+      "factor": 0
+    },
+    {
+      "attacker": "ELECTRIC",
+      "defender": "FLYING",
+      "factor": 20
+    },
+    {
+      "attacker": "GRASS",
+      "defender": "GROUND",
+      "factor": 20
+    },
+    {
+      "attacker": "GRASS",
+      "defender": "BUG",
+      "factor": 5
+    },
+    {
+      "attacker": "GRASS",
+      "defender": "POISON",
+      "factor": 5
+    },
+    {
+      "attacker": "GRASS",
+      "defender": "ROCK",
+      "factor": 20
+    },
+    {
+      "attacker": "GRASS",
+      "defender": "FLYING",
+      "factor": 5
+    },
+    {
+      "attacker": "ICE",
+      "defender": "WATER",
+      "factor": 5
+    },
+    {
+      "attacker": "ICE",
+      "defender": "GRASS",
+      "factor": 20
+    },
+    {
+      "attacker": "ICE",
+      "defender": "GROUND",
+      "factor": 20
+    },
+    {
+      "attacker": "ICE",
+      "defender": "FLYING",
+      "factor": 20
+    },
+    {
+      "attacker": "FIGHTING",
+      "defender": "NORMAL",
+      "factor": 20
+    },
+    {
+      "attacker": "FIGHTING",
+      "defender": "POISON",
+      "factor": 5
+    },
+    {
+      "attacker": "FIGHTING",
+      "defender": "FLYING",
+      "factor": 5
+    },
+    {
+      "attacker": "FIGHTING",
+      "defender": "PSYCHIC",
+      "factor": 5
+    },
+    {
+      "attacker": "FIGHTING",
+      "defender": "BUG",
+      "factor": 5
+    },
+    {
+      "attacker": "FIGHTING",
+      "defender": "ROCK",
+      "factor": 20
+    },
+    {
+      "attacker": "FIGHTING",
+      "defender": "ICE",
+      "factor": 20
+    },
+    {
+      "attacker": "FIGHTING",
+      "defender": "GHOST",
+      "factor": 0
+    },
+    {
+      "attacker": "POISON",
+      "defender": "GRASS",
+      "factor": 20
+    },
+    {
+      "attacker": "POISON",
+      "defender": "POISON",
+      "factor": 5
+    },
+    {
+      "attacker": "POISON",
+      "defender": "GROUND",
+      "factor": 5
+    },
+    {
+      "attacker": "POISON",
+      "defender": "BUG",
+      "factor": 20
+    },
+    {
+      "attacker": "POISON",
+      "defender": "ROCK",
+      "factor": 5
+    },
+    {
+      "attacker": "POISON",
+      "defender": "GHOST",
+      "factor": 5
+    },
+    {
+      "attacker": "GROUND",
+      "defender": "FIRE",
+      "factor": 20
+    },
+    {
+      "attacker": "GROUND",
+      "defender": "ELECTRIC",
+      "factor": 20
+    },
+    {
+      "attacker": "GROUND",
+      "defender": "GRASS",
+      "factor": 5
+    },
+    {
+      "attacker": "GROUND",
+      "defender": "BUG",
+      "factor": 5
+    },
+    {
+      "attacker": "GROUND",
+      "defender": "ROCK",
+      "factor": 20
+    },
+    {
+      "attacker": "GROUND",
+      "defender": "POISON",
+      "factor": 20
+    },
+    {
+      "attacker": "FLYING",
+      "defender": "ELECTRIC",
+      "factor": 5
+    },
+    {
+      "attacker": "FLYING",
+      "defender": "FIGHTING",
+      "factor": 20
+    },
+    {
+      "attacker": "FLYING",
+      "defender": "BUG",
+      "factor": 20
+    },
+    {
+      "attacker": "FLYING",
+      "defender": "GRASS",
+      "factor": 20
+    },
+    {
+      "attacker": "FLYING",
+      "defender": "ROCK",
+      "factor": 5
+    },
+    {
+      "attacker": "PSYCHIC",
+      "defender": "FIGHTING",
+      "factor": 20
+    },
+    {
+      "attacker": "PSYCHIC",
+      "defender": "POISON",
+      "factor": 20
+    },
+    {
+      "attacker": "BUG",
+      "defender": "FIRE",
+      "factor": 5
+    },
+    {
+      "attacker": "BUG",
+      "defender": "GRASS",
+      "factor": 20
+    },
+    {
+      "attacker": "BUG",
+      "defender": "FIGHTING",
+      "factor": 5
+    },
+    {
+      "attacker": "BUG",
+      "defender": "FLYING",
+      "factor": 5
+    },
+    {
+      "attacker": "BUG",
+      "defender": "PSYCHIC",
+      "factor": 20
+    },
+    {
+      "attacker": "BUG",
+      "defender": "GHOST",
+      "factor": 5
+    },
+    {
+      "attacker": "BUG",
+      "defender": "POISON",
+      "factor": 20
+    },
+    {
+      "attacker": "ROCK",
+      "defender": "FIRE",
+      "factor": 20
+    },
+    {
+      "attacker": "ROCK",
+      "defender": "FIGHTING",
+      "factor": 5
+    },
+    {
+      "attacker": "ROCK",
+      "defender": "GROUND",
+      "factor": 5
+    },
+    {
+      "attacker": "ROCK",
+      "defender": "FLYING",
+      "factor": 20
+    },
+    {
+      "attacker": "ROCK",
+      "defender": "BUG",
+      "factor": 20
+    },
+    {
+      "attacker": "ROCK",
+      "defender": "ICE",
+      "factor": 20
+    },
+    {
+      "attacker": "GHOST",
+      "defender": "NORMAL",
+      "factor": 0
+    },
+    {
+      "attacker": "GHOST",
+      "defender": "PSYCHIC",
+      "factor": 0
+    },
+    {
+      "attacker": "FIRE",
+      "defender": "DRAGON",
+      "factor": 5
+    },
+    {
+      "attacker": "WATER",
+      "defender": "DRAGON",
+      "factor": 5
+    },
+    {
+      "attacker": "ELECTRIC",
+      "defender": "DRAGON",
+      "factor": 5
+    },
+    {
+      "attacker": "GRASS",
+      "defender": "DRAGON",
+      "factor": 5
+    },
+    {
+      "attacker": "ICE",
+      "defender": "DRAGON",
+      "factor": 20
+    },
+    {
+      "attacker": "DRAGON",
+      "defender": "DRAGON",
+      "factor": 20
+    }
+  ]
+}

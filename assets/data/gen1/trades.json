@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "count": 10
+  },
+  "trades": [
+    {
+      "id": "terry",
+      "giveSpecies": "nidorino",
+      "receiveSpecies": "nidorina",
+      "nickname": "TERRY",
+      "dialogSet": "casual",
+      "textId": "TEXT_ROUTE11GATE2F_YOUNGSTER"
+    },
+    {
+      "id": "marcel",
+      "giveSpecies": "abra",
+      "receiveSpecies": "mrmime",
+      "nickname": "MARCEL",
+      "dialogSet": "casual",
+      "textId": "TEXT_ROUTE2TRADEHOUSE_GAMEBOY_KID"
+    },
+    {
+      "id": "chikuchiku",
+      "giveSpecies": "butterfree",
+      "receiveSpecies": "beedrill",
+      "nickname": "CHIKUCHIKU",
+      "dialogSet": "happy",
+      "textId": null
+    },
+    {
+      "id": "sailor",
+      "giveSpecies": "ponyta",
+      "receiveSpecies": "seel",
+      "nickname": "SAILOR",
+      "dialogSet": "casual",
+      "textId": "TEXT_CINNABARLABFOSSILROOM_SCIENTIST2"
+    },
+    {
+      "id": "dux",
+      "giveSpecies": "spearow",
+      "receiveSpecies": "farfetchd",
+      "nickname": "DUX",
+      "dialogSet": "happy",
+      "textId": "TEXT_VERMILIONTRADEHOUSE_LITTLE_GIRL"
+    },
+    {
+      "id": "marc",
+      "giveSpecies": "slowbro",
+      "receiveSpecies": "lickitung",
+      "nickname": "MARC",
+      "dialogSet": "casual",
+      "textId": "TEXT_ROUTE18GATE2F_YOUNGSTER"
+    },
+    {
+      "id": "lola",
+      "giveSpecies": "poliwhirl",
+      "receiveSpecies": "jynx",
+      "nickname": "LOLA",
+      "dialogSet": "evolution",
+      "textId": "TEXT_CERULEANTRADEHOUSE_GAMBLER"
+    },
+    {
+      "id": "doris",
+      "giveSpecies": "raichu",
+      "receiveSpecies": "electrode",
+      "nickname": "DORIS",
+      "dialogSet": "evolution",
+      "textId": "TEXT_CINNABARLABTRADEROOM_GRAMPS"
+    },
+    {
+      "id": "crinkles",
+      "giveSpecies": "venonat",
+      "receiveSpecies": "tangela",
+      "nickname": "CRINKLES",
+      "dialogSet": "happy",
+      "textId": "TEXT_CINNABARLABTRADEROOM_BEAUTY"
+    },
+    {
+      "id": "spot",
+      "giveSpecies": "nidoranm",
+      "receiveSpecies": "nidoranf",
+      "nickname": "SPOT",
+      "dialogSet": "happy",
+      "textId": "TEXT_UNDERGROUNDPATHROUTE5_LITTLE_GIRL"
+    }
+  ]
+}

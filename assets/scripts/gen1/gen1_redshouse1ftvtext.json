@@ -1,0 +1,27 @@
+{
+ "id": "gen1_redshouse1ftvtext",
+ "commands": [
+  {
+   "cmd": "ifFacing",
+   "dir": "up",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Está passando um\nfilme na tv...",
+      "Quatro meninos\nandando nos\ntrilhos de trêm.",
+      "Melhor eu\nir agora."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Opa, lado errado."
+     ]
+    }
+   ]
+  }
+ ]
+}

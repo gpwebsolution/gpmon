@@ -1,0 +1,44 @@
+{
+ "id": "gen1_saffrongymgymguidetext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_saffron_gym_9_8",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Poderes psíquicos,\nhmm?",
+      "Se eu tivesse\nisso, teria feito\numa boa nota nos\ncaça-níqueis!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_beat_sabrina",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Poderes psíquicos,\nhmm?",
+        "Se eu tivesse\nisso, teria feito\numa boa nota nos\ncaça-níqueis!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "E aí! Campeão em\nconstrução!",
+        "Os Pokémon da LÍ-\nDER SABRINA usam\npoderes psíquicos\nem vez de força!",
+        "Pokémon Lutadores\nsão fracos contra\ngolpes psíquicos!",
+        "Vão virar geleia\nantes mesmo de\nmirar o soco!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

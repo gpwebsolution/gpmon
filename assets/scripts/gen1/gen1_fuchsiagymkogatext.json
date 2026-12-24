@@ -1,0 +1,90 @@
+{
+ "id": "gen1_fuchsiagymkogatext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_fuchsia_gym_4_10",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_tm06",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Quando são afeta-\ndos pelo TÓXICO,\nPokémon sofrerão\ncada vez mais\nconforme a luta\nprogride!",
+        "Isso com certeza\naterrorizará os\nadversários!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Agora que você tem\na INSÍGNIA ALMA\na DEFESA de todos\nos seus Pokémon\nirá aumentar!",
+        "Ela também permite\nque você use a MO\nSURFAR fora das\nbatalhas!",
+        "Ah! Fique com\nisso também!"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "MT06 contém\nTÓXICO!",
+        "É uma técnica\nsecreta de mais\nde 400 anos!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_tm06"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "KOGA: Fwahahaha!",
+      "Uma mera criança\ncomo você ousa\nme desafiar?",
+      "Muito bem, eu vou\nte mostrar o ver-\ndeiro terror de\num mestre ninja!",
+      "Você sentirá o de-\nsespero de minhas\ntécnicas de sono\ne envenenamento!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_fuchsia_gym_4_10"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Humph!\nVocê provou o\nseu valor!",
+      "Aqui! Fique com a\nINSÍGNIA DA ALMA!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Agora que você tem\na INSÍGNIA ALMA\na DEFESA de todos\nos seus Pokémon\nirá aumentar!",
+      "Ela também permite\nque você use a MO\nSURFAR fora das\nbatalhas!",
+      "Ah! Fique com\nisso também!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "MT06 contém\nTÓXICO!",
+      "É uma técnica\nsecreta de mais\nde 400 anos!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm06"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_koga"
+    }
+   ]
+  }
+ ]
+}

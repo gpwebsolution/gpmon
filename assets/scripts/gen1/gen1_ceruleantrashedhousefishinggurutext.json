@@ -1,0 +1,30 @@
+{
+ "id": "gen1_ceruleantrashedhousefishinggurutext",
+ "commands": [
+  {
+   "cmd": "ifItem",
+   "item": "tm28",
+   "count": 1,
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "O que está perdido\nestá perdido!",
+      "Eu decidi que vou\nensinar o DIGLETT\na CAVAR sem a MT!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Esses malditos\nROCKETs!",
+      "Olha o que\nfizeram aqui!",
+      "Roubaram minha MT\npara ensinar os\nPokémon como\nCAVAR buracos!",
+      "Isso me deu um\nbaita prejuízo!"
+     ]
+    }
+   ]
+  }
+ ]
+}

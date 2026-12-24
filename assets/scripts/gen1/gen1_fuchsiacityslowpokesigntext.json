@@ -1,0 +1,16 @@
+{
+ "id": "gen1_fuchsiacityslowpokesigntext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "Nome: SLOWPOKE",
+    "Amigável e também\nmuito vagaroso."
+   ]
+  },
+  {
+   "cmd": "dex",
+   "species": "slowpoke"
+  }
+ ]
+}

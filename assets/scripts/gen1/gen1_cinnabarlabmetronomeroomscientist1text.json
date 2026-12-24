@@ -1,0 +1,43 @@
+{
+ "id": "gen1_cinnabarlabmetronomeroomscientist1text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_tm35",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Tch-tch-tch!\nEsse é o som de\num METRÔNOMO!",
+      "Ele engana o cére-\nbro do Pokémon e\nfaz ele usar mo-\nvimentos que ele\nnão aprendeu!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Tch-tch-tch!",
+      "Eu fiz uma MT\nbem interessante!",
+      "Ela pode causar\ntudo quanto é\ntipo de diversão!"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "tm35",
+     "count": 1
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na MT35!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm35"
+    }
+   ]
+  }
+ ]
+}

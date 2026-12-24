@@ -1,0 +1,143 @@
+{
+ "id": "gen1_oakslabcharmanderpokeball",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "starter",
+   "then": [
+    {
+     "cmd": "face",
+     "npc": "TEXT_OAKSLAB_OAK1",
+     "dir": "down"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Esse é o último\nPOKéMON do PROF.\nCARVALHO!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_oak_asked_to_choose_mon",
+     "then": [
+      {
+       "cmd": "face",
+       "npc": "TEXT_OAKSLAB_OAK1",
+       "dir": "down"
+      },
+      {
+       "cmd": "face",
+       "npc": "TEXT_OAKSLAB_RIVAL",
+       "dir": "right"
+      },
+      {
+       "cmd": "starterDex",
+       "species": "charmander"
+      },
+      {
+       "cmd": "wait",
+       "frames": 10
+      },
+      {
+       "cmd": "yesNo",
+       "labels": [
+        "SIM",
+        "NÃO"
+       ],
+       "text": [
+        "Então você quer o\nPOKéMON de fogo,\nCHARMANDER?"
+       ],
+       "then": [
+        {
+         "cmd": "setFlag",
+         "flag": "starter"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "starter:charmander"
+        },
+        {
+         "cmd": "giveCreature",
+         "species": "charmander",
+         "level": 5
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "followed_oak_into_lab"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "oak_appeared_in_pallet"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "got_starter"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_oak_asked_to_choose_mon"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "oak_lab_intro_done"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "Este POKéMON é\nmuito energético!"
+         ]
+        },
+        {
+         "cmd": "playJingle",
+         "asset": "jingle_key"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "<PLAYER> recebeu\nCHARMANDER!"
+         ]
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "<RIVAL>: Espere,\n<PLAYER>!\nVamos ver quem\né melhor!"
+         ]
+        },
+        {
+         "cmd": "battle",
+         "trainer": "trainer_oaks_lab_4_3"
+        },
+        {
+         "cmd": "heal"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_battled_rival_in_oaks_lab"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "<RIVAL>: O quê?\nInacreditável!\nEscolhi o POKéMON\nerrado!",
+          "<RIVAL>: Tudo bem!\nVou treinar meu\nPOKéMON e ficar\nmais forte!",
+          "<RIVAL>: Até mais,\n<PLAYER>! Vovô,\ntchau!"
+         ]
+        }
+       ],
+       "else": []
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Essas são Poké\nBOLAs. Elas\ncontém Pokémon!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

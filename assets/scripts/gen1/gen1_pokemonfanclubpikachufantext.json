@@ -1,0 +1,33 @@
+{
+ "id": "gen1_pokemonfanclubpikachufantext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_pikachu_fan_boast",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Hum! Meu PIKACHU\né duas vezes mais\nfofo aquele peixe!"
+     ]
+    },
+    {
+     "cmd": "clearFlag",
+     "flag": "event_pikachu_fan_boast"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Não quer admirar\na adorável cauda\ndo meu PIKACHU?"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_seel_fan_boast"
+    }
+   ]
+  }
+ ]
+}

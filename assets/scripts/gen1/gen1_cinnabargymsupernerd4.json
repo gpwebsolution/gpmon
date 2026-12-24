@@ -1,0 +1,51 @@
+{
+ "id": "gen1_cinnabargymsupernerd4",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cinnabar_gym_11_8",
+   "then": [
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_3"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE3_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Eu gostaria que\nexistisse um\nPokémon ladrão!\nEu iria usar\num desses!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu apenas gosto de\nPokémon de fogo!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_cinnabar_gym_11_8"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_3"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE3_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Eu gostaria que\nexistisse um\nPokémon ladrão!\nEu iria usar\num desses!"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "gen1_viridiangymgiovannitext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_viridian_gym_2_1",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_tm27",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Tendo perdido, não\npoderei mais\nencarar meus\nsubordinados!\nA EQUIPE ROCKET\nestá acabada,\npara sempre!",
+        "Irei dedicar minha\nvida ao estudo\ndos Pokémon!",
+        "Que possamos nos\nencontrar nova-\nmente um dia!\nAdeus!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "A INSÍGNIA TERRA\nfaz os Pokémon de\nqualquer nível te\nobedecerem!",
+        "É a evidência da\nsua maestria como\ntreinador Pokémon!",
+        "Com ela, você\npoderá entrar na\nLIGA Pokémon!",
+        "E isso aqui, é um\npresente meu para\no seu desafio da\nLIGA Pokémon!"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "<PLAYER> recebeu\na MT27!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_tm27"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Fwahahaha! Esse é\nmeu esconderijo!",
+      "Eu planejei res-\nsucitar a EQUIPE\nROCKET aqui!",
+      "Mas, você me pegou\nnovamente! Então\nque seja! Dessa\nvez, não vou me\nsegurar!",
+      "Mais uma vez, \nvocê enfrentará\nGIOVANNI, o maior\ndos treinadores!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_viridian_gym_2_1"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Ha!\nEssa batalha foi\nmesmo intensa!\nVocê venceu! Como\nprova, aqui está\na INSÍGNIA TERRA!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "A INSÍGNIA TERRA\nfaz os Pokémon de\nqualquer nível te\nobedecerem!",
+      "É a evidência da\nsua maestria como\ntreinador Pokémon!",
+      "Com ela, você\npoderá entrar na\nLIGA Pokémon!",
+      "E isso aqui, é um\npresente meu para\no seu desafio da\nLIGA Pokémon!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na MT27!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm27"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_viridian_gym_giovanni"
+    }
+   ]
+  }
+ ]
+}

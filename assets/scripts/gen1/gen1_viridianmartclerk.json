@@ -1,0 +1,68 @@
+{
+ "id": "gen1_viridianmartclerk",
+ "commands": [
+  {
+   "cmd": "ifItem",
+   "item": "oaks_parcel",
+   "count": 1,
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "ATENDENTE: O pacote do\nPROF. CARVALHO?\nEntregue-o logo!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_pokedex",
+     "then": [
+      {
+       "cmd": "shop",
+       "id": "viridian_mart_clerk"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifFlag",
+       "flag": "event_got_oaks_parcel",
+       "then": [
+        {
+         "cmd": "text",
+         "text": [
+          "ATENDENTE: O PROF.\nCARVALHO está\nesperando por você!"
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "text",
+         "text": [
+          "ATENDENTE: Oi! Você é o\najudante do PROF.\nCARVALHO?",
+          "Ele pediu para eu\nentregar este pacote\na você."
+         ]
+        },
+        {
+         "cmd": "giveItem",
+         "item": "oaks_parcel",
+         "count": 1
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_got_oaks_parcel"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "<PLAYER> recebeu o\nPACOTE DO CARVALHO!"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

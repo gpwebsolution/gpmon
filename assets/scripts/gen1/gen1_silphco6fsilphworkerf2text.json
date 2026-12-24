@@ -1,0 +1,39 @@
+{
+ "id": "gen1_silphco6fsilphworkerf2text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_silph_co_giovanni",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "A EQUIPE ROCKET\nfugiu por sua\ncausa!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_silph_co_11f_6_9",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "A EQUIPE ROCKET\nfugiu por sua\ncausa!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "A EQUIPE ROCKET\nestá tentando do-\nminar o mundo\nusando Pokémon!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "gen1_ceruleancityrival",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cerulean_city_20_2",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Ei,\nsabe de uma coisa?",
+      "Fui visitar o BILL\ne ele me mostrou\nos POKéMON raros\ndele!",
+      "Isso adicionou\nmuitas páginas à\nminha POKéDEX!",
+      "Afinal, o BILL é\nfamoso como um\nMANÍACO dos\nPOKéMON!",
+      "Ele inventou o\nSISTEMA DE\nARMAZENAMENTO\ndo PC!",
+      "Já que você usa\no sistema dele,\nvá agradecer!",
+      "Bom, melhor eu\nir andando!\nAté mais!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: E aí!\n<PLAYER>!",
+      "Você está tendo\nmuito trabalho\naí atrás?",
+      "Eu estou ótimo!\nCapturei vários\nPokémon que são\nfortes e astutos!",
+      "Vamos lá, me\nmostre quais você\npegou, <PLAYER>!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_cerulean_city_20_2"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cerulean_rival"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Ei,\nsabe de uma coisa?",
+      "Fui visitar o BILL\ne ele me mostrou\nos POKéMON raros\ndele!",
+      "Isso adicionou\nmuitas páginas à\nminha POKéDEX!",
+      "Afinal, o BILL é\nfamoso como um\nMANÍACO dos\nPOKéMON!",
+      "Ele inventou o\nSISTEMA DE\nARMAZENAMENTO\ndo PC!",
+      "Já que você usa\no sistema dele,\nvá agradecer!",
+      "Bom, melhor eu\nir andando!\nAté mais!"
+     ]
+    }
+   ]
+  }
+ ]
+}

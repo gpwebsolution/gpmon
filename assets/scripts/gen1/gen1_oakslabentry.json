@@ -1,0 +1,36 @@
+{
+ "id": "gen1_oakslabentry",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "oak_lab_intro_done",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "OAK: Escolha um dos\ntrês POKéMON da\nmesa!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "setFlag",
+     "flag": "oak_lab_intro_done"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_oak_asked_to_choose_mon"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "OAK: <PLAYER>!\nQue bom que veio!",
+      "RIVAL: Vovô, eu\ntambém quero um\nPOKéMON!",
+      "OAK: Calma, <RIVAL>!\nPrimeiro o <PLAYER>\nescolhe o dele.",
+      "OAK: <PLAYER>,\nescolha uma das\nPOKé BOLAS da mesa!"
+     ]
+    }
+   ]
+  }
+ ]
+}

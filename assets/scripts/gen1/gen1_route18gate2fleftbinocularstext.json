@@ -1,0 +1,19 @@
+{
+ "id": "gen1_route18gate2fleftbinocularstext",
+ "commands": [
+  {
+   "cmd": "ifFacing",
+   "dir": "up",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olhando pelos\nbinóculos.",
+      "Ao oeste se vê o\nVILAREJO PALETA!"
+     ]
+    }
+   ],
+   "else": []
+  }
+ ]
+}

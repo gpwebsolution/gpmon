@@ -1,0 +1,15 @@
+{
+ "id": "gen1_ssanneb1froomsmachoketext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "MACHOKE: Gwoh!\nGoggoh!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "machoke"
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "generatedBy": "tools/import_assets.py",
+    "source": "pret/pokered",
+    "pokeredCommit": "1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7",
+    "portraitSize": 56,
+    "palette": [
+      "#0F380F",
+      "#306230",
+      "#8BAC0F",
+      "#9BBC0F"
+    ],
+    "count": 47
+  },
+  "trainers": [
+    {
+      "number": 1,
+      "key": "YOUNGSTER",
+      "name": "YOUNGSTER",
+      "portrait": "assets/images/trainers/001.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/youngster.png"
+    },
+    {
+      "number": 2,
+      "key": "BUG_CATCHER",
+      "name": "BUG CATCHER",
+      "portrait": "assets/images/trainers/002.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/bugcatcher.png"
+    },
+    {
+      "number": 3,
+      "key": "LASS",
+      "name": "LASS",
+      "portrait": "assets/images/trainers/003.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/lass.png"
+    },
+    {
+      "number": 4,
+      "key": "SAILOR",
+      "name": "SAILOR",
+      "portrait": "assets/images/trainers/004.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/sailor.png"
+    },
+    {
+      "number": 5,
+      "key": "JR_TRAINER_M",
+      "name": "JR.TRAINER♂",
+      "portrait": "assets/images/trainers/005.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/jr.trainerm.png"
+    },
+    {
+      "number": 6,
+      "key": "JR_TRAINER_F",
+      "name": "JR.TRAINER♀",
+      "portrait": "assets/images/trainers/006.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/jr.trainerf.png"
+    },
+    {
+      "number": 7,
+      "key": "POKEMANIAC",
+      "name": "POKéMANIAC",
+      "portrait": "assets/images/trainers/007.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/pokemaniac.png"
+    },
+    {
+      "number": 8,
+      "key": "SUPER_NERD",
+      "name": "SUPER NERD",
+      "portrait": "assets/images/trainers/008.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/supernerd.png"
+    },
+    {
+      "number": 9,
+      "key": "HIKER",
+      "name": "HIKER",
+      "portrait": "assets/images/trainers/009.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/hiker.png"
+    },
+    {
+      "number": 10,
+      "key": "BIKER",
+      "name": "BIKER",
+      "portrait": "assets/images/trainers/010.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/biker.png"
+    },
+    {
+      "number": 11,
+      "key": "BURGLAR",
+      "name": "BURGLAR",
+      "portrait": "assets/images/trainers/011.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/burglar.png"
+    },
+    {
+      "number": 12,
+      "key": "ENGINEER",
+      "name": "ENGINEER",
+      "portrait": "assets/images/trainers/012.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/engineer.png"
+    },
+    {
+      "number": 13,
+      "key": "UNUSED_JUGGLER",
+      "name": "JUGGLER",
+      "portrait": "assets/images/trainers/013.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/juggler.png"
+    },
+    {
+      "number": 14,
+      "key": "FISHER",
+      "name": "FISHERMAN",
+      "portrait": "assets/images/trainers/014.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/fisher.png"
+    },
+    {
+      "number": 15,
+      "key": "SWIMMER",
+      "name": "SWIMMER",
+      "portrait": "assets/images/trainers/015.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/swimmer.png"
+    },
+    {
+      "number": 16,
+      "key": "CUE_BALL",
+      "name": "CUE BALL",
+      "portrait": "assets/images/trainers/016.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/cueball.png"
+    },
+    {
+      "number": 17,
+      "key": "GAMBLER",
+      "name": "GAMBLER",
+      "portrait": "assets/images/trainers/017.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/gambler.png"
+    },
+    {
+      "number": 18,
+      "key": "BEAUTY",
+      "name": "BEAUTY",
+      "portrait": "assets/images/trainers/018.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/beauty.png"
+    },
+    {
+      "number": 19,
+      "key": "PSYCHIC_TR",
+      "name": "PSYCHIC",
+      "portrait": "assets/images/trainers/019.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/psychic.png"
+    },
+    {
+      "number": 20,
+      "key": "ROCKER",
+      "name": "ROCKER",
+      "portrait": "assets/images/trainers/020.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/rocker.png"
+    },
+    {
+      "number": 21,
+      "key": "JUGGLER",
+      "name": "JUGGLER",
+      "portrait": "assets/images/trainers/021.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/juggler.png"
+    },
+    {
+      "number": 22,
+      "key": "TAMER",
+      "name": "TAMER",
+      "portrait": "assets/images/trainers/022.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/tamer.png"
+    },
+    {
+      "number": 23,
+      "key": "BIRD_KEEPER",
+      "name": "BIRD KEEPER",
+      "portrait": "assets/images/trainers/023.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/birdkeeper.png"
+    },
+    {
+      "number": 24,
+      "key": "BLACKBELT",
+      "name": "BLACKBELT",
+      "portrait": "assets/images/trainers/024.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/blackbelt.png"
+    },
+    {
+      "number": 25,
+      "key": "RIVAL1",
+      "name": "RIVAL1",
+      "portrait": "assets/images/trainers/025.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/rival1.png"
+    },
+    {
+      "number": 26,
+      "key": "PROF_OAK",
+      "name": "PROF.OAK",
+      "portrait": "assets/images/trainers/026.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/prof.oak.png"
+    },
+    {
+      "number": 27,
+      "key": "CHIEF",
+      "name": "CHIEF",
+      "portrait": "assets/images/trainers/027.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/scientist.png"
+    },
+    {
+      "number": 28,
+      "key": "SCIENTIST",
+      "name": "SCIENTIST",
+      "portrait": "assets/images/trainers/028.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/scientist.png"
+    },
+    {
+      "number": 29,
+      "key": "GIOVANNI",
+      "name": "GIOVANNI",
+      "portrait": "assets/images/trainers/029.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/giovanni.png"
+    },
+    {
+      "number": 30,
+      "key": "ROCKET",
+      "name": "ROCKET",
+      "portrait": "assets/images/trainers/030.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/rocket.png"
+    },
+    {
+      "number": 31,
+      "key": "COOLTRAINER_M",
+      "name": "COOLTRAINER♂",
+      "portrait": "assets/images/trainers/031.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/cooltrainerm.png"
+    },
+    {
+      "number": 32,
+      "key": "COOLTRAINER_F",
+      "name": "COOLTRAINER♀",
+      "portrait": "assets/images/trainers/032.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/cooltrainerf.png"
+    },
+    {
+      "number": 33,
+      "key": "BRUNO",
+      "name": "BRUNO",
+      "portrait": "assets/images/trainers/033.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/bruno.png"
+    },
+    {
+      "number": 34,
+      "key": "BROCK",
+      "name": "BROCK",
+      "portrait": "assets/images/trainers/034.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/brock.png"
+    },
+    {
+      "number": 35,
+      "key": "MISTY",
+      "name": "MISTY",
+      "portrait": "assets/images/trainers/035.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/misty.png"
+    },
+    {
+      "number": 36,
+      "key": "LT_SURGE",
+      "name": "LT.SURGE",
+      "portrait": "assets/images/trainers/036.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/lt.surge.png"
+    },
+    {
+      "number": 37,
+      "key": "ERIKA",
+      "name": "ERIKA",
+      "portrait": "assets/images/trainers/037.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/erika.png"
+    },
+    {
+      "number": 38,
+      "key": "KOGA",
+      "name": "KOGA",
+      "portrait": "assets/images/trainers/038.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/koga.png"
+    },
+    {
+      "number": 39,
+      "key": "BLAINE",
+      "name": "BLAINE",
+      "portrait": "assets/images/trainers/039.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/blaine.png"
+    },
+    {
+      "number": 40,
+      "key": "SABRINA",
+      "name": "SABRINA",
+      "portrait": "assets/images/trainers/040.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/sabrina.png"
+    },
+    {
+      "number": 41,
+      "key": "GENTLEMAN",
+      "name": "GENTLEMAN",
+      "portrait": "assets/images/trainers/041.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/gentleman.png"
+    },
+    {
+      "number": 42,
+      "key": "RIVAL2",
+      "name": "RIVAL2",
+      "portrait": "assets/images/trainers/042.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/rival2.png"
+    },
+    {
+      "number": 43,
+      "key": "RIVAL3",
+      "name": "RIVAL3",
+      "portrait": "assets/images/trainers/043.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/rival3.png"
+    },
+    {
+      "number": 44,
+      "key": "LORELEI",
+      "name": "LORELEI",
+      "portrait": "assets/images/trainers/044.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/lorelei.png"
+    },
+    {
+      "number": 45,
+      "key": "CHANNELER",
+      "name": "CHANNELER",
+      "portrait": "assets/images/trainers/045.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/channeler.png"
+    },
+    {
+      "number": 46,
+      "key": "AGATHA",
+      "name": "AGATHA",
+      "portrait": "assets/images/trainers/046.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/agatha.png"
+    },
+    {
+      "number": 47,
+      "key": "LANCE",
+      "name": "LANCE",
+      "portrait": "assets/images/trainers/047.png",
+      "source": "pret/pokered@1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7:gfx/trainers/lance.png"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "gen1_fuchsiacityfossilsigntext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_dome_fossil",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Nome: OMANYTE",
+      "Um Pokémon que\nfoi ressuscitado\na partir de um\nfóssil."
+     ]
+    },
+    {
+     "cmd": "dex",
+     "species": "omanyte"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_helix_fossil",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Nome: KABUTO",
+        "Um Pokémon que\nfoi ressuscitado\na partir de um\nfóssil."
+       ]
+      },
+      {
+       "cmd": "dex",
+       "species": "kabuto"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "..."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

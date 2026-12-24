@@ -1,0 +1,34 @@
+{
+ "id": "gen1_silphco9fnursetext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_silph_co_11f_6_9",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Muito obrigada\nmesmo!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Você parece estar\ncansado! Deveria\ntirar um cochilo\nrápido!"
+     ]
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Não desista!"
+     ]
+    }
+   ]
+  }
+ ]
+}

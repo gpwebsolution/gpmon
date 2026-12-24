@@ -1,0 +1,51 @@
+{
+ "id": "gen1_silphco11fgiovannitext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_silph_co_giovanni",
+   "then": [],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_silph_co_11f_6_9",
+     "then": [],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Ah, <PLAYER>!\nEntão nos encontramos\nde novo!",
+        "O PRESIDENTE e eu\nestamos discutindo\num negócio muito\nimportante.",
+        "Não se meta em\nassuntos de\nadultos...",
+        "Ou conhecerá um\nmundo de dor!"
+       ]
+      },
+      {
+       "cmd": "battle",
+       "trainer": "trainer_silph_co_11f_6_9"
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_beat_silph_co_giovanni"
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "Arrgh!!\nPerdi de novo!?"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "Maldito!\nVocê arruinou\nnossos planos para\na SILFO!",
+        "Mas a EQUIPE\nROCKET nunca\nirá cair!",
+        "<PLAYER>! Nunca\nesqueça que todos\nos POKéMON existem\npara a EQUIPE\nROCKET!",
+        "Devo ir, mas vou\nvoltar!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

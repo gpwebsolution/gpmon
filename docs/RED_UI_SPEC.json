@@ -1,0 +1,120 @@
+{
+  "source": "pret/pokered",
+  "notes": "Geometria da UI do Pokemon Red usada como fonte unica de verdade. Tiles de 8x8 px na tela logica 160x144 (20x18 tiles).",
+  "screen": {
+    "width_px": 160,
+    "height_px": 144,
+    "tile_px": 8,
+    "cols": 20,
+    "rows": 18
+  },
+  "sprite": {
+    "width_px": 16,
+    "height_px": 16,
+    "walk_frames": 16
+  },
+  "text": {
+    "glyph_px": 8,
+    "columns": 18,
+    "lines_per_page": 2,
+    "line_spacing_tiles": 2,
+    "speed_frames_per_char": {
+      "fast": 1,
+      "medium": 3,
+      "slow": 5
+    },
+    "sources": [
+      "constants/ram_constants.asm (TEXT_DELAY_FAST/MEDIUM/SLOW)",
+      "engine/menus/main_menu.asm (TextSpeedOptionData)"
+    ]
+  },
+  "dialog_box": {
+    "source": "data/text_boxes.asm (MESSAGE_BOX) + engine/menus/display_text_id_init.asm + home/text.asm (TextBoxBorder)",
+    "origin_tile": [0, 12],
+    "size_tiles": [20, 6],
+    "origin_px": [0, 96],
+    "size_px": [160, 48],
+    "border_inner_cols": 18,
+    "border_inner_rows": 4,
+    "border_glyphs": {
+      "top_left": "┌",
+      "top_right": "┐",
+      "bottom_left": "└",
+      "bottom_right": "┘",
+      "horizontal": "─",
+      "vertical": "│"
+    },
+    "text_origin_tile": [1, 14],
+    "text_origin_px": [8, 112],
+    "text_second_line_tile": [1, 16],
+    "text_second_line_px": [8, 128],
+    "text_max_width_px": 144,
+    "continuation_arrow": {
+      "glyph": "▼",
+      "tile": [18, 16],
+      "px": [144, 128],
+      "blinks": true,
+      "source": "home/text.asm TextCommand_PROMPT_BUTTON / TextCommand_LOW"
+    }
+  },
+  "two_option_menu": {
+    "source": "home/yes_no.asm (InitYesNoTextBoxParameters) + engine/menus/text_box.asm (DisplayTwoOptionMenu) + data/yes_no_menu_strings.asm",
+    "origin_tile": [14, 7],
+    "size_tiles": [6, 5],
+    "origin_px": [112, 56],
+    "size_px": [48, 40],
+    "border_inner_cols": 4,
+    "border_inner_rows": 3,
+    "cursor_glyph": "▶",
+    "cursor_tile": [15, 8],
+    "cursor_px": [120, 64],
+    "text_tile": [16, 8],
+    "text_px": [128, 64],
+    "row_step_tiles": 2,
+    "row_step_px": 16,
+    "rows_y_tile": [8, 10],
+    "rows_y_px": [64, 80],
+    "text_columns": 3,
+    "b_button": "second_option",
+    "default_option": "first"
+  },
+  "start_menu": {
+    "source": "engine/menus/display_text_id_init.asm + home/start_menu.asm",
+    "items_with_pokedex": ["POKéDEX", "POKéMON", "ITEM", "<PLAYER>", "SAVE", "OPTION", "EXIT"],
+    "items_without_pokedex": ["POKéMON", "ITEM", "<PLAYER>", "SAVE", "OPTION", "EXIT"],
+    "cursor_tile": [11, 2],
+    "cursor_px": [88, 16],
+    "cursor_glyph": "▶",
+    "text_tile": [12, 2],
+    "text_px": [96, 16],
+    "row_step_tiles": 2,
+    "row_step_px": 16,
+    "wrap": true,
+    "b_button": "close",
+    "start_button": "close",
+    "restores_saved_item": true,
+    "with_pokedex": {
+      "origin_tile": [10, 0],
+      "size_tiles": [10, 16],
+      "origin_px": [80, 0],
+      "size_px": [80, 128]
+    },
+    "without_pokedex": {
+      "origin_tile": [10, 0],
+      "size_tiles": [10, 14],
+      "origin_px": [80, 0],
+      "size_px": [80, 112]
+    },
+    "safari_box": {
+      "source": "engine/menus/start_sub_menus.asm PrintSafariZoneSteps + home/text.asm TextBoxBorder",
+      "origin_tile": [0, 0],
+      "size_tiles": [9, 5],
+      "origin_px": [0, 0],
+      "size_px": [72, 40],
+      "steps_tile": [1, 1],
+      "steps_px": [8, 8],
+      "balls_tile": [1, 3],
+      "balls_px": [8, 24]
+    }
+  }
+}

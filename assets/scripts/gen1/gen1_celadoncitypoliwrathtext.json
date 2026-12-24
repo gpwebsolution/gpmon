@@ -1,0 +1,15 @@
+{
+ "id": "gen1_celadoncitypoliwrathtext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "POLIWRATH: Croac\nCroath!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "poliwrath"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "gen1_viridiannicknamehousespearowtext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "SPIRRO: Piuuu!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "spearow"
+  }
+ ]
+}

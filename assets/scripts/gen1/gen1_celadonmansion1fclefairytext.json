@@ -1,0 +1,15 @@
+{
+ "id": "gen1_celadonmansion1fclefairytext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "CLEFAIRY: Fi\nfiffiffi!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "clefairy"
+  }
+ ]
+}

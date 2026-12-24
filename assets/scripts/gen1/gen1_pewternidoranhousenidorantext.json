@@ -1,0 +1,15 @@
+{
+ "id": "gen1_pewternidoranhousenidorantext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "NIDORAN: Ranran!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "nidoranm"
+  }
+ ]
+}

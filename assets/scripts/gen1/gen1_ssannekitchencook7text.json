@@ -1,0 +1,51 @@
+{
+ "id": "gen1_ssannekitchencook7text",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "Er-hem! Oui eu\nsou le CHEF!",
+    "Le prato principal\nde hoje é..."
+   ]
+  },
+  {
+   "cmd": "ifRandom",
+   "op": "bit",
+   "value": 7,
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Salade de Saumon!",
+      "Entretanto, les\nconvidados vão\nqueixar-se de ser\npeixe novamente!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifRandom",
+     "op": "bit",
+     "value": 4,
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Churrasque de\nenguias!",
+        "Temo que les\nconvidados van\nfazer um motim."
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Prime Beef Steak!\nPicanha Assada!",
+        "Mas, teríamos\nbastante bifes?"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+# Auditoria de strings literais em `lib/`
+
+Atualizado em 2026-12-21 · Responsável: opencode
+
+- Arquivos Dart: **124**
+- Literais com aparência de português: **883**
+- Fallbacks localizados com chave em `strings_*.json`: **438**
+- Strings técnicas (erro/log/carga): **237**
+- Textos de jogo ainda no código (baseline documentada): **208**
+- Novos textos fixos fora da baseline: **0**
+- Termos v1 proibidos: **0**
+
+## Baseline (pendente de migração para dados)
+
+- `lib/game/controller.dart:827` — `showDialog sem páginas de texto; diálogo não foi aberto.`
+- `lib/game/controller.dart:968` — `Interface reiniciada no mundo após $_uiErrorResetThreshold erros `
+- `lib/game/controller.dart:969` — `seguidos de UI.`
+- `lib/game/controller.dart:1474` — `Bem-vindo à\nZONA DO SAFARI!`
+- `lib/game/controller.dart:1475` — `Por apenas ¥500, você\npode capturar todos os\nGPMON que quiser no\nparque!`
+- `lib/game/controller.dart:1476` — `Quer participar da\ncaçada?`
+- `lib/game/controller.dart:1497` — `Serão ¥500, por favor!`
+- `lib/game/controller.dart:1498` — `Só usamos uma\nPOKé BOLA especial\naqui.`
+- `lib/game/controller.dart:1499` — `Você recebeu 30\nPOKé BOLAS\nDE SAFARI!`
+- `lib/game/controller.dart:1500` — `Avisaremos pelo\nalto-falante quando o\ntempo ou as POKé\nBOLAS acabarem!`
+- `lib/game/controller.dart:1512` — `Olá! É a primeira\nvez que vem aqui?`
+- `lib/game/controller.dart:1522` — `Quando o tempo ou as\nPOKé BOLAS DE SAFARI\nacabarem, o jogo\ntermina para você!`
+- `lib/game/controller.dart:1523` — `Antes de ir, abra uma\nCAIXA de GPMON vazia\npara ter espaço!`
+- `lib/game/controller.dart:1547` — `Está indo embora\nmais cedo?`
+- `lib/game/controller.dart:1578` — `PA: Ding-dong!\n\nO tempo acabou!`
+- `lib/game/controller.dart:1579` — `PA: Seu JOGO DE\nSAFARI acabou!`
+- `lib/game/controller.dart:1622` — `Para qual andar?`
+- `lib/game/controller.dart:1640` — `É uma máquina de\nbebidas!`
+- `lib/game/controller.dart:1641` — `Aqui está o menu!`
+- `lib/game/controller.dart:1686` — `Estou com sede!\nQuero algo para beber!`
+- `lib/game/controller.dart:1692` — `Estou com sede!\nQuero algo para beber!`
+- `lib/game/controller.dart:1693` — `Dar uma bebida a ela?`
+- `lib/game/controller.dart:1719` — `Ah, que delícia!\nMuito obrigada!`
+- `lib/game/controller.dart:1720` — `Você recebeu a\n${Data.items[tm]?.name ?? tm.toUpperCase()}!`
+- `lib/game/controller.dart:1749` — `Uau, que sede!`
+- `lib/game/controller.dart:1750` — `Posso ficar com esta\nbebida? Muito obrigado!`
+- `lib/game/controller.dart:1751` — `Glub, glub...\nSe quiser ir para\nSAFFRON CITY, pode\npassar! Vou dividir\ncom os outros g`
+- `lib/game/controller.dart:1765` — `Estou de guarda aqui\nhoje. Nossa, como\nestou com sede!`
+- `lib/game/controller.dart:1766` — `Ah, espere aí!\nEssa passagem está\nbloqueada.`
+- `lib/game/controller.dart:1783` — `A MO CLARÃO ilumina\naté mesmo a mais\nescura das cavernas.`
+- `lib/game/controller.dart:1791` — `Existem itens no chão\nque não podem ser vistos.`
+- `lib/game/controller.dart:1792` — `O LOCALIZADOR detecta\num item perto de você.`
+- `lib/game/controller.dart:1793` — `Ele não é muito\npreciso, então você\nainda vai ter que\nprocurar um pouco!`
+- `lib/game/controller.dart:1801` — `Com o PARTILHA EXP., os\npontos de EXP. serão\ndivididos entre todos\nos POKéMON com você,`
+- `lib/game/controller.dart:1802` — `Entretanto, ele reduz\na quantia de EXP. que\ncada POKéMON receberá.`
+- `lib/game/controller.dart:1803` — `Se você não precisar\ndisso, guarde-o no PC.`
+- `lib/game/controller.dart:1821` — `Oi! Lembra de mim?\nSou AJUDANTE do\nPROF. CARVALHO!`
+- `lib/game/controller.dart:1822` — `Se você capturar\n${spec.require} espécies\nde POKéMON, eu te\ndou um $itemName!`
+- `lib/game/controller.dart:1823` — `Então! Você já\ncapturou pelo menos\n${spec.require} espécies\nde POKéMON?`
+- `lib/game/controller.dart:1838` — `Opa! Você só tem\n$owned espécies de\nPOKéMON!`
+- `lib/game/controller.dart:1839` — `Precisa de ${spec.require}\nespécies para ganhar\no $itemName.`
+- `lib/game/controller.dart:1846` — `Ótimo! Você tem\n$owned espécies de\nPOKéMON!`
+- `lib/game/controller.dart:1847` — `Parabéns!`
+- `lib/game/controller.dart:1848` — `Aqui está o seu\n$itemName!`
+- `lib/game/controller.dart:1849` — `<PLAYER> recebeu o\n$itemName!`
+- `lib/game/controller.dart:2011` — `A CICLOVIA é uma\ndescida à beira-mar.\nÉ um ótimo passeio.`
+- `lib/game/controller.dart:2016` — `Não são permitidos\npedestres na\nCICLOVIA!`
+- `lib/game/controller.dart:2022` — `A CICLOVIA é toda\nsubida daqui.`
+- `lib/game/controller.dart:2027` — `Você precisa de uma\nBICICLETA para a\nCICLOVIA!`
+- `lib/game/controller.dart:2039` — `Ah! Essa é a\nINSÍGNIA ROCHA!`
+- `lib/game/controller.dart:2046` — `Só treinadores\nrealmente hábeis\npodem passar.`
+- `lib/game/controller.dart:2047` — `Você ainda não tem\na INSÍGNIA ROCHA!`
+- `lib/game/controller.dart:2048` — `As regras são regras.\nNão posso deixar\nvocê passar.`
+- `lib/game/controller.dart:2059` — `Você só pode passar\naqui se tiver a\nINSÍGNIA $name!`
+- `lib/game/controller.dart:2060` — `Você ainda não tem\na INSÍGNIA $name!`
+- `lib/game/controller.dart:2061` — `Precisa dela para\nchegar à LIGA\nPOKéMON!`
+- `lib/game/controller.dart:2067` — `Você só pode passar\naqui se tiver a\nINSÍGNIA $name!`
+- `lib/game/controller.dart:2068` — `Ah! Essa é a\nINSÍGNIA $name!`
+- `lib/game/controller.dart:2069` — `Certo! Por favor,\npode passar!`
+- `lib/game/controller.dart:2686` — `Você ficou sem POKéMON aptos...`
+- `lib/game/controller.dart:2688` — `Você acordou no último Centro de Cura que visitou.`
+- `lib/game/controller.dart:3252` — `PRÊMIO`
+- `lib/game/controller.dart:3255` — `POKéMON`
+- `lib/game/controller.dart:3266` — `NÃO, OBRIGADO`
+- `lib/game/controller.dart:3270` — `Trocamos suas moedas\npor prêmios.`
+- `lib/game/controller.dart:3272` — `Qual prêmio você quer?`
+- `lib/game/controller.dart:3279` — `Então você quer\n${_prizeName(prize)}?`
+- `lib/game/controller.dart:3494` — `Esse POKéMON dorminhoco está bloqueando a passagem!`
+- `lib/game/controller.dart:3501` — `Você tocou a POKé FLAUTA!`
+- `lib/game/controller.dart:3537` — `O FANTASMA está\nbloqueando o caminho!`
+- `lib/game/controller.dart:3538` — `É preciso o SILFOSCÓPIO\npara identificá-lo!`
+- `lib/game/controller.dart:3543` — `O SILFOSCÓPIO revelou\no FANTASMA!`
+- `lib/game/controller.dart:3543` — `É MAROWAK!`
+- `lib/game/controller.dart:3681` — `${c.name} entrou para a sua equipe!`
+- `lib/game/controller.dart:3682` — `${c.name} foi enviado para a caixa ${box + 1}!`
+- `lib/game/controller.dart:3729` — `Você recebeu ¥$prize!`
+- `lib/game/controller.dart:3730` — `Insígnia conquistada! +¥$badgePrize`
+- `lib/game/controller.dart:3736` — `Você recebeu ¥$prize!`
+- `lib/game/controller.dart:3737` — `Insígnia conquistada! +¥$badgePrize`
+- `lib/game/controller.dart:3761` — `${state.rivalName}: Hunf!\nSou forte ou não sou?`
+- `lib/game/controller.dart:3790` — `Você não tem essa TM.`
+- `lib/game/controller.dart:3861` — `Você venceu o Campeão da Liga GPMON!`
+- `lib/game/controller.dart:3862` — `Uma nova lenda nasce hoje.`
+- `lib/game/controller.dart:3944` — `Item desconhecido.`
+- `lib/game/controller.dart:3946` — `Você não tem $name!`
+- `lib/game/controller.dart:3953` — `${c.name} está sem energia!`
+- `lib/game/controller.dart:3955` — `Não terá efeito.`
+- `lib/game/controller.dart:3957` — `Você não tem $name!`
+- `lib/game/controller.dart:3969` — `${c.name} está sem energia!`
+- `lib/game/controller.dart:3972` — `Não terá efeito.`
+- `lib/game/controller.dart:3974` — `Você não tem $name!`
+- `lib/game/controller.dart:3980` — `Não terá efeito.`
+- `lib/game/controller.dart:3982` — `Você não tem $name!`
+- `lib/game/controller.dart:3987` — `${c.name} foi revivido!`
+- `lib/game/controller.dart:3989` — `Use este item durante a batalha.`
+- `lib/game/evolution_logic.dart:21` — `Este item não evolui POKéMON.`
+- `lib/game/evolution_logic.dart:28` — `${c.name} não reagiu a ${item.name}.`
+- `lib/game/evolution_logic.dart:33` — `O que? $before está evoluindo!`
+- `lib/game/evolution_logic.dart:34` — `$before evoluiu para ${c.name}!`
+- `lib/game/models.dart:331` — `Faísca`
+- `lib/game/pc_logic.dart:100` — `Caixa ${state.currentBox + 1} de $boxCount.`
+- `lib/game/pp_up_logic.dart:19` — `Escolha um golpe.`
+- `lib/game/pp_up_logic.dart:24` — `O PP de ${slot.move.name} já está no máximo!`
+- `lib/game/pp_up_logic.dart:28` — `O PP de ${slot.move.name} subiu para ${slot.maxPp}!`
+- `lib/game/rare_candy_logic.dart:22` — `${creature.name} já está no nível máximo.`
+- `lib/game/rare_candy_logic.dart:28` — `${creature.name} subiu para o nível ${creature.level}!`
+- `lib/game/rare_candy_logic.dart:39` — `O que? $before está evoluindo!`
+- `lib/game/rare_candy_logic.dart:41` — `$before evoluiu para ${creature.name}!`
+- `lib/game/script/script_engine.dart:202` — `NÃO`
+- `lib/game/script/script_engine.dart:278` — `item`
+- `lib/game/script/script_engine.dart:297` — `item`
+- `lib/game/script/script_engine.dart:313` — `item`
+- `lib/game/tm_logic.dart:40` — `${creature.name} não pode aprender ${move.name}.`
+- `lib/game/tm_logic.dart:44` — `${creature.name} já conhece ${move.name}.`
+- `lib/game/tm_logic.dart:55` — `Escolha um golpe para esquecer.`
+- `lib/game/world_game.dart:282` — `PÁSSARO`
+- `lib/game/world_game.dart:1324` — `Estou de guarda aqui\nhoje. Nossa, como\nestou com sede!`
+- `lib/game/world_game.dart:1325` — `Ah, espere aí!\nEssa passagem está\nbloqueada.`
+- `lib/game/world_game.dart:1450` — `Espere um pouco!`
+- `lib/game/world_game.dart:1450` — `Não são permitidos\npedestres na\nCICLOVIA!`
+- `lib/game/world_game.dart:1452` — `Com licença!`
+- `lib/game/world_game.dart:1453` — `Você precisa de uma\nBICICLETA para a\nCICLOVIA!`
+- `lib/game/world_game.dart:1498` — `OAK: Ei! Não vá embora ainda!`
+- `lib/game/world_game.dart:1499` — `Escolha um POKéMON primeiro!`
+- `lib/game/world_game.dart:1533` — `OAK: Ei! Não vá embora ainda!`
+- `lib/game/world_game.dart:1534` — `Escolha um POKéMON primeiro!`
+- `lib/game/world_game.dart:2022` — `O CARTÃO-CHAVE\nabriu a porta!`
+- `lib/game/world_game.dart:2138` — `Separador de\n`
+- `lib/game/world_game.dart:2139` — `Células do\n`
+- `lib/game/world_game.dart:2206` — `Todos os tipos de POKéMON têm\nforças e fraquezas.`
+- `lib/game/world_game.dart:2207` — `A opção SALVAR fica\nna tela do MENU.`
+- `lib/game/world_game.dart:2221` — `Olhou pelos binóculos...`
+- `lib/game/world_game.dart:2222` — `Um grande pássaro\nbrilhante voa em\ndireção ao mar.`
+- `lib/game/world_game.dart:2227` — `FÓSSIL DE AERODACTYL`
+- `lib/game/world_game.dart:2228` — `Um POKéMON primitivo\ne raro.`
+- `lib/game/world_game.dart:2233` — `FÓSSIL DE KABUTOPS`
+- `lib/game/world_game.dart:2234` — `Um POKéMON primitivo\ne raro.`
+- `lib/game/world_game.dart:2255` — `Cheio de livros sobre POKéMON!`
+- `lib/game/world_game.dart:2257` — `Revistas de POKéMON!`
+- `lib/game/world_game.dart:2258` — `Cadernos de POKéMON!`
+- `lib/game/world_game.dart:2259` — `Gráficos de POKéMON!`
+- `lib/game/world_game.dart:2261` — `Uma BICICLETA nova e brilhante!`
+- `lib/game/world_game.dart:2262` — `DOJÔ DE LUTA`
+- `lib/game/world_game.dart:2263` — `Inimigos por todo lado!`
+- `lib/game/world_game.dart:2266` — `PLATÔ INDIGO`
+- `lib/game/world_game.dart:2267` — `SEDE DA LIGA POKéMON`
+- `lib/game/world_game.dart:2270` — `${ctrl.state.playerName} está jogando o SNES!`
+- `lib/game/world_game.dart:2272` — `Hora de ir!`
+- `lib/game/world_game.dart:2275` — `Há uma mensagem de e-mail aqui!`
+- `lib/game/world_game.dart:2277` — `Chamando todos os treinadores POKéMON!`
+- `lib/game/world_game.dart:2278` — `Os melhores da LIGA POKéMON estão prontos!`
+- `lib/game/world_game.dart:2280` — `Aperte START para abrir o MENU!`
+- `lib/game/world_game.dart:2286` — `Os CENTROS POKéMON curam seus POKéMON cansados!`
+- `lib/game/world_game.dart:2288` — `Aaah...\nQuando JIGGLYPUFF canta, os POKéMON ficam sonolentos...`
+- `lib/game/world_game.dart:2290` — `O BILL tem muitos POKéMON!\nEle também coleciona raros!`
+- `lib/game/world_game.dart:2292` — `Dizem que CUBONE usa um crânio...\nAs pessoas pagam caro por um!`
+- `lib/game/world_game.dart:2294` — `Um POKéMON de nível alto é mais forte...\nMas todos têm fraquezas de tipo.`
+- `lib/game/world_game.dart:2295` — `Se eu tivesse uma BICICLETA, iria à CICLOVIA!`
+- `lib/game/world_game.dart:2296` — `Se você estuda POKéMON, visite a ZONA DO SAFÁRI!`
+- `lib/game/world_game.dart:2298` — `POKéMON ainda aprendem golpes depois de cancelar a evolução.`
+- `lib/game/world_game.dart:2299` — `Se você tem muitos POKéMON, guarde-os no PC!`
+- `lib/game/world_game.dart:2300` — `Ouvi dizer que FANTASMAS assombram LAVENDER!`
+- `lib/game/world_game.dart:2301` — `Minha irmã me trouxe nestas férias!`
+- `lib/game/world_game.dart:2305` — `A EQUIPE ROCKET foi embora!\nPodemos sair em segurança!`
+- `lib/game/world_game.dart:2307` — `Seria ótimo se a ELITE DOS QUATRO viesse e derrubasse a EQUIPE ROCKET!`
+- `lib/game/world_game.dart:2311` — `O ar do SAFÁRI é ótimo para descansar!`
+- `lib/game/world_game.dart:2334` — `FORA DE SERVIÇO\nEstá quebrada.`
+- `lib/game/world_game.dart:2335` — `FORA PARA O ALMOÇO\nEstá reservada.`
+- `lib/game/world_game.dart:2336` — `Chaves de alguém!\nJá voltam.`
+- `lib/game/world_game.dart:2367` — `QUIZ POKéMON!`
+- `lib/game/world_game.dart:2369` — `Erre e enfrente um treinador!`
+- `lib/game/world_game.dart:2372` — `NÃO`
+- `lib/game/world_game.dart:2389` — `CATERPIE evolui para BUTTERFREE?`
+- `lib/game/world_game.dart:2390` — `Existem 9 insígnias certificadas da LIGA?`
+- `lib/game/world_game.dart:2392` — `Golpes elétricos funcionam contra POKéMON de terra?`
+- `lib/game/world_game.dart:2393` — `POKéMON da mesma espécie e nível não são idênticos?`
+- `lib/game/world_game.dart:2394` — `TM28 contém TUMBA?`
+- `lib/game/world_game.dart:2399` — `Um interruptor secreto!`
+- `lib/game/world_game.dart:2400` — `NÃO`
+- `lib/game/world_game.dart:2427` — `${city ?? map.name}\nGINÁSIO POKéMON\nLÍDER: ${leader ?? `
+- `lib/game/world_game.dart:2428` — `TREINADORES QUE VENCERAM:\n$winners`
+- `lib/game/world_game.dart:2458` — `Tem um interruptor sob o lixo!`
+- `lib/game/world_game.dart:2459` — `A 1ª trava elétrica abriu!`
+- `lib/game/world_game.dart:2470` — `A 2ª trava elétrica abriu!`
+- `lib/game/world_game.dart:2484` — `Só tem lixo aqui.`
+- `lib/game/world_game.dart:2485` — `As travas elétricas foram reiniciadas!`
+- `lib/ui/battle/battle_bag.dart:47` — `${item.name.toUpperCase()} x$n`
+- `lib/ui/battle/battle_bag.dart:54` — `${item.name.toUpperCase()} x$n`
+- `lib/ui/battle/battle_capture.dart:46` — `poke`
+- `lib/ui/battle/battle_menu.dart:49` — `battle-menu-cursor`
+- `lib/ui/battle/battle_menu.dart:293` — `battle-main-menu`
+- `lib/ui/new_game_intro.dart:264` — `A AVANÇA   B VOLTA`
+- `lib/ui/new_game_intro.dart:362` — `NOME DO RIVAL`
+- `lib/ui/new_game_intro.dart:362` — `SEU NOME`
+- `lib/ui/pause_overlay.dart:82` — `POKé BOLAS`
+- `lib/ui/pause_overlay.dart:83` — `MÁQUINAS`
+- `lib/ui/pause_overlay.dart:361` — `Você não tem ${item.name}!`
+- `lib/ui/pause_overlay.dart:865` — `${item.name.toUpperCase()}  x${s.itemCount(id)}`
+- `lib/ui/pause_overlay.dart:964` — `x${s.itemCount(tms[i].item)}`
+- `lib/ui/pc_overlay.dart:100` — `As caixas estão vazias.`
+- `lib/ui/pc_overlay.dart:117` — `Não há POKéMON para soltar.`
+- `lib/ui/shop_overlay.dart:421` — `${item?.name ?? id}  x$count`
+- `lib/ui/test_panel_overlay.dart:30` — `GERAR POKéMON`
+- `lib/ui/test_panel_overlay.dart:32` — `DAR ITENS + TMs/HMs`
+- `lib/ui/test_panel_overlay.dart:33` — `INSÍGNIAS + DINHEIRO`
+- `lib/ui/test_panel_overlay.dart:36` — `RESETAR ESTÁTICOS`
+- `lib/ui/test_panel_overlay.dart:75` — `áàâãäéèêëíìîïóòôõöúùûüç`
+- `lib/ui/title_screen.dart:431` — `TEM CERTEZA? NÃO PODE DESFAZER.`
+
+Resultado: **OK**

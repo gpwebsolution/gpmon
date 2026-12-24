@@ -1,0 +1,51 @@
+{
+ "id": "gen1_cinnabargymsupernerd2",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cinnabar_gym_17_8",
+   "then": [
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_1"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE1_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Não consigo parar\nde roubar Pokémon\nde outras pessoas!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu era um ladrão,\nmas agora sou um\ntreinador honrado!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_cinnabar_gym_17_8"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_1"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE1_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Não consigo parar\nde roubar Pokémon\nde outras pessoas!"
+     ]
+    }
+   ]
+  }
+ ]
+}

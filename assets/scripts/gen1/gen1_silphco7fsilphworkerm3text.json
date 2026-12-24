@@ -1,0 +1,39 @@
+{
+ "id": "gen1_silphco7fsilphworkerm3text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_silph_co_giovanni",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Uau! Você expulsou\na EQUIPE ROCKET\nsozinho?"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_silph_co_11f_6_9",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Uau! Você expulsou\na EQUIPE ROCKET\nsozinho?"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Seria ruim se a\nEQUIPE ROCKET\ndominasse a SILFO\nou nossos Pokémon!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

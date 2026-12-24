@@ -1,0 +1,71 @@
+{
+ "id": "gen1_silphco7fsilphworker_m1text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_lapras",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_beat_silph_co_giovanni",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Salvos, finalmente!\nObrigado!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifFlag",
+       "flag": "beat:trainer_silph_co_11f_6_9",
+       "then": [
+        {
+         "cmd": "text",
+         "text": [
+          "Salvos, finalmente!\nObrigado!"
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "text",
+         "text": [
+          "O CHEFE da EQUIPE\nROCKET foi para a\nsala de reuniões!\nNosso PRESIDENTE\nestá bem?"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ah! Oi! Você não é\nda EQUIPE ROCKET!",
+      "Você veio para\nme salvar?",
+      "Puxa, obrigado!",
+      "Quero que você\nfique com este\nPokémon por me\nsalvar!"
+     ]
+    },
+    {
+     "cmd": "giveCreature",
+     "species": "lapras",
+     "level": 25
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_lapras"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\nLAPRAS!"
+     ]
+    }
+   ]
+  }
+ ]
+}

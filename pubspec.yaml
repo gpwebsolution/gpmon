@@ -1,0 +1,50 @@
+name: gpmon
+description: GPMON — réplica do clássico RPG de bolso da Gen 1 em Flutter/Flame, em pt-BR.
+publish_to: 'none'
+version: 2.0.0+6
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flame: ^1.26.1
+  shared_preferences: ^2.5.5
+  audioplayers: ^6.8.1
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  fake_async: ^1.3.1
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/images/chars/gen1/
+    - assets/images/fx/
+    - assets/images/items/
+    - assets/images/badges/
+    - assets/images/pokemon/front/
+    - assets/images/pokemon/back/
+    - assets/images/pokemon/icons/
+    - assets/images/pokemon/manifest.json
+    - assets/images/trainers/
+    - assets/images/overworld/
+    - assets/images/ui/
+    - assets/images/tilesets/
+    - assets/audio/
+    - assets/data/
+    - assets/data/gen1/
+    - assets/maps/gen1/
+    - assets/scripts/gen1/
+  fonts:
+    - family: PixelifySans
+      fonts:
+        - asset: assets/fonts/PixelifySans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PixelifySans-Bold.ttf
+          weight: 700

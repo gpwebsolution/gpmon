@@ -1,0 +1,15 @@
+{
+ "id": "gen1_pokemonfanclubseeltext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "SEEL: Syuoo!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "seel"
+  }
+ ]
+}

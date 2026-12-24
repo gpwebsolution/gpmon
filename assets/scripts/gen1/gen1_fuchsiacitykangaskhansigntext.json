@@ -1,0 +1,16 @@
+{
+ "id": "gen1_fuchsiacitykangaskhansigntext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "Nome: KANGASKHAN",
+    "Um Pokémon mater-\nnal que cuida do\nseu filhote em\numa bolsa em sua\nbarriga."
+   ]
+  },
+  {
+   "cmd": "dex",
+   "species": "kangaskhan"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    # Os goldens são sensíveis à plataforma e só rodam em Linux.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: python3 -m pip install --quiet pillow
+      - run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+      - run: python3 tools/check_assets.py
+      - run: python3 tools/check_audio.py
+      - run: git clone --depth 1 https://github.com/pret/pokered /tmp/pokered
+      - run: python3 tools/verify_parity.py --pokered /tmp/pokered
+      - run: python3 tools/audit_world_parity.py --pokered /tmp/pokered
+      - run: python3 tools/audit_script_parity.py --pokered /tmp/pokered
+      - run: python3 tools/audit_script_coverage.py --pokered /tmp/pokered --check
+      - run: python3 tools/audit_obtainable.py
+      - run: python3 tools/audit_green.py
+      - run: python3 tools/audit_npc_text.py
+      - run: python3 tools/audit_scope.py
+      - run: python3 tools/audit_unsafe_index.py
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze
+      - run: flutter test --coverage --concurrency=1
+      - run: dart run tools/check_coverage.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
+          if-no-files-found: ignore
+          retention-days: 7
+
+  android-debug:
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpmon-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,15 @@
+{
+ "id": "gen1_pokemonfanclubpikachutext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "PIKACHU: Chu!\nPikachu!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "pikachu"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "gen1_vermilioncitymachoptext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "MACHOP: Chuoh!\nChopchopchoph!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "machop"
+  },
+  {
+   "cmd": "text",
+   "text": [
+    "Um MACHOP está\npisoteando todo\no terreno."
+   ]
+  }
+ ]
+}

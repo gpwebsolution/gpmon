@@ -1,0 +1,92 @@
+{
+ "id": "gen1_pewtergymbrocktext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_pewter_gym_4_1",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_tm34",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Existem treinado-\nres de todo tipo\npelo mundo!",
+        "Você parece ser\nbem talentoso\ncomo treinador\nPokémon!",
+        "Vá para o GINÁSIO\nem CERÚLEO e\nteste suas\nhabilidades!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Espere! Leve isso\ncom você!"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "Uma MT contém uma\ntécnica que pode\nser ensinada para\num Pokémon!",
+        "As MT só funcionam\numa vez! Então\nao ensinar uma\nnova técnica,\nescolha o Pokémon\ncom cuidado!",
+        "MT34 contém\nPERSEVERANÇA!",
+        "Seu Pokémon irá\nabsorver o dano\nrecebido durante\na batalha e então\ndevolve em dobro!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_tm34"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu sou BROCK!\nSou o LÍDER DO\nGINÁSIO DA \nCIDADE PELTRE!",
+      "Eu acredito em\ndefesa dura como\npedra e muita\ndeterminação!",
+      "É por isso que os\nmeus Pokémon são\ndo tipo pedra!",
+      "Você ainda quer me\ndesafiar? Tudo\nbem, então! Me\ndê o seu melhor!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_pewter_gym_4_1"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "É uma INSÍGNIA\noficial da LIGA\nPokémon!",
+      "Seus Pokémon\nficarão mais\npoderosos!",
+      "A técnica CLARÃO\nagora pode ser\nusada em qualquer\nmomento!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Espere! Leve isso\ncom você!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Uma MT contém uma\ntécnica que pode\nser ensinada para\num Pokémon!",
+      "As MT só funcionam\numa vez! Então\nao ensinar uma\nnova técnica,\nescolha o Pokémon\ncom cuidado!",
+      "MT34 contém\nPERSEVERANÇA!",
+      "Seu Pokémon irá\nabsorver o dano\nrecebido durante\na batalha e então\ndevolve em dobro!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm34"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_brock"
+    }
+   ]
+  }
+ ]
+}

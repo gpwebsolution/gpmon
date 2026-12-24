@@ -1,0 +1,148 @@
+{
+ "id": "gen1_silphcoelevator",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "Para qual andar?"
+   ]
+  },
+  {
+   "cmd": "choice",
+   "options": [
+    {
+     "label": "1F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_1f",
+       "x": 20,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "2F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_2f",
+       "x": 20,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "3F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_3f",
+       "x": 20,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "4F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_4f",
+       "x": 20,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "5F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_5f",
+       "x": 20,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "6F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_6f",
+       "x": 18,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "7F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_7f",
+       "x": 18,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "8F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_8f",
+       "x": 18,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "9F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_9f",
+       "x": 18,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "10F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_10f",
+       "x": 12,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    },
+    {
+     "label": "11F",
+     "commands": [
+      {
+       "cmd": "warp",
+       "map": "silph_co_11f",
+       "x": 13,
+       "y": 0,
+       "dir": "down"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

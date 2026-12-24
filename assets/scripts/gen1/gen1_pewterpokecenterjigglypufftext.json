@@ -1,0 +1,15 @@
+{
+ "id": "gen1_pewterpokecenterjigglypufftext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "JIGGLYPUFF: Puu\npupuu!"
+   ]
+  },
+  {
+   "cmd": "playJingle",
+   "asset": "jingle_jigglypuff"
+  }
+ ]
+}

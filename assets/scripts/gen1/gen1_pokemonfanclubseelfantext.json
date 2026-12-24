@@ -1,0 +1,35 @@
+{
+ "id": "gen1_pokemonfanclubseelfantext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_seel_fan_boast",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ah, querido!",
+      "Meu SEEL é muito\nmais incrível\nque aquele rato!"
+     ]
+    },
+    {
+     "cmd": "clearFlag",
+     "flag": "event_seel_fan_boast"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu amo meu\nquerido SEEL!",
+      "Ele dá gritinhos\nquando o abraço!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_pikachu_fan_boast"
+    }
+   ]
+  }
+ ]
+}

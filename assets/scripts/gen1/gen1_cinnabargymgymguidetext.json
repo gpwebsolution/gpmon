@@ -1,0 +1,42 @@
+{
+ "id": "gen1_cinnabargymgymguidetext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cinnabar_gym_3_3",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER>! Você\nvenceu aquele\nesquentadinho!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_beat_blaine",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "<PLAYER>! Você\nvenceu aquele\nesquentadinho!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "E aí! Campeão em\nconstrução!",
+        "O cabeça-quente do\nBLAINE é um pro-\nfissional em\nPokémon de fogo!",
+        "Abata seu espírito\ncom muita água!",
+        "Seria bom você ter\num ANTIQUEIMADURA!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "count": 3
+  },
+  "starters": [
+    "bulbasaur",
+    "charmander",
+    "squirtle"
+  ]
+}

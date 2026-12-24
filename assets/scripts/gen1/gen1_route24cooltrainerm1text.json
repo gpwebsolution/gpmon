@@ -1,0 +1,58 @@
+{
+ "id": "gen1_route24cooltrainerm1text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_nugget",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Com a sua\nhabilidade, você\npoderia se tornar\num grande líder\nda EQUIPE ROCKET!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Parabéns!\nVocê venceu nossos\n5 treinadores do\nconcurso!",
+      "Você acaba de\nganhar um prêmio\nfabuloso!"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "nugget",
+     "count": 1
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_nugget"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\numa PEPITA!",
+      "Ah, por falar\nnisso, você\ngostaria de\nentrar para a\nEQUIPE ROCKET?",
+      "Somos um grupo\ndedicado ao mal,\nusando POKéMON!",
+      "Quer entrar?",
+      "Tem certeza?",
+      "Vamos, junte-se\na nós!",
+      "Estou dizendo\npara você\nentrar!",
+      "Tá bom, então\npreciso te\nconvencer na\nmarra!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_route_24_11_15"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Com a sua\nhabilidade, você\npoderia se tornar\num grande líder\nda EQUIPE ROCKET!"
+     ]
+    }
+   ]
+  }
+ ]
+}

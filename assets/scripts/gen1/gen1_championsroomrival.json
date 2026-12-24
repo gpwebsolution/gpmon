@@ -1,0 +1,45 @@
+{
+ "id": "gen1_championsroomrival",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_champions_room_4_2",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Por quê?\nPor que eu perdi?",
+      "Eu nunca cometi\nnenhum erro ao\ncriar meus\nPOKéMON...",
+      "Droga! Você é o\nnovo campeão da\nLIGA POKéMON!",
+      "Embora eu não\ngoste de admitir."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Ei!",
+      "Eu estava ansioso\npara ver você,\n<PLAYER>!",
+      "Meu rival deve ser\nforte para me\nmanter afiado!",
+      "Enquanto eu traba-\nlhava completando\na Pokédex,\neu vasculhei por\ntoda parte atrás\ndos Pokémon mais\npoderosos!",
+      "E além disso, eu\nreuni uma equipe\nque pode derrotar\nqualquer tipo de\nPokémon!",
+      "E agora!",
+      "Eu sou o campeão\nda LIGA Pokémon!",
+      "<PLAYER>!\nSabe o que isso\nsignifica?",
+      "Eu vou te dizer!",
+      "Eu sou o treinador\nmais poderoso do\nmundo inteiro!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_champions_room_4_2"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_champion_rival"
+    }
+   ]
+  }
+ ]
+}

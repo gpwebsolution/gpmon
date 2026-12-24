@@ -1,0 +1,42 @@
+{
+ "id": "gen1_fuchsiagymgymguidetext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_fuchsia_gym_4_10",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "É incrível como\nninjas podem ser\naterrorizantes,\nmesmo agora."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_beat_koga",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "É incrível como\nninjas podem ser\naterrorizantes,\nmesmo agora."
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "E aí! Campeão em\nformação!",
+        "O GINÁSIO DE FÚC-\nSIA está repleto\nde paredes invisí-\nveis no caminho.",
+        "KOGA parece estar\nperto, mas o cami-\nestá bloqueado!",
+        "Você precisa en-\ncontrar falhas na\nparede para poder\nchegar até ele!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

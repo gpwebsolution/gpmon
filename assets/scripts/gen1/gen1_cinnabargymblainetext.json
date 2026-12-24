@@ -1,0 +1,92 @@
+{
+ "id": "gen1_cinnabargymblainetext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cinnabar_gym_3_3",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_tm38",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "EXPLOSÃO DE FOGO é\na técnica suprema\ndo tipo fogo!",
+        "Não desperdice ela\nusando contra\nPokémon de água!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Hah!",
+        "A INSÍGNIA VULCÃO\naumenta a habi-\nlidade ESPECIAL\ndos seus Pokémon!",
+        "Você também pode\nficar com isso!"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "MT38 contém\nEXPLOSÃO DE FOGO!",
+        "Ensine para um\nPokémon de fogo!",
+        "CHARMELEON ou\nPONYTA seriam\nboas escolhas!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_tm38"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Hah!",
+      "Eu sou BLAINE! Sou\no LÍDER do GI-\nNÁSIO DE CINÁRIO!",
+      "Meus Pokémon \nardentes vão\nincinerar todos\nos oponentes!",
+      "Hah! Será que\nvocê atura?\nVai precisar de\num ANTIQUEIMADURA!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_cinnabar_gym_3_3"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Meu\nfogo se apagou!",
+      "Você conquistou a\nINSÍGNIA VULCÃO!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Hah!",
+      "A INSÍGNIA VULCÃO\naumenta a habi-\nlidade ESPECIAL\ndos seus Pokémon!",
+      "Você também pode\nficar com isso!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "MT38 contém\nEXPLOSÃO DE FOGO!",
+      "Ensine para um\nPokémon de fogo!",
+      "CHARMELEON ou\nPONYTA seriam\nboas escolhas!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm38"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_blaine"
+    }
+   ]
+  }
+ ]
+}

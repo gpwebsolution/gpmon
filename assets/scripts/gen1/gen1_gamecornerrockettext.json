@@ -1,0 +1,36 @@
+{
+ "id": "gen1_gamecornerrockettext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_game_corner_9_5",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Nossa! Nosso\nesconderijo pode\nser descoberto!\nMelhor avisar o\nCHEFE!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Estou vigiando\neste pôster!\nVá embora, ou\nentão..."
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_game_corner_9_5"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Droga!",
+      "Nossa! Nosso\nesconderijo pode\nser descoberto!\nMelhor avisar o\nCHEFE!"
+     ]
+    }
+   ]
+  }
+ ]
+}

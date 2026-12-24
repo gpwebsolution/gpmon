@@ -1,0 +1,18 @@
+{
+ "meta": {
+  "description": "NPCs sem falas próprias no mapa, com justificativa revisada para o runtime Gen 1.",
+  "source": "pret/pokered (scripts/Colosseum.asm e scripts/TradeCenter.asm)"
+ },
+ "npcs": [
+  {
+   "mapId": "colosseum",
+   "textId": "TEXT_COLOSSEUM_OPPONENT",
+   "justification": "oponente do Cabo Link (texto original '!'; cena de multijogador)"
+  },
+  {
+   "mapId": "trade_center",
+   "textId": "TEXT_TRADECENTER_OPPONENT",
+   "justification": "oponente do Cabo Link (texto original '!'; cena de multijogador)"
+  }
+ ]
+}

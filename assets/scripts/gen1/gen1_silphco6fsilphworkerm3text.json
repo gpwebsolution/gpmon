@@ -1,0 +1,39 @@
+{
+ "id": "gen1_silphco6fsilphworkerm3text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_silph_co_giovanni",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Venha trabalhar\nna SILFO quando\nfor mais velho!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_silph_co_11f_6_9",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Venha trabalhar\nna SILFO quando\nfor mais velho!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Eles devem ter\nvisado a SILFO\ndevido aos nossos\nprodutos Pokémon."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

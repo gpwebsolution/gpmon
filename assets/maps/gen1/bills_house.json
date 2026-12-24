@@ -1,0 +1,597 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "bills_house",
+ "name": "Bills House",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "BILLS_HOUSE"
+  },
+  {
+   "name": "displayName",
+   "value": "Bills House"
+  },
+  {
+   "name": "tileset",
+   "value": "INTERIOR"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_cities2"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     1,
+     4,
+     "BillsHousePC",
+     "up"
+    ]
+   ]
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    431,
+    432,
+    435,
+    436,
+    436,
+    431,
+    432,
+    435,
+    433,
+    434,
+    437,
+    438,
+    438,
+    433,
+    434,
+    437,
+    439,
+    440,
+    442,
+    443,
+    443,
+    439,
+    440,
+    442,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    444,
+    446,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    445,
+    447,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    448,
+    448,
+    441,
+    441,
+    441,
+    441
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_bills_house_2_7",
+     "type": "warp",
+     "x": 2,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_25"
+      },
+      {
+       "name": "toX",
+       "value": 45
+      },
+      {
+       "name": "toY",
+       "value": 3
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_bills_house_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "route_25"
+      },
+      {
+       "name": "toX",
+       "value": 45
+      },
+      {
+       "name": "toY",
+       "value": 3
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_bills_house_6_5",
+     "type": "npc",
+     "x": 6,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "bills_house_text_billshouse_bill_pokemon"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_MONSTER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_BILLSHOUSE_BILL_POKEMON"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "E aí! Eu sou um\nPokémon...\n...Não, não sou!",
+        "Me chamo BILL!\nSou um verdadeiro\nPokémaníaco! Ei!\nPor que está me\nolhando assim\ntão desconfiado?",
+        "Não estou tentando\nte enrolar, eu\ncometi um deslize\nnum experimento e\nacabei misturando\nmeu DNA com o de\num Pokémon!",
+        "E então? Me dê uma\nmãozinha aqui!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_bills_house_4_4",
+     "type": "npc",
+     "x": 4,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "bills_house_text_billshouse_bill_ss_ticket"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SUPER_NERD"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_BILLSHOUSE_BILL_SS_TICKET"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "BILL: Uhul!\nObrigado, amigo!\nEu te devo uma!",
+        "Então, você veio\naté aqui para ver\nminha coleção de\nPokémon?\nNão veio?\nQue pena.",
+        "Tenho que te\nrecompensar de\nalguma forma...\nJá sei, talvez\nisso te ajude."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_bills_house_6_5",
+     "type": "npc",
+     "x": 6,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "bills_house_text_billshouse_bill_check_out_my_rare_pokemon"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SUPER_NERD"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_BILLSHOUSE_BILL_CHECK_OUT_MY_RARE_POKEMON"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "BILL: Ei, amigão,\ndê uma olhada em\nalguns dos meus\nPokémon raros ali\nno meu PC!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

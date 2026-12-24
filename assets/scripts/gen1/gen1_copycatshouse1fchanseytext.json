@@ -1,0 +1,15 @@
+{
+ "id": "gen1_copycatshouse1fchanseytext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "CHANSEY: Chaan!\nSii!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "chansey"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "gen1_ceruleancityslowbrotext",
+ "commands": [
+  {
+   "cmd": "ifRandom",
+   "op": "ge",
+   "value": 180,
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "SLOWBRO tirou\numa soneca..."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifRandom",
+     "op": "ge",
+     "value": 120,
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "SLOWBRO está se\nespreguiçando..."
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifRandom",
+       "op": "ge",
+       "value": 60,
+       "then": [
+        {
+         "cmd": "text",
+         "text": [
+          "SLOWBRO virou\na cara..."
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "text",
+         "text": [
+          "SLOWBRO ignorou\nas ordens..."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

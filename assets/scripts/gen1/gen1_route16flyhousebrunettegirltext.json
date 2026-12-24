@@ -1,0 +1,42 @@
+{
+ "id": "gen1_route16flyhousebrunettegirltext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_hm02",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "MO02 contém VOAR.\nCom isso você po-\nderá voltar para\nqualquer cidade.",
+      "Faça bom uso\ndisso!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ah, você achou meu\nretiro secreto!",
+      "Por favor não\nconte pra ninguém\nque estou aqui.\nEu vou te recom-\npensar com isso!"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "hm02",
+     "count": 1
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_hm02"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na MO02!"
+     ]
+    }
+   ]
+  }
+ ]
+}

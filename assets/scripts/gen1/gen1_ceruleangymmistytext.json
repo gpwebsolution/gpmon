@@ -1,0 +1,93 @@
+{
+ "id": "gen1_ceruleangymmistytext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cerulean_gym_4_2",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_tm11",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "MT11 ensina\nRAIO DE BOLHAS!",
+        "Ensine para um\nPokémon aquático!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "A INSÍGNIA DE\nCASCATA fará com\nque todos Pokémon\naté o <nivel>30 sempre\nte obedeçam!",
+        "Isso inclui até\nos forasteiros,\nque você recebeu\ncom trocas!",
+        "E tem mais, você\npoderá usar a\ntécnica CORTAR a\nqualquer hora!",
+        "Poderá CORTAR os\narbustos e abrir\nnovos caminhos!",
+        "Você também pode\nficar com a minha\nMT predileta!"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "<PLAYER> recebeu\na MT11!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_tm11"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Oi, você é novo\npor aqui!",
+      "Treinadores que\nquerem ser pro-\nfissionais, devem\nter uma filosofia\nsobre Pokémon!",
+      "Como é sua aborda-\ngem quando você\ncaptura Pokémon?",
+      "Minha filosofia é\na total ofensiva\nusando Pokémon do\ntipo ÁGUA!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_cerulean_gym_4_2"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Uau!\nVocê é demais!",
+      "Tudo bem!",
+      "Você pode ficar\ncom a INSÍGNIA DA\nCASCATA para\nmostrar que\nme derrotou!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "A INSÍGNIA DE\nCASCATA fará com\nque todos Pokémon\naté o <nivel>30 sempre\nte obedeçam!",
+      "Isso inclui até\nos forasteiros,\nque você recebeu\ncom trocas!",
+      "E tem mais, você\npoderá usar a\ntécnica CORTAR a\nqualquer hora!",
+      "Poderá CORTAR os\narbustos e abrir\nnovos caminhos!",
+      "Você também pode\nficar com a minha\nMT predileta!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na MT11!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm11"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_misty"
+    }
+   ]
+  }
+ ]
+}

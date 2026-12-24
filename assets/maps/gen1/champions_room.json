@@ -1,0 +1,590 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "champions_room",
+ "name": "Champions Room",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "CHAMPIONS_ROOM"
+  },
+  {
+   "name": "displayName",
+   "value": "Champions Room"
+  },
+  {
+   "name": "tileset",
+   "value": "GYM"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_league"
+  },
+  {
+   "name": "battleBg",
+   "value": "gym"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    268,
+    213,
+    286,
+    219,
+    219,
+    286,
+    213,
+    268,
+    269,
+    219,
+    287,
+    219,
+    219,
+    287,
+    219,
+    269,
+    268,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    268,
+    269,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    269,
+    268,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    268,
+    269,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    269,
+    268,
+    219,
+    286,
+    219,
+    219,
+    286,
+    219,
+    268,
+    279,
+    273,
+    287,
+    219,
+    219,
+    287,
+    276,
+    285
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_champions_room_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "lances_room"
+      },
+      {
+       "name": "toX",
+       "value": 5
+      },
+      {
+       "name": "toY",
+       "value": 0
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_champions_room_4_7",
+     "type": "warp",
+     "x": 4,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "lances_room"
+      },
+      {
+       "name": "toX",
+       "value": 6
+      },
+      {
+       "name": "toY",
+       "value": 0
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_champions_room_3_0",
+     "type": "warp",
+     "x": 3,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "hall_of_fame"
+      },
+      {
+       "name": "toX",
+       "value": 4
+      },
+      {
+       "name": "toY",
+       "value": 7
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_champions_room_4_0",
+     "type": "warp",
+     "x": 4,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "hall_of_fame"
+      },
+      {
+       "name": "toX",
+       "value": 4
+      },
+      {
+       "name": "toY",
+       "value": 7
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "npc_champions_room_4_2",
+     "type": "npc",
+     "x": 4,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "champions_room_text_championsroom_rival"
+      },
+      {
+       "name": "sprite",
+       "value": "rival"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BLUE"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CHAMPIONSROOM_RIVAL"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "<RIVAL>: Ei!",
+        "Eu estava ansioso\npara ver você,\n<PLAYER>!",
+        "Meu rival deve ser\nforte para me\nmanter afiado!",
+        "Enquanto eu traba-\nlhava completando\na Pokédex,\neu vasculhei por\ntoda parte atrás\ndos Pokémon mais\npoderosos!",
+        "E além disso, eu\nreuni uma equipe\nque pode derrotar\nqualquer tipo de\nPokémon!",
+        "E agora!",
+        "Eu sou o campeão\nda LIGA Pokémon!",
+        "<PLAYER>!\nSabe o que isso\nsignifica?",
+        "Eu vou te dizer!",
+        "Eu sou o treinador\nmais poderoso do\nmundo inteiro!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_champions_room_3_7",
+     "type": "npc",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "champions_room_text_championsroom_oak"
+      },
+      {
+       "name": "sprite",
+       "value": "prof"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "up"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "UP"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_OAK"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CHAMPIONSROOM_OAK"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "CARVALHO: \n<PLAYER>!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "gen1_mrfujishousepsyducktext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "PSYDUCK: Qwappa!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "psyduck"
+  }
+ ]
+}

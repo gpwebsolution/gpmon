@@ -1,0 +1,163 @@
+{
+ "id": "gen1_mtmoonb2f_dome_fossil",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_fossil",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Você já escolheu\num fóssil!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_dome_fossil",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Você já escolheu\num fóssil!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifFlag",
+       "flag": "event_got_helix_fossil",
+       "then": [
+        {
+         "cmd": "text",
+         "text": [
+          "Você já escolheu\num fóssil!"
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "ifFlag",
+         "flag": "event_beat_mt_moon_exit_super_nerd",
+         "then": [
+          {
+           "cmd": "text",
+           "text": [
+            "Você quer o\nFÓSSIL CUPULAR?"
+           ]
+          },
+          {
+           "cmd": "choice",
+           "options": [
+            {
+             "label": "SIM",
+             "commands": [
+              {
+               "cmd": "giveItem",
+               "item": "dome_fossil",
+               "count": 1
+              },
+              {
+               "cmd": "setFlag",
+               "flag": "event_got_dome_fossil"
+              },
+              {
+               "cmd": "setFlag",
+               "flag": "event_got_fossil"
+              },
+              {
+               "cmd": "text",
+               "text": [
+                "<PLAYER> recebeu o\nFÓSSIL CUPULAR!",
+                "Tudo bem. Então\neste é meu!"
+               ]
+              }
+             ]
+            },
+            {
+             "label": "NÃO",
+             "commands": [
+              {
+               "cmd": "text",
+               "text": [
+                "Tudo bem, ele\nvai ficar aqui!"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "cmd": "ifFlag",
+           "flag": "beat:trainer_mt_moon_b2f_12_8",
+           "then": [
+            {
+             "cmd": "text",
+             "text": [
+              "Você quer o\nFÓSSIL CUPULAR?"
+             ]
+            },
+            {
+             "cmd": "choice",
+             "options": [
+              {
+               "label": "SIM",
+               "commands": [
+                {
+                 "cmd": "giveItem",
+                 "item": "dome_fossil",
+                 "count": 1
+                },
+                {
+                 "cmd": "setFlag",
+                 "flag": "event_got_dome_fossil"
+                },
+                {
+                 "cmd": "setFlag",
+                 "flag": "event_got_fossil"
+                },
+                {
+                 "cmd": "text",
+                 "text": [
+                  "<PLAYER> recebeu o\nFÓSSIL CUPULAR!",
+                  "Tudo bem. Então\neste é meu!"
+                 ]
+                }
+               ]
+              },
+              {
+               "label": "NÃO",
+               "commands": [
+                {
+                 "cmd": "text",
+                 "text": [
+                  "Tudo bem, ele\nvai ficar aqui!"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "cmd": "text",
+             "text": [
+              "Você precisa derrotar\no SUPER NERD\nprimeiro!"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+Nome do app
+===========
+GPMON — RPG de Bolso
+
+Descrição curta (até 80 caracteres)
+====================================
+RPG de captura e batalha em pixel art, fiel à era de 8 bits e 100% offline.
+
+Descrição completa
+==================
+GPMON é uma recriação fiel do clássico RPG de bolso da era de 8 bits, com tela
+lógica de 160×144 e visual em pixels. Explore Kanto, colecione as 151 criaturas,
+monte seu time, derrote os oito líderes de ginásio e alcance a Liga.
+
+DESTAQUES
+• As 151 criaturas da primeira geração para encontrar, capturar e evoluir.
+• Região de Kanto com rotas, cidades, cavernas, ginásios e Liga.
+• Combate por turnos com os 15 tipos, status, itens e Máquinas Técnicas.
+• Oito ginásios, Elite dos Quatro e Campeão.
+• Save em três slots com autosave de segurança.
+• Controles de toque, teclado e suporte a retrato e paisagem.
+• Paletas clássicas de 4 tons e paleta colorida no estilo Super Game Boy.
+• Português e inglês.
+• Funciona totalmente offline, sem anúncios e sem compras no app.
+
+COMO JOGAR
+Escolha NOVO JOGO, saia de casa, fale com o Professor Carvalho no laboratório e
+escolha sua primeira criatura. Siga pelas rotas, enfrente treinadores, capture
+criaturas e conquiste as oito insígnias.
+
+GPMON é uma réplica de fã sem fins comerciais, distribuída por sideload.
+
+O que há de novo (2.0)
+======================
+• Versão única fiel ao clássico original, sem conteúdo extra.
+• Identidade visual GPMON no ícone, título, splash e loja.
+• Ajustes separados do menu do jogo e melhorias de acessibilidade.
+• Desempenho e áudio otimizados.

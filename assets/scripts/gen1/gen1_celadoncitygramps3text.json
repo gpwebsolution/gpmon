@@ -1,0 +1,44 @@
+{
+ "id": "gen1_celadoncitygramps3text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_tm41",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "MT41 ensina a\nOVOTERAPIA!",
+      "Apenas um Pokémon\npode usar isso!",
+      "Esse Pokémon se\nchama CHANSEY!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olá, você!",
+      "Eu já tinha te\nvisto antes pela\ncidade, mas não\ntivemos a chance\nde conversar!",
+      "Tenho um presente\npela sua visita!"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "tm41",
+     "count": 1
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na MT41!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm41"
+    }
+   ]
+  }
+ ]
+}

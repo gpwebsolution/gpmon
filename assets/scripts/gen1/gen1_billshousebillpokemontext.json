@@ -1,0 +1,55 @@
+{
+ "id": "gen1_billshousebillpokemontext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "BILL: Oi! Eu sou um\nPOKéMON...\n...Não, não sou!\nPode me chamar\nde BILL!\nSou um fã\nfanático de\nPOKéMON! Ei!\nPor que essa cara\ndesconfiada?",
+    "Não estou\nbrincando com\nvocê, eu errei um\nexperimento e fiquei\nmisturado com um\nPOKéMON!",
+    "Então, que tal?\nMe ajude aqui!"
+   ]
+  },
+  {
+   "cmd": "choice",
+   "options": [
+    {
+     "label": "SIM",
+     "commands": [
+      {
+       "cmd": "text",
+       "text": [
+        "Quando eu estiver no\nTELEPORTER, vá ao\nmeu PC e execute o\nSISTEMA DE SEPARAÇÃO\nDE CÉLULAS!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_bill_said_use_cell_separator"
+      }
+     ]
+    },
+    {
+     "label": "NÃO",
+     "commands": [
+      {
+       "cmd": "text",
+       "text": [
+        "Não!? Qual é, você\ntem que ajudar\nalguém em apuros!",
+        "O que me diz,\nchefe? Por favor?\nTá bom? Beleza!"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "Quando eu estiver no\nTELEPORTER, vá ao\nmeu PC e execute o\nSISTEMA DE SEPARAÇÃO\nDE CÉLULAS!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_bill_said_use_cell_separator"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

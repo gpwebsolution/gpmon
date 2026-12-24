@@ -1,0 +1,15 @@
+{
+ "id": "gen1_celadonmansion1fmeowthtext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "MEOWTH: Miau!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "meowth"
+  }
+ ]
+}

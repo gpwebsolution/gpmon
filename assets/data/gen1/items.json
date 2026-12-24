@@ -1,0 +1,1887 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "count": 83,
+    "machineCount": 55
+  },
+  "items": [
+    {
+      "id": 1,
+      "key": "MASTER_BALL",
+      "name": "MASTER BALL",
+      "price": 0,
+      "use": "ItemUseBall",
+      "category": "ball",
+      "pocket": "balls",
+      "effect": {
+        "kind": "capture",
+        "ball": "master"
+      }
+    },
+    {
+      "id": 2,
+      "key": "ULTRA_BALL",
+      "name": "ULTRA BALL",
+      "price": 1200,
+      "use": "ItemUseBall",
+      "category": "ball",
+      "pocket": "balls",
+      "effect": {
+        "kind": "capture",
+        "ball": "ultra"
+      }
+    },
+    {
+      "id": 3,
+      "key": "GREAT_BALL",
+      "name": "GREAT BALL",
+      "price": 600,
+      "use": "ItemUseBall",
+      "category": "ball",
+      "pocket": "balls",
+      "effect": {
+        "kind": "capture",
+        "ball": "great"
+      }
+    },
+    {
+      "id": 4,
+      "key": "POKE_BALL",
+      "name": "POKé BALL",
+      "price": 200,
+      "use": "ItemUseBall",
+      "category": "ball",
+      "pocket": "balls",
+      "effect": {
+        "kind": "capture",
+        "ball": "poke"
+      }
+    },
+    {
+      "id": 5,
+      "key": "TOWN_MAP",
+      "name": "TOWN MAP",
+      "price": 0,
+      "use": "ItemUseTownMap",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "townMap"
+      }
+    },
+    {
+      "id": 6,
+      "key": "BICYCLE",
+      "name": "BICYCLE",
+      "price": 0,
+      "use": "ItemUseBicycle",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "bicycle"
+      }
+    },
+    {
+      "id": 7,
+      "key": "SURFBOARD",
+      "name": "?????",
+      "price": 0,
+      "use": "ItemUseSurfboard",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "surfboard"
+      }
+    },
+    {
+      "id": 8,
+      "key": "SAFARI_BALL",
+      "name": "SAFARI BALL",
+      "price": 1000,
+      "use": "ItemUseBall",
+      "category": "ball",
+      "pocket": "balls",
+      "effect": {
+        "kind": "capture",
+        "ball": "safari"
+      }
+    },
+    {
+      "id": 9,
+      "key": "POKEDEX",
+      "name": "POKéDEX",
+      "price": 0,
+      "use": "ItemUsePokedex",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "pokedex"
+      }
+    },
+    {
+      "id": 10,
+      "key": "MOON_STONE",
+      "name": "MOON STONE",
+      "price": 0,
+      "use": "ItemUseEvoStone",
+      "category": "stone",
+      "pocket": "items",
+      "effect": {
+        "kind": "evolve"
+      }
+    },
+    {
+      "id": 11,
+      "key": "ANTIDOTE",
+      "name": "ANTIDOTE",
+      "price": 100,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "status",
+        "cures": [
+          "poison",
+          "toxic"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "key": "BURN_HEAL",
+      "name": "BURN HEAL",
+      "price": 250,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "status",
+        "cures": [
+          "burn"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "key": "ICE_HEAL",
+      "name": "ICE HEAL",
+      "price": 250,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "status",
+        "cures": [
+          "freeze"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "key": "AWAKENING",
+      "name": "AWAKENING",
+      "price": 200,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "status",
+        "cures": [
+          "sleep"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "key": "PARLYZ_HEAL",
+      "name": "PARLYZ HEAL",
+      "price": 200,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "status",
+        "cures": [
+          "paralysis"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "key": "FULL_RESTORE",
+      "name": "FULL RESTORE",
+      "price": 3000,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "heal",
+        "amount": 9999,
+        "curesAll": true
+      }
+    },
+    {
+      "id": 17,
+      "key": "MAX_POTION",
+      "name": "MAX POTION",
+      "price": 2500,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "heal",
+        "amount": 9999
+      }
+    },
+    {
+      "id": 18,
+      "key": "HYPER_POTION",
+      "name": "HYPER POTION",
+      "price": 1500,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "heal",
+        "amount": 200
+      }
+    },
+    {
+      "id": 19,
+      "key": "SUPER_POTION",
+      "name": "SUPER POTION",
+      "price": 700,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "heal",
+        "amount": 50
+      }
+    },
+    {
+      "id": 20,
+      "key": "POTION",
+      "name": "POTION",
+      "price": 300,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "heal",
+        "amount": 20
+      }
+    },
+    {
+      "id": 21,
+      "key": "BOULDERBADGE",
+      "name": "BOULDERBADGE",
+      "price": 0,
+      "use": "ItemUseBait",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "safariBait"
+      }
+    },
+    {
+      "id": 22,
+      "key": "CASCADEBADGE",
+      "name": "CASCADEBADGE",
+      "price": 0,
+      "use": "ItemUseRock",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "safariRock"
+      }
+    },
+    {
+      "id": 23,
+      "key": "THUNDERBADGE",
+      "name": "THUNDERBADGE",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 24,
+      "key": "RAINBOWBADGE",
+      "name": "RAINBOWBADGE",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 25,
+      "key": "SOULBADGE",
+      "name": "SOULBADGE",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 26,
+      "key": "MARSHBADGE",
+      "name": "MARSHBADGE",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 27,
+      "key": "VOLCANOBADGE",
+      "name": "VOLCANOBADGE",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 28,
+      "key": "EARTHBADGE",
+      "name": "EARTHBADGE",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 29,
+      "key": "ESCAPE_ROPE",
+      "name": "ESCAPE ROPE",
+      "price": 550,
+      "use": "ItemUseEscapeRope",
+      "category": "misc",
+      "pocket": "items",
+      "effect": {
+        "kind": "escapeRope"
+      }
+    },
+    {
+      "id": 30,
+      "key": "REPEL",
+      "name": "REPEL",
+      "price": 350,
+      "use": "ItemUseRepel",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "repel",
+        "steps": 100
+      }
+    },
+    {
+      "id": 31,
+      "key": "OLD_AMBER",
+      "name": "OLD AMBER",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 32,
+      "key": "FIRE_STONE",
+      "name": "FIRE STONE",
+      "price": 2100,
+      "use": "ItemUseEvoStone",
+      "category": "stone",
+      "pocket": "items",
+      "effect": {
+        "kind": "evolve"
+      }
+    },
+    {
+      "id": 33,
+      "key": "THUNDER_STONE",
+      "name": "THUNDERSTONE",
+      "price": 2100,
+      "use": "ItemUseEvoStone",
+      "category": "stone",
+      "pocket": "items",
+      "effect": {
+        "kind": "evolve"
+      }
+    },
+    {
+      "id": 34,
+      "key": "WATER_STONE",
+      "name": "WATER STONE",
+      "price": 2100,
+      "use": "ItemUseEvoStone",
+      "category": "stone",
+      "pocket": "items",
+      "effect": {
+        "kind": "evolve"
+      }
+    },
+    {
+      "id": 35,
+      "key": "HP_UP",
+      "name": "HP UP",
+      "price": 9800,
+      "use": "ItemUseVitamin",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "vitamin",
+        "stat": "hp"
+      }
+    },
+    {
+      "id": 36,
+      "key": "PROTEIN",
+      "name": "PROTEIN",
+      "price": 9800,
+      "use": "ItemUseVitamin",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "vitamin",
+        "stat": "attack"
+      }
+    },
+    {
+      "id": 37,
+      "key": "IRON",
+      "name": "IRON",
+      "price": 9800,
+      "use": "ItemUseVitamin",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "vitamin",
+        "stat": "defense"
+      }
+    },
+    {
+      "id": 38,
+      "key": "CARBOS",
+      "name": "CARBOS",
+      "price": 9800,
+      "use": "ItemUseVitamin",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "vitamin",
+        "stat": "speed"
+      }
+    },
+    {
+      "id": 39,
+      "key": "CALCIUM",
+      "name": "CALCIUM",
+      "price": 9800,
+      "use": "ItemUseVitamin",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "vitamin",
+        "stat": "special"
+      }
+    },
+    {
+      "id": 40,
+      "key": "RARE_CANDY",
+      "name": "RARE CANDY",
+      "price": 4800,
+      "use": "ItemUseVitamin",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "rareCandy"
+      }
+    },
+    {
+      "id": 41,
+      "key": "DOME_FOSSIL",
+      "name": "DOME FOSSIL",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 42,
+      "key": "HELIX_FOSSIL",
+      "name": "HELIX FOSSIL",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 43,
+      "key": "SECRET_KEY",
+      "name": "SECRET KEY",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 44,
+      "key": "ITEM_2C",
+      "name": "?????",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "misc",
+      "pocket": "items",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 45,
+      "key": "BIKE_VOUCHER",
+      "name": "BIKE VOUCHER",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 46,
+      "key": "X_ACCURACY",
+      "name": "X ACCURACY",
+      "price": 950,
+      "use": "ItemUseXAccuracy",
+      "category": "battle",
+      "pocket": "items",
+      "effect": {
+        "kind": "battleStat",
+        "stat": "accuracy"
+      }
+    },
+    {
+      "id": 47,
+      "key": "LEAF_STONE",
+      "name": "LEAF STONE",
+      "price": 2100,
+      "use": "ItemUseEvoStone",
+      "category": "stone",
+      "pocket": "items",
+      "effect": {
+        "kind": "evolve"
+      }
+    },
+    {
+      "id": 48,
+      "key": "CARD_KEY",
+      "name": "CARD KEY",
+      "price": 0,
+      "use": "ItemUseCardKey",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "cardKey"
+      }
+    },
+    {
+      "id": 49,
+      "key": "NUGGET",
+      "name": "NUGGET",
+      "price": 10000,
+      "use": "UnusableItem",
+      "category": "misc",
+      "pocket": "items",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 50,
+      "key": "ITEM_32",
+      "name": "PP UP",
+      "price": 9800,
+      "use": "UnusableItem",
+      "category": "misc",
+      "pocket": "items",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 51,
+      "key": "POKE_DOLL",
+      "name": "POKé DOLL",
+      "price": 1000,
+      "use": "ItemUsePokeDoll",
+      "category": "misc",
+      "pocket": "items",
+      "effect": {
+        "kind": "escapeBattle"
+      }
+    },
+    {
+      "id": 52,
+      "key": "FULL_HEAL",
+      "name": "FULL HEAL",
+      "price": 600,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "status",
+        "curesAll": true
+      }
+    },
+    {
+      "id": 53,
+      "key": "REVIVE",
+      "name": "REVIVE",
+      "price": 1500,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "revive",
+        "fraction": 0.5
+      }
+    },
+    {
+      "id": 54,
+      "key": "MAX_REVIVE",
+      "name": "MAX REVIVE",
+      "price": 4000,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "revive",
+        "fraction": 1.0
+      }
+    },
+    {
+      "id": 55,
+      "key": "GUARD_SPEC",
+      "name": "GUARD SPEC.",
+      "price": 700,
+      "use": "ItemUseGuardSpec",
+      "category": "battle",
+      "pocket": "items",
+      "effect": {
+        "kind": "mist"
+      }
+    },
+    {
+      "id": 56,
+      "key": "SUPER_REPEL",
+      "name": "SUPER REPEL",
+      "price": 500,
+      "use": "ItemUseSuperRepel",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "repel",
+        "steps": 200
+      }
+    },
+    {
+      "id": 57,
+      "key": "MAX_REPEL",
+      "name": "MAX REPEL",
+      "price": 700,
+      "use": "ItemUseMaxRepel",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "repel",
+        "steps": 250
+      }
+    },
+    {
+      "id": 58,
+      "key": "DIRE_HIT",
+      "name": "DIRE HIT",
+      "price": 650,
+      "use": "ItemUseDireHit",
+      "category": "battle",
+      "pocket": "items",
+      "effect": {
+        "kind": "focusEnergy"
+      }
+    },
+    {
+      "id": 59,
+      "key": "COIN",
+      "name": "COIN",
+      "price": 10,
+      "use": "UnusableItem",
+      "category": "misc",
+      "pocket": "items",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 60,
+      "key": "FRESH_WATER",
+      "name": "FRESH WATER",
+      "price": 200,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "heal",
+        "amount": 50
+      }
+    },
+    {
+      "id": 61,
+      "key": "SODA_POP",
+      "name": "SODA POP",
+      "price": 300,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "heal",
+        "amount": 60
+      }
+    },
+    {
+      "id": 62,
+      "key": "LEMONADE",
+      "name": "LEMONADE",
+      "price": 350,
+      "use": "ItemUseMedicine",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "heal",
+        "amount": 80
+      }
+    },
+    {
+      "id": 63,
+      "key": "S_S_TICKET",
+      "name": "S.S.TICKET",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 64,
+      "key": "GOLD_TEETH",
+      "name": "GOLD TEETH",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 65,
+      "key": "X_ATTACK",
+      "name": "X ATTACK",
+      "price": 500,
+      "use": "ItemUseXStat",
+      "category": "battle",
+      "pocket": "items",
+      "effect": {
+        "kind": "battleStat",
+        "stat": "attack"
+      }
+    },
+    {
+      "id": 66,
+      "key": "X_DEFEND",
+      "name": "X DEFEND",
+      "price": 550,
+      "use": "ItemUseXStat",
+      "category": "battle",
+      "pocket": "items",
+      "effect": {
+        "kind": "battleStat",
+        "stat": "defense"
+      }
+    },
+    {
+      "id": 67,
+      "key": "X_SPEED",
+      "name": "X SPEED",
+      "price": 350,
+      "use": "ItemUseXStat",
+      "category": "battle",
+      "pocket": "items",
+      "effect": {
+        "kind": "battleStat",
+        "stat": "speed"
+      }
+    },
+    {
+      "id": 68,
+      "key": "X_SPECIAL",
+      "name": "X SPECIAL",
+      "price": 350,
+      "use": "ItemUseXStat",
+      "category": "battle",
+      "pocket": "items",
+      "effect": {
+        "kind": "battleStat",
+        "stat": "special"
+      }
+    },
+    {
+      "id": 69,
+      "key": "COIN_CASE",
+      "name": "COIN CASE",
+      "price": 0,
+      "use": "ItemUseCoinCase",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "coinCase"
+      }
+    },
+    {
+      "id": 70,
+      "key": "OAKS_PARCEL",
+      "name": "OAK's PARCEL",
+      "price": 0,
+      "use": "ItemUseOaksParcel",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 71,
+      "key": "ITEMFINDER",
+      "name": "ITEMFINDER",
+      "price": 0,
+      "use": "ItemUseItemfinder",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "itemfinder"
+      }
+    },
+    {
+      "id": 72,
+      "key": "SILPH_SCOPE",
+      "name": "SILPH SCOPE",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 73,
+      "key": "POKE_FLUTE",
+      "name": "POKé FLUTE",
+      "price": 0,
+      "use": "ItemUsePokeFlute",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "pokeFlute"
+      }
+    },
+    {
+      "id": 74,
+      "key": "LIFT_KEY",
+      "name": "LIFT KEY",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 75,
+      "key": "EXP_ALL",
+      "name": "EXP.ALL",
+      "price": 0,
+      "use": "UnusableItem",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": 76,
+      "key": "OLD_ROD",
+      "name": "OLD ROD",
+      "price": 0,
+      "use": "ItemUseOldRod",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "rod"
+      }
+    },
+    {
+      "id": 77,
+      "key": "GOOD_ROD",
+      "name": "GOOD ROD",
+      "price": 0,
+      "use": "ItemUseGoodRod",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "rod"
+      }
+    },
+    {
+      "id": 78,
+      "key": "SUPER_ROD",
+      "name": "SUPER ROD",
+      "price": 0,
+      "use": "ItemUseSuperRod",
+      "category": "key",
+      "pocket": "key",
+      "effect": {
+        "kind": "rod"
+      }
+    },
+    {
+      "id": 79,
+      "key": "PP_UP",
+      "name": "PP UP",
+      "price": 0,
+      "use": "ItemUsePPUp",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "ppUp"
+      }
+    },
+    {
+      "id": 80,
+      "key": "ETHER",
+      "name": "ETHER",
+      "price": 0,
+      "use": "ItemUsePPRestore",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "ppRestore",
+        "amount": 10,
+        "allMoves": false
+      }
+    },
+    {
+      "id": 81,
+      "key": "MAX_ETHER",
+      "name": "MAX ETHER",
+      "price": 0,
+      "use": "ItemUsePPRestore",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "ppRestore",
+        "amount": 9999,
+        "allMoves": false
+      }
+    },
+    {
+      "id": 82,
+      "key": "ELIXER",
+      "name": "ELIXER",
+      "price": 0,
+      "use": "ItemUsePPRestore",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "ppRestore",
+        "amount": 10,
+        "allMoves": true
+      }
+    },
+    {
+      "id": 83,
+      "key": "MAX_ELIXER",
+      "name": "MAX ELIXER",
+      "price": 0,
+      "use": "ItemUsePPRestore",
+      "category": "medicine",
+      "pocket": "items",
+      "effect": {
+        "kind": "ppRestore",
+        "amount": 9999,
+        "allMoves": true
+      }
+    }
+  ],
+  "machines": [
+    {
+      "id": 196,
+      "key": "HM01",
+      "kind": "HM",
+      "number": 1,
+      "move": "CUT",
+      "price": 0,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "CUT",
+        "hm": true
+      }
+    },
+    {
+      "id": 197,
+      "key": "HM02",
+      "kind": "HM",
+      "number": 2,
+      "move": "FLY",
+      "price": 0,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "FLY",
+        "hm": true
+      }
+    },
+    {
+      "id": 198,
+      "key": "HM03",
+      "kind": "HM",
+      "number": 3,
+      "move": "SURF",
+      "price": 0,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SURF",
+        "hm": true
+      }
+    },
+    {
+      "id": 199,
+      "key": "HM04",
+      "kind": "HM",
+      "number": 4,
+      "move": "STRENGTH",
+      "price": 0,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "STRENGTH",
+        "hm": true
+      }
+    },
+    {
+      "id": 200,
+      "key": "HM05",
+      "kind": "HM",
+      "number": 5,
+      "move": "FLASH",
+      "price": 0,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "FLASH",
+        "hm": true
+      }
+    },
+    {
+      "id": 201,
+      "key": "TM01",
+      "kind": "TM",
+      "number": 1,
+      "move": "MEGA_PUNCH",
+      "price": 3000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "MEGA_PUNCH",
+        "hm": false
+      }
+    },
+    {
+      "id": 202,
+      "key": "TM02",
+      "kind": "TM",
+      "number": 2,
+      "move": "RAZOR_WIND",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "RAZOR_WIND",
+        "hm": false
+      }
+    },
+    {
+      "id": 203,
+      "key": "TM03",
+      "kind": "TM",
+      "number": 3,
+      "move": "SWORDS_DANCE",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SWORDS_DANCE",
+        "hm": false
+      }
+    },
+    {
+      "id": 204,
+      "key": "TM04",
+      "kind": "TM",
+      "number": 4,
+      "move": "WHIRLWIND",
+      "price": 1000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "WHIRLWIND",
+        "hm": false
+      }
+    },
+    {
+      "id": 205,
+      "key": "TM05",
+      "kind": "TM",
+      "number": 5,
+      "move": "MEGA_KICK",
+      "price": 3000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "MEGA_KICK",
+        "hm": false
+      }
+    },
+    {
+      "id": 206,
+      "key": "TM06",
+      "kind": "TM",
+      "number": 6,
+      "move": "TOXIC",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "TOXIC",
+        "hm": false
+      }
+    },
+    {
+      "id": 207,
+      "key": "TM07",
+      "kind": "TM",
+      "number": 7,
+      "move": "HORN_DRILL",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "HORN_DRILL",
+        "hm": false
+      }
+    },
+    {
+      "id": 208,
+      "key": "TM08",
+      "kind": "TM",
+      "number": 8,
+      "move": "BODY_SLAM",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "BODY_SLAM",
+        "hm": false
+      }
+    },
+    {
+      "id": 209,
+      "key": "TM09",
+      "kind": "TM",
+      "number": 9,
+      "move": "TAKE_DOWN",
+      "price": 3000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "TAKE_DOWN",
+        "hm": false
+      }
+    },
+    {
+      "id": 210,
+      "key": "TM10",
+      "kind": "TM",
+      "number": 10,
+      "move": "DOUBLE_EDGE",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "DOUBLE_EDGE",
+        "hm": false
+      }
+    },
+    {
+      "id": 211,
+      "key": "TM11",
+      "kind": "TM",
+      "number": 11,
+      "move": "BUBBLEBEAM",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "BUBBLEBEAM",
+        "hm": false
+      }
+    },
+    {
+      "id": 212,
+      "key": "TM12",
+      "kind": "TM",
+      "number": 12,
+      "move": "WATER_GUN",
+      "price": 1000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "WATER_GUN",
+        "hm": false
+      }
+    },
+    {
+      "id": 213,
+      "key": "TM13",
+      "kind": "TM",
+      "number": 13,
+      "move": "ICE_BEAM",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "ICE_BEAM",
+        "hm": false
+      }
+    },
+    {
+      "id": 214,
+      "key": "TM14",
+      "kind": "TM",
+      "number": 14,
+      "move": "BLIZZARD",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "BLIZZARD",
+        "hm": false
+      }
+    },
+    {
+      "id": 215,
+      "key": "TM15",
+      "kind": "TM",
+      "number": 15,
+      "move": "HYPER_BEAM",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "HYPER_BEAM",
+        "hm": false
+      }
+    },
+    {
+      "id": 216,
+      "key": "TM16",
+      "kind": "TM",
+      "number": 16,
+      "move": "PAY_DAY",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "PAY_DAY",
+        "hm": false
+      }
+    },
+    {
+      "id": 217,
+      "key": "TM17",
+      "kind": "TM",
+      "number": 17,
+      "move": "SUBMISSION",
+      "price": 3000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SUBMISSION",
+        "hm": false
+      }
+    },
+    {
+      "id": 218,
+      "key": "TM18",
+      "kind": "TM",
+      "number": 18,
+      "move": "COUNTER",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "COUNTER",
+        "hm": false
+      }
+    },
+    {
+      "id": 219,
+      "key": "TM19",
+      "kind": "TM",
+      "number": 19,
+      "move": "SEISMIC_TOSS",
+      "price": 3000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SEISMIC_TOSS",
+        "hm": false
+      }
+    },
+    {
+      "id": 220,
+      "key": "TM20",
+      "kind": "TM",
+      "number": 20,
+      "move": "RAGE",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "RAGE",
+        "hm": false
+      }
+    },
+    {
+      "id": 221,
+      "key": "TM21",
+      "kind": "TM",
+      "number": 21,
+      "move": "MEGA_DRAIN",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "MEGA_DRAIN",
+        "hm": false
+      }
+    },
+    {
+      "id": 222,
+      "key": "TM22",
+      "kind": "TM",
+      "number": 22,
+      "move": "SOLARBEAM",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SOLARBEAM",
+        "hm": false
+      }
+    },
+    {
+      "id": 223,
+      "key": "TM23",
+      "kind": "TM",
+      "number": 23,
+      "move": "DRAGON_RAGE",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "DRAGON_RAGE",
+        "hm": false
+      }
+    },
+    {
+      "id": 224,
+      "key": "TM24",
+      "kind": "TM",
+      "number": 24,
+      "move": "THUNDERBOLT",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "THUNDERBOLT",
+        "hm": false
+      }
+    },
+    {
+      "id": 225,
+      "key": "TM25",
+      "kind": "TM",
+      "number": 25,
+      "move": "THUNDER",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "THUNDER",
+        "hm": false
+      }
+    },
+    {
+      "id": 226,
+      "key": "TM26",
+      "kind": "TM",
+      "number": 26,
+      "move": "EARTHQUAKE",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "EARTHQUAKE",
+        "hm": false
+      }
+    },
+    {
+      "id": 227,
+      "key": "TM27",
+      "kind": "TM",
+      "number": 27,
+      "move": "FISSURE",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "FISSURE",
+        "hm": false
+      }
+    },
+    {
+      "id": 228,
+      "key": "TM28",
+      "kind": "TM",
+      "number": 28,
+      "move": "DIG",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "DIG",
+        "hm": false
+      }
+    },
+    {
+      "id": 229,
+      "key": "TM29",
+      "kind": "TM",
+      "number": 29,
+      "move": "PSYCHIC_M",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "PSYCHIC_M",
+        "hm": false
+      }
+    },
+    {
+      "id": 230,
+      "key": "TM30",
+      "kind": "TM",
+      "number": 30,
+      "move": "TELEPORT",
+      "price": 1000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "TELEPORT",
+        "hm": false
+      }
+    },
+    {
+      "id": 231,
+      "key": "TM31",
+      "kind": "TM",
+      "number": 31,
+      "move": "MIMIC",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "MIMIC",
+        "hm": false
+      }
+    },
+    {
+      "id": 232,
+      "key": "TM32",
+      "kind": "TM",
+      "number": 32,
+      "move": "DOUBLE_TEAM",
+      "price": 1000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "DOUBLE_TEAM",
+        "hm": false
+      }
+    },
+    {
+      "id": 233,
+      "key": "TM33",
+      "kind": "TM",
+      "number": 33,
+      "move": "REFLECT",
+      "price": 1000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "REFLECT",
+        "hm": false
+      }
+    },
+    {
+      "id": 234,
+      "key": "TM34",
+      "kind": "TM",
+      "number": 34,
+      "move": "BIDE",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "BIDE",
+        "hm": false
+      }
+    },
+    {
+      "id": 235,
+      "key": "TM35",
+      "kind": "TM",
+      "number": 35,
+      "move": "METRONOME",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "METRONOME",
+        "hm": false
+      }
+    },
+    {
+      "id": 236,
+      "key": "TM36",
+      "kind": "TM",
+      "number": 36,
+      "move": "SELFDESTRUCT",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SELFDESTRUCT",
+        "hm": false
+      }
+    },
+    {
+      "id": 237,
+      "key": "TM37",
+      "kind": "TM",
+      "number": 37,
+      "move": "EGG_BOMB",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "EGG_BOMB",
+        "hm": false
+      }
+    },
+    {
+      "id": 238,
+      "key": "TM38",
+      "kind": "TM",
+      "number": 38,
+      "move": "FIRE_BLAST",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "FIRE_BLAST",
+        "hm": false
+      }
+    },
+    {
+      "id": 239,
+      "key": "TM39",
+      "kind": "TM",
+      "number": 39,
+      "move": "SWIFT",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SWIFT",
+        "hm": false
+      }
+    },
+    {
+      "id": 240,
+      "key": "TM40",
+      "kind": "TM",
+      "number": 40,
+      "move": "SKULL_BASH",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SKULL_BASH",
+        "hm": false
+      }
+    },
+    {
+      "id": 241,
+      "key": "TM41",
+      "kind": "TM",
+      "number": 41,
+      "move": "SOFTBOILED",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SOFTBOILED",
+        "hm": false
+      }
+    },
+    {
+      "id": 242,
+      "key": "TM42",
+      "kind": "TM",
+      "number": 42,
+      "move": "DREAM_EATER",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "DREAM_EATER",
+        "hm": false
+      }
+    },
+    {
+      "id": 243,
+      "key": "TM43",
+      "kind": "TM",
+      "number": 43,
+      "move": "SKY_ATTACK",
+      "price": 5000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SKY_ATTACK",
+        "hm": false
+      }
+    },
+    {
+      "id": 244,
+      "key": "TM44",
+      "kind": "TM",
+      "number": 44,
+      "move": "REST",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "REST",
+        "hm": false
+      }
+    },
+    {
+      "id": 245,
+      "key": "TM45",
+      "kind": "TM",
+      "number": 45,
+      "move": "THUNDER_WAVE",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "THUNDER_WAVE",
+        "hm": false
+      }
+    },
+    {
+      "id": 246,
+      "key": "TM46",
+      "kind": "TM",
+      "number": 46,
+      "move": "PSYWAVE",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "PSYWAVE",
+        "hm": false
+      }
+    },
+    {
+      "id": 247,
+      "key": "TM47",
+      "kind": "TM",
+      "number": 47,
+      "move": "EXPLOSION",
+      "price": 3000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "EXPLOSION",
+        "hm": false
+      }
+    },
+    {
+      "id": 248,
+      "key": "TM48",
+      "kind": "TM",
+      "number": 48,
+      "move": "ROCK_SLIDE",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "ROCK_SLIDE",
+        "hm": false
+      }
+    },
+    {
+      "id": 249,
+      "key": "TM49",
+      "kind": "TM",
+      "number": 49,
+      "move": "TRI_ATTACK",
+      "price": 4000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "TRI_ATTACK",
+        "hm": false
+      }
+    },
+    {
+      "id": 250,
+      "key": "TM50",
+      "kind": "TM",
+      "number": 50,
+      "move": "SUBSTITUTE",
+      "price": 2000,
+      "category": "tm",
+      "pocket": "tms",
+      "effect": {
+        "kind": "teach",
+        "move": "SUBSTITUTE",
+        "hm": false
+      }
+    }
+  ]
+}

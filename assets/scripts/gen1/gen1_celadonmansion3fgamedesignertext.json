@@ -1,0 +1,31 @@
+{
+ "id": "gen1_celadonmansion3fgamedesignertext",
+ "commands": [
+  {
+   "cmd": "ifDexOwned",
+   "count": 150,
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Uau! Excelente!\nVocê completou\nsua Pokédex!\nMeus parabéns!\n..."
+     ]
+    },
+    {
+     "cmd": "diploma"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Isso tá certo?",
+      "Eu que sou o \ndesigner do jogo!",
+      "Completar sua\nPokédex vai\nser difícil, mas\nnão desista!",
+      "Quando completar,\nvenha me mostrar!"
+     ]
+    }
+   ]
+  }
+ ]
+}

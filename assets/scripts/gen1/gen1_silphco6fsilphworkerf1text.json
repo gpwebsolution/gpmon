@@ -1,0 +1,39 @@
+{
+ "id": "gen1_silphco6fsilphworkerf1text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_silph_co_giovanni",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Sinto tanta pena\ndele que vou ter\nque me casar\ncom ele!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_silph_co_11f_6_9",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Sinto tanta pena\ndele que vou ter\nque me casar\ncom ele!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Olha pra ele! Mas\nque covarde!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

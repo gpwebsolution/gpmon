@@ -1,0 +1,224 @@
+{
+ "id": "gen1_oakslaboak1",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_route22_rival_1st_battle",
+   "then": [
+    {
+     "cmd": "ifItem",
+     "item": "poke_ball",
+     "count": 1,
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "OAK: Venha me ver\nde vez em quando.",
+        "Quero saber como\nestá indo sua\nPOKéDEX."
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifFlag",
+       "flag": "event_got_pokeballs_from_oak",
+       "then": [
+        {
+         "cmd": "text",
+         "text": [
+          "OAK: Venha me ver\nde vez em quando.",
+          "Quero saber como\nestá indo sua\nPOKéDEX."
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "giveItem",
+         "item": "poke_ball",
+         "count": 5
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_got_pokeballs_from_oak"
+        },
+        {
+         "cmd": "playJingle",
+         "asset": "jingle_key"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "OAK: Ver POKéMON\nnão dá dados\ndetalhados sobre\nele.",
+          "Você precisa\ncapturá-los! Use\nestas para pegar\nPOKéMON selvagens.",
+          "<PLAYER> recebeu\n5 POKé BOLAS!",
+          "Quando um POKéMON\nselvagem aparece,\né jogo justo.",
+          "Basta jogar uma\nPOKé BOLA nele e\ntentar capturá-lo!",
+          "Mas isso nem\nsempre funciona.",
+          "Um POKéMON\nsaudável pode\nescapar. Você\nprecisa ter sorte!"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_pokedex",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "<PLAYER>, POKéMON\ndo mundo inteiro\nesperam por você!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifFlag",
+       "flag": "starter",
+       "then": [
+        {
+         "cmd": "ifItem",
+         "item": "oaks_parcel",
+         "count": 1,
+         "then": [
+          {
+           "cmd": "text",
+           "text": [
+            "OAK: Ah, <PLAYER>!",
+            "Como está meu\nantigo POKéMON?",
+            "Bem, parece que\nele gosta muito\nde você.",
+            "Você deve ser um\nbom treinador de\nPOKéMON!",
+            "O quê? Você tem\nalgo para mim?",
+            "<PLAYER> entregou\no PACOTE DO\nCARVALHO!"
+           ]
+          },
+          {
+           "cmd": "playJingle",
+           "asset": "jingle_key"
+          },
+          {
+           "cmd": "text",
+           "text": [
+            "Ah! Esta é a\nPOKé BOLA que\neu encomendei!\nObrigado!"
+           ]
+          },
+          {
+           "cmd": "takeItem",
+           "item": "oaks_parcel",
+           "count": 1
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_oak_rival_cutscene"
+          },
+          {
+           "cmd": "face",
+           "npc": "TEXT_OAKSLAB_RIVAL",
+           "dir": "up"
+          },
+          {
+           "cmd": "face",
+           "npc": "TEXT_OAKSLAB_OAK2",
+           "dir": "down"
+          },
+          {
+           "cmd": "text",
+           "text": [
+            "<RIVAL>: Vovô!",
+            "<RIVAL>: Por que\nvocê me chamou?",
+            "OAK: Ah, claro!\nTenho um pedido\npara vocês dois.",
+            "Na mesa está minha\ninvenção: a\nPOKéDEX!",
+            "Ela registra\nsozinha dados de\nPOKéMON que você\nviu ou capturou!",
+            "É uma enciclopédia\nde alta tecnologia!",
+            "OAK: <PLAYER> e\n<RIVAL>! Levem\nestes com vocês!"
+           ]
+          },
+          {
+           "cmd": "giveItem",
+           "item": "pokedex",
+           "count": 1
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_got_pokedex"
+          },
+          {
+           "cmd": "text",
+           "text": [
+            "<PLAYER> recebeu a\nPOKéDEX do PROF.\nCARVALHO!",
+            "Para fazer um guia\ncompleto de todos\nos POKéMON do\nmundo...",
+            "Esse era o meu\nsonho!",
+            "Mas estou velho\ndemais! Não posso\nfazer isso sozinho!",
+            "Então quero que\nvocês dois\nrealizem meu sonho\npara mim!",
+            "Vão em frente,\nvocês dois!",
+            "Este é um grande\nfeito na história\ndos POKéMON!",
+            "<RIVAL>: Tudo bem,\nVovô! Deixe tudo\ncomigo!",
+            "<PLAYER>, odeio\ndizer isso, mas\nnão preciso de\nvocê!",
+            "Ah, já sei! Vou\npedir um MAPA DA\nCIDADE para a\nminha irmã!",
+            "Vou dizer para ela\nnão emprestar um\npara você,\n<PLAYER>! Hahaha!"
+           ]
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_oak_got_parcel"
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_1st_route22_rival_battle"
+          },
+          {
+           "cmd": "clearFlag",
+           "flag": "event_2nd_route22_rival_battle"
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_route22_rival_wants_battle"
+          },
+          {
+           "cmd": "clearFlag",
+           "flag": "event_oak_rival_cutscene"
+          }
+         ],
+         "else": [
+          {
+           "cmd": "ifFlag",
+           "flag": "event_battled_rival_in_oaks_lab",
+           "then": [
+            {
+             "cmd": "text",
+             "text": [
+              "OAK: <PLAYER>,\ncrie seu jovem\nPOKéMON fazendo-o\nlutar!"
+             ]
+            }
+           ],
+           "else": [
+            {
+             "cmd": "text",
+             "text": [
+              "OAK: Cuide bem do\nseu POKéMON!",
+              "OAK: Seu rival já\nescolheu o dele\npara a batalha!"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "text",
+         "text": [
+          "OAK: Agora, <PLAYER>,\nqual POKéMON\nvocê quer?"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

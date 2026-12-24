@@ -1,0 +1,1316 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "celadon_mart_3f",
+ "name": "Celadon Mart 3F",
+ "width": 20,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "CELADON_MART_3F"
+  },
+  {
+   "name": "displayName",
+   "value": "Celadon Mart 3F"
+  },
+  {
+   "name": "tileset",
+   "value": "LOBBY"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_center"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 20,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    581,
+    582,
+    583,
+    584,
+    582,
+    603,
+    582,
+    603,
+    582,
+    603,
+    582,
+    603,
+    582,
+    586,
+    582,
+    587,
+    582,
+    597,
+    582,
+    604,
+    604,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    591,
+    591,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    605,
+    604,
+    608,
+    605,
+    604,
+    589,
+    589,
+    589,
+    589,
+    589,
+    610,
+    594,
+    594,
+    594,
+    594,
+    594,
+    594,
+    594,
+    589,
+    589,
+    606,
+    607,
+    607,
+    607,
+    609,
+    589,
+    589,
+    589,
+    589,
+    589,
+    590,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    589,
+    605,
+    604,
+    608,
+    605,
+    604,
+    589,
+    589,
+    589,
+    589,
+    589,
+    590,
+    589,
+    589,
+    589,
+    598,
+    599,
+    598,
+    599,
+    589,
+    589,
+    606,
+    607,
+    607,
+    607,
+    609,
+    589,
+    589,
+    589,
+    589,
+    589,
+    590,
+    589,
+    589,
+    589,
+    601,
+    602,
+    601,
+    602
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 20,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 20,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 20,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_celadon_mart_3f_12_1",
+     "type": "warp",
+     "x": 12,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_mart_4f"
+      },
+      {
+       "name": "toX",
+       "value": 12
+      },
+      {
+       "name": "toY",
+       "value": 1
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_celadon_mart_3f_16_1",
+     "type": "warp",
+     "x": 16,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_mart_2f"
+      },
+      {
+       "name": "toX",
+       "value": 16
+      },
+      {
+       "name": "toY",
+       "value": 1
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_celadon_mart_3f_1_1",
+     "type": "warp",
+     "x": 1,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_mart_elevator"
+      },
+      {
+       "name": "toX",
+       "value": 1
+      },
+      {
+       "name": "toY",
+       "value": 3
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_2_4",
+     "type": "sign",
+     "x": 2,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "É um Super\nNintendo!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_SNES1"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_3_4",
+     "type": "sign",
+     "x": 3,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Um RPG! Não tenho\ntempo pra isso!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_RPG"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_5_4",
+     "type": "sign",
+     "x": 5,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "É um Super\nNintendo!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_SNES2"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_6_4",
+     "type": "sign",
+     "x": 6,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Um jogo esportivo!\nPapai vai gostar!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_SPORTS_GAME"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_2_6",
+     "type": "sign",
+     "x": 2,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "É um Super\nNintendo!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_SNES3"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_3_6",
+     "type": "sign",
+     "x": 3,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Um quebra-cabeças!\nParece viciante!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_PUZZLE_GAME"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_5_6",
+     "type": "sign",
+     "x": 5,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "É um Super\nNintendo!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_SNES4"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_6_6",
+     "type": "sign",
+     "x": 6,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Um jogo de luta!\nParece difícil!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_FIGHTING_GAME"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_14_1",
+     "type": "sign",
+     "x": 14,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "3º ANDAR:    LOJA\n   DE VÍDEO GAMES"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_CURRENT_FLOOR_SIGN"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_4_1",
+     "type": "sign",
+     "x": 4,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Azul e Vermelha!\nSão Jogos Pokémon!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_POKEMON_POSTER1"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_6_1",
+     "type": "sign",
+     "x": 6,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Azul e Vermelha!\nSão Jogos Pokémon!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_POKEMON_POSTER2"
+      }
+     ]
+    },
+    {
+     "name": "sign_celadon_mart_3f_10_1",
+     "type": "sign",
+     "x": 10,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Azul e Vermelha!\nSão Jogos Pokémon!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_POKEMON_POSTER3"
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_mart_3f_16_5",
+     "type": "npc",
+     "x": 16,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_mart_3f_text_celadonmart3f_clerk"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "NONE"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_CLERK"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_CLERK"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Ah, olá! Eu já\nterminei Pokémon!",
+        "Você ainda não?\nEntão isso pode\nser útil!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_mart_3f_11_6",
+     "type": "npc",
+     "x": 11,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_mart_3f_text_celadonmart3f_gameboy_kid1"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GAMEBOY_KID"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_GAMEBOY_KID1"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Pokémon capturados\nsão registrados\ncom o NºID e TO,\no nome do Treina-\ndor Original que\nos capturou!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_mart_3f_7_2",
+     "type": "npc",
+     "x": 7,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_mart_3f_text_celadonmart3f_gameboy_kid2"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GAMEBOY_KID"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_GAMEBOY_KID2"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Tudo certo!",
+        "Meu amigo vai\ntrocar comigo seu\nKANGASKHAN pelo\nmeu GRAVELER!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_mart_3f_8_2",
+     "type": "npc",
+     "x": 8,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_mart_3f_text_celadonmart3f_gameboy_kid3"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GAMEBOY_KID"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_GAMEBOY_KID3"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Vamos lá,\nGRAVELER!",
+        "Eu amo GRAVELER!\nColeciono todos!",
+        "Hã?",
+        "GRAVELER se\ntransformou em\noutro Pokémon!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_celadon_mart_3f_2_5",
+     "type": "npc",
+     "x": 2,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_mart_3f_text_celadonmart3f_little_boy"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "up"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "UP"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_LITTLE_BOY"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONMART3F_LITTLE_BOY"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Você pode identi-\nficar os Pokémon\nque você pegou em\ntrocas pelos seus\nNúmeros ID!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

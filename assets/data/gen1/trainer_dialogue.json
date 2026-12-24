@@ -1,0 +1,8354 @@
+{
+  "meta": {
+    "source": "pret/pokered",
+    "formatVersion": 1,
+    "count": 322
+  },
+  "trainers": [
+    {
+      "event": "EVENT_BEAT_AGATHAS_ROOM_TRAINER_0",
+      "map": "AgathasRoom",
+      "header": "AgathasRoomTrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "I am AGATHA of",
+          "the ELITE FOUR!"
+        ],
+        [
+          "OAK's taken a lot",
+          "of interest in",
+          "you, child!"
+        ],
+        [
+          "That old duff was",
+          "once tough and",
+          "handsome! That",
+          "was decades ago!"
+        ],
+        [
+          "Now he just wants",
+          "to fiddle with",
+          "his #DEX! He's",
+          "wrong! #MON",
+          "are for fighting!"
+        ],
+        [
+          "<PLAYER>! I'll show",
+          "you how a real",
+          "trainer fights!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh ho!",
+          "You're something",
+          "special, child!"
+        ]
+      ],
+      "after": [
+        [
+          "You win! I see",
+          "what the old duff",
+          "sees in you now!"
+        ],
+        [
+          "I have nothing",
+          "else to say! Run",
+          "along now, child!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_BRUNOS_ROOM_TRAINER_0",
+      "map": "BrunosRoom",
+      "header": "BrunosRoomTrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "I am BRUNO of",
+          "the ELITE FOUR!"
+        ],
+        [
+          "Through rigorous",
+          "training, people",
+          "and #MON can",
+          "become stronger!"
+        ],
+        [
+          "I've weight",
+          "trained with",
+          "my #MON!"
+        ],
+        [
+          "<PLAYER>!"
+        ],
+        [
+          "We will grind you",
+          "down with our",
+          "superior power!"
+        ],
+        [
+          "Hoo hah!"
+        ]
+      ],
+      "end": [
+        [
+          "Why?",
+          "How could I lose?"
+        ]
+      ],
+      "after": [
+        [
+          "My job is done!",
+          "Go face your next",
+          "challenge!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_0",
+      "map": "CeladonGym",
+      "header": "CeladonGymTrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Hey!"
+        ],
+        [
+          "You are not",
+          "allowed in here!"
+        ]
+      ],
+      "end": [
+        [
+          "You're",
+          "too rough!"
+        ]
+      ],
+      "after": [
+        [
+          "Bleaah!",
+          "I hope ERIKA",
+          "wipes you out!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_1",
+      "map": "CeladonGym",
+      "header": "CeladonGymTrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "I was getting",
+          "bored."
+        ]
+      ],
+      "end": [
+        [
+          "My",
+          "makeup!"
+        ]
+      ],
+      "after": [
+        [
+          "Grass-type #MON",
+          "are tough against",
+          "the water-type!"
+        ],
+        [
+          "They also have an",
+          "edge on rock and",
+          "ground #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_2",
+      "map": "CeladonGym",
+      "header": "CeladonGymTrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "Aren't you the",
+          "peeping Tom?"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "in shock!"
+        ]
+      ],
+      "after": [
+        [
+          "Oh, you weren't",
+          "peeping? We get a",
+          "lot of gawkers!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_3",
+      "map": "CeladonGym",
+      "header": "CeladonGymTrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "Look at my grass",
+          "#MON!"
+        ],
+        [
+          "They're so easy",
+          "to raise!"
+        ]
+      ],
+      "end": [
+        [
+          "No!"
+        ]
+      ],
+      "after": [
+        [
+          "We only use grass-",
+          "type #MON at",
+          "our GYM!"
+        ],
+        [
+          "We also use them",
+          "for making flower",
+          "arrangements!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_4",
+      "map": "CeladonGym",
+      "header": "CeladonGymTrainerHeader4",
+      "sight": 2,
+      "before": [
+        [
+          "Don't bring any",
+          "bugs or fire",
+          "#MON in here!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "You!"
+        ]
+      ],
+      "after": [
+        [
+          "Our LEADER, ERIKA,",
+          "might be quiet,",
+          "but she's also",
+          "very skilled!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_5",
+      "map": "CeladonGym",
+      "header": "CeladonGymTrainerHeader5",
+      "sight": 2,
+      "before": [
+        [
+          "Pleased to meet",
+          "you. My hobby is",
+          "#MON training."
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "Splendid!"
+        ]
+      ],
+      "after": [
+        [
+          "I have a blind",
+          "date coming up.",
+          "I have to learn",
+          "to be polite."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CELADON_GYM_TRAINER_6",
+      "map": "CeladonGym",
+      "header": "CeladonGymTrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "Welcome to",
+          "CELADON GYM!"
+        ],
+        [
+          "You better not",
+          "underestimate",
+          "girl power!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "Beaten!"
+        ]
+      ],
+      "after": [
+        [
+          "I didn't bring my",
+          "best #MON!"
+        ],
+        [
+          "Wait 'til next",
+          "time!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MEWTWO",
+      "map": "CeruleanCaveB1F",
+      "header": "MewtwoTrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Mew!"
+        ]
+      ],
+      "end": [
+        [
+          "Mew!"
+        ]
+      ],
+      "after": [
+        [
+          "Mew!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CERULEAN_GYM_TRAINER_0",
+      "map": "CeruleanGym",
+      "header": "CeruleanGymTrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "I'm more than good",
+          "enough for you!"
+        ],
+        [
+          "MISTY can wait!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "overwhelmed me!"
+        ]
+      ],
+      "after": [
+        [
+          "You have to face",
+          "other trainers to",
+          "find out how good",
+          "you really are."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_CERULEAN_GYM_TRAINER_1",
+      "map": "CeruleanGym",
+      "header": "CeruleanGymTrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Splash!"
+        ],
+        [
+          "I'm first up!",
+          "Let's do it!"
+        ]
+      ],
+      "end": [
+        [
+          "That",
+          "can't be!"
+        ]
+      ],
+      "after": [
+        [
+          "MISTY is going to",
+          "keep improving!"
+        ],
+        [
+          "She won't lose to",
+          "someone like you!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_0",
+      "map": "FightingDojo",
+      "header": "FightingDojoTrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "Hoargh! Take your",
+          "shoes off!"
+        ]
+      ],
+      "end": [
+        [
+          "I give",
+          "up!"
+        ]
+      ],
+      "after": [
+        [
+          "You wait 'til you",
+          "see our Master!"
+        ],
+        [
+          "I'm a small fry",
+          "compared to him!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_1",
+      "map": "FightingDojo",
+      "header": "FightingDojoTrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "I hear you're",
+          "good! Show me!"
+        ]
+      ],
+      "end": [
+        [
+          "Judge!",
+          "1 point!"
+        ]
+      ],
+      "after": [
+        [
+          "Our Master is a",
+          "pro fighter!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_2",
+      "map": "FightingDojo",
+      "header": "FightingDojoTrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "Nothing tough",
+          "frightens me!"
+        ],
+        [
+          "I break boulders",
+          "for training!"
+        ]
+      ],
+      "end": [
+        [
+          "Yow!",
+          "Stubbed fingers!"
+        ]
+      ],
+      "after": [
+        [
+          "The only thing",
+          "that frightens us",
+          "is psychic power!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FIGHTING_DOJO_TRAINER_3",
+      "map": "FightingDojo",
+      "header": "FightingDojoTrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "Hoohah!"
+        ],
+        [
+          "You're trespassing",
+          "in our FIGHTING",
+          "DOJO!"
+        ]
+      ],
+      "end": [
+        [
+          "Oof!",
+          "I give up!"
+        ]
+      ],
+      "after": [
+        [
+          "The prime fighters",
+          "across the land",
+          "train here."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_0",
+      "map": "FuchsiaGym",
+      "header": "FuchsiaGymTrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Strength isn't",
+          "the key for",
+          "#MON!"
+        ],
+        [
+          "It's strategy!"
+        ],
+        [
+          "I'll show you how",
+          "strategy can beat",
+          "brute strength!"
+        ]
+      ],
+      "end": [
+        [
+          "What?",
+          "Extraordinary!"
+        ]
+      ],
+      "after": [
+        [
+          "So, you mix brawn",
+          "with brains?",
+          "Good strategy!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_1",
+      "map": "FuchsiaGym",
+      "header": "FuchsiaGymTrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "I wanted to become",
+          "a ninja, so I",
+          "joined this GYM!"
+        ]
+      ],
+      "end": [
+        [
+          "I'm done",
+          "for!"
+        ]
+      ],
+      "after": [
+        [
+          "I will keep on",
+          "training under",
+          "KOGA, my ninja",
+          "master!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_2",
+      "map": "FuchsiaGym",
+      "header": "FuchsiaGymTrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "Let's see you",
+          "beat my special",
+          "techniques!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "had me fooled!"
+        ]
+      ],
+      "after": [
+        [
+          "I like poison and",
+          "sleep techniques,",
+          "as they linger",
+          "after battle!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_3",
+      "map": "FuchsiaGym",
+      "header": "FuchsiaGymTrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "Stop right there!"
+        ],
+        [
+          "Our invisible",
+          "walls have you",
+          "frustrated?"
+        ]
+      ],
+      "end": [
+        [
+          "Whoa!",
+          "He's got it!"
+        ]
+      ],
+      "after": [
+        [
+          "You impressed me!",
+          "Here's a hint!"
+        ],
+        [
+          "Look very closely",
+          "for gaps in the",
+          "invisible walls!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_4",
+      "map": "FuchsiaGym",
+      "header": "FuchsiaGymTrainerHeader4",
+      "sight": 2,
+      "before": [
+        [
+          "I also study the",
+          "way of the ninja",
+          "with master KOGA!"
+        ],
+        [
+          "Ninja have a long",
+          "history of using",
+          "animals!"
+        ]
+      ],
+      "end": [
+        [
+          "Awoo!"
+        ]
+      ],
+      "after": [
+        [
+          "I still have much",
+          "to learn!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_FUCHSIA_GYM_TRAINER_5",
+      "map": "FuchsiaGym",
+      "header": "FuchsiaGymTrainerHeader5",
+      "sight": 2,
+      "before": [
+        [
+          "Master KOGA comes",
+          "from a long line",
+          "of ninjas!"
+        ],
+        [
+          "What did you",
+          "descend from?"
+        ]
+      ],
+      "end": [
+        [
+          "Dropped",
+          "my balls!"
+        ]
+      ],
+      "after": [
+        [
+          "Where there is",
+          "light, there is",
+          "shadow!"
+        ],
+        [
+          "Light and shadow!",
+          "Which do you",
+          "choose?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_LANCES_ROOM_TRAINER_0",
+      "map": "LancesRoom",
+      "header": "LancesRoomTrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "Ah! I heard about",
+          "you <PLAYER>!"
+        ],
+        [
+          "I lead the ELITE",
+          "FOUR! You can",
+          "call me LANCE the",
+          "dragon trainer!"
+        ],
+        [
+          "You know that",
+          "dragons are",
+          "mythical #MON!"
+        ],
+        [
+          "They're hard to",
+          "catch and raise,",
+          "but their powers",
+          "are superior!"
+        ],
+        [
+          "They're virtually",
+          "indestructible!"
+        ],
+        [
+          "Well, are you",
+          "ready to lose?"
+        ],
+        [
+          "Your LEAGUE",
+          "challenge ends",
+          "with me, <PLAYER>!"
+        ]
+      ],
+      "end": [
+        [
+          "That's it!"
+        ],
+        [
+          "I hate to admit",
+          "it, but you are a",
+          "#MON master!"
+        ]
+      ],
+      "after": [
+        [
+          "I still can't",
+          "believe my",
+          "dragons lost to",
+          "you, <PLAYER>!"
+        ],
+        [
+          "You are now the",
+          "#MON LEAGUE",
+          "champion!"
+        ],
+        [
+          "...Or, you would",
+          "have been, but",
+          "you have one more",
+          "challenge ahead."
+        ],
+        [
+          "You have to face",
+          "another trainer!",
+          "His name is..."
+        ],
+        [
+          "<RIVAL>!",
+          "He beat the ELITE",
+          "FOUR before you!"
+        ],
+        [
+          "He is the real",
+          "#MON LEAGUE",
+          "champion!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_LORELEIS_ROOM_TRAINER_0",
+      "map": "LoreleisRoom",
+      "header": "LoreleisRoomTrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "Welcome to",
+          "#MON LEAGUE!"
+        ],
+        [
+          "I am LORELEI of",
+          "the ELITE FOUR!"
+        ],
+        [
+          "No one can best",
+          "me when it comes",
+          "to icy #MON!"
+        ],
+        [
+          "Freezing moves",
+          "are powerful!"
+        ],
+        [
+          "Your #MON will",
+          "be at my mercy",
+          "when they are",
+          "frozen solid!"
+        ],
+        [
+          "Hahaha!",
+          "Are you ready?"
+        ]
+      ],
+      "end": [
+        [
+          "How",
+          "dare you!"
+        ]
+      ],
+      "after": [
+        [
+          "You're better",
+          "than I thought!",
+          "Go on ahead!"
+        ],
+        [
+          "You only got a",
+          "taste of #MON",
+          "LEAGUE power!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_0",
+      "map": "MtMoon1F",
+      "header": "MtMoon1TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "WHOA! You shocked",
+          "me! Oh, you're",
+          "just a kid!"
+        ]
+      ],
+      "end": [
+        [
+          "Wow!",
+          "Shocked again!"
+        ]
+      ],
+      "after": [
+        [
+          "Kids like you",
+          "shouldn't be",
+          "here!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_1",
+      "map": "MtMoon1F",
+      "header": "MtMoon1TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Did you come to",
+          "explore too?"
+        ]
+      ],
+      "end": [
+        [
+          "Losing",
+          "stinks!"
+        ]
+      ],
+      "after": [
+        [
+          "I came down here",
+          "to show off to",
+          "girls."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_2",
+      "map": "MtMoon1F",
+      "header": "MtMoon1TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "Wow! It's way",
+          "bigger in here",
+          "than I thought!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "I lost it!"
+        ]
+      ],
+      "after": [
+        [
+          "How do you get",
+          "out of here?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_3",
+      "map": "MtMoon1F",
+      "header": "MtMoon1TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "What! Don't sneak",
+          "up on me!"
+        ]
+      ],
+      "end": [
+        [
+          "My",
+          "#MON won't do!"
+        ]
+      ],
+      "after": [
+        [
+          "I have to find",
+          "stronger #MON."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_4",
+      "map": "MtMoon1F",
+      "header": "MtMoon1TrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "What? I'm waiting",
+          "for my friends to",
+          "find me here."
+        ]
+      ],
+      "end": [
+        [
+          "I lost?"
+        ]
+      ],
+      "after": [
+        [
+          "I heard there are",
+          "some very rare",
+          "fossils here."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_5",
+      "map": "MtMoon1F",
+      "header": "MtMoon1TrainerHeader5",
+      "sight": 3,
+      "before": [
+        [
+          "Suspicious men",
+          "are in the cave.",
+          "What about you?"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "got me!"
+        ]
+      ],
+      "after": [
+        [
+          "I saw them! I'm",
+          "sure they're from",
+          "TEAM ROCKET!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_1_TRAINER_6",
+      "map": "MtMoon1F",
+      "header": "MtMoon1TrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "Go through this",
+          "cave to get to",
+          "CERULEAN CITY!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "lost."
+        ]
+      ],
+      "after": [
+        [
+          "ZUBAT is tough!",
+          "But, it can be",
+          "useful if you",
+          "catch one."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_3_TRAINER_0",
+      "map": "MtMoonB2F",
+      "header": "MtMoon3TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "TEAM ROCKET will",
+          "find the fossils,",
+          "revive and sell",
+          "them for cash!"
+        ]
+      ],
+      "end": [
+        [
+          "Urgh!",
+          "Now I'm mad!"
+        ]
+      ],
+      "after": [
+        [
+          "You made me mad!",
+          "TEAM ROCKET will",
+          "blacklist you!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_3_TRAINER_1",
+      "map": "MtMoonB2F",
+      "header": "MtMoon3TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "We, TEAM ROCKET,",
+          "are #MON",
+          "gangsters!"
+        ]
+      ],
+      "end": [
+        [
+          "I blew",
+          "it!"
+        ]
+      ],
+      "after": [
+        [
+          "Darn it all! My",
+          "associates won't",
+          "stand for this!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_3_TRAINER_2",
+      "map": "MtMoonB2F",
+      "header": "MtMoon3TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "We're pulling a",
+          "big job here!",
+          "Get lost, kid!"
+        ]
+      ],
+      "end": [
+        [
+          "So, you",
+          "are good."
+        ]
+      ],
+      "after": [
+        [
+          "If you find a",
+          "fossil, give it",
+          "to me and scram!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MT_MOON_3_TRAINER_3",
+      "map": "MtMoonB2F",
+      "header": "MtMoon3TrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "Little kids",
+          "should leave",
+          "grown-ups alone!"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "steamed!"
+        ]
+      ],
+      "after": [
+        [
+          "#MON lived",
+          "here long before",
+          "people came."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_PEWTER_GYM_TRAINER_0",
+      "map": "PewterGym",
+      "header": "PewterGymTrainerHeader0",
+      "sight": 5,
+      "before": [
+        [
+          "Stop right there,",
+          "kid!"
+        ],
+        [
+          "You're still light",
+          "years from facing",
+          "BROCK!"
+        ]
+      ],
+      "end": [
+        [
+          "Darn!"
+        ],
+        [
+          "Light years isn't",
+          "time! It measures",
+          "distance!"
+        ]
+      ],
+      "after": [
+        [
+          "You're pretty hot,",
+          "but not as hot",
+          "as BROCK!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_1_TRAINER_0",
+      "map": "PokemonMansion1F",
+      "header": "Mansion1TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "Who are you? There",
+          "shouldn't be",
+          "anyone here."
+        ]
+      ],
+      "end": [
+        [
+          "Ouch!"
+        ]
+      ],
+      "after": [
+        [
+          "A key? I don't",
+          "know what you're",
+          "talking about."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_2_TRAINER_0",
+      "map": "PokemonMansion2F",
+      "header": "Mansion2TrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "I can't get out!",
+          "This old place is",
+          "one big puzzle!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh no!",
+          "My bag of loot!"
+        ]
+      ],
+      "after": [
+        [
+          "Switches open and",
+          "close alternating",
+          "sets of doors!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_3_TRAINER_0",
+      "map": "PokemonMansion3F",
+      "header": "Mansion3TrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "This place is",
+          "like, huge!"
+        ]
+      ],
+      "end": [
+        [
+          "Ayah!"
+        ]
+      ],
+      "after": [
+        [
+          "I wonder where",
+          "my partner went."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_3_TRAINER_1",
+      "map": "PokemonMansion3F",
+      "header": "Mansion3TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "My mentor once",
+          "lived here."
+        ]
+      ],
+      "end": [
+        [
+          "Whew!",
+          "Overwhelming!"
+        ]
+      ],
+      "after": [
+        [
+          "So, you're stuck?",
+          "Try jumping off",
+          "over there!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_4_TRAINER_0",
+      "map": "PokemonMansionB1F",
+      "header": "Mansion4TrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "Uh-oh. Where am",
+          "I now?"
+        ]
+      ],
+      "end": [
+        [
+          "Awooh!"
+        ]
+      ],
+      "after": [
+        [
+          "You can find stuff",
+          "lying around."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MANSION_4_TRAINER_1",
+      "map": "PokemonMansionB1F",
+      "header": "Mansion4TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "This place is",
+          "ideal for a lab."
+        ]
+      ],
+      "end": [
+        [
+          "What",
+          "was that for?"
+        ]
+      ],
+      "after": [
+        [
+          "I like it here!",
+          "It's conducive to",
+          "my studies!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_3_TRAINER_0",
+      "map": "PokemonTower3F",
+      "header": "PokemonTower3TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Urrg...Awaa...",
+          "Huhu...graa.."
+        ]
+      ],
+      "end": [
+        [
+          "Hwa!",
+          "I'm saved!"
+        ]
+      ],
+      "after": [
+        [
+          "The GHOSTs can be",
+          "identified by the",
+          "SILPH SCOPE."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_3_TRAINER_1",
+      "map": "PokemonTower3F",
+      "header": "PokemonTower3TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Kekeke....",
+          "Kwaaah!"
+        ]
+      ],
+      "end": [
+        [
+          "Hmm?",
+          "What am I doing?"
+        ]
+      ],
+      "after": [
+        [
+          "Sorry! I was",
+          "possessed!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_3_TRAINER_2",
+      "map": "PokemonTower3F",
+      "header": "PokemonTower3TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "Be gone!",
+          "Evil spirit!"
+        ]
+      ],
+      "end": [
+        [
+          "Whew!",
+          "The spirit left!"
+        ]
+      ],
+      "after": [
+        [
+          "My friends were",
+          "possessed too!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_4_TRAINER_0",
+      "map": "PokemonTower4F",
+      "header": "PokemonTower4TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "GHOST! No!",
+          "Kwaaah!"
+        ]
+      ],
+      "end": [
+        [
+          "Where",
+          "is the GHOST?"
+        ]
+      ],
+      "after": [
+        [
+          "I must have been",
+          "dreaming..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_4_TRAINER_1",
+      "map": "PokemonTower4F",
+      "header": "PokemonTower4TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "Be cursed with",
+          "me! Kwaaah!"
+        ]
+      ],
+      "end": [
+        [
+          "What!"
+        ]
+      ],
+      "after": [
+        [
+          "We can't crack",
+          "the identity of",
+          "the GHOSTs."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_4_TRAINER_2",
+      "map": "PokemonTower4F",
+      "header": "PokemonTower4TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "Huhuhu...",
+          "Beat me not!"
+        ]
+      ],
+      "end": [
+        [
+          "Huh?",
+          "Who? What?"
+        ]
+      ],
+      "after": [
+        [
+          "May the departed",
+          "souls of #MON",
+          "rest in peace..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_5_TRAINER_0",
+      "map": "PokemonTower5F",
+      "header": "PokemonTower5TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Give...me...",
+          "your...soul..."
+        ]
+      ],
+      "end": [
+        [
+          "Gasp!"
+        ]
+      ],
+      "after": [
+        [
+          "I was under",
+          "possession!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_5_TRAINER_1",
+      "map": "PokemonTower5F",
+      "header": "PokemonTower5TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "You...shall...",
+          "join...us..."
+        ]
+      ],
+      "end": [
+        [
+          "What",
+          "a nightmare!"
+        ]
+      ],
+      "after": [
+        [
+          "I was possessed!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_5_TRAINER_2",
+      "map": "PokemonTower5F",
+      "header": "PokemonTower5TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "Zombies!"
+        ]
+      ],
+      "end": [
+        [
+          "Ha?"
+        ]
+      ],
+      "after": [
+        [
+          "I regained my",
+          "senses!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_5_TRAINER_3",
+      "map": "PokemonTower5F",
+      "header": "PokemonTower5TrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "Urgah...",
+          "Urff...."
+        ]
+      ],
+      "end": [
+        [
+          "Whoo!"
+        ]
+      ],
+      "after": [
+        [
+          "I fell to evil",
+          "spirits despite",
+          "my training!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_6_TRAINER_0",
+      "map": "PokemonTower6F",
+      "header": "PokemonTower6TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "Give...me...",
+          "blood..."
+        ]
+      ],
+      "end": [
+        [
+          "Groan!"
+        ]
+      ],
+      "after": [
+        [
+          "I feel anemic and",
+          "weak..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_6_TRAINER_1",
+      "map": "PokemonTower6F",
+      "header": "PokemonTower6TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Urff... Kwaah!"
+        ]
+      ],
+      "end": [
+        [
+          "Some-",
+          "thing fell out!"
+        ]
+      ],
+      "after": [
+        [
+          "Hair didn't fall",
+          "out! It was an",
+          "evil spirit!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_6_TRAINER_2",
+      "map": "PokemonTower6F",
+      "header": "PokemonTower6TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "Ke..ke...ke...",
+          "ke..ke...ke!!"
+        ]
+      ],
+      "end": [
+        [
+          "Keee!"
+        ]
+      ],
+      "after": [
+        [
+          "What's going on",
+          "here?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_7_TRAINER_0",
+      "map": "PokemonTower7F",
+      "header": "PokemonTower7TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "What do you want?",
+          "Why are you here?"
+        ]
+      ],
+      "end": [
+        [
+          "I give up!"
+        ]
+      ],
+      "after": [
+        [
+          "I'm not going to",
+          "forget this!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_7_TRAINER_1",
+      "map": "PokemonTower7F",
+      "header": "PokemonTower7TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "This old guy came",
+          "and complained",
+          "about us harming",
+          "useless #MON!"
+        ],
+        [
+          "We're talking it",
+          "over as adults!"
+        ]
+      ],
+      "end": [
+        [
+          "Please!",
+          "No more!"
+        ]
+      ],
+      "after": [
+        [
+          "#MON are only",
+          "good for making",
+          "money!"
+        ],
+        [
+          "Stay out of our",
+          "business!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POKEMONTOWER_7_TRAINER_2",
+      "map": "PokemonTower7F",
+      "header": "PokemonTower7TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "You're not saving",
+          "anyone, kid!"
+        ]
+      ],
+      "end": [
+        [
+          "Don't",
+          "fight us ROCKETs!"
+        ]
+      ],
+      "after": [
+        [
+          "You're not getting",
+          "away with this!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_0",
+      "map": "PowerPlant",
+      "header": "Voltorb0TrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_1",
+      "map": "PowerPlant",
+      "header": "Voltorb1TrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_2",
+      "map": "PowerPlant",
+      "header": "Voltorb2TrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_3",
+      "map": "PowerPlant",
+      "header": "Voltorb3TrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_4",
+      "map": "PowerPlant",
+      "header": "Voltorb4TrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_5",
+      "map": "PowerPlant",
+      "header": "Voltorb5TrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_6",
+      "map": "PowerPlant",
+      "header": "Voltorb6TrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_POWER_PLANT_VOLTORB_7",
+      "map": "PowerPlant",
+      "header": "Voltorb7TrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "end": [
+        [
+          "Bzzzt!"
+        ]
+      ],
+      "after": [
+        [
+          "Bzzzt!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ZAPDOS",
+      "map": "PowerPlant",
+      "header": "ZapdosTrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "end": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "after": [
+        [
+          "Gyaoo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_0",
+      "map": "RockTunnel1F",
+      "header": "RockTunnel1TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "This tunnel goes",
+          "a long way, kid!"
+        ]
+      ],
+      "end": [
+        [
+          "Doh!",
+          "You win!"
+        ]
+      ],
+      "after": [
+        [
+          "Watch for ONIX!",
+          "It can put the",
+          "squeeze on you!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_1",
+      "map": "RockTunnel1F",
+      "header": "RockTunnel1TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "Hmm. Maybe I'm",
+          "lost in here..."
+        ]
+      ],
+      "end": [
+        [
+          "Ease up!",
+          "What am I doing?",
+          "Which way is out?"
+        ]
+      ],
+      "after": [
+        [
+          "That sleeping",
+          "#MON on ROUTE",
+          "12 forced me to",
+          "take this detour."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_2",
+      "map": "RockTunnel1F",
+      "header": "RockTunnel1TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "Outsiders like",
+          "you need to show",
+          "me some respect!"
+        ]
+      ],
+      "end": [
+        [
+          "I give!"
+        ]
+      ],
+      "after": [
+        [
+          "You're talented",
+          "enough to hike!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_3",
+      "map": "RockTunnel1F",
+      "header": "RockTunnel1TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "#MON fight!",
+          "Ready, go!"
+        ]
+      ],
+      "end": [
+        [
+          "Game",
+          "over!"
+        ]
+      ],
+      "after": [
+        [
+          "Oh well, I'll get",
+          "a ZUBAT as I go!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_4",
+      "map": "RockTunnel1F",
+      "header": "RockTunnel1TrainerHeader4",
+      "sight": 4,
+      "before": [
+        [
+          "Eek! Don't try",
+          "anything funny in",
+          "the dark!"
+        ]
+      ],
+      "end": [
+        [
+          "It",
+          "was too dark!"
+        ]
+      ],
+      "after": [
+        [
+          "I saw a MACHOP",
+          "in this tunnel!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_5",
+      "map": "RockTunnel1F",
+      "header": "RockTunnel1TrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "I came this far",
+          "for #MON!"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "out of #MON!"
+        ]
+      ],
+      "after": [
+        [
+          "You looked cute",
+          "and harmless!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_6",
+      "map": "RockTunnel1F",
+      "header": "RockTunnel1TrainerHeader6",
+      "sight": 4,
+      "before": [
+        [
+          "You have #MON!",
+          "Let's start!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "play hard!"
+        ]
+      ],
+      "after": [
+        [
+          "Whew! I'm all",
+          "sweaty now!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_0",
+      "map": "RockTunnelB1F",
+      "header": "RockTunnel2TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "Hikers leave twigs",
+          "as trail markers."
+        ]
+      ],
+      "end": [
+        [
+          "Ohhh!",
+          "I did my best!"
+        ]
+      ],
+      "after": [
+        [
+          "I want to go ",
+          "home!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_1",
+      "map": "RockTunnelB1F",
+      "header": "RockTunnel2TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Hahaha! Can you",
+          "beat my power?"
+        ]
+      ],
+      "end": [
+        [
+          "Oops!",
+          "Out-muscled!"
+        ]
+      ],
+      "after": [
+        [
+          "I go for power",
+          "because I hate",
+          "thinking!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_2",
+      "map": "RockTunnelB1F",
+      "header": "RockTunnel2TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "You have a",
+          "#DEX?",
+          "I want one too!"
+        ]
+      ],
+      "end": [
+        [
+          "Shoot!",
+          "I'm so jealous!"
+        ]
+      ],
+      "after": [
+        [
+          "When you finish",
+          "your #DEX, can",
+          "I have it?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_3",
+      "map": "RockTunnelB1F",
+      "header": "RockTunnel2TrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "Do you know about",
+          "costume players?"
+        ]
+      ],
+      "end": [
+        [
+          "Well,",
+          "that's that."
+        ]
+      ],
+      "after": [
+        [
+          "Costume players",
+          "dress up as",
+          "#MON for fun."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_4",
+      "map": "RockTunnelB1F",
+      "header": "RockTunnel2TrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "My #MON",
+          "techniques will",
+          "leave you crying!"
+        ]
+      ],
+      "end": [
+        [
+          "I give!",
+          "You're a better",
+          "technician!"
+        ]
+      ],
+      "after": [
+        [
+          "In mountains,",
+          "you'll often find",
+          "rock-type #MON."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_5",
+      "map": "RockTunnelB1F",
+      "header": "RockTunnel2TrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "I don't often",
+          "come here, but I",
+          "will fight you."
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "I lost!"
+        ]
+      ],
+      "after": [
+        [
+          "I like tiny",
+          "#MON, big ones",
+          "are too scary!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_6",
+      "map": "RockTunnelB1F",
+      "header": "RockTunnel2TrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "Hit me with your",
+          "best shot!"
+        ]
+      ],
+      "end": [
+        [
+          "Fired",
+          "away!"
+        ]
+      ],
+      "after": [
+        [
+          "I'll raise my",
+          "#MON to beat",
+          "yours, kid!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_7",
+      "map": "RockTunnelB1F",
+      "header": "RockTunnel2TrainerHeader7",
+      "sight": 3,
+      "before": [
+        [
+          "I draw #MON",
+          "when I'm home."
+        ]
+      ],
+      "end": [
+        [
+          "Whew!",
+          "I'm exhausted!"
+        ]
+      ],
+      "after": [
+        [
+          "I'm an artist,",
+          "not a fighter."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_0",
+      "map": "RocketHideoutB1F",
+      "header": "RocketHideout1TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "Who are you? How",
+          "did you get here?"
+        ]
+      ],
+      "end": [
+        [
+          "Oww!",
+          "Beaten!"
+        ]
+      ],
+      "after": [
+        [
+          "Are you dissing",
+          "TEAM ROCKET?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_1",
+      "map": "RocketHideoutB1F",
+      "header": "RocketHideout1TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "You broke into",
+          "our operation?"
+        ]
+      ],
+      "end": [
+        [
+          "Burnt!"
+        ]
+      ],
+      "after": [
+        [
+          "You're not going",
+          "to get away with",
+          "this, brat!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_2",
+      "map": "RocketHideoutB1F",
+      "header": "RocketHideout1TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "Intruder alert!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "can't do it!"
+        ]
+      ],
+      "after": [
+        [
+          "SILPH SCOPE?",
+          "I don't know",
+          "where it is!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_3",
+      "map": "RocketHideoutB1F",
+      "header": "RocketHideout1TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "Why did you come",
+          "here?"
+        ]
+      ],
+      "end": [
+        [
+          "This",
+          "won't do!"
+        ]
+      ],
+      "after": [
+        [
+          "OK, I'll talk!",
+          "Take the elevator",
+          "to see my BOSS!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_4",
+      "map": "RocketHideoutB1F",
+      "header": "RocketHideout1TrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "Are you lost, you",
+          "little rat?"
+        ]
+      ],
+      "end": [
+        [
+          "Why...?"
+        ]
+      ],
+      "after": [
+        [
+          "Uh-oh, that fight",
+          "opened the door!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_2_TRAINER_0",
+      "map": "RocketHideoutB2F",
+      "header": "RocketHideout2TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "BOSS said you can",
+          "see GHOSTs with",
+          "the SILPH SCOPE!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "surrender!"
+        ]
+      ],
+      "after": [
+        [
+          "The TEAM ROCKET",
+          "HQ has 4 basement",
+          "floors. Can you",
+          "reach the BOSS?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_3_TRAINER_0",
+      "map": "RocketHideoutB3F",
+      "header": "RocketHideout3TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Stop meddling in",
+          "TEAM ROCKET's",
+          "affairs!"
+        ]
+      ],
+      "end": [
+        [
+          "Oof!",
+          "Taken down!"
+        ]
+      ],
+      "after": [
+        [
+          "SILPH SCOPE?",
+          "The machine the",
+          "BOSS stole. It's",
+          "here somewhere."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_3_TRAINER_1",
+      "map": "RocketHideoutB3F",
+      "header": "RocketHideout3TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "We got word from",
+          "upstairs that you",
+          "were coming!"
+        ]
+      ],
+      "end": [
+        [
+          "What?",
+          "I lost? No!"
+        ]
+      ],
+      "after": [
+        [
+          "Go ahead and go!",
+          "But, you need the",
+          "LIFT KEY to run",
+          "the elevator!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_0",
+      "map": "RocketHideoutB4F",
+      "header": "RocketHideout4TrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "I know you! You",
+          "ruined our plans",
+          "at MT.MOON!"
+        ]
+      ],
+      "end": [
+        [
+          "Burned",
+          "again!"
+        ]
+      ],
+      "after": [
+        [
+          "Do you have",
+          "something against",
+          "TEAM ROCKET?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_1",
+      "map": "RocketHideoutB4F",
+      "header": "RocketHideout4TrainerHeader1",
+      "sight": 0,
+      "before": [
+        [
+          "How can you not",
+          "see the beauty of",
+          "our evil?"
+        ]
+      ],
+      "end": [
+        [
+          "Ayaya!"
+        ]
+      ],
+      "after": [
+        [
+          "BOSS! I'm sorry I",
+          "failed you!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_2",
+      "map": "RocketHideoutB4F",
+      "header": "RocketHideout4TrainerHeader2",
+      "sight": 1,
+      "before": [
+        [
+          "The elevator",
+          "doesn't work? Who",
+          "has the LIFT KEY?"
+        ]
+      ],
+      "end": [
+        [
+          "No!"
+        ]
+      ],
+      "after": [
+        [
+          "Oh no! I dropped",
+          "the LIFT KEY!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_0",
+      "map": "Route10",
+      "header": "Route10TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "Wow, are you a",
+          "#MANIAC too?",
+          "Want to see my",
+          "collection?"
+        ]
+      ],
+      "end": [
+        [
+          "Humph.",
+          "I'm not angry!"
+        ]
+      ],
+      "after": [
+        [
+          "I have more rare",
+          "#MON at home!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_1",
+      "map": "Route10",
+      "header": "Route10TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Ha-hahah-ah-ha!"
+        ]
+      ],
+      "end": [
+        [
+          "Ha-haha!",
+          "Not laughing!",
+          "Ha-hay fever!",
+          "Haha-ha-choo!"
+        ]
+      ],
+      "after": [
+        [
+          "Haha-ha-choo!",
+          "Ha-choo!",
+          "Snort! Snivel!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_2",
+      "map": "Route10",
+      "header": "Route10TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "Hi kid, want to",
+          "see my #MON?"
+        ]
+      ],
+      "end": [
+        [
+          "Oh no!",
+          "My #MON!"
+        ]
+      ],
+      "after": [
+        [
+          "I don't like you",
+          "for beating me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_3",
+      "map": "Route10",
+      "header": "Route10TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "I've been to a",
+          "#MON GYM a few",
+          "times. But, I",
+          "lost each time."
+        ]
+      ],
+      "end": [
+        [
+          "Ohh!",
+          "Blew it again!"
+        ]
+      ],
+      "after": [
+        [
+          "I noticed some",
+          "#MANIACs",
+          "prowling around."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_4",
+      "map": "Route10",
+      "header": "Route10TrainerHeader4",
+      "sight": 2,
+      "before": [
+        [
+          "Ah! This mountain",
+          "air is delicious!"
+        ]
+      ],
+      "end": [
+        [
+          "That",
+          "cleared my head!"
+        ]
+      ],
+      "after": [
+        [
+          "I feel bloated on",
+          "mountain air!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_10_TRAINER_5",
+      "map": "Route10",
+      "header": "Route10TrainerHeader5",
+      "sight": 2,
+      "before": [
+        [
+          "I'm feeling a bit",
+          "faint from this",
+          "tough hike."
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "not up to it!"
+        ]
+      ],
+      "after": [
+        [
+          "The #MON here",
+          "are so chunky!",
+          "There should be a",
+          "pink one with a",
+          "floral pattern!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_0",
+      "map": "Route11",
+      "header": "Route11TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "Win, lose or draw!"
+        ]
+      ],
+      "end": [
+        [
+          "Atcha!",
+          "Didn't go my way!"
+        ]
+      ],
+      "after": [
+        [
+          "#MON is life!",
+          "And to live is to",
+          "gamble!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_1",
+      "map": "Route11",
+      "header": "Route11TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "Competition! I",
+          "can't get enough!"
+        ]
+      ],
+      "end": [
+        [
+          "I had",
+          "a chance!"
+        ]
+      ],
+      "after": [
+        [
+          "You can't be a",
+          "coward in the",
+          "world of #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_2",
+      "map": "Route11",
+      "header": "Route11TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "Let's go, but",
+          "don't cheat!"
+        ]
+      ],
+      "end": [
+        [
+          "Huh?",
+          "That's not right!"
+        ]
+      ],
+      "after": [
+        [
+          "I did my best! I",
+          "have no regrets!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_3",
+      "map": "Route11",
+      "header": "Route11TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "Careful!",
+          "I'm laying down",
+          "some cables!"
+        ]
+      ],
+      "end": [
+        [
+          "That",
+          "was electric!"
+        ]
+      ],
+      "after": [
+        [
+          "Spread the word",
+          "to save energy!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_4",
+      "map": "Route11",
+      "header": "Route11TrainerHeader4",
+      "sight": 4,
+      "before": [
+        [
+          "I just became a",
+          "trainer! But, I",
+          "think I can win!"
+        ]
+      ],
+      "end": [
+        [
+          "My",
+          "#MON couldn't!"
+        ]
+      ],
+      "after": [
+        [
+          "What do you want?",
+          "Leave me alone!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_5",
+      "map": "Route11",
+      "header": "Route11TrainerHeader5",
+      "sight": 3,
+      "before": [
+        [
+          "Fwahaha! I have",
+          "never lost!"
+        ]
+      ],
+      "end": [
+        [
+          "My",
+          "first loss!"
+        ]
+      ],
+      "after": [
+        [
+          "Luck of the draw!",
+          "Just luck!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_6",
+      "map": "Route11",
+      "header": "Route11TrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "I have never won",
+          "before..."
+        ]
+      ],
+      "end": [
+        [
+          "I saw",
+          "this coming..."
+        ]
+      ],
+      "after": [
+        [
+          "It's just luck.",
+          "Luck of the draw."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_7",
+      "map": "Route11",
+      "header": "Route11TrainerHeader7",
+      "sight": 4,
+      "before": [
+        [
+          "I'm the best in",
+          "my class!"
+        ]
+      ],
+      "end": [
+        [
+          "Darn!",
+          "I need to make my",
+          "#MON stronger!"
+        ]
+      ],
+      "after": [
+        [
+          "There's a fat",
+          "#MON that",
+          "comes down from",
+          "the mountains."
+        ],
+        [
+          "It's strong if",
+          "you can get it."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_8",
+      "map": "Route11",
+      "header": "Route11TrainerHeader8",
+      "sight": 3,
+      "before": [
+        [
+          "Watch out for",
+          "live wires!"
+        ]
+      ],
+      "end": [
+        [
+          "Whoa!",
+          "You spark plug!"
+        ]
+      ],
+      "after": [
+        [
+          "Well, better get",
+          "back to work."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_11_TRAINER_9",
+      "map": "Route11",
+      "header": "Route11TrainerHeader9",
+      "sight": 4,
+      "before": [
+        [
+          "My #MON should",
+          "be ready by now!"
+        ]
+      ],
+      "end": [
+        [
+          "Too",
+          "much, too young!"
+        ]
+      ],
+      "after": [
+        [
+          "I better go find",
+          "stronger ones!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_0",
+      "map": "Route12",
+      "header": "Route12TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "Yeah! I got a",
+          "bite, here!"
+        ]
+      ],
+      "end": [
+        [
+          "Tch!",
+          "Just a small fry!"
+        ]
+      ],
+      "after": [
+        [
+          "Hang on! My line's",
+          "snagged!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_1",
+      "map": "Route12",
+      "header": "Route12TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "Be patient!",
+          "Fishing is a",
+          "waiting game!"
+        ]
+      ],
+      "end": [
+        [
+          "That",
+          "one got away!"
+        ]
+      ],
+      "after": [
+        [
+          "With a better ROD,",
+          "I could catch",
+          "better #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_2",
+      "map": "Route12",
+      "header": "Route12TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "Have you found a",
+          "MOON STONE?"
+        ]
+      ],
+      "end": [
+        [
+          "Oww!"
+        ]
+      ],
+      "after": [
+        [
+          "I could have made",
+          "my #MON evolve",
+          "with MOON STONE!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_3",
+      "map": "Route12",
+      "header": "Route12TrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "Electricity is my",
+          "specialty!"
+        ]
+      ],
+      "end": [
+        [
+          "Unplugged!"
+        ]
+      ],
+      "after": [
+        [
+          "Water conducts",
+          "electricity, so",
+          "you should zap",
+          "sea #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_4",
+      "map": "Route12",
+      "header": "Route12TrainerHeader4",
+      "sight": 4,
+      "before": [
+        [
+          "The FISHING FOOL",
+          "vs. #MON KID!"
+        ]
+      ],
+      "end": [
+        [
+          "Too",
+          "much!"
+        ]
+      ],
+      "after": [
+        [
+          "You beat me at",
+          "#MON, but I'm",
+          "good at fishing!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_5",
+      "map": "Route12",
+      "header": "Route12TrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "I'd rather be",
+          "working!"
+        ]
+      ],
+      "end": [
+        [
+          "It's",
+          "not easy..."
+        ]
+      ],
+      "after": [
+        [
+          "It's all right.",
+          "Losing doesn't",
+          "bug me any more."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_12_TRAINER_6",
+      "map": "Route12",
+      "header": "Route12TrainerHeader6",
+      "sight": 1,
+      "before": [
+        [
+          "You never know",
+          "what you could",
+          "catch!"
+        ]
+      ],
+      "end": [
+        [
+          "Lost",
+          "it!"
+        ]
+      ],
+      "after": [
+        [
+          "I catch MAGIKARP",
+          "all the time, but",
+          "they're so weak!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_0",
+      "map": "Route13",
+      "header": "Route13TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "My bird #MON",
+          "want to scrap!"
+        ]
+      ],
+      "end": [
+        [
+          "My",
+          "bird combo lost?"
+        ]
+      ],
+      "after": [
+        [
+          "My #MON look",
+          "happy even though",
+          "they lost."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_1",
+      "map": "Route13",
+      "header": "Route13TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "I'm told I'm good",
+          "for a kid!"
+        ]
+      ],
+      "end": [
+        [
+          "Ohh!",
+          "I lost!"
+        ]
+      ],
+      "after": [
+        [
+          "I want to become",
+          "a good trainer.",
+          "I'll train hard."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_2",
+      "map": "Route13",
+      "header": "Route13TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "Wow! Your BADGEs",
+          "are too cool!"
+        ]
+      ],
+      "end": [
+        [
+          "Not",
+          "enough!"
+        ]
+      ],
+      "after": [
+        [
+          "You got those",
+          "BADGEs from GYM",
+          "LEADERs. I know!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_3",
+      "map": "Route13",
+      "header": "Route13TrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "My cute #MON",
+          "wish to make your",
+          "acquaintance."
+        ]
+      ],
+      "end": [
+        [
+          "Wow!",
+          "You totally won!"
+        ]
+      ],
+      "after": [
+        [
+          "You have to make",
+          "#MON fight to",
+          "toughen them up!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_4",
+      "map": "Route13",
+      "header": "Route13TrainerHeader4",
+      "sight": 4,
+      "before": [
+        [
+          "I found CARBOS in",
+          "a cave once."
+        ]
+      ],
+      "end": [
+        [
+          "Just",
+          "messed up!"
+        ]
+      ],
+      "after": [
+        [
+          "CARBOS boosted",
+          "the SPEED of my",
+          "#MON."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_5",
+      "map": "Route13",
+      "header": "Route13TrainerHeader5",
+      "sight": 2,
+      "before": [
+        [
+          "The wind's blowing",
+          "my way!"
+        ]
+      ],
+      "end": [
+        [
+          "The",
+          "wind turned!"
+        ]
+      ],
+      "after": [
+        [
+          "I'm beat. I guess",
+          "I'll FLY home."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_6",
+      "map": "Route13",
+      "header": "Route13TrainerHeader6",
+      "sight": 4,
+      "before": [
+        [
+          "Sure, I'll play",
+          "with you!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "You little brute!"
+        ]
+      ],
+      "after": [
+        [
+          "I wonder which is",
+          "stronger, male or",
+          "female #MON?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_7",
+      "map": "Route13",
+      "header": "Route13TrainerHeader7",
+      "sight": 2,
+      "before": [
+        [
+          "Do you want to",
+          "#MON with me?"
+        ]
+      ],
+      "end": [
+        [
+          "It's over",
+          "already?"
+        ]
+      ],
+      "after": [
+        [
+          "I don't know",
+          "anything about",
+          "#MON. I just",
+          "like cool ones!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_8",
+      "map": "Route13",
+      "header": "Route13TrainerHeader8",
+      "sight": 2,
+      "before": [
+        [
+          "What're you",
+          "lookin' at?"
+        ]
+      ],
+      "end": [
+        [
+          "Dang!",
+          "Stripped gears!"
+        ]
+      ],
+      "after": [
+        [
+          "Get lost!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_13_TRAINER_9",
+      "map": "Route13",
+      "header": "Route13TrainerHeader9",
+      "sight": 4,
+      "before": [
+        [
+          "I always go with",
+          "bird #MON!"
+        ]
+      ],
+      "end": [
+        [
+          "Out",
+          "of power!"
+        ]
+      ],
+      "after": [
+        [
+          "I wish I could",
+          "fly like PIDGEY",
+          "and PIDGEOTTO..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_0",
+      "map": "Route14",
+      "header": "Route14TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "You need to use",
+          "TMs to teach good",
+          "moves to #MON!"
+        ]
+      ],
+      "end": [
+        [
+          "Not",
+          "good enough!"
+        ]
+      ],
+      "after": [
+        [
+          "You have some HMs",
+          "right? #MON",
+          "can't ever forget",
+          "those moves."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_1",
+      "map": "Route14",
+      "header": "Route14TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "My bird #MON",
+          "should be ready",
+          "for battle."
+        ]
+      ],
+      "end": [
+        [
+          "Not",
+          "ready yet!"
+        ]
+      ],
+      "after": [
+        [
+          "They need to learn",
+          "better moves."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_2",
+      "map": "Route14",
+      "header": "Route14TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "TMs are on sale",
+          "in CELADON!",
+          "But, only a few",
+          "people have HMs!"
+        ]
+      ],
+      "end": [
+        [
+          "Aww,",
+          "bummer!"
+        ]
+      ],
+      "after": [
+        [
+          "Teach #MON",
+          "moves of the same",
+          "element type for",
+          "more power."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_3",
+      "map": "Route14",
+      "header": "Route14TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "Have you taught",
+          "your bird #MON",
+          "how to FLY?"
+        ]
+      ],
+      "end": [
+        [
+          "Shot",
+          "down in flames!"
+        ]
+      ],
+      "after": [
+        [
+          "Bird #MON are",
+          "my true love!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_4",
+      "map": "Route14",
+      "header": "Route14TrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "Have you heard of",
+          "the legendary",
+          "#MON?"
+        ]
+      ],
+      "end": [
+        [
+          "Why?",
+          "Why'd I lose?"
+        ]
+      ],
+      "after": [
+        [
+          "The 3 legendary",
+          "#MON are all",
+          "birds of prey."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_5",
+      "map": "Route14",
+      "header": "Route14TrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "I'm not into it,",
+          "but OK! Let's go!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "knew it!"
+        ]
+      ],
+      "after": [
+        [
+          "Winning, losing,",
+          "it doesn't matter",
+          "in the long run!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_6",
+      "map": "Route14",
+      "header": "Route14TrainerHeader6",
+      "sight": 4,
+      "before": [
+        [
+          "C'mon, c'mon.",
+          "Let's go, let's",
+          "go, let's go!"
+        ]
+      ],
+      "end": [
+        [
+          "Arrg!",
+          "Lost! Get lost!"
+        ]
+      ],
+      "after": [
+        [
+          "What, what, what?",
+          "What do you want?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_7",
+      "map": "Route14",
+      "header": "Route14TrainerHeader7",
+      "sight": 4,
+      "before": [
+        [
+          "Perfect! I need to",
+          "burn some time!"
+        ]
+      ],
+      "end": [
+        [
+          "What?",
+          "You!?"
+        ]
+      ],
+      "after": [
+        [
+          "Raising #MON",
+          "is a drag, man."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_8",
+      "map": "Route14",
+      "header": "Route14TrainerHeader8",
+      "sight": 3,
+      "before": [
+        [
+          "We ride out here",
+          "because there's",
+          "more room!"
+        ]
+      ],
+      "end": [
+        [
+          "Wipe out!"
+        ]
+      ],
+      "after": [
+        [
+          "It's cool you",
+          "made your #MON",
+          "so strong!"
+        ],
+        [
+          "Might is right!",
+          "And you know it!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_14_TRAINER_9",
+      "map": "Route14",
+      "header": "Route14TrainerHeader9",
+      "sight": 4,
+      "before": [
+        [
+          "#MON fight?",
+          "Cool! Rumble!"
+        ]
+      ],
+      "end": [
+        [
+          "Blown",
+          "away!"
+        ]
+      ],
+      "after": [
+        [
+          "You know who'd",
+          "win, you and me",
+          "one on one!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_0",
+      "map": "Route15",
+      "header": "Route15TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Let me try out the",
+          "#MON I just",
+          "got in a trade!"
+        ]
+      ],
+      "end": [
+        [
+          "Not",
+          "good enough!"
+        ]
+      ],
+      "after": [
+        [
+          "You can't change",
+          "the nickname of",
+          "any #MON you",
+          "get in a trade."
+        ],
+        [
+          "Only the Original",
+          "Trainer can."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_1",
+      "map": "Route15",
+      "header": "Route15TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "You look gentle,",
+          "so I think I can",
+          "beat you!"
+        ]
+      ],
+      "end": [
+        [
+          "No,",
+          "wrong!"
+        ]
+      ],
+      "after": [
+        [
+          "I'm afraid of",
+          "BIKERs, they look",
+          "so ugly and mean!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_2",
+      "map": "Route15",
+      "header": "Route15TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "When I whistle, I",
+          "can summon bird",
+          "#MON!"
+        ]
+      ],
+      "end": [
+        [
+          "Ow!",
+          "That's tragic!"
+        ]
+      ],
+      "after": [
+        [
+          "Maybe I'm not cut",
+          "out for battles."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_3",
+      "map": "Route15",
+      "header": "Route15TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "Hmm? My birds are",
+          "shivering! You're",
+          "good, aren't you?"
+        ]
+      ],
+      "end": [
+        [
+          "Just",
+          "as I thought!"
+        ]
+      ],
+      "after": [
+        [
+          "Did you know moves",
+          "like EARTHQUAKE",
+          "don't have any",
+          "effect on birds?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_4",
+      "map": "Route15",
+      "header": "Route15TrainerHeader4",
+      "sight": 2,
+      "before": [
+        [
+          "Oh, you're a",
+          "little cutie!"
+        ]
+      ],
+      "end": [
+        [
+          "You looked",
+          "so cute too!"
+        ]
+      ],
+      "after": [
+        [
+          "I forgive you!",
+          "I can take it!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_5",
+      "map": "Route15",
+      "header": "Route15TrainerHeader5",
+      "sight": 3,
+      "before": [
+        [
+          "I raise #MON",
+          "because I live",
+          "alone!"
+        ]
+      ],
+      "end": [
+        [
+          "I didn't",
+          "ask for this!"
+        ]
+      ],
+      "after": [
+        [
+          "I just like going",
+          "home to be with",
+          "my #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_6",
+      "map": "Route15",
+      "header": "Route15TrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "Hey kid! C'mon!",
+          "I just got these!"
+        ]
+      ],
+      "end": [
+        [
+          "Why",
+          "not?"
+        ]
+      ],
+      "after": [
+        [
+          "You only live",
+          "once, so I live",
+          "as an outlaw!",
+          "TEAM ROCKET RULES!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_7",
+      "map": "Route15",
+      "header": "Route15TrainerHeader7",
+      "sight": 3,
+      "before": [
+        [
+          "Fork over all your",
+          "cash when you",
+          "lose to me, kid!"
+        ]
+      ],
+      "end": [
+        [
+          "That",
+          "can't be true!"
+        ]
+      ],
+      "after": [
+        [
+          "I was just joking",
+          "about the money!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_8",
+      "map": "Route15",
+      "header": "Route15TrainerHeader8",
+      "sight": 3,
+      "before": [
+        [
+          "What's cool?",
+          "Trading #MON!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "said trade!"
+        ]
+      ],
+      "after": [
+        [
+          "I trade #MON",
+          "with my friends!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_15_TRAINER_9",
+      "map": "Route15",
+      "header": "Route15TrainerHeader9",
+      "sight": 3,
+      "before": [
+        [
+          "Want to play with",
+          "my #MON?"
+        ]
+      ],
+      "end": [
+        [
+          "I was",
+          "too impatient!"
+        ]
+      ],
+      "after": [
+        [
+          "I'll go train with",
+          "weaker people."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_0",
+      "map": "Route16",
+      "header": "Route16TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "What do you want?"
+        ]
+      ],
+      "end": [
+        [
+          "Don't you",
+          "dare laugh!"
+        ]
+      ],
+      "after": [
+        [
+          "We like just",
+          "hanging here,",
+          "what's it to you?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_1",
+      "map": "Route16",
+      "header": "Route16TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "Nice BIKE!",
+          "Hand it over!"
+        ]
+      ],
+      "end": [
+        [
+          "Knock",
+          "out!"
+        ]
+      ],
+      "after": [
+        [
+          "Forget it, who",
+          "needs your BIKE!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_2",
+      "map": "Route16",
+      "header": "Route16TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "Come out and play,",
+          "little mouse!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "little rat!"
+        ]
+      ],
+      "after": [
+        [
+          "I hate losing!",
+          "Get away from me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_3",
+      "map": "Route16",
+      "header": "Route16TrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "Hey, you just",
+          "bumped me!"
+        ]
+      ],
+      "end": [
+        [
+          "Kaboom!"
+        ]
+      ],
+      "after": [
+        [
+          "You can also get",
+          "to FUCHSIA from",
+          "VERMILION using a",
+          "coastal road."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_4",
+      "map": "Route16",
+      "header": "Route16TrainerHeader4",
+      "sight": 2,
+      "before": [
+        [
+          "I'm feeling",
+          "hungry and mean!"
+        ]
+      ],
+      "end": [
+        [
+          "Bad,",
+          "bad, bad!"
+        ]
+      ],
+      "after": [
+        [
+          "I like my #MON",
+          "ferocious! They",
+          "tear up enemies!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_16_TRAINER_5",
+      "map": "Route16",
+      "header": "Route16TrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "Sure, I'll go!"
+        ]
+      ],
+      "end": [
+        [
+          "Don't make",
+          "me mad!"
+        ]
+      ],
+      "after": [
+        [
+          "I like harassing",
+          "people with my",
+          "vicious #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_0",
+      "map": "Route17",
+      "header": "Route17TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "There's no money",
+          "in fighting kids!"
+        ]
+      ],
+      "end": [
+        [
+          "Burned",
+          "out!"
+        ]
+      ],
+      "after": [
+        [
+          "Good stuff is",
+          "lying around on",
+          "CYCLING ROAD!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_1",
+      "map": "Route17",
+      "header": "Route17TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "What do you want,",
+          "kiddo?"
+        ]
+      ],
+      "end": [
+        [
+          "Whoo!"
+        ]
+      ],
+      "after": [
+        [
+          "I could belly-",
+          "bump you outta",
+          "here!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_2",
+      "map": "Route17",
+      "header": "Route17TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "You heading to",
+          "FUCHSIA?"
+        ]
+      ],
+      "end": [
+        [
+          "Crash and",
+          "burn!"
+        ]
+      ],
+      "after": [
+        [
+          "I love racing",
+          "downhill!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_3",
+      "map": "Route17",
+      "header": "Route17TrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "We're BIKERs!",
+          "Highway stars!"
+        ]
+      ],
+      "end": [
+        [
+          "Smoked!"
+        ]
+      ],
+      "after": [
+        [
+          "Are you looking",
+          "for adventure?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_4",
+      "map": "Route17",
+      "header": "Route17TrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "Let VOLTORB",
+          "electrify you!"
+        ]
+      ],
+      "end": [
+        [
+          "Grounded",
+          "out!"
+        ]
+      ],
+      "after": [
+        [
+          "I got my VOLTORB",
+          "at the abandoned",
+          "POWER PLANT."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_5",
+      "map": "Route17",
+      "header": "Route17TrainerHeader5",
+      "sight": 2,
+      "before": [
+        [
+          "My #MON won't",
+          "evolve! Why?"
+        ]
+      ],
+      "end": [
+        [
+          "Why,",
+          "you!"
+        ]
+      ],
+      "after": [
+        [
+          "Maybe some #MON",
+          "need element",
+          "STONEs to evolve."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_6",
+      "map": "Route17",
+      "header": "Route17TrainerHeader6",
+      "sight": 4,
+      "before": [
+        [
+          "I need a little",
+          "exercise!"
+        ]
+      ],
+      "end": [
+        [
+          "Whew!",
+          "Good workout!"
+        ]
+      ],
+      "after": [
+        [
+          "I'm sure I lost",
+          "weight there!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_7",
+      "map": "Route17",
+      "header": "Route17TrainerHeader7",
+      "sight": 2,
+      "before": [
+        [
+          "Be a rebel!"
+        ]
+      ],
+      "end": [
+        [
+          "Aaaargh!"
+        ]
+      ],
+      "after": [
+        [
+          "Be ready to fight",
+          "for your beliefs!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_8",
+      "map": "Route17",
+      "header": "Route17TrainerHeader8",
+      "sight": 3,
+      "before": [
+        [
+          "Nice BIKE!",
+          "How's it handle?"
+        ]
+      ],
+      "end": [
+        [
+          "Shoot!"
+        ]
+      ],
+      "after": [
+        [
+          "The slope makes",
+          "it hard to steer!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_17_TRAINER_9",
+      "map": "Route17",
+      "header": "Route17TrainerHeader9",
+      "sight": 4,
+      "before": [
+        [
+          "Get lost kid!",
+          "I'm bushed!"
+        ]
+      ],
+      "end": [
+        [
+          "Are you",
+          "satisfied?"
+        ]
+      ],
+      "after": [
+        [
+          "I need to catch",
+          "a few Zs!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_18_TRAINER_0",
+      "map": "Route18",
+      "header": "Route18TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "I always check",
+          "every grassy area",
+          "for new #MON."
+        ]
+      ],
+      "end": [
+        [
+          "Tch!"
+        ]
+      ],
+      "after": [
+        [
+          "I wish I had a",
+          "BIKE!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_18_TRAINER_1",
+      "map": "Route18",
+      "header": "Route18TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Kurukkoo!",
+          "How do you like",
+          "my bird call?"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "had to bug you!"
+        ]
+      ],
+      "after": [
+        [
+          "I also collect sea",
+          "#MON on",
+          "weekends!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_18_TRAINER_2",
+      "map": "Route18",
+      "header": "Route18TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "This is my turf!",
+          "Get out of here!"
+        ]
+      ],
+      "end": [
+        [
+          "Darn!"
+        ]
+      ],
+      "after": [
+        [
+          "This is my fave",
+          "#MON hunting",
+          "area!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_0",
+      "map": "Route19",
+      "header": "Route19TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "Have to warm up",
+          "before my swim!"
+        ]
+      ],
+      "end": [
+        [
+          "All",
+          "warmed up!"
+        ]
+      ],
+      "after": [
+        [
+          "Thanks, kid! I'm",
+          "ready for a swim!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_1",
+      "map": "Route19",
+      "header": "Route19TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Wait! You'll have",
+          "a heart attack!"
+        ]
+      ],
+      "end": [
+        [
+          "Ooh!",
+          "That's chilly!"
+        ]
+      ],
+      "after": [
+        [
+          "Watch out for",
+          "TENTACOOL!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_2",
+      "map": "Route19",
+      "header": "Route19TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "I love swimming!",
+          "What about you?"
+        ]
+      ],
+      "end": [
+        [
+          "Belly",
+          "flop!"
+        ]
+      ],
+      "after": [
+        [
+          "I can beat #MON",
+          "at swimming!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_3",
+      "map": "Route19",
+      "header": "Route19TrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "What's beyond the",
+          "horizon?"
+        ]
+      ],
+      "end": [
+        [
+          "Glub!"
+        ]
+      ],
+      "after": [
+        [
+          "I see a couple of",
+          "islands!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_4",
+      "map": "Route19",
+      "header": "Route19TrainerHeader4",
+      "sight": 4,
+      "before": [
+        [
+          "I tried diving",
+          "for #MON, but",
+          "it was a no go!"
+        ]
+      ],
+      "end": [
+        [
+          "Help!"
+        ]
+      ],
+      "after": [
+        [
+          "You have to fish",
+          "for sea #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_5",
+      "map": "Route19",
+      "header": "Route19TrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "I look at the",
+          "sea to forget!"
+        ]
+      ],
+      "end": [
+        [
+          "Ooh!",
+          "Traumatic!"
+        ]
+      ],
+      "after": [
+        [
+          "I'm looking at the",
+          "sea to forget!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_6",
+      "map": "Route19",
+      "header": "Route19TrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "Oh, I just love",
+          "your ride! Can I",
+          "have it if I win?"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "I lost!"
+        ]
+      ],
+      "after": [
+        [
+          "It's still a long",
+          "way to go to",
+          "SEAFOAM ISLANDS."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_7",
+      "map": "Route19",
+      "header": "Route19TrainerHeader7",
+      "sight": 4,
+      "before": [
+        [
+          "Swimming's great!",
+          "Sunburns aren't!"
+        ]
+      ],
+      "end": [
+        [
+          "Shocker!"
+        ]
+      ],
+      "after": [
+        [
+          "My boy friend",
+          "wanted to swim to",
+          "SEAFOAM ISLANDS."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_8",
+      "map": "Route19",
+      "header": "Route19TrainerHeader8",
+      "sight": 4,
+      "before": [
+        [
+          "These waters are",
+          "treacherous!"
+        ]
+      ],
+      "end": [
+        [
+          "Ooh!",
+          "Dangerous!"
+        ]
+      ],
+      "after": [
+        [
+          "I got a cramp!",
+          "Glub, glub..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_19_TRAINER_9",
+      "map": "Route19",
+      "header": "Route19TrainerHeader9",
+      "sight": 4,
+      "before": [
+        [
+          "I swam here, but",
+          "I'm tired."
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "exhausted..."
+        ]
+      ],
+      "after": [
+        [
+          "LAPRAS is so big,",
+          "it must keep you",
+          "dry on water."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_0",
+      "map": "Route20",
+      "header": "Route20TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "The water is",
+          "shallow here."
+        ]
+      ],
+      "end": [
+        [
+          "Splash!"
+        ]
+      ],
+      "after": [
+        [
+          "I wish I could",
+          "ride my #MON."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_1",
+      "map": "Route20",
+      "header": "Route20TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "SEAFOAM is a",
+          "quiet getaway!"
+        ]
+      ],
+      "end": [
+        [
+          "Quit it!"
+        ]
+      ],
+      "after": [
+        [
+          "There's a huge",
+          "cavern underneath",
+          "this island."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_2",
+      "map": "Route20",
+      "header": "Route20TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "I love floating",
+          "with the fishes!"
+        ]
+      ],
+      "end": [
+        [
+          "Yowch!"
+        ]
+      ],
+      "after": [
+        [
+          "Want to float",
+          "with me?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_3",
+      "map": "Route20",
+      "header": "Route20TrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "Are you on",
+          "vacation too?"
+        ]
+      ],
+      "end": [
+        [
+          "No",
+          "mercy at all!"
+        ]
+      ],
+      "after": [
+        [
+          "SEAFOAM used to",
+          "be one island!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_4",
+      "map": "Route20",
+      "header": "Route20TrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "Check out my buff",
+          "physique!"
+        ]
+      ],
+      "end": [
+        [
+          "Wimpy!"
+        ]
+      ],
+      "after": [
+        [
+          "I should've been",
+          "buffing up my",
+          "#MON, not me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_5",
+      "map": "Route20",
+      "header": "Route20TrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "Why are you",
+          "riding a #MON?",
+          "Can't you swim?"
+        ]
+      ],
+      "end": [
+        [
+          "Ouch!",
+          "Torpedoed!"
+        ]
+      ],
+      "after": [
+        [
+          "Riding a #MON",
+          "sure looks fun!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_6",
+      "map": "Route20",
+      "header": "Route20TrainerHeader6",
+      "sight": 2,
+      "before": [
+        [
+          "I rode my bird",
+          "#MON here!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh",
+          "no!"
+        ]
+      ],
+      "after": [
+        [
+          "My birds can't",
+          "FLY me back!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_7",
+      "map": "Route20",
+      "header": "Route20TrainerHeader7",
+      "sight": 4,
+      "before": [
+        [
+          "My boy friend gave",
+          "me big pearls!"
+        ]
+      ],
+      "end": [
+        [
+          "Don't",
+          "touch my pearls!"
+        ]
+      ],
+      "after": [
+        [
+          "Will my pearls",
+          "grow bigger",
+          "inside CLOYSTER?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_8",
+      "map": "Route20",
+      "header": "Route20TrainerHeader8",
+      "sight": 3,
+      "before": [
+        [
+          "I swam here from",
+          "CINNABAR ISLAND!"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "so disappointed!"
+        ]
+      ],
+      "after": [
+        [
+          "#MON have",
+          "taken over an",
+          "abandoned mansion",
+          "on CINNABAR!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_20_TRAINER_9",
+      "map": "Route20",
+      "header": "Route20TrainerHeader9",
+      "sight": 4,
+      "before": [
+        [
+          "CINNABAR, in the",
+          "west, has a LAB",
+          "for #MON."
+        ]
+      ],
+      "end": [
+        [
+          "Wait!"
+        ]
+      ],
+      "after": [
+        [
+          "CINNABAR is a ",
+          "volcanic island!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_0",
+      "map": "Route21",
+      "header": "Route21TrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "You want to know",
+          "if the fish are",
+          "biting?"
+        ]
+      ],
+      "end": [
+        [
+          "Dang!"
+        ]
+      ],
+      "after": [
+        [
+          "I can't catch",
+          "anything good!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_1",
+      "map": "Route21",
+      "header": "Route21TrainerHeader1",
+      "sight": 0,
+      "before": [
+        [
+          "I got a big haul!",
+          "Wanna go for it?"
+        ]
+      ],
+      "end": [
+        [
+          "Darn",
+          "MAGIKARP!"
+        ]
+      ],
+      "after": [
+        [
+          "I seem to only",
+          "catch MAGIKARP!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_2",
+      "map": "Route21",
+      "header": "Route21TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "The sea cleanses",
+          "my body and soul!"
+        ]
+      ],
+      "end": [
+        [
+          "Ayah!"
+        ]
+      ],
+      "after": [
+        [
+          "I like the",
+          "mountains too!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_3",
+      "map": "Route21",
+      "header": "Route21TrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "What's wrong with",
+          "me swimming?"
+        ]
+      ],
+      "end": [
+        [
+          "Cheap",
+          "shot!"
+        ]
+      ],
+      "after": [
+        [
+          "I look like what?",
+          "A studded inner",
+          "tube? Get lost!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_4",
+      "map": "Route21",
+      "header": "Route21TrainerHeader4",
+      "sight": 4,
+      "before": [
+        [
+          "I caught all my",
+          "#MON at sea!"
+        ]
+      ],
+      "end": [
+        [
+          "Diver!!",
+          "Down!!"
+        ]
+      ],
+      "after": [
+        [
+          "Where'd you catch",
+          "your #MON?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_5",
+      "map": "Route21",
+      "header": "Route21TrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "Right now, I'm in",
+          "a triathlon meet!"
+        ]
+      ],
+      "end": [
+        [
+          "Pant...",
+          "pant...pant..."
+        ]
+      ],
+      "after": [
+        [
+          "I'm beat!",
+          "But, I still have",
+          "the bike race and",
+          "marathon left!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_6",
+      "map": "Route21",
+      "header": "Route21TrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "Ahh! Feel the sun",
+          "and the wind!"
+        ]
+      ],
+      "end": [
+        [
+          "Yow!",
+          "I lost!"
+        ]
+      ],
+      "after": [
+        [
+          "I'm sunburnt to a",
+          "crisp!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_7",
+      "map": "Route21",
+      "header": "Route21TrainerHeader7",
+      "sight": 0,
+      "before": [
+        [
+          "Hey, don't scare",
+          "away the fish!"
+        ]
+      ],
+      "end": [
+        [
+          "Sorry!",
+          "I didn't mean it!"
+        ]
+      ],
+      "after": [
+        [
+          "I was just angry",
+          "that I couldn't",
+          "catch anything."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_21_TRAINER_8",
+      "map": "Route21",
+      "header": "Route21TrainerHeader8",
+      "sight": 0,
+      "before": [
+        [
+          "Keep me company",
+          "'til I get a hit!"
+        ]
+      ],
+      "end": [
+        [
+          "That",
+          "burned some time."
+        ]
+      ],
+      "after": [
+        [
+          "Oh wait! I got a",
+          "bite! Yeah!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_0",
+      "map": "Route24",
+      "header": "Route24TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "I saw your feat",
+          "from the grass!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "thought not!"
+        ]
+      ],
+      "after": [
+        [
+          "I hid because the",
+          "people on the",
+          "bridge scared me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_1",
+      "map": "Route24",
+      "header": "Route24TrainerHeader1",
+      "sight": 1,
+      "before": [
+        [
+          "OK! I'm No. 5!",
+          "I'll stomp you!"
+        ]
+      ],
+      "end": [
+        [
+          "Whoa!",
+          "Too much!"
+        ]
+      ],
+      "after": [
+        [
+          "I did my best, I",
+          "have no regrets!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_2",
+      "map": "Route24",
+      "header": "Route24TrainerHeader2",
+      "sight": 1,
+      "before": [
+        [
+          "I'm No. 4!",
+          "Getting tired?"
+        ]
+      ],
+      "end": [
+        [
+          "I lost",
+          "too!"
+        ]
+      ],
+      "after": [
+        [
+          "I did my best, so",
+          "I've no regrets!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_3",
+      "map": "Route24",
+      "header": "Route24TrainerHeader3",
+      "sight": 1,
+      "before": [
+        [
+          "Here's No. 3!",
+          "I won't be easy!"
+        ]
+      ],
+      "end": [
+        [
+          "Ow!",
+          "Stomped flat!"
+        ]
+      ],
+      "after": [
+        [
+          "I did my best, I",
+          "have no regrets!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_4",
+      "map": "Route24",
+      "header": "Route24TrainerHeader4",
+      "sight": 1,
+      "before": [
+        [
+          "I'm second!",
+          "Now it's serious!"
+        ]
+      ],
+      "end": [
+        [
+          "How could I",
+          "lose?"
+        ]
+      ],
+      "after": [
+        [
+          "I did my best, I",
+          "have no regrets!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_24_TRAINER_5",
+      "map": "Route24",
+      "header": "Route24TrainerHeader5",
+      "sight": 1,
+      "before": [
+        [
+          "This is NUGGET",
+          "BRIDGE! Beat us 5",
+          "trainers and win",
+          "a fabulous prize!"
+        ],
+        [
+          "Think you got",
+          "what it takes?"
+        ]
+      ],
+      "end": [
+        [
+          "Whoo!",
+          "Good stuff!"
+        ]
+      ],
+      "after": [
+        [
+          "I did my best, I",
+          "have no regrets!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_0",
+      "map": "Route25",
+      "header": "Route25TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Local trainers",
+          "come here to",
+          "practice!"
+        ]
+      ],
+      "end": [
+        [
+          "You're",
+          "decent."
+        ]
+      ],
+      "after": [
+        [
+          "All #MON have",
+          "weaknesses. It's",
+          "best to raise",
+          "different kinds."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_1",
+      "map": "Route25",
+      "header": "Route25TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Dad took me to a",
+          "great party on",
+          "S.S.ANNE at",
+          "VERMILION CITY!"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "not mad!"
+        ]
+      ],
+      "after": [
+        [
+          "On S.S.ANNE, I",
+          "saw trainers from",
+          "around the world."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_2",
+      "map": "Route25",
+      "header": "Route25TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "I'm a cool guy.",
+          "I've got a girl",
+          "friend!"
+        ]
+      ],
+      "end": [
+        [
+          "Aww,",
+          "darn..."
+        ]
+      ],
+      "after": [
+        [
+          "Oh well. My girl",
+          "will cheer me up."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_3",
+      "map": "Route25",
+      "header": "Route25TrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "Hi! My boy",
+          "friend is cool!"
+        ]
+      ],
+      "end": [
+        [
+          "I was in",
+          "bad condition!"
+        ]
+      ],
+      "after": [
+        [
+          "I wish my guy was",
+          "as good as you!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_4",
+      "map": "Route25",
+      "header": "Route25TrainerHeader4",
+      "sight": 4,
+      "before": [
+        [
+          "I knew I had to",
+          "fight you!"
+        ]
+      ],
+      "end": [
+        [
+          "I knew",
+          "I'd lose too!"
+        ]
+      ],
+      "after": [
+        [
+          "If your #MON",
+          "gets confused or",
+          "falls asleep,",
+          "switch it!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_5",
+      "map": "Route25",
+      "header": "Route25TrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "My friend has a",
+          "cute #MON.",
+          "I'm so jealous!"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "not so jealous!"
+        ]
+      ],
+      "after": [
+        [
+          "You came from MT.",
+          "MOON? May I have",
+          "a CLEFAIRY?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_6",
+      "map": "Route25",
+      "header": "Route25TrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "I just got down",
+          "from MT.MOON,",
+          "but I'm ready!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "worked hard!"
+        ]
+      ],
+      "after": [
+        [
+          "Drat!",
+          "A ZUBAT bit me",
+          "back in there."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_7",
+      "map": "Route25",
+      "header": "Route25TrainerHeader7",
+      "sight": 2,
+      "before": [
+        [
+          "I'm off to see a",
+          "#MON collector",
+          "at the cape!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "got me."
+        ]
+      ],
+      "after": [
+        [
+          "The collector has",
+          "many rare kinds",
+          "of #MON."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_25_TRAINER_8",
+      "map": "Route25",
+      "header": "Route25TrainerHeader8",
+      "sight": 2,
+      "before": [
+        [
+          "You're going to",
+          "see BILL? First,",
+          "let's fight!"
+        ]
+      ],
+      "end": [
+        [
+          "You're",
+          "something."
+        ]
+      ],
+      "after": [
+        [
+          "The trail below",
+          "is a shortcut to",
+          "CERULEAN CITY."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_0",
+      "map": "Route3",
+      "header": "Route3TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Hey! I met you in",
+          "VIRIDIAN FOREST!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "beat me again!"
+        ]
+      ],
+      "after": [
+        [
+          "There are other",
+          "kinds of #MON",
+          "than those found",
+          "in the forest!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_1",
+      "map": "Route3",
+      "header": "Route3TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Hi! I like shorts!",
+          "They're comfy and",
+          "easy to wear!"
+        ]
+      ],
+      "end": [
+        [
+          "I don't",
+          "believe it!"
+        ]
+      ],
+      "after": [
+        [
+          "Are you storing",
+          "your #MON on",
+          "PC? Each BOX can",
+          "hold 20 #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_2",
+      "map": "Route3",
+      "header": "Route3TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "You looked at me,",
+          "didn't you?"
+        ]
+      ],
+      "end": [
+        [
+          "You're",
+          "mean!"
+        ]
+      ],
+      "after": [
+        [
+          "Quit staring if",
+          "you don't want to",
+          "fight!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_3",
+      "map": "Route3",
+      "header": "Route3TrainerHeader3",
+      "sight": 1,
+      "before": [
+        [
+          "Are you a trainer?",
+          "Let's fight!"
+        ]
+      ],
+      "end": [
+        [
+          "If I",
+          "had new #MON I",
+          "would've won!"
+        ]
+      ],
+      "after": [
+        [
+          "If a #MON BOX",
+          "on the PC gets",
+          "full, just switch",
+          "to another BOX!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_4",
+      "map": "Route3",
+      "header": "Route3TrainerHeader4",
+      "sight": 4,
+      "before": [
+        [
+          "That look you",
+          "gave me, it's so",
+          "intriguing!"
+        ]
+      ],
+      "end": [
+        [
+          "Be nice!"
+        ]
+      ],
+      "after": [
+        [
+          "Avoid fights by",
+          "not letting",
+          "people see you!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_5",
+      "map": "Route3",
+      "header": "Route3TrainerHeader5",
+      "sight": 3,
+      "before": [
+        [
+          "Hey! You're not",
+          "wearing shorts!"
+        ]
+      ],
+      "end": [
+        [
+          "Lost!",
+          "Lost! Lost!"
+        ]
+      ],
+      "after": [
+        [
+          "I always wear",
+          "shorts, even in",
+          "winter!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_6",
+      "map": "Route3",
+      "header": "Route3TrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "You can fight my",
+          "new #MON!"
+        ]
+      ],
+      "end": [
+        [
+          "Done",
+          "like dinner!"
+        ]
+      ],
+      "after": [
+        [
+          "Trained #MON",
+          "are stronger than",
+          "the wild ones!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_3_TRAINER_7",
+      "map": "Route3",
+      "header": "Route3TrainerHeader7",
+      "sight": 2,
+      "before": [
+        [
+          "Eek! Did you",
+          "touch me?"
+        ]
+      ],
+      "end": [
+        [
+          "That's it?"
+        ]
+      ],
+      "after": [
+        [
+          "ROUTE 4 is at the",
+          "foot of MT.MOON."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_4_TRAINER_0",
+      "map": "Route4",
+      "header": "Route4TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "I came to get my",
+          "mushroom #MON!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh! My cute",
+          "mushroom #MON!"
+        ]
+      ],
+      "after": [
+        [
+          "There might not",
+          "be any more",
+          "mushrooms here."
+        ],
+        [
+          "I think I got",
+          "them all."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_0",
+      "map": "Route6",
+      "header": "Route6TrainerHeader0",
+      "sight": 0,
+      "before": [
+        [
+          "Who's there?",
+          "Quit listening in",
+          "on us!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "just can't win!"
+        ]
+      ],
+      "after": [
+        [
+          "Whisper...",
+          "whisper..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_1",
+      "map": "Route6",
+      "header": "Route6TrainerHeader1",
+      "sight": 0,
+      "before": [
+        [
+          "Excuse me! This",
+          "is a private",
+          "conversation!"
+        ]
+      ],
+      "end": [
+        [
+          "Ugh!",
+          "I hate losing!"
+        ]
+      ],
+      "after": [
+        [
+          "Whisper...",
+          "whisper..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_2",
+      "map": "Route6",
+      "header": "Route6TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "There aren't many",
+          "bugs out here."
+        ]
+      ],
+      "end": [
+        [
+          "No!",
+          "You're kidding!"
+        ]
+      ],
+      "after": [
+        [
+          "I like bugs, so",
+          "I'm going back to",
+          "VIRIDIAN FOREST."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_3",
+      "map": "Route6",
+      "header": "Route6TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "Huh? You want",
+          "to talk to me?"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "didn't start it!"
+        ]
+      ],
+      "after": [
+        [
+          "I should carry",
+          "more #MON with",
+          "me for safety."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_4",
+      "map": "Route6",
+      "header": "Route6TrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "Me? Well, OK.",
+          "I'll play!"
+        ]
+      ],
+      "end": [
+        [
+          "Just",
+          "didn't work!"
+        ]
+      ],
+      "after": [
+        [
+          "I want to get",
+          "stronger! What's",
+          "your secret?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_6_TRAINER_5",
+      "map": "Route6",
+      "header": "Route6TrainerHeader5",
+      "sight": 3,
+      "before": [
+        [
+          "I've never seen",
+          "you around!",
+          "Are you good?"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "are too good!"
+        ]
+      ],
+      "after": [
+        [
+          "Are my #MON",
+          "weak? Or, am I",
+          "just bad?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_0",
+      "map": "Route8",
+      "header": "Route8TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "You look good at",
+          "#MON, but",
+          "how's your chem?"
+        ]
+      ],
+      "end": [
+        [
+          "Ow!",
+          "Meltdown!"
+        ]
+      ],
+      "after": [
+        [
+          "I am better at",
+          "school than this!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_1",
+      "map": "Route8",
+      "header": "Route8TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "All right! Let's",
+          "roll the dice!"
+        ]
+      ],
+      "end": [
+        [
+          "Drat!",
+          "Came up short!"
+        ]
+      ],
+      "after": [
+        [
+          "Lady Luck's not",
+          "with me today!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_2",
+      "map": "Route8",
+      "header": "Route8TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "You need strategy",
+          "to win at this!"
+        ]
+      ],
+      "end": [
+        [
+          "It's",
+          "not logical!"
+        ]
+      ],
+      "after": [
+        [
+          "Go with GRIMER",
+          "first...and...",
+          "...and...then..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_3",
+      "map": "Route8",
+      "header": "Route8TrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "I like NIDORAN, so",
+          "I collect them!"
+        ]
+      ],
+      "end": [
+        [
+          "Why? Why??"
+        ]
+      ],
+      "after": [
+        [
+          "When #MON grow",
+          "up they get ugly!",
+          "They shouldn't",
+          "evolve!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_4",
+      "map": "Route8",
+      "header": "Route8TrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "School is fun, but",
+          "so are #MON."
+        ]
+      ],
+      "end": [
+        [
+          "I'll",
+          "stay with school."
+        ]
+      ],
+      "after": [
+        [
+          "We're stuck here",
+          "because of the",
+          "gates at SAFFRON."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_5",
+      "map": "Route8",
+      "header": "Route8TrainerHeader5",
+      "sight": 3,
+      "before": [
+        [
+          "MEOWTH is so cute,",
+          "meow, meow, meow!"
+        ]
+      ],
+      "end": [
+        [
+          "Meow!"
+        ]
+      ],
+      "after": [
+        [
+          "I think PIDGEY",
+          "and RATTATA",
+          "are cute too!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_6",
+      "map": "Route8",
+      "header": "Route8TrainerHeader6",
+      "sight": 2,
+      "before": [
+        [
+          "We must look",
+          "silly standing",
+          "here like this!"
+        ]
+      ],
+      "end": [
+        [
+          "Look what",
+          "you did!"
+        ]
+      ],
+      "after": [
+        [
+          "SAFFRON's gate",
+          "keeper won't let",
+          "us through.",
+          "He's so mean!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_7",
+      "map": "Route8",
+      "header": "Route8TrainerHeader7",
+      "sight": 2,
+      "before": [
+        [
+          "I'm a rambling,",
+          "gambling dude!"
+        ]
+      ],
+      "end": [
+        [
+          "Missed",
+          "the big score!"
+        ]
+      ],
+      "after": [
+        [
+          "Gambling and",
+          "#MON are like",
+          "eating peanuts!",
+          "Just can't stop!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_8_TRAINER_8",
+      "map": "Route8",
+      "header": "Route8TrainerHeader8",
+      "sight": 4,
+      "before": [
+        [
+          "What's a cute,",
+          "round and fluffy",
+          "#MON?"
+        ]
+      ],
+      "end": [
+        [
+          "Stop!"
+        ],
+        [
+          "Don't be so mean",
+          "to my CLEFAIRY!"
+        ]
+      ],
+      "after": [
+        [
+          "I heard that",
+          "CLEFAIRY evolves",
+          "when it's exposed",
+          "to a MOON STONE."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_0",
+      "map": "Route9",
+      "header": "Route9TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "You have #MON",
+          "with you!",
+          "You're mine!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "deceived me!"
+        ]
+      ],
+      "after": [
+        [
+          "You need light to",
+          "get through that",
+          "dark tunnel ahead."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_1",
+      "map": "Route9",
+      "header": "Route9TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "Who's that walking",
+          "with those good",
+          "looking #MON?"
+        ]
+      ],
+      "end": [
+        [
+          "Out",
+          "like a light!"
+        ]
+      ],
+      "after": [
+        [
+          "Keep walking!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_2",
+      "map": "Route9",
+      "header": "Route9TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "I'm taking ROCK",
+          "TUNNEL to go to",
+          "LAVENDER..."
+        ]
+      ],
+      "end": [
+        [
+          "Can't",
+          "measure up!"
+        ]
+      ],
+      "after": [
+        [
+          "Are you off to",
+          "ROCK TUNNEL too?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_3",
+      "map": "Route9",
+      "header": "Route9TrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "Don't you dare",
+          "condescend me!"
+        ]
+      ],
+      "end": [
+        [
+          "No!",
+          "You're too much!"
+        ]
+      ],
+      "after": [
+        [
+          "You're obviously",
+          "talented! Good",
+          "luck to you!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_4",
+      "map": "Route9",
+      "header": "Route9TrainerHeader4",
+      "sight": 2,
+      "before": [
+        [
+          "Bwahaha!",
+          "Great! I was",
+          "bored, eh!"
+        ]
+      ],
+      "end": [
+        [
+          "Keep it",
+          "coming, eh!"
+        ],
+        [
+          "Oh wait. I'm out",
+          "of #MON!"
+        ]
+      ],
+      "after": [
+        [
+          "You sure had guts",
+          "standing up to me",
+          "there, eh?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_5",
+      "map": "Route9",
+      "header": "Route9TrainerHeader5",
+      "sight": 3,
+      "before": [
+        [
+          "Hahaha!",
+          "Aren't you a",
+          "little toughie!"
+        ]
+      ],
+      "end": [
+        [
+          "What's",
+          "that?"
+        ]
+      ],
+      "after": [
+        [
+          "Hahaha! Kids",
+          "should be tough!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_6",
+      "map": "Route9",
+      "header": "Route9TrainerHeader6",
+      "sight": 4,
+      "before": [
+        [
+          "I got up early",
+          "every day to",
+          "raise my #MON",
+          "from cocoons!"
+        ]
+      ],
+      "end": [
+        [
+          "WHAT?"
+        ],
+        [
+          "What a total",
+          "waste of time!"
+        ]
+      ],
+      "after": [
+        [
+          "I have to collect",
+          "more than bugs to",
+          "get stronger..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_7",
+      "map": "Route9",
+      "header": "Route9TrainerHeader7",
+      "sight": 2,
+      "before": [
+        [
+          "Hahahaha!",
+          "Come on, dude!"
+        ]
+      ],
+      "end": [
+        [
+          "Hahahaha!",
+          "You beat me fair!"
+        ]
+      ],
+      "after": [
+        [
+          "Hahahaha!",
+          "Us hearty guys",
+          "always laugh!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ROUTE_9_TRAINER_8",
+      "map": "Route9",
+      "header": "Route9TrainerHeader8",
+      "sight": 2,
+      "before": [
+        [
+          "Go, my super bug",
+          "#MON!"
+        ]
+      ],
+      "end": [
+        [
+          "My",
+          "bugs..."
+        ]
+      ],
+      "after": [
+        [
+          "If you don't like",
+          "bug #MON, you",
+          "bug me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_8_TRAINER_0",
+      "map": "SSAnne1FRooms",
+      "header": "SSAnne8TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "I travel alone",
+          "on my journeys!"
+        ],
+        [
+          "My #MON are my",
+          "only friends!"
+        ]
+      ],
+      "end": [
+        [
+          "My, my",
+          "friends..."
+        ]
+      ],
+      "after": [
+        [
+          "You should be",
+          "nice to friends!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_8_TRAINER_1",
+      "map": "SSAnne1FRooms",
+      "header": "SSAnne8TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "You pup! How dare",
+          "you barge in!"
+        ]
+      ],
+      "end": [
+        [
+          "Humph!",
+          "You rude child!"
+        ]
+      ],
+      "after": [
+        [
+          "I wish to be left",
+          "alone! Get out!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_8_TRAINER_2",
+      "map": "SSAnne1FRooms",
+      "header": "SSAnne8TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "I love #MON!",
+          "Do you?"
+        ]
+      ],
+      "end": [
+        [
+          "Wow! ",
+          "You're great!"
+        ]
+      ],
+      "after": [
+        [
+          "Let me be your",
+          "friend, OK?"
+        ],
+        [
+          "Then we can trade",
+          "#MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_8_TRAINER_3",
+      "map": "SSAnne1FRooms",
+      "header": "SSAnne8TrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "I collected these",
+          "#MON from all",
+          "around the world!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh no!",
+          "I went around the",
+          "world for these!"
+        ]
+      ],
+      "after": [
+        [
+          "You hurt my poor",
+          "worldly #MON!"
+        ],
+        [
+          "I demand that you",
+          "heal them at a",
+          "#MON CENTER!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_9_TRAINER_0",
+      "map": "SSAnne2FRooms",
+      "header": "SSAnne9TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Competing against",
+          "the young keeps",
+          "me youthful."
+        ]
+      ],
+      "end": [
+        [
+          "Good",
+          "fight! Ah, I feel",
+          "young again!"
+        ]
+      ],
+      "after": [
+        [
+          "15 years ago, I",
+          "would have won!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_9_TRAINER_1",
+      "map": "SSAnne2FRooms",
+      "header": "SSAnne9TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Check out what I",
+          "fished up!"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "all out!"
+        ]
+      ],
+      "after": [
+        [
+          "Party?"
+        ],
+        [
+          "The cruise ship's",
+          "party should be",
+          "over by now."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_9_TRAINER_2",
+      "map": "SSAnne2FRooms",
+      "header": "SSAnne9TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "Which do you like,",
+          "a strong or a",
+          "rare #MON?"
+        ]
+      ],
+      "end": [
+        [
+          "I must",
+          "salute you!"
+        ]
+      ],
+      "after": [
+        [
+          "I prefer strong",
+          "and rare #MON."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_9_TRAINER_3",
+      "map": "SSAnne2FRooms",
+      "header": "SSAnne9TrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "I never saw you",
+          "at the party."
+        ]
+      ],
+      "end": [
+        [
+          "Take",
+          "it easy!"
+        ]
+      ],
+      "after": [
+        [
+          "Oh, I adore your",
+          "strong #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_0",
+      "map": "SSAnneB1FRooms",
+      "header": "SSAnne10TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "You know what they",
+          "say about sailors",
+          "and fighting!"
+        ]
+      ],
+      "end": [
+        [
+          "Right!",
+          "Good fight, mate!"
+        ]
+      ],
+      "after": [
+        [
+          "Haha! Want to be",
+          "a sailor, mate?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_1",
+      "map": "SSAnneB1FRooms",
+      "header": "SSAnne10TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "My sailor's pride",
+          "is at stake!"
+        ]
+      ],
+      "end": [
+        [
+          "Your",
+          "spirit sank me!"
+        ]
+      ],
+      "after": [
+        [
+          "Did you see the",
+          "FISHING GURU in",
+          "VERMILION CITY?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_2",
+      "map": "SSAnneB1FRooms",
+      "header": "SSAnne10TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "Us sailors have",
+          "#MON too!"
+        ]
+      ],
+      "end": [
+        [
+          "OK, ",
+          "you're not bad."
+        ]
+      ],
+      "after": [
+        [
+          "We caught all our",
+          "#MON while",
+          "out at sea!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_3",
+      "map": "SSAnneB1FRooms",
+      "header": "SSAnne10TrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "I like feisty",
+          "kids like you!"
+        ]
+      ],
+      "end": [
+        [
+          "Argh!",
+          "Lost it!"
+        ]
+      ],
+      "after": [
+        [
+          "Sea #MON live",
+          "in deep water.",
+          "You'll need a ROD!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_4",
+      "map": "SSAnneB1FRooms",
+      "header": "SSAnne10TrainerHeader4",
+      "sight": 2,
+      "before": [
+        [
+          "Matey, you're",
+          "walking the plank",
+          "if you lose!"
+        ]
+      ],
+      "end": [
+        [
+          "Argh!",
+          "Beaten by a kid!"
+        ]
+      ],
+      "after": [
+        [
+          "Jellyfish some-",
+          "times drift into",
+          "the ship."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_10_TRAINER_5",
+      "map": "SSAnneB1FRooms",
+      "header": "SSAnne10TrainerHeader5",
+      "sight": 3,
+      "before": [
+        [
+          "Hello stranger!",
+          "Stop and chat!"
+        ],
+        [
+          "All my #MON",
+          "are from the sea!"
+        ]
+      ],
+      "end": [
+        [
+          "Darn!",
+          "I let that one",
+          "get away!"
+        ]
+      ],
+      "after": [
+        [
+          "I was going to",
+          "make you my",
+          "assistant too!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_5_TRAINER_0",
+      "map": "SSAnneBow",
+      "header": "SSAnne5TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "Hey matey!"
+        ],
+        [
+          "Let's do a little",
+          "jig!"
+        ]
+      ],
+      "end": [
+        [
+          "You're",
+          "impressive!"
+        ]
+      ],
+      "after": [
+        [
+          "How many kinds of",
+          "#MON do you",
+          "think there are?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SS_ANNE_5_TRAINER_1",
+      "map": "SSAnneBow",
+      "header": "SSAnne5TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Ahoy there!",
+          "Are you seasick?"
+        ]
+      ],
+      "end": [
+        [
+          "I was",
+          "just careless!"
+        ]
+      ],
+      "after": [
+        [
+          "My Pa said there",
+          "are 100 kinds of",
+          "#MON. I think",
+          "there are more."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_0",
+      "map": "SaffronGym",
+      "header": "SaffronGymTrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "SABRINA is younger",
+          "than I, but I",
+          "respect her!"
+        ]
+      ],
+      "end": [
+        [
+          "Not",
+          "good enough!"
+        ]
+      ],
+      "after": [
+        [
+          "In a battle of",
+          "equals, the one",
+          "with the stronger",
+          "will wins!"
+        ],
+        [
+          "If you wish",
+          "to beat SABRINA,",
+          "focus on winning!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_1",
+      "map": "SaffronGym",
+      "header": "SaffronGymTrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Does our unseen",
+          "power scare you?"
+        ]
+      ],
+      "end": [
+        [
+          "I never",
+          "foresaw this!"
+        ]
+      ],
+      "after": [
+        [
+          "Psychic #MON",
+          "fear only ghosts",
+          "and bugs!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_2",
+      "map": "SaffronGym",
+      "header": "SaffronGymTrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "#MON take on",
+          "the appearance of",
+          "their trainers."
+        ],
+        [
+          "Your #MON must",
+          "be tough, then!"
+        ]
+      ],
+      "end": [
+        [
+          "I knew",
+          "it!"
+        ]
+      ],
+      "after": [
+        [
+          "I must teach",
+          "better techniques",
+          "to my #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_3",
+      "map": "SaffronGym",
+      "header": "SaffronGymTrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "You know that",
+          "power alone isn't",
+          "enough!"
+        ]
+      ],
+      "end": [
+        [
+          "I don't",
+          "believe this!"
+        ]
+      ],
+      "after": [
+        [
+          "SABRINA just wiped",
+          "out the KARATE",
+          "MASTER next door!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_4",
+      "map": "SaffronGym",
+      "header": "SaffronGymTrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "You and I, our",
+          "#MON shall",
+          "fight!"
+        ]
+      ],
+      "end": [
+        [
+          "I lost",
+          "after all!"
+        ]
+      ],
+      "after": [
+        [
+          "I knew that this",
+          "was going to take",
+          "place."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_5",
+      "map": "SaffronGym",
+      "header": "SaffronGymTrainerHeader5",
+      "sight": 3,
+      "before": [
+        [
+          "SABRINA is young,",
+          "but she's also",
+          "our LEADER!"
+        ],
+        [
+          "You won't reach",
+          "her easily!"
+        ]
+      ],
+      "end": [
+        [
+          "I lost",
+          "my concentration!"
+        ]
+      ],
+      "after": [
+        [
+          "There used to be",
+          "2 #MON GYMs in",
+          "SAFFRON."
+        ],
+        [
+          "The FIGHTING DOJO",
+          "next door lost",
+          "its GYM status",
+          "when we went and",
+          "creamed them!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SAFFRON_GYM_TRAINER_6",
+      "map": "SaffronGym",
+      "header": "SaffronGymTrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "SAFFRON #MON",
+          "GYM is famous for",
+          "its psychics!"
+        ],
+        [
+          "You want to see",
+          "SABRINA!",
+          "I can tell!"
+        ]
+      ],
+      "end": [
+        [
+          "Arrrgh!"
+        ]
+      ],
+      "after": [
+        [
+          "That's right! I",
+          "used telepathy to",
+          "read your mind!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_ARTICUNO",
+      "map": "SeafoamIslandsB4F",
+      "header": "ArticunoTrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "end": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "after": [
+        [
+          "Gyaoo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_10F_TRAINER_0",
+      "map": "SilphCo10F",
+      "header": "SilphCo10TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "Welcome to the",
+          "10F! So good of",
+          "you to join me!"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "stunned!"
+        ]
+      ],
+      "after": [
+        [
+          "Nice try, but the",
+          "boardroom is up",
+          "one more floor!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_10F_TRAINER_1",
+      "map": "SilphCo10F",
+      "header": "SilphCo10TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "Enough of your",
+          "silly games!"
+        ]
+      ],
+      "end": [
+        [
+          "No",
+          "continues left!"
+        ]
+      ],
+      "after": [
+        [
+          "Are you satisfied",
+          "with beating me?",
+          "Then go on home!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_11F_TRAINER_0",
+      "map": "SilphCo11F",
+      "header": "SilphCo11TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "Stop right there!",
+          "Don't you move!"
+        ]
+      ],
+      "end": [
+        [
+          "Don't...",
+          "Please!"
+        ]
+      ],
+      "after": [
+        [
+          "So, you want to",
+          "see my BOSS?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_11F_TRAINER_1",
+      "map": "SilphCo11F",
+      "header": "SilphCo11TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Halt! Do you have",
+          "an appointment",
+          "with my BOSS?"
+        ]
+      ],
+      "end": [
+        [
+          "Gaah!",
+          "Demolished!"
+        ]
+      ],
+      "after": [
+        [
+          "Watch your step,",
+          "my BOSS likes his",
+          "#MON tough!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_2F_TRAINER_0",
+      "map": "SilphCo2F",
+      "header": "SilphCo2TrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "Help! I'm a SILPH",
+          "employee."
+        ]
+      ],
+      "end": [
+        [
+          "How",
+          "did you know I",
+          "was a ROCKET?"
+        ]
+      ],
+      "after": [
+        [
+          "I work for both",
+          "SILPH and TEAM",
+          "ROCKET!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_2F_TRAINER_1",
+      "map": "SilphCo2F",
+      "header": "SilphCo2TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "It's off limits",
+          "here! Go home!"
+        ]
+      ],
+      "end": [
+        [
+          "You're",
+          "good."
+        ]
+      ],
+      "after": [
+        [
+          "Can you solve the",
+          "maze in here?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_2F_TRAINER_2",
+      "map": "SilphCo2F",
+      "header": "SilphCo2TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "No kids are",
+          "allowed in here!"
+        ]
+      ],
+      "end": [
+        [
+          "Tough!"
+        ]
+      ],
+      "after": [
+        [
+          "Diamond shaped",
+          "tiles are",
+          "teleport blocks!"
+        ],
+        [
+          "They're hi-tech",
+          "transporters!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_2F_TRAINER_3",
+      "map": "SilphCo2F",
+      "header": "SilphCo2TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "Hey kid! What are",
+          "you doing here?"
+        ]
+      ],
+      "end": [
+        [
+          "I goofed!"
+        ]
+      ],
+      "after": [
+        [
+          "SILPH CO. will",
+          "be merged with",
+          "TEAM ROCKET!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_3F_TRAINER_0",
+      "map": "SilphCo3F",
+      "header": "SilphCo3TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Quit messing with",
+          "us, kid!"
+        ]
+      ],
+      "end": [
+        [
+          "I give",
+          "up!"
+        ]
+      ],
+      "after": [
+        [
+          "A hint? You can",
+          "open doors with a",
+          "CARD KEY!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_3F_TRAINER_1",
+      "map": "SilphCo3F",
+      "header": "SilphCo3TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "I support TEAM",
+          "ROCKET more than",
+          "I support SILPH!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "really got me!"
+        ]
+      ],
+      "after": [
+        [
+          "Humph..."
+        ],
+        [
+          "TEAM ROCKET said",
+          "that if I helped",
+          "them, they'd let",
+          "me study #MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_4F_TRAINER_0",
+      "map": "SilphCo4F",
+      "header": "SilphCo4TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "TEAM ROCKET has",
+          "taken command of",
+          "SILPH CO.!"
+        ]
+      ],
+      "end": [
+        [
+          "Arrgh!"
+        ]
+      ],
+      "after": [
+        [
+          "Fwahahaha!",
+          "My BOSS has been",
+          "after this place!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_4F_TRAINER_1",
+      "map": "SilphCo4F",
+      "header": "SilphCo4TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "My #MON are my",
+          "loyal soldiers!"
+        ]
+      ],
+      "end": [
+        [
+          "Darn!",
+          "You weak #MON!"
+        ]
+      ],
+      "after": [
+        [
+          "The doors are",
+          "electronically",
+          "locked! A CARD",
+          "KEY opens them!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_4F_TRAINER_2",
+      "map": "SilphCo4F",
+      "header": "SilphCo4TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "Intruder spotted!"
+        ]
+      ],
+      "end": [
+        [
+          "Who",
+          "are you?"
+        ]
+      ],
+      "after": [
+        [
+          "I better tell the",
+          "BOSS on 11F!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_5F_TRAINER_0",
+      "map": "SilphCo5F",
+      "header": "SilphCo5TrainerHeader0",
+      "sight": 1,
+      "before": [
+        [
+          "I heard a kid was",
+          "wandering around."
+        ]
+      ],
+      "end": [
+        [
+          "Boom!"
+        ]
+      ],
+      "after": [
+        [
+          "It's not smart",
+          "to pick a fight",
+          "with TEAM ROCKET!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_5F_TRAINER_1",
+      "map": "SilphCo5F",
+      "header": "SilphCo5TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "We study #",
+          "BALL technology",
+          "on this floor!"
+        ]
+      ],
+      "end": [
+        [
+          "Dang!",
+          "Blast it!"
+        ]
+      ],
+      "after": [
+        [
+          "We worked on the",
+          "ultimate #",
+          "BALL which would",
+          "catch anything!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_5F_TRAINER_2",
+      "map": "SilphCo5F",
+      "header": "SilphCo5TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "Whaaat? There",
+          "shouldn't be any",
+          "children here?"
+        ]
+      ],
+      "end": [
+        [
+          "Oh",
+          "goodness!"
+        ]
+      ],
+      "after": [
+        [
+          "You're only on 5F.",
+          "It's a long way",
+          "to my BOSS!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_5F_TRAINER_3",
+      "map": "SilphCo5F",
+      "header": "SilphCo5TrainerHeader3",
+      "sight": 3,
+      "before": [
+        [
+          "Show TEAM ROCKET",
+          "a little respect!"
+        ]
+      ],
+      "end": [
+        [
+          "Cough...",
+          "Cough..."
+        ]
+      ],
+      "after": [
+        [
+          "Which reminds me."
+        ],
+        [
+          "KOFFING evolves",
+          "into WEEZING!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_6F_TRAINER_0",
+      "map": "SilphCo6F",
+      "header": "SilphCo6TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "I am one of the 4",
+          "ROCKET BROTHERS!"
+        ]
+      ],
+      "end": [
+        [
+          "Flame",
+          "out!"
+        ]
+      ],
+      "after": [
+        [
+          "No matter!",
+          "My brothers will",
+          "avenge me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_6F_TRAINER_1",
+      "map": "SilphCo6F",
+      "header": "SilphCo6TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "That rotten",
+          "PRESIDENT!"
+        ],
+        [
+          "He shouldn't have",
+          "sent me to the",
+          "TIKSI BRANCH!"
+        ]
+      ],
+      "end": [
+        [
+          "Shoot!"
+        ]
+      ],
+      "after": [
+        [
+          "TIKSI BRANCH?",
+          "It's in Russian",
+          "no man's land!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_6F_TRAINER_2",
+      "map": "SilphCo6F",
+      "header": "SilphCo6TrainerHeader2",
+      "sight": 2,
+      "before": [
+        [
+          "You dare betray",
+          "TEAM ROCKET?"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "traitor!"
+        ]
+      ],
+      "after": [
+        [
+          "If you stand for",
+          "justice, you",
+          "betray evil!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_7F_TRAINER_0",
+      "map": "SilphCo7F",
+      "header": "SilphCo7TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "Oh ho! I smell a",
+          "little rat!"
+        ]
+      ],
+      "end": [
+        [
+          "Lights",
+          "out!"
+        ]
+      ],
+      "after": [
+        [
+          "You won't find my",
+          "BOSS by just",
+          "scurrying around!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_7F_TRAINER_1",
+      "map": "SilphCo7F",
+      "header": "SilphCo7TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Heheh!"
+        ],
+        [
+          "You mistook me for",
+          "a SILPH worker?"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "done!"
+        ]
+      ],
+      "after": [
+        [
+          "Despite your age,",
+          "you are a skilled",
+          "trainer!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_7F_TRAINER_2",
+      "map": "SilphCo7F",
+      "header": "SilphCo7TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "I am one of the 4",
+          "ROCKET BROTHERS!"
+        ]
+      ],
+      "end": [
+        [
+          "Aack!",
+          "Brothers, I lost!"
+        ]
+      ],
+      "after": [
+        [
+          "Doesn't matter.",
+          "My brothers will",
+          "repay the favor!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_7F_TRAINER_3",
+      "map": "SilphCo7F",
+      "header": "SilphCo7TrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "A child intruder?",
+          "That must be you!"
+        ]
+      ],
+      "end": [
+        [
+          "Fine!",
+          "I lost!"
+        ]
+      ],
+      "after": [
+        [
+          "Go on home",
+          "before my BOSS",
+          "gets ticked off!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_8F_TRAINER_0",
+      "map": "SilphCo8F",
+      "header": "SilphCo8TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "That's as far as",
+          "you'll go!"
+        ]
+      ],
+      "end": [
+        [
+          "Not",
+          "enough grit!"
+        ]
+      ],
+      "after": [
+        [
+          "If you don't turn",
+          "back, I'll call",
+          "for backup!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_8F_TRAINER_1",
+      "map": "SilphCo8F",
+      "header": "SilphCo8TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "You're causing us",
+          "problems!"
+        ]
+      ],
+      "end": [
+        [
+          "Huh?",
+          "I lost?"
+        ]
+      ],
+      "after": [
+        [
+          "So, what do you",
+          "think of SILPH",
+          "BUILDING's maze?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_8F_TRAINER_2",
+      "map": "SilphCo8F",
+      "header": "SilphCo8TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "I am one of the 4",
+          "ROCKET BROTHERS!"
+        ]
+      ],
+      "end": [
+        [
+          "Whoo!",
+          "Oh brothers!"
+        ]
+      ],
+      "after": [
+        [
+          "I'll leave you up",
+          "to my brothers!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_9F_TRAINER_0",
+      "map": "SilphCo9F",
+      "header": "SilphCo9TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "Your #MON seem",
+          "to adore you, kid!"
+        ]
+      ],
+      "end": [
+        [
+          "Ghaaah!"
+        ]
+      ],
+      "after": [
+        [
+          "If I had started",
+          "as a trainer at",
+          "your age..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_9F_TRAINER_1",
+      "map": "SilphCo9F",
+      "header": "SilphCo9TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "Your #MON have",
+          "weak points! I",
+          "can nail them!"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "hammered me!"
+        ]
+      ],
+      "after": [
+        [
+          "Exploiting weak",
+          "spots does work!",
+          "Think about",
+          "element types!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_SILPH_CO_9F_TRAINER_2",
+      "map": "SilphCo9F",
+      "header": "SilphCo9TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "I am one of the 4",
+          "ROCKET BROTHERS!"
+        ]
+      ],
+      "end": [
+        [
+          "Warg!",
+          "Brothers, I lost!"
+        ]
+      ],
+      "after": [
+        [
+          "My brothers will",
+          "avenge me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VERMILION_GYM_TRAINER_0",
+      "map": "VermilionGym",
+      "header": "VermilionGymTrainerHeader0",
+      "sight": 3,
+      "before": [
+        [
+          "When I was in the",
+          "Army, LT.SURGE",
+          "was my strict CO!"
+        ]
+      ],
+      "end": [
+        [
+          "Stop!",
+          "You're very good!"
+        ]
+      ],
+      "after": [
+        [
+          "The door won't",
+          "open?"
+        ],
+        [
+          "LT.SURGE always",
+          "was cautious!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VERMILION_GYM_TRAINER_1",
+      "map": "VermilionGym",
+      "header": "VermilionGymTrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "I'm a lightweight,",
+          "but I'm good with",
+          "electricity!"
+        ]
+      ],
+      "end": [
+        [
+          "Fried!"
+        ]
+      ],
+      "after": [
+        [
+          "OK, I'll talk!"
+        ],
+        [
+          "LT.SURGE said he",
+          "hid door switches",
+          "inside something!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VERMILION_GYM_TRAINER_2",
+      "map": "VermilionGym",
+      "header": "VermilionGymTrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "This is no place",
+          "for kids!"
+        ]
+      ],
+      "end": [
+        [
+          "Wow!",
+          "Surprised me!"
+        ]
+      ],
+      "after": [
+        [
+          "LT.SURGE set up",
+          "double locks!",
+          "Here's a hint!"
+        ],
+        [
+          "When you open the",
+          "1st lock, the 2nd",
+          "lock is right",
+          "next to it!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_1_TRAINER_0",
+      "map": "VictoryRoad1F",
+      "header": "VictoryRoad1TrainerHeader0",
+      "sight": 2,
+      "before": [
+        [
+          "I wonder if you",
+          "are good enough",
+          "for me!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "lost out!"
+        ]
+      ],
+      "after": [
+        [
+          "I never wanted to",
+          "lose to anybody!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_1_TRAINER_1",
+      "map": "VictoryRoad1F",
+      "header": "VictoryRoad1TrainerHeader1",
+      "sight": 2,
+      "before": [
+        [
+          "I can see you're",
+          "good! Let me see",
+          "exactly how good!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "had a chance..."
+        ]
+      ],
+      "after": [
+        [
+          "I concede, you're",
+          "better than me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_0",
+      "map": "VictoryRoad2F",
+      "header": "VictoryRoad2TrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "VICTORY ROAD is",
+          "the final test",
+          "for trainers!"
+        ]
+      ],
+      "end": [
+        [
+          "Aiyah!"
+        ]
+      ],
+      "after": [
+        [
+          "If you get stuck,",
+          "try moving some",
+          "boulders around!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_1",
+      "map": "VictoryRoad2F",
+      "header": "VictoryRoad2TrainerHeader1",
+      "sight": 3,
+      "before": [
+        [
+          "Ah, so you wish",
+          "to challenge the",
+          "ELITE FOUR?"
+        ]
+      ],
+      "end": [
+        [
+          "You",
+          "got me!"
+        ]
+      ],
+      "after": [
+        [
+          "<RIVAL> also came",
+          "through here!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_2",
+      "map": "VictoryRoad2F",
+      "header": "VictoryRoad2TrainerHeader2",
+      "sight": 3,
+      "before": [
+        [
+          "Come on!",
+          "I'll whip you!"
+        ]
+      ],
+      "end": [
+        [
+          "I got",
+          "whipped!"
+        ]
+      ],
+      "after": [
+        [
+          "You earned the",
+          "right to be on",
+          "VICTORY ROAD!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_3",
+      "map": "VictoryRoad2F",
+      "header": "VictoryRoad2TrainerHeader3",
+      "sight": 1,
+      "before": [
+        [
+          "If you can get",
+          "through here, you",
+          "can go meet the",
+          "ELITE FOUR!"
+        ]
+      ],
+      "end": [
+        [
+          "No!",
+          "Unbelievable!"
+        ]
+      ],
+      "after": [
+        [
+          "I can beat you",
+          "when it comes to",
+          "knowledge about",
+          "#MON!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_2_TRAINER_4",
+      "map": "VictoryRoad2F",
+      "header": "VictoryRoad2TrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "Is VICTORY ROAD",
+          "too tough?"
+        ]
+      ],
+      "end": [
+        [
+          "Well",
+          "done!"
+        ]
+      ],
+      "after": [
+        [
+          "Many trainers give",
+          "up the challenge",
+          "here."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_MOLTRES",
+      "map": "VictoryRoad2F",
+      "header": "MoltresTrainerHeader",
+      "sight": 0,
+      "before": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "end": [
+        [
+          "Gyaoo!"
+        ]
+      ],
+      "after": [
+        [
+          "Gyaoo!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_3_TRAINER_0",
+      "map": "VictoryRoad3F",
+      "header": "VictoryRoad3TrainerHeader0",
+      "sight": 1,
+      "before": [
+        [
+          "I heard rumors of",
+          "a child prodigy!"
+        ]
+      ],
+      "end": [
+        [
+          "The",
+          "rumors were true!"
+        ]
+      ],
+      "after": [
+        [
+          "You beat GIOVANNI",
+          "of TEAM ROCKET?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_3_TRAINER_1",
+      "map": "VictoryRoad3F",
+      "header": "VictoryRoad3TrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "I'll show you just",
+          "how good you are!"
+        ]
+      ],
+      "end": [
+        [
+          "I'm",
+          "furious!"
+        ]
+      ],
+      "after": [
+        [
+          "You showed me just",
+          "how good I was!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_3_TRAINER_2",
+      "map": "VictoryRoad3F",
+      "header": "VictoryRoad3TrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "Only the chosen",
+          "can pass here!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "don't believe it!"
+        ]
+      ],
+      "after": [
+        [
+          "All trainers here",
+          "are headed to the",
+          "#MON LEAGUE!",
+          "Be careful!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VICTORY_ROAD_3_TRAINER_3",
+      "map": "VictoryRoad3F",
+      "header": "VictoryRoad3TrainerHeader3",
+      "sight": 4,
+      "before": [
+        [
+          "Trainers live to",
+          "seek stronger",
+          "opponents!"
+        ]
+      ],
+      "end": [
+        [
+          "Oh!",
+          "So strong!"
+        ]
+      ],
+      "after": [
+        [
+          "By fighting tough",
+          "battles, you get",
+          "stronger!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_0",
+      "map": "ViridianForest",
+      "header": "ViridianForestTrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "Hey! You have",
+          "#MON! Come on!",
+          "Let's battle'em!"
+        ]
+      ],
+      "end": [
+        [
+          "No!",
+          "CATERPIE can't",
+          "cut it!"
+        ]
+      ],
+      "after": [
+        [
+          "Ssh! You'll scare",
+          "the bugs away!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_1",
+      "map": "ViridianForest",
+      "header": "ViridianForestTrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "Yo! You can't jam",
+          "out if you're a",
+          "#MON trainer!"
+        ]
+      ],
+      "end": [
+        [
+          "Huh?",
+          "I ran out of",
+          "#MON!"
+        ]
+      ],
+      "after": [
+        [
+          "Darn! I'm going",
+          "to catch some",
+          "stronger ones!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_2",
+      "map": "ViridianForest",
+      "header": "ViridianForestTrainerHeader2",
+      "sight": 1,
+      "before": [
+        [
+          "Hey, wait up!",
+          "What's the hurry?"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "give! You're good",
+          "at this!"
+        ]
+      ],
+      "after": [
+        [
+          "Sometimes, you",
+          "can find stuff on",
+          "the ground!"
+        ],
+        [
+          "I'm looking for",
+          "the stuff I",
+          "dropped!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_0",
+      "map": "ViridianGym",
+      "header": "ViridianGymTrainerHeader0",
+      "sight": 4,
+      "before": [
+        [
+          "Heh! You must be",
+          "running out of",
+          "steam by now!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "ran out of gas!"
+        ]
+      ],
+      "after": [
+        [
+          "You need power to",
+          "keep up with our",
+          "GYM LEADER!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_1",
+      "map": "ViridianGym",
+      "header": "ViridianGymTrainerHeader1",
+      "sight": 4,
+      "before": [
+        [
+          "Rrrroar! I'm",
+          "working myself",
+          "into a rage!"
+        ]
+      ],
+      "end": [
+        [
+          "Wargh!"
+        ]
+      ],
+      "after": [
+        [
+          "I'm still not",
+          "worthy!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_2",
+      "map": "ViridianGym",
+      "header": "ViridianGymTrainerHeader2",
+      "sight": 4,
+      "before": [
+        [
+          "#MON and I, we",
+          "make wonderful",
+          "music together!"
+        ]
+      ],
+      "end": [
+        [
+          "You are in",
+          "perfect harmony!"
+        ]
+      ],
+      "after": [
+        [
+          "Do you know the",
+          "identity of our",
+          "GYM LEADER?"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_3",
+      "map": "ViridianGym",
+      "header": "ViridianGymTrainerHeader3",
+      "sight": 2,
+      "before": [
+        [
+          "Karate is the",
+          "ultimate form of",
+          "martial arts!"
+        ]
+      ],
+      "end": [
+        [
+          "Atcho!"
+        ]
+      ],
+      "after": [
+        [
+          "If my #MON",
+          "were as good at",
+          "Karate as I..."
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_4",
+      "map": "ViridianGym",
+      "header": "ViridianGymTrainerHeader4",
+      "sight": 3,
+      "before": [
+        [
+          "The truly talented",
+          "win with style!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "lost my grip!"
+        ]
+      ],
+      "after": [
+        [
+          "The LEADER will",
+          "scold me!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_5",
+      "map": "ViridianGym",
+      "header": "ViridianGymTrainerHeader5",
+      "sight": 4,
+      "before": [
+        [
+          "I'm the KARATE",
+          "KING! Your fate",
+          "rests with me!"
+        ]
+      ],
+      "end": [
+        [
+          "Ayah!"
+        ]
+      ],
+      "after": [
+        [
+          "#MON LEAGUE?",
+          "You? Don't get",
+          "cocky!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_6",
+      "map": "ViridianGym",
+      "header": "ViridianGymTrainerHeader6",
+      "sight": 3,
+      "before": [
+        [
+          "Your #MON will",
+          "cower at the",
+          "crack of my whip!"
+        ]
+      ],
+      "end": [
+        [
+          "Yowch!",
+          "Whiplash!"
+        ]
+      ],
+      "after": [
+        [
+          "Wait! I was just",
+          "careless!"
+        ]
+      ]
+    },
+    {
+      "event": "EVENT_BEAT_VIRIDIAN_GYM_TRAINER_7",
+      "map": "ViridianGym",
+      "header": "ViridianGymTrainerHeader7",
+      "sight": 4,
+      "before": [
+        [
+          "VIRIDIAN GYM was",
+          "closed for a long",
+          "time, but now our",
+          "LEADER is back!"
+        ]
+      ],
+      "end": [
+        [
+          "I",
+          "was beaten?"
+        ]
+      ],
+      "after": [
+        [
+          "You can go onto",
+          "#MON LEAGUE",
+          "only by defeating",
+          "our GYM LEADER!"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "gen1_cinnabargymsupernerd6",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cinnabar_gym_3_14",
+   "then": [
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_5"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE5_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Nós, os fãs de\nPokémon de fogo\ngostamos de PONY-\nTA e NINETALES!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu já estive em\nvários GINÁSIOs,\nmas esse é o meu\nfavorito!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_cinnabar_gym_3_14"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_5"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE5_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Nós, os fãs de\nPokémon de fogo\ngostamos de PONY-\nTA e NINETALES!"
+     ]
+    }
+   ]
+  }
+ ]
+}

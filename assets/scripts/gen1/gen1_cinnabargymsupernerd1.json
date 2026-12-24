@@ -1,0 +1,53 @@
+{
+ "id": "gen1_cinnabargymsupernerd1",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cinnabar_gym_17_2",
+   "then": [
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_0"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE0_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Fogo, ou para ser\nmais preciso,\ncombustão...",
+      "Blá, blá, blá,\nblá..."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Você sabe o quão\nquente o bafo de\num Pokémon de\nfogo pode chegar?"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_cinnabar_gym_17_2"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_0"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE0_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Fogo, ou para ser\nmais preciso,\ncombustão...",
+      "Blá, blá, blá,\nblá..."
+     ]
+    }
+   ]
+  }
+ ]
+}

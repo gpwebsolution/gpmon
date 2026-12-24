@@ -1,0 +1,47 @@
+{
+ "id": "gen1_route22rival1",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_route_22_25_5_rival1",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ouvi dizer que a\nLIGA POKéMON tem\nmuitos treinadores\nfortes!",
+      "Preciso descobrir\ncomo passar por\neles!",
+      "Você deveria parar\nde enrolar e ir\nlogo!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Ei!\n<PLAYER>!",
+      "Você está indo pa-\nra a LIGA Pokémon?",
+      "Esqueça! Você\nprovavelmente não\ntem nenhuma\nINSÍGNIA ainda!",
+      "O guarda não vai\nte deixar passar.",
+      "Falando nisso, seu\nPOKéMON já ficou\nmais forte?"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_route_22_25_5_rival1"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_route22_rival_1st_battle"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Ouvi dizer que a\nLIGA POKéMON tem\nmuitos treinadores\nfortes!",
+      "Preciso descobrir\ncomo passar por\neles!",
+      "Você deveria parar\nde enrolar e ir\nlogo!"
+     ]
+    }
+   ]
+  }
+ ]
+}

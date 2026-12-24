@@ -1,0 +1,83 @@
+{
+ "id": "gen1_fightingdojo_hitmonlee_pokeballtext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_hitmon",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Melhor não ser\nganancioso..."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_fighting_dojo_5_3",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Você quer o grande\nchutador HITMONLEE?"
+       ]
+      },
+      {
+       "cmd": "choice",
+       "options": [
+        {
+         "label": "SIM",
+         "commands": [
+          {
+           "cmd": "giveCreature",
+           "species": "hitmonlee",
+           "level": 30
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_got_hitmon"
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_got_hitmonlee"
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_defeated_fighting_dojo"
+          },
+          {
+           "cmd": "text",
+           "text": [
+            "<PLAYER> recebeu\nHITMONLEE!"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "NÃO",
+         "commands": [
+          {
+           "cmd": "text",
+           "text": [
+            "Tudo bem,\nescolha quando\nquiser!"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Você precisa derrotar\no MESTRE DE KARATÊ\nprimeiro!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

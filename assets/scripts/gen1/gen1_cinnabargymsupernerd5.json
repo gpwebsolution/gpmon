@@ -1,0 +1,53 @@
+{
+ "id": "gen1_cinnabargymsupernerd5",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cinnabar_gym_11_14",
+   "then": [
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_4"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE4_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "BLAINE estava per-\ndido nas monta-\nnhas, quando um\nPokémon pássaro\nflamejante apare-\nceu.",
+      "Sua luz permitiu\nque BLAINE encon-\ntrasse o caminho\nde volta!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu sei o porquê do\nBLAINE ser um\ntreinador!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_cinnabar_gym_11_14"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_4"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE4_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "BLAINE estava per-\ndido nas monta-\nnhas, quando um\nPokémon pássaro\nflamejante apare-\nceu.",
+      "Sua luz permitiu\nque BLAINE encon-\ntrasse o caminho\nde volta!"
+     ]
+    }
+   ]
+  }
+ ]
+}

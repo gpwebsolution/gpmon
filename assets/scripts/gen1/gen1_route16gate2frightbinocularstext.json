@@ -1,0 +1,19 @@
+{
+ "id": "gen1_route16gate2frightbinocularstext",
+ "commands": [
+  {
+   "cmd": "ifFacing",
+   "dir": "up",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olhando pelos\nbinóculos.",
+      "É uma longa trilha\nsobre a água!"
+     ]
+    }
+   ],
+   "else": []
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "gen1_ssanne2frival",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_ss_anne_2f_36_4",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Ouvi dizer\nque havia um\nmestre de CORTE\nneste navio.",
+      "Mas ele era só\num velhinho com\nenjoo!",
+      "Mesmo assim,\nCORTE é muito\nútil!",
+      "Você deveria ir\nver ele! Até mais!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Bonjour!\n<PLAYER>!",
+      "Imagine só te\nencontrar aqui!",
+      "<PLAYER>, você\nfoi mesmo\nconvidado?",
+      "Como está indo\nsua POKéDEX?",
+      "Eu já capturei\n40 tipos,\nparceiro!",
+      "Tipos diferentes\nestão por toda\nparte!",
+      "Rasteje pelas\náreas de grama\nalta!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_ss_anne_2f_36_4"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Ouvi dizer\nque havia um\nmestre de CORTE\nneste navio.",
+      "Mas ele era só\num velhinho com\nenjoo!",
+      "Mesmo assim,\nCORTE é muito\nútil!",
+      "Você deveria ir\nver ele! Até mais!"
+     ]
+    }
+   ]
+  }
+ ]
+}

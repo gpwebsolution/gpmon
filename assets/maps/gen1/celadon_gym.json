@@ -1,0 +1,1442 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "celadon_gym",
+ "name": "Celadon Gym",
+ "width": 10,
+ "height": 18,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "CELADON_GYM"
+  },
+  {
+   "name": "displayName",
+   "value": "Celadon Gym"
+  },
+  {
+   "name": "tileset",
+   "value": "GYM"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_gym"
+  },
+  {
+   "name": "battleBg",
+   "value": "gym"
+  },
+  {
+   "name": "connections",
+   "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     3,
+     15,
+     "GymStatues",
+     "up"
+    ],
+    [
+     6,
+     15,
+     "GymStatues",
+     "up"
+    ]
+   ]
+  },
+  {
+   "name": "gym",
+   "value": {
+    "city": "CELADON CITY",
+    "leader": "ERIKA",
+    "badge": 3
+   }
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    213,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    669,
+    670,
+    671,
+    671,
+    671,
+    671,
+    671,
+    671,
+    669,
+    670,
+    669,
+    670,
+    671,
+    672,
+    672,
+    672,
+    672,
+    671,
+    669,
+    670,
+    669,
+    670,
+    673,
+    672,
+    669,
+    670,
+    672,
+    671,
+    669,
+    670,
+    669,
+    670,
+    671,
+    672,
+    669,
+    670,
+    672,
+    673,
+    669,
+    670,
+    669,
+    670,
+    671,
+    672,
+    672,
+    672,
+    672,
+    671,
+    669,
+    670,
+    669,
+    670,
+    671,
+    671,
+    671,
+    673,
+    671,
+    671,
+    669,
+    670,
+    669,
+    670,
+    671,
+    671,
+    219,
+    219,
+    671,
+    671,
+    669,
+    670,
+    669,
+    670,
+    671,
+    671,
+    219,
+    219,
+    671,
+    671,
+    669,
+    670,
+    672,
+    672,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    672,
+    671,
+    671,
+    672,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    672,
+    672,
+    669,
+    670,
+    671,
+    671,
+    219,
+    219,
+    671,
+    671,
+    669,
+    670,
+    669,
+    670,
+    671,
+    671,
+    219,
+    219,
+    671,
+    671,
+    669,
+    670,
+    219,
+    219,
+    219,
+    286,
+    219,
+    219,
+    286,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    287,
+    219,
+    219,
+    287,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    226,
+    226,
+    219,
+    219,
+    219,
+    219
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_celadon_gym_4_17",
+     "type": "warp",
+     "x": 4,
+     "y": 17,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_city"
+      },
+      {
+       "name": "toX",
+       "value": 12
+      },
+      {
+       "name": "toY",
+       "value": 27
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_celadon_gym_5_17",
+     "type": "warp",
+     "x": 5,
+     "y": 17,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "celadon_city"
+      },
+      {
+       "name": "toX",
+       "value": 12
+      },
+      {
+       "name": "toY",
+       "value": 27
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "trainer_celadon_gym_4_3",
+     "type": "npc",
+     "x": 4,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_gym_text_celadongym_erika"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SILPH_WORKER_F"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONGYM_ERIKA"
+      },
+      {
+       "name": "trainer",
+       "value": "trainer_celadon_gym_4_3"
+      },
+      {
+       "name": "trainerClass",
+       "value": "erika"
+      },
+      {
+       "name": "trainerParty",
+       "value": 1
+      },
+      {
+       "name": "sight",
+       "value": 0
+      },
+      {
+       "name": "event",
+       "value": null
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_celadon_gym_2_11",
+     "type": "npc",
+     "x": 2,
+     "y": 11,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_gym_text_celadongym_cooltrainer_f1"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_COOLTRAINER_F"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONGYM_COOLTRAINER_F1"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_celadon_gym_trainer_0"
+      },
+      {
+       "name": "trainerClass",
+       "value": "lass"
+      },
+      {
+       "name": "trainerParty",
+       "value": 17
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_CELADON_GYM_TRAINER_0"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_celadon_gym_7_10",
+     "type": "npc",
+     "x": 7,
+     "y": 10,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_gym_text_celadongym_beauty1"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BEAUTY"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONGYM_BEAUTY1"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_celadon_gym_trainer_1"
+      },
+      {
+       "name": "trainerClass",
+       "value": "beauty"
+      },
+      {
+       "name": "trainerParty",
+       "value": 1
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_CELADON_GYM_TRAINER_1"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_celadon_gym_9_5",
+     "type": "npc",
+     "x": 9,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_gym_text_celadongym_cooltrainer_f2"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_COOLTRAINER_F"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONGYM_COOLTRAINER_F2"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_celadon_gym_trainer_2"
+      },
+      {
+       "name": "trainerClass",
+       "value": "jr_trainer_f"
+      },
+      {
+       "name": "trainerParty",
+       "value": 11
+      },
+      {
+       "name": "sight",
+       "value": 4
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_CELADON_GYM_TRAINER_2"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_celadon_gym_1_5",
+     "type": "npc",
+     "x": 1,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_gym_text_celadongym_beauty2"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BEAUTY"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONGYM_BEAUTY2"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_celadon_gym_trainer_3"
+      },
+      {
+       "name": "trainerClass",
+       "value": "beauty"
+      },
+      {
+       "name": "trainerParty",
+       "value": 2
+      },
+      {
+       "name": "sight",
+       "value": 4
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_CELADON_GYM_TRAINER_3"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_celadon_gym_6_3",
+     "type": "npc",
+     "x": 6,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_gym_text_celadongym_cooltrainer_f3"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_COOLTRAINER_F"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONGYM_COOLTRAINER_F3"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_celadon_gym_trainer_4"
+      },
+      {
+       "name": "trainerClass",
+       "value": "lass"
+      },
+      {
+       "name": "trainerParty",
+       "value": 18
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_CELADON_GYM_TRAINER_4"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_celadon_gym_3_3",
+     "type": "npc",
+     "x": 3,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_gym_text_celadongym_beauty3"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BEAUTY"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONGYM_BEAUTY3"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_celadon_gym_trainer_5"
+      },
+      {
+       "name": "trainerClass",
+       "value": "beauty"
+      },
+      {
+       "name": "trainerParty",
+       "value": 3
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_CELADON_GYM_TRAINER_5"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_celadon_gym_5_3",
+     "type": "npc",
+     "x": 5,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "celadon_gym_text_celadongym_cooltrainer_f4"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_COOLTRAINER_F"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_CELADONGYM_COOLTRAINER_F4"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_celadon_gym_trainer_6"
+      },
+      {
+       "name": "trainerClass",
+       "value": "cooltrainer_f"
+      },
+      {
+       "name": "trainerParty",
+       "value": 1
+      },
+      {
+       "name": "sight",
+       "value": 3
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_CELADON_GYM_TRAINER_6"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

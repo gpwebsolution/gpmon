@@ -1,0 +1,93 @@
+{
+  "savedAt": 1700000100,
+  "checksum": 2209938173,
+  "state": {
+    "saveVersion": 7,
+    "mapId": "cerulean_city",
+    "x": 12,
+    "y": 8,
+    "dir": 1,
+    "playerName": "FIXTURE7",
+    "rivalName": "DAVI",
+    "gender": "girl",
+    "trainerId": 54321,
+    "money": 4321,
+    "coins": 0,
+    "badges": 3,
+    "dexSeen": [
+      "bulbasaur",
+      "charmander"
+    ],
+    "dexOwned": [
+      "charmander"
+    ],
+    "playTimeSeconds": 7200,
+    "team": [
+      {
+        "species": "charmander",
+        "level": 20,
+        "xp": 0,
+        "hp": 20,
+        "moves": [
+          {
+            "id": "scratch",
+            "pp": 35
+          }
+        ],
+        "status": "none",
+        "sleep": 0,
+        "nickname": "",
+        "dva": 8,
+        "dvd": 8,
+        "dvs": 8,
+        "dvspe": 8,
+        "evh": 0,
+        "eva": 0,
+        "evd": 0,
+        "evs": 0,
+        "evspe": 0
+      }
+    ],
+    "boxes": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "currentBox": 0,
+    "items": {
+      "poke_ball": 12,
+      "super_potion": 3,
+      "bicycle": 0
+    },
+    "flags": [
+      "intro",
+      "starter",
+      "starter:charmander",
+      "event_got_pokedex"
+    ],
+    "options": {
+      "textSpeed": 3,
+      "colorMode": "gb",
+      "language": "en"
+    },
+    "testMode": false,
+    "repelSteps": 0,
+    "safariBalls": 0,
+    "safariSteps": 0,
+    "lastCenter": {
+      "map": "cerulean_pokecenter",
+      "x": 6,
+      "y": 5
+    },
+    "hallOfFame": []
+  }
+}

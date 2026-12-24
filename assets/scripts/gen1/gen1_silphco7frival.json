@@ -1,0 +1,52 @@
+{
+ "id": "gen1_silphco7frival",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_silph_co_7f_3_7",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Bom, <PLAYER>!",
+      "Estou indo para\ncima e adiante!",
+      "Olhando minha\nPOKéDEX, começo a\nver o que é forte\ne como evoluem!",
+      "Vou para a LIGA\nPOKéMON derrubar\na ELITE DOS QUATRO!",
+      "Vou me tornar o\ntreinador mais\npoderoso do mundo!",
+      "<PLAYER>, boa sorte\npara você! Não se\npreocupe! Até mais!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Por que\ndemorou, <PLAYER>?",
+      "<RIVAL>: Hahaha!\nPensei que você\napareceria se eu\nesperasse aqui!",
+      "Acho que a EQUIPE\nROCKET te atrasou!\nNão que eu me\nimporte!",
+      "Te vi em SAFFRON,\nentão resolvi ver\nse você ficou\nmais forte!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_silph_co_7f_3_7"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_silph_co_rival"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Bom, <PLAYER>!",
+      "Estou indo para\ncima e adiante!",
+      "Olhando minha\nPOKéDEX, começo a\nver o que é forte\ne como evoluem!",
+      "Vou para a LIGA\nPOKéMON derrubar\na ELITE DOS QUATRO!",
+      "Vou me tornar o\ntreinador mais\npoderoso do mundo!",
+      "<PLAYER>, boa sorte\npara você! Não se\npreocupe! Até mais!"
+     ]
+    }
+   ]
+  }
+ ]
+}

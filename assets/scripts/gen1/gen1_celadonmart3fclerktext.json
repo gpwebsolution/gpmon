@@ -1,0 +1,41 @@
+{
+ "id": "gen1_celadonmart3fclerktext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_tm18",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "MT18 ensina o\nCONTRA-ATAQUE!\nEle causa o dobro\nde dano que o seu\nPokémon receber!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ah, olá! Eu já\nterminei Pokémon!",
+      "Você ainda não?\nEntão isso pode\nser útil!"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "tm18",
+     "count": 1
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm18"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na MT18!"
+     ]
+    }
+   ]
+  }
+ ]
+}

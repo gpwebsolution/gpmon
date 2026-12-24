@@ -1,0 +1,29 @@
+{
+ "id": "gen1_copycatshouse2fpctext",
+ "commands": [
+  {
+   "cmd": "ifFacing",
+   "dir": "up",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "...",
+      "Meus Segredos!",
+      "Habilidade: \nImitar!",
+      "Passa-tempo: Cole-\ncionar bonecas!",
+      "Pokémon Favorito:\nCLEFAIRY!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Hã? Eu não vejo\nnada, doutor!"
+     ]
+    }
+   ]
+  }
+ ]
+}

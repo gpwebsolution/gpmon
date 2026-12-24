@@ -1,0 +1,94 @@
+{
+  "savedAt": 1700000000,
+  "checksum": 962710425,
+  "state": {
+    "saveVersion": 6,
+    "mapId": "route_1",
+    "x": 10,
+    "y": 12,
+    "dir": 2,
+    "playerName": "FIXTURE6",
+    "rivalName": "DAVI",
+    "gender": "boy",
+    "trainerId": 12345,
+    "money": 1234,
+    "coins": 25,
+    "badges": 1,
+    "dexSeen": [
+      "bulbasaur",
+      "pidgey"
+    ],
+    "dexOwned": [
+      "bulbasaur"
+    ],
+    "playTimeSeconds": 3600,
+    "team": [
+      {
+        "species": "bulbasaur",
+        "level": 12,
+        "xp": 0,
+        "hp": 20,
+        "moves": [
+          {
+            "id": "tackle",
+            "pp": 35
+          }
+        ],
+        "status": "none",
+        "sleep": 0,
+        "nickname": "",
+        "dva": 8,
+        "dvd": 8,
+        "dvs": 8,
+        "dvspe": 8,
+        "evh": 0,
+        "eva": 0,
+        "evd": 0,
+        "evs": 0,
+        "evspe": 0
+      }
+    ],
+    "box": [
+      {
+        "species": "pidgey",
+        "level": 5,
+        "xp": 0,
+        "hp": 20,
+        "moves": [],
+        "status": "none",
+        "sleep": 0,
+        "nickname": "",
+        "dva": 8,
+        "dvd": 8,
+        "dvs": 8,
+        "dvspe": 8,
+        "evh": 0,
+        "eva": 0,
+        "evd": 0,
+        "evs": 0,
+        "evspe": 0
+      }
+    ],
+    "currentBox": 0,
+    "items": {
+      "poke_ball": 5,
+      "potion": 2
+    },
+    "flags": [
+      "intro",
+      "starter",
+      "starter:bulbasaur"
+    ],
+    "options": {
+      "textSpeed": 2,
+      "volumeBgm": 0.5
+    },
+    "healMap": "viridian_pokecenter",
+    "healX": 5,
+    "healY": 6,
+    "repelSteps": 0,
+    "safariBalls": 0,
+    "safariSteps": 0,
+    "hallOfFame": []
+  }
+}

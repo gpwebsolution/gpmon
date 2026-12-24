@@ -1,0 +1,68 @@
+{
+ "id": "gen1_rockethideoutb4fgiovannitext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_rocket_hideout_giovanni",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Vejo que você cria\nseus POKéMON com\no máximo cuidado.",
+      "Uma criança como\nvocê nunca iria\nentender o que eu\npretendo alcançar.",
+      "Vou sair do seu\ncaminho desta vez!",
+      "Espero que nos\nencontremos de\nnovo..."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_rocket_hideout_b4f_25_3",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Vejo que você cria\nseus POKéMON com\no máximo cuidado.",
+        "Uma criança como\nvocê nunca iria\nentender o que eu\npretendo alcançar.",
+        "Vou sair do seu\ncaminho desta vez!",
+        "Espero que nos\nencontremos de\nnovo..."
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Ah! Devo dizer\nque fiquei\nimpressionado por\nvocê chegar até\naqui!"
+       ]
+      },
+      {
+       "cmd": "battle",
+       "trainer": "trainer_rocket_hideout_b4f_25_3"
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_beat_rocket_hideout_giovanni"
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "O QUÊ!\nIsso não pode ser!"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "Vejo que você cria\nseus POKéMON com\no máximo cuidado.",
+        "Uma criança como\nvocê nunca iria\nentender o que eu\npretendo alcançar.",
+        "Vou sair do seu\ncaminho desta vez!",
+        "Espero que nos\nencontremos de\nnovo..."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

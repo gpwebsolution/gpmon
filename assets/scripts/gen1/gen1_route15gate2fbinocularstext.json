@@ -1,0 +1,19 @@
+{
+ "id": "gen1_route15gate2fbinocularstext",
+ "commands": [
+  {
+   "cmd": "ifFacing",
+   "dir": "up",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olhando pelos\nbinóculos.",
+      "Parece ser um\npequena ilha!"
+     ]
+    }
+   ],
+   "else": []
+  }
+ ]
+}

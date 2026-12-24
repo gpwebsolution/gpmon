@@ -1,0 +1,143 @@
+{
+ "id": "gen1_mtmoonb2fsupernerdtext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_mt_moon_exit_super_nerd",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_fossil",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Bem longe, na\nILHA CINNABAR,\nhá um LABORATÓRIO\nPOKéMON.",
+        "Eles pesquisam\ncomo regenerar\nfósseis."
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifFlag",
+       "flag": "event_got_dome_fossil",
+       "then": [
+        {
+         "cmd": "text",
+         "text": [
+          "Bem longe, na\nILHA CINNABAR,\nhá um LABORATÓRIO\nPOKéMON.",
+          "Eles pesquisam\ncomo regenerar\nfósseis."
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "ifFlag",
+         "flag": "event_got_helix_fossil",
+         "then": [
+          {
+           "cmd": "text",
+           "text": [
+            "Bem longe, na\nILHA CINNABAR,\nhá um LABORATÓRIO\nPOKéMON.",
+            "Eles pesquisam\ncomo regenerar\nfósseis."
+           ]
+          }
+         ],
+         "else": [
+          {
+           "cmd": "text",
+           "text": [
+            "Vamos cada um\npegar um!\nNada de ganância!"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_mt_moon_b2f_12_8",
+     "then": [
+      {
+       "cmd": "ifFlag",
+       "flag": "event_got_fossil",
+       "then": [
+        {
+         "cmd": "text",
+         "text": [
+          "Bem longe, na\nILHA CINNABAR,\nhá um LABORATÓRIO\nPOKéMON.",
+          "Eles pesquisam\ncomo regenerar\nfósseis."
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "ifFlag",
+         "flag": "event_got_dome_fossil",
+         "then": [
+          {
+           "cmd": "text",
+           "text": [
+            "Bem longe, na\nILHA CINNABAR,\nhá um LABORATÓRIO\nPOKéMON.",
+            "Eles pesquisam\ncomo regenerar\nfósseis."
+           ]
+          }
+         ],
+         "else": [
+          {
+           "cmd": "ifFlag",
+           "flag": "event_got_helix_fossil",
+           "then": [
+            {
+             "cmd": "text",
+             "text": [
+              "Bem longe, na\nILHA CINNABAR,\nhá um LABORATÓRIO\nPOKéMON.",
+              "Eles pesquisam\ncomo regenerar\nfósseis."
+             ]
+            }
+           ],
+           "else": [
+            {
+             "cmd": "text",
+             "text": [
+              "Vamos cada um\npegar um!\nNada de ganância!"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Ei, pare!\nEu encontrei estes\nfósseis! Os dois\nsão meus!"
+       ]
+      },
+      {
+       "cmd": "battle",
+       "trainer": "trainer_mt_moon_b2f_12_8"
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_beat_mt_moon_exit_super_nerd"
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "OK!\nVou dividir!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

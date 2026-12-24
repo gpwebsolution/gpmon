@@ -1,0 +1,15 @@
+{
+ "id": "gen1_mrfujishousenidorinotext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "NIDORINO: Gaoo!"
+   ]
+  },
+  {
+   "cmd": "cry",
+   "species": "nidorino"
+  }
+ ]
+}

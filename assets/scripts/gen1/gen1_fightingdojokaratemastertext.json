@@ -1,0 +1,122 @@
+{
+ "id": "gen1_fightingdojokaratemastertext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_defeated_fighting_dojo",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ho!",
+      "Fique e treine\nKARATÊ conosco!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_beat_karate_master",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "De fato, eu perdi!",
+        "Mas, eu te imploro,\nnão leve o nosso\nemblema como\nseu troféu!",
+        "Em troca, vou te\ndar um POKéMON\nde luta valioso!",
+        "Escolha o que\nvocê mais gostar!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "ifFlag",
+       "flag": "beat:trainer_fighting_dojo_5_3",
+       "then": [
+        {
+         "cmd": "text",
+         "text": [
+          "De fato, eu perdi!",
+          "Mas, eu te imploro,\nnão leve o nosso\nemblema como\nseu troféu!",
+          "Em troca, vou te\ndar um POKéMON\nde luta valioso!",
+          "Escolha o que\nvocê mais gostar!"
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "text",
+         "text": [
+          "Argh!",
+          "Eu sou o MESTRE\nDE KARATÊ! Eu sou\no LÍDER daqui!",
+          "Quer nos desafiar?\nNÃO espere\npiedade!",
+          "Fwaaa!"
+         ]
+        },
+        {
+         "cmd": "battle",
+         "trainer": "trainer_fighting_dojo_5_3"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "Hwa!\nArgh! Derrotado!"
+         ]
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_beat_karate_master"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "beat:trainer_fighting_dojo_5_3"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_beat_fighting_dojo_trainer_0"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "beat:event_beat_fighting_dojo_trainer_0"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_beat_fighting_dojo_trainer_1"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "beat:event_beat_fighting_dojo_trainer_1"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_beat_fighting_dojo_trainer_2"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "beat:event_beat_fighting_dojo_trainer_2"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "event_beat_fighting_dojo_trainer_3"
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "beat:event_beat_fighting_dojo_trainer_3"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "De fato, eu perdi!",
+          "Mas, eu te imploro,\nnão leve o nosso\nemblema como\nseu troféu!",
+          "Em troca, vou te\ndar um POKéMON\nde luta valioso!",
+          "Escolha o que\nvocê mais gostar!"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

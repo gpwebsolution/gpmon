@@ -1,0 +1,44 @@
+{
+ "id": "gen1_museum1fscientist2text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_old_amber",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Chiu! Vá analisar\no ÂMBAR ANTIGO!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Chiu! Eu acho que\nesse pedaço de\nÂMBAR contém\nDNA Pokémon!",
+      "Seria incrível se\num Pokémon fosse\nrevivido através\ndisso!",
+      "Mas, meus colegas\nme ignoraram!",
+      "Então vou te pedir\num favor!",
+      "Leve isso para\num LABORATÓRIO\nexaminar melhor!"
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "old_amber",
+     "count": 1
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_old_amber"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\nÂMBAR ANTIGO!"
+     ]
+    }
+   ]
+  }
+ ]
+}

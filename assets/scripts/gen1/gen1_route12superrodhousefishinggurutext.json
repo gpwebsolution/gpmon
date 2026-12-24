@@ -1,0 +1,69 @@
+{
+ "id": "gen1_route12superrodhousefishinggurutext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "status:wstatusflags1:bit_got_super_rod",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olá, jovem\n<PLAYER>!",
+      "Use a SUPER VARA\nem qualquer água!\nVocê pode pegar\ndiversos tipos\nde Pokémon.",
+      "Tente pescar em\nqualquer lugar\nque puder!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu sou o irmão\ncaçula do GURU\nDA PESCARIA!",
+      "Eu simplesmente\naaaaamo pescar!",
+      "Você gosta\nde pescar?"
+     ]
+    },
+    {
+     "cmd": "choice",
+     "options": [
+      {
+       "label": "SIM",
+       "commands": [
+        {
+         "cmd": "giveItem",
+         "item": "super_rod",
+         "count": 1
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "status:wstatusflags1:bit_got_super_rod"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "SUPER! Eu gostei\ndo seu estilo!",
+          "Pegue isso e vá\npescar, jovem!",
+          "<PLAYER> recebeu\na Super Vara!",
+          "Pescaria é um \nestilo de vida!",
+          "De mares aos rios,\nvá e pesque um\ngrandão, jovem!"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "NÃO",
+       "commands": [
+        {
+         "cmd": "text",
+         "text": [
+          "Ah... Isso é tão\ndecepcionante..."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

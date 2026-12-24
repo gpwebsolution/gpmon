@@ -1,0 +1,1354 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "vermilion_gym",
+ "name": "Vermilion Gym",
+ "width": 10,
+ "height": 18,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "VERMILION_GYM"
+  },
+  {
+   "name": "displayName",
+   "value": "Vermilion Gym"
+  },
+  {
+   "name": "tileset",
+   "value": "GYM"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_gym"
+  },
+  {
+   "name": "battleBg",
+   "value": "gym"
+  },
+  {
+   "name": "connections",
+   "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     3,
+     14,
+     "GymStatues",
+     "up"
+    ],
+    [
+     6,
+     14,
+     "GymStatues",
+     "up"
+    ],
+    [
+     6,
+     1,
+     "PrintTrashText",
+     "down"
+    ],
+    [
+     1,
+     7,
+     "GymTrashScript",
+     0
+    ],
+    [
+     1,
+     9,
+     "GymTrashScript",
+     1
+    ],
+    [
+     1,
+     11,
+     "GymTrashScript",
+     2
+    ],
+    [
+     3,
+     7,
+     "GymTrashScript",
+     3
+    ],
+    [
+     3,
+     9,
+     "GymTrashScript",
+     4
+    ],
+    [
+     3,
+     11,
+     "GymTrashScript",
+     5
+    ],
+    [
+     5,
+     7,
+     "GymTrashScript",
+     6
+    ],
+    [
+     5,
+     9,
+     "GymTrashScript",
+     7
+    ],
+    [
+     5,
+     11,
+     "GymTrashScript",
+     8
+    ],
+    [
+     7,
+     7,
+     "GymTrashScript",
+     9
+    ],
+    [
+     7,
+     9,
+     "GymTrashScript",
+     10
+    ],
+    [
+     7,
+     11,
+     "GymTrashScript",
+     11
+    ],
+    [
+     9,
+     7,
+     "GymTrashScript",
+     12
+    ],
+    [
+     9,
+     9,
+     "GymTrashScript",
+     13
+    ],
+    [
+     9,
+     11,
+     "GymTrashScript",
+     14
+    ]
+   ]
+  },
+  {
+   "name": "gym",
+   "value": {
+    "city": "VERMILION CITY",
+    "leader": "LT.SURGE",
+    "badge": 2
+   }
+  },
+  {
+   "name": "door",
+   "value": [
+    4,
+    4,
+    569,
+    569,
+    219,
+    219,
+    1,
+    1,
+    0,
+    0,
+    219,
+    219,
+    219,
+    219,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    282,
+    283,
+    473,
+    474,
+    473,
+    474,
+    473,
+    220,
+    282,
+    283,
+    282,
+    283,
+    219,
+    219,
+    219,
+    219,
+    475,
+    221,
+    282,
+    283,
+    282,
+    283,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    282,
+    283,
+    282,
+    283,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    282,
+    283,
+    280,
+    476,
+    476,
+    281,
+    219,
+    219,
+    280,
+    476,
+    476,
+    281,
+    477,
+    473,
+    473,
+    478,
+    219,
+    219,
+    477,
+    473,
+    473,
+    478,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    475,
+    219,
+    475,
+    219,
+    475,
+    219,
+    475,
+    219,
+    475,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    475,
+    219,
+    475,
+    219,
+    475,
+    219,
+    475,
+    219,
+    475,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    475,
+    219,
+    475,
+    219,
+    475,
+    219,
+    475,
+    219,
+    475,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    286,
+    219,
+    219,
+    286,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    287,
+    219,
+    219,
+    287,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    226,
+    226,
+    219,
+    219,
+    219,
+    219
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 10,
+   "height": 18,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_vermilion_gym_4_17",
+     "type": "warp",
+     "x": 4,
+     "y": 17,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "vermilion_city"
+      },
+      {
+       "name": "toX",
+       "value": 12
+      },
+      {
+       "name": "toY",
+       "value": 19
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_vermilion_gym_5_17",
+     "type": "warp",
+     "x": 5,
+     "y": 17,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "vermilion_city"
+      },
+      {
+       "name": "toX",
+       "value": 12
+      },
+      {
+       "name": "toY",
+       "value": 19
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "trainer_vermilion_gym_5_1",
+     "type": "npc",
+     "x": 5,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "vermilion_gym_text_vermiliongym_lt_surge"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_ROCKER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_VERMILIONGYM_LT_SURGE"
+      },
+      {
+       "name": "trainer",
+       "value": "trainer_vermilion_gym_5_1"
+      },
+      {
+       "name": "trainerClass",
+       "value": "lt_surge"
+      },
+      {
+       "name": "trainerParty",
+       "value": 1
+      },
+      {
+       "name": "sight",
+       "value": 0
+      },
+      {
+       "name": "event",
+       "value": null
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_vermilion_gym_9_6",
+     "type": "npc",
+     "x": 9,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "vermilion_gym_text_vermiliongym_gentleman"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GENTLEMAN"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_VERMILIONGYM_GENTLEMAN"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_vermilion_gym_trainer_0"
+      },
+      {
+       "name": "trainerClass",
+       "value": "gentleman"
+      },
+      {
+       "name": "trainerParty",
+       "value": 3
+      },
+      {
+       "name": "sight",
+       "value": 3
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_VERMILION_GYM_TRAINER_0"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_vermilion_gym_3_8",
+     "type": "npc",
+     "x": 3,
+     "y": 8,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "vermilion_gym_text_vermiliongym_super_nerd"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SUPER_NERD"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_VERMILIONGYM_SUPER_NERD"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_vermilion_gym_trainer_1"
+      },
+      {
+       "name": "trainerClass",
+       "value": "rocker"
+      },
+      {
+       "name": "trainerParty",
+       "value": 1
+      },
+      {
+       "name": "sight",
+       "value": 2
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_VERMILION_GYM_TRAINER_1"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "trainer_vermilion_gym_0_10",
+     "type": "npc",
+     "x": 0,
+     "y": 10,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "vermilion_gym_text_vermiliongym_sailor"
+      },
+      {
+       "name": "sprite",
+       "value": "trainer"
+      },
+      {
+       "name": "role",
+       "value": "trainer"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SAILOR"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_VERMILIONGYM_SAILOR"
+      },
+      {
+       "name": "trainer",
+       "value": "event_beat_vermilion_gym_trainer_2"
+      },
+      {
+       "name": "trainerClass",
+       "value": "sailor"
+      },
+      {
+       "name": "trainerParty",
+       "value": 8
+      },
+      {
+       "name": "sight",
+       "value": 3
+      },
+      {
+       "name": "event",
+       "value": "EVENT_BEAT_VERMILION_GYM_TRAINER_2"
+      },
+      {
+       "name": "lines",
+       "value": []
+      }
+     ]
+    },
+    {
+     "name": "npc_vermilion_gym_4_14",
+     "type": "npc",
+     "x": 4,
+     "y": 14,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "vermilion_gym_text_vermiliongym_gym_guide"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GYM_GUIDE"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_VERMILIONGYM_GYM_GUIDE"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "E aí! Aprendiz\nde Campeão!",
+        "TEN. SURGE tem um\napelido. O chamam\nde o Relâmpago\nAmericano!",
+        "Sua especialidade\nsão os Pokémon\nde tipo Elétrico!",
+        "Pokémon voadores e\naquáticos estão\nem risco! E muito\ncuidado com \na paralisia",
+        "TEN. SURGE é muito\ncauteloso!",
+        "Terá que decifrar\nseu código para\nchegar até ele!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

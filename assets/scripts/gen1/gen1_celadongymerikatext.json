@@ -1,0 +1,93 @@
+{
+ "id": "gen1_celadongymerikatext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_celadon_gym_4_3",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_tm21",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Então você está\ncatalogando todos\nPokémon? Devo lhe\ndizer que fico\nimpressionada com\nisso.",
+        "Eu jamais pegaria\num Pokémon que eu\nnão considerasse\nbonito."
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "A INSÍGNIA DO\nARCO-ÍRIS vai\nfazer todos os\nPokémon até o <nivel>50\nte obedecerem.",
+        "Também permitirá\nque seus Pokémon\nusem a técnica\noculta SUPERFORÇA\ndentro e fora das\nbatalhas.",
+        "Por favor, também\nfique com isso."
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "MT21 contém\nMEGA DRENO.",
+        "Metade do dano\ncausado é drenado\ne irá curar o seu\nPokémon!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_tm21"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olá. Mas que clima\namável hoje, não\né? Tão agradável.",
+      "...Oh desculpe...\nQuase cochilei...\nSeja bem-vindo!",
+      "Meu nome é ERIKA.\nSou a LÍDER do\nGINÁSIO Pokémon\nde CÉLADON.",
+      "Eu ensino a arte\nde fazer arranjos\nflorais.\nMeus Pokémon são\ndo tipo PLANTA.",
+      "Oh, me desculpe,\nEu não sabia que\nvocê queria me\ndesafiar.",
+      "Muito bem, mas eu\nnão irei perder."
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_celadon_gym_4_3"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Oh! Eu\nadmito a derrota.",
+      "Você é realmente\npoderoso.",
+      "Devo conferir-lhe\na INSÍGNIA DE \nARCO-ÍRIS."
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "A INSÍGNIA DO\nARCO-ÍRIS vai\nfazer todos os\nPokémon até o <nivel>50\nte obedecerem.",
+      "Também permitirá\nque seus Pokémon\nusem a técnica\noculta SUPERFORÇA\ndentro e fora das\nbatalhas.",
+      "Por favor, também\nfique com isso."
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "MT21 contém\nMEGA DRENO.",
+      "Metade do dano\ncausado é drenado\ne irá curar o seu\nPokémon!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm21"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_erika"
+    }
+   ]
+  }
+ ]
+}

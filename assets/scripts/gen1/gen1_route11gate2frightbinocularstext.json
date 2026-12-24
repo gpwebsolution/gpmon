@@ -1,0 +1,19 @@
+{
+ "id": "gen1_route11gate2frightbinocularstext",
+ "commands": [
+  {
+   "cmd": "ifFacing",
+   "dir": "up",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olhando pelos\nbinóculos.",
+      "O único caminho\nentre a CIDADE\nCÉRULEO e o VILA-\nREJO LAVANDA é\natravessando o\nTÚNEL ROCHOSO."
+     ]
+    }
+   ],
+   "else": []
+  }
+ ]
+}

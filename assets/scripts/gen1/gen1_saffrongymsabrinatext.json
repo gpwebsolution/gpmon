@@ -1,0 +1,90 @@
+{
+ "id": "gen1_saffrongymsabrinatext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_saffron_gym_9_8",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_tm46",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Todo mundo têm po-\nderes psíquicos!\nAs pessoas apenas\nnão percebem isso!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "A INSÍGNIA PÂNTANO\nfará Pokémon\naté o <nivel>70 te\nodebecerem!",
+        "Mas, Pokémon mais\nfortes que isso\nficarão ariscos,\nignorando suas\nordens durante\na batalha!",
+        "Basta não elevar\ndemais os seus\nPokémon!",
+        "Espere, por favor\nleve essa MT com\nvocê também!"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "MT46 contém\nONDA PSÍQUICA!\nEssa técnica usa\npoderosas ondas\nde energia psí-\nquica para causar\ndano!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_tm46"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Eu tive uma visão\nda sua chegada!",
+      "Eu tenho poderes\npsíquicos desde\nquando eu era\numa criança.",
+      "Primeiro eu apren-\ndi a entortar\ncolheres com a\nminha mente.",
+      "Eu não gosto de\nlutar, mas já que\nvocê quer, eu vou\nte mostrar meus\npoderes psíquicos!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_saffron_gym_9_8"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Estou\nchocada!\nMas, uma derrota\né uma derrota.",
+      "Eu admito que não\nme esforcei o su-\nficiente para ga-\nrantir a vitória!",
+      "Você conquistou a\nINSÍGNIA PÂNTANO!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "A INSÍGNIA PÂNTANO\nfará Pokémon\naté o <nivel>70 te\nodebecerem!",
+      "Mas, Pokémon mais\nfortes que isso\nficarão ariscos,\nignorando suas\nordens durante\na batalha!",
+      "Basta não elevar\ndemais os seus\nPokémon!",
+      "Espere, por favor\nleve essa MT com\nvocê também!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "MT46 contém\nONDA PSÍQUICA!\nEssa técnica usa\npoderosas ondas\nde energia psí-\nquica para causar\ndano!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm46"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_sabrina"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "id": "gen1_mtmoonpokecenter_magikarpsalesmantext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_bought_magikarp",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Como vai o seu\nMAGIKARP?",
+      "Ele é bem\nfraquinho, né?"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "HOMEM: Olá, você!\nEu tenho uma\noferta especial\nsó para você!",
+      "Vou deixar você\nficar com esse\nincrível MAGIKARP\npor míseros ¥500!\nO que me diz?"
+     ]
+    },
+    {
+     "cmd": "choice",
+     "options": [
+      {
+       "label": "SIM",
+       "commands": [
+        {
+         "cmd": "ifMoney",
+         "amount": 500,
+         "then": [
+          {
+           "cmd": "takeMoney",
+           "amount": 500
+          },
+          {
+           "cmd": "giveCreature",
+           "species": "magikarp",
+           "level": 5
+          },
+          {
+           "cmd": "setFlag",
+           "flag": "event_bought_magikarp"
+          },
+          {
+           "cmd": "text",
+           "text": [
+            "<PLAYER> comprou\nMAGIKARP por ¥500!"
+           ]
+          }
+         ],
+         "else": [
+          {
+           "cmd": "text",
+           "text": [
+            "Você não tem\ndinheiro suficiente!"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "NÃO",
+       "commands": [
+        {
+         "cmd": "text",
+         "text": [
+          "Tudo bem,\nfica para a\npróxima!"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

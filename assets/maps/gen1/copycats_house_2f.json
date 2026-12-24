@@ -1,0 +1,711 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "copycats_house_2f",
+ "name": "Copycats House 2F",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "COPYCATS_HOUSE_2F"
+  },
+  {
+   "name": "displayName",
+   "value": "Copycats House 2F"
+  },
+  {
+   "name": "tileset",
+   "value": "REDS_HOUSE_2"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_city"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  },
+  {
+   "name": "hiddenEvents",
+   "value": [
+    [
+     1,
+     1,
+     "HiddenItems",
+     "nugget"
+    ]
+   ]
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    187,
+    188,
+    190,
+    176,
+    176,
+    177,
+    176,
+    177,
+    189,
+    183,
+    185,
+    178,
+    178,
+    178,
+    178,
+    191,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    179,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    192,
+    178,
+    178,
+    178,
+    178,
+    193,
+    178,
+    178,
+    178,
+    178,
+    178,
+    195,
+    178,
+    194,
+    178,
+    178,
+    178,
+    178,
+    178,
+    196,
+    178
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_copycats_house_2f_7_1",
+     "type": "warp",
+     "x": 7,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "copycats_house_1f"
+      },
+      {
+       "name": "toX",
+       "value": 7
+      },
+      {
+       "name": "toY",
+       "value": 1
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "sign_copycats_house_2f_3_5",
+     "type": "sign",
+     "x": 3,
+     "y": 5,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Um jogo do MARIO\ncom ele usando um\nbalde na cabeça!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_COPYCATSHOUSE2F_SNES"
+      }
+     ]
+    },
+    {
+     "name": "sign_copycats_house_2f_0_1",
+     "type": "sign",
+     "x": 0,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "...\nMeus Segredos!\nHabilidade: \nImitar!\nPassa-tempo: Cole-\ncionar bonecas!\nPokémon Favorito:\nCLEFAIRY!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_COPYCATSHOUSE2F_PC"
+      }
+     ]
+    },
+    {
+     "name": "npc_copycats_house_2f_4_3",
+     "type": "npc",
+     "x": 4,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "copycats_house_2f_text_copycatshouse2f_copycat"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "ANY_DIR"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BRUNETTE_GIRL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_COPYCATSHOUSE2F_COPYCAT"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "<PLAYER>: Oi! Você\ngosta de Pokémon?",
+        "<PLAYER>: Hã não,\neu acabei de\nperguntar isso.",
+        "<PLAYER>: Hãh?\nVocê é estranha!",
+        "COPIADORA: Hmm?\nParar de imitar?",
+        "Mas, é meu passa-\ntempo favorito!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_copycats_house_2f_4_6",
+     "type": "npc",
+     "x": 4,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "copycats_house_2f_text_copycatshouse2f_doduo"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "WALK"
+      },
+      {
+       "name": "range",
+       "value": "LEFT_RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BIRD"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_COPYCATSHOUSE2F_DODUO"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "DODUO: Giiih!",
+        "ESPELHO ESPELHO\nMEU, QUEM É MAIS\nBELA DO QUE EU?"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_copycats_house_2f_5_1",
+     "type": "npc",
+     "x": 5,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "copycats_house_2f_text_copycatshouse2f_monster"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_MONSTER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_COPYCATSHOUSE2F_MONSTER"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Isso é um Pokémon\nraro! Hã?\nÉ só uma boneca!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_copycats_house_2f_2_0",
+     "type": "npc",
+     "x": 2,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "copycats_house_2f_text_copycatshouse2f_bird"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_BIRD"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_COPYCATSHOUSE2F_BIRD"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Isso é um Pokémon\nraro! Hã?\nÉ só uma boneca!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_copycats_house_2f_1_6",
+     "type": "npc",
+     "x": 1,
+     "y": 6,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "copycats_house_2f_text_copycatshouse2f_fairy"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_FAIRY"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_COPYCATSHOUSE2F_FAIRY"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Isso é um Pokémon\nraro! Hã?\nÉ só uma boneca!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

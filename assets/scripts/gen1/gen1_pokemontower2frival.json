@@ -1,0 +1,48 @@
+{
+ "id": "gen1_pokemontower2frival",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_pokemon_tower_2f_14_5",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Como está indo\nsua POKéDEX,\nparceiro?",
+      "Acabei de capturar\num CUBONE!",
+      "Ainda não achei o\nMAROWAK adulto!",
+      "Duvido que ainda\nhaja algum! Bom,\nmelhor eu ir indo!\nTenho muito que\nfazer, parceiro!",
+      "Até mais!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: Ei,\n<PLAYER>! O que\nte traz aqui?\nSeus Pokémon não\nparecem mortos!",
+      "Mas eu posso fazer\neles desmaiarem!\nVamos nessa, cara!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_pokemon_tower_2f_14_5"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_pokemon_tower_rival"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Como está indo\nsua POKéDEX,\nparceiro?",
+      "Acabei de capturar\num CUBONE!",
+      "Ainda não achei o\nMAROWAK adulto!",
+      "Duvido que ainda\nhaja algum! Bom,\nmelhor eu ir indo!\nTenho muito que\nfazer, parceiro!",
+      "Até mais!"
+     ]
+    }
+   ]
+  }
+ ]
+}

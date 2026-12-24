@@ -1,0 +1,26 @@
+{
+ "id": "gen1_wardenshousedisplaytext",
+ "commands": [
+  {
+   "cmd": "ifTextId",
+   "textId": "TEXT_WARDENSHOUSE_DISPLAY_LEFT",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Fotos de Pokémon\ne fósseis."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Produtos Pokémon\nantigos...",
+      "Parecem ser discos\nholográficos..."
+     ]
+    }
+   ]
+  }
+ ]
+}

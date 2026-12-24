@@ -1,0 +1,39 @@
+{
+ "id": "gen1_silphco7fsilphworkerm2text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_silph_co_giovanni",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Cancelamos o\nprojeto da BOLA\nMESTRA por causa\nda EQUIPE ROCKET."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_silph_co_11f_6_9",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Cancelamos o\nprojeto da BOLA\nMESTRA por causa\nda EQUIPE ROCKET."
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "A EQUIPE ROCKET\nestá atrás da\nBOLA MESTRA que\npode capturar\nqualquer Pokémon!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

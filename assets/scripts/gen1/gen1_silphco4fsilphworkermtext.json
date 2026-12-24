@@ -1,0 +1,39 @@
+{
+ "id": "gen1_silphco4fsilphworkermtext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_beat_silph_co_giovanni",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Hã? A EQUIPE\nROCKET foi embora?"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "beat:trainer_silph_co_11f_6_9",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Hã? A EQUIPE\nROCKET foi embora?"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "Sshiuu! Não vê que\nestou escondido?"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

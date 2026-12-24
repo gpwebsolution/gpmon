@@ -1,0 +1,42 @@
+{
+ "id": "gen1_route12gate2fbrunettegirltext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_got_tm39",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "MT39 contém a\ntécnica chamada\nPODER ESTELAR.",
+      "É bem preciso,\nentão use nas\nbatalhas que não\npode perder."
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "As cinzas do meu\nPokémon estão\narmazenadas na\nTORRE Pokémon.",
+      "Você pode ficar\ncom essa MT. Eu\njá não preciso..."
+     ]
+    },
+    {
+     "cmd": "giveItem",
+     "item": "tm39",
+     "count": 1
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "<PLAYER> recebeu\na MT39!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm39"
+    }
+   ]
+  }
+ ]
+}

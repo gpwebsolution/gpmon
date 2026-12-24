@@ -1,0 +1,42 @@
+{
+ "id": "gen1_viridiangymgymguidetext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_viridian_gym_2_1",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Estou chocado!\nGIOVANNI era o\nLÍDER do GINÁSIO?"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_beat_viridian_gym_giovanni",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Estou chocado!\nGIOVANNI era o\nLÍDER do GINÁSIO?"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "E aí! Campeão em\nconstrução!",
+        "Nem mesmo eu sei\na identidade do\nLÍDER do GINÁSIO\nde VIRIDIANA!",
+        "Esse vai ser o\nmais difícil de\ntodos os LÍDERES\nde GINÁSIO!",
+        "Ouvi dizer que os\ntreinadores aqui\ngostam de Pokémon\ndo tipo terra!"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

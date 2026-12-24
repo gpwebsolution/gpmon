@@ -1,0 +1,16 @@
+{
+ "id": "gen1_ssanne2froomsgentleman3text",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "Em todas as minhas\nviagens eu nunca\nvi um Pokémon\ndormir tanto\nquanto esse aqui!",
+    "Ele era mais ou\nmenos assim!"
+   ]
+  },
+  {
+   "cmd": "dex",
+   "species": "snorlax"
+  }
+ ]
+}

@@ -1,0 +1,778 @@
+{
+ "type": "map",
+ "version": 1,
+ "id": "pokemon_fan_club",
+ "name": "Pokemon Fan Club",
+ "width": 8,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "properties": [
+  {
+   "name": "mapConst",
+   "value": "POKEMON_FAN_CLUB"
+  },
+  {
+   "name": "displayName",
+   "value": "Pokemon Fan Club"
+  },
+  {
+   "name": "tileset",
+   "value": "INTERIOR"
+  },
+  {
+   "name": "border",
+   "value": null
+  },
+  {
+   "name": "bgm",
+   "value": "bgm_vermilion"
+  },
+  {
+   "name": "battleBg",
+   "value": "grass"
+  },
+  {
+   "name": "connections",
+   "value": []
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 0,
+   "name": "gen1",
+   "image": "gen1.png",
+   "imagewidth": 1024,
+   "imageheight": 224,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 869,
+   "columns": 64
+  }
+ ],
+ "layers": [
+  {
+   "type": "tilelayer",
+   "name": "ground",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    449,
+    450,
+    451,
+    452,
+    455,
+    449,
+    450,
+    449,
+    441,
+    441,
+    453,
+    454,
+    456,
+    441,
+    441,
+    441,
+    441,
+    441,
+    458,
+    459,
+    462,
+    463,
+    441,
+    441,
+    441,
+    457,
+    460,
+    461,
+    464,
+    465,
+    457,
+    441,
+    441,
+    457,
+    466,
+    467,
+    467,
+    470,
+    457,
+    441,
+    441,
+    441,
+    468,
+    469,
+    471,
+    472,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    441,
+    448,
+    448,
+    441,
+    441,
+    441,
+    441
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "collision",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "above",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "tilelayer",
+   "name": "shadow",
+   "width": 8,
+   "height": 8,
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "data": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "objects",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "name": "warp_pokemon_fan_club_2_7",
+     "type": "warp",
+     "x": 2,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "vermilion_city"
+      },
+      {
+       "name": "toX",
+       "value": 9
+      },
+      {
+       "name": "toY",
+       "value": 13
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "warp_pokemon_fan_club_3_7",
+     "type": "warp",
+     "x": 3,
+     "y": 7,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "toMap",
+       "value": "vermilion_city"
+      },
+      {
+       "name": "toX",
+       "value": 9
+      },
+      {
+       "name": "toY",
+       "value": 13
+      },
+      {
+       "name": "toDir",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "name": "sign_pokemon_fan_club_1_0",
+     "type": "sign",
+     "x": 1,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Vamos todos ser\neducados e ouvir\naos demais\ntreinadores!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_POKEMONFANCLUB_SIGN_1"
+      }
+     ]
+    },
+    {
+     "name": "sign_pokemon_fan_club_6_0",
+     "type": "sign",
+     "x": 6,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "text",
+       "value": "Se alguém estiver\nse gabando, pode\nse gabar também!"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_POKEMONFANCLUB_SIGN_2"
+      }
+     ]
+    },
+    {
+     "name": "npc_pokemon_fan_club_6_3",
+     "type": "npc",
+     "x": 6,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "pokemon_fan_club_text_pokemonfanclub_pikachu_fan"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_FISHER"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_POKEMONFANCLUB_PIKACHU_FAN"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Não quer admirar\na adorável cauda\ndo meu PIKACHU?"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_pokemon_fan_club_1_3",
+     "type": "npc",
+     "x": 1,
+     "y": 3,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "pokemon_fan_club_text_pokemonfanclub_seel_fan"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GIRL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_POKEMONFANCLUB_SEEL_FAN"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Eu amo meu\nquerido SEEL!",
+        "Ele dá gritinhos\nquando o abraço!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_pokemon_fan_club_6_4",
+     "type": "npc",
+     "x": 6,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "pokemon_fan_club_text_pokemonfanclub_pikachu"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "left"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "LEFT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_FAIRY"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_POKEMONFANCLUB_PIKACHU"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "PIKACHU: Chu!\nPikachu!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_pokemon_fan_club_1_4",
+     "type": "npc",
+     "x": 1,
+     "y": 4,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "pokemon_fan_club_text_pokemonfanclub_seel"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "right"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "RIGHT"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_SEEL"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_POKEMONFANCLUB_SEEL"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "SEEL: Syuoo!"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_pokemon_fan_club_3_1",
+     "type": "npc",
+     "x": 3,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "pokemon_fan_club_text_pokemonfanclub_chairman"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_GENTLEMAN"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_POKEMONFANCLUB_CHAIRMAN"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Olá! Eu sou o\npresidente do\nFã Clube Pokémon!",
+        "Já capturei mais\nde 100 Pokémon!",
+        "Fico bem animado\nquando o assunto\né Pokémon!",
+        "Então...",
+        "Você veio nos\nvisitar e ouvir\num pouco sobre\nmeus Pokémon?"
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "name": "npc_pokemon_fan_club_5_1",
+     "type": "npc",
+     "x": 5,
+     "y": 1,
+     "width": 1,
+     "height": 1,
+     "properties": [
+      {
+       "name": "id",
+       "value": "pokemon_fan_club_text_pokemonfanclub_receptionist"
+      },
+      {
+       "name": "sprite",
+       "value": "villager"
+      },
+      {
+       "name": "role",
+       "value": "talk"
+      },
+      {
+       "name": "dir",
+       "value": "down"
+      },
+      {
+       "name": "movement",
+       "value": "STAY"
+      },
+      {
+       "name": "range",
+       "value": "DOWN"
+      },
+      {
+       "name": "originalSprite",
+       "value": "SPRITE_LINK_RECEPTIONIST"
+      },
+      {
+       "name": "textId",
+       "value": "TEXT_POKEMONFANCLUB_RECEPTIONIST"
+      },
+      {
+       "name": "lines",
+       "value": [
+        "Nosso presidente é\nbem tagarela\nquando assunto\né Pokémon."
+       ]
+      },
+      {
+       "name": "sight",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

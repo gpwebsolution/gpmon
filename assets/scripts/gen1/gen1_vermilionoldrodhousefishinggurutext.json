@@ -1,0 +1,68 @@
+{
+ "id": "gen1_vermilionoldrodhousefishinggurutext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "status:wstatusflags1:bit_got_old_rod",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olá, velho\n<PLAYER>!",
+      "Os peixes estão\nfisgando muito?"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olá, eu sou o\nGURU DA PESCARIA!",
+      "Eu simplesmente\naaamo pescar!",
+      "Você também gosta\nde pescar?"
+     ]
+    },
+    {
+     "cmd": "choice",
+     "options": [
+      {
+       "label": "SIM",
+       "commands": [
+        {
+         "cmd": "giveItem",
+         "item": "old_rod",
+         "count": 1
+        },
+        {
+         "cmd": "setFlag",
+         "flag": "status:wstatusflags1:bit_got_old_rod"
+        },
+        {
+         "cmd": "text",
+         "text": [
+          "Gostei do seu\nestilo, velho!",
+          "Pegue isso e \nvá pescar!",
+          "<PLAYER> recebeu\numa Vara Velha!",
+          "Pescar é um estilo\nde vida!",
+          "De mares aos rios,\nvá e pesque um\ngrandão, velho!"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "NÃO",
+       "commands": [
+        {
+         "cmd": "text",
+         "text": [
+          "Ah... Isso é tão\ndecepcionante..."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

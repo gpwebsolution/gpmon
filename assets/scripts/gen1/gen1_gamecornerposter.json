@@ -1,0 +1,34 @@
+{
+ "id": "gen1_gamecornerposter",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "event_found_rocket_hideout",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Há uma passagem\nsecreta atrás do\npôster!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ei!\nUm botão atrás do\npôster!?",
+      "Vamos apertar!"
+     ]
+    },
+    {
+     "cmd": "playSfx",
+     "asset": "sfx_switch"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_found_rocket_hideout"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "gen1_championsroomoakcongratulatesplayertext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "CARVALHO: Então,\nvocê venceu! Meus\nParabéns! Você é\no novo campeão da\nLIGA Pokémon!",
+    "Você cresceu muito\ndesde que partiu\npela primeira vez\ncom seu POKéMON!",
+    "<PLAYER>, você\namadureceu!"
+   ]
+  }
+ ]
+}

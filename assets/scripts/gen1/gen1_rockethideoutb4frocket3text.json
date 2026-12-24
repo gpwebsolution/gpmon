@@ -1,0 +1,37 @@
+{
+ "id": "gen1_rockethideoutb4frocket3text",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:event_beat_rocket_hideout_4_trainer_2",
+   "then": [
+    {
+     "cmd": "setFlag",
+     "flag": "event_rocket_dropped_lift_key"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Ah não! Eu deixei\na CHAVE cair!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "O elevador não\nfunciona? Hmm...\nCom quem será que\nestá a CHAVE?"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "event_beat_rocket_hideout_4_trainer_2"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_rocket_dropped_lift_key"
+    }
+   ]
+  }
+ ]
+}

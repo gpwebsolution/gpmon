@@ -1,0 +1,51 @@
+{
+ "id": "gen1_cinnabargymsupernerd7",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_cinnabar_gym_3_8",
+   "then": [
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_6"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE6_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Água apaga o fogo!\nMas, fogo derrete\nPokémon de gelo!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Fogo é fraco\ncontra H2O!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_cinnabar_gym_3_8"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_cinnabar_gym_trainer_6"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "EVENT_CINNABAR_GYM_GATE6_UNLOCKED"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Água apaga o fogo!\nMas, fogo derrete\nPokémon de gelo!"
+     ]
+    }
+   ]
+  }
+ ]
+}

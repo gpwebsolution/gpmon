@@ -1,0 +1,93 @@
+{
+ "id": "gen1_vermiliongymltsurgetext",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_vermilion_gym_5_1",
+   "then": [
+    {
+     "cmd": "ifFlag",
+     "flag": "event_got_tm24",
+     "then": [
+      {
+       "cmd": "text",
+       "text": [
+        "Uma pequena dica,\nmenino!",
+        "Eletricidade é\nmuito poderosa!",
+        "Mas, é inútil\ncontra Pokémon do\ntipo terrestre!"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "text",
+       "text": [
+        "A INSÍGNICA DO\nTROVÃO aumenta a\nAGILIDADE dos\nseus Pokémon!",
+        "Também permite que\nseus Pokémon usem\na técnica VOAR a\nqualquer momento!",
+        "Você é especial,\ngaroto! Fique\ncom isso também!"
+       ]
+      },
+      {
+       "cmd": "text",
+       "text": [
+        "MT24 contém\n100.000VOLTS!",
+        "Ensine para um\nPokémon elétrico!"
+       ]
+      },
+      {
+       "cmd": "setFlag",
+       "flag": "event_got_tm24"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "Ei, garoto! O que\nvocê pensa que\nfaz aqui?",
+      "Você não vai durar\nmuito em combate!\nIsso eu garanto!",
+      "Sabe, os Pokémon\nelétricos me \nsalvaram durante\na guerra!",
+      "Eles eletrocutaram\nmeus inimigos e\nos paralisaram!",
+      "Assim como eu\nfarei com você!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_vermilion_gym_5_1"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "\nUou!",
+      "Muito bom traba-\nlho, <PLAYER>!",
+      "Certo, fique com\na INSÍGNIA DO\nTROVÃO como prova\nde sua vitória!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "A INSÍGNICA DO\nTROVÃO aumenta a\nAGILIDADE dos\nseus Pokémon!",
+      "Também permite que\nseus Pokémon usem\na técnica VOAR a\nqualquer momento!",
+      "Você é especial,\ngaroto! Fique\ncom isso também!"
+     ]
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "MT24 contém\n100.000VOLTS!",
+      "Ensine para um\nPokémon elétrico!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_got_tm24"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_lt_surge"
+    }
+   ]
+  }
+ ]
+}

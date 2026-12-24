@@ -1,0 +1,19 @@
+{
+ "id": "gen1_route16gate2fleftbinocularstext",
+ "commands": [
+  {
+   "cmd": "ifFacing",
+   "dir": "up",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Olhando pelos\nbinóculos.",
+      "É o CENTRO COMER-\nCIAL DE CÉLADON!"
+     ]
+    }
+   ],
+   "else": []
+  }
+ ]
+}

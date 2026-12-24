@@ -1,0 +1,42 @@
+{
+ "id": "gen1_pallettownoak",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "followed_oak_into_lab",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "OAK: Venha comigo!\nSeus POKéMON\nesperam por você!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "OAK: Ei! Espere!\nNão saia assim!",
+      "OAK: É perigoso!\nPOKéMON selvagens\nvivem na grama alta!",
+      "OAK: Venha ao meu\nlaboratório!"
+     ]
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "oak_appeared_in_pallet"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "followed_oak_into_lab"
+    },
+    {
+     "cmd": "warp",
+     "map": "oaks_lab",
+     "x": 5,
+     "y": 10,
+     "dir": "up"
+    }
+   ]
+  }
+ ]
+}

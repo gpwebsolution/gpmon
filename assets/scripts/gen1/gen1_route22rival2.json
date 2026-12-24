@@ -1,0 +1,47 @@
+{
+ "id": "gen1_route22rival2",
+ "commands": [
+  {
+   "cmd": "ifFlag",
+   "flag": "beat:trainer_route_22_25_5_rival2",
+   "then": [
+    {
+     "cmd": "text",
+     "text": [
+      "Isso me soltou!\nEstou pronto para\na LIGA POKéMON!",
+      "<PLAYER>, você\nprecisa treinar\nmais!",
+      "Mas quer saber?\nEstou indo embora.\nAté mais!"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "text",
+     "text": [
+      "<RIVAL>: O quê?\n<PLAYER>! Que\nsurpresa te ver\naqui!",
+      "Então você está\nindo para a LIGA\nPOKéMON?",
+      "Já conseguiu\ntodas as\nINSÍGNIAS? Que\nlegal!",
+      "Então vou te\nensinar uma lição,\n<PLAYER>, como\naquecimento para\na LIGA POKéMON!",
+      "Vamos lá!"
+     ]
+    },
+    {
+     "cmd": "battle",
+     "trainer": "trainer_route_22_25_5_rival2"
+    },
+    {
+     "cmd": "setFlag",
+     "flag": "event_beat_route22_rival_2nd_battle"
+    },
+    {
+     "cmd": "text",
+     "text": [
+      "Isso me soltou!\nEstou pronto para\na LIGA POKéMON!",
+      "<PLAYER>, você\nprecisa treinar\nmais!",
+      "Mas quer saber?\nEstou indo embora.\nAté mais!"
+     ]
+    }
+   ]
+  }
+ ]
+}

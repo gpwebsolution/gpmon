@@ -1,0 +1,16 @@
+{
+ "id": "gen1_fuchsiacitychanseysigntext",
+ "commands": [
+  {
+   "cmd": "text",
+   "text": [
+    "Nome: CHANSEY",
+    "Capture uma se\ntiver a chance."
+   ]
+  },
+  {
+   "cmd": "dex",
+   "species": "chansey"
+  }
+ ]
+}
